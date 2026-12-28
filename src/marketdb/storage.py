@@ -49,7 +49,14 @@ def write_parquet(df: pd.DataFrame, path: Path | str, compression_level: int, co
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".part-", suffix=".tmp")
     os.close(fd)
     try:
-        pq.write_table(table, tmp, compression="zstd", compression_level=compression_level)
+        pq.write_table(
+            table,
+            tmp,
+            compression="zstd",
+            compression_level=compression_level,
+            store_schema=False,
+            write_statistics=False,
+        )
         # Read back the metadata so a corrupt write never replaces good data.
         pq.ParquetFile(tmp)
         os.replace(tmp, path)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write tiny samples for git under data/sample with zstd level 3.
 
-- daily: AAPL and MSFT for the last 1 year of stored data.
+- daily: AAPL and MSFT for the last 1 year of stored data (split into small parts).
 - intraday: 5m SPY for the last 2 trading days.
 """
 
@@ -20,6 +20,7 @@ from marketdb.manifest import load_manifest, now_utc, save_manifest  # noqa: E40
 from marketdb.storage import SAMPLE_COMPRESSION_LEVEL, read_parquet, write_parquet  # noqa: E402
 
 SAMPLE_DAILY_TICKERS = ["AAPL", "MSFT"]
+SAMPLE_MAX_ROWS_PER_PART = 126  # small Parquet parts stay under ~4.5 KB for git
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,17 +42,25 @@ def main(argv: list[str] | None = None) -> int:
         end = pd.to_datetime(df["date"]).max()
         start = end - pd.DateOffset(years=1)
         cut = df[pd.to_datetime(df["date"]) >= start].reset_index(drop=True)
-        dst = sample_root / "daily" / f"ticker={ticker}" / "part.parquet"
-        write_parquet(cut, dst, SAMPLE_COMPRESSION_LEVEL)
+        part_dir = sample_root / "daily" / f"ticker={ticker}"
+        part_dir.mkdir(parents=True, exist_ok=True)
+        for old_part in part_dir.glob("part*.parquet"):
+            old_part.unlink()
+        n_parts = 0
+        for i in range(0, len(cut), SAMPLE_MAX_ROWS_PER_PART):
+            dst = part_dir / f"part-{n_parts:03d}.parquet"
+            write_parquet(cut.iloc[i : i + SAMPLE_MAX_ROWS_PER_PART].reset_index(drop=True), dst, SAMPLE_COMPRESSION_LEVEL)
+            n_parts += 1
         key = f"sample_daily_{ticker}"
         samples[key] = {
-            "path": str(dst.relative_to(repo_root)),
+            "path": f"data/sample/daily/ticker={ticker}/part-*.parquet",
+            "parts": n_parts,
             "rows": int(len(cut)),
             "date_range": [pd.to_datetime(cut["date"]).min().date().isoformat(), pd.to_datetime(cut["date"]).max().date().isoformat()],
             "compression": {"codec": "zstd", "level": SAMPLE_COMPRESSION_LEVEL},
-            "source": f"cut from data/daily/ticker={ticker}/part.parquet",
+            "source": f"cut from data/daily/ticker={ticker}/part.parquet; split into {n_parts} small Parquet files for git",
         }
-        print(f"[samples] {dst.relative_to(repo_root)} rows={len(cut)}")
+        print(f"[samples] {part_dir.relative_to(repo_root)} rows={len(cut)} parts={n_parts}")
 
     # Intraday sample: 5m SPY, last 2 stored dates.
     src = repo_root / "data" / "intraday" / "interval=5m" / "symbol=SPY" / "part.parquet"
