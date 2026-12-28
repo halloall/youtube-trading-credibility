@@ -20,9 +20,10 @@ Separate credible YouTube stock and trading creators from unreliable ones, using
    - Classify each video with an LLM: (a) short-term strategy, (b) stock pick / "I bought X", (c) fundamentals or macro commentary, (d) other.
 
 3. **Strategy backtests**
-   - From (a): extract a rule card (entry, exit, stop, timeframe, universe). Implement each rule as a backtest with costs and slippage using backtesting.py.
-   - Instruments: what the creator names; SPY / QQQ / BTC when they say S&P, NDX 100, Bitcoin.
-   - Run on GitHub Actions (limited compute); data pulled from HuggingFace (or GitHub Releases). Never more than 8 jobs in parallel.
+   - From (a): extract a rule card (entry, exit, stop, timeframe, universe). Implement each rule as a backtest with costs and slippage. backtesting.py is the default, or a faster custom structure if it is clearly better.
+   - Data can come from the repo, GitHub Releases, or HuggingFace.
+   - Speed matters: use uv for Python environments, and ta-lib, numba, numpy and multicore processing where useful.
+   - Run on GitHub Actions (limited compute); never more than 8 jobs in parallel.
    - Report: return, annualised return, max drawdown, win rate, trade count, vs buy-and-hold. Flag small samples.
 
 4. **Recommendation scorecard**
@@ -52,5 +53,5 @@ Separate credible YouTube stock and trading creators from unreliable ones, using
 - Free data first; paid upgrade only if needed.
 - Start small with a seed list, then expand.
 - Data: GitHub for small sets, GitHub Releases for files over 100 MB, HuggingFace for large public sets and raw third-party data.
-- Compute: GitHub Actions, at most 8 parallel jobs.
+- Compute: GitHub Actions, at most 8 parallel jobs. backtesting.py (or faster custom), uv, ta-lib, numba, numpy, multicore.
 - Open: seed creator names from the user (or find by search).
