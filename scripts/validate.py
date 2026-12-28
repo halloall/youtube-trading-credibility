@@ -81,12 +81,19 @@ def validate_intraday_tree(root: Path) -> tuple[int, int, list[str]]:
 def validate_sample_tree(root: Path) -> tuple[int, int, list[str]]:
     sample = root / "data" / "sample"
     checked, rows, problems = 0, 0, []
-    for path in sorted((sample / "daily").glob("ticker=*/part.parquet")):
-        label = str(path.relative_to(root))
-        df = read_parquet(path)
+    for ticker_dir in sorted((sample / "daily").glob("ticker=*")):
+        parts = sorted(ticker_dir.glob("*.parquet"))
+        if not parts:
+            continue
+        label = str(ticker_dir.relative_to(root))
+        frames = [read_parquet(p) for p in parts]
+        df = pd.concat(frames, ignore_index=True).sort_values("date").reset_index(drop=True)
         checked += 1
         rows += len(df)
         problems.extend(validate_daily(df, label))
+        folder_ticker = ticker_dir.name.split("=", 1)[1]
+        if not df.empty and "ticker" in df.columns and set(df["ticker"].unique()) != {folder_ticker}:
+            problems.append(f"{label}: ticker column does not match folder name {folder_ticker}")
     for path in sorted((sample / "intraday").glob("interval=*/symbol=*/part.parquet")):
         label = str(path.relative_to(root))
         interval = path.parent.parent.name.split("=", 1)[1]

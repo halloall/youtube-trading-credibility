@@ -31,7 +31,7 @@ def save_manifest(manifest: dict, repo_root: Path) -> Path:
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".manifest-", suffix=".tmp")
     try:
         with os.fdopen(fd, "w") as fh:
-            json.dump(manifest, fh, indent=2, sort_keys=False)
+            json.dump(manifest, fh, separators=(",", ":"), sort_keys=False)
             fh.write("\n")
         os.replace(tmp, path)
     finally:
