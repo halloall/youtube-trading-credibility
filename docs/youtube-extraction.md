@@ -15,13 +15,30 @@ Storage: JSONL per channel in repo while small (transcripts are ~10-50 KB each; 
 | Source | Cost | Limit | Use for |
 | --- | --- | --- | --- |
 | YouTube RSS feed (`youtube.com/feeds/videos.xml?channel_id=...`) | free | last 15 uploads, no transcript | daily new-video check |
-| yt-dlp | free | may be blocked on cloud IP; needs throttling | channel uploads list + transcripts in bulk |
+| yt-dlp (direct in scripts) | free | may be blocked on cloud IP; needs throttling | channel uploads list + transcripts in bulk |
 | TubeAlfred CLI (our key) | credits (free plan = 50/month, resets monthly) | small budget | channel discovery search, gap filling when yt-dlp fails |
 | Freebuff session on user's computer (hallo) | user's Freebuff hours | residential IP | fallback for transcripts if cloud IP is blocked |
 
 TubeAlfred balance cannot be checked with the current key (no billing.read scope). Assume <= 50 credits/month. Spend at most ~10/month on discovery search and keep the rest for gaps.
 
-Other limits: YouTube throttles bursts. yt-dlp concurrency 2-3, sleep 2-5 s between requests, retry with backoff, cap 150-200 transcripts per run. GitHub Actions on a public repo is free; keep <= 8 parallel jobs total.
+Other limits: YouTube throttles bursts. yt-dlp concurrency 2-3, sleep 2-5 s between requests, retry with backoff, cap 150-200 transcripts per run. Request only ONE subtitle language per video (multiple languages in one call hit HTTP 429). GitHub Actions on a public repo is free; keep <= 8 parallel jobs total.
+
+### yt-dlp test (2026-12-28, Buffy cloud)
+
+Installed yt-dlp 2026.12.12 binary. Fetched auto subtitles for a test video successfully (en VTT file), then got HTTP 429 on the 4th subtitle track in the same call. Conclusion: the free local route works from cloud; fetch one language per video, throttle.
+
+## Hosted YouTube APIs evaluated (2026-12-28)
+
+| Option | Free allowance | Cost per transcript | Verdict |
+| --- | --- | --- | --- |
+| TubeAlfred (installed) | 50 credits/month | 1 credit | keep as-is, discovery + gaps |
+| Manifold MCP | 250 credits/month, resets monthly | from 1 credit | best free fallback; needs user signup + API key |
+| TranscriptAPI | 100 starter credits (expire in 90 days); free video info + latest-videos RSS | 1 credit | good paid option ($5/mo = 1,000 credits); free tier one-time only |
+| HasData | 1,000 credits/month = ~100 calls | 10 credits per call | costly per call; 100 calls/month OK for discovery/comments only |
+| BulkTranscripts, TranscriptFetch | ChatGPT/Claude apps | n/a | not usable from Buffy scripts; skip |
+| anaisbetts/mcp-youtube | MIT, local, stdio MCP | free via yt-dlp | thin wrapper over yt-dlp; we call yt-dlp directly, so not needed |
+
+Decision: yt-dlp direct is primary (free, unlimited, tested working). TubeAlfred stays. If cloud IP blocks yt-dlp, add Manifold as the fallback with a user-provided key.
 
 ## Pipeline stages
 
