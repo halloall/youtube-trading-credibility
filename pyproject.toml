@@ -1,0 +1,18 @@
+[project]
+name = "youtube-trading-credibility"
+version = "0.1.0"
+description = "Market data pipeline and credibility tracker for YouTube stock/trading creators"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1,<4",
+    "numpy>=2.5,<3",
+    "pyarrow>=27,<28",
+    "requests>=2.34,<3",
+    "yfinance>=1.9,<2",
+    "lxml>=6,<8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
