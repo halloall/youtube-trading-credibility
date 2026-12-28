@@ -10,8 +10,8 @@ Built the market data pipeline and full local datasets.
 - Data locations:
   - Daily: `data/daily/ticker=XXX/part.parquet`, zstd level 17, gitignored, 105 MB.
   - Intraday: `data/intraday/interval={1m,5m}/symbol={SPY,QQQ,BTC-USD}/part.parquet`, zstd level 17, gitignored, 31 MB.
-  - Tracked samples: `data/sample/daily/ticker={AAPL,MSFT}/part.parquet` (251 rows each, 2025-12-29..2026-12-28), `data/sample/intraday/interval=5m/symbol=SPY/part.parquet` (118 rows, 2026-12-24 and 2026-12-28), zstd level 3, 68 KB total.
-  - Tracked metadata: `data/manifest.json` (26 KB), `data/universe.json` (521 tickers: 503 S&P 500 + 101 Nasdaq 100 unique union + SPY, QQQ, BTC-USD; Wikipedia, retrieved 2026-12-28).
+  - Tracked samples: `data/sample/daily/ticker={AAPL,MSFT}/part-000.parquet` + `part-001.parquet` (251 rows each, 2025-12-29..2026-12-28, split into 2 small parts for git), `data/sample/intraday/interval=5m/symbol=SPY/part.parquet` (118 rows, 2026-12-24 and 2026-12-28), zstd level 3, 24 KB total.
+  - Tracked metadata: `data/manifest.json` (16 KB, compact JSON), `data/universe.json` (521 tickers: 503 S&P 500 + 101 Nasdaq 100 unique union + SPY, QQQ, BTC-USD; Wikipedia, retrieved 2026-12-28).
 - Datasets (pulled 2026-12-28 UTC):
   - Daily US stocks + ETFs + BTC-USD: 521 tickers, 4,457,696 rows, 1962-01-02..2026-12-28, 0 failed. 14 rows (2026-12-28 only) had Yahoo open/close outside high/low; high/low widened to contain them (recorded in manifest notes).
   - 5m SPY (yfinance, 60d): 4,604 rows, 2026-10-02T13:30Z..2026-12-28T20:55Z. No fork SPY file; history before Oct 2026 unavailable.
@@ -22,7 +22,7 @@ Built the market data pipeline and full local datasets.
   - 1m BTC-USD (fork 1m from 2026-01-15 + yfinance 1m): 476,683 rows, 2026-01-15T00:00Z..2026-12-28T23:21Z.
 - Notes: fork data actually starts Jan 2026 for 1m (not Oct 2026) and Oct 2025 for 5m QQQ. `api.binance.com` is geo-blocked in this VM; `data-api.binance.vision` works and is the first URL tried. Yahoo 5m/1m align with earlier test. Refresh was run twice: daily/SPY/QQQ row counts and ranges unchanged; BTC datasets gained only new live bars.
 - How to run: `make all` (one command: venv, install, full pull, samples, manifest, validate), `make refresh`, `make validate`, `make test`.
-- Validation: `scripts/validate.py --samples` passes (daily 521 files / 4,457,696 rows, intraday 6 files / 1,569,732 rows, samples 3 files / 620 rows, 0 problems). `pytest` 16 passed.
+- Validation: `scripts/validate.py --samples` passes (daily 521 files / 4,457,696 rows, intraday 6 files / 1,569,732 rows, samples 2 daily ticker dirs (4 parts) + 5m SPY / 620 rows, 0 problems). `pytest` 16 passed.
 - Next: HuggingFace mirror for full data (needs write token from user), then creator/video collection (TubeAlfred).
 
 ## 2026-12-28

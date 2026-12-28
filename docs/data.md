@@ -13,8 +13,8 @@ All timestamps are UTC and timezone-aware. Full data is local only (gitignored).
 | 1m SPY | `data/intraday/interval=1m/symbol=SPY/part.parquet` | yfinance (~8 days) | 2,536 | 2026-12-17 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 60 KB |
 | 1m QQQ | `data/intraday/interval=1m/symbol=QQQ/part.parquet` | fork 1m (from 2026-01-12) + yfinance 1m | 93,219 | 2026-01-12 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 1.9 MB |
 | 1m BTC-USD | `data/intraday/interval=1m/symbol=BTC-USD/part.parquet` | fork 1m (Yahoo BTC-USD, from 2026-01-15) + yfinance 1m | 476,683 | 2026-01-15 00:00Z .. 2026-12-28 23:21Z | zstd 17 | 8.5 MB |
-| Sample daily AAPL, MSFT | `data/sample/daily/ticker=XXX/part.parquet` | cut from full daily, 1 year | 251 each | 2025-12-29 .. 2026-12-28 | zstd 3 | 12.7 KB each |
-| Sample 5m SPY | `data/sample/intraday/interval=5m/symbol=SPY/part.parquet` | cut from full 5m SPY, last 2 stored dates | 118 | 2026-12-24 .. 2026-12-28 | zstd 3 | 7.4 KB |
+| Sample daily AAPL, MSFT | `data/sample/daily/ticker=XXX/part-000.parquet`, `part-001.parquet` | cut from full daily, 1 year | 251 each | 2025-12-29 .. 2026-12-28 | zstd 3 | about 5 KB per part (2 parts per ticker) |
+| Sample 5m SPY | `data/sample/intraday/interval=5m/symbol=SPY/part.parquet` | cut from full 5m SPY, last 2 stored dates | 118 | 2026-12-24 .. 2026-12-28 | zstd 3 | 3.9 KB |
 
 ## Schemas
 

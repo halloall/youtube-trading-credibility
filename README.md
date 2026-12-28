@@ -18,7 +18,7 @@ Full plan: [PLAN.md](PLAN.md). Current state: [MEMORY.md](MEMORY.md). Data schem
 ```
 data/daily/        Full daily Parquet (gitignored, local only): data/daily/ticker=XXX/part.parquet
 data/intraday/     Full intraday Parquet (gitignored, local only): data/intraday/interval=XX/symbol=XXX/part.parquet
-data/sample/       Tiny tracked samples (zstd level 3): daily AAPL + MSFT for 1 year, 5m SPY for 2 days
+data/sample/       Tiny tracked samples (zstd level 3): daily AAPL + MSFT for 1 year (2 parts each), 5m SPY for 2 days
 data/manifest.json Tracked manifest: source, pull time, rows, date range, symbols, gaps, compression
 data/universe.json Tracked constituents list (S&P 500 + Nasdaq 100 + SPY, QQQ, BTC-USD) with source and date
 scripts/           Build, refresh, sample, validation and universe scripts
@@ -56,7 +56,7 @@ Scripts can also be run directly:
 .venv/bin/python scripts/validate.py --samples     # checks: schema, dups, OHLC sanity, monotonic time, tz, interval grid
 ```
 
-Data sizes (2026-12-28): daily 105 MB, intraday 31 MB, tracked sample 68 KB, manifest 26 KB.
+Data sizes (2026-12-28): daily 105 MB, intraday 31 MB, tracked sample 24 KB, manifest 17 KB.
 
 Full data stays local and is not committed. A HuggingFace mirror can be added later.
 
