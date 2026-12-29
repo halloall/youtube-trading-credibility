@@ -415,6 +415,8 @@ SUMMARY_COLUMNS = [
     "timeframe",
     "rule_source",
     "direction_source",
+    "signal_count",
+    "signals_rejected",
     "trades",
     "win_rate",
     "profit_factor",
@@ -434,9 +436,11 @@ def _summary_sort_key(row: dict[str, Any]) -> tuple[int, float, str]:
         return (0, -float(pct), claim_id)
     if row.get("status") == "done":
         return (1, 0.0, claim_id)
-    if row.get("status") == "not_run":
+    if row.get("status") == "no_signal":
         return (2, 0.0, claim_id)
-    return (3, 0.0, claim_id)
+    if row.get("status") == "not_run":
+        return (3, 0.0, claim_id)
+    return (4, 0.0, claim_id)
 
 
 def render_summary_markdown(summary: dict[str, Any]) -> str:
@@ -445,10 +449,10 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         "# Backtest summary",
         "",
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
-        f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
+        f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; no signal: {summary.get('no_signal_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | rule_source | direction_source | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
-        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for row in summary.get("specs", []):
         pct = row.get("random_control_percentile")
@@ -460,6 +464,8 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             str(row.get("timeframe") or "—"),
             str(row.get("rule_source") or "—"),
             str(row.get("direction_source") or "—"),
+            "—" if row.get("signal_count") is None else str(row.get("signal_count")),
+            "—" if row.get("signals_rejected") is None else str(row.get("signals_rejected")),
             "—" if row.get("trades") is None else str(row.get("trades")),
             _pct(row.get("win_rate")),
             "—" if row.get("trades") is None else _pf(row.get("profit_factor")),
@@ -515,6 +521,8 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 "timeframe": raw.get("timeframe"),
                 "rule_source": raw.get("rule_source"),
                 "direction_source": raw.get("direction_source") or ("quoted" if raw.get("side") else None),
+                "signal_count": raw.get("signal_count"),
+                "signals_rejected": raw.get("signals_rejected"),
                 "blocker": raw.get("blocker") if spec_status == "blocked" else None,
                 "needed_data": raw.get("needed_data") if spec_status == "blocked" else None,
                 "status": spec_status,
@@ -536,10 +544,19 @@ def update_summary(root: str | Path) -> dict[str, Any]:
             wf = res.get("walk_forward", {})
             is_m = wf.get("in_sample", {}).get("metrics", {})
             oos_m = wf.get("out_of_sample", {}).get("metrics", {})
+            signal_count = m.get("signals_total")
+            if signal_count is None:
+                signal_count = raw.get("signal_count")
+            rejected = sum(
+                int(m.get(k) or 0)
+                for k in ("skipped_invalid_stop", "skipped_invalid_target", "skipped_stop_too_wide")
+            )
             row.update(
                 {
-                    "status": "done",
+                    "status": "no_signal" if spec_status == "no_signal" else "done",
                     "spec_status": spec_status,
+                    "signal_count": signal_count,
+                    "signals_rejected": rejected,
                     "trades": m.get("trades"),
                     "win_rate": m.get("win_rate"),
                     "profit_factor": m.get("profit_factor"),
@@ -563,6 +580,12 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                     "generated_at": res.get("meta", {}).get("generated_at"),
                 }
             )
+        elif spec_status == "no_signal":
+            row["status"] = "no_signal"
+            row["spec_status"] = "no_signal"
+            row["signal_count"] = raw.get("signal_count", 0)
+            row["signals_rejected"] = raw.get("signals_rejected", 0)
+            row["blocked_reason"] = None
         else:
             row["status"] = "not_run"
             row["blocked_reason"] = None
@@ -574,6 +597,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
         "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
         "count": len(rows),
         "done_count": sum(1 for r in rows if r["status"] == "done"),
+        "no_signal_count": sum(1 for r in rows if r["status"] == "no_signal"),
         "blocked_count": sum(1 for r in rows if r["status"] == "blocked"),
         "not_run_count": sum(1 for r in rows if r["status"] == "not_run"),
         "specs": rows,

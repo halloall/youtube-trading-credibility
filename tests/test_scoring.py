@@ -198,6 +198,32 @@ def test_multiple_testing_correction_applied():
 # Golden small input with known output
 # ---------------------------------------------------------------------------
 
+def test_no_signal_spec_is_excluded_from_scorecard(tmp_path: Path):
+    specs = [
+        _spec("a111111111111111", source_url="https://example.com/a", rule_value=1.1, channel_id="UCg"),
+        _spec("a222222222222222", source_url="https://example.com/b", rule_value=1.2, channel_id="UCg"),
+    ]
+    no_signal_spec = _spec("a333333333333333", source_url="https://example.com/c", rule_value=1.3, channel_id="UCg")
+    no_signal_spec["status"] = "no_signal"
+    no_signal_spec["signal_count"] = 0
+    specs.append(no_signal_spec)
+    rows = [
+        _row("a111111111111111", trades=100, profit_factor=2.0, total_return=0.5, max_drawdown=0.0, percentile=1.0, oos_return=0.5),
+        _row("a222222222222222", trades=100, profit_factor=2.0, total_return=0.5, max_drawdown=0.0, percentile=1.0, oos_return=0.5),
+        _row("a333333333333333", status="no_signal"),
+    ]
+    root = _make_root(tmp_path, specs, rows, {"a111111111111111": "UCg", "a222222222222222": "UCg", "a333333333333333": "UCg"})
+    index = build_scorecards(root, min_claims=2, dry_run=True)
+    ch = index["channels"][0]
+    assert ch["tested_claims"] == 2
+    assert ch["total_trades"] == 200
+    assert ch["score"] == 100.0
+    assert ch["band"] == "red"
+    assert index["multiple_testing_attempts"] == 2
+    assert "a333333333333333" not in {c["claim_id"] for c in ch["claims"]}
+    assert ch["no_signal_claims"] == ["a333333333333333"]
+
+
 def test_golden_small_input_known_output(tmp_path: Path):
     specs = [
         _spec("aaaaaaaaaaaaaaaa", source_url="https://example.com/a", rule_value=1.1, channel_id="UCgolden"),

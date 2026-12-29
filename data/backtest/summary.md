@@ -1,44 +1,44 @@
 # Backtest summary
 
-Generated: 2026-12-29T06:23:55+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 34; done: 15; blocked: 19; not run: 0.
+Generated: 2026-12-29T06:33:49+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 34; done: 13; no signal: 2; blocked: 19; not run: 0.
 
-| claim_id | channel | asset | timeframe | rule_source | direction_source | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |
-| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 93f4fb89a10d5b58 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 137 | 76.64% | 1.53 | 14.89% | 4.20% | 96.0% | 7.34% | 7.04% | done |
-| 90d132fdb617a4eb | 罗尼交易指南 | BTC-USD | 4h | mixed | inferred | 391 | 34.27% | 0.97 | -8.46% | 34.13% | 95.0% | -13.69% | 6.06% | done |
-| c2b4d90956af2376 | 投机实验室 | BTC-USD | 1d | mixed | inferred | 64 | 37.50% | 1.11 | 4.76% | 9.86% | 93.0% | 1.12% | 3.59% | done |
-| 6c1d84ff8f2ff1fb | 投机实验室 | BTC-USD | 4h | mixed | inferred | 1 | 100.00% | inf | 1.54% | 0.18% | 82.5% | 1.54% | 0.00% | done |
-| 242f92a1d357b3f2 | 投机实验室 | TSLA | 1d | mixed | quoted | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done |
-| 447493867ff60685 | 投机实验室 | TSLA | 1d | mixed | quoted | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done |
-| 0ab8021fcb04eb4d | 罗尼交易指南 | CL | 1d | mixed | quoted | 1199 | 30.19% | 0.32 | -98.64% | 98.68% | 73.5% | -97.93% | -36.16% | done |
-| a5db66a995619ea6 | 投机实验室 | BTC-USD | 4h | mixed | quoted | 271 | 45.39% | 0.85 | -13.50% | 20.88% | 66.5% | -15.11% | 1.90% | done |
-| cab3112311184766 | 投机实验室 | QQQ | 5m | mixed | quoted | 241 | 17.01% | 0.40 | -22.80% | 23.63% | 49.5% | -13.39% | -10.87% | done |
-| 0ea51420353dde27 | 投机实验室 | BTC-USD | 15m | mixed | quoted | 3272 | 34.63% | 0.60 | -96.56% | 96.62% | 44.0% | -90.26% | -64.69% | done |
-| df5415f05762e4e7 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 1260 | 76.35% | 1.10 | 34.28% | 17.92% | 41.5% | 50.32% | -10.90% | done |
-| 2aa9e63198d017e3 | 投机实验室 | BTC-USD | 1h | mixed | quoted | 131 | 47.33% | 0.69 | -13.93% | 18.97% | 36.5% | -13.14% | -0.91% | done |
-| 45e03c54e4d4f62c | 罗尼交易指南 | CL | 1d | mixed | quoted | 763 | 31.59% | 0.37 | -93.18% | 93.26% | 18.0% | -92.10% | -13.73% | done |
-| 36b0616e442cdbe1 | 投机实验室 | QQQ | 1d | mixed | quoted | 0 | — | inf | 0.00% | 0.00% | — | 0.00% | 0.00% | done |
-| a705487a122f33fb | 投机实验室 | QQQ | 1d | mixed | quoted | 0 | — | inf | 0.00% | 0.00% | — | 0.00% | 0.00% | done |
-| 0665fe0baeeda459 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| 095734a56b55dcf5 | 投机实验室 | BTC-USD | 1d | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 1476abb0f1665be8 | 投机实验室 | QQQ | 1m | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 38c841fa9b3a680e | 罗尼交易指南 | BTC-USD | 4h | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 46fa43b22ad6b20d | 投机实验室 | BTC-USD | 1h | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 4a2d64586f793f45 | The Rumers | META | 15m | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| 609b561528766b13 | 投机实验室 | BTC-USD | 15m | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 67fe9990807db390 | 投机实验室 | — | 1d | quoted | inferred | — | — | — | — | — | — | — | — | blocked |
-| 6d2989961b8af214 | 投机实验室 | SPY, QQQ | 1d | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 76c09414158d2a6f | The Rumers | IWM | 1h | quoted | inferred | — | — | — | — | — | — | — | — | blocked |
-| 7c516c7303459e38 | 投机实验室 | NQ | 1m | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| 7fbcd28d7060e30e | 罗尼交易指南 | CL | 1h | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| ac6a588f1f217c38 | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| b6c033757dba3b7f | 罗尼交易指南 | CL | weekly | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| c00eaa4cf140ac2b | The Rumers | — | 15m | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| c6efdd89a6679b01 | The Rumers | IWM | 1h | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| c81acb0abd8f34c9 | 投机实验室 | QQQ | 5m | quoted | — | — | — | — | — | — | — | — | — | blocked |
-| c89b981149f808b9 | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
-| f5f88f2fee09ca7b | The Rumers | — | 1h | quoted | quoted | — | — | — | — | — | — | — | — | blocked |
+| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 93f4fb89a10d5b58 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 140 | 0 | 137 | 76.64% | 1.53 | 14.89% | 4.20% | 96.0% | 7.34% | 7.04% | done |
+| 90d132fdb617a4eb | 罗尼交易指南 | BTC-USD | 4h | mixed | inferred | 771 | 0 | 391 | 34.27% | 0.97 | -8.46% | 34.13% | 95.0% | -13.69% | 6.06% | done |
+| c2b4d90956af2376 | 投机实验室 | BTC-USD | 1d | mixed | inferred | 124 | 0 | 64 | 37.50% | 1.11 | 4.76% | 9.86% | 93.0% | 1.12% | 3.59% | done |
+| 6c1d84ff8f2ff1fb | 投机实验室 | BTC-USD | 4h | mixed | inferred | 1 | 0 | 1 | 100.00% | inf | 1.54% | 0.18% | 82.5% | 1.54% | 0.00% | done |
+| 242f92a1d357b3f2 | 投机实验室 | TSLA | 1d | mixed | quoted | 94 | 44 | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done |
+| 447493867ff60685 | 投机实验室 | TSLA | 1d | mixed | quoted | 94 | 44 | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done |
+| 0ab8021fcb04eb4d | 罗尼交易指南 | CL | 1d | mixed | quoted | 2038 | 95 | 1199 | 30.19% | 0.32 | -98.64% | 98.68% | 73.5% | -97.93% | -36.16% | done |
+| a5db66a995619ea6 | 投机实验室 | BTC-USD | 4h | mixed | quoted | 274 | 0 | 271 | 45.39% | 0.85 | -13.50% | 20.88% | 66.5% | -15.11% | 1.90% | done |
+| cab3112311184766 | 投机实验室 | QQQ | 5m | mixed | quoted | 595 | 5 | 241 | 17.01% | 0.40 | -22.80% | 23.63% | 49.5% | -13.39% | -10.87% | done |
+| 0ea51420353dde27 | 投机实验室 | BTC-USD | 15m | mixed | quoted | 3318 | 24 | 3272 | 34.63% | 0.60 | -96.56% | 96.62% | 44.0% | -90.26% | -64.69% | done |
+| df5415f05762e4e7 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 3421 | 13 | 1260 | 76.35% | 1.10 | 34.28% | 17.92% | 41.5% | 50.32% | -10.90% | done |
+| 2aa9e63198d017e3 | 投机实验室 | BTC-USD | 1h | mixed | quoted | 134 | 0 | 131 | 47.33% | 0.69 | -13.93% | 18.97% | 36.5% | -13.14% | -0.91% | done |
+| 45e03c54e4d4f62c | 罗尼交易指南 | CL | 1d | mixed | quoted | 1010 | 55 | 763 | 31.59% | 0.37 | -93.18% | 93.26% | 18.0% | -92.10% | -13.73% | done |
+| 36b0616e442cdbe1 | 投机实验室 | QQQ | 1d | mixed | quoted | 0 | 0 | 0 | — | inf | 0.00% | 0.00% | — | 0.00% | 0.00% | no_signal |
+| a705487a122f33fb | 投机实验室 | QQQ | 1d | mixed | quoted | 1 | 1 | 0 | — | inf | 0.00% | 0.00% | — | 0.00% | 0.00% | no_signal |
+| 0665fe0baeeda459 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| 095734a56b55dcf5 | 投机实验室 | BTC-USD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 1476abb0f1665be8 | 投机实验室 | QQQ | 1m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 38c841fa9b3a680e | 罗尼交易指南 | BTC-USD | 4h | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 46fa43b22ad6b20d | 投机实验室 | BTC-USD | 1h | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 4a2d64586f793f45 | The Rumers | META | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| 609b561528766b13 | 投机实验室 | BTC-USD | 15m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 67fe9990807db390 | 投机实验室 | — | 1d | quoted | inferred | — | — | — | — | — | — | — | — | — | — | blocked |
+| 6d2989961b8af214 | 投机实验室 | SPY, QQQ | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 76c09414158d2a6f | The Rumers | IWM | 1h | quoted | inferred | — | — | — | — | — | — | — | — | — | — | blocked |
+| 7c516c7303459e38 | 投机实验室 | NQ | 1m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| 7fbcd28d7060e30e | 罗尼交易指南 | CL | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| ac6a588f1f217c38 | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| b6c033757dba3b7f | 罗尼交易指南 | CL | weekly | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| c00eaa4cf140ac2b | The Rumers | — | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| c6efdd89a6679b01 | The Rumers | IWM | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| c81acb0abd8f34c9 | 投机实验室 | QQQ | 5m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked |
+| c89b981149f808b9 | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
+| f5f88f2fee09ca7b | The Rumers | — | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked |
 
 ## Blocked specs (not tested)
 

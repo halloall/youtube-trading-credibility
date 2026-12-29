@@ -108,7 +108,10 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         )
 
     status = spec.get("status", "ready")
-    _require(status in ("ready", "blocked"), "status must be 'ready' or 'blocked'")
+    _require(status in ("ready", "blocked", "no_signal"), "status must be 'ready', 'blocked' or 'no_signal'")
+    if status == "no_signal":
+        sc = spec.get("signal_count")
+        _require(_is_int(sc) and sc >= 0, "no_signal spec must have a non-negative integer signal_count")
     if status == "blocked":
         reason = spec.get("blocked_reason")
         _require(isinstance(reason, str) and bool(reason.strip()), "blocked spec must have a non-empty blocked_reason")
@@ -368,7 +371,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     _require(isinstance(notes, list) and all(isinstance(n, str) for n in notes), "notes must be a list of strings")
 
     out = dict(spec)
-    out["status"] = "ready"
+    out["status"] = status
     out["entry_timing"] = entry_timing
     out["notes"] = notes
     out["data"] = dict(data)

@@ -104,6 +104,10 @@ def test_summary_columns_and_random_percentile_sort(tmp_path: Path):
                 "expectancy_R": 0.1,
                 "avg_hold_bars": 2.0,
                 "exposure": 0.1,
+                "signals_total": 7,
+                "skipped_invalid_stop": 1,
+                "skipped_invalid_target": 0,
+                "skipped_stop_too_wide": 2,
             },
             "benchmark": {"total_return": 1.0, "max_drawdown": 0.5},
             "random_control": {"runs": 200, "total_return": {"percentile": percentile, "median": 0.0}},
@@ -137,6 +141,9 @@ def test_summary_columns_and_random_percentile_sort(tmp_path: Path):
     for row in rows:
         for col in SUMMARY_COLUMNS:
             assert col in row
+        assert "signal_count" in row and "signals_rejected" in row
+    assert rows[0]["signal_count"] == 7
+    assert rows[0]["signals_rejected"] == 3
     assert rows[0]["random_control_percentile"] == 0.96
     assert rows[0]["in_sample_return"] == 0.2
     assert rows[0]["out_of_sample_return"] == -0.05

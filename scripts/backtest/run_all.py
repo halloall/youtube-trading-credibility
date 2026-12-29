@@ -4,8 +4,8 @@
 Usage:
     python scripts/backtest/run_all.py
 
-Blocked specs (status: blocked) are validated and listed in the summary but are
-never simulated. Writes docs/strategies/<claim_id>.md, data/backtest/<claim_id>.json,
+Blocked specs (status: blocked) and no-signal specs (status: no_signal) are
+validated and listed in the summary but are never simulated. Writes docs/strategies/<claim_id>.md, data/backtest/<claim_id>.json,
 data/backtest/summary.json and data/backtest/summary.md. Exit codes: 0 ok,
 2 invalid spec/data, 3 no ready specs.
 """
@@ -34,13 +34,16 @@ def run_all(
     spec_paths = sorted(specs_dir.glob("*.yaml")) if specs_dir.exists() else []
     ready: list[tuple[Path, dict]] = []
     blocked: list[str] = []
+    no_signal: list[str] = []
     for spec_path in spec_paths:
         spec = load_spec(spec_path)
         if spec["status"] == "blocked":
             blocked.append(spec["claim_id"])
+        elif spec["status"] == "no_signal":
+            no_signal.append(spec["claim_id"])
         else:
             ready.append((spec_path, spec))
-    print(f"specs={len(spec_paths)} ready={len(ready)} blocked={len(blocked)}", flush=True)
+    print(f"specs={len(spec_paths)} ready={len(ready)} blocked={len(blocked)} no_signal={len(no_signal)}", flush=True)
     if not ready:
         update_summary(root)
         return update_summary(root)

@@ -398,6 +398,11 @@ def build_scorecards(
                     for r in sorted(rows, key=lambda x: str(x.get("claim_id") or ""))
                     if r.get("status") == "blocked"
                 ],
+                "no_signal_claims": [
+                    str(r.get("claim_id"))
+                    for r in sorted(rows, key=lambda x: str(x.get("claim_id") or ""))
+                    if r.get("status") == "no_signal"
+                ],
                 "claims": claim_rows,
             }
         )

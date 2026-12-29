@@ -297,6 +297,11 @@ def test_run_all_continues_past_blocked_spec_in_middle(tmp_path: Path):
     }
     (specs_dir / "bbbbbbbbbbbbbbbb.yaml").write_text(yaml.safe_dump(blocked, sort_keys=False), encoding="utf-8")
     _write_ready_spec(specs_dir / "cccccccccccccccc.yaml", "cccccccccccccccc")
+    _write_ready_spec(specs_dir / "dddddddddddddddd.yaml", "dddddddddddddddd")
+    ns = yaml.safe_load((specs_dir / "dddddddddddddddd.yaml").read_text(encoding="utf-8"))
+    ns["status"] = "no_signal"
+    ns["signal_count"] = 0
+    (specs_dir / "dddddddddddddddd.yaml").write_text(yaml.safe_dump(ns, sort_keys=False), encoding="utf-8")
 
     data_path = tmp_path / "data" / "intraday" / "interval=5m" / "symbol=BTC-USD" / "part.parquet"
     data_path.parent.mkdir(parents=True)
@@ -321,8 +326,10 @@ def test_run_all_continues_past_blocked_spec_in_middle(tmp_path: Path):
         "aaaaaaaaaaaaaaaa": "done",
         "bbbbbbbbbbbbbbbb": "blocked",
         "cccccccccccccccc": "done",
+        "dddddddddddddddd": "no_signal",
     }
     assert summary["done_count"] == 2
+    assert summary["no_signal_count"] == 1
     # Missing claim index -> build_result falls back to spec metadata.
     result = build_result(specs_dir / "aaaaaaaaaaaaaaaa.yaml", root=tmp_path, random_runs=2, seed=1)
     assert result["meta"]["claim_id"] == "aaaaaaaaaaaaaaaa"
