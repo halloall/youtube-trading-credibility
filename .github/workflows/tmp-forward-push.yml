@@ -46,7 +46,9 @@ jobs:
           curl -fsSL --max-time 180 -o /tmp/forward_push2.tar.gz "https://tmpfiles.org/dl/1798538656.0dbfd3ffdaa5cb7c/wPAlElIsjNcf/forward_push2.tar.gz"
           echo "bea307c2e961f3579adfb1ccc9532433c94a1aafb0d826a8540537927f5b9787  /tmp/forward_push2.tar.gz" | sha256sum -c -
           tar -xzf /tmp/forward_push2.tar.gz -C .
-          git status --short | head -30
+          git status --short > /tmp/status.txt
+          wc -l /tmp/status.txt
+          sed -n '1,30p' /tmp/status.txt
 
       - name: Run full test suite
         run: uv run --frozen python -m pytest -q
