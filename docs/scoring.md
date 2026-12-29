@@ -1,9 +1,8 @@
 # Scoring rules (Phase 5)
 
-This file defines the scoring rules **before** any scorecard code or list is
-published. No red/black list is published by this phase. The generated files
-`data/scorecards/index.json` and `data/scorecards/index.md` are outputs only and
-must never be edited by hand.
+This file defines the scoring rules. The generated files
+`data/scorecards/index.json` and `data/scorecards/index.md`, and the public site
+in `site/`, are outputs only and must never be edited by hand.
 
 ## What counts as a tested claim
 
@@ -80,6 +79,15 @@ The weights add to 100%. The score is rounded to two decimals for display.
 A claim is a **winning claim** when its total return after costs is greater
 than 0.
 
+## Costs
+
+Every backtest result used here is net of costs: **0.05% fee per side** (taker
+fee), **1 tick of adverse slippage per fill** ($0.01 for BTC and TSLA), fixed
+risk of **1% of current equity** per trade with notional capped at **1x equity**
+(no leverage above 1x and no margin). There are no borrow costs, funding,
+futures basis, taxes, partial fills or price adjustments. See
+`docs/backtest-methods.md` for the full execution assumptions.
+
 **Ties** between claim scores break in this order: higher adjusted percentile,
 higher profit factor, higher total return, lower max drawdown, then smaller
 `claim_id`.
@@ -151,5 +159,14 @@ Options:
 - `--dry-run`: compute and print the table without writing files.
 - `--min-claims N`: override the default minimum tested-claim count of 3.
 
-No Pages site is built in this phase. No backtest spec or result file is
-changed by the scoring code.
+`scripts/site/build_site.py` reads `data/scorecards/index.json`,
+`data/backtest/summary.json`, the specs and `docs/strategies/*.md`, and writes
+the static public site to `site/`. It fails if a scorecard channel has no page.
+No backtest spec, result file or scorecard input is changed by the scoring or
+site code.
+
+## Disclaimer
+
+**No result is investment advice.** Backtests are historical simulations on a
+small number of claims; they do not predict future returns and they do not tell
+you whether to trade.

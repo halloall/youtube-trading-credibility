@@ -1,0 +1,778 @@
+"""Build the static public site from generated scorecards and backtest data.
+
+The site is generated only. Inputs are read from the repo; the output is
+written to site/ and must not be edited by hand. No JavaScript framework,
+external fonts, trackers or third-party assets are used.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import math
+import re
+import shutil
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+BAND_ORDER = ("red", "black", "gray")
+
+# Exact wording used on the home page, channel rows and channel pages.
+BAND_WORDING = {
+    "red": "Red = good, recommended creators.",
+    "black": "Black = not recommended.",
+    "gray": "Gray = too little data, so no verdict.",
+}
+
+SMALL_SAMPLE_CLAIMS = 5
+DISCLAIMER = "No result is investment advice."
+
+
+class SiteBuildError(RuntimeError):
+    """Raised when the site cannot be built or verified."""
+
+
+# ---------------------------------------------------------------------------
+# Formatting helpers
+# ---------------------------------------------------------------------------
+
+def esc(value: Any) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def pick(*values: Any) -> Any:
+    for value in values:
+        if value is not None:
+            return value
+    return None
+
+
+def _number(value: Any) -> float | None:
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def fmt_score(value: Any) -> str:
+    number = _number(value)
+    return "—" if number is None else f"{number:.2f}"
+
+
+def fmt_int(value: Any) -> str:
+    number = _number(value)
+    return "—" if number is None else str(int(number))
+
+
+def fmt_win_rate(value: Any) -> str:
+    number = _number(value)
+    return "—" if number is None else f"{number * 100:.1f}%"
+
+
+def fmt_pct(value: Any, digits: int = 2) -> str:
+    number = _number(value)
+    return "—" if number is None else f"{number * 100:.{digits}f}%"
+
+
+def fmt_percentile(value: Any) -> str:
+    number = _number(value)
+    return "—" if number is None else f"{number * 100:.1f}%"
+
+
+def fmt_pf(value: Any) -> str:
+    number = _number(value)
+    if number is None:
+        return "—"
+    if math.isinf(number):
+        return "inf"
+    return f"{number:.2f}"
+
+
+def band_of(channel: dict[str, Any]) -> str:
+    band = str(channel.get("band") or "gray").strip().lower()
+    return band if band in BAND_WORDING else "gray"
+
+
+# ---------------------------------------------------------------------------
+# Input loading
+# ---------------------------------------------------------------------------
+
+def load_inputs(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, str], dict[str, Any]]:
+    index_path = root / "data" / "scorecards" / "index.json"
+    if not index_path.is_file():
+        raise SiteBuildError(f"missing scorecard index: {index_path}")
+    try:
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SiteBuildError(f"invalid scorecard index JSON: {exc}") from exc
+    if not isinstance(index, dict) or not isinstance(index.get("channels"), list):
+        raise SiteBuildError("scorecard index must contain a channels list")
+
+    summary_path = root / "data" / "backtest" / "summary.json"
+    summary: dict[str, Any] = {"specs": []}
+    if summary_path.is_file():
+        try:
+            loaded = json.loads(summary_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                summary = loaded
+        except json.JSONDecodeError as exc:
+            raise SiteBuildError(f"invalid backtest summary JSON: {exc}") from exc
+
+    specs: dict[str, Any] = {}
+    specs_dir = root / "specs"
+    if specs_dir.is_dir():
+        for path in sorted(specs_dir.glob("*.yaml")):
+            try:
+                data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            except yaml.YAMLError as exc:
+                raise SiteBuildError(f"invalid spec YAML {path}: {exc}") from exc
+            if isinstance(data, dict):
+                specs[path.stem] = data
+
+    cards: dict[str, str] = {}
+    cards_dir = root / "docs" / "strategies"
+    if cards_dir.is_dir():
+        for path in sorted(cards_dir.glob("*.md")):
+            cards[path.stem] = path.read_text(encoding="utf-8")
+
+    scoring_path = root / "docs" / "scoring.md"
+    scoring_md = ""
+    if scoring_path.is_file():
+        scoring_md = scoring_path.read_text(encoding="utf-8")
+    else:
+        scoring_md = (
+            "# Scoring rules\n\n"
+            "Thresholds: black below 40; red at least 65 with at least 2 winning claims.\n\n"
+            "Gray is the default when a channel has fewer than 3 tested claims or fewer than 100 total trades.\n\n"
+            "Duplicate-rule penalty: 5 points per repeat, capped at 20 points.\n\n"
+            "Multiple-testing correction: p_adj = max(0, 1 - N * (1 - p)).\n\n"
+            "Costs: 0.05% fee per side, 1 tick adverse slippage per fill, 1% risk per trade, 1x cap.\n\n"
+            f"{DISCLAIMER}\n"
+        )
+    return index, summary, specs, cards, {"scoring_md": scoring_md}
+
+
+# ---------------------------------------------------------------------------
+# Minimal safe Markdown renderer (no external dependency, no raw HTML)
+# ---------------------------------------------------------------------------
+
+def _table_split(line: str) -> list[str]:
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    return [cell.strip() for cell in stripped.split("|")]
+
+
+def _is_table_sep(line: str) -> bool:
+    stripped = line.strip()
+    if "-" not in stripped:
+        return False
+    cells = _table_split(stripped)
+    return bool(cells) and all(re.fullmatch(r":?-{2,}:?", cell.replace(" ", "")) for cell in cells)
+
+
+def _is_table_start(lines: list[str], i: int) -> bool:
+    return "|" in lines[i] and i + 1 < len(lines) and _is_table_sep(lines[i + 1])
+
+
+def _inline(text: str) -> str:
+    text = html.escape(text, quote=False)
+    text = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+
+    def link_replace(match: re.Match[str]) -> str:
+        label = match.group(1)
+        url = html.unescape(match.group(2))
+        return f'<a href="{html.escape(url, quote=True)}">{label}</a>'
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link_replace, text)
+    return text
+
+
+def render_markdown(markdown_text: str) -> str:
+    lines = markdown_text.replace("\r\n", "\n").split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+
+        if line.lstrip().startswith("```"):
+            i += 1
+            code: list[str] = []
+            while i < len(lines) and not lines[i].lstrip().startswith("```"):
+                code.append(lines[i])
+                i += 1
+            if i < len(lines):
+                i += 1
+            out.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
+            continue
+
+        heading = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if heading:
+            level = len(heading.group(1))
+            out.append(f"<h{level}>{_inline(heading.group(2).strip())}</h{level}>")
+            i += 1
+            continue
+
+        if _is_table_start(lines, i):
+            headers = _table_split(line)
+            aligns = []
+            for cell in _table_split(lines[i + 1]):
+                compact = cell.replace(" ", "")
+                aligns.append("num" if compact.endswith(":") else "")
+            aligns += [""] * (len(headers) - len(aligns))
+            i += 2
+            rows: list[list[str]] = []
+            while i < len(lines) and lines[i].strip() and "|" in lines[i]:
+                rows.append(_table_split(lines[i]))
+                i += 1
+            table = ['<div class="table-wrap"><table><thead><tr>']
+            for idx, header in enumerate(headers):
+                cls = f' class="{aligns[idx]}"' if aligns[idx] else ""
+                table.append(f"<th{cls}>{_inline(header)}</th>")
+            table.append("</tr></thead><tbody>")
+            for row in rows:
+                table.append("<tr>")
+                for idx in range(len(headers)):
+                    cell = row[idx] if idx < len(row) else ""
+                    cls = f' class="{aligns[idx]}"' if aligns[idx] else ""
+                    table.append(f"<td{cls}>{_inline(cell)}</td>")
+                table.append("</tr>")
+            table.append("</tbody></table></div>")
+            out.append("".join(table))
+            continue
+
+        bullet = re.match(r"^\s*[-*+]\s+(.*)$", line)
+        if bullet:
+            items: list[str] = []
+            while i < len(lines):
+                match = re.match(r"^\s*[-*+]\s+(.*)$", lines[i])
+                if not match:
+                    break
+                items.append(_inline(match.group(1).strip()))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>")
+            continue
+
+        numbered = re.match(r"^\s*\d+\.\s+(.*)$", line)
+        if numbered:
+            items = []
+            while i < len(lines):
+                match = re.match(r"^\s*\d+\.\s+(.*)$", lines[i])
+                if not match:
+                    break
+                items.append(_inline(match.group(1).strip()))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{item}</li>" for item in items) + "</ol>")
+            continue
+
+        if line.lstrip().startswith(">"):
+            quote_lines = []
+            while i < len(lines) and lines[i].lstrip().startswith(">"):
+                quote_lines.append(re.sub(r"^\s*>\s?", "", lines[i]))
+                i += 1
+            out.append("<blockquote>" + _inline(" ".join(quote_lines)) + "</blockquote>")
+            continue
+
+        paragraph = [line.strip()]
+        i += 1
+        while i < len(lines) and lines[i].strip():
+            nxt = lines[i]
+            if (
+                nxt.lstrip().startswith("```")
+                or re.match(r"^#{1,6}\s+", nxt)
+                or re.match(r"^\s*[-*+]\s+", nxt)
+                or re.match(r"^\s*\d+\.\s+", nxt)
+                or nxt.lstrip().startswith(">")
+                or _is_table_start(lines, i)
+            ):
+                break
+            paragraph.append(nxt.strip())
+            i += 1
+        out.append("<p>" + _inline(" ".join(paragraph)) + "</p>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Shared page parts
+# ---------------------------------------------------------------------------
+
+def total_tested_claims(index: dict[str, Any]) -> int:
+    total = 0
+    for channel in index.get("channels") or []:
+        try:
+            total += int(channel.get("tested_claims") or 0)
+        except (TypeError, ValueError):
+            pass
+    return total
+
+
+def render_banner(index: dict[str, Any]) -> str:
+    computed = index.get("computed_on") or "unknown"
+    total = total_tested_claims(index)
+    return (
+        f'<div class="banner" role="status" data-computed-on="{esc(computed)}" '
+        f'data-tested-claims="{total}">'
+        f"Scorecard computed on <strong>{esc(computed)}</strong> · "
+        f"<strong>{total}</strong> claims tested in total</div>"
+    )
+
+
+def render_page(
+    *,
+    title: str,
+    body: str,
+    index: dict[str, Any],
+    prefix: str = "",
+) -> str:
+    home_href = f"{prefix}index.html"
+    methods_href = f"{prefix}methods.html"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="stylesheet" href="{prefix}style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="{home_href}">Red and black list</a>
+<nav aria-label="Site"><a href="{home_href}">Home</a><a href="{methods_href}">Methods</a></nav>
+</header>
+{render_banner(index)}
+<main>
+{body}
+</main>
+<footer>Generated from the repository scorecards and backtest results. {DISCLAIMER}</footer>
+</body>
+</html>
+"""
+
+
+def channel_filename(channel: dict[str, Any]) -> str:
+    raw = str(channel.get("channel_id") or "").strip()
+    if not raw:
+        raw = str(channel.get("name") or "").strip()
+    if not raw:
+        raise SiteBuildError(f"channel has no channel_id or name: {channel!r}")
+    base = re.sub(r"[^A-Za-z0-9._-]+", "-", raw).strip("-._")
+    if not base:
+        base = "channel-" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+    return f"{base}.html"
+
+
+def render_channel_row(channel: dict[str, Any]) -> str:
+    band = band_of(channel)
+    filename = channel_filename(channel)
+    name = channel.get("name") or channel.get("channel_id") or "Unknown channel"
+    tested = channel.get("tested_claims")
+    try:
+        tested_count = int(tested or 0)
+    except (TypeError, ValueError):
+        tested_count = 0
+    parts = [
+        f'<article class="channel-row" data-channel-id="{esc(channel.get("channel_id"))}" data-band="{band}">',
+        '<div class="channel-head">',
+        f'<h3><a href="channels/{esc(filename)}">{esc(name)}</a></h3>',
+        f'<span class="badge badge-{band}">{esc(band)}</span>',
+        "</div>",
+        f'<p class="band-wording">{esc(BAND_WORDING[band])}</p>',
+        '<dl class="stats">',
+        f'<div><dt>Score</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Tested claims</dt><dd>{esc(tested if tested is not None else "—")}</dd></div>',
+        f'<div><dt>Total trades</dt><dd>{esc(fmt_int(channel.get("total_trades")))}</dd></div>',
+        "</dl>",
+        f'<p class="reason"><strong>Band reason:</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+    ]
+    if tested_count < SMALL_SAMPLE_CLAIMS:
+        parts.append(
+            '<p class="small-sample">Fewer than 5 tested claims: this band rests on '
+            f"{tested_count} tested claim{'s' if tested_count != 1 else ''}.</p>"
+        )
+    parts.append(
+        f'<p><a class="row-link" href="channels/{esc(filename)}">Open channel page →</a></p>'
+    )
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def render_home(index: dict[str, Any], counts: dict[str, int]) -> str:
+    channels = index.get("channels") or []
+    parts = [
+        "<h1>Red and black list</h1>",
+        "<p>Every channel below comes from the generated scorecards. The list is generated, not edited by hand. "
+        "Each row shows the score, the sample size and the reason for its band.</p>",
+        '<p><a href="methods.html">How the scores, costs and bands are calculated</a></p>',
+    ]
+    for band in BAND_ORDER:
+        band_channels = [ch for ch in channels if band_of(ch) == band]
+        heading = band.capitalize()
+        parts.append(f'<section class="band band-{band}" id="band-{band}">')
+        parts.append(f"<h2>{heading} list</h2>")
+        parts.append(f'<p class="band-definition">{esc(BAND_WORDING[band])}</p>')
+        if not band_channels:
+            parts.append('<p class="empty">No channels in this band yet.</p>')
+        for channel in band_channels:
+            parts.append(render_channel_row(channel))
+        parts.append("</section>")
+    parts.append(
+        f'<p class="muted">Published: {counts["channels"]} channels, '
+        f'{counts["tested_claims"]} tested claims, {counts["total_trades"]} total trades, '
+        f'{counts["rule_cards"]} rule cards.</p>'
+    )
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Channel pages
+# ---------------------------------------------------------------------------
+
+def _card_link(claim_id: str, cards: dict[str, str], prefix: str = "../") -> str:
+    if claim_id in cards:
+        return f'<a href="{prefix}strategies/{esc(claim_id)}.html">Rule card</a>'
+    return '<span class="muted">No rule card</span>'
+
+
+def claim_result_text(claim: dict[str, Any]) -> str:
+    excluded = claim.get("excluded_reason")
+    if claim.get("counted") is False or excluded:
+        reason = excluded or "excluded"
+        if reason == "duplicate":
+            duplicate_of = claim.get("duplicate_of")
+            suffix = f" of {duplicate_of}" if duplicate_of else ""
+            return f"Failed / excluded: duplicate{suffix}"
+        if reason == "fewer_than_20_trades":
+            return "Failed / excluded: fewer than 20 trades"
+        if reason == "missing_spec":
+            return "Failed / excluded: missing spec"
+        return f"Failed / excluded: {reason}"
+    if claim.get("winning") is False:
+        return "Counted; failed (total return is not above 0)"
+    return "Counted; winning rule"
+
+
+def render_channel_page(
+    channel: dict[str, Any],
+    index: dict[str, Any],
+    summary_by_id: dict[str, Any],
+    specs: dict[str, Any],
+    cards: dict[str, str],
+) -> str:
+    band = band_of(channel)
+    name = channel.get("name") or channel.get("channel_id") or "Unknown channel"
+    tested = channel.get("tested_claims")
+    try:
+        tested_count = int(tested or 0)
+    except (TypeError, ValueError):
+        tested_count = 0
+    claims = channel.get("claims") or []
+    parts = [
+        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        f"<h1>{esc(name)}</h1>",
+        f'<p><span class="badge badge-{band}">{esc(band)}</span></p>',
+        f'<p class="band-wording">{esc(BAND_WORDING[band])}</p>',
+        '<dl class="stats">',
+        f'<div><dt>Score</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Tested claims</dt><dd>{esc(tested if tested is not None else "—")}</dd></div>',
+        f'<div><dt>Total trades</dt><dd>{esc(fmt_int(channel.get("total_trades")))}</dd></div>',
+        f'<div><dt>Winning claims</dt><dd>{esc(fmt_int(channel.get("winning_claims")))}</dd></div>',
+        "</dl>",
+        f'<p class="reason"><strong>Band reason:</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+    ]
+    if tested_count < SMALL_SAMPLE_CLAIMS:
+        parts.append(
+            '<p class="small-sample">Fewer than 5 tested claims: this band rests on '
+            f"{tested_count} tested claim{'s' if tested_count != 1 else ''}.</p>"
+        )
+
+    parts.append('<h2>Tested rules</h2>')
+    if not claims:
+        parts.append('<p class="empty">No tested rules yet.</p>')
+    else:
+        parts.append('<div class="table-wrap"><table>')
+        parts.append(
+            "<thead><tr>"
+            "<th>Rule</th><th>Asset</th><th>Timeframe</th><th class=\"num\">Trades</th>"
+            "<th class=\"num\">Win rate</th><th class=\"num\">Profit factor</th>"
+            "<th class=\"num\">Return</th><th class=\"num\">Max drawdown</th>"
+            "<th class=\"num\">Random percentile</th><th>Rule source</th>"
+            "<th>Result / why it failed</th><th>Rule card</th>"
+            "</tr></thead><tbody>"
+        )
+        for claim in claims:
+            claim_id = str(claim.get("claim_id") or "")
+            summary_row = summary_by_id.get(claim_id, {})
+            spec = specs.get(claim_id, {})
+            title = pick(claim.get("title"), summary_row.get("title"), spec.get("title"), claim_id)
+            asset = pick(claim.get("asset"), summary_row.get("asset"), spec.get("asset"), "—")
+            timeframe = pick(claim.get("timeframe"), summary_row.get("timeframe"), spec.get("timeframe"), "—")
+            trades = pick(claim.get("trades"), summary_row.get("trades"))
+            win_rate = pick(summary_row.get("win_rate"), claim.get("win_rate"))
+            profit_factor = pick(claim.get("profit_factor"), summary_row.get("profit_factor"))
+            total_return = pick(claim.get("total_return"), summary_row.get("total_return"))
+            max_drawdown = pick(claim.get("max_drawdown"), summary_row.get("max_drawdown"))
+            percentile = pick(
+                claim.get("random_control_percentile"),
+                summary_row.get("random_control_percentile"),
+            )
+            rule_source = pick(
+                claim.get("rule_source"),
+                summary_row.get("rule_source"),
+                spec.get("rule_source"),
+                "—",
+            )
+            parts.append("<tr>")
+            parts.append(f'<td>{esc(title)}<br><span class="muted">{esc(claim_id)}</span></td>')
+            parts.append(f"<td>{esc(asset)}</td>")
+            parts.append(f"<td>{esc(timeframe)}</td>")
+            parts.append(f'<td class="num">{esc(fmt_int(trades))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_win_rate(win_rate))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_pf(profit_factor))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_pct(total_return))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_pct(max_drawdown))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_percentile(percentile))}</td>')
+            parts.append(f"<td>{esc(rule_source)}</td>")
+            parts.append(f"<td>{esc(claim_result_text(claim))}</td>")
+            parts.append(f"<td>{_card_link(claim_id, cards)}</td>")
+            parts.append("</tr>")
+        parts.append("</tbody></table></div>")
+
+    no_signal_ids = channel.get("no_signal_claims") or []
+    if no_signal_ids:
+        parts.append("<h2>No-signal rules (not scored)</h2>")
+        parts.append('<p class="muted">These specs were run but produced no valid trade signal, so they are not in the score.</p>')
+        parts.append('<div class="table-wrap"><table>')
+        parts.append(
+            "<thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th>"
+            "<th class=\"num\">Signals</th><th class=\"num\">Rejected signals</th>"
+            "<th>Rule source</th><th>Why there is no signal</th><th>Rule card</th></tr></thead><tbody>"
+        )
+        for claim_id in no_signal_ids:
+            claim_id = str(claim_id)
+            row = summary_by_id.get(claim_id, {})
+            spec = specs.get(claim_id, {})
+            title = pick(row.get("title"), spec.get("title"), claim_id)
+            asset = pick(row.get("asset"), spec.get("asset"), "—")
+            timeframe = pick(row.get("timeframe"), spec.get("timeframe"), "—")
+            signals = pick(row.get("signal_count"), spec.get("signal_count"))
+            rejected = pick(row.get("signals_rejected"), spec.get("signals_rejected"))
+            rule_source = pick(row.get("rule_source"), spec.get("rule_source"), "—")
+            try:
+                signal_count = int(signals) if signals is not None else None
+                rejected_count = int(rejected) if rejected is not None else None
+            except (TypeError, ValueError):
+                signal_count = rejected_count = None
+            if signal_count == 0:
+                why = "No entry signal was generated after applying the rule filters."
+            elif rejected_count and signal_count and rejected_count >= signal_count:
+                why = (
+                    f"{signal_count} signal{'s' if signal_count != 1 else ''} generated, "
+                    f"but {rejected_count} rejected before a valid trade."
+                )
+            elif signal_count is not None:
+                why = f"{signal_count} signal{'s' if signal_count != 1 else ''} generated, but no valid trade was opened."
+            else:
+                why = "No valid trade signal."
+            parts.append(
+                "<tr>"
+                f"<td>{esc(title)}<br><span class=\"muted\">{esc(claim_id)}</span></td>"
+                f"<td>{esc(asset)}</td><td>{esc(timeframe)}</td>"
+                f'<td class="num">{esc(fmt_int(signals))}</td>'
+                f'<td class="num">{esc(fmt_int(rejected))}</td>'
+                f"<td>{esc(rule_source)}</td><td>{esc(why)}</td>"
+                f"<td>{_card_link(claim_id, cards)}</td>"
+                "</tr>"
+            )
+        parts.append("</tbody></table></div>")
+
+    blocked_ids = channel.get("blocked_claims") or []
+    if blocked_ids:
+        parts.append("<h2>Blocked rules (not tested)</h2>")
+        parts.append('<p class="muted">These rules are blocked, so they are not tested and not scored.</p>')
+        parts.append('<div class="table-wrap"><table>')
+        parts.append(
+            "<thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Rule source</th>"
+            "<th>Blocker</th><th>Why it is blocked</th><th>Needed data</th><th>Rule card</th></tr></thead><tbody>"
+        )
+        for claim_id in blocked_ids:
+            claim_id = str(claim_id)
+            row = summary_by_id.get(claim_id, {})
+            spec = specs.get(claim_id, {})
+            title = pick(row.get("title"), spec.get("title"), claim_id)
+            asset = pick(row.get("asset"), spec.get("asset"), "—")
+            timeframe = pick(row.get("timeframe"), spec.get("timeframe"), "—")
+            rule_source = pick(row.get("rule_source"), spec.get("rule_source"), "—")
+            blocker = pick(row.get("blocker"), spec.get("blocker"), "—")
+            blocked_reason = pick(row.get("blocked_reason"), spec.get("blocked_reason"), "—")
+            needed = pick(row.get("needed_data"), spec.get("needed_data"))
+            if isinstance(needed, (list, tuple)):
+                needed_text = "; ".join(str(item) for item in needed)
+            elif needed is None:
+                needed_text = "—"
+            else:
+                needed_text = str(needed)
+            parts.append(
+                "<tr>"
+                f"<td>{esc(title)}<br><span class=\"muted\">{esc(claim_id)}</span></td>"
+                f"<td>{esc(asset)}</td><td>{esc(timeframe)}</td>"
+                f"<td>{esc(rule_source)}</td><td>{esc(blocker)}</td>"
+                f"<td>{esc(blocked_reason)}</td><td>{esc(needed_text)}</td>"
+                f"<td>{_card_link(claim_id, cards)}</td>"
+                "</tr>"
+            )
+        parts.append("</tbody></table></div>")
+
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Methods page
+# ---------------------------------------------------------------------------
+
+def render_methods(index: dict[str, Any], scoring_md: str) -> str:
+    thresholds = index.get("thresholds") or {}
+    red = thresholds.get("red_score", 65.0)
+    black = thresholds.get("black_score", 40.0)
+    min_claims = index.get("min_claims", 3)
+    min_trades = index.get("min_trades", 100)
+    min_winning = thresholds.get("min_winning_claims_red", 2)
+    dup = thresholds.get("duplicate_penalty", 5.0)
+    dup_cap = thresholds.get("max_duplicate_penalty", 20.0)
+    attempts = index.get("multiple_testing_attempts", "N")
+    parts = [
+        '<p class="back"><a href="index.html">← Back to the red and black list</a></p>',
+        "<h1>Methods</h1>",
+        '<p>This page is rendered from <code>docs/scoring.md</code>. The scorecard numbers are generated; '
+        "nothing on this site is a hand-picked list.</p>",
+        '<section class="methods-summary">',
+        "<h2>Rules at a glance</h2>",
+        "<ul>",
+        f"<li><strong>Black threshold:</strong> score below {esc(black)}.</li>",
+        f"<li><strong>Red threshold:</strong> score at least {esc(red)} with at least {esc(min_winning)} counted winning claims (one winning claim never makes a channel red).</li>",
+        f"<li><strong>Gray default:</strong> fewer than {esc(min_claims)} tested claims or fewer than {esc(min_trades)} total trades stays gray; a score between the thresholds or fewer than {esc(min_winning)} winning claims is also gray.</li>",
+        f"<li><strong>Duplicate penalty:</strong> {esc(dup)} points per extra repeat of the same rule from the same video, capped at {esc(dup_cap)} points per channel.</li>",
+        f"<li><strong>Multiple-testing correction:</strong> N = {esc(attempts)} backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>",
+        "<li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>",
+        f"<li><strong>Disclaimer:</strong> {esc(DISCLAIMER)}</li>",
+        "</ul>",
+        "</section>",
+        render_markdown(scoring_md),
+    ]
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Build and verification
+# ---------------------------------------------------------------------------
+
+def write_channel_page(path: Path, page_html: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(page_html, encoding="utf-8")
+
+
+def verify_channel_pages(index: dict[str, Any], site_dir: Path) -> None:
+    """Fail loudly when any scorecard channel has no generated page."""
+    missing: list[str] = []
+    for channel in index.get("channels") or []:
+        name = channel.get("name") or "Unknown channel"
+        channel_id = channel.get("channel_id") or "no channel id"
+        try:
+            filename = channel_filename(channel)
+        except SiteBuildError as exc:
+            missing.append(f"{name} ({channel_id}): {exc}")
+            continue
+        page_path = Path(site_dir) / "channels" / filename
+        if not page_path.is_file() or page_path.stat().st_size == 0:
+            missing.append(f"{name} ({channel_id}) -> channels/{filename}")
+    if missing:
+        raise SiteBuildError("missing channel page for: " + "; ".join(missing))
+
+
+def build_site(root: str | Path | None = None, output_dir: str | Path | None = None) -> dict[str, int]:
+    root_path = Path(root).resolve() if root is not None else Path(__file__).resolve().parents[2]
+    out_dir = Path(output_dir).resolve() if output_dir is not None else root_path / "site"
+    index, summary, specs, cards, docs = load_inputs(root_path)
+    summary_by_id = {
+        str(row.get("claim_id")): row
+        for row in (summary.get("specs") or [])
+        if isinstance(row, dict) and row.get("claim_id")
+    }
+    channels = index.get("channels") or []
+
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    (out_dir / "channels").mkdir(parents=True, exist_ok=True)
+    (out_dir / "strategies").mkdir(parents=True, exist_ok=True)
+
+    style_source = Path(__file__).with_name("style.css")
+    if not style_source.is_file():
+        raise SiteBuildError(f"missing site stylesheet: {style_source}")
+    shutil.copyfile(style_source, out_dir / "style.css")
+    (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+    pages = 0
+    counts = {
+        "channels": len(channels),
+        "tested_claims": total_tested_claims(index),
+        "total_trades": sum(int(ch.get("total_trades") or 0) for ch in channels),
+        "tested_rule_rows": sum(len(ch.get("claims") or []) for ch in channels),
+        "rule_cards": len(cards),
+        "pages": 0,
+    }
+
+    home_html = render_page(
+        title="Red and black list",
+        body=render_home(index, counts),
+        index=index,
+    )
+    (out_dir / "index.html").write_text(home_html, encoding="utf-8")
+    pages += 1
+
+    methods_html = render_page(
+        title="Methods — Red and black list",
+        body=render_methods(index, docs["scoring_md"]),
+        index=index,
+    )
+    (out_dir / "methods.html").write_text(methods_html, encoding="utf-8")
+    pages += 1
+
+    for channel in channels:
+        filename = channel_filename(channel)
+        page_path = out_dir / "channels" / filename
+        page_html = render_page(
+            title=f"{channel.get('name') or channel.get('channel_id') or 'Channel'} — Red and black list",
+            body=render_channel_page(channel, index, summary_by_id, specs, cards),
+            index=index,
+            prefix="../",
+        )
+        write_channel_page(page_path, page_html)
+        pages += 1
+
+    for stem in sorted(cards):
+        card_html = render_markdown(cards[stem])
+        page_html = render_page(
+            title=f"Rule card {stem} — Red and black list",
+            body=(
+                '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>\n'
+                f"{card_html}"
+            ),
+            index=index,
+            prefix="../",
+        )
+        (out_dir / "strategies" / f"{stem}.html").write_text(page_html, encoding="utf-8")
+        pages += 1
+
+    counts["pages"] = pages
+    verify_channel_pages(index, out_dir)
+    return counts

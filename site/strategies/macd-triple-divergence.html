@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule card macd-triple-divergence — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="11">Scorecard computed on <strong>2026-12-29</strong> · <strong>11</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Rule card: MACD triple divergence</h1>
+<p>Source claim: video <code>946sFU0XHCc</code> by 投机实验室 (published 2026-12-09), "MACD triple divergence". The creator tests BTC from 2022-07 onward and reports: only daily and 4h stay profitable after fees; 15m and 1h lose; on 4h over 4+ years there were exactly 4 triple divergences and all 4 were winners; on 15m the idea loses about 3x the capital after fees.</p>
+<p>This card is the exact rule set implemented in <code>src/backtest/macd_triple_divergence.py</code>. The creator does not publish code or numeric thresholds, so every ambiguity is resolved below and the main alternatives are tested as robustness variants. Results: <a href="macd-triple-divergence-results.md">macd-triple-divergence-results.md</a>.</p>
+<h2>1. Data and bars</h2>
+<ul><li>Input: the repo's Binance BTCUSDT 5m file <code>data/intraday/interval=5m/symbol=BTC-USD/part.parquet</code></li></ul>
+<p>(983,477 rows, 2017-08-17 04:00 UTC .. 2026-12-28 23:15 UTC). No market data is downloaded.</p>
+<ul><li>Resampling is done in code, aligned to midnight UTC with left-labelled, left-closed buckets:</li><li>4h: 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC.</li><li>15m: 00:00, 00:15, 00:30, 00:45, ... UTC.</li><li>Aggregation: open = first 5m open in the bucket, high = max 5m high, low = min 5m low,</li></ul>
+<p>close = last 5m close, volume = sum of 5m volume.</p>
+<ul><li>Only buckets with at least one 5m bar become bars. Missing bars are never fabricated or forward-filled.</li></ul>
+<p>Partial buckets caused by exchange gaps or the data boundary are kept and counted (4h: 52 of 20,509 bars; 15m: 15 of 327,833 bars). Example: the final 4h bucket 2026-12-28 20:00 UTC holds 40 of 48 5m bars because the file ends 23:15 UTC.</p>
+<ul><li>No duplicate timestamps; input sorted ascending by UTC timestamp.</li></ul>
+<h3>Test windows</h3>
+<ul><li><code>2017-08</code>: starts 2017-08-17 00:00 UTC (the first resampled bar is 2017-08-17 04:00 UTC).</li><li><code>2022-07</code>: starts 2022-07-01 00:00 UTC (the creator's window).</li><li>Both end with the last available bar; the nominal window end is the end of that bar (4h: 2026-12-29 00:00 UTC;</li></ul>
+<p>15m: 2026-12-28 23:30 UTC).</p>
+<ul><li>Indicators and divergence state are computed on the full 2017-08..2026-12 history, so a 2022-07 run has a</li></ul>
+<p>warm indicator. Only entries with entry-bar timestamp &gt;= window start are traded in a run. A position open at the last bar is closed at that bar's close with costs.</p>
+<h2>2. Indicator</h2>
+<ul><li>MACD(12, 26, 9) on bar closes.</li><li>EMA seeding follows the TA-Lib convention: an EMA is seeded with the simple average of its first <code>period</code></li></ul>
+<p>inputs (<code>adjust=False</code> recurrence afterwards). The 9-period signal EMA is seeded with the SMA of the first 9 MACD-line values.</p>
+<ul><li>MACD line = EMA(close, 12) - EMA(close, 26); signal line = EMA(MACD line, 9);</li></ul>
+<p>histogram = MACD line - signal line.</p>
+<ul><li>Bars 0..32 (first 33 bars) have no histogram value: EMA(26) is first valid at index 25 and the seeded</li></ul>
+<p>signal EMA at index 33. They cannot form troughs, signals, or trades.</p>
+<h2>3. Histogram trough and peak</h2>
+<p>All rules are symmetric: long setups use troughs below zero, short setups use peaks above zero.</p>
+<ul><li><strong>Long trough at bar k</strong> (all three conditions):</li></ul>
+<ol><li><code>hist[k] &lt; 0</code> (strictly below the zero axis);</li><li><code>hist[k] &lt;= hist[k-1]</code> (it is the last bar of an equal-value plateau if a plateau exists);</li><li><code>hist[k+1] &gt; hist[k]</code> (the next bar turns up; bar k+1 is the first shortening bar).</li></ol>
+<p>A trough is therefore known at the close of bar k+1, never earlier.</p>
+<ul><li><strong>Short peak at bar k</strong>: <code>hist[k] &gt; 0</code>, <code>hist[k] &gt;= hist[k-1]</code>, <code>hist[k+1] &lt; hist[k]</code>.</li><li>Tie rule: if several consecutive bars share the minimum value of a plateau, the last bar of the plateau</li></ul>
+<p>is the trough (condition 2 allows equality on the left, condition 3 requires a strict turn on the right). With the <code>strict_pivot</code> sensitivity variant, conditions 2 becomes strict <code>&lt;</code> (or <code>&gt;</code> for peaks), so a flat bottom produces no trough.</p>
+<ul><li>A histogram value equal to the previous bar is a flat bar, not a shortening bar. The bar after the trough</li></ul>
+<p>must strictly move toward zero to count as shortening.</p>
+<h2>4. Price low / high of a trough</h2>
+<p>For each trough the detector stores one price extreme:</p>
+<ul><li>First trough in a chain: <code>low[k]</code> for a long trough, <code>high[k]</code> for a short peak.</li><li>Later trough in a chain: the swing low <code>min(low[anchor_bar+1 .. k])</code> for a long trough</li></ul>
+<p>(swing high <code>max(high[anchor_bar+1 .. k])</code> for a short peak), where <code>anchor_bar</code> is the bar of the previous trough in the chain. This includes price lows on any ignored trough bars between the two anchors. For the first chained comparison the anchor is the first trough, so the window starts at its bar + 1.</p>
+<ul><li>The confirmation bar is not part of this price window: the divergence compares price lows made up to and</li></ul>
+<p>including the trough bar.</p>
+<ul><li>Sensitivity variant <code>price_low_mode=trough_bar</code>: use only <code>low[k]</code> / <code>high[k]</code> of the trough bar itself.</li></ul>
+<h2>5. Divergence chain</h2>
+<p>A chain is a sequence of troughs with successively clearly lower price lows and clearly shallower histogram troughs. Both conditions must hold for a new trough to extend the chain:</p>
+<ul><li><strong>Clearly lower price low</strong> (long): <code>price_cur &lt;= price_prev * (1 - 0.001)</code> (at least 0.1% below the</li></ul>
+<p>previous trough's price low). Short mirror: <code>price_cur &gt;= price_prev * (1 + 0.001)</code>.</p>
+<ul><li><strong>Clearly shallower histogram</strong> (long): <code>abs(hist_cur) &lt;= 0.90 * abs(hist_prev)</code> (trough depth at least 10%</li></ul>
+<p>smaller than the previous trough; both are below zero). Short mirror: <code>hist_cur &lt;= 0.90 * hist_prev</code> (both peaks above zero).</p>
+<ul><li><strong>Zero-axis reset</strong>: for long setups the chain is cleared whenever any bar's histogram is <code>&gt;= 0</code>; for short</li></ul>
+<p>setups whenever any bar's histogram is <code>&lt;= 0</code>. This is checked between troughs and after processing a trough at bar t (a zero close on the trough-identifying bar clears the chain for later troughs but does not cancel the pending confirmation of the trough just found). Bars equal to zero count as a crossing.</p>
+<ul><li><strong>Chain policy (primary = <code>ignore_higher_low</code>)</strong> when a new trough arrives:</li></ul>
+<ol><li>It is clearly shallower <strong>and</strong> the price low is clearly lower: extend the chain (<code>chain_len += 1</code>),</li></ol>
+<p>anchor = this trough. The chain length is the number of linked troughs (1 or more).</p>
+<ol><li>It is clearly shallower <strong>but</strong> the price low is not clearly lower: ignore this trough. The anchor</li></ol>
+<p>and <code>chain_len</code> stay unchanged; no signal is created. Such a trough is not part of the lower-low sequence (for example the small 2025-02-27 16:00 UTC histogram trough in the video's own February 2025 example, which was higher in price than the previous trough).</p>
+<ol><li>Otherwise (histogram not clearly shallower: similar or deeper, regardless of price): the momentum did</li></ol>
+<p>not clearly weaken, so reset the chain to <code>chain_len = 1</code> with this trough as the new anchor.</p>
+<ul><li><strong>Sensitivity variant <code>chain_policy=reset</code></strong>: every non-qualifying trough resets the chain to 1 (case 2 is</li></ul>
+<p>not ignored).</p>
+<ul><li><strong>Signal kind</strong>: <code>chain_len == 2</code> gives a <strong>double</strong> divergence; <code>chain_len &gt;= 3</code> gives a <strong>triple</strong></li></ul>
+<p>divergence. In the primary rule every further qualifying trough in a chain of length 4, 5, ... also emits a triple signal (<code>triple_each = true</code>); sensitivity variant <code>triple_each=false</code> emits only at chain_len == 3.</p>
+<h2>6. Confirmation bar</h2>
+<ul><li>The first bar where the histogram shortens (strictly rises toward zero for a long trough, strictly falls</li></ul>
+<p>toward zero for a short peak) is <strong>not</strong> a signal. This is bar k+1, the bar that revealed the trough.</p>
+<ul><li>The <strong>confirmation bar</strong> is the second consecutive bar that shortens: bar k+2, whose histogram strictly</li></ul>
+<p>rises again (<code>hist[k+2] &gt; hist[k+1]</code>) for a long setup (strictly falls for a short setup). The signal is known at the close of this bar.</p>
+<ul><li>If bar k+1 or k+2 (or any later bar in a longer confirmation run) is flat or moves back toward the trough,</li></ul>
+<p>the pending confirmation is cancelled. No signal is emitted for that trough. The trough still stays in the chain as its anchor, so a later trough is compared to it.</p>
+<ul><li><code>confirmation_bars</code> is general: N consecutive strict shortenings after the trough, so the confirmation bar</li></ul>
+<p>is k+N. Primary N = 2. Sensitivity: N = 1 (the first shortening bar confirms) and N = 3.</p>
+<ul><li>Four consecutive bars all extending the same shortening run: after the signal is confirmed at k+N the</li></ul>
+<p>pending state is cleared; no second signal is created from the same trough.</p>
+<h2>7. Entry timing and look-ahead avoidance</h2>
+<ul><li>A confirmed signal enters at the <strong>open of the bar after the confirmation bar</strong> (bar k+3 for N = 2):</li></ul>
+<p>buy for a long, sell for a short.</p>
+<ul><li>Signals are evaluated in signal-bar order. A confirmed signal whose confirmation bar is the last bar has no</li></ul>
+<p>next bar; it is counted separately as <code>signals_no_next_bar</code> and is not in <code>signals_total</code>.</p>
+<ul><li>A run's <code>signals_total</code> counts confirmed signals with an entry bar inside the window (entry-bar timestamp</li></ul>
+<blockquote>= window start and a next bar exists), including signals later skipped (position open, invalid stop, no</blockquote>
+<p>equity). Double and triple counts partition <code>signals_total</code>.</p>
+<ul><li>Look-ahead avoidance:</li><li>Histogram at bar t uses only closes up to bar t.</li><li>A trough at k is detected only at the close of bar k+1 using bars k-1, k, k+1.</li><li>Divergence comparison uses the trough price low up to bar k and the anchor trough only.</li><li>Confirmation uses only bars up to the confirmation bar's close.</li><li>Entry happens at the next bar's open, never at the confirmation bar's close.</li><li>Exit decisions on a bar use that bar's open/high/low plus stop/target levels known before the bar. A</li></ul>
+<p>trailing stop updated at a bar's close only becomes active on the next bar.</p>
+<ul><li>End-of-data exit uses the last bar's close.</li><li>No future bar appears in any decision.</li></ul>
+<h2>8. Ties and special cases</h2>
+<ul><li><strong>Histogram plateau</strong>: the last bar of an equal-value plateau is the pivot (if the next bar turns); earlier</li></ul>
+<p>plateau bars are not. Under <code>strict_pivot=true</code>, plateau pivots do not exist.</p>
+<ul><li><strong>Flat shortening bar</strong>: equality is not shortening; it breaks a confirmation sequence and cancels the</li></ul>
+<p>pending signal.</p>
+<ul><li><strong>Equal trough depth or equal peak height</strong>: fails "clearly shallower" whenever the threshold is &gt; 0;</li></ul>
+<p>with <code>depth_eps = 0</code> in sensitivity, equality still satisfies <code>abs(cur) &lt;= abs(prev)</code> unless deeper.</p>
+<ul><li><strong>Equal price low/high or a move smaller than 0.1%</strong>: fails "clearly lower/higher".</li><li><strong>Confirmation bar makes a new price low (long) / new high (short)</strong>: the signal stands. The trough's</li></ul>
+<p>price low was fixed at bar k (or the swing up to k), and the stop is the confirmation bar's low/high, so a new extreme on the confirmation bar only makes the stop wider (larger R). It does not cancel or extend the chain.</p>
+<ul><li><strong>A candle that both confirms and makes a new trough</strong>: for the histogram this cannot happen, because the</li></ul>
+<p>second shortening bar strictly rises for a long trough (strictly falls for a short peak) and so cannot be a new histogram trough. For price it is the previous case: the signal stands and the stop uses the confirmation bar's extreme.</p>
+<ul><li><strong>Pending confirmation fails</strong>: no signal; the trough remains the chain anchor.</li><li><strong>Zero-axis crossing on the confirmation bar</strong>: the signal is still confirmed and traded; the chain is</li></ul>
+<p>cleared after that bar for future troughs.</p>
+<ul><li><strong>Trough-identifying bar closes at/above zero (long)</strong>: the chain is cleared for future troughs, but the</li></ul>
+<p>pending confirmation of the just-found trough remains valid.</p>
+<ul><li><strong>One position at a time</strong>: a signal is skipped as <code>skipped_position_open</code> if the previous trade's exit</li></ul>
+<p>bar index is &gt;= this signal's entry bar index (a position still open at the entry bar's open blocks a new entry; a trade that exited on the previous bar frees the next bar's open).</p>
+<ul><li><strong>Invalid stop</strong>: if the entry bar opens at or through the stop (long: <code>entry_ref &lt;= stop_ref</code>; short:</li></ul>
+<p><code>entry_ref &gt;= stop_ref</code>), or ATR is unavailable for an ATR-stop variant, the signal is skipped as <code>skipped_invalid_stop</code> and no trade is opened.</p>
+<h2>9. Trade simulation</h2>
+<ul><li><code>entry_ref</code> = open of the entry bar. <code>stop_ref</code> = low of the confirmation bar for longs, high of the</li></ul>
+<p>confirmation bar for shorts (the primary "indicator's own line"). <code>R = abs(entry_ref - stop_ref)</code>.</p>
+<ul><li>Target (primary): <code>target_ref = entry_ref + 1.1 * R</code> for longs, <code>entry_ref - 1.1 * R</code> for shorts. Full exit</li></ul>
+<p>at target or stop; no partial exits; no time stop.</p>
+<ul><li><strong>Fills and costs</strong> (costs on): taker fee 0.05% of notional per side, charged on entry notional and exit</li></ul>
+<p>notional; slippage 1 tick = $0.01 per fill, always adverse: long entry <code>entry_ref + 0.01</code>, long exit <code>exit_raw - 0.01</code>; short entry <code>entry_ref - 0.01</code>, short exit <code>exit_raw + 0.01</code>. "No costs" (costs off) means fee 0 and slippage 0.</p>
+<ul><li><strong>Intrabar path</strong> (OHLC only, so path is assumed conservatively):</li><li>Gap at bar open: if the open is beyond the stop (long <code>open &lt;= stop_active</code>), exit at that open (worse</li></ul>
+<p>than the stop) with adverse slippage; if the open is beyond the target (long <code>open &gt;= target</code>), exit at that open (better than the target) with adverse slippage.</p>
+<ul><li>If both the stop and the target lie inside the same bar after the open, assume the stop is hit first</li></ul>
+<p>(worst case). Otherwise exit at whichever is hit (stop price or target price, then adverse slippage).</p>
+<ul><li>The entry bar itself is checked with its high/low after entering at its open; an entry-bar stop or target</li></ul>
+<p>hit is allowed.</p>
+<ul><li>If neither is hit by the last bar, close at the last bar's close with adverse slippage and fee</li></ul>
+<p>(<code>end_of_data</code>).</p>
+<ul><li><strong>ATR stop variant</strong> (robustness only): ATR(14) = simple average of True Range over the last 14 bars</li></ul>
+<p>(<code>TR = max(high-low, |high-prev_close|, |low-prev_close|)</code>; first bar TR = high-low). Stop becomes <code>low[confirmation] - m * ATR[confirmation]</code> for longs and <code>high[confirmation] + m * ATR[confirmation]</code> for shorts, with m = 0 (primary), 1.0, or 1.5. <code>entry_ref</code> and target formula are unchanged (R is measured to the widened stop).</p>
+<ul><li><strong>Trailing stop variant</strong> (robustness only): no target. Initial active stop = <code>stop_ref</code> (m = 0).</li></ul>
+<p>At the close of each held bar j (including the entry bar), for a long the stop for the next bar becomes <code>max(stop_active, high[j] - 1.0 * R_initial)</code>; for a short <code>min(stop_active, low[j] + 1.0 * R_initial)</code>. The ratchet is active from bar j+1, so the current bar's high/low never sets and triggers the same bar's trail. Exit only by stop or end of data.</p>
+<h2>10. Position sizing and risk</h2>
+<ul><li>Initial equity = 1.0 account unit. PnL and equity are reported in those units; percentages are percent</li></ul>
+<p>of account.</p>
+<ul><li><strong>Fixed notional</strong>: every trade uses notional = 100% of initial equity (size = initial_equity / entry</li></ul>
+<p>fill), 1x, no compounding of size. PnL is summed linearly across trades, so equity can go below zero in accounting (no bankruptcy stop) and drawdown can exceed 100%; no leverage is used in any trade.</p>
+<ul><li><strong>1% risk</strong>: at entry, <code>risk_amount = 1% * current_equity</code>; <code>size = risk_amount / abs(entry_fill - stop_ref)</code>,</li></ul>
+<p>capped at <code>1.0 * current_equity / entry_fill</code> (notional &lt;= 1x equity, no leverage). Equity compounds. Planned risk excludes fees and exit slippage, so a stop-out costs slightly more than 1% of equity. When the stop distance is below 1% of price, the 1x cap binds and realised risk is below 1%. If equity &lt;= 0, later signals are skipped (<code>skipped_no_equity</code>).</p>
+<ul><li>One position at a time; no pyramiding; no hedging; long and short both allowed (mirror rules).</li></ul>
+<h2>11. Reported metrics</h2>
+<ul><li>Signals: confirmed double/triple counts; long and short counts; skipped signals by reason</li></ul>
+<p>(<code>position_open</code>, <code>invalid_stop</code>, <code>no_equity</code>); <code>signals_no_next_bar</code>.</p>
+<ul><li>Trades: executed entries; win rate = trades with net PnL &gt; 0 / trades; breakeven trades are PnL == 0;</li></ul>
+<p>profit factor = sum(winning PnL) / abs(sum(losing PnL)) (<code>inf</code> if there are winners and no losers; <code>n/a</code> if no trades).</p>
+<ul><li>Total return = final equity / initial equity - 1. Annualised = CAGR using a 365.25-day year from the</li></ul>
+<p>first window bar's open timestamp to the window end (last bar timestamp + bar length); <code>n/a</code> if final equity &lt;= 0.</p>
+<ul><li>Max drawdown = largest peak-to-trough decline of the bar-close mark-to-market equity curve, including the</li></ul>
+<p>initial equity point before the first bar. Mark-to-market uses bar closes without exit fees while a trade is open; realized PnL (with fees) is booked at the exit bar.</p>
+<ul><li>Average win / loss: mean net PnL of winning / losing trades as % of account (for fixed notional: percent</li></ul>
+<p>of initial equity) and in R (median R is reported in the JSON because one near-zero-stop trade is an extreme mean-R outlier). R = net PnL / planned risk at entry (<code>size * abs(entry_fill - stop_ref)</code>), so a 1.1R gross target is slightly below 1.1R net of costs.</p>
+<ul><li>Exposure = number of bars with an open position (entry bar through exit bar inclusive) / number of bars</li></ul>
+<p>in the window.</p>
+<ul><li>Triple list: every triple signal in the window is listed with entry date, entry price, stop, exit date,</li></ul>
+<p>exit price, net PnL, R, and win/loss; skipped triple signals are listed with their skip reason.</p>
+<h2>12. Robustness variants</h2>
+<ul><li>Stop width: confirmation bar low/high only (primary) vs 1.0x and 1.5x ATR(14) beyond it.</li><li>Target: 1.1R (primary) vs 2R vs trailing 1.0R (no fixed target).</li><li>Start shift: primary starts, +6 months (2018-02-17, 2023-01-01) and -6 months (2022-01-01, data exists).</li><li>Rule-detail sensitivity (4h, 2022-07 onward, costs on): chain policy, price margin, depth threshold,</li></ul>
+<p>zero-crossing reset, confirmation length (1/2/3), swing low vs trough-bar low, plateau pivot rule, triple-each vs only-third, and a two-way grid of chain policy x depth threshold.</p>
+<ul><li>All robustness runs use costs on; both 1%-risk and fixed-notional metrics are in the JSON.</li></ul>
+<h2>13. Limits / not tested</h2>
+<ul><li>The creator's exact MACD settings, data venue and hand-drawn divergence rules are unknown; this is a</li></ul>
+<p>faithful implementation of the rules stated in the transcript with the thresholds above.</p>
+<ul><li>Daily and 1h timeframes were not tested (the task requests 4h and 15m).</li><li>The creator's discretionary ATR stop scale (1/2/3 ATR depending on confirmation-bar range) is not a rule</li></ul>
+<p>here; only fixed 1.0x and 1.5x ATR stops are tested in robustness.</p>
+<ul><li>Binance spot 1x with taker fees; no funding, borrow costs, futures basis, partial fills, or market impact</li></ul>
+<p>beyond 1 tick per fill.</p>
+<ul><li>OHLC bars do not reveal intrabar order; the stop-first rule is conservative when stop and target share a</li></ul>
+<p>bar.</p>
+<ul><li>Not financial advice.</li></ul>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

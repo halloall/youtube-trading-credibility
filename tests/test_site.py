@@ -1,0 +1,505 @@
+"""Offline tests for the Phase 6 generated public site."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from scripts.site.build_site import (
+    BAND_WORDING,
+    DISCLAIMER,
+    SiteBuildError,
+    build_site,
+    main as build_main,
+)
+
+
+def _claim(
+    claim_id: str,
+    title: str,
+    *,
+    asset: str = "BTC-USD",
+    timeframe: str = "1d",
+    rule_source: str = "mixed",
+    trades: int = 100,
+    profit_factor: float | None = 1.5,
+    total_return: float = 0.1,
+    max_drawdown: float = 0.05,
+    percentile: float | None = 0.9,
+    winning: bool = True,
+    counted: bool = True,
+    duplicate_of: str | None = None,
+    excluded_reason: str | None = None,
+) -> dict:
+    return {
+        "claim_id": claim_id,
+        "title": title,
+        "asset": asset,
+        "timeframe": timeframe,
+        "rule_source": rule_source,
+        "trades": trades,
+        "profit_factor": profit_factor,
+        "total_return": total_return,
+        "max_drawdown": max_drawdown,
+        "random_control_percentile": percentile,
+        "adjusted_percentile": 0.0,
+        "out_of_sample_return": 0.0,
+        "score": 50.0,
+        "winning": winning,
+        "counted": counted,
+        "duplicate_of": duplicate_of,
+        "excluded_reason": excluded_reason,
+    }
+
+
+def _summary_row(claim_id: str, title: str, **extra) -> dict:
+    row = {
+        "claim_id": claim_id,
+        "channel": "Good Channel",
+        "asset": "BTC-USD",
+        "timeframe": "1d",
+        "rule_source": "mixed",
+        "status": "done",
+        "trades": 100,
+        "wins": 50,
+        "win_rate": 0.5,
+        "profit_factor": 1.5,
+        "total_return": 0.1,
+        "max_drawdown": 0.05,
+        "random_control_percentile": 0.9,
+        "out_of_sample_return": 0.0,
+        "title": title,
+    }
+    row.update(extra)
+    return row
+
+
+def _make_root(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    for path in (
+        root / "data" / "scorecards",
+        root / "data" / "backtest",
+        root / "specs",
+        root / "docs" / "strategies",
+    ):
+        path.mkdir(parents=True, exist_ok=True)
+
+    g1 = _claim(
+        "g111111111111111",
+        "Good winning rule",
+        trades=137,
+        profit_factor=1.5285194810517833,
+        total_return=0.1489257333222065,
+        max_drawdown=0.04197520932798329,
+        percentile=0.96,
+    )
+    g2 = _claim(
+        "g222222222222222",
+        "Good duplicate rule",
+        asset="TSLA",
+        trades=35,
+        profit_factor=1.965,
+        total_return=0.283,
+        max_drawdown=0.13,
+        percentile=0.755,
+        counted=False,
+        duplicate_of="g111111111111111",
+        excluded_reason="duplicate",
+    )
+    b1 = _claim(
+        "b111111111111111",
+        "Black failed rule",
+        asset="CL",
+        rule_source="inferred",
+        trades=120,
+        profit_factor=0.4,
+        total_return=-0.3,
+        max_drawdown=0.4,
+        percentile=0.2,
+        winning=False,
+    )
+    b2 = _claim(
+        "b222222222222222",
+        "Black tiny rule",
+        asset="ETH-USD",
+        rule_source="quoted",
+        trades=1,
+        profit_factor=None,
+        total_return=0.015,
+        max_drawdown=0.001,
+        percentile=0.825,
+        counted=False,
+        excluded_reason="fewer_than_20_trades",
+    )
+
+    index = {
+        "computed_on": "2026-12-29",
+        "min_claims": 3,
+        "min_trades": 100,
+        "multiple_testing_attempts": 4,
+        "thresholds": {
+            "red_score": 65.0,
+            "black_score": 40.0,
+            "min_winning_claims_red": 2,
+            "duplicate_penalty": 5.0,
+            "max_duplicate_penalty": 20.0,
+        },
+        "channel_count": 3,
+        "channels": [
+            {
+                "name": "Good Channel",
+                "channel_id": "UCgood",
+                "tested_claims": 5,
+                "total_trades": 500,
+                "score": 75.0,
+                "band": "red",
+                "reason": "Red: score 75.00 is at least the 65 red threshold across 5 tested claims.",
+                "winning_claims": 4,
+                "duplicate_penalty": 0.0,
+                "computed_on": "2026-12-29",
+                "blocked_claims": [],
+                "no_signal_claims": ["a111111111111111"],
+                "claims": [g1, g2],
+            },
+            {
+                "name": "Black Channel",
+                "channel_id": "UCblack",
+                "tested_claims": 2,
+                "total_trades": 120,
+                "score": 30.0,
+                "band": "black",
+                "reason": "Black: score 30.00 is below the 40 black threshold across 2 tested claims.",
+                "winning_claims": 0,
+                "duplicate_penalty": 5.0,
+                "computed_on": "2026-12-29",
+                "blocked_claims": [],
+                "no_signal_claims": [],
+                "claims": [b1, b2],
+            },
+            {
+                "name": "Gray Channel",
+                "channel_id": "UCgray",
+                "tested_claims": 0,
+                "total_trades": 0,
+                "score": None,
+                "band": "gray",
+                "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+                "winning_claims": 0,
+                "duplicate_penalty": 0.0,
+                "computed_on": "2026-12-29",
+                "blocked_claims": ["c111111111111111"],
+                "no_signal_claims": [],
+                "claims": [],
+            },
+        ],
+    }
+    (root / "data" / "scorecards" / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False), encoding="utf-8"
+    )
+
+    rows = [
+        _summary_row(
+            "g111111111111111",
+            "Good winning rule",
+            win_rate=0.7664233576642335,
+            trades=137,
+            profit_factor=1.5285194810517833,
+            total_return=0.1489257333222065,
+            max_drawdown=0.04197520932798329,
+            random_control_percentile=0.96,
+        ),
+        _summary_row(
+            "g222222222222222",
+            "Good duplicate rule",
+            asset="TSLA",
+            win_rate=0.2571428571428571,
+            trades=35,
+            profit_factor=1.965,
+            total_return=0.283,
+            max_drawdown=0.13,
+            random_control_percentile=0.755,
+        ),
+        _summary_row(
+            "b111111111111111",
+            "Black failed rule",
+            channel="Black Channel",
+            asset="CL",
+            rule_source="inferred",
+            win_rate=0.34,
+            trades=120,
+            profit_factor=0.4,
+            total_return=-0.3,
+            max_drawdown=0.4,
+            random_control_percentile=0.2,
+        ),
+        _summary_row(
+            "b222222222222222",
+            "Black tiny rule",
+            channel="Black Channel",
+            asset="ETH-USD",
+            rule_source="quoted",
+            win_rate=1.0,
+            trades=1,
+            profit_factor=None,
+            total_return=0.015,
+            max_drawdown=0.001,
+            random_control_percentile=0.825,
+        ),
+        _summary_row(
+            "a111111111111111",
+            "No signal rule",
+            channel="Good Channel",
+            asset="SOL-USD",
+            timeframe="4h",
+            status="no_signal",
+            signal_count=1,
+            signals_rejected=1,
+            trades=0,
+            win_rate=None,
+        ),
+        _summary_row(
+            "c111111111111111",
+            "Blocked rule",
+            channel="Gray Channel",
+            asset="QQQ",
+            timeframe="1m",
+            rule_source="quoted",
+            status="blocked",
+            blocker="rule",
+            blocked_reason="Transcript lacks exact thresholds.",
+            needed_data=["QQQ 1m bars for the rule window."],
+            trades=None,
+            win_rate=None,
+        ),
+    ]
+    (root / "data" / "backtest" / "summary.json").write_text(
+        json.dumps({"columns": [], "count": len(rows), "specs": rows}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    for row in rows:
+        spec = {
+            "claim_id": row["claim_id"],
+            "title": row["title"],
+            "status": row["status"],
+            "rule_source": row.get("rule_source"),
+            "asset": row.get("asset"),
+            "timeframe": row.get("timeframe"),
+        }
+        if row["status"] == "blocked":
+            spec.update(
+                {
+                    "blocker": row["blocker"],
+                    "blocked_reason": row["blocked_reason"],
+                    "needed_data": row["needed_data"],
+                }
+            )
+        if row["status"] == "no_signal":
+            spec.update({"signal_count": row["signal_count"]})
+        (root / "specs" / f"{row['claim_id']}.yaml").write_text(
+            yaml.safe_dump(spec, allow_unicode=True), encoding="utf-8"
+        )
+
+    cards = {
+        "g111111111111111": "# Rule card g1\n\nThe rule card for the good rule.\n\n| Metric | Value |\n| --- | ---: |\n| Trades | 137 |\n",
+        "g222222222222222": "# Rule card g2\n\nDuplicate card.\n",
+        "b111111111111111": "# Rule card b1\n\nFailed card with `code` and **bold**.\n\n```sh\nuv run python x.py\n```\n",
+        "b222222222222222": "# Rule card b2\n\nSmall-sample card.\n",
+        "a111111111111111": "# Rule card a1\n\nNo-signal card.\n",
+    }
+    for claim_id, text in cards.items():
+        (root / "docs" / "strategies" / f"{claim_id}.md").write_text(text, encoding="utf-8")
+
+    (root / "docs" / "scoring.md").write_text(
+        "# Scoring rules\n\n"
+        "Thresholds: black below 40; red at least 65 and at least 2 winning claims.\n\n"
+        "Gray is the default when a channel has fewer than 3 tested claims or fewer than 100 total trades.\n\n"
+        "Duplicate-rule penalty: 5 points per repeat, capped at 20 points.\n\n"
+        "Multiple-testing correction: p_adj = max(0, 1 - N * (1 - p)).\n\n"
+        "Costs: 0.05% fee per side, 1 tick adverse slippage per fill, 1% risk per trade, 1x cap.\n\n"
+        "No result is investment advice.\n",
+        encoding="utf-8",
+    )
+    return root
+
+
+# ---------------------------------------------------------------------------
+# Band wording
+# ---------------------------------------------------------------------------
+
+def test_band_wording_is_exact_and_red_is_the_good_list():
+    assert BAND_WORDING == {
+        "red": "Red = good, recommended creators.",
+        "black": "Black = not recommended.",
+        "gray": "Gray = too little data, so no verdict.",
+    }
+    assert "good" in BAND_WORDING["red"] and "recommended" in BAND_WORDING["red"]
+    assert "not recommended" not in BAND_WORDING["red"]
+    assert BAND_WORDING["black"] == "Black = not recommended."
+    assert "good" not in BAND_WORDING["black"]
+    assert DISCLAIMER == "No result is investment advice."
+
+
+# ---------------------------------------------------------------------------
+# Full build on a small fixture scorecard
+# ---------------------------------------------------------------------------
+
+def test_build_site_on_small_fixture(tmp_path: Path, capsys):
+    root = _make_root(tmp_path)
+    counts = build_site(root)
+    out = root / "site"
+
+    assert counts == {
+        "channels": 3,
+        "tested_claims": 7,
+        "total_trades": 620,
+        "tested_rule_rows": 4,
+        "rule_cards": 5,
+        "pages": 10,
+    }
+    for name in (
+        "index.html",
+        "methods.html",
+        "style.css",
+        ".nojekyll",
+        "channels/UCgood.html",
+        "channels/UCblack.html",
+        "channels/UCgray.html",
+        "strategies/g111111111111111.html",
+        "strategies/a111111111111111.html",
+    ):
+        assert (out / name).is_file(), name
+
+    # Every page has the banner with the scorecard data and total tested claims.
+    html_pages = list(out.rglob("*.html"))
+    assert len(html_pages) == counts["pages"]
+    for page in html_pages:
+        text = page.read_text(encoding="utf-8")
+        assert "Scorecard computed on" in text
+        assert "2026-12-29" in text
+        assert "<strong>7</strong> claims tested in total" in text
+        assert "<script" not in text.lower()
+
+    # Home page: three bands in plain language and generated channel rows.
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "Red = good, recommended creators." in home
+    assert "Black = not recommended." in home
+    assert "Gray = too little data, so no verdict." in home
+    assert "Good Channel" in home and "channels/UCgood.html" in home
+    assert "75.00" in home and "500" in home
+    assert "Red: score 75.00 is at least the 65 red threshold" in home
+    assert home.count("Fewer than 5 tested claims:") == 2
+    assert "Fewer than 5 tested claims: this band rests on 2 tested claims." in home
+    assert "Fewer than 5 tested claims: this band rests on 0 tested claims." in home
+    assert "No channels in this band yet." not in home
+
+    # Channel page: every metric, rule source, failure reason and rule card link.
+    good = (out / "channels/UCgood.html").read_text(encoding="utf-8")
+    for expected in (
+        "BTC-USD",
+        "1d",
+        "137",
+        "76.6%",
+        "1.53",
+        "14.89%",
+        "4.20%",
+        "96.0%",
+        "mixed",
+        "Counted; winning rule",
+        "Failed / excluded: duplicate of g111111111111111",
+        "No-signal rules (not scored)",
+        "1 signal generated, but 1 rejected before a valid trade.",
+        "../strategies/g111111111111111.html",
+        "../strategies/a111111111111111.html",
+    ):
+        assert expected in good, expected
+    assert "TSLA" in good and "35" in good
+
+    black = (out / "channels/UCblack.html").read_text(encoding="utf-8")
+    assert "Counted; failed (total return is not above 0)" in black
+    assert "Failed / excluded: fewer than 20 trades" in black
+    assert "inferred" in black and "quoted" in black
+    assert "Fewer than 5 tested claims: this band rests on 2 tested claims." in black
+
+    gray = (out / "channels/UCgray.html").read_text(encoding="utf-8")
+    assert "No tested rules yet." in gray
+    assert "Blocked rules (not tested)" in gray
+    assert "Transcript lacks exact thresholds." in gray
+    assert "QQQ 1m bars for the rule window." in gray
+
+    # Methods page: built from docs/scoring.md with thresholds, defaults, costs, disclaimer.
+    methods = (out / "methods.html").read_text(encoding="utf-8")
+    for expected in (
+        "Black threshold:",
+        "score below 40",
+        "Red threshold:",
+        "score at least 65",
+        "Gray default:",
+        "Duplicate penalty:",
+        "5.0 points",
+        "capped at 20.0 points",
+        "Multiple-testing correction:",
+        "N = 4",
+        "Costs:",
+        "0.05% fee per side",
+        "No result is investment advice.",
+        "Gray is the default when a channel has fewer than 3 tested claims",
+    ):
+        assert expected in methods, expected
+
+    # One small CSS file, no external fonts or trackers.
+    css_files = list(out.rglob("*.css"))
+    assert css_files == [out / "style.css"]
+    css = (out / "style.css").read_text(encoding="utf-8")
+    assert "@import" not in css and "http" not in css
+    assert "fonts.googleapis" not in css
+    assert len(css) < 5000
+
+    # Rule card pages render markdown safely.
+    card = (out / "strategies/b111111111111111.html").read_text(encoding="utf-8")
+    assert "Rule card b1" in card and "<code>code</code>" in card and "<strong>bold</strong>" in card
+    assert "uv run python x.py" in card
+
+    # CLI prints published counts.
+    other_out = tmp_path / "cli_site"
+    assert build_main(["--root", str(root), "--output", str(other_out)]) == 0
+    printed = capsys.readouterr().out
+    assert "published channels=3 tested_claims=7 total_trades=620" in printed
+    assert "rule_cards=5 pages=10" in printed
+    assert (other_out / "index.html").is_file()
+
+
+# ---------------------------------------------------------------------------
+# Missing channel page must fail loudly
+# ---------------------------------------------------------------------------
+
+def test_missing_channel_page_fails_loudly(tmp_path: Path, monkeypatch):
+    import site_builder
+
+    root = _make_root(tmp_path)
+    real_write = site_builder.write_channel_page
+
+    def skip_gray(path: Path, page_html: str) -> None:
+        if path.name == "UCgray.html":
+            return
+        real_write(path, page_html)
+
+    monkeypatch.setattr(site_builder, "write_channel_page", skip_gray)
+    with pytest.raises(SiteBuildError, match="missing channel page for:.*Gray Channel"):
+        site_builder.build_site(root)
+
+
+def test_channel_without_id_or_name_fails(tmp_path: Path):
+    import site_builder
+
+    root = _make_root(tmp_path)
+    index_path = root / "data" / "scorecards" / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    index["channels"].append({"name": "", "channel_id": "", "band": "gray"})
+    index_path.write_text(json.dumps(index), encoding="utf-8")
+
+    with pytest.raises(SiteBuildError, match="channel has no channel_id or name"):
+        site_builder.build_site(root)
