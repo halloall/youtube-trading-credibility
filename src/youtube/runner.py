@@ -1577,6 +1577,14 @@ def _supadata_allowed(fetcher: Fetcher) -> bool:
     return fetcher.supadata is not None and not fetcher.supadata_stopped
 
 
+def _supadata_remaining_credits(fetcher: Fetcher) -> int:
+    """Credits Supadata could still spend on one video this run (0 when off or stopped)."""
+    budget = fetcher.supadata_budget
+    if fetcher.supadata is None or budget is None or fetcher.supadata_stopped:
+        return 0
+    return budget.run_remaining
+
+
 def _take_next_candidate(
     channels: list[Channel],
     listings: dict[str, list[dict]],
@@ -1586,6 +1594,7 @@ def _take_next_candidate(
     cutoff,
     whisper_allowed: bool,
     supadata_allowed: bool = False,
+    supadata_remaining: int | None = None,
 ) -> tuple[Channel, dict, int] | None:
     """Take the next candidate upload in round-robin order across the active channels."""
     for ch in list(channels):
@@ -1596,7 +1605,7 @@ def _take_next_candidate(
             done[ch.id] = True
             continue
         cursor, entry, is_done = _next_candidate(
-            uploads, cursors.get(ch.id, 0), catalog, cutoff, whisper_allowed, supadata_allowed
+            uploads, cursors.get(ch.id, 0), catalog, cutoff, whisper_allowed, supadata_allowed, supadata_remaining
         )
         cursors[ch.id] = cursor
         if is_done or entry is None:
@@ -2014,6 +2023,7 @@ def _next_candidate(
     cutoff,
     whisper_allowed: bool,
     supadata_allowed: bool = False,
+    supadata_remaining: int | None = None,
 ) -> tuple[int, dict | None, bool]:
     """Advance through uploads skipping finished rows. Returns (cursor, entry, done).
 
@@ -2041,7 +2051,13 @@ def _next_candidate(
         if captions_off:
             if _is_older_than((row or {}).get("published_at"), cutoff):
                 return cursor, None, True
-            if supadata_allowed or whisper_allowed:
+            # A queued captions-off row is a candidate only when Supadata can afford its estimated
+            # credits right now (``supadata_remaining=None`` means no per-video budget check).
+            affordable = supadata_allowed and (
+                supadata_remaining is None
+                or supadata_estimate_credits((row or {}).get("duration")) <= supadata_remaining
+            )
+            if affordable or whisper_allowed:
                 return cursor, entry, False
             continue
         if status == "unavailable":
@@ -2294,7 +2310,8 @@ def run_backfill(
                 batch: list[tuple[str, Channel]] = []
                 while len(batch) < capacity:
                     took = _take_next_candidate(
-                        channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher), _supadata_allowed(fetcher)
+                        channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher),
+                        _supadata_allowed(fetcher), _supadata_remaining_credits(fetcher)
                     )
                     if took is None:
                         break

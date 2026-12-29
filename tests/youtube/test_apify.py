@@ -683,6 +683,12 @@ def test_next_candidate_skips_pending_no_captions_when_supadata_not_allowed():
     # Whisper allowed still takes them.
     cursor, entry, done = _next_candidate([{"video_id": "vid1"}], 0, catalog, None, True, False)
     assert entry == {"video_id": "vid1"} and done is False
+    # Supadata allowed but the remaining credits cannot cover the video estimate: skipped.
+    big = {"vid3": {**_catalog_row("vid3", duration=3600), "transcript_status": "pending", "transcript_reason": "no_captions"}}
+    assert _next_candidate([{"video_id": "vid3"}], 0, big, None, False, True, 38)[1] is None
+    # Affordable estimate (300 s -> 10 credits <= 38): candidate again.
+    small = {"vid4": {**_catalog_row("vid4", duration=300), "transcript_status": "pending", "transcript_reason": "no_captions"}}
+    assert _next_candidate([{"video_id": "vid4"}], 0, small, None, False, True, 38)[1] == {"video_id": "vid4"}
 
 
 def test_run_backfill_skips_queued_captions_off_rows_when_supadata_is_stopped(tmp_path, monkeypatch):
@@ -703,8 +709,8 @@ def test_run_backfill_skips_queued_captions_off_rows_when_supadata_is_stopped(tm
     ids = {"UCchan1": ["vidA1000001", "vidA2000001", "vidA3000001"], "UCchan2": ["vidB1000001", "vidB2000001", "vidB3000001"]}
     for cid, vids in ids.items():
         save_uploads_cache(tmp_path, cid, f"Chan {cid}", [{"video_id": v} for v in vids], limit=500)
-    queued = {**_catalog_row("vidA1000001", channel_id="UCchan1"), "transcript_status": "pending", "transcript_reason": "no_captions"}
-    queued_b = {**_catalog_row("vidB2000001", channel_id="UCchan2"), "transcript_status": "pending", "transcript_reason": "no_captions"}
+    queued = {**_catalog_row("vidA1000001", channel_id="UCchan1", duration=3600), "transcript_status": "pending", "transcript_reason": "no_captions"}
+    queued_b = {**_catalog_row("vidB2000001", channel_id="UCchan2", duration=3600), "transcript_status": "pending", "transcript_reason": "no_captions"}
     rows = [
         queued,
         _catalog_row("vidA2000001", channel_id="UCchan1"),
@@ -755,11 +761,11 @@ def test_run_backfill_skips_queued_captions_off_rows_when_supadata_is_stopped(tm
         log=lambda m: None,
     )
     assert exit_code == 0
-    # Batch 1: A1 (queued captions-off, replay hits the Supadata run cap: estimate 120 > 10), B1, A2.
-    # Batch 2 runs with Supadata stopped: B2 (queued captions-off) is skipped, B3 is taken instead.
+    # Both queued captions-off rows need ~120 credits, more than the 10-credit run cap, so they
+    # are skipped as candidates from the start: the 3-run Apify budget goes to the pending rows.
     bodies = [_ids_from_body(call["body"]) for call in apify_transport.calls]
-    assert bodies == [["vidB1000001", "vidA2000001"], ["vidB3000001"]]
-    assert sd_calls == []  # estimate 120 credits > run cap 10: no HTTP request
+    assert bodies == [["vidA2000001", "vidB1000001", "vidA3000001"]], bodies
+    assert sd_calls == []  # never sent to Supadata: estimate 120 credits > run cap 10
     assert summary["apify"]["runs_spent"] == 3 and summary["apify"]["requests"] == 3
     assert summary["supadata"]["requests"] == 0 and summary["supadata"]["credits_spent"] == 0
     catalog = load_catalog(catalog_path(tmp_path))
@@ -767,10 +773,13 @@ def test_run_backfill_skips_queued_captions_off_rows_when_supadata_is_stopped(tm
     assert catalog["vidA1000001"]["transcript_reason"] == "no_captions"
     assert catalog["vidB2000001"]["transcript_status"] == "pending"
     assert catalog["vidB2000001"]["transcript_reason"] == "no_captions"
-    assert catalog["vidB3000001"]["transcript_status"] == "ok"
-    assert catalog["vidA3000001"]["transcript_status"] == "pending"  # not reached: Apify run cap
-    assert summary["channels"]["UCchan1"]["attempts"] == 2  # A1 replay + A2
-    assert summary["channels"]["UCchan2"]["attempts"] == 2  # B1 + B3 (B2 skipped)
+    assert catalog["vidA2000001"]["transcript_status"] == "ok"
+    assert catalog["vidB1000001"]["transcript_status"] == "ok"
+    assert catalog["vidA3000001"]["transcript_status"] == "ok"
+    assert catalog["vidB3000001"]["transcript_status"] == "pending"  # not reached: Apify run cap
+    assert summary["channels"]["UCchan1"]["attempts"] == 2  # A2 + A3 (A1 skipped)
+    assert summary["channels"]["UCchan2"]["attempts"] == 1  # B1 (B2 skipped, B3 not reached)
+    assert summary["channels"]["UCchan1"]["skipped_cached"] == 0
     assert summary["channels"]["UCchan2"]["skipped_cached"] == 0
 
 
