@@ -210,33 +210,34 @@ To continue a partially finished backfill: dispatch `youtube-backfill.yml` again
 | After each new batch | Classify new videos, update catalog | Freebuff session (effort ultra) |
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
-## Backfill status (as of 2026-12-29 03:55 UTC)
+## Backfill status (as of 2026-12-29 04:25 UTC)
 
 - Route per pending row (`route` field): `captions` = pending/failed row without a captions-off result, picked up by the normal captions path (yt-dlp probe, then Apify batch by video id, including catalog rows missing from the uploads listing); `supadata` = captions-off row queued for Supadata when this month's credits still cover the video estimate; `whisper` = captions-off row queued for the free audio path (yt-dlp through free proxies, then whisper), never sent to Supadata. `ok` and `unavailable` rows have `route: null`.
 
-Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, `apify_max_runs=1800`, `supadata_max_credits=50`, `channel=all`, `months=12`, `max_transcripts=150`; one job at a time). yt-dlp is blocked on every runner, so every run goes Apify batches -> Supadata for `TranscriptsDisabled` only.
+Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, `apify_max_runs=1800`, `supadata_max_credits=50`, `channel=all`, `months=12`, `max_transcripts=150`; one job at a time), plus one temporary by-video-id run (`fetch_transcripts.py --from-file`, `source=apify`, 68 ids = 41 unlisted pending rows + 27 failed rows; no listing scan, no Supadata). yt-dlp is blocked on every runner, so every run goes Apify batches -> Supadata for `TranscriptsDisabled` only.
 
-- Spend: Apify 600 / 1,800 runs used this month (600 successful transcripts, about $1.66 of the free-plan allowance at $0.00276 each; 1,172 ids requested in 19 actor calls; 431 `no_captions` rows and 141 transient item errors are free). Supadata 98 / 100 credits used this month (6 generated transcripts, 4 errors, 10 requests); the 2 remaining credits are below the ~33+ credits of the next captions-off video, so Supadata stops at once (`monthly_cap`) until 2027-01.
+- Spend: Apify 631 / 1,800 runs used this month (631 successful transcripts, about $1.74 of the free-plan allowance at $0.00276 each; 1,240 ids requested in 20 actor calls; 449 `no_captions` rows and 160 transient item errors are free). Supadata 98 / 100 credits used this month (6 generated transcripts, 4 errors, 10 requests); the 2 remaining credits are below the ~33+ credits of the next captions-off video, so Supadata stays idle (`monthly_cap`) until 2027-01 and the cleanup run spent 0 credits.
 - Runs 8-13 used the skip rule: while Supadata is stopped or cannot afford a queued captions-off row, `pending/no_captions` rows are not candidates, and the summed estimates of captions-off candidates in one batch cannot exceed the credits left this run. Runs 8, 9, 10, 11, 12, 13 added 69, 68, 61, 60, 61, 51 transcripts.
-- Catalog: 1,099 videos, 606 transcripts (169 human captions, 437 auto captions; 603 from Apify, 3 from Supadata AI), 396 pending (355 captions-off `pending/no_captions` queued for Supadata + 41 RSS-seeded rows whose ids are not in the flat uploads listing), 70 unavailable (66 XTrader `no_captions` + 4 `no_transcript_found`), 27 failed (transient Apify item errors, retried next run). Rows without any transcript text: 493. Remaining listed backlog: 2,958 (4,016 listed uploads; 4 channels capped at 500).
+- By-video-id cleanup (`fetch_transcripts.py`, 68 ids in one Apify batch, 31 transcripts = $0.0856): of the 41 `pending` rows missing from the flat uploads listing, 25 got text and 16 came back `unavailable/no_captions`; of the 27 `failed` rows retried, 6 got text, 2 came back `unavailable/no_captions`, 19 are still `failed` (Apify `video is unplayable` errors, e.g. members-only videos: 投机实验室 12, Money or Life 美股频道 4, 美股投资网 3). Twelve unplayable errors in a row set the consecutive-failure stop at the end of the fetch step (exit 3; data was still saved and committed). Backfill now fetches such unlisted catalog `pending`/`failed` rows by video id first (direct pass).
+- Catalog: 1,099 videos, 637 transcripts (171 human captions, 466 auto captions; 634 from Apify, 3 from Supadata AI), 355 pending (all captions-off `pending/no_captions` with `route: whisper`), 88 unavailable (84 `no_captions` + 4 `no_transcript_found`), 19 failed (`route: captions`). Rows without any transcript text: 462. Remaining listed backlog: 2,958 (4,016 listed uploads; 4 channels capped at 500).
 
 | Channel | Uploads listed (cap 500) | Transcripts | Pending (captions off / other) | Unavailable | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | XTrader猫姐美股 | 255 | 6 | 76 / 0 | 69 | 0 |
-| ARK Invest | 500 (capped) | 127 | 0 / 10 | 0 | 1 |
-| Brooks Trading Course | 498 | 125 | 0 / 0 | 0 | 3 |
-| 罗尼交易指南 | 500 (capped) | 4 | 68 / 1 | 0 | 0 |
-| The Rumers | 71 | 71 | 0 / 11 | 0 | 0 |
-| StockTalkwithJay美股 | 240 | 10 | 76 / 10 | 0 | 2 |
-| 投机实验室 | 174 | 59 | 7 / 5 | 0 | 12 |
-| 美股投资网 | 483 | 106 | 1 / 3 | 1 | 4 |
-| The Inner Circle Trader | 500 (capped) | 92 | 13 / 0 | 0 | 1 |
+| ARK Invest | 500 (capped) | 137 | 0 / 0 | 1 | 0 |
+| Brooks Trading Course | 498 | 128 | 0 / 0 | 0 | 0 |
+| 罗尼交易指南 | 500 (capped) | 4 | 68 / 0 | 1 | 0 |
+| The Rumers | 71 | 82 | 0 / 0 | 0 | 0 |
+| StockTalkwithJay美股 | 240 | 13 | 76 / 0 | 9 | 0 |
+| 投机实验室 | 174 | 59 | 7 / 0 | 5 | 12 |
+| 美股投资网 | 483 | 109 | 1 / 0 | 2 | 3 |
+| The Inner Circle Trader | 500 (capped) | 93 | 13 / 0 | 0 | 0 |
 | Money or Life 美股频道 | 348 | 6 | 47 / 0 | 0 | 4 |
-| 牛顿师兄 | 447 | 0 | 67 / 1 | 0 | 0 |
-| **Total** | **4,016** | **606** | **355 / 41** | **70** | **27** |
+| 牛顿师兄 | 447 | 0 | 67 / 0 | 1 | 0 |
+| **Total** | **4,016** | **637** | **355 / 0** | **88** | **19** |
 
-- Blockers: yt-dlp stays blocked from datacenter IPs (Buffy cloud VM and GitHub Actions; expected, `auto` falls through to Apify). Supadata free plan = 100 credits/month, almost used (98); XTrader, 罗尼交易指南, StockTalkwithJay美股, Money or Life and 牛顿师兄 uploads are mostly captions-off (`TranscriptsDisabled`), so 355 rows wait as `pending/no_captions` until Supadata credits reset. Notes: the 41 `pending` rows without `no_captions` are RSS entries not present in the flat uploads listing (the backfill walks the listing only); fetch them by video id or via the daily monitor. Some runs log transient RSS 503 warnings (not fatal). Four channels are capped at 500 listed uploads (`--max-list 0` lifts the cap).
-- To continue: dispatch `youtube-backfill.yml` again with the same inputs (each run ≈ 50-70 Apify transcripts, ~$0.15-0.20; captions-off rows are skipped until Supadata credits allow them).
+- Blockers: yt-dlp stays blocked from datacenter IPs (Buffy cloud VM and GitHub Actions; expected, `auto` falls through to Apify). Supadata free plan = 100 credits/month, almost used (98); XTrader, 罗尼交易指南, StockTalkwithJay美股, Money or Life and 牛顿师兄 uploads are mostly captions-off (`TranscriptsDisabled`), so 355 rows wait as `pending/no_captions` with `route: whisper` for the free audio path (yt-dlp via free proxies + whisper) built in another chat. Some runs log transient RSS 503 warnings (not fatal). Four channels are capped at 500 listed uploads (`--max-list 0` lifts the cap).
+- To continue: dispatch `youtube-backfill.yml` again with the same inputs (each run ≈ 50-70 Apify transcripts, ~$0.15-0.20). The 355 `route: whisper` rows are skipped by the Apify/Supadata path; the whisper route pass picks them up. For a one-off by-id fetch use `scripts/youtube/fetch_transcripts.py --from-file <ids> --source apify`.
 
 ## Order of work
 
