@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/halloall/youtube-trading-credibility/schemas/claim.schema.json",
+  "title": "Trading claim",
+  "description": "One testable trading statement extracted from a transcript or written post. See docs/claims.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "channel",
+    "channel_id",
+    "source_type",
+    "source_id",
+    "source_url",
+    "published_at",
+    "title",
+    "language",
+    "quoted_text",
+    "asset_class",
+    "assets",
+    "timeframe",
+    "direction",
+    "regime",
+    "entry_rule",
+    "exit_rule",
+    "stop_rule",
+    "target_rule",
+    "risk_rule",
+    "filters",
+    "costs_mentioned",
+    "claimed_result",
+    "claimed_numbers",
+    "testability",
+    "testability_reason",
+    "confidence",
+    "extractor",
+    "extractor_version",
+    "review"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "First 16 hex chars of sha1(channel_key + '|' + normalised rule signature)."
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["video", "blog", "telegram", "post"]
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": ["string", "null"]
+    },
+    "published_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "title": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quoted_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_class": {
+      "type": ["string", "null"],
+      "enum": ["crypto", "equity", "etf", "futures", "fx", null]
+    },
+    "assets": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "timeframe": {
+      "type": ["string", "null"],
+      "enum": ["1m", "5m", "15m", "1h", "4h", "daily", "weekly", null]
+    },
+    "direction": {
+      "type": ["string", "null"],
+      "enum": ["long", "short", "both", "neutral", null]
+    },
+    "regime": {
+      "type": ["string", "null"]
+    },
+    "entry_rule": {
+      "type": ["string", "null"]
+    },
+    "exit_rule": {
+      "type": ["string", "null"]
+    },
+    "stop_rule": {
+      "type": ["string", "null"]
+    },
+    "target_rule": {
+      "type": ["string", "null"]
+    },
+    "risk_rule": {
+      "type": ["string", "null"]
+    },
+    "filters": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "costs_mentioned": {
+      "type": "boolean"
+    },
+    "claimed_result": {
+      "type": ["string", "null"]
+    },
+    "claimed_numbers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["win_rate_pct", "return_pct", "multiple", "trade_count", "period", "raw"],
+      "properties": {
+        "win_rate_pct": {"type": ["number", "null"]},
+        "return_pct": {"type": ["number", "null"]},
+        "multiple": {"type": ["number", "null"]},
+        "trade_count": {"type": ["integer", "null"]},
+        "period": {"type": ["string", "null"]},
+        "raw": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "testability": {
+      "type": "string",
+      "enum": ["testable", "partly_testable", "not_testable"]
+    },
+    "testability_reason": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "extractor": {
+      "type": "string",
+      "enum": ["rule_based", "llm"]
+    },
+    "extractor_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review": {
+      "type": "string",
+      "enum": ["pending", "accepted", "rejected", "needs_human"]
+    }
+  }
+}
