@@ -11,7 +11,7 @@
 <a class="brand" href="index.html">Red and black list</a>
 <nav aria-label="Site"><a href="index.html">Home</a><a href="methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="19">Scorecard computed on <strong>2026-12-29</strong> · <strong>19</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="29">Scorecard computed on <strong>2026-12-29</strong> · <strong>29</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="index.html">← Back to the red and black list</a></p>
 <h1>Methods</h1>
@@ -23,7 +23,7 @@
 <li><strong>Red threshold:</strong> score at least 65.0 with at least 2 counted winning claims (one winning claim never makes a channel red).</li>
 <li><strong>Gray default:</strong> fewer than 3 tested claims or fewer than 100 total trades stays gray; a score between the thresholds or fewer than 2 winning claims is also gray.</li>
 <li><strong>Duplicate penalty:</strong> 5.0 points per extra repeat of the same rule from the same video, capped at 20.0 points per channel.</li>
-<li><strong>Multiple-testing correction:</strong> N = 23 backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>
+<li><strong>Multiple-testing correction:</strong> N = 34 backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>
 <li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>
 <li><strong>Every tracked channel has a page:</strong> a channel with no tested rule is gray and says so plainly; gray with no tested rule is an honest result, not a missing page.</li>
 <li><strong>Disclaimer:</strong> No result is investment advice.</li>
@@ -39,6 +39,7 @@
 <p>A <strong>test set</strong> is the same source video URL, the same executable rule blocks (<code>entry</code>, <code>exit</code>, <code>stop</code>, <code>target</code>, with the descriptive <code>basis</code> text removed), and the same asset, timeframe, venue, side and entry timing.</p>
 <p>When two done rows share a test set, the row with the lexicographically smaller <code>claim_id</code> is the earlier one and counts. The later row stays in the per-claim rows for visibility, but it is marked <code>counted: false</code> and <code>duplicate_of: &lt;earlier claim_id&gt;</code>.</p>
 <p>Blocked rows are not tested and are not scored. A channel with blocked specs but no tested claims has 0 tested claims and is gray.</p>
+<p><strong>Default interpretations.</strong> Some specs carry <code>interpretation: default</code> and a <code>defaults:</code> map of the values used when the claim leaves a rule detail open. A done result from such a spec counts as a tested claim and toward the channel band exactly like a literal spec; thresholds, weights, the 20-trade minimum, the duplicate rules and the multiple-testing rule do not change. Literal specs (no <code>interpretation</code> field, or <code>interpretation: literal</code>) are scored exactly as before. The scorecard index records <code>interpretation</code> and <code>defaults</code> per claim row and <code>defaults_used</code> per channel; the channel page states how many of its tested claims used defaults, and a small "default interpretation" badge marks those rows on the channel page and the rule card. A default-interpretation result judges our documented default reading as much as the creator's claim.</p>
 <h2>Multiple-testing correction</h2>
 <p>The random-control percentile compares the actual entry timing with random entries. When many claims are tested, a high raw percentile is weaker than it looks because one lucky test is more likely.</p>
 <p>Let <code>N</code> be the number of <code>status: done</code> rows in <code>summary.json</code> that have a random-control percentile. Every backtest attempt counts in <code>N</code>, including duplicates and rows excluded for having fewer than 20 trades.</p>

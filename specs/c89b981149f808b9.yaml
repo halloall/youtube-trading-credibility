@@ -2,13 +2,45 @@ claim_id: c89b981149f808b9
 channel: 投机实验室
 title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
 source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
-status: blocked
-rule_source: quoted
-asset: null
-timeframe: 1d
-blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: SPY
+  timeframe: 1d
+  default_hold_bars: 5
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: prev_close_break
+  basis: 'Default interpretation: after a bearish candle, short when price closes below the previous candle close; the claim waits for a bearish candle and the prior close break.'
+exit:
+- block: time_exit
+  bars: 5
+  basis: 'Default interpretation: exit after 5 bars when the claim gives no target or exit.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop above the signal bar high when the previous-close reclaim stop is not fixed numerically.'
+target:
+  block: none
+  basis: 'Default interpretation: exit by time, no fixed target stated.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价
-  这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方
+- 'Default interpretation: the claim names no asset; SPY daily is the default market and timeframe.'
+- 'Entry is the prior-close break after a bearish candle; exit after 5 bars.'

@@ -2,9 +2,60 @@ claim_id: 46fa43b22ad6b20d
 channel: 投机实验室
 title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
 source_url: https://www.youtube.com/watch?v=XGprSA41GNA
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  swing_pivot_length: 3
+  volume_lookback: 20
+  huge_volume_pct: 0.90
+  support_lookback: 20
+  target_lookback: 20
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+direction_source: quoted
 asset: BTC-USD
+venue: binance_btc
 timeframe: 1h
-blocker: rule
-blocked_reason: "Transcript describes the custom 'volume support/resistance' indicator only qualitatively and does not define its pivot detection or the exact support/resistance line-selection rule, so the stop and resistance levels cannot be fixed without guessing."
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: volume_support_resistance
+  lookback: 20
+  pivot_length: 3
+  volume_lookback: 20
+  volume_pctl: 0.90
+  basis: 'Default interpretation: buy a bounce at the latest confirmed swing low whose pivot bar had huge volume (top 10% of the last 20 bars).'
+- block: macd_cross
+  fast: 12
+  slow: 26
+  signal: 9
+  direction: bullish
+  basis: 'Default interpretation: plain MACD line above signal cross with 12/26/9; the custom -30 oscillator floor is not reproduced without guessing.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop below the signal bar low when the volume support is not defined numerically.'
+target:
+  block: swing_level
+  level: high
+  lookback: 20
+  pivot: 3
+  basis: 'Default interpretation: target the nearest confirmed swing high above entry within 20 bars as the resistance level.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: the custom volume support/resistance indicator is read as volume-confirmed swing pivots (3 bars each side, huge-volume pivot bar).'
+- 'Resistance target and stop are fixed by the same swing and volume defaults.'

@@ -16,6 +16,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from . import defaults as dflt
 from . import indicators as ind
 from .macd_triple_divergence import StrategyParams as MacdStrategyParams
 from .macd_triple_divergence import detect_signals as detect_macd_signals
@@ -369,6 +370,234 @@ def _event_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
     raise ValueError(f"unknown calendar/event block: {kind}")
 
 
+def _rolling_prev_quantile(values: np.ndarray, lookback: int, q: float) -> np.ndarray:
+    """Quantile of the previous `lookback` values (current bar excluded)."""
+    return pd.Series(values).rolling(lookback, min_periods=lookback).quantile(q).shift(1).to_numpy(dtype=np.float64)
+
+
+def _trendline_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    """Trendline touch/rejection using confirmed swing pivots and a slope tolerance."""
+    h, l = ctx["high"], ctx["low"]
+    n = ctx["n"]
+    pivot = int(block.get("pivot_length", dflt.SWING_PIVOT_LENGTH))
+    min_touches = int(block.get("min_touches", dflt.TRENDLINE_MIN_TOUCHES))
+    tol = float(block.get("slope_tolerance_pct", dflt.TRENDLINE_SLOPE_TOLERANCE_PCT)) / 100.0
+    lookback = int(block.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))
+    ph, pl = ind.swing_pivots(h, l, left=pivot, right=pivot)
+    out = np.zeros(n, dtype=bool)
+    for i in range(pivot + 2, n):
+        lo = max(0, i - pivot - lookback)
+        hi = i - pivot + 1
+        if hi <= lo:
+            continue
+        pivots = np.flatnonzero((pl if side == "long" else ph)[lo:hi]) + lo
+        if len(pivots) < min_touches:
+            continue
+        j1, j2 = int(pivots[-2]), int(pivots[-1])
+        if j2 <= j1:
+            continue
+        series = l if side == "long" else h
+        slope = (float(series[j2]) - float(series[j1])) / float(j2 - j1)
+        if side == "long" and slope < 0:
+            continue
+        if side == "short" and slope > 0:
+            continue
+        line_now = float(series[j2]) + slope * float(i - j2)
+        if not np.isfinite(line_now) or line_now <= 0:
+            continue
+        touches = 0
+        for j in pivots:
+            expected = float(series[j2]) + slope * float(j - j2)
+            if expected > 0 and abs(float(series[j]) - expected) / expected <= tol:
+                touches += 1
+        if touches < min_touches:
+            continue
+        if side == "long":
+            if float(l[i]) <= line_now * (1.0 + tol) and float(ctx["close"][i]) > line_now:
+                out[i] = True
+        else:
+            if float(h[i]) >= line_now * (1.0 - tol) and float(ctx["close"][i]) < line_now:
+                out[i] = True
+    return out
+
+
+def _order_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    """Break and retest of the last opposing candle (order block)."""
+    o, h, l, c = ctx["open"], ctx["high"], ctx["low"], ctx["close"]
+    n = ctx["n"]
+    lookback = int(block.get("lookback", dflt.ORDER_BLOCK_LOOKBACK))
+    out = np.zeros(n, dtype=bool)
+    for i in range(lookback + 1, n):
+        if side == "long":
+            for b in range(i - 1, i - lookback - 1, -1):
+                if not (c[b] < o[b]):
+                    continue
+                block_low = float(c[b])
+                block_high = float(o[b])
+                if block_high <= block_low or block_high <= 0:
+                    continue
+                mid_close = c[b + 1 : i]
+                if len(mid_close) == 0 or float(np.max(mid_close)) <= block_high:
+                    break
+                if float(np.min(mid_close)) < block_low:
+                    break
+                if float(l[i]) <= block_high and float(c[i]) > block_high:
+                    out[i] = True
+                break
+        else:
+            for b in range(i - 1, i - lookback - 1, -1):
+                if not (c[b] > o[b]):
+                    continue
+                block_low = float(o[b])
+                block_high = float(c[b])
+                if block_high <= block_low or block_low <= 0:
+                    continue
+                mid_close = c[b + 1 : i]
+                if len(mid_close) == 0 or float(np.min(mid_close)) >= block_low:
+                    break
+                if float(np.max(mid_close)) > block_high:
+                    break
+                if float(h[i]) >= block_low and float(c[i]) < block_low:
+                    out[i] = True
+                break
+    return out
+
+
+def _range_midpoint_entry_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    """True in the lower half (long) or upper half (short) of the prior range."""
+    lookback = int(block.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))
+    h = pd.Series(ctx["high"]).rolling(lookback, min_periods=lookback).max().shift(1).to_numpy(dtype=np.float64)
+    l = pd.Series(ctx["low"]).rolling(lookback, min_periods=lookback).min().shift(1).to_numpy(dtype=np.float64)
+    mid = (h + l) / 2.0
+    c = ctx["close"]
+    finite = np.isfinite(mid) & np.isfinite(c)
+    if side == "long":
+        return finite & (c <= mid)
+    return finite & (c >= mid)
+
+
+def _pullback_depth_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    """After a breakout, close within a fixed percent depth of the box top and turning."""
+    lookback = int(block.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))
+    depth = float(block.get("depth_pct", dflt.PULLBACK_DEPTH_PCT)) / 100.0
+    breakout_lookback = int(block.get("breakout_lookback", lookback))
+    c = ctx["close"]
+    prev_c = _prev(c)
+    n = ctx["n"]
+    if side == "long":
+        box = pd.Series(ctx["high"]).rolling(lookback, min_periods=lookback).max().shift(1).to_numpy(dtype=np.float64)
+        finite = np.isfinite(box) & np.isfinite(c) & (box > 0)
+        breaks = finite & (c > box)
+    else:
+        box = pd.Series(ctx["low"]).rolling(lookback, min_periods=lookback).min().shift(1).to_numpy(dtype=np.float64)
+        finite = np.isfinite(box) & np.isfinite(c) & (box > 0)
+        breaks = finite & (c < box)
+    last_break = np.full(n, -1, dtype=np.int64)
+    last = -1
+    for i in range(n):
+        last_break[i] = last
+        if breaks[i]:
+            last = i
+    out = np.zeros(n, dtype=bool)
+    valid = (last_break >= 0) & (np.arange(n) - last_break <= breakout_lookback)
+    idx = np.flatnonzero(valid)
+    if len(idx) == 0:
+        return out
+    box_at_break = box[last_break[idx]]
+    closes = c[idx]
+    prev_closes = prev_c[idx]
+    near = np.isfinite(box_at_break) & np.isfinite(prev_closes) & (box_at_break > 0)
+    near &= (np.abs(closes / box_at_break - 1.0) <= depth)
+    if side == "long":
+        near &= closes > prev_closes
+    else:
+        near &= closes < prev_closes
+    out[idx[near]] = True
+    return out
+
+
+def _large_down_day_volume_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Large down day and huge volume, both percentile thresholds of prior bars."""
+    lookback = int(block.get("lookback", dflt.VOLUME_LOOKBACK))
+    down_pctl = float(block.get("down_pctl", dflt.LARGE_DOWN_DAY_PCTL))
+    vol_pctl = float(block.get("volume_pctl", dflt.HUGE_VOLUME_PCTL))
+    c = ctx["close"]
+    prev_c = _prev(c)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ret = c / prev_c - 1.0
+    ret = np.where(np.isfinite(ret), ret, np.nan)
+    down_thresh = _rolling_prev_quantile(ret, lookback, down_pctl)
+    vol_thresh = _rolling_prev_quantile(ctx["volume"], lookback, vol_pctl)
+    finite = np.isfinite(ret) & np.isfinite(down_thresh) & np.isfinite(vol_thresh)
+    return finite & (ret <= down_thresh) & (ret < 0) & (ctx["volume"] >= vol_thresh)
+
+
+def _volume_support_resistance_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    """Bounce at a swing level whose pivot bar had huge volume."""
+    h, l, v, c = ctx["high"], ctx["low"], ctx["volume"], ctx["close"]
+    n = ctx["n"]
+    lookback = int(block.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))
+    pivot = int(block.get("pivot_length", dflt.SWING_PIVOT_LENGTH))
+    vol_lb = int(block.get("volume_lookback", dflt.VOLUME_LOOKBACK))
+    vol_pctl = float(block.get("volume_pctl", dflt.HUGE_VOLUME_PCTL))
+    vol_thresh = _rolling_prev_quantile(v, vol_lb, vol_pctl)
+    vol_ok = np.isfinite(vol_thresh) & (v >= vol_thresh)
+    ph, pl = ind.swing_pivots(h, l, left=pivot, right=pivot)
+    support = np.full(n, np.nan, dtype=np.float64)
+    resistance = np.full(n, np.nan, dtype=np.float64)
+    last_lo = np.nan
+    last_lo_idx = -10**9
+    last_hi = np.nan
+    last_hi_idx = -10**9
+    for i in range(n):
+        j = i - pivot
+        if j >= 0:
+            if pl[j] and vol_ok[j]:
+                last_lo = float(l[j])
+                last_lo_idx = j
+            if ph[j] and vol_ok[j]:
+                last_hi = float(h[j])
+                last_hi_idx = j
+        if i - last_lo_idx <= lookback and np.isfinite(last_lo):
+            support[i] = last_lo
+        if i - last_hi_idx <= lookback and np.isfinite(last_hi):
+            resistance[i] = last_hi
+    out = np.zeros(n, dtype=bool)
+    if side == "long":
+        return np.isfinite(support) & (l <= support) & (c > support)
+    return np.isfinite(resistance) & (h >= resistance) & (c < resistance)
+
+
+def _macd_cross_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    """Plain MACD line/signal cross (optional threshold not used)."""
+    line, sig, _ = ind.macd(
+        ctx["close"],
+        int(block.get("fast", 12)),
+        int(block.get("slow", 26)),
+        int(block.get("signal", 9)),
+    )
+    prev_line = _prev(line)
+    prev_sig = _prev(sig)
+    finite = np.isfinite(line) & np.isfinite(sig) & np.isfinite(prev_line) & np.isfinite(prev_sig)
+    direction = block.get("direction", "auto")
+    if direction == "auto":
+        direction = "bullish" if side == "long" else "bearish"
+    if direction == "bullish":
+        return finite & (line > sig) & (prev_line <= prev_sig)
+    return finite & (line < sig) & (prev_line >= prev_sig)
+
+
+def _prev_close_break_mask(ctx: dict[str, Any], side: str) -> np.ndarray:
+    """Break of the previous bar close after a candle in the trade direction."""
+    c, o = ctx["close"], ctx["open"]
+    prev_c = _prev(c)
+    prev_o = _prev(o)
+    finite = np.isfinite(c) & np.isfinite(prev_c) & np.isfinite(prev_o)
+    if side == "long":
+        return finite & (prev_c > prev_o) & (c > prev_c)
+    return finite & (prev_c < prev_o) & (c < prev_c)
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
@@ -557,6 +786,7 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return np.isfinite(lvl) & (ctx["high"] >= lvl) & (c < lvl)
     if kind == "price_action":
         pattern = block.get("pattern", "close_beyond_range")
+        prev_color = block.get("prev_color")
         if pattern == "engulfing":
             o = ctx["open"]
             po = _prev(o)
@@ -567,9 +797,30 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
             return finite & (pc > po) & (c < o) & (o >= pc) & (c <= po)
         hp, lp = _prev(ctx["high"]), _prev(ctx["low"])
         finite = np.isfinite(hp) & np.isfinite(lp)
+        if prev_color:
+            po = _prev(ctx["open"])
+            pc = _prev(c)
+            finite = finite & np.isfinite(po) & np.isfinite(pc)
+            finite = finite & ((pc > po) if side == "long" else (pc < po))
         if side == "long":
             return finite & (c > hp)
         return finite & (c < lp)
+    if kind == "trendline":
+        return _trendline_mask(block, ctx, side)
+    if kind == "order_block":
+        return _order_block_mask(block, ctx, side)
+    if kind == "range_midpoint":
+        return _range_midpoint_entry_mask(block, ctx, side)
+    if kind == "pullback_depth":
+        return _pullback_depth_mask(block, ctx, side)
+    if kind == "large_down_day_volume":
+        return _large_down_day_volume_mask(block, ctx)
+    if kind == "volume_support_resistance":
+        return _volume_support_resistance_mask(block, ctx, side)
+    if kind == "macd_cross":
+        return _macd_cross_mask(block, ctx, side)
+    if kind == "prev_close_break":
+        return _prev_close_break_mask(ctx, side)
     raise ValueError(f"unknown entry block: {kind}")
 
 
@@ -739,6 +990,25 @@ def _target_ladder(
                     "filled": False,
                 }
             )
+        return legs
+    if kind == "range_midpoint":
+        lookback = int(target.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))
+        start = max(0, sig_bar - lookback)
+        end = sig_bar
+        if risk > 0 and end > start:
+            hh = float(np.max(ctx["high"][start:end]))
+            ll = float(np.min(ctx["low"][start:end]))
+            price = (hh + ll) / 2.0
+            above = price > float(entry_ref) if side == "long" else price < float(entry_ref)
+            if np.isfinite(price) and above:
+                legs.append(
+                    {
+                        "price": float(price),
+                        "r_multiple": float(abs(price - entry_ref) / risk),
+                        "fraction": 1.0,
+                        "filled": False,
+                    }
+                )
         return legs
     if kind != "r_ladder":
         raise ValueError(f"unknown target block: {kind}")

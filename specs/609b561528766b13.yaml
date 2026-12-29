@@ -2,9 +2,50 @@ claim_id: 609b561528766b13
 channel: 投机实验室
 title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
 source_url: https://www.youtube.com/watch?v=XGprSA41GNA
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  order_block_lookback: 20
+  swing_pivot_length: 3
+  range_midpoint_lookback: 20
+  target_lookback: 20
+direction_source: quoted
 asset: BTC-USD
+venue: binance_btc
 timeframe: 15m
-blocker: rule
-blocked_reason: "Transcript names BOS, CHoCH, order blocks and the 'lower half of the range' but does not define swing pivots, break/close confirmation, order-block detection, or how the range midpoint is measured; exact trade rules cannot be fixed without guessing."
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: order_block
+  lookback: 20
+  pivot_length: 3
+  basis: 'Default interpretation: last opposing candle within 20 bars, price breaks its body edge then retests it and closes back through the block.'
+- block: range_midpoint
+  lookback: 20
+  basis: 'Default interpretation: long only in the lower half and short only in the upper half of the prior 20-bar range.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar extreme when the order-block edge is not fixed beyond the retest bar.'
+target:
+  block: swing_level
+  lookback: 20
+  pivot: 3
+  basis: 'Default interpretation: target the nearest confirmed swing level in the trade direction within 20 bars as the next order block.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: swing pivots use 3 bars each side; the range midpoint is the midpoint of the prior 20-bar high-low range.'
+- 'Order block is the last bearish candle before an upward break (short mirror: last bullish candle before a downward break) with a retest within 20 bars.'

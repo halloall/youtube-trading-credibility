@@ -82,8 +82,9 @@ Working rules for every agent
 - [x] Whole-shortlist specs, including Qullamaggie TSLA daily `242f92a1d357b3f2` (PF 1.97, +28.31%, 75.5th percentile)
 - [x] Combined summary and docs/backtest-methods.md with the multiple-testing caveat
 - [x] Blog specs: 9 generated, 1 ready and run (`59e8a56be6858dfd`, Algomatic SPY daily, 2 trades), 8 blocked (6 on missing engine blocks, 2 on missing GOLD and USO daily data)
-- [~] Current totals: 43 specs = 14 run, 27 blocked, 2 no-signal
-- [ ] Unblock all 27 blocked specs: table in docs/backtest-status.md, then build the 6 missing engine blocks and add the missing data
+- [x] Current totals: 51 specs = 34 done, 4 no-signal, 13 blocked, 0 not run (full table in docs/backtest-status.md)
+- [x] Default-interpretation pass: 11 vague-rule or missing-asset/timeframe specs unblocked with explicit `interpretation: default` + `defaults:` map; named constants in src/backtest/defaults.py; 11 run, 13 still blocked (order-flow/options, index calendar, two-leg, missing price data, no executable action)
+- [ ] Unblock the 13 still-blocked specs: order-flow/options data, index-inclusion calendar, two-sequential-position engine, missing intraday/futures series and two no-action rules; table in docs/backtest-status.md
 - [ ] Add daily and 1h timeframes to the MACD rule card test
 - [ ] Equity backtester: daily and intraday stock tests, long and short, borrow and funding assumptions stated
 - [x] Forward-return scoring engine: each call measured at 1 week, 1 month, 1 quarter, 1 year against a benchmark
@@ -98,7 +99,7 @@ Working rules for every agent
 - [x] Scoring rules in docs/scoring.md before any list was published
 - [x] Red list = good, recommended; black list = not recommended; gray = too little data
 - [x] List data generated from results (`data/scorecards/`), never by hand
-- [~] Current bands: speculation lab black 11.44 (8 tested, 5,411 trades), luoni black 8.20 (3 tested, 2,353 trades), six other channels gray
+- [~] Current bands: speculation lab black 2.38 (19 tested, 25,332 trades, 8 default), Quantified Strategies black 18.35 (5 tested, 1,829 trades), luoni black 6.95 (3 tested, 2,353 trades), The Rumers gray 36.17 (2 tested, 188 trades, 2 default, needs 3 claims), other ten channels gray
 - [ ] Re-check and re-score every month
 
 ## Phase 6: GitHub Pages and the daily brief
@@ -117,7 +118,7 @@ Working rules for every agent
 
 ## Next up (in order)
 1. Whisper backfill: put it on a 4-hour schedule and drain the 391-video queue.
-2. Unblock the 27 blocked specs: missing engine blocks and missing price data, then rerun and rescore.
+2. Unblock the 13 still-blocked specs: order-flow/options data, index-inclusion calendar, two-sequential-position engine, missing intraday/futures series, and two no-action rules, then rerun and rescore.
 3. Promote the chosen candidate channels, including the new Qwen finds.
 4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 0 unknown ticker).
 5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer (most 1q/1y calls are still open on recent data).

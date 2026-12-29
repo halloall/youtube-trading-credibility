@@ -2,14 +2,47 @@ claim_id: f5f88f2fee09ca7b
 channel: The Rumers
 title: The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)
 source_url: https://www.youtube.com/watch?v=hMURCHLnZVE
-status: blocked
-rule_source: quoted
-asset: null
-timeframe: 1h
-blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: QQQ
+  swing_pivot_length: 3
+  target_lookback: 20
 direction_source: quoted
+asset: QQQ
+venue: nasdaq_intraday
+timeframe: 1h
+data:
+  start: '2020-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_action
+  pattern: close_beyond_range
+  prev_color: green
+  basis: 'Default interpretation: wait for a green candle, then buy a close above that green candle high.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop below the signal bar low when the green candle low is not the retest bar.'
+target:
+  block: swing_level
+  level: high
+  lookback: 20
+  pivot: 3
+  basis: 'Default interpretation: target the previous resistance/swing high within 20 bars (3-bar pivots).'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick
-  and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long
-  side. So, I'm looking to buy. So, now I have one first green candlestick.
+- 'Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.'
+- 'Previous resistance target uses a 20-bar lookback and 3-bar swing pivots.'

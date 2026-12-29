@@ -40,6 +40,14 @@ ALLOWED_ENTRY_BLOCKS = (
     "price_action",
     "calendar_entry",
     "futures_expiration_entry",
+    "trendline",
+    "order_block",
+    "range_midpoint",
+    "pullback_depth",
+    "large_down_day_volume",
+    "volume_support_resistance",
+    "macd_cross",
+    "prev_close_break",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -52,7 +60,7 @@ ALLOWED_EXIT_BLOCKS = (
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
 ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
-ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target")
+ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
 CLAIM_ID_RE = re.compile(r"^[a-f0-9]{16}$")
@@ -141,6 +149,27 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             spec.get("direction_source") in ("quoted", "inferred"),
             "direction_source must be 'quoted' or 'inferred'",
         )
+    if "interpretation" in spec or "defaults" in spec:
+        interpretation = spec.get("interpretation")
+        _require(
+            interpretation in ("default", "literal"),
+            "interpretation must be 'default' or 'literal'",
+        )
+        if interpretation == "default":
+            defaults = spec.get("defaults")
+            _require(
+                isinstance(defaults, dict) and len(defaults) > 0,
+                "default interpretation spec must have a non-empty defaults map",
+            )
+            assert isinstance(defaults, dict)
+            for key, value in defaults.items():
+                _require(isinstance(key, str) and bool(key.strip()), "defaults keys must be non-empty strings")
+                if isinstance(value, list):
+                    _require(len(value) > 0, f"defaults.{key} must not be an empty list")
+                else:
+                    _require(value is not None, f"defaults.{key} must not be null")
+        else:
+            _require("defaults" not in spec, "literal interpretation must not have a defaults map")
 
     status = spec.get("status", "ready")
     _require(status in ("ready", "blocked", "no_signal"), "status must be 'ready', 'blocked' or 'no_signal'")
@@ -283,6 +312,42 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                 _require(block.get("level", "auto") in ("support", "resistance", "auto"), f"{prefix}.level is invalid")
             elif kind == "price_action":
                 _require(block.get("pattern", "close_beyond_range") in ("engulfing", "close_beyond_range"), f"{prefix}.pattern must be engulfing or close_beyond_range")
+                if "prev_color" in block:
+                    _require(block.get("prev_color") in ("green", "red"), f"{prefix}.prev_color must be green or red")
+        elif kind == "trendline":
+            _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
+            _require(_is_int(block.get("min_touches", 2)) and block.get("min_touches", 2) >= 2, f"{prefix}.min_touches must be >= 2")
+            tol = block.get("slope_tolerance_pct", 2.0)
+            _require(_is_number(tol) and 0 <= tol <= 100, f"{prefix}.slope_tolerance_pct must be 0..100")
+            _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+        elif kind == "order_block":
+            _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+            _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
+        elif kind == "range_midpoint":
+            _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+        elif kind == "pullback_depth":
+            _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+            depth = block.get("depth_pct", 3.0)
+            _require(_is_number(depth) and 0 < depth <= 100, f"{prefix}.depth_pct must be in (0, 100]")
+        elif kind == "large_down_day_volume":
+            _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+            for pname in ("down_pctl", "volume_pctl"):
+                val = block.get(pname, 0.10 if pname == "down_pctl" else 0.90)
+                _require(_is_number(val) and 0 <= val <= 1, f"{prefix}.{pname} must be in [0, 1]")
+        elif kind == "volume_support_resistance":
+            _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+            _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
+            _require(_is_int(block.get("volume_lookback", 20)) and block.get("volume_lookback", 20) >= 2, f"{prefix}.volume_lookback must be >= 2")
+            val = block.get("volume_pctl", 0.90)
+            _require(_is_number(val) and 0 <= val <= 1, f"{prefix}.volume_pctl must be in [0, 1]")
+        elif kind == "macd_cross":
+            fast = block.get("fast", 12)
+            slow = block.get("slow", 26)
+            signal = block.get("signal", 9)
+            _require(_is_int(fast) and fast >= 1, f"{prefix}.fast must be a positive integer")
+            _require(_is_int(slow) and slow > fast, f"{prefix}.slow must be an integer greater than fast")
+            _require(_is_int(signal) and signal >= 1, f"{prefix}.signal must be a positive integer")
+            _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction must be bullish, bearish or auto")
         elif kind == "qullamaggie_breakout":
             gain_lookback = block.get("gain_lookback", 60)
             base_days = block.get("base_days", 20)
@@ -371,6 +436,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         _require(target.get("level", "auto") in ("high", "low", "auto"), "target.level must be high, low or auto")
         _require(_is_int(target.get("lookback", 20)) and target.get("lookback", 20) >= 1, "target.lookback must be a positive integer")
         _require(_is_int(target.get("pivot", 2)) and target.get("pivot", 2) >= 1, "target.pivot must be a positive integer")
+    if target_kind == "range_midpoint":
+        _require(_is_int(target.get("lookback", 20)) and target.get("lookback", 20) >= 2, "target.lookback must be >= 2")
     if target_kind == "r_ladder":
         legs = target.get("legs")
         _require(isinstance(legs, list) and len(legs) > 0, "target.legs must be a non-empty list")

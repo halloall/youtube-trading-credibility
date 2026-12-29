@@ -231,6 +231,24 @@ def render_markdown(result: dict[str, Any]) -> str:
         "- **Blocked:** no — this spec is `status: ready`; every input is OHLCV-derived from stored repo data."
     )
     lines.append("")
+    if spec.get("interpretation") == "default":
+        lines.append("## Default interpretation")
+        lines.append("")
+        lines.append(
+            "This result uses a **default interpretation** (`interpretation: default`). "
+            "The claim leaves a rule detail open, so the named defaults below were applied. "
+            "The result judges this default reading as much as the creator's claim."
+        )
+        lines.append("")
+        lines.append("| Default | Value |")
+        lines.append("| --- | --- |")
+        defaults = spec.get("defaults") or {}
+        for key in sorted(defaults):
+            value = defaults[key]
+            if isinstance(value, list):
+                value = ", ".join(str(v) for v in value)
+            lines.append(f"| `{key}` | {value} |")
+        lines.append("")
     lines.append("## Plain-reading choices (where the claim leaves detail open)")
     lines.append("")
     notes = meta.get("notes") or spec.get("notes") or []
@@ -426,6 +444,7 @@ SUMMARY_COLUMNS = [
     "in_sample_return",
     "out_of_sample_return",
     "status",
+    "interpretation",
 ]
 
 
@@ -451,8 +470,8 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
         f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; no signal: {summary.get('no_signal_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
-        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |",
     ]
     for row in summary.get("specs", []):
         pct = row.get("random_control_percentile")
@@ -475,6 +494,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             _pct(row.get("in_sample_return")),
             _pct(row.get("out_of_sample_return")),
             str(row.get("status") or "—"),
+            str(row.get("interpretation") or "literal"),
         ]
         lines.append("| " + " | ".join(cells) + " |")
     blocked_rows = [r for r in summary.get("specs", []) if r.get("status") == "blocked"]
@@ -520,6 +540,8 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 "asset": raw.get("asset"),
                 "timeframe": raw.get("timeframe"),
                 "rule_source": raw.get("rule_source"),
+                "interpretation": raw.get("interpretation") or "literal",
+                "defaults": raw.get("defaults") or {},
                 "direction_source": raw.get("direction_source") or ("quoted" if raw.get("side") else None),
                 "signal_count": raw.get("signal_count"),
                 "signals_rejected": raw.get("signals_rejected"),

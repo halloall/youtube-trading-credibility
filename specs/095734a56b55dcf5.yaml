@@ -2,9 +2,49 @@ claim_id: 095734a56b55dcf5
 channel: 投机实验室
 title: '炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略 #crypto'
 source_url: https://www.youtube.com/watch?v=IC-ysmoTeYM
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  large_down_day_pct: 0.10
+  huge_volume_pct: 0.90
+  volume_lookback: 20
+  default_hold_bars: 5
+direction_source: quoted
 asset: BTC-USD
+venue: binance_btc
 timeframe: 1d
-blocker: rule
-blocked_reason: "Transcript still leaves exact executable thresholds undefined: knife-catch key-support zones are discretionary (structure/supply-demand/Fib/trendline/prior highs-lows) with no numeric large-down-day or huge-volume threshold, and the RSI/volume divergence rule does not fix the divergence lookback, confirmation bar, stop, target or holding time."
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: large_down_day_volume
+  lookback: 20
+  down_pctl: 0.10
+  volume_pctl: 0.90
+  basis: 'Default interpretation of the knife-catch: buy after a large down day (return in the bottom 10% of the last 20 bars) with huge volume (top 10% of the last 20 bars).'
+exit:
+- block: time_exit
+  bars: 5
+  basis: 'Default interpretation: quick bounce exits after 5 bars when the claim gives no holding time.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: 'Default interpretation: exit by time, no fixed target for the quick bounce.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: knife-catch key-support zones are discretionary, so the rule uses a large down day and huge volume as percentiles of the last 20 bars.'
+- 'The RSI/volume divergence variant and the high-multiple variant are not separately coded; this spec tests one documented default reading of the knife-catch.'

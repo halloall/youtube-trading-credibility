@@ -2,14 +2,55 @@ claim_id: 67fe9990807db390
 channel: 投机实验室
 title: 100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！
 source_url: https://www.youtube.com/watch?v=lEraW1ntbag
-status: blocked
-rule_source: quoted
-asset: null
-timeframe: 1d
-blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: SPY
+  timeframe: 1d
+  pullback_depth_pct: 3.0
+  pullback_lookback: 20
+  trend_ma_period: 20
 direction_source: inferred
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback_depth
+  lookback: 20
+  depth_pct: 3.0
+  basis: 'Default interpretation: buy a pullback within 3% of the prior 20-bar high after a VCP breakout when price is still above its 20-day SMA.'
+- block: price_vs_ma
+  ma_type: sma
+  period: 20
+  relation: above
+  basis: 'Default interpretation: 20-day SMA support is the stated 10/20-day support default.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop below the signal bar low when the base low is not fixed.'
+target:
+  block: r_ladder
+  basis: 'Claim states a 20-25% gain against a 5% stop; 4R uses that quoted reward-to-risk reading.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 4.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 这最紧的一段里 最高的那个价就是突破点 也叫 Pivot 第三步是等买点 他之前说的买法 是价格一冲过突破点就买 还没冲过去就不能买 因为不知道形态走完了没有 成交量要比前一天大 也比平时大 才算真突破 已经比理想的买点高出两个点以上 就不追了
-  后来他更多是等回踩再买 也就是突破以后 等它跌回来一点再买 VCP 突破以后 差不多一半会回踩到突破点附近 所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着 支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位
-  就可以买 他把这叫多重优势进场点
+- 'Default interpretation: the claim names no asset; SPY daily is the default market and timeframe.'
+- 'VCP breakout-with-volume detail is reduced to a 3% pullback from the prior 20-bar high above the 20-day SMA.'

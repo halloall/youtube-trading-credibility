@@ -26,6 +26,18 @@ rows for visibility, but it is marked `counted: false` and
 Blocked rows are not tested and are not scored. A channel with blocked specs
 but no tested claims has 0 tested claims and is gray.
 
+**Default interpretations.** Some specs carry `interpretation: default` and a
+`defaults:` map of the values used when the claim leaves a rule detail open. A
+done result from such a spec counts as a tested claim and toward the channel
+band exactly like a literal spec; thresholds, weights, the 20-trade minimum,
+the duplicate rules and the multiple-testing rule do not change. Literal specs
+(no `interpretation` field, or `interpretation: literal`) are scored exactly as
+before. The scorecard index records `interpretation` and `defaults` per claim
+row and `defaults_used` per channel; the channel page states how many of its
+tested claims used defaults, and a small "default interpretation" badge marks
+those rows on the channel page and the rule card. A default-interpretation
+result judges our documented default reading as much as the creator's claim.
+
 ## Multiple-testing correction
 
 The random-control percentile compares the actual entry timing with random

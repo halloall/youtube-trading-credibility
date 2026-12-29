@@ -49,7 +49,7 @@ def test_every_shortlist_claim_has_a_valid_spec():
     }
     assert old_ready <= {s["claim_id"] for s in ready}
     shortlist_blocked = [s for s in blocked if s["claim_id"] in SHORTLIST_IDS]
-    assert len(shortlist_blocked) == 8
+    assert len(shortlist_blocked) == 3
     for s in specs:
         assert s["rule_source"] in ("quoted", "inferred", "mixed")
     for s in ready:

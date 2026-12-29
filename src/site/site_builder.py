@@ -130,6 +130,10 @@ def band_badge(band: str) -> str:
     return f'<span class="badge badge-{band}">{esc(band)}</span>'
 
 
+def default_badge() -> str:
+    return '<span class="badge badge-default">default interpretation</span>'
+
+
 def forward_band_cell(row: Any) -> str:
     result = band_for_horizon(row)
     html = band_badge(result["band"])
@@ -1018,6 +1022,7 @@ def render_channel_page(
         f'<div><dt>Winning claims</dt><dd>{esc(fmt_int(channel.get("winning_claims")))}</dd></div>',
         "</dl>",
         f'<p class="reason"><strong>Band reason:</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+        f'<p class="defaults-note">Default interpretations: {esc(fmt_int(channel.get("defaults_used", 0)))} of {tested_count} tested claims use defaults.</p>',
     ]
     if tested_count < SMALL_SAMPLE_CLAIMS:
         parts.append(
@@ -1064,8 +1069,10 @@ def render_channel_page(
                 spec.get("rule_source"),
                 "—",
             )
+            is_default = claim.get("interpretation") == "default" or spec.get("interpretation") == "default"
+            row_badge = f" {default_badge()}" if is_default else ""
             parts.append("<tr>")
-            parts.append(f'<td>{esc(title)}<br><span class="muted">{esc(claim_id)}</span></td>')
+            parts.append(f'<td>{esc(title)}<br><span class="muted">{esc(claim_id)}</span>{row_badge}</td>')
             parts.append(f"<td>{esc(asset)}</td>")
             parts.append(f"<td>{esc(timeframe)}</td>")
             parts.append(f'<td class="num">{esc(fmt_int(trades))}</td>')
@@ -1116,9 +1123,10 @@ def render_channel_page(
                 why = f"{signal_count} signal{'s' if signal_count != 1 else ''} generated, but no valid trade was opened."
             else:
                 why = "No valid trade signal."
+            row_badge = f" {default_badge()}" if spec.get("interpretation") == "default" else ""
             parts.append(
                 "<tr>"
-                f"<td>{esc(title)}<br><span class=\"muted\">{esc(claim_id)}</span></td>"
+                f"<td>{esc(title)}<br><span class=\"muted\">{esc(claim_id)}</span>{row_badge}</td>"
                 f"<td>{esc(asset)}</td><td>{esc(timeframe)}</td>"
                 f'<td class="num">{esc(fmt_int(signals))}</td>'
                 f'<td class="num">{esc(fmt_int(rejected))}</td>'
@@ -1315,14 +1323,33 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         write_channel_page(page_path, page_html)
         pages += 1
 
+    defaults_by_channel = {
+        str(ch.get("name") or ""): (
+            int(ch.get("defaults_used") or 0),
+            int(ch.get("tested_claims") or 0),
+        )
+        for ch in channels
+    }
     for stem in sorted(cards):
         card_html = render_markdown(cards[stem])
+        card_spec = specs.get(stem) or {}
+        is_default = card_spec.get("interpretation") == "default"
+        card_parts = [
+            '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>'
+        ]
+        if is_default:
+            card_parts.append(f'<p>{default_badge()}</p>')
+        card_channel = card_spec.get("channel") or (summary_by_id.get(stem) or {}).get("channel")
+        channel_counts = defaults_by_channel.get(str(card_channel or ""))
+        if channel_counts is not None:
+            card_parts.append(
+                '<p class="defaults-note">Default interpretations: '
+                f"{channel_counts[0]} of {channel_counts[1]} tested claims on this channel use defaults.</p>"
+            )
+        card_parts.append(card_html)
         page_html = render_page(
             title=f"Rule card {stem} — Red and black list",
-            body=(
-                '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>\n'
-                f"{card_html}"
-            ),
+            body="\n".join(card_parts),
             index=index,
             prefix="../",
         )

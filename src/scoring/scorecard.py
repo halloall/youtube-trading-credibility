@@ -336,6 +336,8 @@ def build_scorecards(
             if spec is None:
                 spec = _load_spec(root, row.get("spec_path"), cid)
             score, adj, _ = claim_score(row, n_attempts)
+            interpretation = "default" if spec and spec.get("interpretation") == "default" else "literal"
+            defaults = dict(spec.get("defaults") or {}) if interpretation == "default" else {}
             trades = row.get("trades")
             counted = True
             excluded_reason = None
@@ -356,6 +358,8 @@ def build_scorecards(
                     "asset": row.get("asset"),
                     "timeframe": row.get("timeframe"),
                     "rule_source": row.get("rule_source"),
+                    "interpretation": interpretation,
+                    "defaults": defaults,
                     "trades": trades,
                     "profit_factor": row.get("profit_factor"),
                     "total_return": row.get("total_return"),
@@ -375,6 +379,7 @@ def build_scorecards(
         tested_claims = len(counted_rows)
         total_trades = sum(int(r["trades"] or 0) for r in counted_rows)
         winning_claims = sum(1 for r in counted_rows if r["winning"])
+        defaults_used = sum(1 for r in counted_rows if r.get("interpretation") == "default")
         if total_trades > 0:
             base = sum(float(r["score"]) * int(r["trades"] or 0) for r in counted_rows) / total_trades
         else:
@@ -417,6 +422,7 @@ def build_scorecards(
                 "band": band,
                 "reason": reason,
                 "winning_claims": winning_claims,
+                "defaults_used": defaults_used,
                 "duplicate_penalty": duplicate_penalty,
                 "computed_on": computed_on,
                 "blocked_claims": [

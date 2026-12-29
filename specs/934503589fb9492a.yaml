@@ -3,14 +3,56 @@ channel: 投机实验室
 title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
 source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
 source_type: video
-status: blocked
-rule_source: quoted
-asset: BTC
-timeframe: 5m
-blocker: rule
-blocked_reason: Pullback entry relies on discretionary 'stable pullback', 'first divergence', 'leader', 'not too high' and
-  box-top 3% conditions; a fixed 20-bar swing pullback would guess.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  pullback_depth_pct: 3.0
+  pullback_box_lookback: 288
+  breakout_retest_window: 48
+  stabilization_ma_period: 50
+  default_target_r: 2.0
 direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 5m
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback_depth
+  lookback: 288
+  breakout_lookback: 48
+  depth_pct: 3.0
+  basis: 'Default interpretation: after a close breaks the prior 288-bar (24h) box top, buy a retest within 3% of that box top in the next 48 bars that closes up.'
+- block: pullback
+  target: ma
+  ma_type: sma
+  ma_period: 50
+  basis: 'Default interpretation: the pullback must also touch and close back above the 50-bar SMA as the stability test.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop below the signal bar low, as the claim says to put the stop below the pullback low.'
+target:
+  block: r_ladder
+  basis: 'Default interpretation: plain 2R target when the claim gives only a qualitative take-profit rule.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 做突破 其实是做的突破位下面的结构 真的突破也会反复回踩 等它回踩踩稳了再进 回踩的新手标准是 回落到离箱顶3%以内 或者跌回箱体里都算 有人问过他 除了等回踩 还有什么办法分辨真假突破 他的回答是没有 对散户来说 这都是概率问题 第二个位置是承接
-  龙头拉起来以后 途中的小回调叫小分歧 第一次小分歧就是承接的位置 前提有两个 必须是龙头 位置不能太高 在回调的低点去接 止损就放在这个低点的下面 第一次 第二次的小分歧都可以接 到了第三次就不要再做多了 这时候整波上涨已经到了相对高位 第三个位置是二波
+- 'Default interpretation: the discretionary stable-pullback and first-divergence conditions are replaced by a 3% pullback to a 24h box top after breakout plus a 50-bar SMA touch.'
+- 'Stop at the signal bar low; plain 2R target.'

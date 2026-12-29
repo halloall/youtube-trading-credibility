@@ -1,0 +1,5300 @@
+{
+  "claim_id": "f5f88f2fee09ca7b",
+  "meta": {
+    "claim_id": "f5f88f2fee09ca7b",
+    "channel": "The Rumers",
+    "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+    "direction_source": "quoted",
+    "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+    "published_at": null,
+    "claim_quote": "So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy. So, now I have one first green candlestick.",
+    "claim_claimed_numbers": {
+      "win_rate_pct": null,
+      "return_pct": null,
+      "multiple": null,
+      "trade_count": null,
+      "period": null,
+      "raw": []
+    },
+    "spec_path": "specs/f5f88f2fee09ca7b.yaml",
+    "generated_at": "2026-12-29T14:17:16+00:00",
+    "engine": "general_backtest_engine_phase4",
+    "spec": {
+      "claim_id": "f5f88f2fee09ca7b",
+      "channel": "The Rumers",
+      "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+      "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+      "status": "ready",
+      "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "asset": "QQQ",
+        "swing_pivot_length": 3,
+        "target_lookback": 20
+      },
+      "direction_source": "quoted",
+      "asset": "QQQ",
+      "venue": "nasdaq_intraday",
+      "timeframe": "1h",
+      "data": {
+        "start": "2020-01-01T00:00:00Z",
+        "end": null,
+        "start_ts": "2020-01-01T00:00:00+00:00",
+        "end_ts": null
+      },
+      "side": "long",
+      "entry_timing": "next_open",
+      "entry": [
+        {
+          "block": "price_action",
+          "pattern": "close_beyond_range",
+          "prev_color": "green",
+          "basis": "Default interpretation: wait for a green candle, then buy a close above that green candle high."
+        }
+      ],
+      "exit": [],
+      "stop": {
+        "block": "signal_bar_extreme",
+        "basis": "Default interpretation: stop below the signal bar low when the green candle low is not the retest bar."
+      },
+      "target": {
+        "block": "swing_level",
+        "level": "high",
+        "lookback": 20,
+        "pivot": 3,
+        "basis": "Default interpretation: target the previous resistance/swing high within 20 bars (3-bar pivots)."
+      },
+      "sizing": {
+        "mode": "fixed_risk",
+        "risk_pct": 1.0,
+        "initial_equity": 10000.0,
+        "leverage_mode": "no_leverage",
+        "max_leverage": 1.0
+      },
+      "costs": {
+        "fee_rate": 0.0005,
+        "slippage_ticks": 1.0,
+        "tick_size": 0.01
+      },
+      "notes": [
+        "Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.",
+        "Previous resistance target uses a 20-bar lookback and 3-bar swing pivots."
+      ],
+      "spec_path": "/workspace/chats/0ce3739ff8f5757e8fb13b52/specs/f5f88f2fee09ca7b.yaml"
+    },
+    "data": {
+      "venue": "nasdaq_intraday",
+      "asset": "QQQ",
+      "timeframe": "1h",
+      "source_path": "data/intraday/interval=5m/symbol=QQQ/part.parquet",
+      "source_rows": 9213,
+      "source_first_timestamp": "2025-10-28T13:30:00+00:00",
+      "source_last_timestamp": "2026-12-28T20:55:00+00:00",
+      "resampling": "UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated",
+      "bars": 828,
+      "expected_5m_per_bar": 12,
+      "partial_buckets": 123,
+      "first_bar": "2025-10-28T13:00:00+00:00",
+      "last_bar": "2026-12-28T20:00:00+00:00"
+    },
+    "window": {
+      "start": "2025-10-28T13:00:00+00:00",
+      "end": "2026-12-28T21:00:00+00:00",
+      "bars": 828
+    },
+    "random_runs": 200,
+    "random_seed": 20261229,
+    "notes": [
+      "Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.",
+      "Previous resistance target uses a 20-bar lookback and 3-bar swing pivots."
+    ]
+  },
+  "metrics": {
+    "trades": 50,
+    "trades_total": 50,
+    "wins": 15,
+    "losses": 35,
+    "breakeven": 0,
+    "win_rate": 0.3,
+    "profit_factor": 0.7924495489401431,
+    "expectancy_R": -0.5657911054895094,
+    "median_R": -1.2113949952076037,
+    "avg_win_R": 1.7597862986082329,
+    "avg_loss_R": -1.5624671358171132,
+    "median_win_R": 0.8026822369397232,
+    "median_loss_R": -1.3332348674777306,
+    "expectancy_account_pct": -0.0715022540355977,
+    "total_return": -0.037212872455657964,
+    "annualized_return": -0.0319673815391065,
+    "max_drawdown": 0.08464393698951564,
+    "avg_hold_bars": 3.7,
+    "avg_hold_hours": 3.7,
+    "avg_hold_days": 0.15416666666666667,
+    "exposure": 0.22342995169082125,
+    "close_exposure": 0.16304347826086957,
+    "final_equity": 9627.87127544342,
+    "initial_equity": 10000.0,
+    "years": 1.1672370522473192,
+    "avg_win_account_pct": 0.9874559843016051,
+    "avg_loss_account_pct": -0.525341499037256,
+    "bars": 828,
+    "window_start": "2025-10-28T13:00:00+00:00",
+    "window_end": "2026-12-28T21:00:00+00:00",
+    "signals_total": 151,
+    "signals_long": 151,
+    "signals_short": 0,
+    "skipped_position_open": 30,
+    "skipped_invalid_stop": 4,
+    "skipped_stop_too_wide": 0,
+    "skipped_no_equity": 0,
+    "skipped_no_next_bar": 1,
+    "skipped_invalid_target": 66
+  },
+  "benchmark": {
+    "label": "buy_and_hold",
+    "entry_ts": "2025-10-28T13:00:00+00:00",
+    "exit_ts": "2026-12-28T21:00:00+00:00",
+    "entry_ref": 630.3200073242188,
+    "entry": 630.3300073242187,
+    "exit_ref": 678.7000122070312,
+    "exit": 678.6900122070313,
+    "size": 0.0015864705604688696,
+    "fees": 0.0010383608620253564,
+    "total_return": 0.07568336318868751,
+    "annualized_return": 0.06449795228991273,
+    "max_drawdown": 0.1996121461759933,
+    "exposure": 1.0,
+    "bars": 828,
+    "years": 1.1672370522473192
+  },
+  "random_control": {
+    "runs": 200,
+    "seed": 20261229,
+    "trade_count": 50,
+    "method": "Random entry bars drawn uniformly in the same window, same side mix and same hold-time multiset as actual trades; fixed exit after matched hold; no stop/target; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order.",
+    "positive_runs": 66,
+    "positive_run_rate": 0.33,
+    "profit_factor_infinite_runs": 0,
+    "total_return": {
+      "count": 200,
+      "mean": -0.023279144043797183,
+      "median": -0.04209463770944438,
+      "p05": -0.15142859372262069,
+      "p95": 0.1722407764975978,
+      "min": -0.22648549947461283,
+      "max": 0.5751323059545741,
+      "actual": -0.037212872455657964,
+      "percentile": 0.53
+    },
+    "win_rate": {
+      "count": 200,
+      "mean": 0.4232,
+      "median": 0.42,
+      "p05": 0.32,
+      "p95": 0.54,
+      "min": 0.28,
+      "max": 0.62,
+      "actual": 0.3,
+      "percentile": 0.045
+    },
+    "profit_factor": {
+      "count": 200,
+      "mean": 0.9380207121237462,
+      "median": 0.7474203238159808,
+      "p05": 0.30844947054067573,
+      "p95": 2.091205698718729,
+      "min": 0.17503275724996364,
+      "max": 7.13706969102506,
+      "actual": 0.7924495489401431,
+      "percentile": 0.525
+    },
+    "expectancy_R": {
+      "count": 200,
+      "mean": -0.29909046512120957,
+      "median": -0.32389012399054506,
+      "p05": -1.2048324969642072,
+      "p95": 0.6612112761336933,
+      "min": -2.198590097582515,
+      "max": 2.183294141380105,
+      "actual": -0.5657911054895094,
+      "percentile": 0.315
+    },
+    "max_drawdown": {
+      "count": 200,
+      "mean": 0.10047249288165887,
+      "median": 0.09612169341014398,
+      "p05": 0.04014797444703182,
+      "p95": 0.18936631666036155,
+      "min": 0.024557961816185223,
+      "max": 0.25441054528926454,
+      "actual": 0.08464393698951564,
+      "percentile": 0.385
+    }
+  },
+  "walk_forward": {
+    "split_fraction": 0.7,
+    "split_time": "2026-10-02T13:00:00+00:00",
+    "in_sample": {
+      "start": "2025-10-28T13:00:00+00:00",
+      "end": "2026-10-02T13:00:00+00:00",
+      "bars": 414,
+      "metrics": {
+        "trades": 26,
+        "trades_total": 26,
+        "wins": 7,
+        "losses": 19,
+        "breakeven": 0,
+        "win_rate": 0.2692307692307692,
+        "profit_factor": 0.6552493046082711,
+        "expectancy_R": -0.7647998651395334,
+        "median_R": -1.2269742950378906,
+        "avg_win_R": 1.4159996257318166,
+        "avg_loss_R": -1.5682523091447675,
+        "median_win_R": 0.7356109130569811,
+        "median_loss_R": -1.400158745309319,
+        "expectancy_account_pct": -0.10423547898484083,
+        "total_return": -0.027403590333464845,
+        "annualized_return": -0.10971029210628713,
+        "max_drawdown": 0.045338477248038966,
+        "avg_hold_bars": 3.3846153846153846,
+        "avg_hold_hours": 3.3846153846153846,
+        "avg_hold_days": 0.14102564102564102,
+        "exposure": 0.21256038647342995,
+        "close_exposure": 0.1497584541062802,
+        "final_equity": 9725.964096665351,
+        "initial_equity": 10000.0,
+        "years": 0.23910563540953686,
+        "avg_win_account_pct": 0.7527359463133375,
+        "avg_loss_account_pct": -0.4199617935683802,
+        "bars": 414,
+        "window_start": "2025-10-28T13:00:00+00:00",
+        "window_end": "2026-01-23T21:00:00+00:00",
+        "signals_total": 75,
+        "signals_long": 75,
+        "signals_short": 0,
+        "skipped_position_open": 14,
+        "skipped_invalid_stop": 3,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 32
+      },
+      "benchmark": {
+        "label": "buy_and_hold",
+        "entry_ts": "2025-10-28T13:00:00+00:00",
+        "exit_ts": "2026-01-23T21:00:00+00:00",
+        "entry_ref": 630.3200073242188,
+        "entry": 630.3300073242187,
+        "exit_ref": 622.77001953125,
+        "exit": 622.76001953125,
+        "size": 0.0015864705604688696,
+        "fees": 0.0009939952186116732,
+        "total_return": -0.013003557995265314,
+        "annualized_return": -0.053269533454231244,
+        "max_drawdown": 0.08448287013406092,
+        "exposure": 1.0,
+        "bars": 414,
+        "years": 0.23910563540953686
+      },
+      "trades": [
+        {
+          "side": "long",
+          "signal_ts": "2025-11-03T17:00:00+00:00",
+          "signal_bar": 31,
+          "entry_ts": "2025-11-03T18:00:00+00:00",
+          "entry_bar": 32,
+          "entry_ref": 633.0650024414062,
+          "entry": 633.0750024414062,
+          "stop": 631.469970703125,
+          "stop_initial": 631.469970703125,
+          "targets": [
+            {
+              "price": 634.1699829101562,
+              "r_multiple": 0.6927639383155397,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-03T19:00:00+00:00",
+          "exit_bar": 33,
+          "exit_raw": 631.469970703125,
+          "exit": 631.4599707031251,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-03T19:00:00+00:00",
+              "bar": 33,
+              "raw": 631.469970703125,
+              "fill": 631.459970703125,
+              "size": 15.79591669460293,
+              "fraction": 1.0,
+              "fee": 4.987244546601485,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 15.79591669460293,
+          "notional_entry": 10000.0,
+          "risk_dollars": 25.352947630084213,
+          "stop_distance_frac": 0.0025352947630084216,
+          "fees": 9.987244546601485,
+          "pnl": -35.498151343631584,
+          "pnl_pct": -0.35498151343631584,
+          "r_multiple": -1.400158745309319,
+          "won": false,
+          "equity_before": 10000.0,
+          "equity_after": 9964.501848656368
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-05T15:00:00+00:00",
+          "signal_bar": 43,
+          "entry_ts": "2025-11-05T16:00:00+00:00",
+          "entry_bar": 44,
+          "entry_ref": 622.8200073242188,
+          "entry": 622.8300073242187,
+          "stop": 620.3400268554688,
+          "stop_initial": 620.3400268554688,
+          "targets": [
+            {
+              "price": 633.4199829101562,
+              "r_multiple": 4.274217365623154,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-06T14:00:00+00:00",
+          "exit_bar": 49,
+          "exit_raw": 620.3400268554688,
+          "exit": 620.3300268554688,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-06T14:00:00+00:00",
+              "bar": 49,
+              "raw": 620.3400268554688,
+              "fill": 620.3300268554688,
+              "size": 15.998750431864265,
+              "fraction": 1.0,
+              "fee": 4.962252642526151,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 6,
+          "hold_hours": 6.0,
+          "size": 15.998750431864265,
+          "notional_entry": 9964.501848656368,
+          "risk_dollars": 39.836576099747504,
+          "stop_distance_frac": 0.003997849235696528,
+          "fees": 9.944503566854335,
+          "pnl": -49.941067170920334,
+          "pnl_pct": -0.5011898028565721,
+          "r_multiple": -1.2536485827966746,
+          "won": false,
+          "equity_before": 9964.501848656368,
+          "equity_after": 9914.560781485447
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-07T18:00:00+00:00",
+          "signal_bar": 60,
+          "entry_ts": "2025-11-07T19:00:00+00:00",
+          "entry_bar": 61,
+          "entry_ref": 603.8800048828125,
+          "entry": 603.8900048828125,
+          "stop": 601.4450073242188,
+          "stop_initial": 601.4450073242188,
+          "targets": [
+            {
+              "price": 616.1300048828125,
+              "r_multiple": 5.030805865396666,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-10T14:00:00+00:00",
+          "exit_bar": 63,
+          "exit_raw": 618.8900146484375,
+          "exit": 618.8800146484375,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2025-11-10T14:00:00+00:00",
+              "bar": 63,
+              "raw": 618.8900146484375,
+              "fill": 618.8800146484375,
+              "size": 16.4178255995633,
+              "fraction": 1.0,
+              "fee": 5.080332073776614,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 3,
+          "hold_hours": 3.0,
+          "size": 16.4178255995633,
+          "notional_entry": 9914.560781485447,
+          "risk_dollars": 40.14154350835009,
+          "stop_distance_frac": 0.004048746524738729,
+          "fees": 10.037612464519338,
+          "pnl": 236.06575360326298,
+          "pnl_pct": 2.381000619251784,
+          "r_multiple": 5.880833993196038,
+          "won": true,
+          "equity_before": 9914.560781485447,
+          "equity_after": 10150.62653508871
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-10T14:00:00+00:00",
+          "signal_bar": 63,
+          "entry_ts": "2025-11-10T15:00:00+00:00",
+          "entry_bar": 64,
+          "entry_ref": 621.280029296875,
+          "entry": 621.290029296875,
+          "stop": 618.6099853515625,
+          "stop_initial": 618.6099853515625,
+          "targets": [
+            {
+              "price": 626.5999755859375,
+              "r_multiple": 1.992456453161432,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-10T15:00:00+00:00",
+          "exit_bar": 64,
+          "exit_raw": 618.6099853515625,
+          "exit": 618.5999853515625,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-10T15:00:00+00:00",
+              "bar": 64,
+              "raw": 618.6099853515625,
+              "fill": 618.5999853515625,
+              "size": 16.337983963103923,
+              "fraction": 1.0,
+              "fee": 5.053338320125075,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 16.337983963103923,
+          "notional_entry": 10150.62653508871,
+          "risk_dollars": 43.78651499892924,
+          "stop_distance_frac": 0.004313676091576014,
+          "fees": 10.128651587669431,
+          "pnl": -54.07854642622956,
+          "pnl_pct": -0.5327606748144138,
+          "r_multiple": -1.2350502529729073,
+          "won": false,
+          "equity_before": 10150.62653508871,
+          "equity_after": 10096.54798866248
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-10T19:00:00+00:00",
+          "signal_bar": 68,
+          "entry_ts": "2025-11-10T20:00:00+00:00",
+          "entry_bar": 69,
+          "entry_ref": 622.9000244140625,
+          "entry": 622.9100244140625,
+          "stop": 621.4400024414062,
+          "stop_initial": 621.4400024414062,
+          "targets": [
+            {
+              "price": 626.5999755859375,
+              "r_multiple": 2.5341749926842523,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-11T14:00:00+00:00",
+          "exit_bar": 70,
+          "exit_raw": 620.5700073242188,
+          "exit": 620.5600073242188,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-11T14:00:00+00:00",
+              "bar": 70,
+              "raw": 620.5700073242188,
+              "fill": 620.5600073242188,
+              "size": 16.20867796783292,
+              "fraction": 1.0,
+              "fee": 5.02922865921715,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 16.20867796783292,
+          "notional_entry": 10096.54798866248,
+          "risk_dollars": 23.8271127604235,
+          "stop_distance_frac": 0.002359926658812419,
+          "fees": 10.07750265354839,
+          "pnl": -48.16817288172932,
+          "pnl_pct": -0.4770756592829338,
+          "r_multiple": -2.0215698547301955,
+          "won": false,
+          "equity_before": 10096.54798866248,
+          "equity_after": 10048.37981578075
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-11T18:00:00+00:00",
+          "signal_bar": 74,
+          "entry_ts": "2025-11-11T19:00:00+00:00",
+          "entry_bar": 75,
+          "entry_ref": 622.5900268554688,
+          "entry": 622.6000268554687,
+          "stop": 620.6069946289062,
+          "stop_initial": 620.6069946289062,
+          "targets": [
+            {
+              "price": 624.2899780273438,
+              "r_multiple": 0.8572483841181903,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-12T14:00:00+00:00",
+          "exit_bar": 77,
+          "exit_raw": 620.6069946289062,
+          "exit": 620.5969946289063,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-12T14:00:00+00:00",
+              "bar": 77,
+              "raw": 620.6069946289062,
+              "fill": 620.5969946289063,
+              "size": 16.13938223956003,
+              "fraction": 1.0,
+              "fee": 5.008026056519051,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 3,
+          "hold_hours": 3.0,
+          "size": 16.13938223956003,
+          "notional_entry": 10048.37981578075,
+          "risk_dollars": 32.16630892025345,
+          "stop_distance_frac": 0.0032011438172089195,
+          "fees": 10.032215964409428,
+          "pnl": -42.35991870705833,
+          "pnl_pct": -0.4215596890608478,
+          "r_multiple": -1.3169033106060388,
+          "won": false,
+          "equity_before": 10048.37981578075,
+          "equity_after": 10006.019897073693
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-14T15:00:00+00:00",
+          "signal_bar": 92,
+          "entry_ts": "2025-11-14T16:00:00+00:00",
+          "entry_bar": 93,
+          "entry_ref": 609.72998046875,
+          "entry": 609.73998046875,
+          "stop": 602.9299926757812,
+          "stop_initial": 602.9299926757812,
+          "targets": [
+            {
+              "price": 621.7000122070312,
+              "r_multiple": 1.7603019450503092,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-17T19:00:00+00:00",
+          "exit_bar": 103,
+          "exit_raw": 602.9299926757812,
+          "exit": 602.9199926757813,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-17T19:00:00+00:00",
+              "bar": 103,
+              "raw": 602.9299926757812,
+              "fill": 602.9199926757813,
+              "size": 14.693153939871713,
+              "fraction": 1.0,
+              "fee": 4.42939813290579,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 11,
+          "hold_hours": 11.0,
+          "size": 14.693153939871713,
+          "notional_entry": 8959.003396321716,
+          "risk_dollars": 100.06019897073693,
+          "stop_distance_frac": 0.011168675191240412,
+          "fees": 8.908899831066648,
+          "pnl": -109.11603034120216,
+          "pnl_pct": -1.0905038313297144,
+          "r_multiple": -1.0905038313297144,
+          "won": false,
+          "equity_before": 10006.019897073693,
+          "equity_after": 9896.903866732491
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-18T17:00:00+00:00",
+          "signal_bar": 108,
+          "entry_ts": "2025-11-18T18:00:00+00:00",
+          "entry_bar": 109,
+          "entry_ref": 600.4149780273438,
+          "entry": 600.4249780273437,
+          "stop": 594.0999755859375,
+          "stop_initial": 594.0999755859375,
+          "targets": [
+            {
+              "price": 612.47998046875,
+              "r_multiple": 1.9105301309621612,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-20T14:00:00+00:00",
+          "exit_bar": 119,
+          "exit_raw": 612.47998046875,
+          "exit": 612.46998046875,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2025-11-20T14:00:00+00:00",
+              "bar": 119,
+              "raw": 612.47998046875,
+              "fill": 612.46998046875,
+              "size": 15.647272800944734,
+              "fraction": 1.0,
+              "fee": 4.791742433391913,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 11,
+          "hold_hours": 11.0,
+          "size": 15.647272800944734,
+          "notional_entry": 9395.013427695096,
+          "risk_dollars": 98.96903866732491,
+          "stop_distance_frac": 0.01053420938980023,
+          "fees": 9.48924914723946,
+          "pnl": 178.98218994148976,
+          "pnl_pct": 1.8084664896374463,
+          "r_multiple": 1.8084664896374463,
+          "won": true,
+          "equity_before": 9896.903866732491,
+          "equity_after": 10075.88605667398
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-24T15:00:00+00:00",
+          "signal_bar": 134,
+          "entry_ts": "2025-11-24T16:00:00+00:00",
+          "entry_bar": 135,
+          "entry_ref": 601.4840087890625,
+          "entry": 601.4940087890625,
+          "stop": 598.6900024414062,
+          "stop_initial": 598.6900024414062,
+          "targets": [
+            {
+              "price": 614.02001953125,
+              "r_multiple": 4.486750988487668,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-25T14:00:00+00:00",
+          "exit_bar": 140,
+          "exit_raw": 598.6900024414062,
+          "exit": 598.6800024414063,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-11-25T14:00:00+00:00",
+              "bar": 140,
+              "raw": 598.6900024414062,
+              "fill": 598.6800024414063,
+              "size": 16.75143211643773,
+              "fraction": 1.0,
+              "fee": 5.014373710182996,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 6,
+          "hold_hours": 6.0,
+          "size": 16.75143211643773,
+          "notional_entry": 10075.88605667398,
+          "risk_dollars": 46.971121986824016,
+          "stop_distance_frac": 0.00466173612153064,
+          "fees": 10.052316738519986,
+          "pnl": -57.19095304650822,
+          "pnl_pct": -0.567602221033718,
+          "r_multiple": -1.217576898898668,
+          "won": false,
+          "equity_before": 10075.88605667398,
+          "equity_after": 10018.695103627471
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-11-25T17:00:00+00:00",
+          "signal_bar": 143,
+          "entry_ts": "2025-11-25T18:00:00+00:00",
+          "entry_bar": 144,
+          "entry_ref": 606.6400146484375,
+          "entry": 606.6500146484375,
+          "stop": 604.4000244140625,
+          "stop_initial": 604.4000244140625,
+          "targets": [
+            {
+              "price": 606.6799926757812,
+              "r_multiple": 0.01784741144414169,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-11-25T18:00:00+00:00",
+          "exit_bar": 144,
+          "exit_raw": 606.6799926757812,
+          "exit": 606.6699926757813,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2025-11-25T18:00:00+00:00",
+              "bar": 144,
+              "raw": 606.6799926757812,
+              "fill": 606.6699926757813,
+              "size": 16.514785892543745,
+              "fraction": 1.0,
+              "fee": 5.0095125182358045,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 16.514785892543745,
+          "notional_entry": 10018.695103627471,
+          "risk_dollars": 37.1581069810173,
+          "stop_distance_frac": 0.003708876914276336,
+          "fees": 10.018860070049541,
+          "pnl": -9.688927225911824,
+          "pnl_pct": -0.09670847476338262,
+          "r_multiple": -0.26074867675206215,
+          "won": false,
+          "equity_before": 10018.695103627471,
+          "equity_after": 10009.006176401559
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-01T16:00:00+00:00",
+          "signal_bar": 160,
+          "entry_ts": "2025-12-01T17:00:00+00:00",
+          "entry_bar": 161,
+          "entry_ref": 617.989990234375,
+          "entry": 617.999990234375,
+          "stop": 615.280029296875,
+          "stop_initial": 615.280029296875,
+          "targets": [
+            {
+              "price": 619.239990234375,
+              "r_multiple": 0.46126126126126127,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-01T17:00:00+00:00",
+          "exit_bar": 161,
+          "exit_raw": 619.239990234375,
+          "exit": 619.229990234375,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2025-12-01T17:00:00+00:00",
+              "bar": 161,
+              "raw": 619.239990234375,
+              "fill": 619.229990234375,
+              "size": 16.195803130361973,
+              "fraction": 1.0,
+              "fee": 5.014463507125952,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 16.195803130361973,
+          "notional_entry": 10009.006176401559,
+          "risk_dollars": 44.05195186602464,
+          "stop_distance_frac": 0.004401231360001239,
+          "fees": 10.01896659532673,
+          "pnl": 9.901871255018788,
+          "pnl_pct": 0.0989296147939706,
+          "r_multiple": 0.22477712872141026,
+          "won": true,
+          "equity_before": 10009.006176401559,
+          "equity_after": 10018.908047656578
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-02T19:00:00+00:00",
+          "signal_bar": 170,
+          "entry_ts": "2025-12-02T20:00:00+00:00",
+          "entry_bar": 171,
+          "entry_ref": 622.8800048828125,
+          "entry": 622.8900048828125,
+          "stop": 621.2000122070312,
+          "stop_initial": 621.2000122070312,
+          "targets": [
+            {
+              "price": 623.75,
+              "r_multiple": 0.5178564940962761,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-03T14:00:00+00:00",
+          "exit_bar": 172,
+          "exit_raw": 619.5999755859375,
+          "exit": 619.5899755859375,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-03T14:00:00+00:00",
+              "bar": 172,
+              "raw": 619.5999755859375,
+              "fill": 619.5899755859375,
+              "size": 16.08455420558801,
+              "fraction": 1.0,
+              "fee": 4.9829142737754815,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 16.08455420558801,
+          "notional_entry": 10018.908047656578,
+          "risk_dollars": 27.18277880065009,
+          "stop_distance_frac": 0.0027131478471856168,
+          "fees": 9.99236829760377,
+          "pnl": -63.0718684032179,
+          "pnl_pct": -0.6295283687923496,
+          "r_multiple": -2.320287740475948,
+          "won": false,
+          "equity_before": 10018.908047656578,
+          "equity_after": 9955.83617925336
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-03T15:00:00+00:00",
+          "signal_bar": 173,
+          "entry_ts": "2025-12-03T16:00:00+00:00",
+          "entry_bar": 174,
+          "entry_ref": 621.260009765625,
+          "entry": 621.270009765625,
+          "stop": 619.3800048828125,
+          "stop_initial": 619.3800048828125,
+          "targets": [
+            {
+              "price": 623.75,
+              "r_multiple": 1.3244594506850205,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-03T19:00:00+00:00",
+          "exit_bar": 177,
+          "exit_raw": 623.75,
+          "exit": 623.74,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2025-12-03T19:00:00+00:00",
+              "bar": 177,
+              "raw": 623.75,
+              "fill": 623.74,
+              "size": 16.024974685337238,
+              "fraction": 1.0,
+              "fee": 4.997708855116125,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 4,
+          "hold_hours": 4.0,
+          "size": 16.024974685337238,
+          "notional_entry": 9955.83617925336,
+          "risk_dollars": 30.28728040223394,
+          "stop_distance_frac": 0.003042163396114192,
+          "fees": 9.975626944742805,
+          "pnl": 29.605904034147056,
+          "pnl_pct": 0.2973723502586536,
+          "r_multiple": 0.9775028870523276,
+          "won": true,
+          "equity_before": 9955.83617925336,
+          "equity_after": 9985.442083287508
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-04T16:00:00+00:00",
+          "signal_bar": 181,
+          "entry_ts": "2025-12-04T17:00:00+00:00",
+          "entry_bar": 182,
+          "entry_ref": 623.22998046875,
+          "entry": 623.23998046875,
+          "stop": 619.9600219726562,
+          "stop_initial": 619.9600219726562,
+          "targets": [
+            {
+              "price": 623.75,
+              "r_multiple": 0.15902939804013067,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-04T19:00:00+00:00",
+          "exit_bar": 184,
+          "exit_raw": 619.9600219726562,
+          "exit": 619.9500219726563,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-04T19:00:00+00:00",
+              "bar": 184,
+              "raw": 619.9600219726562,
+              "fill": 619.9500219726563,
+              "size": 16.021825293969872,
+              "fraction": 1.0,
+              "fee": 4.9663654715193415,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 3,
+          "hold_hours": 3.0,
+          "size": 16.021825293969872,
+          "notional_entry": 9985.442083287508,
+          "risk_dollars": 52.55092199588608,
+          "stop_distance_frac": 0.005262753672552947,
+          "fees": 9.959086513163095,
+          "pnl": -62.67022676198873,
+          "pnl_pct": -0.6276159456863608,
+          "r_multiple": -1.1925618881985522,
+          "won": false,
+          "equity_before": 9985.442083287508,
+          "equity_after": 9922.771856525518
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-09T16:00:00+00:00",
+          "signal_bar": 202,
+          "entry_ts": "2025-12-09T17:00:00+00:00",
+          "entry_bar": 203,
+          "entry_ref": 625.22998046875,
+          "entry": 625.23998046875,
+          "stop": 624.27001953125,
+          "stop_initial": 624.27001953125,
+          "targets": [
+            {
+              "price": 628.8400268554688,
+              "r_multiple": 3.760618006103764,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-10T14:00:00+00:00",
+          "exit_bar": 207,
+          "exit_raw": 623.8400268554688,
+          "exit": 623.8300268554688,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-10T14:00:00+00:00",
+              "bar": 207,
+              "raw": 623.8400268554688,
+              "fill": 623.8300268554688,
+              "size": 15.87034125534694,
+              "fraction": 1.0,
+              "fee": 4.950197705764268,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 5,
+          "hold_hours": 5.0,
+          "size": 15.87034125534694,
+          "notional_entry": 9922.771856525518,
+          "risk_dollars": 15.393611082481101,
+          "stop_distance_frac": 0.0015513418332154631,
+          "fees": 9.911583634027027,
+          "pnl": -32.288028631009645,
+          "pnl_pct": -0.32539323787612884,
+          "r_multiple": -2.097495412740124,
+          "won": false,
+          "equity_before": 9922.771856525518,
+          "equity_after": 9890.483827894508
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-10T17:00:00+00:00",
+          "signal_bar": 210,
+          "entry_ts": "2025-12-10T18:00:00+00:00",
+          "entry_bar": 211,
+          "entry_ref": 624.260009765625,
+          "entry": 624.270009765625,
+          "stop": 623.0800170898438,
+          "stop_initial": 623.0800170898438,
+          "targets": [
+            {
+              "price": 625.8699951171875,
+              "r_multiple": 1.36440283453163,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-10T18:00:00+00:00",
+          "exit_bar": 211,
+          "exit_raw": 623.0800170898438,
+          "exit": 623.0700170898438,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-10T18:00:00+00:00",
+              "bar": 211,
+              "raw": 623.0800170898438,
+              "fill": 623.0700170898438,
+              "size": 15.843278826749625,
+              "fraction": 1.0,
+              "fee": 4.935736004671025,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.843278826749625,
+          "notional_entry": 9890.483827894508,
+          "risk_dollars": 18.853385764192065,
+          "stop_distance_frac": 0.001906214710246949,
+          "fees": 9.880977918618278,
+          "pnl": -28.892796471077695,
+          "pnl_pct": -0.2921272303139533,
+          "r_multiple": -1.5324990870315358,
+          "won": false,
+          "equity_before": 9890.483827894508,
+          "equity_after": 9861.59103142343
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-11T19:00:00+00:00",
+          "signal_bar": 219,
+          "entry_ts": "2025-12-11T20:00:00+00:00",
+          "entry_bar": 220,
+          "entry_ref": 624.97998046875,
+          "entry": 624.98998046875,
+          "stop": 623.6849975585938,
+          "stop_initial": 623.6849975585938,
+          "targets": [
+            {
+              "price": 625.8699951171875,
+              "r_multiple": 0.6872790686713485,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-12T14:00:00+00:00",
+          "exit_bar": 221,
+          "exit_raw": 621.8690185546875,
+          "exit": 621.8590185546875,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-12T14:00:00+00:00",
+              "bar": 221,
+              "raw": 621.8690185546875,
+              "fill": 621.8590185546875,
+              "size": 15.77879860414261,
+              "fraction": 1.0,
+              "fee": 4.906094106972098,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 15.77879860414261,
+          "notional_entry": 9861.59103142343,
+          "risk_dollars": 20.591062521203256,
+          "stop_distance_frac": 0.0020880061295982504,
+          "fees": 9.836889622683813,
+          "pnl": -59.23970710191657,
+          "pnl_pct": -0.6007114563274063,
+          "r_multiple": -2.8769621305804693,
+          "won": false,
+          "equity_before": 9861.59103142343,
+          "equity_after": 9802.351324321513
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-16T20:00:00+00:00",
+          "signal_bar": 241,
+          "entry_ts": "2025-12-17T14:00:00+00:00",
+          "entry_bar": 242,
+          "entry_ref": 613.0900268554688,
+          "entry": 613.1000268554687,
+          "stop": 610.260009765625,
+          "stop_initial": 610.260009765625,
+          "targets": [
+            {
+              "price": 618.1500244140625,
+              "r_multiple": 1.787974205792913,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-17T14:00:00+00:00",
+          "exit_bar": 242,
+          "exit_raw": 610.260009765625,
+          "exit": 610.250009765625,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-17T14:00:00+00:00",
+              "bar": 242,
+              "raw": 610.260009765625,
+              "fill": 610.250009765625,
+              "size": 15.988176308842839,
+              "fraction": 1.0,
+              "fee": 4.878392374302939,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.988176308842839,
+          "notional_entry": 9802.351324321513,
+          "risk_dollars": 45.40669395254848,
+          "stop_distance_frac": 0.004632224703055252,
+          "fees": 9.779568036463695,
+          "pnl": -55.34614375210046,
+          "pnl_pct": -0.5646210987640901,
+          "r_multiple": -1.2188983371028739,
+          "won": false,
+          "equity_before": 9802.351324321513,
+          "equity_after": 9747.005180569413
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-22T17:00:00+00:00",
+          "signal_bar": 266,
+          "entry_ts": "2025-12-22T18:00:00+00:00",
+          "entry_bar": 267,
+          "entry_ref": 619.9400024414062,
+          "entry": 619.9500024414062,
+          "stop": 619.1300048828125,
+          "stop_initial": 619.1300048828125,
+          "targets": [
+            {
+              "price": 621.6500244140625,
+              "r_multiple": 2.1111446010097206,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-22T18:00:00+00:00",
+          "exit_bar": 267,
+          "exit_raw": 619.1300048828125,
+          "exit": 619.1200048828125,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2025-12-22T18:00:00+00:00",
+              "bar": 267,
+              "raw": 619.1300048828125,
+              "fill": 619.1200048828125,
+              "size": 15.722243958682197,
+              "fraction": 1.0,
+              "fee": 4.866977878234046,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.722243958682197,
+          "notional_entry": 9747.005180569413,
+          "risk_dollars": 12.892201661734594,
+          "stop_distance_frac": 0.0013226833702145873,
+          "fees": 9.74048046851875,
+          "pnl": -22.789904569840022,
+          "pnl_pct": -0.23381442963908072,
+          "r_multiple": -1.7677278999973176,
+          "won": false,
+          "equity_before": 9747.005180569413,
+          "equity_after": 9724.215275999573
+        },
+        {
+          "side": "long",
+          "signal_ts": "2025-12-23T16:00:00+00:00",
+          "signal_bar": 272,
+          "entry_ts": "2025-12-23T17:00:00+00:00",
+          "entry_bar": 273,
+          "entry_ref": 621.239990234375,
+          "entry": 621.249990234375,
+          "stop": 620.1400146484375,
+          "stop_initial": 620.1400146484375,
+          "targets": [
+            {
+              "price": 621.6500244140625,
+              "r_multiple": 0.37276661857729443,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2025-12-23T19:00:00+00:00",
+          "exit_bar": 275,
+          "exit_raw": 621.6500244140625,
+          "exit": 621.6400244140625,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2025-12-23T19:00:00+00:00",
+              "bar": 275,
+              "raw": 621.6500244140625,
+              "fill": 621.6400244140625,
+              "size": 15.652660650072576,
+              "fraction": 1.0,
+              "fee": 4.865160174328077,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 3,
+          "hold_hours": 3.0,
+          "size": 15.652660650072576,
+          "notional_entry": 9724.215275999573,
+          "risk_dollars": 17.374071176545016,
+          "stop_distance_frac": 0.0017866810517272404,
+          "fees": 9.727267812327863,
+          "pnl": -3.6221951557497114,
+          "pnl_pct": -0.03724922837413611,
+          "r_multiple": -0.20848280860272245,
+          "won": false,
+          "equity_before": 9724.215275999573,
+          "equity_after": 9720.593080843824
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-01-06T14:00:00+00:00",
+          "signal_bar": 323,
+          "entry_ts": "2026-01-06T15:00:00+00:00",
+          "entry_bar": 324,
+          "entry_ref": 621.9600219726562,
+          "entry": 621.9700219726562,
+          "stop": 618.5499877929688,
+          "stop_initial": 618.5499877929688,
+          "targets": [
+            {
+              "price": 622.8499755859375,
+              "r_multiple": 0.26098084839806696,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-01-06T18:00:00+00:00",
+          "exit_bar": 327,
+          "exit_raw": 622.8499755859375,
+          "exit": 622.8399755859375,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-01-06T18:00:00+00:00",
+              "bar": 327,
+              "raw": 622.8499755859375,
+              "fill": 622.8399755859375,
+              "size": 15.628716396995694,
+              "fraction": 1.0,
+              "fee": 4.86709466957217,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 4,
+          "hold_hours": 4.0,
+          "size": 15.628716396995694,
+          "notional_entry": 9720.593080843824,
+          "risk_dollars": 53.45074426236761,
+          "stop_distance_frac": 0.005498712251179602,
+          "fees": 9.727391209994082,
+          "pnl": 3.868867090520525,
+          "pnl_pct": 0.0398007308643011,
+          "r_multiple": 0.07238191243006563,
+          "won": true,
+          "equity_before": 9720.593080843824,
+          "equity_after": 9724.461947934346
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-01-08T20:00:00+00:00",
+          "signal_bar": 343,
+          "entry_ts": "2026-01-09T14:00:00+00:00",
+          "entry_bar": 344,
+          "entry_ref": 620.25,
+          "entry": 620.26,
+          "stop": 619.0850219726562,
+          "stop_initial": 619.0850219726562,
+          "targets": [
+            {
+              "price": 627.9400024414062,
+              "r_multiple": 6.600984963587782,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-01-09T15:00:00+00:00",
+          "exit_bar": 345,
+          "exit_raw": 619.0850219726562,
+          "exit": 619.0750219726563,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-01-09T15:00:00+00:00",
+              "bar": 345,
+              "raw": 619.0850219726562,
+              "fill": 619.0750219726563,
+              "size": 15.678041382540137,
+              "fraction": 1.0,
+              "fee": 4.852941906692125,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 15.678041382540137,
+          "notional_entry": 9724.461947934346,
+          "risk_dollars": 18.421354136270548,
+          "stop_distance_frac": 0.0018943314534932785,
+          "fees": 9.7151728806593,
+          "pnl": -28.2933074307551,
+          "pnl_pct": -0.2909498497936445,
+          "r_multiple": -1.5358972647427294,
+          "won": false,
+          "equity_before": 9724.461947934346,
+          "equity_after": 9696.16864050359
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-01-09T15:00:00+00:00",
+          "signal_bar": 345,
+          "entry_ts": "2026-01-09T16:00:00+00:00",
+          "entry_bar": 346,
+          "entry_ref": 623.7999877929688,
+          "entry": 623.8099877929687,
+          "stop": 619.0599975585938,
+          "stop_initial": 619.0599975585938,
+          "targets": [
+            {
+              "price": 627.9400024414062,
+              "r_multiple": 0.8734226113829513,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-01-12T18:00:00+00:00",
+          "exit_bar": 355,
+          "exit_raw": 627.9400024414062,
+          "exit": 627.9300024414063,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-01-12T18:00:00+00:00",
+              "bar": 355,
+              "raw": 627.9400024414062,
+              "fill": 627.9300024414063,
+              "size": 15.543464885531096,
+              "fraction": 1.0,
+              "fee": 4.880103971759727,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 10,
+          "hold_hours": 10.0,
+          "size": 15.543464885531096,
+          "notional_entry": 9696.16864050359,
+          "risk_dollars": 73.83130641462328,
+          "stop_distance_frac": 0.007614482498397295,
+          "fees": 9.728188292011524,
+          "pnl": 54.311114723850785,
+          "pnl_pct": 0.5601296423102438,
+          "r_multiple": 0.7356109130569811,
+          "won": true,
+          "equity_before": 9696.16864050359,
+          "equity_after": 9750.479755227441
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-01-12T18:00:00+00:00",
+          "signal_bar": 355,
+          "entry_ts": "2026-01-12T19:00:00+00:00",
+          "entry_bar": 356,
+          "entry_ref": 627.8200073242188,
+          "entry": 627.8300073242187,
+          "stop": 627.510009765625,
+          "stop_initial": 627.510009765625,
+          "targets": [
+            {
+              "price": 627.8900146484375,
+              "r_multiple": 0.22583185666469777,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-01-12T19:00:00+00:00",
+          "exit_bar": 356,
+          "exit_raw": 627.510009765625,
+          "exit": 627.500009765625,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-01-12T19:00:00+00:00",
+              "bar": 356,
+              "raw": 627.510009765625,
+              "fill": 627.500009765625,
+              "size": 15.530445568830832,
+              "fraction": 1.0,
+              "fee": 4.872677373052928,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.530445568830832,
+          "notional_entry": 9750.479755227441,
+          "risk_dollars": 4.969704665898848,
+          "stop_distance_frac": 0.0005096882195190942,
+          "fees": 9.74791725066665,
+          "pnl": -14.872926372253664,
+          "pnl_pct": -0.15253532898501707,
+          "r_multiple": -2.9927183549374288,
+          "won": false,
+          "equity_before": 9750.479755227441,
+          "equity_after": 9735.606828855187
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-01-15T14:00:00+00:00",
+          "signal_bar": 372,
+          "entry_ts": "2026-01-15T15:00:00+00:00",
+          "entry_bar": 373,
+          "entry_ref": 625.155029296875,
+          "entry": 625.165029296875,
+          "stop": 624.6599731445312,
+          "stop_initial": 624.6599731445312,
+          "targets": [
+            {
+              "price": 629.469970703125,
+              "r_multiple": 8.716064603624707,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-01-15T15:00:00+00:00",
+          "exit_bar": 373,
+          "exit_raw": 624.6599731445312,
+          "exit": 624.6499731445313,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-01-15T15:00:00+00:00",
+              "bar": 373,
+              "raw": 624.6599731445312,
+              "fill": 624.6499731445313,
+              "size": 15.57285896142472,
+              "fraction": 1.0,
+              "fee": 4.863792966018762,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.57285896142472,
+          "notional_entry": 9735.606828855187,
+          "risk_dollars": 7.865168228048914,
+          "stop_distance_frac": 0.0008078765264777832,
+          "fees": 9.731596380446355,
+          "pnl": -17.752493198109374,
+          "pnl_pct": -0.18234603666915844,
+          "r_multiple": -2.2571027959453036,
+          "won": false,
+          "equity_before": 9735.606828855187,
+          "equity_after": 9717.854335657077
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-01-23T14:00:00+00:00",
+          "signal_bar": 407,
+          "entry_ts": "2026-01-23T15:00:00+00:00",
+          "entry_bar": 408,
+          "entry_ref": 621.0800170898438,
+          "entry": 621.0900170898437,
+          "stop": 618.6500244140625,
+          "stop_initial": 618.6500244140625,
+          "targets": [
+            {
+              "price": 622.239990234375,
+              "r_multiple": 0.4773566423027654,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-01-23T15:00:00+00:00",
+          "exit_bar": 408,
+          "exit_raw": 622.239990234375,
+          "exit": 622.229990234375,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-01-23T15:00:00+00:00",
+              "bar": 408,
+              "raw": 622.239990234375,
+              "fill": 622.229990234375,
+              "size": 15.646450704828093,
+              "fraction": 1.0,
+              "fee": 4.8678454346339075,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.646450704828093,
+          "notional_entry": 9717.854335657077,
+          "risk_dollars": 38.17722512175278,
+          "stop_distance_frac": 0.003928565278208752,
+          "fees": 9.726772602462447,
+          "pnl": 8.10976100827391,
+          "pnl_pct": 0.08345217707696341,
+          "r_multiple": 0.2124240560284487,
+          "won": true,
+          "equity_before": 9717.854335657077,
+          "equity_after": 9725.964096665351
+        }
+      ]
+    },
+    "out_of_sample": {
+      "start": "2026-10-02T13:00:00+00:00",
+      "end": "2026-12-28T21:00:00+00:00",
+      "bars": 414,
+      "metrics": {
+        "trades": 24,
+        "trades_total": 24,
+        "wins": 8,
+        "losses": 16,
+        "breakeven": 0,
+        "win_rate": 0.3333333333333333,
+        "profit_factor": 0.9017179015784441,
+        "expectancy_R": -0.3501982825353167,
+        "median_R": -1.132658289357119,
+        "avg_win_R": 2.0605996373750965,
+        "avg_loss_R": -1.5555972424905233,
+        "median_win_R": 0.8452377798066315,
+        "median_loss_R": -1.3185080102088085,
+        "expectancy_account_pct": -0.03604126034058431,
+        "total_return": -0.010085665569706137,
+        "annualized_return": -0.04150884633620744,
+        "max_drawdown": 0.05630729381651697,
+        "avg_hold_bars": 4.041666666666667,
+        "avg_hold_hours": 4.041666666666667,
+        "avg_hold_days": 0.1684027777777778,
+        "exposure": 0.23429951690821257,
+        "close_exposure": 0.17632850241545894,
+        "final_equity": 9899.143344302938,
+        "initial_equity": 10000.0,
+        "years": 0.23910563540953686,
+        "avg_win_account_pct": 1.192836017541339,
+        "avg_loss_account_pct": -0.650479899281546,
+        "bars": 414,
+        "window_start": "2026-10-02T13:00:00+00:00",
+        "window_end": "2026-12-28T21:00:00+00:00",
+        "signals_total": 76,
+        "signals_long": 76,
+        "signals_short": 0,
+        "skipped_position_open": 16,
+        "skipped_invalid_stop": 1,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 1,
+        "skipped_invalid_target": 34
+      },
+      "benchmark": {
+        "label": "buy_and_hold",
+        "entry_ts": "2026-10-02T13:00:00+00:00",
+        "exit_ts": "2026-12-28T21:00:00+00:00",
+        "entry_ref": 751.3099975585938,
+        "entry": 751.3199975585937,
+        "exit_ref": 678.7000122070312,
+        "exit": 678.6900122070313,
+        "size": 0.0013309907938687767,
+        "fees": 0.0009516650790691232,
+        "total_return": -0.09762150694082283,
+        "annualized_return": -0.3492345976407162,
+        "max_drawdown": 0.19962799896711428,
+        "exposure": 1.0,
+        "bars": 414,
+        "years": 0.23910563540953686
+      },
+      "trades": [
+        {
+          "side": "long",
+          "signal_ts": "2026-10-05T13:00:00+00:00",
+          "signal_bar": 421,
+          "entry_ts": "2026-10-05T14:00:00+00:00",
+          "entry_bar": 422,
+          "entry_ref": 751.6699829101562,
+          "entry": 751.6799829101562,
+          "stop": 749.0800170898438,
+          "stop_initial": 749.0800170898438,
+          "targets": [
+            {
+              "price": 754.530029296875,
+              "r_multiple": 1.104279587123533,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-05T16:00:00+00:00",
+          "exit_bar": 424,
+          "exit_raw": 754.530029296875,
+          "exit": 754.520029296875,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-10-05T16:00:00+00:00",
+              "bar": 424,
+              "raw": 754.530029296875,
+              "fill": 754.520029296875,
+              "size": 13.303533720938848,
+              "fraction": 1.0,
+              "fee": 5.018891326437372,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 3,
+          "hold_hours": 3.0,
+          "size": 13.303533720938848,
+          "notional_entry": 10000.0,
+          "risk_dollars": 34.58873296381566,
+          "stop_distance_frac": 0.0034588732963815655,
+          "fees": 10.018891326437373,
+          "pnl": 27.76376154830629,
+          "pnl_pct": 0.2776376154830629,
+          "r_multiple": 0.8026822369397231,
+          "won": true,
+          "equity_before": 10000.0,
+          "equity_after": 10027.763761548305
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-07T15:00:00+00:00",
+          "signal_bar": 437,
+          "entry_ts": "2026-10-07T16:00:00+00:00",
+          "entry_bar": 438,
+          "entry_ref": 756.3471069335938,
+          "entry": 756.3571069335937,
+          "stop": 753.739990234375,
+          "stop_initial": 753.739990234375,
+          "targets": [
+            {
+              "price": 762.8599853515625,
+              "r_multiple": 2.498115416130165,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-08T13:00:00+00:00",
+          "exit_bar": 442,
+          "exit_raw": 753.739990234375,
+          "exit": 753.729990234375,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-10-08T13:00:00+00:00",
+              "bar": 442,
+              "raw": 753.739990234375,
+              "fill": 753.729990234375,
+              "size": 13.257975194022627,
+              "fraction": 1.0,
+              "fee": 4.996466756759131,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 5,
+          "hold_hours": 5.0,
+          "size": 13.257975194022627,
+          "notional_entry": 10027.763761548305,
+          "risk_dollars": 34.697668278104445,
+          "stop_distance_frac": 0.003460160121756504,
+          "fees": 10.010348637533284,
+          "pnl": -44.840596667577834,
+          "pnl_pct": -0.4471644699042488,
+          "r_multiple": -1.2923230549147293,
+          "won": false,
+          "equity_before": 10027.763761548305,
+          "equity_after": 9982.923164880727
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-09T13:00:00+00:00",
+          "signal_bar": 449,
+          "entry_ts": "2026-10-09T14:00:00+00:00",
+          "entry_bar": 450,
+          "entry_ref": 749.4099731445312,
+          "entry": 749.4199731445312,
+          "stop": 748.52001953125,
+          "stop_initial": 748.52001953125,
+          "targets": [
+            {
+              "price": 758.2000122070312,
+              "r_multiple": 9.876963171250257,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-09T14:00:00+00:00",
+          "exit_bar": 450,
+          "exit_raw": 748.5200195312501,
+          "exit": 748.51001953125,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-10-09T14:00:00+00:00",
+              "bar": 450,
+              "raw": 748.52001953125,
+              "fill": 748.51001953125,
+              "size": 13.320866166660661,
+              "fraction": 1.0,
+              "fee": 4.9854008972901696,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 13.320866166660661,
+          "notional_entry": 9982.923164880727,
+          "risk_dollars": 11.988161638722094,
+          "stop_distance_frac": 0.0012008668644165935,
+          "fees": 9.976862479730533,
+          "pnl": -22.098232780119112,
+          "pnl_pct": -0.2213603412060633,
+          "r_multiple": -1.843337906684642,
+          "won": false,
+          "equity_before": 9982.923164880727,
+          "equity_after": 9960.824932100608
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-09T18:00:00+00:00",
+          "signal_bar": 454,
+          "entry_ts": "2026-10-09T19:00:00+00:00",
+          "entry_bar": 455,
+          "entry_ref": 751.2899780273438,
+          "entry": 751.2999780273437,
+          "stop": 750.530029296875,
+          "stop_initial": 750.530029296875,
+          "targets": [
+            {
+              "price": 752.8599853515625,
+              "r_multiple": 2.065938478837041,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-12T13:00:00+00:00",
+          "exit_bar": 456,
+          "exit_raw": 749.6400146484376,
+          "exit": 749.6300146484375,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-10-12T13:00:00+00:00",
+              "bar": 456,
+              "raw": 749.6400146484375,
+              "fill": 749.6300146484375,
+              "size": 13.258119557322923,
+              "fraction": 1.0,
+              "fee": 4.969342178983359,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 13.258119557322923,
+          "notional_entry": 9960.824932100608,
+          "risk_dollars": 10.20807232156357,
+          "stop_distance_frac": 0.001024821979218424,
+          "fees": 9.949754645033664,
+          "pnl": -32.09032877892344,
+          "pnl_pct": -0.3221653728247587,
+          "r_multiple": -3.143622788715526,
+          "won": false,
+          "equity_before": 9960.824932100608,
+          "equity_after": 9928.734603321684
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-19T13:00:00+00:00",
+          "signal_bar": 491,
+          "entry_ts": "2026-10-19T14:00:00+00:00",
+          "entry_bar": 492,
+          "entry_ref": 717.969970703125,
+          "entry": 717.979970703125,
+          "stop": 717.3350219726562,
+          "stop_initial": 717.3350219726562,
+          "targets": [
+            {
+              "price": 729.4299926757812,
+              "r_multiple": 18.04873594155532,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-19T14:00:00+00:00",
+          "exit_bar": 492,
+          "exit_raw": 717.3350219726562,
+          "exit": 717.3250219726563,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-10-19T14:00:00+00:00",
+              "bar": 492,
+              "raw": 717.3350219726562,
+              "fill": 717.3250219726563,
+              "size": 13.828706939552053,
+              "fraction": 1.0,
+              "fee": 4.9598387546338,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 13.828706939552053,
+          "notional_entry": 9928.734603321684,
+          "risk_dollars": 8.918806984688363,
+          "stop_distance_frac": 0.0008982823432207115,
+          "fees": 9.924206056294642,
+          "pnl": -18.9813001103784,
+          "pnl_pct": -0.19117542032021037,
+          "r_multiple": -2.1282330857664182,
+          "won": false,
+          "equity_before": 9928.734603321684,
+          "equity_after": 9909.753303211306
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-19T15:00:00+00:00",
+          "signal_bar": 493,
+          "entry_ts": "2026-10-19T16:00:00+00:00",
+          "entry_bar": 494,
+          "entry_ref": 723.3200073242188,
+          "entry": 723.3300073242187,
+          "stop": 720.9199829101562,
+          "stop_initial": 720.9199829101562,
+          "targets": [
+            {
+              "price": 729.4299926757812,
+              "r_multiple": 2.545801332587356,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-19T16:00:00+00:00",
+          "exit_bar": 494,
+          "exit_raw": 720.9199829101562,
+          "exit": 720.9099829101563,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-10-19T16:00:00+00:00",
+              "bar": 494,
+              "raw": 720.9199829101562,
+              "fill": 720.9099829101563,
+              "size": 13.700182769784428,
+              "fraction": 1.0,
+              "fee": 4.938299263215655,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 13.700182769784428,
+          "notional_entry": 9909.753303211306,
+          "risk_dollars": 33.01777495229875,
+          "stop_distance_frac": 0.003331846307576514,
+          "fees": 9.89317591482131,
+          "pnl": -43.04795269481777,
+          "pnl_pct": -0.43439984203106113,
+          "r_multiple": -1.3037811529398866,
+          "won": false,
+          "equity_before": 9909.753303211306,
+          "equity_after": 9866.705350516488
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-20T14:00:00+00:00",
+          "signal_bar": 499,
+          "entry_ts": "2026-10-20T15:00:00+00:00",
+          "entry_bar": 500,
+          "entry_ref": 721.9450073242188,
+          "entry": 721.9550073242187,
+          "stop": 715.489990234375,
+          "stop_initial": 715.489990234375,
+          "targets": [
+            {
+              "price": 724.5499877929688,
+              "r_multiple": 0.403559035164856,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-21T15:00:00+00:00",
+          "exit_bar": 507,
+          "exit_raw": 724.5499877929686,
+          "exit": 724.5399877929688,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-10-21T15:00:00+00:00",
+              "bar": 507,
+              "raw": 724.5499877929688,
+              "fill": 724.5399877929688,
+              "size": 13.666648545157198,
+              "fraction": 1.0,
+              "fee": 4.951016685039495,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 8,
+          "hold_hours": 8.0,
+          "size": 13.666648545157198,
+          "notional_entry": 9866.705350516488,
+          "risk_dollars": 88.35511640532938,
+          "stop_distance_frac": 0.008954875337460472,
+          "fees": 9.88436936029774,
+          "pnl": 25.443650202204466,
+          "pnl_pct": 0.25787382209475407,
+          "r_multiple": 0.28797030933083306,
+          "won": true,
+          "equity_before": 9866.705350516488,
+          "equity_after": 9892.149000718691
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-23T13:00:00+00:00",
+          "signal_bar": 519,
+          "entry_ts": "2026-10-23T14:00:00+00:00",
+          "entry_bar": 520,
+          "entry_ref": 705.530029296875,
+          "entry": 705.540029296875,
+          "stop": 701.1599731445312,
+          "stop_initial": 701.1599731445312,
+          "targets": [
+            {
+              "price": 722.7465209960938,
+              "r_multiple": 3.9396499951116635,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-27T19:00:00+00:00",
+          "exit_bar": 539,
+          "exit_raw": 722.7465209960938,
+          "exit": 722.7365209960938,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-10-27T19:00:00+00:00",
+              "bar": 539,
+              "raw": 722.7465209960938,
+              "fill": 722.7365209960938,
+              "size": 14.020677197546084,
+              "fraction": 1.0,
+              "fee": 5.066627729881859,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 20,
+          "hold_hours": 20.0,
+          "size": 14.020677197546084,
+          "notional_entry": 9892.149000718691,
+          "risk_dollars": 61.41135341913732,
+          "stop_distance_frac": 0.006208090215248034,
+          "fees": 10.012702230241205,
+          "pnl": 231.09375681478588,
+          "pnl_pct": 2.3361329959546335,
+          "r_multiple": 3.7630461461670253,
+          "won": true,
+          "equity_before": 9892.149000718691,
+          "equity_after": 10123.242757533477
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-10-28T16:00:00+00:00",
+          "signal_bar": 543,
+          "entry_ts": "2026-10-28T17:00:00+00:00",
+          "entry_bar": 544,
+          "entry_ref": 723.1500244140625,
+          "entry": 723.1600244140625,
+          "stop": 721.77001953125,
+          "stop_initial": 721.77001953125,
+          "targets": [
+            {
+              "price": 724.72998046875,
+              "r_multiple": 1.144891640866873,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-10-28T17:00:00+00:00",
+          "exit_bar": 544,
+          "exit_raw": 721.77001953125,
+          "exit": 721.76001953125,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-10-28T17:00:00+00:00",
+              "bar": 544,
+              "raw": 721.77001953125,
+              "fill": 721.76001953125,
+              "size": 13.998620520728858,
+              "fraction": 1.0,
+              "fee": 5.051822310225909,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 13.998620520728858,
+          "notional_entry": 10123.242757533477,
+          "risk_dollars": 19.458150876452248,
+          "stop_distance_frac": 0.001922126273418856,
+          "fees": 10.113443688992648,
+          "pnl": -29.711580770652056,
+          "pnl_pct": -0.2934986494178597,
+          "r_multiple": -1.526947805025412,
+          "won": false,
+          "equity_before": 10123.242757533477,
+          "equity_after": 10093.531176762825
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-02T14:00:00+00:00",
+          "signal_bar": 561,
+          "entry_ts": "2026-11-02T15:00:00+00:00",
+          "entry_bar": 562,
+          "entry_ref": 694.5999755859375,
+          "entry": 694.6099755859375,
+          "stop": 693.3099975585938,
+          "stop_initial": 693.3099975585938,
+          "targets": [
+            {
+              "price": 726.1199951171875,
+              "r_multiple": 24.434539862786846,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-02T16:00:00+00:00",
+          "exit_bar": 563,
+          "exit_raw": 693.3099975585938,
+          "exit": 693.2999975585936,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-11-02T16:00:00+00:00",
+              "bar": 563,
+              "raw": 693.3099975585938,
+              "fill": 693.2999975585938,
+              "size": 14.531221162276625,
+              "fraction": 1.0,
+              "fee": 5.037247798164885,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 14.531221162276625,
+          "notional_entry": 10093.531176762825,
+          "risk_dollars": 18.890268221431988,
+          "stop_distance_frac": 0.0018715222542652744,
+          "fees": 10.084013386546298,
+          "pnl": -29.11959381960092,
+          "pnl_pct": -0.28849758632181777,
+          "r_multiple": -1.541512988500779,
+          "won": false,
+          "equity_before": 10093.531176762825,
+          "equity_after": 10064.411582943223
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-03T15:00:00+00:00",
+          "signal_bar": 569,
+          "entry_ts": "2026-11-03T16:00:00+00:00",
+          "entry_bar": 570,
+          "entry_ref": 688.10498046875,
+          "entry": 688.11498046875,
+          "stop": 683.9600219726562,
+          "stop_initial": 683.9600219726562,
+          "targets": [
+            {
+              "price": 699.4299926757812,
+              "r_multiple": 2.7322377818026533,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-03T19:00:00+00:00",
+          "exit_bar": 573,
+          "exit_raw": 683.9600219726562,
+          "exit": 683.9500219726563,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-11-03T19:00:00+00:00",
+              "bar": 573,
+              "raw": 683.9600219726562,
+              "fill": 683.9500219726563,
+              "size": 14.626060859897654,
+              "fraction": 1.0,
+              "fee": 5.001747323250204,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 4,
+          "hold_hours": 4.0,
+          "size": 14.626060859897654,
+          "notional_entry": 10064.411582943223,
+          "risk_dollars": 60.770675834215886,
+          "stop_distance_frac": 0.006038174744086151,
+          "fees": 10.033953114721816,
+          "pnl": -70.95088955753654,
+          "pnl_pct": -0.7049680845503316,
+          "r_multiple": -1.1675185207927021,
+          "won": false,
+          "equity_before": 10064.411582943223,
+          "equity_after": 9993.460693385687
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-04T14:00:00+00:00",
+          "signal_bar": 575,
+          "entry_ts": "2026-11-04T15:00:00+00:00",
+          "entry_bar": 576,
+          "entry_ref": 697.72998046875,
+          "entry": 697.73998046875,
+          "stop": 687.9000244140625,
+          "stop_initial": 687.9000244140625,
+          "targets": [
+            {
+              "price": 699.4299926757812,
+              "r_multiple": 0.1729419946105033,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-04T15:00:00+00:00",
+          "exit_bar": 576,
+          "exit_raw": 699.4299926757812,
+          "exit": 699.4199926757813,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-11-04T15:00:00+00:00",
+              "bar": 576,
+              "raw": 699.4299926757812,
+              "fill": 699.4199926757813,
+              "size": 10.15600134578352,
+              "fraction": 1.0,
+              "fee": 3.5516551934415674,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 10.15600134578352,
+          "notional_entry": 7086.248180647593,
+          "risk_dollars": 99.93460693385686,
+          "stop_distance_frac": 0.01410261176101288,
+          "fees": 7.094779283765364,
+          "pnl": 9.96742695177694,
+          "pnl_pct": 0.09973949222989412,
+          "r_multiple": 0.09973949222989413,
+          "won": true,
+          "equity_before": 9993.460693385687,
+          "equity_after": 10003.428120337463
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-05T19:00:00+00:00",
+          "signal_bar": 587,
+          "entry_ts": "2026-11-05T20:00:00+00:00",
+          "entry_bar": 588,
+          "entry_ref": 656.82373046875,
+          "entry": 656.83373046875,
+          "stop": 650.0499877929688,
+          "stop_initial": 650.0499877929688,
+          "targets": [
+            {
+              "price": 688.6900024414062,
+              "r_multiple": 4.7043818311242465,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-05T20:00:00+00:00",
+          "exit_bar": 588,
+          "exit_raw": 650.0499877929688,
+          "exit": 650.0399877929688,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-11-05T20:00:00+00:00",
+              "bar": 588,
+              "raw": 650.0499877929688,
+              "fill": 650.0399877929688,
+              "size": 14.746178619143203,
+              "fraction": 1.0,
+              "fee": 4.792802884790392,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 14.746178619143203,
+          "notional_entry": 9685.78751257035,
+          "risk_dollars": 100.03428120337463,
+          "stop_distance_frac": 0.01032794505078175,
+          "fees": 9.635696641075567,
+          "pnl": -109.8174396306415,
+          "pnl_pct": -1.097798057921536,
+          "r_multiple": -1.097798057921536,
+          "won": false,
+          "equity_before": 10003.428120337463,
+          "equity_after": 9893.61068070682
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-12T15:00:00+00:00",
+          "signal_bar": 618,
+          "entry_ts": "2026-11-12T16:00:00+00:00",
+          "entry_bar": 619,
+          "entry_ref": 691.7899780273438,
+          "entry": 691.7999780273437,
+          "stop": 683.489990234375,
+          "stop_initial": 683.489990234375,
+          "targets": [
+            {
+              "price": 695.5700073242188,
+              "r_multiple": 0.45542588629795494,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-13T14:00:00+00:00",
+          "exit_bar": 624,
+          "exit_raw": 683.489990234375,
+          "exit": 683.479990234375,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-11-13T14:00:00+00:00",
+              "bar": 624,
+              "raw": 683.489990234375,
+              "fill": 683.479990234375,
+              "size": 11.905686178116914,
+              "fraction": 1.0,
+              "fee": 4.0686491363764405,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 6,
+          "hold_hours": 6.0,
+          "size": 11.905686178116914,
+          "notional_entry": 8236.353436421732,
+          "risk_dollars": 98.93610680706821,
+          "stop_distance_frac": 0.012012124973846537,
+          "fees": 8.186825854587306,
+          "pnl": -107.24198952343657,
+          "pnl_pct": -1.0839519866348224,
+          "r_multiple": -1.0839519866348224,
+          "won": false,
+          "equity_before": 9893.61068070682,
+          "equity_after": 9786.368691183385
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-13T18:00:00+00:00",
+          "signal_bar": 628,
+          "entry_ts": "2026-11-13T19:00:00+00:00",
+          "entry_bar": 629,
+          "entry_ref": 679.2000122070312,
+          "entry": 679.2100122070312,
+          "stop": 675.6500244140625,
+          "stop_initial": 675.6500244140625,
+          "targets": [
+            {
+              "price": 694.5598754882812,
+              "r_multiple": 4.326736928975466,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-16T14:00:00+00:00",
+          "exit_bar": 631,
+          "exit_raw": 671.0499877929688,
+          "exit": 671.0399877929688,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-11-16T14:00:00+00:00",
+              "bar": 631,
+              "raw": 671.0499877929688,
+              "fill": 671.0399877929688,
+              "size": 14.40845764240646,
+              "fraction": 1.0,
+              "fee": 4.834325620237969,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 3,
+          "hold_hours": 3.0,
+          "size": 14.40845764240646,
+          "notional_entry": 9786.368691183385,
+          "risk_dollars": 51.29393332247417,
+          "stop_distance_frac": 0.005241365305262336,
+          "fees": 9.727509965829661,
+          "pnl": -127.4449606732756,
+          "pnl_pct": -1.3022701749229186,
+          "r_multiple": -2.484601051591344,
+          "won": false,
+          "equity_before": 9786.368691183385,
+          "equity_after": 9658.923730510109
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-18T14:00:00+00:00",
+          "signal_bar": 645,
+          "entry_ts": "2026-11-18T15:00:00+00:00",
+          "entry_bar": 646,
+          "entry_ref": 660.8699951171875,
+          "entry": 660.8799951171875,
+          "stop": 653.7999877929688,
+          "stop_initial": 653.7999877929688,
+          "targets": [
+            {
+              "price": 681.6950073242188,
+              "r_multiple": 2.945543229593819,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-18T16:00:00+00:00",
+          "exit_bar": 647,
+          "exit_raw": 653.7999877929688,
+          "exit": 653.7899877929688,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-11-18T16:00:00+00:00",
+              "bar": 647,
+              "raw": 653.7999877929688,
+              "fill": 653.7899877929688,
+              "size": 13.642533528841998,
+              "fraction": 1.0,
+              "fee": 4.459675914643388,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 2,
+          "hold_hours": 2.0,
+          "size": 13.642533528841998,
+          "notional_entry": 9016.077491927166,
+          "risk_dollars": 96.5892373051011,
+          "stop_distance_frac": 0.010712999903958829,
+          "fees": 8.967714660606973,
+          "pnl": -105.69337730099636,
+          "pnl_pct": -1.0942562572177434,
+          "r_multiple": -1.0942562572177434,
+          "won": false,
+          "equity_before": 9658.923730510109,
+          "equity_after": 9553.230353209112
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-11-25T17:00:00+00:00",
+          "signal_bar": 683,
+          "entry_ts": "2026-11-25T18:00:00+00:00",
+          "entry_bar": 684,
+          "entry_ref": 623.9749755859375,
+          "entry": 623.9849755859375,
+          "stop": 613.2349853515625,
+          "stop_initial": 613.2349853515625,
+          "targets": [
+            {
+              "price": 654.0999755859375,
+              "r_multiple": 2.8049373735536816,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-11-30T14:00:00+00:00",
+          "exit_bar": 691,
+          "exit_raw": 655.780029296875,
+          "exit": 655.770029296875,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-11-30T14:00:00+00:00",
+              "bar": 691,
+              "raw": 655.780029296875,
+              "fill": 655.770029296875,
+              "size": 8.886733982939791,
+              "fraction": 1.0,
+              "fee": 2.9138269021729806,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 8,
+          "hold_hours": 8.0,
+          "size": 8.886733982939791,
+          "notional_entry": 5545.188487383407,
+          "risk_dollars": 95.53230353209112,
+          "stop_distance_frac": 0.017227963260302032,
+          "fees": 5.686421145864684,
+          "pnl": 276.77889581669035,
+          "pnl_pct": 2.897228325743397,
+          "r_multiple": 2.897228325743397,
+          "won": true,
+          "equity_before": 9553.230353209112,
+          "equity_after": 9830.009249025803
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-02T17:00:00+00:00",
+          "signal_bar": 708,
+          "entry_ts": "2026-12-02T18:00:00+00:00",
+          "entry_bar": 709,
+          "entry_ref": 668.5399780273438,
+          "entry": 668.5499780273437,
+          "stop": 664.9299926757812,
+          "stop_initial": 664.9299926757812,
+          "targets": [
+            {
+              "price": 671.0,
+              "r_multiple": 0.6814492949650018,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-03T14:00:00+00:00",
+          "exit_bar": 712,
+          "exit_raw": 663.5599975585938,
+          "exit": 663.5499975585938,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-12-03T14:00:00+00:00",
+              "bar": 712,
+              "raw": 663.5599975585938,
+              "fill": 663.5499975585938,
+              "size": 14.703477035525017,
+              "fraction": 1.0,
+              "fee": 4.878246075512733,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 4,
+          "hold_hours": 4.0,
+          "size": 14.703477035525017,
+          "notional_entry": 9830.009249025803,
+          "risk_dollars": 53.226371485636044,
+          "stop_distance_frac": 0.005414681729919125,
+          "fees": 9.793250700025634,
+          "pnl": -83.3103487003646,
+          "pnl_pct": -0.847510379592176,
+          "r_multiple": -1.5652081172365315,
+          "won": false,
+          "equity_before": 9830.009249025803,
+          "equity_after": 9746.698900325438
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-08T14:00:00+00:00",
+          "signal_bar": 733,
+          "entry_ts": "2026-12-08T15:00:00+00:00",
+          "entry_bar": 734,
+          "entry_ref": 647.4600219726562,
+          "entry": 647.4700219726562,
+          "stop": 645.5,
+          "stop_initial": 645.5,
+          "targets": [
+            {
+              "price": 675.469970703125,
+              "r_multiple": 14.290629962943356,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-08T15:00:00+00:00",
+          "exit_bar": 734,
+          "exit_raw": 645.5,
+          "exit": 645.49,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-12-08T15:00:00+00:00",
+              "bar": 734,
+              "raw": 645.5,
+              "fill": 645.49,
+              "size": 15.053513783742497,
+              "fraction": 1.0,
+              "fee": 4.858446306133972,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 15.053513783742497,
+          "notional_entry": 9746.698900325438,
+          "risk_dollars": 29.655752919656308,
+          "stop_distance_frac": 0.003042645845832594,
+          "fees": 9.731795756296691,
+          "pnl": -39.53808381379029,
+          "pnl_pct": -0.40565615310502845,
+          "r_multiple": -1.3332348674777301,
+          "won": false,
+          "equity_before": 9746.698900325438,
+          "equity_after": 9707.160816511649
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-08T17:00:00+00:00",
+          "signal_bar": 736,
+          "entry_ts": "2026-12-08T18:00:00+00:00",
+          "entry_bar": 737,
+          "entry_ref": 649.3809814453125,
+          "entry": 649.3909814453125,
+          "stop": 646.219970703125,
+          "stop_initial": 646.219970703125,
+          "targets": [
+            {
+              "price": 652.1799926757812,
+              "r_multiple": 0.8854798223595288,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-09T14:00:00+00:00",
+          "exit_bar": 740,
+          "exit_raw": 652.1799926757812,
+          "exit": 652.1699926757811,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-12-09T14:00:00+00:00",
+              "bar": 740,
+              "raw": 652.1799926757812,
+              "fill": 652.1699926757813,
+              "size": 14.948099209673307,
+              "fraction": 1.0,
+              "fee": 4.874350876044747,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 4,
+          "hold_hours": 4.0,
+          "size": 14.948099209673307,
+          "notional_entry": 9707.160816511649,
+          "risk_dollars": 47.4005831691584,
+          "stop_distance_frac": 0.0048830532495692395,
+          "fees": 9.72793128430057,
+          "pnl": 31.813004293542875,
+          "pnl_pct": 0.3277271788825185,
+          "r_multiple": 0.6711521708501317,
+          "won": true,
+          "equity_before": 9707.160816511649,
+          "equity_after": 9738.973820805191
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-10T14:00:00+00:00",
+          "signal_bar": 747,
+          "entry_ts": "2026-12-10T15:00:00+00:00",
+          "entry_bar": 748,
+          "entry_ref": 655.02001953125,
+          "entry": 655.03001953125,
+          "stop": 646.5599975585938,
+          "stop_initial": 646.5599975585938,
+          "targets": [
+            {
+              "price": 655.3900146484375,
+              "r_multiple": 0.043734533832579414,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-10T15:00:00+00:00",
+          "exit_bar": 748,
+          "exit_raw": 646.5599975585938,
+          "exit": 646.5499975585938,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-12-10T15:00:00+00:00",
+              "bar": 748,
+              "raw": 646.5599975585938,
+              "fill": 646.5499975585938,
+              "size": 11.498168307290708,
+              "fraction": 1.0,
+              "fee": 3.717070345503554,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 1,
+          "hold_hours": 1.0,
+          "size": 11.498168307290708,
+          "notional_entry": 7531.6454108982325,
+          "risk_dollars": 97.38973820805191,
+          "stop_distance_frac": 0.012930738622815371,
+          "fees": 7.48289305095267,
+          "pnl": -104.98761294207739,
+          "pnl_pct": -1.0780151469120318,
+          "r_multiple": -1.0780151469120318,
+          "won": false,
+          "equity_before": 9738.973820805191,
+          "equity_after": 9633.986207863114
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-11T16:00:00+00:00",
+          "signal_bar": 756,
+          "entry_ts": "2026-12-11T17:00:00+00:00",
+          "entry_bar": 757,
+          "entry_ref": 642.0999755859375,
+          "entry": 642.1099755859375,
+          "stop": 638.9400024414062,
+          "stop_initial": 638.9400024414062,
+          "targets": [
+            {
+              "price": 655.3900146484375,
+              "r_multiple": 4.205744306878103,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-14T16:00:00+00:00",
+          "exit_bar": 763,
+          "exit_raw": 638.9400024414062,
+          "exit": 638.9300024414063,
+          "exit_reason": "stop_loss",
+          "exits": [
+            {
+              "timestamp": "2026-12-14T16:00:00+00:00",
+              "bar": 763,
+              "raw": 638.9400024414062,
+              "fill": 638.9300024414063,
+              "size": 15.003638900130651,
+              "fraction": 1.0,
+              "fee": 4.793137519545228,
+              "reason": "stop_loss"
+            }
+          ],
+          "bars_held": 7,
+          "hold_hours": 7.0,
+          "size": 15.003638900130651,
+          "notional_entry": 9633.986207863114,
+          "risk_dollars": 47.56113238365841,
+          "stop_distance_frac": 0.0049368071904483035,
+          "fees": 9.610130623476785,
+          "pnl": -57.32129939613637,
+          "pnl_pct": -0.5949904656221283,
+          "r_multiple": -1.2052130915165398,
+          "won": false,
+          "equity_before": 9633.986207863114,
+          "equity_after": 9576.664908466977
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-16T17:00:00+00:00",
+          "signal_bar": 778,
+          "entry_ts": "2026-12-16T18:00:00+00:00",
+          "entry_bar": 779,
+          "entry_ref": 634.1500244140625,
+          "entry": 634.1600244140625,
+          "stop": 631.9099731445312,
+          "stop_initial": 631.9099731445312,
+          "targets": [
+            {
+              "price": 650.1500244140625,
+              "r_multiple": 7.142693659573308,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-17T14:00:00+00:00",
+          "exit_bar": 782,
+          "exit_raw": 650.7319946289062,
+          "exit": 650.7219946289063,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-12-17T14:00:00+00:00",
+              "bar": 782,
+              "raw": 650.7319946289062,
+              "fill": 650.7219946289063,
+              "size": 15.101338053144264,
+              "fraction": 1.0,
+              "fee": 4.91338640975372,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 4,
+          "hold_hours": 4.0,
+          "size": 15.101338053144264,
+          "notional_entry": 9576.664908466977,
+          "risk_dollars": 33.97878485809769,
+          "stop_distance_frac": 0.0035480812143751806,
+          "fees": 9.701718863987209,
+          "pnl": 240.4061921764749,
+          "pnl_pct": 2.510333132403177,
+          "r_multiple": 7.07518509506623,
+          "won": true,
+          "equity_before": 9576.664908466977,
+          "equity_after": 9817.071100643452
+        },
+        {
+          "side": "long",
+          "signal_ts": "2026-12-23T14:00:00+00:00",
+          "signal_bar": 810,
+          "entry_ts": "2026-12-23T15:00:00+00:00",
+          "entry_bar": 811,
+          "entry_ref": 672.719970703125,
+          "entry": 672.729970703125,
+          "stop": 666.39501953125,
+          "stop_initial": 666.39501953125,
+          "targets": [
+            {
+              "price": 678.5900268554688,
+              "r_multiple": 0.9280792835913073,
+              "fraction": 1.0
+            }
+          ],
+          "exit_ts": "2026-12-24T14:00:00+00:00",
+          "exit_bar": 817,
+          "exit_raw": 679.0399780273438,
+          "exit": 679.0299780273438,
+          "exit_reason": "target_1",
+          "exits": [
+            {
+              "timestamp": "2026-12-24T14:00:00+00:00",
+              "bar": 817,
+              "raw": 679.0399780273438,
+              "fill": 679.0299780273438,
+              "size": 14.592885003150418,
+              "fraction": 1.0,
+              "fee": 4.954503191522391,
+              "reason": "target_1"
+            }
+          ],
+          "bars_held": 7,
+          "hold_hours": 7.0,
+          "size": 14.592885003150418,
+          "notional_entry": 9817.071100643452,
+          "risk_dollars": 92.44521395174472,
+          "stop_distance_frac": 0.009416781543497782,
+          "fees": 9.863038741844118,
+          "pnl": 82.07224365948574,
+          "pnl_pct": 0.8360155775392762,
+          "r_multiple": 0.8877933226735399,
+          "won": true,
+          "equity_before": 9817.071100643452,
+          "equity_after": 9899.143344302938
+        }
+      ]
+    }
+  },
+  "yearly": [
+    {
+      "year": 2025,
+      "start": "2025-10-28T13:00:00+00:00",
+      "end": "2025-12-31T21:00:00+00:00",
+      "bars": 309,
+      "metrics": {
+        "trades": 20,
+        "trades_total": 20,
+        "wins": 4,
+        "losses": 16,
+        "breakeven": 0,
+        "win_rate": 0.2,
+        "profit_factor": 0.6193172449195633,
+        "expectancy_R": -0.7059747479758951,
+        "median_R": -1.2269742950378906,
+        "avg_win_R": 2.2228951246518056,
+        "avg_loss_R": -1.4381922161328202,
+        "median_win_R": 1.3929846883448869,
+        "median_loss_R": -1.2852759467013568,
+        "expectancy_account_pct": -0.1383836894204775,
+        "total_return": -0.027940691915617544,
+        "annualized_return": -0.148614711121542,
+        "max_drawdown": 0.043200391554530496,
+        "avg_hold_bars": 3.45,
+        "avg_hold_hours": 3.45,
+        "avg_hold_days": 0.14375000000000002,
+        "exposure": 0.22330097087378642,
+        "close_exposure": 0.15857605177993528,
+        "final_equity": 9720.593080843824,
+        "initial_equity": 10000.0,
+        "years": 0.17613506730549852,
+        "avg_win_account_pct": 1.1464422684854636,
+        "avg_loss_account_pct": -0.45959017889696274,
+        "bars": 309,
+        "window_start": "2025-10-28T13:00:00+00:00",
+        "window_end": "2025-12-31T21:00:00+00:00",
+        "signals_total": 49,
+        "signals_long": 49,
+        "signals_short": 0,
+        "skipped_position_open": 9,
+        "skipped_invalid_stop": 1,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 19
+      },
+      "benchmark": {
+        "label": "buy_and_hold",
+        "entry_ts": "2025-10-28T13:00:00+00:00",
+        "exit_ts": "2025-12-31T21:00:00+00:00",
+        "entry_ref": 630.3200073242188,
+        "entry": 630.3300073242187,
+        "exit_ref": 614.280029296875,
+        "exit": 614.270029296875,
+        "size": 0.0015864705604688696,
+        "fees": 0.0009872606588289211,
+        "total_return": -0.026465943000986702,
+        "annualized_return": -0.14125523806420126,
+        "max_drawdown": 0.08448287013406092,
+        "exposure": 1.0,
+        "bars": 309,
+        "years": 0.17613506730549852
+      }
+    },
+    {
+      "year": 2026,
+      "start": "2026-01-02T14:00:00+00:00",
+      "end": "2026-12-28T21:00:00+00:00",
+      "bars": 519,
+      "metrics": {
+        "trades": 30,
+        "trades_total": 30,
+        "wins": 11,
+        "losses": 19,
+        "breakeven": 0,
+        "win_rate": 0.36666666666666664,
+        "profit_factor": 0.9124434092364685,
+        "expectancy_R": -0.47233534383191916,
+        "median_R": -1.132658289357119,
+        "avg_win_R": 1.5913830891378427,
+        "avg_loss_R": -1.6671196997617812,
+        "median_win_R": 0.735610913056981,
+        "median_loss_R": -1.5269478050254122,
+        "expectancy_account_pct": -0.026914630445677882,
+        "total_return": -0.009538698372543508,
+        "annualized_return": -0.009669333228358612,
+        "max_drawdown": 0.05630729381651684,
+        "avg_hold_bars": 3.8666666666666667,
+        "avg_hold_hours": 3.8666666666666667,
+        "avg_hold_days": 0.16111111111111112,
+        "exposure": 0.22350674373795762,
+        "close_exposure": 0.16570327552986513,
+        "final_equity": 9904.613016274565,
+        "initial_equity": 10000.0,
+        "years": 0.98642482318047,
+        "avg_win_account_pct": 0.9296427900529292,
+        "avg_loss_account_pct": -0.5807110317869767,
+        "bars": 519,
+        "window_start": "2026-01-02T14:00:00+00:00",
+        "window_end": "2026-12-28T21:00:00+00:00",
+        "signals_total": 102,
+        "signals_long": 102,
+        "signals_short": 0,
+        "skipped_position_open": 21,
+        "skipped_invalid_stop": 3,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 1,
+        "skipped_invalid_target": 47
+      },
+      "benchmark": {
+        "label": "buy_and_hold",
+        "entry_ts": "2026-01-02T14:00:00+00:00",
+        "exit_ts": "2026-12-28T21:00:00+00:00",
+        "entry_ref": 620.0700073242188,
+        "entry": 620.0800073242187,
+        "exit_ref": 678.7000122070312,
+        "exit": 678.6900122070313,
+        "size": 0.001612695117062747,
+        "fees": 0.0010472600343427677,
+        "total_return": 0.09347280865119267,
+        "annualized_return": 0.09481833860578526,
+        "max_drawdown": 0.1996108032788501,
+        "exposure": 1.0,
+        "bars": 519,
+        "years": 0.98642482318047
+      }
+    }
+  ],
+  "trades": [
+    {
+      "side": "long",
+      "signal_ts": "2025-11-03T17:00:00+00:00",
+      "signal_bar": 31,
+      "entry_ts": "2025-11-03T18:00:00+00:00",
+      "entry_bar": 32,
+      "entry_ref": 633.0650024414062,
+      "entry": 633.0750024414062,
+      "stop": 631.469970703125,
+      "stop_initial": 631.469970703125,
+      "targets": [
+        {
+          "price": 634.1699829101562,
+          "r_multiple": 0.6927639383155397,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-03T19:00:00+00:00",
+      "exit_bar": 33,
+      "exit_raw": 631.469970703125,
+      "exit": 631.4599707031251,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-03T19:00:00+00:00",
+          "bar": 33,
+          "raw": 631.469970703125,
+          "fill": 631.459970703125,
+          "size": 15.79591669460293,
+          "fraction": 1.0,
+          "fee": 4.987244546601485,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 15.79591669460293,
+      "notional_entry": 10000.0,
+      "risk_dollars": 25.352947630084213,
+      "stop_distance_frac": 0.0025352947630084216,
+      "fees": 9.987244546601485,
+      "pnl": -35.498151343631584,
+      "pnl_pct": -0.35498151343631584,
+      "r_multiple": -1.400158745309319,
+      "won": false,
+      "equity_before": 10000.0,
+      "equity_after": 9964.501848656368
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-05T15:00:00+00:00",
+      "signal_bar": 43,
+      "entry_ts": "2025-11-05T16:00:00+00:00",
+      "entry_bar": 44,
+      "entry_ref": 622.8200073242188,
+      "entry": 622.8300073242187,
+      "stop": 620.3400268554688,
+      "stop_initial": 620.3400268554688,
+      "targets": [
+        {
+          "price": 633.4199829101562,
+          "r_multiple": 4.274217365623154,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-06T14:00:00+00:00",
+      "exit_bar": 49,
+      "exit_raw": 620.3400268554688,
+      "exit": 620.3300268554688,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-06T14:00:00+00:00",
+          "bar": 49,
+          "raw": 620.3400268554688,
+          "fill": 620.3300268554688,
+          "size": 15.998750431864265,
+          "fraction": 1.0,
+          "fee": 4.962252642526151,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 6,
+      "hold_hours": 6.0,
+      "size": 15.998750431864265,
+      "notional_entry": 9964.501848656368,
+      "risk_dollars": 39.836576099747504,
+      "stop_distance_frac": 0.003997849235696528,
+      "fees": 9.944503566854335,
+      "pnl": -49.941067170920334,
+      "pnl_pct": -0.5011898028565721,
+      "r_multiple": -1.2536485827966746,
+      "won": false,
+      "equity_before": 9964.501848656368,
+      "equity_after": 9914.560781485447
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-07T18:00:00+00:00",
+      "signal_bar": 60,
+      "entry_ts": "2025-11-07T19:00:00+00:00",
+      "entry_bar": 61,
+      "entry_ref": 603.8800048828125,
+      "entry": 603.8900048828125,
+      "stop": 601.4450073242188,
+      "stop_initial": 601.4450073242188,
+      "targets": [
+        {
+          "price": 616.1300048828125,
+          "r_multiple": 5.030805865396666,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-10T14:00:00+00:00",
+      "exit_bar": 63,
+      "exit_raw": 618.8900146484375,
+      "exit": 618.8800146484375,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2025-11-10T14:00:00+00:00",
+          "bar": 63,
+          "raw": 618.8900146484375,
+          "fill": 618.8800146484375,
+          "size": 16.4178255995633,
+          "fraction": 1.0,
+          "fee": 5.080332073776614,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 3,
+      "hold_hours": 3.0,
+      "size": 16.4178255995633,
+      "notional_entry": 9914.560781485447,
+      "risk_dollars": 40.14154350835009,
+      "stop_distance_frac": 0.004048746524738729,
+      "fees": 10.037612464519338,
+      "pnl": 236.06575360326298,
+      "pnl_pct": 2.381000619251784,
+      "r_multiple": 5.880833993196038,
+      "won": true,
+      "equity_before": 9914.560781485447,
+      "equity_after": 10150.62653508871
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-10T14:00:00+00:00",
+      "signal_bar": 63,
+      "entry_ts": "2025-11-10T15:00:00+00:00",
+      "entry_bar": 64,
+      "entry_ref": 621.280029296875,
+      "entry": 621.290029296875,
+      "stop": 618.6099853515625,
+      "stop_initial": 618.6099853515625,
+      "targets": [
+        {
+          "price": 626.5999755859375,
+          "r_multiple": 1.992456453161432,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-10T15:00:00+00:00",
+      "exit_bar": 64,
+      "exit_raw": 618.6099853515625,
+      "exit": 618.5999853515625,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-10T15:00:00+00:00",
+          "bar": 64,
+          "raw": 618.6099853515625,
+          "fill": 618.5999853515625,
+          "size": 16.337983963103923,
+          "fraction": 1.0,
+          "fee": 5.053338320125075,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 16.337983963103923,
+      "notional_entry": 10150.62653508871,
+      "risk_dollars": 43.78651499892924,
+      "stop_distance_frac": 0.004313676091576014,
+      "fees": 10.128651587669431,
+      "pnl": -54.07854642622956,
+      "pnl_pct": -0.5327606748144138,
+      "r_multiple": -1.2350502529729073,
+      "won": false,
+      "equity_before": 10150.62653508871,
+      "equity_after": 10096.54798866248
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-10T19:00:00+00:00",
+      "signal_bar": 68,
+      "entry_ts": "2025-11-10T20:00:00+00:00",
+      "entry_bar": 69,
+      "entry_ref": 622.9000244140625,
+      "entry": 622.9100244140625,
+      "stop": 621.4400024414062,
+      "stop_initial": 621.4400024414062,
+      "targets": [
+        {
+          "price": 626.5999755859375,
+          "r_multiple": 2.5341749926842523,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-11T14:00:00+00:00",
+      "exit_bar": 70,
+      "exit_raw": 620.5700073242188,
+      "exit": 620.5600073242188,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-11T14:00:00+00:00",
+          "bar": 70,
+          "raw": 620.5700073242188,
+          "fill": 620.5600073242188,
+          "size": 16.20867796783292,
+          "fraction": 1.0,
+          "fee": 5.02922865921715,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 16.20867796783292,
+      "notional_entry": 10096.54798866248,
+      "risk_dollars": 23.8271127604235,
+      "stop_distance_frac": 0.002359926658812419,
+      "fees": 10.07750265354839,
+      "pnl": -48.16817288172932,
+      "pnl_pct": -0.4770756592829338,
+      "r_multiple": -2.0215698547301955,
+      "won": false,
+      "equity_before": 10096.54798866248,
+      "equity_after": 10048.37981578075
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-11T18:00:00+00:00",
+      "signal_bar": 74,
+      "entry_ts": "2025-11-11T19:00:00+00:00",
+      "entry_bar": 75,
+      "entry_ref": 622.5900268554688,
+      "entry": 622.6000268554687,
+      "stop": 620.6069946289062,
+      "stop_initial": 620.6069946289062,
+      "targets": [
+        {
+          "price": 624.2899780273438,
+          "r_multiple": 0.8572483841181903,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-12T14:00:00+00:00",
+      "exit_bar": 77,
+      "exit_raw": 620.6069946289062,
+      "exit": 620.5969946289063,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-12T14:00:00+00:00",
+          "bar": 77,
+          "raw": 620.6069946289062,
+          "fill": 620.5969946289063,
+          "size": 16.13938223956003,
+          "fraction": 1.0,
+          "fee": 5.008026056519051,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 3,
+      "hold_hours": 3.0,
+      "size": 16.13938223956003,
+      "notional_entry": 10048.37981578075,
+      "risk_dollars": 32.16630892025345,
+      "stop_distance_frac": 0.0032011438172089195,
+      "fees": 10.032215964409428,
+      "pnl": -42.35991870705833,
+      "pnl_pct": -0.4215596890608478,
+      "r_multiple": -1.3169033106060388,
+      "won": false,
+      "equity_before": 10048.37981578075,
+      "equity_after": 10006.019897073693
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-14T15:00:00+00:00",
+      "signal_bar": 92,
+      "entry_ts": "2025-11-14T16:00:00+00:00",
+      "entry_bar": 93,
+      "entry_ref": 609.72998046875,
+      "entry": 609.73998046875,
+      "stop": 602.9299926757812,
+      "stop_initial": 602.9299926757812,
+      "targets": [
+        {
+          "price": 621.7000122070312,
+          "r_multiple": 1.7603019450503092,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-17T19:00:00+00:00",
+      "exit_bar": 103,
+      "exit_raw": 602.9299926757812,
+      "exit": 602.9199926757813,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-17T19:00:00+00:00",
+          "bar": 103,
+          "raw": 602.9299926757812,
+          "fill": 602.9199926757813,
+          "size": 14.693153939871713,
+          "fraction": 1.0,
+          "fee": 4.42939813290579,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 11,
+      "hold_hours": 11.0,
+      "size": 14.693153939871713,
+      "notional_entry": 8959.003396321716,
+      "risk_dollars": 100.06019897073693,
+      "stop_distance_frac": 0.011168675191240412,
+      "fees": 8.908899831066648,
+      "pnl": -109.11603034120216,
+      "pnl_pct": -1.0905038313297144,
+      "r_multiple": -1.0905038313297144,
+      "won": false,
+      "equity_before": 10006.019897073693,
+      "equity_after": 9896.903866732491
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-18T17:00:00+00:00",
+      "signal_bar": 108,
+      "entry_ts": "2025-11-18T18:00:00+00:00",
+      "entry_bar": 109,
+      "entry_ref": 600.4149780273438,
+      "entry": 600.4249780273437,
+      "stop": 594.0999755859375,
+      "stop_initial": 594.0999755859375,
+      "targets": [
+        {
+          "price": 612.47998046875,
+          "r_multiple": 1.9105301309621612,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-20T14:00:00+00:00",
+      "exit_bar": 119,
+      "exit_raw": 612.47998046875,
+      "exit": 612.46998046875,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2025-11-20T14:00:00+00:00",
+          "bar": 119,
+          "raw": 612.47998046875,
+          "fill": 612.46998046875,
+          "size": 15.647272800944734,
+          "fraction": 1.0,
+          "fee": 4.791742433391913,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 11,
+      "hold_hours": 11.0,
+      "size": 15.647272800944734,
+      "notional_entry": 9395.013427695096,
+      "risk_dollars": 98.96903866732491,
+      "stop_distance_frac": 0.01053420938980023,
+      "fees": 9.48924914723946,
+      "pnl": 178.98218994148976,
+      "pnl_pct": 1.8084664896374463,
+      "r_multiple": 1.8084664896374463,
+      "won": true,
+      "equity_before": 9896.903866732491,
+      "equity_after": 10075.88605667398
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-24T15:00:00+00:00",
+      "signal_bar": 134,
+      "entry_ts": "2025-11-24T16:00:00+00:00",
+      "entry_bar": 135,
+      "entry_ref": 601.4840087890625,
+      "entry": 601.4940087890625,
+      "stop": 598.6900024414062,
+      "stop_initial": 598.6900024414062,
+      "targets": [
+        {
+          "price": 614.02001953125,
+          "r_multiple": 4.486750988487668,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-25T14:00:00+00:00",
+      "exit_bar": 140,
+      "exit_raw": 598.6900024414062,
+      "exit": 598.6800024414063,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-11-25T14:00:00+00:00",
+          "bar": 140,
+          "raw": 598.6900024414062,
+          "fill": 598.6800024414063,
+          "size": 16.75143211643773,
+          "fraction": 1.0,
+          "fee": 5.014373710182996,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 6,
+      "hold_hours": 6.0,
+      "size": 16.75143211643773,
+      "notional_entry": 10075.88605667398,
+      "risk_dollars": 46.971121986824016,
+      "stop_distance_frac": 0.00466173612153064,
+      "fees": 10.052316738519986,
+      "pnl": -57.19095304650822,
+      "pnl_pct": -0.567602221033718,
+      "r_multiple": -1.217576898898668,
+      "won": false,
+      "equity_before": 10075.88605667398,
+      "equity_after": 10018.695103627471
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-11-25T17:00:00+00:00",
+      "signal_bar": 143,
+      "entry_ts": "2025-11-25T18:00:00+00:00",
+      "entry_bar": 144,
+      "entry_ref": 606.6400146484375,
+      "entry": 606.6500146484375,
+      "stop": 604.4000244140625,
+      "stop_initial": 604.4000244140625,
+      "targets": [
+        {
+          "price": 606.6799926757812,
+          "r_multiple": 0.01784741144414169,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-11-25T18:00:00+00:00",
+      "exit_bar": 144,
+      "exit_raw": 606.6799926757812,
+      "exit": 606.6699926757813,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2025-11-25T18:00:00+00:00",
+          "bar": 144,
+          "raw": 606.6799926757812,
+          "fill": 606.6699926757813,
+          "size": 16.514785892543745,
+          "fraction": 1.0,
+          "fee": 5.0095125182358045,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 16.514785892543745,
+      "notional_entry": 10018.695103627471,
+      "risk_dollars": 37.1581069810173,
+      "stop_distance_frac": 0.003708876914276336,
+      "fees": 10.018860070049541,
+      "pnl": -9.688927225911824,
+      "pnl_pct": -0.09670847476338262,
+      "r_multiple": -0.26074867675206215,
+      "won": false,
+      "equity_before": 10018.695103627471,
+      "equity_after": 10009.006176401559
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-01T16:00:00+00:00",
+      "signal_bar": 160,
+      "entry_ts": "2025-12-01T17:00:00+00:00",
+      "entry_bar": 161,
+      "entry_ref": 617.989990234375,
+      "entry": 617.999990234375,
+      "stop": 615.280029296875,
+      "stop_initial": 615.280029296875,
+      "targets": [
+        {
+          "price": 619.239990234375,
+          "r_multiple": 0.46126126126126127,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-01T17:00:00+00:00",
+      "exit_bar": 161,
+      "exit_raw": 619.239990234375,
+      "exit": 619.229990234375,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2025-12-01T17:00:00+00:00",
+          "bar": 161,
+          "raw": 619.239990234375,
+          "fill": 619.229990234375,
+          "size": 16.195803130361973,
+          "fraction": 1.0,
+          "fee": 5.014463507125952,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 16.195803130361973,
+      "notional_entry": 10009.006176401559,
+      "risk_dollars": 44.05195186602464,
+      "stop_distance_frac": 0.004401231360001239,
+      "fees": 10.01896659532673,
+      "pnl": 9.901871255018788,
+      "pnl_pct": 0.0989296147939706,
+      "r_multiple": 0.22477712872141026,
+      "won": true,
+      "equity_before": 10009.006176401559,
+      "equity_after": 10018.908047656578
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-02T19:00:00+00:00",
+      "signal_bar": 170,
+      "entry_ts": "2025-12-02T20:00:00+00:00",
+      "entry_bar": 171,
+      "entry_ref": 622.8800048828125,
+      "entry": 622.8900048828125,
+      "stop": 621.2000122070312,
+      "stop_initial": 621.2000122070312,
+      "targets": [
+        {
+          "price": 623.75,
+          "r_multiple": 0.5178564940962761,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-03T14:00:00+00:00",
+      "exit_bar": 172,
+      "exit_raw": 619.5999755859375,
+      "exit": 619.5899755859375,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-03T14:00:00+00:00",
+          "bar": 172,
+          "raw": 619.5999755859375,
+          "fill": 619.5899755859375,
+          "size": 16.08455420558801,
+          "fraction": 1.0,
+          "fee": 4.9829142737754815,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 16.08455420558801,
+      "notional_entry": 10018.908047656578,
+      "risk_dollars": 27.18277880065009,
+      "stop_distance_frac": 0.0027131478471856168,
+      "fees": 9.99236829760377,
+      "pnl": -63.0718684032179,
+      "pnl_pct": -0.6295283687923496,
+      "r_multiple": -2.320287740475948,
+      "won": false,
+      "equity_before": 10018.908047656578,
+      "equity_after": 9955.83617925336
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-03T15:00:00+00:00",
+      "signal_bar": 173,
+      "entry_ts": "2025-12-03T16:00:00+00:00",
+      "entry_bar": 174,
+      "entry_ref": 621.260009765625,
+      "entry": 621.270009765625,
+      "stop": 619.3800048828125,
+      "stop_initial": 619.3800048828125,
+      "targets": [
+        {
+          "price": 623.75,
+          "r_multiple": 1.3244594506850205,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-03T19:00:00+00:00",
+      "exit_bar": 177,
+      "exit_raw": 623.75,
+      "exit": 623.74,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2025-12-03T19:00:00+00:00",
+          "bar": 177,
+          "raw": 623.75,
+          "fill": 623.74,
+          "size": 16.024974685337238,
+          "fraction": 1.0,
+          "fee": 4.997708855116125,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 4,
+      "hold_hours": 4.0,
+      "size": 16.024974685337238,
+      "notional_entry": 9955.83617925336,
+      "risk_dollars": 30.28728040223394,
+      "stop_distance_frac": 0.003042163396114192,
+      "fees": 9.975626944742805,
+      "pnl": 29.605904034147056,
+      "pnl_pct": 0.2973723502586536,
+      "r_multiple": 0.9775028870523276,
+      "won": true,
+      "equity_before": 9955.83617925336,
+      "equity_after": 9985.442083287508
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-04T16:00:00+00:00",
+      "signal_bar": 181,
+      "entry_ts": "2025-12-04T17:00:00+00:00",
+      "entry_bar": 182,
+      "entry_ref": 623.22998046875,
+      "entry": 623.23998046875,
+      "stop": 619.9600219726562,
+      "stop_initial": 619.9600219726562,
+      "targets": [
+        {
+          "price": 623.75,
+          "r_multiple": 0.15902939804013067,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-04T19:00:00+00:00",
+      "exit_bar": 184,
+      "exit_raw": 619.9600219726562,
+      "exit": 619.9500219726563,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-04T19:00:00+00:00",
+          "bar": 184,
+          "raw": 619.9600219726562,
+          "fill": 619.9500219726563,
+          "size": 16.021825293969872,
+          "fraction": 1.0,
+          "fee": 4.9663654715193415,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 3,
+      "hold_hours": 3.0,
+      "size": 16.021825293969872,
+      "notional_entry": 9985.442083287508,
+      "risk_dollars": 52.55092199588608,
+      "stop_distance_frac": 0.005262753672552947,
+      "fees": 9.959086513163095,
+      "pnl": -62.67022676198873,
+      "pnl_pct": -0.6276159456863608,
+      "r_multiple": -1.1925618881985522,
+      "won": false,
+      "equity_before": 9985.442083287508,
+      "equity_after": 9922.771856525518
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-09T16:00:00+00:00",
+      "signal_bar": 202,
+      "entry_ts": "2025-12-09T17:00:00+00:00",
+      "entry_bar": 203,
+      "entry_ref": 625.22998046875,
+      "entry": 625.23998046875,
+      "stop": 624.27001953125,
+      "stop_initial": 624.27001953125,
+      "targets": [
+        {
+          "price": 628.8400268554688,
+          "r_multiple": 3.760618006103764,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-10T14:00:00+00:00",
+      "exit_bar": 207,
+      "exit_raw": 623.8400268554688,
+      "exit": 623.8300268554688,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-10T14:00:00+00:00",
+          "bar": 207,
+          "raw": 623.8400268554688,
+          "fill": 623.8300268554688,
+          "size": 15.87034125534694,
+          "fraction": 1.0,
+          "fee": 4.950197705764268,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 5,
+      "hold_hours": 5.0,
+      "size": 15.87034125534694,
+      "notional_entry": 9922.771856525518,
+      "risk_dollars": 15.393611082481101,
+      "stop_distance_frac": 0.0015513418332154631,
+      "fees": 9.911583634027027,
+      "pnl": -32.288028631009645,
+      "pnl_pct": -0.32539323787612884,
+      "r_multiple": -2.097495412740124,
+      "won": false,
+      "equity_before": 9922.771856525518,
+      "equity_after": 9890.483827894508
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-10T17:00:00+00:00",
+      "signal_bar": 210,
+      "entry_ts": "2025-12-10T18:00:00+00:00",
+      "entry_bar": 211,
+      "entry_ref": 624.260009765625,
+      "entry": 624.270009765625,
+      "stop": 623.0800170898438,
+      "stop_initial": 623.0800170898438,
+      "targets": [
+        {
+          "price": 625.8699951171875,
+          "r_multiple": 1.36440283453163,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-10T18:00:00+00:00",
+      "exit_bar": 211,
+      "exit_raw": 623.0800170898438,
+      "exit": 623.0700170898438,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-10T18:00:00+00:00",
+          "bar": 211,
+          "raw": 623.0800170898438,
+          "fill": 623.0700170898438,
+          "size": 15.843278826749625,
+          "fraction": 1.0,
+          "fee": 4.935736004671025,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 15.843278826749625,
+      "notional_entry": 9890.483827894508,
+      "risk_dollars": 18.853385764192065,
+      "stop_distance_frac": 0.001906214710246949,
+      "fees": 9.880977918618278,
+      "pnl": -28.892796471077695,
+      "pnl_pct": -0.2921272303139533,
+      "r_multiple": -1.5324990870315358,
+      "won": false,
+      "equity_before": 9890.483827894508,
+      "equity_after": 9861.59103142343
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-11T19:00:00+00:00",
+      "signal_bar": 219,
+      "entry_ts": "2025-12-11T20:00:00+00:00",
+      "entry_bar": 220,
+      "entry_ref": 624.97998046875,
+      "entry": 624.98998046875,
+      "stop": 623.6849975585938,
+      "stop_initial": 623.6849975585938,
+      "targets": [
+        {
+          "price": 625.8699951171875,
+          "r_multiple": 0.6872790686713485,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-12T14:00:00+00:00",
+      "exit_bar": 221,
+      "exit_raw": 621.8690185546875,
+      "exit": 621.8590185546875,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-12T14:00:00+00:00",
+          "bar": 221,
+          "raw": 621.8690185546875,
+          "fill": 621.8590185546875,
+          "size": 15.77879860414261,
+          "fraction": 1.0,
+          "fee": 4.906094106972098,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 15.77879860414261,
+      "notional_entry": 9861.59103142343,
+      "risk_dollars": 20.591062521203256,
+      "stop_distance_frac": 0.0020880061295982504,
+      "fees": 9.836889622683813,
+      "pnl": -59.23970710191657,
+      "pnl_pct": -0.6007114563274063,
+      "r_multiple": -2.8769621305804693,
+      "won": false,
+      "equity_before": 9861.59103142343,
+      "equity_after": 9802.351324321513
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-16T20:00:00+00:00",
+      "signal_bar": 241,
+      "entry_ts": "2025-12-17T14:00:00+00:00",
+      "entry_bar": 242,
+      "entry_ref": 613.0900268554688,
+      "entry": 613.1000268554687,
+      "stop": 610.260009765625,
+      "stop_initial": 610.260009765625,
+      "targets": [
+        {
+          "price": 618.1500244140625,
+          "r_multiple": 1.787974205792913,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-17T14:00:00+00:00",
+      "exit_bar": 242,
+      "exit_raw": 610.260009765625,
+      "exit": 610.250009765625,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-17T14:00:00+00:00",
+          "bar": 242,
+          "raw": 610.260009765625,
+          "fill": 610.250009765625,
+          "size": 15.988176308842839,
+          "fraction": 1.0,
+          "fee": 4.878392374302939,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 15.988176308842839,
+      "notional_entry": 9802.351324321513,
+      "risk_dollars": 45.40669395254848,
+      "stop_distance_frac": 0.004632224703055252,
+      "fees": 9.779568036463695,
+      "pnl": -55.34614375210046,
+      "pnl_pct": -0.5646210987640901,
+      "r_multiple": -1.2188983371028739,
+      "won": false,
+      "equity_before": 9802.351324321513,
+      "equity_after": 9747.005180569413
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-22T17:00:00+00:00",
+      "signal_bar": 266,
+      "entry_ts": "2025-12-22T18:00:00+00:00",
+      "entry_bar": 267,
+      "entry_ref": 619.9400024414062,
+      "entry": 619.9500024414062,
+      "stop": 619.1300048828125,
+      "stop_initial": 619.1300048828125,
+      "targets": [
+        {
+          "price": 621.6500244140625,
+          "r_multiple": 2.1111446010097206,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-22T18:00:00+00:00",
+      "exit_bar": 267,
+      "exit_raw": 619.1300048828125,
+      "exit": 619.1200048828125,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2025-12-22T18:00:00+00:00",
+          "bar": 267,
+          "raw": 619.1300048828125,
+          "fill": 619.1200048828125,
+          "size": 15.722243958682197,
+          "fraction": 1.0,
+          "fee": 4.866977878234046,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 15.722243958682197,
+      "notional_entry": 9747.005180569413,
+      "risk_dollars": 12.892201661734594,
+      "stop_distance_frac": 0.0013226833702145873,
+      "fees": 9.74048046851875,
+      "pnl": -22.789904569840022,
+      "pnl_pct": -0.23381442963908072,
+      "r_multiple": -1.7677278999973176,
+      "won": false,
+      "equity_before": 9747.005180569413,
+      "equity_after": 9724.215275999573
+    },
+    {
+      "side": "long",
+      "signal_ts": "2025-12-23T16:00:00+00:00",
+      "signal_bar": 272,
+      "entry_ts": "2025-12-23T17:00:00+00:00",
+      "entry_bar": 273,
+      "entry_ref": 621.239990234375,
+      "entry": 621.249990234375,
+      "stop": 620.1400146484375,
+      "stop_initial": 620.1400146484375,
+      "targets": [
+        {
+          "price": 621.6500244140625,
+          "r_multiple": 0.37276661857729443,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2025-12-23T19:00:00+00:00",
+      "exit_bar": 275,
+      "exit_raw": 621.6500244140625,
+      "exit": 621.6400244140625,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2025-12-23T19:00:00+00:00",
+          "bar": 275,
+          "raw": 621.6500244140625,
+          "fill": 621.6400244140625,
+          "size": 15.652660650072576,
+          "fraction": 1.0,
+          "fee": 4.865160174328077,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 3,
+      "hold_hours": 3.0,
+      "size": 15.652660650072576,
+      "notional_entry": 9724.215275999573,
+      "risk_dollars": 17.374071176545016,
+      "stop_distance_frac": 0.0017866810517272404,
+      "fees": 9.727267812327863,
+      "pnl": -3.6221951557497114,
+      "pnl_pct": -0.03724922837413611,
+      "r_multiple": -0.20848280860272245,
+      "won": false,
+      "equity_before": 9724.215275999573,
+      "equity_after": 9720.593080843824
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-01-06T14:00:00+00:00",
+      "signal_bar": 323,
+      "entry_ts": "2026-01-06T15:00:00+00:00",
+      "entry_bar": 324,
+      "entry_ref": 621.9600219726562,
+      "entry": 621.9700219726562,
+      "stop": 618.5499877929688,
+      "stop_initial": 618.5499877929688,
+      "targets": [
+        {
+          "price": 622.8499755859375,
+          "r_multiple": 0.26098084839806696,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-01-06T18:00:00+00:00",
+      "exit_bar": 327,
+      "exit_raw": 622.8499755859375,
+      "exit": 622.8399755859375,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-01-06T18:00:00+00:00",
+          "bar": 327,
+          "raw": 622.8499755859375,
+          "fill": 622.8399755859375,
+          "size": 15.628716396995694,
+          "fraction": 1.0,
+          "fee": 4.86709466957217,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 4,
+      "hold_hours": 4.0,
+      "size": 15.628716396995694,
+      "notional_entry": 9720.593080843824,
+      "risk_dollars": 53.45074426236761,
+      "stop_distance_frac": 0.005498712251179602,
+      "fees": 9.727391209994082,
+      "pnl": 3.868867090520525,
+      "pnl_pct": 0.0398007308643011,
+      "r_multiple": 0.07238191243006563,
+      "won": true,
+      "equity_before": 9720.593080843824,
+      "equity_after": 9724.461947934346
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-01-08T20:00:00+00:00",
+      "signal_bar": 343,
+      "entry_ts": "2026-01-09T14:00:00+00:00",
+      "entry_bar": 344,
+      "entry_ref": 620.25,
+      "entry": 620.26,
+      "stop": 619.0850219726562,
+      "stop_initial": 619.0850219726562,
+      "targets": [
+        {
+          "price": 627.9400024414062,
+          "r_multiple": 6.600984963587782,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-01-09T15:00:00+00:00",
+      "exit_bar": 345,
+      "exit_raw": 619.0850219726562,
+      "exit": 619.0750219726563,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-01-09T15:00:00+00:00",
+          "bar": 345,
+          "raw": 619.0850219726562,
+          "fill": 619.0750219726563,
+          "size": 15.678041382540137,
+          "fraction": 1.0,
+          "fee": 4.852941906692125,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 15.678041382540137,
+      "notional_entry": 9724.461947934346,
+      "risk_dollars": 18.421354136270548,
+      "stop_distance_frac": 0.0018943314534932785,
+      "fees": 9.7151728806593,
+      "pnl": -28.2933074307551,
+      "pnl_pct": -0.2909498497936445,
+      "r_multiple": -1.5358972647427294,
+      "won": false,
+      "equity_before": 9724.461947934346,
+      "equity_after": 9696.16864050359
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-01-09T15:00:00+00:00",
+      "signal_bar": 345,
+      "entry_ts": "2026-01-09T16:00:00+00:00",
+      "entry_bar": 346,
+      "entry_ref": 623.7999877929688,
+      "entry": 623.8099877929687,
+      "stop": 619.0599975585938,
+      "stop_initial": 619.0599975585938,
+      "targets": [
+        {
+          "price": 627.9400024414062,
+          "r_multiple": 0.8734226113829513,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-01-12T18:00:00+00:00",
+      "exit_bar": 355,
+      "exit_raw": 627.9400024414062,
+      "exit": 627.9300024414063,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-01-12T18:00:00+00:00",
+          "bar": 355,
+          "raw": 627.9400024414062,
+          "fill": 627.9300024414063,
+          "size": 15.543464885531096,
+          "fraction": 1.0,
+          "fee": 4.880103971759727,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 10,
+      "hold_hours": 10.0,
+      "size": 15.543464885531096,
+      "notional_entry": 9696.16864050359,
+      "risk_dollars": 73.83130641462328,
+      "stop_distance_frac": 0.007614482498397295,
+      "fees": 9.728188292011524,
+      "pnl": 54.311114723850785,
+      "pnl_pct": 0.5601296423102438,
+      "r_multiple": 0.7356109130569811,
+      "won": true,
+      "equity_before": 9696.16864050359,
+      "equity_after": 9750.479755227441
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-01-12T18:00:00+00:00",
+      "signal_bar": 355,
+      "entry_ts": "2026-01-12T19:00:00+00:00",
+      "entry_bar": 356,
+      "entry_ref": 627.8200073242188,
+      "entry": 627.8300073242187,
+      "stop": 627.510009765625,
+      "stop_initial": 627.510009765625,
+      "targets": [
+        {
+          "price": 627.8900146484375,
+          "r_multiple": 0.22583185666469777,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-01-12T19:00:00+00:00",
+      "exit_bar": 356,
+      "exit_raw": 627.510009765625,
+      "exit": 627.500009765625,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-01-12T19:00:00+00:00",
+          "bar": 356,
+          "raw": 627.510009765625,
+          "fill": 627.500009765625,
+          "size": 15.530445568830832,
+          "fraction": 1.0,
+          "fee": 4.872677373052928,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 15.530445568830832,
+      "notional_entry": 9750.479755227441,
+      "risk_dollars": 4.969704665898848,
+      "stop_distance_frac": 0.0005096882195190942,
+      "fees": 9.74791725066665,
+      "pnl": -14.872926372253664,
+      "pnl_pct": -0.15253532898501707,
+      "r_multiple": -2.9927183549374288,
+      "won": false,
+      "equity_before": 9750.479755227441,
+      "equity_after": 9735.606828855187
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-01-15T14:00:00+00:00",
+      "signal_bar": 372,
+      "entry_ts": "2026-01-15T15:00:00+00:00",
+      "entry_bar": 373,
+      "entry_ref": 625.155029296875,
+      "entry": 625.165029296875,
+      "stop": 624.6599731445312,
+      "stop_initial": 624.6599731445312,
+      "targets": [
+        {
+          "price": 629.469970703125,
+          "r_multiple": 8.716064603624707,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-01-15T15:00:00+00:00",
+      "exit_bar": 373,
+      "exit_raw": 624.6599731445312,
+      "exit": 624.6499731445313,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-01-15T15:00:00+00:00",
+          "bar": 373,
+          "raw": 624.6599731445312,
+          "fill": 624.6499731445313,
+          "size": 15.57285896142472,
+          "fraction": 1.0,
+          "fee": 4.863792966018762,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 15.57285896142472,
+      "notional_entry": 9735.606828855187,
+      "risk_dollars": 7.865168228048914,
+      "stop_distance_frac": 0.0008078765264777832,
+      "fees": 9.731596380446355,
+      "pnl": -17.752493198109374,
+      "pnl_pct": -0.18234603666915844,
+      "r_multiple": -2.2571027959453036,
+      "won": false,
+      "equity_before": 9735.606828855187,
+      "equity_after": 9717.854335657077
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-01-23T14:00:00+00:00",
+      "signal_bar": 407,
+      "entry_ts": "2026-01-23T15:00:00+00:00",
+      "entry_bar": 408,
+      "entry_ref": 621.0800170898438,
+      "entry": 621.0900170898437,
+      "stop": 618.6500244140625,
+      "stop_initial": 618.6500244140625,
+      "targets": [
+        {
+          "price": 622.239990234375,
+          "r_multiple": 0.4773566423027654,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-01-23T15:00:00+00:00",
+      "exit_bar": 408,
+      "exit_raw": 622.239990234375,
+      "exit": 622.229990234375,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-01-23T15:00:00+00:00",
+          "bar": 408,
+          "raw": 622.239990234375,
+          "fill": 622.229990234375,
+          "size": 15.646450704828093,
+          "fraction": 1.0,
+          "fee": 4.8678454346339075,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 15.646450704828093,
+      "notional_entry": 9717.854335657077,
+      "risk_dollars": 38.17722512175278,
+      "stop_distance_frac": 0.003928565278208752,
+      "fees": 9.726772602462447,
+      "pnl": 8.10976100827391,
+      "pnl_pct": 0.08345217707696341,
+      "r_multiple": 0.2124240560284487,
+      "won": true,
+      "equity_before": 9717.854335657077,
+      "equity_after": 9725.964096665351
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-05T13:00:00+00:00",
+      "signal_bar": 421,
+      "entry_ts": "2026-10-05T14:00:00+00:00",
+      "entry_bar": 422,
+      "entry_ref": 751.6699829101562,
+      "entry": 751.6799829101562,
+      "stop": 749.0800170898438,
+      "stop_initial": 749.0800170898438,
+      "targets": [
+        {
+          "price": 754.530029296875,
+          "r_multiple": 1.104279587123533,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-05T16:00:00+00:00",
+      "exit_bar": 424,
+      "exit_raw": 754.530029296875,
+      "exit": 754.520029296875,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-10-05T16:00:00+00:00",
+          "bar": 424,
+          "raw": 754.530029296875,
+          "fill": 754.520029296875,
+          "size": 12.938969132862804,
+          "fraction": 1.0,
+          "fee": 4.8813556845995025,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 3,
+      "hold_hours": 3.0,
+      "size": 12.938969132862804,
+      "notional_entry": 9725.964096665351,
+      "risk_dollars": 33.640877495521636,
+      "stop_distance_frac": 0.0034588732963815655,
+      "fees": 9.744337732932179,
+      "pnl": 27.0029348007205,
+      "pnl_pct": 0.27763761548306287,
+      "r_multiple": 0.8026822369397232,
+      "won": true,
+      "equity_before": 9725.964096665351,
+      "equity_after": 9752.967031466073
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-07T15:00:00+00:00",
+      "signal_bar": 437,
+      "entry_ts": "2026-10-07T16:00:00+00:00",
+      "entry_bar": 438,
+      "entry_ref": 756.3471069335938,
+      "entry": 756.3571069335937,
+      "stop": 753.739990234375,
+      "stop_initial": 753.739990234375,
+      "targets": [
+        {
+          "price": 762.8599853515625,
+          "r_multiple": 2.498115416130165,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-08T13:00:00+00:00",
+      "exit_bar": 442,
+      "exit_raw": 753.739990234375,
+      "exit": 753.7299902343749,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-10-08T13:00:00+00:00",
+          "bar": 442,
+          "raw": 753.739990234375,
+          "fill": 753.729990234375,
+          "size": 12.894659073154394,
+          "fraction": 1.0,
+          "fee": 4.859545628642128,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 5,
+      "hold_hours": 5.0,
+      "size": 12.894659073154394,
+      "notional_entry": 9752.967031466073,
+      "risk_dollars": 33.746827591084816,
+      "stop_distance_frac": 0.003460160121756504,
+      "fees": 9.736029144375165,
+      "pnl": -43.611803326191406,
+      "pnl_pct": -0.4471644699042487,
+      "r_multiple": -1.2923230549147293,
+      "won": false,
+      "equity_before": 9752.967031466073,
+      "equity_after": 9709.35522813988
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-09T13:00:00+00:00",
+      "signal_bar": 449,
+      "entry_ts": "2026-10-09T14:00:00+00:00",
+      "entry_bar": 450,
+      "entry_ref": 749.4099731445312,
+      "entry": 749.4199731445312,
+      "stop": 748.52001953125,
+      "stop_initial": 748.52001953125,
+      "targets": [
+        {
+          "price": 758.2000122070312,
+          "r_multiple": 9.876963171250257,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-09T14:00:00+00:00",
+      "exit_bar": 450,
+      "exit_raw": 748.52001953125,
+      "exit": 748.51001953125,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-10-09T14:00:00+00:00",
+          "bar": 450,
+          "raw": 748.52001953125,
+          "fill": 748.51001953125,
+          "size": 12.955826607342582,
+          "fraction": 1.0,
+          "fee": 4.848783013452742,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 12.955826607342582,
+      "notional_entry": 9709.35522813988,
+      "risk_dollars": 11.659642968323197,
+      "stop_distance_frac": 0.0012008668644165935,
+      "fees": 9.703460627522682,
+      "pnl": -21.49266186191919,
+      "pnl_pct": -0.22136034120606332,
+      "r_multiple": -1.843337906684642,
+      "won": false,
+      "equity_before": 9709.35522813988,
+      "equity_after": 9687.862566277961
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-09T18:00:00+00:00",
+      "signal_bar": 454,
+      "entry_ts": "2026-10-09T19:00:00+00:00",
+      "entry_bar": 455,
+      "entry_ref": 751.2899780273438,
+      "entry": 751.2999780273437,
+      "stop": 750.530029296875,
+      "stop_initial": 750.530029296875,
+      "targets": [
+        {
+          "price": 752.8599853515625,
+          "r_multiple": 2.065938478837041,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-12T13:00:00+00:00",
+      "exit_bar": 456,
+      "exit_raw": 749.6400146484375,
+      "exit": 749.6300146484375,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-10-12T13:00:00+00:00",
+          "bar": 456,
+          "raw": 749.6400146484375,
+          "fill": 749.6300146484375,
+          "size": 12.894799480381948,
+          "fraction": 1.0,
+          "fee": 4.833164361683692,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 12.894799480381948,
+      "notional_entry": 9687.862566277961,
+      "risk_dollars": 9.92833448956906,
+      "stop_distance_frac": 0.001024821979218424,
+      "fees": 9.677095644822671,
+      "pnl": -31.210938555399636,
+      "pnl_pct": -0.32216537282475877,
+      "r_multiple": -3.143622788715527,
+      "won": false,
+      "equity_before": 9687.862566277961,
+      "equity_after": 9656.651627722562
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-19T13:00:00+00:00",
+      "signal_bar": 491,
+      "entry_ts": "2026-10-19T14:00:00+00:00",
+      "entry_bar": 492,
+      "entry_ref": 717.969970703125,
+      "entry": 717.979970703125,
+      "stop": 717.3350219726562,
+      "stop_initial": 717.3350219726562,
+      "targets": [
+        {
+          "price": 729.4299926757812,
+          "r_multiple": 18.04873594155532,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-19T14:00:00+00:00",
+      "exit_bar": 492,
+      "exit_raw": 717.3350219726562,
+      "exit": 717.3250219726563,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-10-19T14:00:00+00:00",
+          "bar": 492,
+          "raw": 717.3350219726562,
+          "fill": 717.3250219726563,
+          "size": 13.44975071973903,
+          "fraction": 1.0,
+          "fee": 4.823921365281774,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 13.44975071973903,
+      "notional_entry": 9656.651627722562,
+      "risk_dollars": 8.67439965181672,
+      "stop_distance_frac": 0.0008982823432207115,
+      "fees": 9.652247179143055,
+      "pnl": -18.461144338157045,
+      "pnl_pct": -0.19117542032021037,
+      "r_multiple": -2.1282330857664182,
+      "won": false,
+      "equity_before": 9656.651627722562,
+      "equity_after": 9638.190483384406
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-19T15:00:00+00:00",
+      "signal_bar": 493,
+      "entry_ts": "2026-10-19T16:00:00+00:00",
+      "entry_bar": 494,
+      "entry_ref": 723.3200073242188,
+      "entry": 723.3300073242187,
+      "stop": 720.9199829101562,
+      "stop_initial": 720.9199829101562,
+      "targets": [
+        {
+          "price": 729.4299926757812,
+          "r_multiple": 2.545801332587356,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-19T16:00:00+00:00",
+      "exit_bar": 494,
+      "exit_raw": 720.9199829101564,
+      "exit": 720.9099829101563,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-10-19T16:00:00+00:00",
+          "bar": 494,
+          "raw": 720.9199829101562,
+          "fill": 720.9099829101563,
+          "size": 13.324748573667666,
+          "fraction": 1.0,
+          "fee": 4.802972133262443,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 13.324748573667666,
+      "notional_entry": 9638.190483384406,
+      "risk_dollars": 32.11296937378343,
+      "stop_distance_frac": 0.003331846307576514,
+      "fees": 9.622067374954646,
+      "pnl": -41.86828423447463,
+      "pnl_pct": -0.4343998420310612,
+      "r_multiple": -1.3037811529398866,
+      "won": false,
+      "equity_before": 9638.190483384406,
+      "equity_after": 9596.32219914993
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-20T14:00:00+00:00",
+      "signal_bar": 499,
+      "entry_ts": "2026-10-20T15:00:00+00:00",
+      "entry_bar": 500,
+      "entry_ref": 721.9450073242188,
+      "entry": 721.9550073242187,
+      "stop": 715.489990234375,
+      "stop_initial": 715.489990234375,
+      "targets": [
+        {
+          "price": 724.5499877929688,
+          "r_multiple": 0.403559035164856,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-21T15:00:00+00:00",
+      "exit_bar": 507,
+      "exit_raw": 724.5499877929688,
+      "exit": 724.5399877929688,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-10-21T15:00:00+00:00",
+          "bar": 507,
+          "raw": 724.5499877929688,
+          "fill": 724.5399877929688,
+          "size": 13.29213330719427,
+          "fraction": 1.0,
+          "fee": 4.815341052068525,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 8,
+      "hold_hours": 8.0,
+      "size": 13.29213330719427,
+      "notional_entry": 9596.32219914993,
+      "risk_dollars": 85.93386899149216,
+      "stop_distance_frac": 0.008954875337460472,
+      "fees": 9.613502151643491,
+      "pnl": 24.746402835475283,
+      "pnl_pct": 0.25787382209475407,
+      "r_multiple": 0.28797030933083306,
+      "won": true,
+      "equity_before": 9596.32219914993,
+      "equity_after": 9621.068601985406
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-23T13:00:00+00:00",
+      "signal_bar": 519,
+      "entry_ts": "2026-10-23T14:00:00+00:00",
+      "entry_bar": 520,
+      "entry_ref": 705.530029296875,
+      "entry": 705.540029296875,
+      "stop": 701.1599731445312,
+      "stop_initial": 701.1599731445312,
+      "targets": [
+        {
+          "price": 722.7465209960938,
+          "r_multiple": 3.9396499951116635,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-27T19:00:00+00:00",
+      "exit_bar": 539,
+      "exit_raw": 722.7465209960938,
+      "exit": 722.7365209960938,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-10-27T19:00:00+00:00",
+          "bar": 539,
+          "raw": 722.7465209960938,
+          "fill": 722.7365209960938,
+          "size": 13.636460303426784,
+          "fraction": 1.0,
+          "fee": 4.927783939200006,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 20,
+      "hold_hours": 20.0,
+      "size": 13.636460303426784,
+      "notional_entry": 9621.068601985406,
+      "risk_dollars": 59.72846184821568,
+      "stop_distance_frac": 0.006208090215248034,
+      "fees": 9.738318240192708,
+      "pnl": 224.76095817441222,
+      "pnl_pct": 2.3361329959546335,
+      "r_multiple": 3.7630461461670253,
+      "won": true,
+      "equity_before": 9621.068601985406,
+      "equity_after": 9845.829560159818
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-10-28T16:00:00+00:00",
+      "signal_bar": 543,
+      "entry_ts": "2026-10-28T17:00:00+00:00",
+      "entry_bar": 544,
+      "entry_ref": 723.1500244140625,
+      "entry": 723.1600244140625,
+      "stop": 721.77001953125,
+      "stop_initial": 721.77001953125,
+      "targets": [
+        {
+          "price": 724.72998046875,
+          "r_multiple": 1.144891640866873,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-10-28T17:00:00+00:00",
+      "exit_bar": 544,
+      "exit_raw": 721.7700195312501,
+      "exit": 721.76001953125,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-10-28T17:00:00+00:00",
+          "bar": 544,
+          "raw": 721.77001953125,
+          "fill": 721.76001953125,
+          "size": 13.615008058745175,
+          "fraction": 1.0,
+          "fee": 4.913384241199022,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 13.615008058745175,
+      "notional_entry": 9845.829560159818,
+      "risk_dollars": 18.924927681187206,
+      "stop_distance_frac": 0.001922126273418856,
+      "fees": 9.836299021278933,
+      "pnl": -28.897376783053467,
+      "pnl_pct": -0.29349864941785975,
+      "r_multiple": -1.5269478050254122,
+      "won": false,
+      "equity_before": 9845.829560159818,
+      "equity_after": 9816.932183376764
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-02T14:00:00+00:00",
+      "signal_bar": 561,
+      "entry_ts": "2026-11-02T15:00:00+00:00",
+      "entry_bar": 562,
+      "entry_ref": 694.5999755859375,
+      "entry": 694.6099755859375,
+      "stop": 693.3099975585938,
+      "stop_initial": 693.3099975585938,
+      "targets": [
+        {
+          "price": 726.1199951171875,
+          "r_multiple": 24.434539862786846,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-02T16:00:00+00:00",
+      "exit_bar": 563,
+      "exit_raw": 693.3099975585938,
+      "exit": 693.2999975585938,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-11-02T16:00:00+00:00",
+          "bar": 563,
+          "raw": 693.3099975585938,
+          "fill": 693.2999975585938,
+          "size": 14.133013530500627,
+          "fraction": 1.0,
+          "fee": 4.899209123095829,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 14.133013530500627,
+      "notional_entry": 9816.932183376764,
+      "risk_dollars": 18.372607049802603,
+      "stop_distance_frac": 0.0018715222542652744,
+      "fees": 9.807675214784211,
+      "pnl": -28.32161239989169,
+      "pnl_pct": -0.28849758632181777,
+      "r_multiple": -1.541512988500779,
+      "won": false,
+      "equity_before": 9816.932183376764,
+      "equity_after": 9788.610570976873
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-03T15:00:00+00:00",
+      "signal_bar": 569,
+      "entry_ts": "2026-11-03T16:00:00+00:00",
+      "entry_bar": 570,
+      "entry_ref": 688.10498046875,
+      "entry": 688.11498046875,
+      "stop": 683.9600219726562,
+      "stop_initial": 683.9600219726562,
+      "targets": [
+        {
+          "price": 699.4299926757812,
+          "r_multiple": 2.7322377818026533,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-03T19:00:00+00:00",
+      "exit_bar": 573,
+      "exit_raw": 683.9600219726564,
+      "exit": 683.9500219726561,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-11-03T19:00:00+00:00",
+          "bar": 573,
+          "raw": 683.9600219726562,
+          "fill": 683.9500219726563,
+          "size": 14.2252542799007,
+          "fraction": 1.0,
+          "fee": 4.864681488652353,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 4,
+      "hold_hours": 4.0,
+      "size": 14.2252542799007,
+      "notional_entry": 9788.610570976873,
+      "risk_dollars": 59.10534112936726,
+      "stop_distance_frac": 0.006038174744086151,
+      "fees": 9.758986774140789,
+      "pnl": -69.00658044630694,
+      "pnl_pct": -0.7049680845503317,
+      "r_multiple": -1.1675185207927024,
+      "won": false,
+      "equity_before": 9788.610570976873,
+      "equity_after": 9719.603990530566
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-04T14:00:00+00:00",
+      "signal_bar": 575,
+      "entry_ts": "2026-11-04T15:00:00+00:00",
+      "entry_bar": 576,
+      "entry_ref": 697.72998046875,
+      "entry": 697.73998046875,
+      "stop": 687.9000244140625,
+      "stop_initial": 687.9000244140625,
+      "targets": [
+        {
+          "price": 699.4299926757812,
+          "r_multiple": 0.1729419946105033,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-04T15:00:00+00:00",
+      "exit_bar": 576,
+      "exit_raw": 699.4299926757812,
+      "exit": 699.4199926757813,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-11-04T15:00:00+00:00",
+          "bar": 576,
+          "raw": 699.4299926757812,
+          "fill": 699.4199926757813,
+          "size": 9.877690445477556,
+          "fraction": 1.0,
+          "fee": 3.454327089514774,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 9.877690445477556,
+      "notional_entry": 6892.059538503869,
+      "risk_dollars": 97.19603990530567,
+      "stop_distance_frac": 0.01410261176101288,
+      "fees": 6.900356858766709,
+      "pnl": 9.694283666911714,
+      "pnl_pct": 0.09973949222989413,
+      "r_multiple": 0.09973949222989413,
+      "won": true,
+      "equity_before": 9719.603990530566,
+      "equity_after": 9729.298274197477
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-05T19:00:00+00:00",
+      "signal_bar": 587,
+      "entry_ts": "2026-11-05T20:00:00+00:00",
+      "entry_bar": 588,
+      "entry_ref": 656.82373046875,
+      "entry": 656.83373046875,
+      "stop": 650.0499877929688,
+      "stop_initial": 650.0499877929688,
+      "targets": [
+        {
+          "price": 688.6900024414062,
+          "r_multiple": 4.7043818311242465,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-05T20:00:00+00:00",
+      "exit_bar": 588,
+      "exit_raw": 650.0499877929688,
+      "exit": 650.0399877929688,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-11-05T20:00:00+00:00",
+          "bar": 588,
+          "raw": 650.0499877929688,
+          "fill": 650.0399877929688,
+          "size": 14.34208038128011,
+          "fraction": 1.0,
+          "fee": 4.66146287798655,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 14.34208038128011,
+      "notional_entry": 9420.362159518887,
+      "risk_dollars": 97.29298274197478,
+      "stop_distance_frac": 0.01032794505078175,
+      "fees": 9.371643957745995,
+      "pnl": -106.80804750353343,
+      "pnl_pct": -1.097798057921536,
+      "r_multiple": -1.097798057921536,
+      "won": false,
+      "equity_before": 9729.298274197477,
+      "equity_after": 9622.490226693944
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-12T15:00:00+00:00",
+      "signal_bar": 618,
+      "entry_ts": "2026-11-12T16:00:00+00:00",
+      "entry_bar": 619,
+      "entry_ref": 691.7899780273438,
+      "entry": 691.7999780273437,
+      "stop": 683.489990234375,
+      "stop_initial": 683.489990234375,
+      "targets": [
+        {
+          "price": 695.5700073242188,
+          "r_multiple": 0.45542588629795494,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-13T14:00:00+00:00",
+      "exit_bar": 624,
+      "exit_raw": 683.489990234375,
+      "exit": 683.479990234375,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-11-13T14:00:00+00:00",
+          "bar": 624,
+          "raw": 683.489990234375,
+          "fill": 683.479990234375,
+          "size": 11.57942763145301,
+          "fraction": 1.0,
+          "fee": 3.9571535422325774,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 6,
+      "hold_hours": 6.0,
+      "size": 11.57942763145301,
+      "notional_entry": 8010.647781008409,
+      "risk_dollars": 96.22490226693945,
+      "stop_distance_frac": 0.012012124973846537,
+      "fees": 7.962477432736781,
+      "pnl": -104.30317397599065,
+      "pnl_pct": -1.0839519866348226,
+      "r_multiple": -1.0839519866348224,
+      "won": false,
+      "equity_before": 9622.490226693944,
+      "equity_after": 9518.187052717954
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-13T18:00:00+00:00",
+      "signal_bar": 628,
+      "entry_ts": "2026-11-13T19:00:00+00:00",
+      "entry_bar": 629,
+      "entry_ref": 679.2000122070312,
+      "entry": 679.2100122070312,
+      "stop": 675.6500244140625,
+      "stop_initial": 675.6500244140625,
+      "targets": [
+        {
+          "price": 694.5598754882812,
+          "r_multiple": 4.326736928975466,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-16T14:00:00+00:00",
+      "exit_bar": 631,
+      "exit_raw": 671.0499877929686,
+      "exit": 671.0399877929688,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-11-16T14:00:00+00:00",
+          "bar": 631,
+          "raw": 671.0499877929688,
+          "fill": 671.0399877929688,
+          "size": 14.013614171836881,
+          "fraction": 1.0,
+          "fee": 4.701847741402398,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 3,
+      "hold_hours": 3.0,
+      "size": 14.013614171836881,
+      "notional_entry": 9518.187052717954,
+      "risk_dollars": 49.88829538711305,
+      "stop_distance_frac": 0.005241365305262336,
+      "fees": 9.460941267761376,
+      "pnl": -123.9525111809207,
+      "pnl_pct": -1.3022701749229186,
+      "r_multiple": -2.4846010515913446,
+      "won": false,
+      "equity_before": 9518.187052717954,
+      "equity_after": 9394.234541537035
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-18T14:00:00+00:00",
+      "signal_bar": 645,
+      "entry_ts": "2026-11-18T15:00:00+00:00",
+      "entry_bar": 646,
+      "entry_ref": 660.8699951171875,
+      "entry": 660.8799951171875,
+      "stop": 653.7999877929688,
+      "stop_initial": 653.7999877929688,
+      "targets": [
+        {
+          "price": 681.6950073242188,
+          "r_multiple": 2.945543229593819,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-18T16:00:00+00:00",
+      "exit_bar": 647,
+      "exit_raw": 653.7999877929689,
+      "exit": 653.7899877929688,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-11-18T16:00:00+00:00",
+          "bar": 647,
+          "raw": 653.7999877929688,
+          "fill": 653.7899877929688,
+          "size": 13.268679128907063,
+          "fraction": 1.0,
+          "fee": 4.3374647828584845,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 2,
+      "hold_hours": 2.0,
+      "size": 13.268679128907063,
+      "notional_entry": 8769.004597923627,
+      "risk_dollars": 93.94234541537035,
+      "stop_distance_frac": 0.010712999903958829,
+      "fees": 8.7219670818203,
+      "pnl": -102.79699928847961,
+      "pnl_pct": -1.0942562572177437,
+      "r_multiple": -1.0942562572177434,
+      "won": false,
+      "equity_before": 9394.234541537035,
+      "equity_after": 9291.437542248555
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-11-25T17:00:00+00:00",
+      "signal_bar": 683,
+      "entry_ts": "2026-11-25T18:00:00+00:00",
+      "entry_bar": 684,
+      "entry_ref": 623.9749755859375,
+      "entry": 623.9849755859375,
+      "stop": 613.2349853515625,
+      "stop_initial": 613.2349853515625,
+      "targets": [
+        {
+          "price": 654.0999755859375,
+          "r_multiple": 2.8049373735536816,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-11-30T14:00:00+00:00",
+      "exit_bar": 691,
+      "exit_raw": 655.780029296875,
+      "exit": 655.770029296875,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-11-30T14:00:00+00:00",
+          "bar": 691,
+          "raw": 655.780029296875,
+          "fill": 655.770029296875,
+          "size": 8.643205565468836,
+          "fraction": 1.0,
+          "fee": 2.8339775834432057,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 8,
+      "hold_hours": 8.0,
+      "size": 8.643205565468836,
+      "notional_entry": 5393.230413753311,
+      "risk_dollars": 92.91437542248556,
+      "stop_distance_frac": 0.017227963260302032,
+      "fees": 5.5305927903198615,
+      "pnl": 269.19416034278123,
+      "pnl_pct": 2.8972283257433964,
+      "r_multiple": 2.8972283257433964,
+      "won": true,
+      "equity_before": 9291.437542248555,
+      "equity_after": 9560.631702591336
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-02T17:00:00+00:00",
+      "signal_bar": 708,
+      "entry_ts": "2026-12-02T18:00:00+00:00",
+      "entry_bar": 709,
+      "entry_ref": 668.5399780273438,
+      "entry": 668.5499780273437,
+      "stop": 664.9299926757812,
+      "stop_initial": 664.9299926757812,
+      "targets": [
+        {
+          "price": 671.0,
+          "r_multiple": 0.6814492949650018,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-03T14:00:00+00:00",
+      "exit_bar": 712,
+      "exit_raw": 663.5599975585938,
+      "exit": 663.5499975585936,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-12-03T14:00:00+00:00",
+          "bar": 712,
+          "raw": 663.5599975585938,
+          "fill": 663.5499975585938,
+          "size": 14.30054897436599,
+          "fraction": 1.0,
+          "fee": 4.744564618513552,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 4,
+      "hold_hours": 4.0,
+      "size": 14.30054897436599,
+      "notional_entry": 9560.631702591336,
+      "risk_dollars": 51.767777806506885,
+      "stop_distance_frac": 0.005414681729919125,
+      "fees": 9.524880469809219,
+      "pnl": -81.02734603404176,
+      "pnl_pct": -0.8475103795921761,
+      "r_multiple": -1.5652081172365317,
+      "won": false,
+      "equity_before": 9560.631702591336,
+      "equity_after": 9479.604356557295
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-08T14:00:00+00:00",
+      "signal_bar": 733,
+      "entry_ts": "2026-12-08T15:00:00+00:00",
+      "entry_bar": 734,
+      "entry_ref": 647.4600219726562,
+      "entry": 647.4700219726562,
+      "stop": 645.5,
+      "stop_initial": 645.5,
+      "targets": [
+        {
+          "price": 675.469970703125,
+          "r_multiple": 14.290629962943356,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-08T15:00:00+00:00",
+      "exit_bar": 734,
+      "exit_raw": 645.5,
+      "exit": 645.49,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-12-08T15:00:00+00:00",
+          "bar": 734,
+          "raw": 645.5,
+          "fill": 645.49,
+          "size": 14.640993458933663,
+          "fraction": 1.0,
+          "fee": 4.725307433903545,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 14.640993458933663,
+      "notional_entry": 9479.604356557295,
+      "risk_dollars": 28.843078815615613,
+      "stop_distance_frac": 0.003042645845832594,
+      "fees": 9.465109612182193,
+      "pnl": -38.45459836238702,
+      "pnl_pct": -0.40565615310502856,
+      "r_multiple": -1.3332348674777306,
+      "won": false,
+      "equity_before": 9479.604356557295,
+      "equity_after": 9441.149758194908
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-08T17:00:00+00:00",
+      "signal_bar": 736,
+      "entry_ts": "2026-12-08T18:00:00+00:00",
+      "entry_bar": 737,
+      "entry_ref": 649.3809814453125,
+      "entry": 649.3909814453125,
+      "stop": 646.219970703125,
+      "stop_initial": 646.219970703125,
+      "targets": [
+        {
+          "price": 652.1799926757812,
+          "r_multiple": 0.8854798223595288,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-09T14:00:00+00:00",
+      "exit_bar": 740,
+      "exit_raw": 652.1799926757812,
+      "exit": 652.1699926757813,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-12-09T14:00:00+00:00",
+          "bar": 740,
+          "raw": 652.1799926757812,
+          "fill": 652.1699926757813,
+          "size": 14.53846762266744,
+          "fraction": 1.0,
+          "fee": 4.740776161496053,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 4,
+      "hold_hours": 4.0,
+      "size": 14.53846762266744,
+      "notional_entry": 9441.149758194908,
+      "risk_dollars": 46.10163700642349,
+      "stop_distance_frac": 0.0048830532495692395,
+      "fees": 9.461351040593506,
+      "pnl": 30.941213756605883,
+      "pnl_pct": 0.32772717888251846,
+      "r_multiple": 0.6711521708501316,
+      "won": true,
+      "equity_before": 9441.149758194908,
+      "equity_after": 9472.090971951513
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-10T14:00:00+00:00",
+      "signal_bar": 747,
+      "entry_ts": "2026-12-10T15:00:00+00:00",
+      "entry_bar": 748,
+      "entry_ref": 655.02001953125,
+      "entry": 655.03001953125,
+      "stop": 646.5599975585938,
+      "stop_initial": 646.5599975585938,
+      "targets": [
+        {
+          "price": 655.3900146484375,
+          "r_multiple": 0.043734533832579414,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-10T15:00:00+00:00",
+      "exit_bar": 748,
+      "exit_raw": 646.5599975585938,
+      "exit": 646.5499975585938,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-12-10T15:00:00+00:00",
+          "bar": 748,
+          "raw": 646.5599975585938,
+          "fill": 646.5499975585938,
+          "size": 11.183077213412492,
+          "fraction": 1.0,
+          "fee": 3.615209272514706,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 1,
+      "hold_hours": 1.0,
+      "size": 11.183077213412492,
+      "notional_entry": 7325.251285521062,
+      "risk_dollars": 94.72090971951513,
+      "stop_distance_frac": 0.012930738622815371,
+      "fees": 7.277834915275237,
+      "pnl": -102.1105754069244,
+      "pnl_pct": -1.0780151469120318,
+      "r_multiple": -1.0780151469120316,
+      "won": false,
+      "equity_before": 9472.090971951513,
+      "equity_after": 9369.980396544588
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-11T16:00:00+00:00",
+      "signal_bar": 756,
+      "entry_ts": "2026-12-11T17:00:00+00:00",
+      "entry_bar": 757,
+      "entry_ref": 642.0999755859375,
+      "entry": 642.1099755859375,
+      "stop": 638.9400024414062,
+      "stop_initial": 638.9400024414062,
+      "targets": [
+        {
+          "price": 655.3900146484375,
+          "r_multiple": 4.205744306878103,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-14T16:00:00+00:00",
+      "exit_bar": 763,
+      "exit_raw": 638.9400024414062,
+      "exit": 638.9300024414063,
+      "exit_reason": "stop_loss",
+      "exits": [
+        {
+          "timestamp": "2026-12-14T16:00:00+00:00",
+          "bar": 763,
+          "raw": 638.9400024414062,
+          "fill": 638.9300024414063,
+          "size": 14.592485326200242,
+          "fraction": 1.0,
+          "fee": 4.661788342547653,
+          "reason": "stop_loss"
+        }
+      ],
+      "bars_held": 7,
+      "hold_hours": 7.0,
+      "size": 14.592485326200242,
+      "notional_entry": 9369.980396544588,
+      "risk_dollars": 46.25778659602097,
+      "stop_distance_frac": 0.0049368071904483035,
+      "fees": 9.346778540819948,
+      "pnl": -55.750489990102785,
+      "pnl_pct": -0.5949904656221283,
+      "r_multiple": -1.2052130915165398,
+      "won": false,
+      "equity_before": 9369.980396544588,
+      "equity_after": 9314.229906554485
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-16T17:00:00+00:00",
+      "signal_bar": 778,
+      "entry_ts": "2026-12-16T18:00:00+00:00",
+      "entry_bar": 779,
+      "entry_ref": 634.1500244140625,
+      "entry": 634.1600244140625,
+      "stop": 631.9099731445312,
+      "stop_initial": 631.9099731445312,
+      "targets": [
+        {
+          "price": 650.1500244140625,
+          "r_multiple": 7.142693659573308,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-17T14:00:00+00:00",
+      "exit_bar": 782,
+      "exit_raw": 650.7319946289062,
+      "exit": 650.7219946289063,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-12-17T14:00:00+00:00",
+          "bar": 782,
+          "raw": 650.7319946289062,
+          "fill": 650.7219946289063,
+          "size": 14.687507171648743,
+          "fraction": 1.0,
+          "fee": 4.778741981430818,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 4,
+      "hold_hours": 4.0,
+      "size": 14.687507171648743,
+      "notional_entry": 9314.229906554485,
+      "risk_dollars": 33.04764415781746,
+      "stop_distance_frac": 0.0035480812143751806,
+      "fees": 9.43585693470806,
+      "pnl": 233.81819937244268,
+      "pnl_pct": 2.510333132403177,
+      "r_multiple": 7.075185095066231,
+      "won": true,
+      "equity_before": 9314.229906554485,
+      "equity_after": 9548.048105926928
+    },
+    {
+      "side": "long",
+      "signal_ts": "2026-12-23T14:00:00+00:00",
+      "signal_bar": 810,
+      "entry_ts": "2026-12-23T15:00:00+00:00",
+      "entry_bar": 811,
+      "entry_ref": 672.719970703125,
+      "entry": 672.729970703125,
+      "stop": 666.39501953125,
+      "stop_initial": 666.39501953125,
+      "targets": [
+        {
+          "price": 678.5900268554688,
+          "r_multiple": 0.9280792835913073,
+          "fraction": 1.0
+        }
+      ],
+      "exit_ts": "2026-12-24T14:00:00+00:00",
+      "exit_bar": 817,
+      "exit_raw": 679.0399780273438,
+      "exit": 679.0299780273436,
+      "exit_reason": "target_1",
+      "exits": [
+        {
+          "timestamp": "2026-12-24T14:00:00+00:00",
+          "bar": 817,
+          "raw": 679.0399780273438,
+          "fill": 679.0299780273438,
+          "size": 14.192987560740729,
+          "fraction": 1.0,
+          "fee": 4.81873201575607,
+          "reason": "target_1"
+        }
+      ],
+      "bars_held": 7,
+      "hold_hours": 7.0,
+      "size": 14.192987560740729,
+      "notional_entry": 9548.048105926928,
+      "risk_dollars": 89.91188318032165,
+      "stop_distance_frac": 0.009416781543497782,
+      "fees": 9.592756068719535,
+      "pnl": 79.82316951649292,
+      "pnl_pct": 0.8360155775392761,
+      "r_multiple": 0.8877933226735399,
+      "won": true,
+      "equity_before": 9548.048105926928,
+      "equity_after": 9627.87127544342
+    }
+  ]
+}

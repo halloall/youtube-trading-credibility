@@ -2,9 +2,50 @@ claim_id: 6d2989961b8af214
 channel: 投机实验室
 title: 传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！
 source_url: https://www.youtube.com/watch?v=yk5BM95J5YY
-status: blocked
-rule_source: quoted
-asset: SPY, QQQ
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: SPY
+  swing_pivot_length: 3
+  trendline_min_touches: 2
+  trendline_slope_tolerance_pct: 2.0
+  trendline_lookback: 20
+  target_lookback: 20
+asset: SPY
+venue: yahoo
 timeframe: 1d
-blocker: rule
-blocked_reason: "Transcript gives lines, confirmation and sizing but not the exact numeric test for a 'quick/large' rejection at resistance, how many touches/lookback define a valid line, or how the 'next line above' target is selected; no executable signal can be fixed without guessing."
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: trendline
+  pivot_length: 3
+  min_touches: 2
+  slope_tolerance_pct: 2.0
+  lookback: 20
+  basis: 'Default interpretation: long at a rising support line and short at a falling resistance line, each through at least 2 confirmed swing pivots with 2% touch tolerance.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar extreme when the rejection size is not numeric.'
+target:
+  block: swing_level
+  lookback: 20
+  pivot: 3
+  basis: 'Default interpretation: target the next confirmed swing level above (long) or below (short) within 20 bars.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: the claim names SPY and QQQ; SPY daily is used as the single default asset and timeframe.'
+- 'Line selection uses confirmed 3-bar swing pivots, at least 2 touches and a 2% touch tolerance; the next swing level is the target.'

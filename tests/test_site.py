@@ -627,3 +627,28 @@ def test_home_shows_forward_return_table_with_sample_sizes(tmp_path: Path):
     assert "Open calls: 2." in home
     assert "Date source split: claim=0, video=2, post=0, none=0" in home
     assert "measured in 2023, not today" in home
+
+
+def test_default_interpretation_badge_and_counts(tmp_path: Path):
+    root = _make_root(tmp_path)
+    index_path = root / "data" / "scorecards" / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    good = next(ch for ch in index["channels"] if ch["name"] == "Good Channel")
+    good["defaults_used"] = 1
+    good["claims"][0]["interpretation"] = "default"
+    good["claims"][0]["defaults"] = {"large_down_day_pct": 0.10}
+    index_path.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    spec_path = root / "specs" / "g111111111111111.yaml"
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
+    spec["interpretation"] = "default"
+    spec["defaults"] = {"large_down_day_pct": 0.10}
+    spec_path.write_text(yaml.safe_dump(spec, allow_unicode=True), encoding="utf-8")
+
+    build_site(root)
+    out = root / "site"
+    page = (out / "channels" / "UCgood.html").read_text(encoding="utf-8")
+    assert "default interpretation" in page
+    assert "Default interpretations: 1 of 5 tested claims use defaults." in page
+    card = (out / "strategies" / "g111111111111111.html").read_text(encoding="utf-8")
+    assert "default interpretation" in card
+    assert "Default interpretations: 1 of 5 tested claims on this channel use defaults." in card

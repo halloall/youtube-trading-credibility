@@ -126,3 +126,50 @@ fills at the open, which can be better than the target price.
 - No result is investment advice. Backtests are historical simulations on a
   small number of claims; they do not predict future returns and they do not
   tell you whether to trade.
+
+## Default interpretations (2026-12-29)
+
+When a claim leaves a rule detail open, a spec may use a documented default
+instead of guessing silently. Such a spec must set `interpretation: default`
+and list every value it used in a `defaults:` map. The values are named
+constants in `src/backtest/defaults.py`; each has one-line reason below. The
+default and its values are shown in the spec, the result card and the rule
+card, and the site marks those rows with a small "default interpretation"
+badge. A default result counts toward the channel band under the unchanged
+rules in `docs/scoring.md`. The result judges our default reading as much as
+the creator's claim.
+
+| Constant | Value | One-line reason |
+| --- | ---: | --- |
+| `SWING_PIVOT_LENGTH` | 3 | 3 bars on each side is the shortest stable swing on stored daily and intraday bars. |
+| `TRENDLINE_MIN_TOUCHES` | 2 | Two swing touches define a line; one touch is a point, not a line. |
+| `TRENDLINE_SLOPE_TOLERANCE_PCT` | 2.0 | A touch within 2% of the drawn line still counts as a touch on that line. |
+| `ORDER_BLOCK_LOOKBACK` | 20 | 20 bars is the default window for the last opposing candle and break of structure. |
+| `RANGE_MIDPOINT_LOOKBACK` | 20 | 20 bars is the default range window for the range midpoint and lower/upper half. |
+| `PULLBACK_DEPTH_PCT` | 3.0 | A 3% pullback from the prior lookback high/low is the fixed default retrace depth. |
+| `PULLBACK_BOX_LOOKBACK` | 288 | 288 bars is one 24-hour box on 5-minute bars for a breakout-then-pullback top. |
+| `BREAKOUT_RETEST_WINDOW` | 48 | 48 bars is a 4-hour window on 5-minute bars for a breakout retest to happen. |
+| `STABILIZATION_MA_PERIOD` | 50 | A 50-bar SMA is the default support where a pullback must close above to be stable. |
+| `VOLUME_LOOKBACK` | 20 | 20 bars is the default percentile window for large down days and huge volume. |
+| `LARGE_DOWN_DAY_PCTL` | 0.10 | A large down day is in the bottom 10% of returns over the last 20 bars. |
+| `HUGE_VOLUME_PCTL` | 0.90 | Huge volume is in the top 10% of volume over the last 20 bars. |
+| `DEFAULT_HOLD_BARS` | 5 | When a claim gives no target or exit time, close the trade after 5 bars. |
+| `DEFAULT_TARGET_R` | 2.0 | When a claim gives no executable target, use a plain 2R target. |
+| `DEFAULT_ASSET` | SPY | SPY daily is the default market when the claim names no asset or timeframe. |
+| `DEFAULT_TIMEFRAME` | 1d | Daily bars are the default timeframe when the claim names none. |
+
+Default-interpretation blocks added to `src/backtest/engine.py`: `trendline`
+(swing pivots, touch count, slope tolerance), `order_block` (last opposing
+candle, break and retest), `range_midpoint` (entry half-range filter and
+target), `pullback_depth` (breakout then fixed percent pullback), 
+`large_down_day_volume` (large down day and huge volume percentiles),
+`volume_support_resistance` (volume-confirmed swing pivots), `macd_cross` and
+`prev_close_break`, plus an optional `prev_color` filter on `price_action`.
+No look-ahead is used: percentile windows and ranges use only prior bars and
+swing pivots are confirmed only after their right-side bars exist.
+
+A missing asset/timeframe spec uses the channel's usual asset and the spec
+timeframe when the channel posts name one (The Rumers: QQQ 15m and 1h, resampled
+from stored QQQ 5m); otherwise it defaults to SPY daily and says so in the spec
+and rule card. Full list of the 11 specs run, results and the 13 specs still
+blocked: `docs/backtest-status.md`.

@@ -1,98 +1,131 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
-## Current status after the second batch
+## Current status after the default-interpretation pass
 
-`data/backtest/summary.json`: **51 specs** = **23 done**, **4 no signal**, **24 blocked**, **0 not run**. Multiple-testing count: **23** (was 19).
+`data/backtest/summary.json`: **51 specs** = **34 done**, **4 no signal**, **13 blocked**, **0 not run**. Multiple-testing count: **34** (was 23).
 
-Tested claims by channel (from `data/scorecards/index.json`, specs with status done, at least 20 trades and not duplicates): Quantified Strategies 5, 投机实验室 11 (was 8), 罗尼交易指南 3, The Rumers 0, The Algorithmic Advantage 0, Algomatic Trading Database 0, HangukQuant Research 0, PyQuant News 0. Total tested claims: **19** (was 16). Total counted trades: **10,196** (was 9,593).
+Tested claims by channel (from `data/scorecards/index.json`, counted claims only): Quantified Strategies 5, 投机实验室 19 (8 used defaults), 罗尼交易指南 3 (0 counted defaults; `38c841fa9b3a680e` has 11 trades and is not counted), The Rumers 2 (both used defaults), The Algorithmic Advantage 0, Algomatic Trading Database 0, HangukQuant Research 0, PyQuant News 0. Total tested claims: **29** (was 19). Total counted trades: **29,702** (was 10,196).
 
-### Second batch: clusters with no spec yet
+Bands after this pass (thresholds unchanged): Quantified Strategies black 18.35; 投机实验室 black 2.38 (was 13.52; 8 default claims counted); 罗尼交易指南 black 6.95 (unchanged, 38c default claim had fewer than 20 trades); The Rumers gray 36.17 with 2 tested claims (needs at least 3). The other four zero-claim channels stay gray because this repo has no blocked specs of these two causes for them.
 
-The stored cluster file has **151 clusters** (116 with no spec). Only **12** of those no-spec clusters had a rule that the current engine blocks can express. All 12 are from 投机实验室; the other channels' no-spec clusters need missing data, an index-inclusion calendar, order flow or discretionary judgement. I applied the same cap as before (top 8 per channel, up to 20 overall) to the expressible clusters, so the batch is **8 specs, all 投机实验室**.
+## Default-interpretation batch: 11 specs unblocked and run
 
-| Spec id | Asset / timeframe | Side | Status | One-line result or reason |
+All 11 used `interpretation: default` with a visible `defaults:` map. The 9 rule-ambiguity specs kept their extracted asset/timeframe. The 2 missing-asset The Rumers specs used QQQ (the channel's usual asset: 62 stored claims) with the spec timeframe (15m and 1h, resampled from stored QQQ 5m); the 3 missing-asset 投机实验室 stock/price-action specs defaulted to SPY daily and say so in the spec and rule card. Costs/stops stay on: 0.05% fee per side, 1 tick slippage, 1% risk, 1x cap, 200 random runs.
+
+| Spec id | Channel | Asset / timeframe | Trades | Return | Random pctl | Counted? | Band effect |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| `095734a56b55dcf5` | 投机实验室 | BTC-USD / 1d | 166 | -29.66% | 13.0% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `38c841fa9b3a680e` | 罗尼交易指南 | BTC-USD / 4h | 11 | +1371.50% | 53.5% | no (<20 trades) | stays black; score 6.95; this claim not counted (<20 trades) |
+| `46fa43b22ad6b20d` | 投机实验室 | BTC-USD / 1h | 88 | -13.44% | 20.5% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `609b561528766b13` | 投机实验室 | BTC-USD / 15m | 12360 | -100.00% | 0.0% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `6d2989961b8af214` | 投机实验室 | SPY / 1d | 869 | -70.21% | 21.5% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `934503589fb9492a` | 投机实验室 | BTC-USD / 5m | 4107 | -99.35% | 0.0% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `67fe9990807db390` | 投机实验室 | SPY / 1d | 450 | -8.15% | 8.5% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `ac6a588f1f217c38` | 投机实验室 | SPY / 1d | 375 | -32.68% | 6.5% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `c00eaa4cf140ac2b` | The Rumers | QQQ / 15m | 138 | -6.92% | 67.0% | yes | stays gray; score 36.17, 2 tested claims (<3), 2 default |
+| `c89b981149f808b9` | 投机实验室 | SPY / 1d | 903 | -88.20% | 11.5% | yes | stays black; score 2.38, 19 tested claims, 8 default |
+| `f5f88f2fee09ca7b` | The Rumers | QQQ / 1h | 50 | -3.72% | 53.0% | yes | stays gray; score 36.17, 2 tested claims (<3), 2 default |
+
+## Full spec table (51 specs)
+
+| Spec id | Channel | Asset / timeframe | Status | Trades | Return | Random pctl | Interpretation | One-line result or reason |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| `93f4fb89a10d5b58` | 投机实验室 | BTC-USD / 1d | done | 137 | +14.89% | 96.0% | literal | 137 trades, return +14.89%, random percentile 96.0% |
+| `90d132fdb617a4eb` | 罗尼交易指南 | BTC-USD / 4h | done | 391 | -8.46% | 95.0% | literal | 391 trades, return -8.46%, random percentile 95.0% |
+| `c2b4d90956af2376` | 投机实验室 | BTC-USD / 1d | done | 64 | +4.76% | 93.0% | literal | 64 trades, return +4.76%, random percentile 93.0% |
+| `943188fcdb64b070` | Quantified Strategies | USO / 1d | done | 247 | +16.07% | 92.5% | literal | 247 trades, return +16.07%, random percentile 92.5% |
+| `44180427e6edbc57` | 投机实验室 | BTC-USD / 4h | done | 1 | +1.54% | 82.5% | literal | 1 trades, return +1.54%, random percentile 82.5% |
+| `6c1d84ff8f2ff1fb` | 投机实验室 | BTC-USD / 4h | done | 1 | +1.54% | 82.5% | literal | 1 trades, return +1.54%, random percentile 82.5% |
+| `16de0bd7621a1d1e` | 投机实验室 | BTC-USD / 4h | done | 507 | +84.04% | 78.0% | literal | 507 trades, return +84.04%, random percentile 78.0% |
+| `526f7564a50744c0` | Quantified Strategies | GLD / 1d | done | 23 | +17.34% | 78.0% | literal | 23 trades, return +17.34%, random percentile 78.0% |
+| `242f92a1d357b3f2` | 投机实验室 | TSLA / 1d | done | 35 | +28.31% | 75.5% | literal | 35 trades, return +28.31%, random percentile 75.5% |
+| `447493867ff60685` | 投机实验室 | TSLA / 1d | done | 35 | +28.31% | 75.5% | literal | 35 trades, return +28.31%, random percentile 75.5% |
+| `0ab8021fcb04eb4d` | 罗尼交易指南 | CL / 1d | done | 1199 | -98.64% | 73.5% | literal | 1199 trades, return -98.64%, random percentile 73.5% |
+| `1b3648078f29bd3e` | Quantified Strategies | SPY / 1d | done | 33 | +8.45% | 67.0% | literal | 33 trades, return +8.45%, random percentile 67.0% |
+| `c00eaa4cf140ac2b` | The Rumers | QQQ / 15m | done | 138 | -6.92% | 67.0% | default | 138 trades, return -6.92%, random percentile 67.0% |
+| `a5db66a995619ea6` | 投机实验室 | BTC-USD / 4h | done | 271 | -13.50% | 66.5% | literal | 271 trades, return -13.50%, random percentile 66.5% |
+| `f4e64b9a6d77dce8` | 投机实验室 | BTC-USD / 1d | done | 51 | +0.98% | 65.0% | literal | 51 trades, return +0.98%, random percentile 65.0% |
+| `38c841fa9b3a680e` | 罗尼交易指南 | BTC-USD / 4h | done | 11 | +1371.50% | 53.5% | default | 11 trades, return +1371.50%, random percentile 53.5% |
+| `f5f88f2fee09ca7b` | The Rumers | QQQ / 1h | done | 50 | -3.72% | 53.0% | default | 50 trades, return -3.72%, random percentile 53.0% |
+| `cab3112311184766` | 投机实验室 | QQQ / 5m | done | 241 | -22.80% | 49.5% | literal | 241 trades, return -22.80%, random percentile 49.5% |
+| `1162491b1c5cf85a` | Quantified Strategies | SPY / 1d | done | 1126 | -73.67% | 45.0% | literal | 1126 trades, return -73.67%, random percentile 45.0% |
+| `0ea51420353dde27` | 投机实验室 | BTC-USD / 15m | done | 3272 | -96.56% | 44.0% | literal | 3272 trades, return -96.56%, random percentile 44.0% |
+| `df5415f05762e4e7` | 投机实验室 | BTC-USD / 1d | done | 1260 | +34.28% | 41.5% | literal | 1260 trades, return +34.28%, random percentile 41.5% |
+| `2aa9e63198d017e3` | 投机实验室 | BTC-USD / 1h | done | 131 | -13.93% | 36.5% | literal | 131 trades, return -13.93%, random percentile 36.5% |
+| `59e8a56be6858dfd` | Algomatic Trading Database | SPY / 1d | done | 2 | -0.31% | 34.0% | literal | 2 trades, return -0.31%, random percentile 34.0% |
+| `6d2989961b8af214` | 投机实验室 | SPY / 1d | done | 869 | -70.21% | 21.5% | default | 869 trades, return -70.21%, random percentile 21.5% |
+| `46fa43b22ad6b20d` | 投机实验室 | BTC-USD / 1h | done | 88 | -13.44% | 20.5% | default | 88 trades, return -13.44%, random percentile 20.5% |
+| `e51a061daccde2a2` | 投机实验室 | QQQ / 1d | done | 45 | -9.38% | 20.0% | literal | 45 trades, return -9.38%, random percentile 20.0% |
+| `45e03c54e4d4f62c` | 罗尼交易指南 | CL / 1d | done | 763 | -93.18% | 18.0% | literal | 763 trades, return -93.18%, random percentile 18.0% |
+| `095734a56b55dcf5` | 投机实验室 | BTC-USD / 1d | done | 166 | -29.66% | 13.0% | default | 166 trades, return -29.66%, random percentile 13.0% |
+| `c89b981149f808b9` | 投机实验室 | SPY / 1d | done | 903 | -88.20% | 11.5% | default | 903 trades, return -88.20%, random percentile 11.5% |
+| `67fe9990807db390` | 投机实验室 | SPY / 1d | done | 450 | -8.15% | 8.5% | default | 450 trades, return -8.15%, random percentile 8.5% |
+| `ac6a588f1f217c38` | 投机实验室 | SPY / 1d | done | 375 | -32.68% | 6.5% | default | 375 trades, return -32.68%, random percentile 6.5% |
+| `f96f6f1403e3a74a` | Quantified Strategies | SPY / 1d | done | 400 | -48.74% | 3.5% | literal | 400 trades, return -48.74%, random percentile 3.5% |
+| `609b561528766b13` | 投机实验室 | BTC-USD / 15m | done | 12360 | -100.00% | 0.0% | default | 12360 trades, return -100.00%, random percentile 0.0% |
+| `934503589fb9492a` | 投机实验室 | BTC-USD / 5m | done | 4107 | -99.35% | 0.0% | default | 4107 trades, return -99.35%, random percentile 0.0% |
+| `36b0616e442cdbe1` | 投机实验室 | QQQ / 1d | no_signal | 0 | — | — | literal | 0 signals, 0 trades |
+| `458bc40e7e2b9c42` | 投机实验室 | BTC-USD / 4h | no_signal | 0 | — | — | literal | 0 signals, 0 trades |
+| `a705487a122f33fb` | 投机实验室 | QQQ / 1d | no_signal | 0 | — | — | literal | 0 signals, 0 trades |
+| `ce4a8e2b24fb74be` | 投机实验室 | BTC-USD / 1d | no_signal | 0 | — | — | literal | 0 signals, 0 trades |
+| `0665fe0baeeda459` | 罗尼交易指南 | GOLD / 1d | blocked | — | — | — | literal | Entry sentence describes market behavior but gives no executable buy or sell action. |
+| `1476abb0f1665be8` | 投机实验室 | QQQ / 1m | blocked | — | — | — | literal | Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing. |
+| `4285d4e62ac719ae` | Quantified Strategies | CL / 1d | blocked | — | — | — | literal | Entry sentence describes market behavior but gives no executable buy or sell action. |
+| `4780868ba7dbd38f` | Quantified Strategies | QQQ / 1d | blocked | — | — | — | literal | Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added. |
+| `4a2d64586f793f45` | The Rumers | META / 15m | blocked | — | — | — | literal | No stored '15m' data for META; the engine has no intraday series for this asset. |
+| `76c09414158d2a6f` | The Rumers | IWM / 1h | blocked | — | — | — | literal | No stored '1h' data for IWM; the engine has no intraday series for this asset. |
+| `7c516c7303459e38` | 投机实验室 | NQ / 1m | blocked | — | — | — | literal | Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy. |
+| `7fbcd28d7060e30e` | 罗尼交易指南 | CL / 1h | blocked | — | — | — | literal | No stored '1h' data for CL; the engine has no intraday series for this asset. |
+| `8477b0908b514df5` | 投机实验室 | QQQ / 5m | blocked | — | — | — | literal | Entry needs order-flow imbalance/IVB signals; the engine has no order-flow block, and a generic pullback block would guess. |
+| `b6c033757dba3b7f` | 罗尼交易指南 | CL / weekly | blocked | — | — | — | literal | No stored 'weekly' data for CL; the engine has no intraday series for this asset. |
+| `c6efdd89a6679b01` | The Rumers | IWM / 1h | blocked | — | — | — | literal | No stored '1h' data for IWM; the engine has no intraday series for this asset. |
+| `c81acb0abd8f34c9` | 投机实验室 | QQQ / 5m | blocked | — | — | — | literal | Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares. |
+| `ccef35102b853e9f` | Quantified Strategies | USO / 1d | blocked | — | — | — | literal | Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec. |
+
+## What stayed blocked (13) and why
+
+### Order-flow or options data — 2
+
+| Spec id | Channel | Asset / timeframe | Blocker | Why it stays blocked |
 | --- | --- | --- | --- | --- |
-| `e51a061daccde2a2` | QQQ 1d | long | done | 45 trades, -9.38% return, random percentile 0.20; counted (score 34.54). |
-| `f4e64b9a6d77dce8` | BTC-USD 1d | both | done | 51 trades, +0.98% return, random percentile 0.65; counted (score 42.37). |
-| `16de0bd7621a1d1e` | BTC-USD 4h | long | done | 507 trades, +84.04% return, random percentile 0.78; counted (score 45.29). |
-| `44180427e6edbc57` | BTC-USD 4h | both | done | 1 trade, +1.54% return, random percentile 0.825; **not counted** (fewer than 20 trades). |
-| `458bc40e7e2b9c42` | BTC-USD 4h | short | no_signal | 0 signals, 0 trades; combined entry conditions produced no signal. |
-| `ce4a8e2b24fb74be` | BTC-USD 1d | both | no_signal | 0 signals, 0 trades; combined long/short breakout and support conditions produced no signal. |
-| `934503589fb9492a` | BTC 5m | long | blocked | Pullback entry relies on discretionary `stable pullback`, `first divergence`, `leader`, `not too high` and box-top 3% conditions; a fixed 20-bar swing pullback would guess. |
-| `8477b0908b514df5` | QQQ 5m | both | blocked | Entry needs order-flow imbalance/IVB signals; the engine has no order-flow block, and a generic pullback block would guess. |
+| `1476abb0f1665be8` | 投机实验室 | QQQ / 1m | data | Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing. |
+| `8477b0908b514df5` | 投机实验室 | QQQ / 5m | rule | Entry needs order-flow imbalance/IVB signals; the engine has no order-flow block, and a generic pullback block would guess. |
 
-Four other expressible no-spec clusters were not selected because the per-channel cap of 8 was full: `fe0a406f1e5cf480`, `e7d3fe95a2d1caa4`, `06c48249a8651d8e`, `ae6d1e89509f7e62`. They remain without specs.
+### Index-inclusion calendar — 1
 
-### Earlier blocked-spec report
-
-Before the first unlock pass, **27 specs** were blocked. The table below lists those 27 grouped by cause, with the exact missing piece and the state after the first pass. The **22** that stayed blocked are still blocked now; the second batch added 2 more blocked specs above, for **24 blocked** total.
-
-## 1. Rule is not executable (no action or numeric definition) — 6 specs
-
-| Spec id | Channel | Claim text (one line) | Exact missing piece | State after this pass |
+| Spec id | Channel | Asset / timeframe | Blocker | Why it stays blocked |
 | --- | --- | --- | --- | --- |
-| `095734a56b55dcf5` | 投机实验室 | 炒币圣经：韩国交易员 Flight 的三套策略（逆势刀锋、高倍播种、成交量与 RSI 背离） | Key-support zones are discretionary; no fixed large-down-day or huge-volume threshold; divergence lookback, confirmation, stop, target and holding time are undefined. | Still blocked (rule). |
-| `38c841fa9b3a680e` | 罗尼交易指南 | 12月28日 BTC 小时图承压回落，关注日内趋势线支撑做多 | Discretionary chart commentary; M2/trendline/neckline, swing anchors and measured-move target have no numeric rules or fixed lookback. | Still blocked (rule). |
-| `4285d4e62ac719ae` | Quantified Strategies | A Crude Oil Trading Strategy: Weakness And Rebound | Entry sentence describes market behavior but gives no executable buy or sell action. | Still blocked (rule). |
-| `46fa43b22ad6b20d` | 投机实验室 | 真正有用的指标只有10个了：半神 MACD 三背离、洛伦兹、聪明钱等指标回测 | Custom volume support/resistance indicator is qualitative; pivot detection and support/resistance line selection are undefined. | Still blocked (rule). |
-| `609b561528766b13` | 投机实验室 | 真正有用的指标只有10个了：半神 MACD 三背离、洛伦兹、聪明钱等指标回测 | BOS, CHoCH, order blocks and "lower half of the range" have no defined swing pivots, break/close confirmation, order-block detection or range midpoint. | Still blocked (rule). |
-| `6d2989961b8af214` | 投机实验室 | 越南交易员 Brando 的价格行为策略，6000美元做到1000多万 | No numeric test for a "quick/large" rejection at resistance, no touch/lookback count for a valid line, and no rule for choosing the "next line above" target. | Still blocked (rule). |
+| `4780868ba7dbd38f` | Quantified Strategies | QQQ / 1d | rule | Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added. |
 
-## 2. Rule is incomplete (asset or timeframe missing) — 5 specs
+### Two sequential positions — 1
 
-| Spec id | Channel | Claim text (one line) | Exact missing piece | State after this pass |
+| Spec id | Channel | Asset / timeframe | Blocker | Why it stays blocked |
 | --- | --- | --- | --- | --- |
-| `67fe9990807db390` | 投机实验室 | 香港教师 J Law 用100万美元两年做到1600万，拿下美国投资锦标赛冠军 | Asset or timeframe is missing from the rule, so no market data can be selected. | Still blocked (rule). |
-| `ac6a588f1f217c38` | 投机实验室 | 交易的神们：全网100多种方法中测出的最强10个 | Asset or timeframe is missing from the rule, so no market data can be selected. | Still blocked (rule). |
-| `c00eaa4cf140ac2b` | The Rumers | The ONE CANDLE Scalping Strategy I Will Use For Life | Asset or timeframe is missing from the rule, so no market data can be selected. | Still blocked (rule). |
-| `c89b981149f808b9` | 投机实验室 | 交易的神们：全网100多种方法中测出的最强10个 | Asset or timeframe is missing from the rule, so no market data can be selected. | Still blocked (rule). |
-| `f5f88f2fee09ca7b` | The Rumers | The ONLY INDICATOR That Predicts Every Mega Move | Asset or timeframe is missing from the rule, so no market data can be selected. | Still blocked (rule). |
+| `ccef35102b853e9f` | Quantified Strategies | USO / 1d | rule | Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec. |
 
-## 3. Rule needs two sequential positions — 1 spec
+### No stored price data — 7
 
-| Spec id | Channel | Claim text (one line) | Exact missing piece | State after this pass |
+| Spec id | Channel | Asset / timeframe | Blocker | Why it stays blocked |
 | --- | --- | --- | --- | --- |
-| `ccef35102b853e9f` | Quantified Strategies | A Crude Oil Trading Strategy: Weakness And Rebound | Two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec. | Still blocked (rule). USO daily data is now stored. |
+| `4a2d64586f793f45` | The Rumers | META / 15m | data | No stored '15m' data for META; the engine has no intraday series for this asset. |
+| `76c09414158d2a6f` | The Rumers | IWM / 1h | data | No stored '1h' data for IWM; the engine has no intraday series for this asset. |
+| `7c516c7303459e38` | 投机实验室 | NQ / 1m | data | Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy. |
+| `7fbcd28d7060e30e` | 罗尼交易指南 | CL / 1h | data | No stored '1h' data for CL; the engine has no intraday series for this asset. |
+| `b6c033757dba3b7f` | 罗尼交易指南 | CL / weekly | data | No stored 'weekly' data for CL; the engine has no intraday series for this asset. |
+| `c6efdd89a6679b01` | The Rumers | IWM / 1h | data | No stored '1h' data for IWM; the engine has no intraday series for this asset. |
+| `c81acb0abd8f34c9` | 投机实验室 | QQQ / 5m | data | Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares. |
 
-## 4. Index-inclusion event — 1 spec
+### No executable entry action — 2
 
-| Spec id | Channel | Claim text (one line) | Exact missing piece | State after this pass |
+| Spec id | Channel | Asset / timeframe | Blocker | Why it stays blocked |
 | --- | --- | --- | --- | --- |
-| `4780868ba7dbd38f` | Quantified Strategies | What Happens to Stocks When They Are Added to the Nasdaq-100? | Needs a historical Nasdaq-100 additions calendar and stock data for each added constituent; QQQ is not the stock being added. | Still blocked (rule/data). No honest block was built because the event dates and added stock are not stored. |
+| `0665fe0baeeda459` | 罗尼交易指南 | GOLD / 1d | rule | Entry sentence describes market behavior but gives no executable buy or sell action. |
+| `4285d4e62ac719ae` | Quantified Strategies | CL / 1d | rule | Entry sentence describes market behavior but gives no executable buy or sell action. |
 
-## 5. Missing intraday, futures or order-flow data — 8 specs
+## Honest limits
 
-| Spec id | Channel | Claim text (one line) | Exact missing piece | State after this pass |
-| --- | --- | --- | --- | --- |
-| `1476abb0f1665be8` | 投机实验室 | Fabio 的 IVB 订单流策略（三套） | QQQ 1m covers only 2026 and misses two sessions; no NQ 1m, order-flow or options data; value-area window and open/initial-balance definition also need fixing. | Still blocked (data). |
-| `4a2d64586f793f45` | The Rumers | If I Could Only Trade ONE Strategy… This Would Be It | No stored META 15m bars and no intraday series for META. | Still blocked (data). |
-| `76c09414158d2a6f` | The Rumers | This One Indicator Spots Every Big Reversal (Simple & Proven) | No stored IWM 1h bars and no intraday series for IWM. | Still blocked (data). |
-| `7c516c7303459e38` | 投机实验室 | 西班牙交易员 David 的 MACD 三背离策略，90天收益2200% | CME NQ futures 1m and 30s bars for 2026 are not stored; QQQ is not an allowed proxy. | Still blocked (data). |
-| `7fbcd28d7060e30e` | 罗尼交易指南 | 12月28日 BTC 小时图承压回落，关注日内趋势线支撑做多 | No stored CL 1h bars. | Still blocked (data). |
-| `b6c033757dba3b7f` | 罗尼交易指南 | 12月25日 比特币强势反弹近4000点，小周期回踩启动 | No stored CL weekly bars. | Still blocked (data). |
-| `c6efdd89a6679b01` | The Rumers | This One Indicator Spots Every Big Reversal (Simple & Proven) | No stored IWM 1h bars and no intraday series for IWM. | Still blocked (data). |
-| `c81acb0abd8f34c9` | 投机实验室 | Chris Creamer 订单流策略，连胜31天 | 173 of 293 QQQ 5m sessions are missing (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs MNQ futures volume, not QQQ shares. | Still blocked (data). |
-
-## 6. Missing daily data and exit/entry blocks — 5 specs now ready and run
-
-| Spec id | Channel | Claim text (one line) | Exact missing piece before this pass | Result after this pass |
-| --- | --- | --- | --- | --- |
-| `1162491b1c5cf85a` | Quantified Strategies | Does Short Selling Work Better in Bear Markets? A Backtest | No close-after-N-bars exit block (`time_exit`); SPY daily was routed to 60 days of 5m data instead of full daily history. | Ran on SPY daily 1993-2026: 1,126 trades, return -73.67%, random-control percentile 0.45. |
-| `1b3648078f29bd3e` | Quantified Strategies | The Santa Claus Rally In Stocks | No calendar entry/exit blocks for third Friday of December and third trading day of January. | Ran on SPY daily 1993-2026: 33 trades, return +8.45%, random-control percentile 0.67. |
-| `f96f6f1403e3a74a` | Quantified Strategies | A 24-Hour Trading Strategy in USO (#CL - WTI) | No futures-expiration entry/exit blocks; the quoted 0.15% was a reported result, not a price target. | Ran on SPY daily 1993-2026: 400 trades, return -48.74%, random-control percentile 0.035. |
-| `943188fcdb64b070` | Quantified Strategies | A 24-Hour Trading Strategy in USO (#CL - WTI) | No USO daily data, no futures-expiration entry block, no one-bar time exit. | Ran on USO daily 2006-2026: 247 trades, return +16.07%, random-control percentile 0.925. |
-| `526f7564a50744c0` | Quantified Strategies | Gold’s December–January Rally: What the Backtest Shows | No GLD daily data and no calendar entry/exit blocks (first trading day after Dec 15 and after Jan 15). | Ran on GLD daily 2004-2026: 23 trades, return +17.34%, random-control percentile 0.78. |
-
-## 7. Missing gold daily data — 1 spec still blocked by its rule
-
-| Spec id | Channel | Claim text (one line) | Exact missing piece | State after this pass |
-| --- | --- | --- | --- | --- |
-| `0665fe0baeeda459` | 罗尼交易指南 | 12月25日 比特币强势反弹近4000点，小周期回踩启动 | No stored GOLD daily data. GLD daily is now stored as the gold proxy, but the claim entry text gives no executable buy or sell action. | Still blocked (rule); data blocker cleared. |
-
-## Honest limits from this pass
-
-- `4780868ba7dbd38f` (Nasdaq-100 additions) stays blocked: no historical additions calendar and no constituent stock series are stored.
-- `ccef35102b853e9f` (two-leg crude-oil reversal) stays blocked: the engine runs one position with one exit rule per spec; splitting the rule would invent a second test not in the claim.
-- `4285d4e62ac719ae` and `0665fe0baeeda459` stay blocked: their entry text describes market behavior but gives no executable entry action.
-- Intraday, futures and order-flow gaps are unchanged. No new data source was added; GLD and USO came from the existing Yahoo/yfinance daily source.
-- Monetization/scoring thresholds, costs, stops and the multiple-testing rule were not edited. The multiple-testing count rose naturally from 14 to 19 because 5 more specs produced results.
+- Default interpretations judge our documented reading as much as the creator's claim. Every default is a named constant in `src/backtest/defaults.py`, listed with its reason in `docs/backtest-methods.md`, and shown in each spec and rule card.
+- The 8 counted 投机实验室 default claims lowered that channel score (13.52 to 2.38) and kept it black; the band logic and thresholds did not change. `38c841fa9b3a680e` (11 trades) is excluded by the existing fewer-than-20-trades rule, so 罗尼交易指南 is unchanged.
+- The Rumers moved from 0 to 2 tested claims (188 trades) but stays gray because the threshold needs 3 tested claims; the per-channel 8-spec cap was not touched and no new cluster was promoted.
+- The Algorithmic Advantage, Algomatic Trading Database, PyQuant News and HangukQuant Research stay gray with 0 tested claims; no blocked specs in this repo belong to those channels.
+- No new data source was added and no look-ahead was used. Fees and slippage stay on.
