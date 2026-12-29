@@ -1,9 +1,12 @@
-name: YouTube backfill (manual)
+name: YouTube backfill (schedule + manual)
 
+# Scheduled every 4 hours: one 90-minute whisper audio batch, then exit.
 # Manual workflow_dispatch: backfill uploads + transcripts for selected channels/months.
 # One job only; the shared concurrency group keeps the YouTube pipeline at 1 parallel job.
 
 on:
+  schedule:
+    - cron: "17 */4 * * *"
   workflow_dispatch:
     inputs:
       channel:
@@ -174,22 +177,22 @@ jobs:
         run: |
           set +e
           export YTDLP_BIN="$HOME/.cache/yt-dlp/yt-dlp"
-          args=(--channel "${{ inputs.channel }}"
-                --months "${{ inputs.months }}"
-                --max-transcripts "${{ inputs.max_transcripts }}"
-                --source "${{ inputs.source || 'auto' }}"
-                --apify-max-runs "${{ inputs.apify_max_runs || '1800' }}"
-                --supadata-max-credits "${{ inputs.supadata_max_credits || '50' }}"
-                --tubealfred-max-credits "${{ inputs.tubealfred_max_credits || '0' }}"
-                --webdl-max-requests "${{ inputs.webdl_max_requests || '0' }}"
-                --webdl-monthly-cap "${{ inputs.webdl_monthly_cap || '500' }}"
-                --proxy-max-tries "${{ inputs.proxy_max_tries || '8' }}"
-                --proxy-pool-size "${{ inputs.proxy_pool_size || '120' }}"
-                --whisper-max "${{ inputs.whisper_max || '0' }}"
-                --whisper-max-audio-minutes "${{ inputs.whisper_max_audio_minutes || '90' }}"
-                ${{ inputs.resume && '--resume' || '' }}
+          args=(--channel "${{ inputs.channel || 'all' }}"
+                --months "${{ inputs.months || '12' }}"
+                --max-transcripts "${{ inputs.max_transcripts || '150' }}"
+                --source "${{ (github.event_name == 'schedule' && 'whisper') || inputs.source || 'auto' }}"
+                --apify-max-runs "${{ (github.event_name == 'schedule' && '0') || inputs.apify_max_runs || '1800' }}"
+                --supadata-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.supadata_max_credits || '50' }}"
+                --tubealfred-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.tubealfred_max_credits || '0' }}"
+                --webdl-max-requests "${{ (github.event_name == 'schedule' && '439') || inputs.webdl_max_requests || '0' }}"
+                --webdl-monthly-cap "${{ (github.event_name == 'schedule' && '500') || inputs.webdl_monthly_cap || '500' }}"
+                --proxy-max-tries "${{ (github.event_name == 'schedule' && '8') || inputs.proxy_max_tries || '8' }}"
+                --proxy-pool-size "${{ (github.event_name == 'schedule' && '120') || inputs.proxy_pool_size || '120' }}"
+                --whisper-max "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max || '0' }}"
+                --whisper-max-audio-minutes "${{ (github.event_name == 'schedule' && '90') || inputs.whisper_max_audio_minutes || '90' }}"
+                ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
                 --upgrade-ytdlp-on-fail)
-          if [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
           uv run --frozen python scripts/youtube/backfill.py "${args[@]}" 2>&1 | tee run.log
           code=${PIPESTATUS[0]}
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
