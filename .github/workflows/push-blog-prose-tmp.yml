@@ -12,7 +12,7 @@ jobs:
       - name: Apply payload and push
         run: |
           set -e
-          curl -fsSL https://tmpfiles.org/dl/w6ADEzuRIgzV/payload.tgz -o /tmp/payload.tgz
+          curl -fsSL https://tmpfiles.org/dl/1798531140.96e25cd0c2923527/w6ADEzuRIgzV/payload.tgz -o /tmp/payload.tgz
           tar -xzf /tmp/payload.tgz -C .
           if [ -f _removed_files.txt ]; then while IFS= read -r f; do if [ -n "$f" ]; then rm -f "$f"; fi; done < _removed_files.txt; rm -f _removed_files.txt; fi
           rm -f .github/workflows/push-blog-prose-tmp.yml
