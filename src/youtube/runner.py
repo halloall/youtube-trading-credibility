@@ -201,6 +201,7 @@ class Fetcher:
         self.consecutive_blocks = 0
         self.consecutive_failures = 0
         self.last_block_message = ""
+        self.last_failure_message = ""
         self.stopped = False
         self.stop_kind = ""
         self.stop_reason = ""
@@ -261,12 +262,29 @@ class Fetcher:
                 }
             ]
         )
+        self.last_failure_message = str(message)
         self.log(f"[failed:{kind or 'error'}] {channel.name} | {video_id}: {str(message)[:220]}")
-        if self.consecutive_failures >= self.failure_threshold:
-            self.stopped = True
-            self.stop_kind = "failures"
-            self.stop_reason = f"Stopped after {self.consecutive_failures} consecutive failures ({str(message)[:160]})"
+        # The streak is turned into an early stop by _activate_failure_stop() only when
+        # another video or batch is about to be fetched.  A streak that reaches the
+        # threshold on the last candidate of the run does not stop or fail it.
         return "failed"
+
+    def _activate_failure_stop(self) -> bool:
+        """Turn a consecutive-failure streak into the early stop, right before more work.
+
+        Returns True when the stop blocks the next fetch, False when the streak is below
+        the threshold or the fetcher is already stopped.  A streak that ended the run
+        (no further candidate) never reaches this check, so the run stays exit 0.
+        """
+        if self.stopped or self.consecutive_failures < self.failure_threshold:
+            return False
+        self.stopped = True
+        self.stop_kind = "failures"
+        self.stop_reason = (
+            f"Stopped after {self.consecutive_failures} consecutive failures "
+            f"({self.last_failure_message[:160]})"
+        )
+        return True
 
     def _handle_error(self, exc: YtdlpError, video_id: str, channel: Channel, stats: dict, *, stage: str) -> str:
         self.log(f"[{exc.kind}] {stage} {video_id}: {exc.message}")
@@ -820,8 +838,30 @@ class Fetcher:
             self.consecutive_blocks = 0
             return "unavailable"
         # kind == "error": transient per-video error; not cached, retried on the next run.
+        # Exception: members-only / channel-join videos are unplayable for this pipeline
+        # forever, so they become terminal unavailable/members_only (never retried, never
+        # counted as failed) instead of joining the failure streak.
         stats["apify_errors"] += 1
-        message = result.get("message") or result.get("error_type") or "Apify item error"
+        message = str(result.get("message") or result.get("error_type") or "Apify item error")
+        if _is_members_only_message(message):
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": channel_name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": "members_only",
+                        "route": None,
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            stats["unavailable_videos"] += 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            self.log(f"[members-only] {channel.name} | {video_id} | terminal unavailable/members_only")
+            return "old" if old else "unavailable"
         return self._record_failure(f"apify error: {message}", video_id, channel, stats, kind="apify")
 
     def process_apify_batch(self, items: list[tuple[str, Channel]], *, cutoff=None) -> list[tuple[str, str]]:
@@ -832,11 +872,14 @@ class Fetcher:
         ids (when enabled) and whisper last (when enabled).  Returns [(video_id, outcome)]
         in input order; outcomes: 'transcript', 'unavailable', 'failed', 'old',
         'skipped_cached', 'credits' (budget exhausted), 'batch_error' (actor call failed,
-        rows stay pending), 'disabled'.
+        rows stay pending), 'disabled', 'stopped' (failure-streak stop before this batch).
         """
         outcome_map: dict[str, str] = {}
         if self.apify is None or self.apify_budget is None:
             return [(vid, "disabled") for vid, _ in items]
+        if self._activate_failure_stop():
+            # A failure streak from the previous batch stops before spending another call.
+            return [(vid, "stopped") for vid, _ in items]
         client, budget = self.apify, self.apify_budget
         pending: list[tuple[str, Channel]] = []
         for video_id, channel in items:
@@ -951,7 +994,8 @@ class Fetcher:
         """Fetch transcript for one video.
 
         Returns one of: 'transcript', 'unavailable', 'old', 'cached', 'failed',
-        'blocked', 'rate_limited', 'needs_metadata', 'credits'.
+        'blocked', 'rate_limited', 'needs_metadata', 'credits', 'stopped' (failure streak
+        stop reached before this video; nothing was fetched).
         """
         stats = self.stats_for(channel.id)
         row = self.catalog.get(video_id)
@@ -971,6 +1015,9 @@ class Fetcher:
             # never spend a yt-dlp request on it again.
             stats["skipped_cached"] += 1
             return "cached"
+
+        if self._activate_failure_stop():
+            return "stopped"
 
         if self.source == "tubealfred":
             return self._process_tubealfred_only(video_id, channel, row, stats, cutoff=cutoff)
@@ -1335,6 +1382,15 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
     return "\n".join(lines)
 
 
+_MEMBERS_ONLY_MARKERS = ("members-only", "members only", "join this channel to get access")
+
+
+def _is_members_only_message(message: str) -> bool:
+    """True for Apify/YouTube errors that mean the video is members-only (terminal)."""
+    low = str(message or "").lower()
+    return any(marker in low for marker in _MEMBERS_ONLY_MARKERS)
+
+
 def _fetcher_exit_code(fetcher: Fetcher) -> int:
     """Exit 3 = stopped early by a YouTube block / rate limit / failure streak (data saved).
 
@@ -1667,6 +1723,8 @@ def _process_candidates(
         if probe_index is not None:
             vid, ch = candidates[probe_index]
             outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
+            if outcome == "stopped":
+                return
             if outcome == "old":
                 stats[ch.id]["skipped_old"] += 1
             elif outcome in ("transcript", "unavailable", "failed"):
@@ -2306,7 +2364,9 @@ def run_backfill(
                     done[p_ch.id] = True
                 else:
                     outcome = fetcher.process_video(p_vid, p_ch, cutoff=cutoff)
-                    if outcome == "old":
+                    if outcome == "stopped":
+                        pass
+                    elif outcome == "old":
                         stats[p_ch.id]["skipped_old"] += 1
                         done[p_ch.id] = True
                         log(f"[backfill] {p_ch.name}: reached uploads older than cutoff")
@@ -2326,7 +2386,7 @@ def run_backfill(
                         done[p_ch.id] = False
                         apify_batch_mode = True
                         log("[apify] yt-dlp is blocked on this IP; switching to Apify batch mode")
-                    else:
+                    elif outcome != "stopped":
                         log("[apify] yt-dlp works on this IP; keeping yt-dlp as the transcript source (no Apify spend)")
 
         # Direct pass: catalog rows of the selected channels that are not in their channel's

@@ -1297,3 +1297,106 @@ def test_run_backfill_direct_pass_fetches_unlisted_pending_rows_by_id(tmp_path, 
     assert summary["channels"]["UCchan1"]["attempts"] == 3
     assert summary["apify"]["requests"] == 3 and summary["apify"]["runs_spent"] == 3
     assert any("direct: 1 catalog rows not in the uploads listing" in line for line in logs)
+
+
+def _error_item(video_id, message="IP blocked", error_type="IpBlocked"):
+    return {
+        "video_id": video_id,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "success": False,
+        "error": True,
+        "error_type": error_type,
+        "error_message": message,
+        "is_permanent_error": False,
+    }
+
+
+def _members_only_item(video_id="joinmember1"):
+    return _error_item(
+        video_id,
+        message=(
+            "Could not retrieve a transcript for the video "
+            "https://www.youtube.com/watch?v=XGprSA41GNA! The video is unplayable for the "
+            "following reason: Join this channel to get access to members-only content"
+        ),
+        error_type="VideoUnavailable",
+    )
+
+
+def test_members_only_error_is_terminal_unavailable_not_failed(tmp_path):
+    stats = {}
+    vids = [f"join{index:02d}" for index in range(12)]
+    catalog = {vid: _catalog_row(vid, status="failed") for vid in vids}
+    transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [_members_only_item(vid) for vid in _ids_from_body(payload)])
+    )
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=20, monthly_cap=1800, now=NOW)
+    logs = []
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=logs.append,
+    )
+    outcomes = fetcher.process_apify_batch([(vid, CHANNEL) for vid in vids])
+    assert outcomes == [(vid, "unavailable") for vid in vids]
+    for vid in vids:
+        row = fetcher.catalog[vid]
+        assert row["transcript_status"] == "unavailable"
+        assert row["transcript_reason"] == "members_only"
+        assert row["route"] is None
+    s = fetcher.stats_for(CHANNEL.id)
+    assert s["failed"] == 0 and s["unavailable_videos"] == 12 and s["apify_errors"] == 12
+    assert fetcher.consecutive_failures == 0
+    assert fetcher.stopped is False and fetcher.stop_kind == ""
+    assert _fetcher_exit_code(fetcher) == 0
+    assert load_cache(tmp_path) == {}  # terminal in the catalog, not a replayable cache row
+    assert any("[members-only]" in line for line in logs)
+
+
+def test_failure_streak_on_last_batch_does_not_stop_run(tmp_path):
+    stats = {}
+    vids = [f"fail{index:02d}" for index in range(12)]
+    catalog = {vid: _catalog_row(vid) for vid in vids}
+    transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [_error_item(vid) for vid in _ids_from_body(payload)])
+    )
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=12, monthly_cap=1800, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=lambda m: None,
+    )
+    _process_candidates(
+        fetcher, [(vid, CHANNEL) for vid in vids], source="apify", max_attempts=100, stats=fetcher.stats, log=lambda m: None
+    )
+    assert len(transport.calls) == 1
+    assert _ids_from_body(transport.calls[0]["body"]) == vids
+    assert fetcher.stats_for(CHANNEL.id)["failed"] == 12
+    # The streak ended the candidate list: no early stop, run stays exit 0.
+    assert fetcher.stopped is False and fetcher.stop_kind == ""
+    assert _fetcher_exit_code(fetcher) == 0
+
+
+def test_failure_streak_with_ids_left_stops_early_with_exit_three(tmp_path):
+    stats = {}
+    vids = [f"fail{index:02d}" for index in range(13)]
+    catalog = {vid: _catalog_row(vid) for vid in vids}
+    transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [_error_item(vid) for vid in _ids_from_body(payload)])
+    )
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=12, monthly_cap=1800, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=lambda m: None,
+    )
+    _process_candidates(
+        fetcher, [(vid, CHANNEL) for vid in vids], source="apify", max_attempts=100, stats=fetcher.stats, log=lambda m: None
+    )
+    # The 13th id is never sent to Apify: the failure streak stops before the next batch.
+    assert len(transport.calls) == 1
+    assert _ids_from_body(transport.calls[0]["body"]) == vids[:12]
+    assert fetcher.stopped is True and fetcher.stop_kind == "failures"
+    assert "Stopped after 12 consecutive failures" in fetcher.stop_reason
+    assert _fetcher_exit_code(fetcher) == 3
+    assert fetcher.catalog[vids[12]]["transcript_status"] == "pending"
