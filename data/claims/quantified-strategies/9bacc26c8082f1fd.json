@@ -1,0 +1,76 @@
+{
+  "claim_id": "9bacc26c8082f1fd",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "62a4ba431ffe30ee",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-2a7",
+  "published_at": "2024-06-21T18:21:07Z",
+  "title": "The Options Expiration Week Effect | OPEX Seasonality",
+  "language": "en",
+  "quoted_text": "We own stocks this week and stay in cash the rest of the time. If Monday is a holiday, we enter on Tuesday. Likewise, if Friday is a holiday, we exit on Thursday. The equity chart below shows the compounding returns of being only invested in the S&P 500 during the options expiration week (from the open of the week to the close of the week — 100 000 compounded)",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If Monday is a holiday, we enter on Tuesday.",
+  "exit_rule": "Based on the assumed positive effect options expiration has on stock returns, we can backtest a simple trading strategy that buys on the open of the options expiration week and exits on the close of the options expiration day (usually a Friday).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1035
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The equity chart below shows the compounding returns of being only invested in the S&P 500 during the options expiration week (from the open of the week to the close of the week — 100 000 compounded)"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Based on the assumed positive effect options expiration has on stock returns, we can backtest a simple trading strategy that buys on the open of the options expiration week and exits on the close of the options expiration day (usually a Friday)."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

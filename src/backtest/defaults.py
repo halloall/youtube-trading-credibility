@@ -92,3 +92,6 @@ SEQUENTIAL_LEG_COUNT = 2
 
 SEQUENTIAL_TIME_EXIT_MAX_BARS = 250
 """Upper bound for a sequential leg's stated next-day/bar-count exit."""
+
+KELTNER_ATR_METHOD = "sma"
+"""Keltner bands use ATR over the same stated period; simple average true range matches the repo convention when the post does not name the ATR method."""

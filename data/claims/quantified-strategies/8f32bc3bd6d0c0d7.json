@@ -1,0 +1,74 @@
+{
+  "claim_id": "8f32bc3bd6d0c0d7",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "115bfcbcfea9e216",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-sets-low-or-high-in-the-last",
+  "published_at": "2024-07-05T09:52:11Z",
+  "title": "SPY Sets Low or High in the Last Hour – An Intriguing Day Trading Strategy",
+  "language": "en",
+  "quoted_text": "Buying on the close gives approximately the same results. However, drawdowns are a lot bigger. So using this approach you don’t get paid for holding overnight (from yesterday’s close). The equity curve for all trades going long if low is in the last hour and going short if high is in the last hour looks like the image shown below.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buying on the close gives approximately the same results.",
+  "exit_rule": "Entry is at the open next day and exit is at 1130 the same day (only day trades).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    589
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The equity curve for all trades going long if low is in the last hour and going short if high is in the last hour looks like the image shown below."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Entry is at the open next day and exit is at 1130 the same day (only day trades)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

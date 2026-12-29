@@ -1,0 +1,54 @@
+{
+  "claim_id": "427246ea66686fe4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "ca2415a8c95d2733",
+  "source_url": "https://quantifiedstrategies.substack.com/p/is-the-death-cross-the-kiss-of-death",
+  "published_at": "2026-04-20T08:01:57Z",
+  "title": "Is The Death Cross The Kiss of Death?",
+  "language": "en",
+  "quoted_text": "This event often draws significant media attention and fuels speculation about an impending bear market. But is that concern justified? We’ll explore that question through backtesting further below. Death Cross example Below is a visual example of a Death Cross in the cash index of the S&P 500: As you can see, amid the COVID-19 crisis in late March 2020, there was a Death Cross.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "bear market",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

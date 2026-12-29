@@ -2,14 +2,14 @@
 
 Computed on 2026-12-29 from `data/backtest/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
 
-Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 68.
+Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 69.
 
 | Channel | Channel ID | Tested claims | Total trades | Score | Band | Reason |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | The Algorithmic Advantage | web-algoadvantage | 1 | 196 | 58.13 | gray | Gray: 1 tested claims (minimum 3) and 196 total trades (minimum 100) are too small a sample. |
 | PyQuant News | web-pyquantnews | 7 | 3528 | 31.23 | black | Black: score 31.23 is below the 40 black threshold across 7 tested claims and 3528 trades after a 5-point duplicate-rule penalty. |
 | Algomatic Trading Database | web-algomatictrading | 2 | 807 | 24.39 | gray | Gray: 2 tested claims (minimum 3) and 807 total trades (minimum 100) are too small a sample. |
-| Quantified Strategies | web-quantifiedstrategies | 23 | 6900 | 18.91 | black | Black: score 18.91 is below the 40 black threshold across 23 tested claims and 6900 trades after a 10-point duplicate-rule penalty. |
+| Quantified Strategies | web-quantifiedstrategies | 24 | 7049 | 19.15 | black | Black: score 19.15 is below the 40 black threshold across 24 tested claims and 7049 trades after a 10-point duplicate-rule penalty. |
 | The Rumers | UCehQbRD_hqaurXYn0rFyNYA | 3 | 870 | 14.53 | black | Black: score 14.53 is below the 40 black threshold across 3 tested claims and 870 trades after a 5-point duplicate-rule penalty. |
 | 罗尼交易指南 | UCWRAtzLosbGhVt4-fDDSNPw | 3 | 2353 | 6.95 | black | Black: score 6.95 is below the 40 black threshold across 3 tested claims and 2353 trades after a 5-point duplicate-rule penalty. |
 | 投机实验室 | UCjQfmtuNPsHXVMhK74hFpog | 20 | 25739 | 2.21 | black | Black: score 2.21 is below the 40 black threshold across 20 tested claims and 25739 trades after a 10-point duplicate-rule penalty. |

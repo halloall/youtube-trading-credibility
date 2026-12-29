@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T17:20:49+00:00",
+  "generated_at": "2026-12-29T19:50:11+00:00",
   "source": "data/claims/index.jsonl",
-  "testable_claims": 642,
-  "cluster_count": 303,
+  "testable_claims": 669,
+  "cluster_count": 319,
   "thresholds": {
     "shingle_size": 3,
     "shingle_jaccard": 0.55,
@@ -42,8 +42,8 @@
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
       "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
-      "testable_claims": 19,
-      "clusters": 12,
+      "testable_claims": 22,
+      "clusters": 15,
       "repeated_clusters": 5,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
@@ -60,18 +60,18 @@
     "quantified-strategies": {
       "channel": "Quantified Strategies",
       "channel_id": "web-quantifiedstrategies",
-      "testable_claims": 110,
-      "clusters": 55,
-      "repeated_clusters": 23,
+      "testable_claims": 112,
+      "clusters": 56,
+      "repeated_clusters": 24,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
     },
     "speculation-lab": {
       "channel": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "testable_claims": 450,
-      "clusters": 198,
-      "repeated_clusters": 117,
+      "testable_claims": 472,
+      "clusters": 210,
+      "repeated_clusters": 124,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
     },
@@ -2713,6 +2713,353 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "luoni-trading-guide"
+      }
+    },
+    {
+      "cluster_id": "cl_86ae61ec95e2",
+      "channel": "罗尼交易指南",
+      "channel_slug": "luoni-trading-guide",
+      "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+      "representative_claim_id": "8bbb9c03af4f2f80",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "8bbb9c03af4f2f80"
+      ],
+      "idea_key": "idea_cd071b0b2e32",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "8bbb9c03af4f2f80",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=INZW8VnDtM4"
+      ],
+      "source_video_count": 1,
+      "asset": "GOLD",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 这里就是第一个目标 61.8%这里就是刚好到10万 好吧",
+      "completeness": 17,
+      "quote_length": 262,
+      "representative": {
+        "claim_id": "8bbb9c03af4f2f80",
+        "channel": "罗尼交易指南",
+        "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+        "source_type": "video",
+        "source_id": "INZW8VnDtM4",
+        "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+        "published_at": null,
+        "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+        "language": "zh-Hans",
+        "quoted_text": "然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 对吧 然后现在又把这个高点完成突破 局部这个N型结构发力已经形成 最现阶段的日线图也是非常偏多 非常偏多 这里你看到之前的一根趋日线 对吧 实际上现阶段是要去修正一根趋日线 很明显 是一个加速发力的一个状态",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会",
+        "exit_rule": null,
+        "stop_rule": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了",
+        "target_rule": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "pullback"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": 1,
+          "period": null,
+          "raw": [
+            "一次"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          334,
+          2596
+        ],
+        "context_fill_parts": [
+          "stop",
+          "asset",
+          "target",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "level",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了"
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 61.8,
+            "unit": "percent",
+            "fraction": null,
+            "text": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "luoni-trading-guide"
+      }
+    },
+    {
+      "cluster_id": "cl_ca59dd8011fb",
+      "channel": "罗尼交易指南",
+      "channel_slug": "luoni-trading-guide",
+      "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+      "representative_claim_id": "7dd7a2e59fa9c354",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "7dd7a2e59fa9c354"
+      ],
+      "idea_key": "idea_e5fa62ce05f1",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "7dd7a2e59fa9c354",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=INZW8VnDtM4"
+      ],
+      "source_video_count": 1,
+      "asset": "GOLD",
+      "timeframe": "daily",
+      "direction": "both",
+      "rule_text": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只 这里就是第一个目标 61.8%这里就是刚好到10万 好吧",
+      "completeness": 17,
+      "quote_length": 255,
+      "representative": {
+        "claim_id": "7dd7a2e59fa9c354",
+        "channel": "罗尼交易指南",
+        "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+        "source_type": "video",
+        "source_id": "INZW8VnDtM4",
+        "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+        "published_at": null,
+        "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+        "language": "zh-Hans",
+        "quoted_text": "测试到这之后 一定要走甚至是可以做空的 当然这个空你不要有种不前世纪的幻想 空个一比一比二就行了 然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 对吧 然后现在又把这个高点完成突破 局部这个N型结构发力已经形成 最现阶段的日线图也是非常偏多",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "测试到这之后 一定要走甚至是可以做空的 当然这个空你不要有种不前世纪的幻想 空个一比一比二就行了 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会",
+        "exit_rule": null,
+        "stop_rule": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只",
+        "target_rule": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "pullback"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": 1,
+          "period": null,
+          "raw": [
+            "一次"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          285,
+          2540
+        ],
+        "context_fill_parts": [
+          "stop",
+          "asset",
+          "target",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": "daily",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "level",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只"
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 61.8,
+            "unit": "percent",
+            "fraction": null,
+            "text": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "luoni-trading-guide"
+      }
+    },
+    {
+      "cluster_id": "cl_ac4693f4a735",
+      "channel": "罗尼交易指南",
+      "channel_slug": "luoni-trading-guide",
+      "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+      "representative_claim_id": "06c9dd802ffd914c",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "06c9dd802ffd914c"
+      ],
+      "idea_key": "idea_7c3cc1e35452",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "06c9dd802ffd914c",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=INZW8VnDtM4"
+      ],
+      "source_video_count": 1,
+      "asset": "GOLD",
+      "timeframe": "15m",
+      "direction": "long",
+      "rule_text": "就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+      "completeness": 17,
+      "quote_length": 252,
+      "representative": {
+        "claim_id": "06c9dd802ffd914c",
+        "channel": "罗尼交易指南",
+        "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+        "source_type": "video",
+        "source_id": "INZW8VnDtM4",
+        "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+        "published_at": null,
+        "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+        "language": "zh-Hans",
+        "quoted_text": "然后以及这里的回彩 这里这里有一些短空 非常轻松的交易 包括现在就刚才 这个地方 对吧 早上起来测试 就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了 然后现在如果再往下走 怎么办 再测试这儿 你依然可以在这去做多 如果再上去 在这依然可以做过 明白了 黄金想赚钱 考验的就是你们的执行力了 每天该有的方向位置 我都会给 希望你每天能见识打抗 对吧 然后在咱们社群的朋友 你每天就问我一嘴 有啥问题 我都会帮你解答 最后再丑一眼 AO这一波关键的50%汇谈",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "15m",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "然后现在如果再往下走 怎么办 再测试这儿 你依然可以在这去做多 如果再上去 在这依然可以做过",
+        "exit_rule": null,
+        "stop_rule": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了",
+        "target_rule": "4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": "明白了 黄金想赚钱 考验的就是你们的执行力了 每天该有的方向位置 我都会给 希望你每天能见识打抗 对吧 然后在咱们社群的朋友 你每天就问我一嘴 有啥问题 我都会帮你解答 最后再丑一眼 AO这一波关键的50%汇谈",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "50%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1017,
+          2678
+        ],
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": "15m",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "level",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "high",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.85,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -6195,6 +6542,118 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_018ace2d1abf",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "740e62e5d7ea3d59",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "740e62e5d7ea3d59",
+        "a517953ce6d62767"
+      ],
+      "idea_key": "idea_928d4a938218",
+      "latest_date": "2025-07-15",
+      "date": "2025-07-15",
+      "newest_claim_id": "a517953ce6d62767",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/keltner-channel-strategy"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "The close closes below the lower band. The best results are clustered around 6-10 days (periods) and an ATR from 1 to 1.5. Sell when the close is above the “typical price”.",
+      "completeness": 19,
+      "quote_length": 306,
+      "representative": {
+        "claim_id": "740e62e5d7ea3d59",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "1817fc6c3d9220a4",
+        "source_url": "https://quantifiedstrategies.substack.com/p/keltner-channel-strategy",
+        "published_at": "2025-07-15T10:32:11Z",
+        "title": "Keltner Channel Strategy",
+        "language": "en",
+        "quoted_text": "The close closes below the lower band. Enter at the close. Sell when the close is above the “typical price”. Exit at the close. Optimize by using a period from 2 to 25 days. We optimize by using different ATRs from 1 to 2. The best results are clustered around 6-10 days (periods) and an ATR from 1 to 1.5.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "regime": null,
+        "entry_rule": "Enter at the close.",
+        "exit_rule": "Sell when the close is above the “typical price”. Exit at the close.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "atr"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          850
+        ],
+        "context_fill_parts": [
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "close",
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "The close closes below the lower band."
+            },
+            {
+              "block": "indicator_condition",
+              "indicator": "ATR",
+              "operator": null,
+              "period": 10.0,
+              "value": null,
+              "text": "The best results are clustered around 6-10 days (periods) and an ATR from 1 to 1.5."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Sell when the close is above the “typical price”."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -14503,6 +14962,126 @@
       }
     },
     {
+      "cluster_id": "cl_ebe521a94d3e",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "43498e2e69987524",
+      "repeat_count": 4,
+      "member_claim_ids": [
+        "43498e2e69987524",
+        "6bceacb600551d6f",
+        "98d9fdd08897f6b1",
+        "9da0300080bc3d26"
+      ],
+      "idea_key": "idea_a76375fd2593",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "43498e2e69987524",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=3Xfb-U-E5iQ"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "daily",
+      "direction": null,
+      "rule_text": "就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+      "completeness": 13,
+      "quote_length": 258,
+      "representative": {
+        "claim_id": "43498e2e69987524",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "3Xfb-U-E5iQ",
+        "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+        "published_at": null,
+        "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+        "language": "zh-Hans",
+        "quoted_text": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 在ICT体系中 结构破坏是趋势恢复的新号 在上升趋势中 价格突破前一个波段高点 并收盘在上方 下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表 标记出最近一次的波段 用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "daily",
+        "direction": null,
+        "regime": "趋势",
+        "entry_rule": "就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏",
+        "exit_rule": "0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 先标出波段的高点与低点 利用这两个毛点画出一价区 我们就在这个区域找卖出机会 接着在一价区内",
+        "stop_rule": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用",
+        "target_rule": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "pullback",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "标记出最近一次的波段 用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": 1,
+          "period": null,
+          "raw": [
+            "50%",
+            "一次"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1676
+        ],
+        "context_fill_parts": [
+          "target",
+          "exit",
+          "target_or_exit",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "daily",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "high",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_249612189fc1",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -18294,6 +18873,123 @@
       }
     },
     {
+      "cluster_id": "cl_82cb2e50d423",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "e7ae0bab3518585e",
+      "repeat_count": 3,
+      "member_claim_ids": [
+        "042241ff40e2e41d",
+        "13a0cd42d2206761",
+        "e7ae0bab3518585e"
+      ],
+      "idea_key": "idea_28dcb4eb0c60",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "e7ae0bab3518585e",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=yQplEJEKBJk"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": "1h",
+      "direction": null,
+      "rule_text": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+      "completeness": 18,
+      "quote_length": 252,
+      "representative": {
+        "claim_id": "e7ae0bab3518585e",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "yQplEJEKBJk",
+        "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+        "published_at": null,
+        "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+        "language": "zh-Hans",
+        "quoted_text": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近 等高和等低点功能 会在图表中显示出类似双顶或双底的结构 若未需要也可以打开 向下看 公蕴价值缺口也是一个非常重要的功能 它可以标记图表上的不平衡区域 在任意时间周期的实体大K线、跳空 或者连续上涨和连续下跌的K线 都属于流动性不平衡 我们可以打开固定范围成交量分布图 然后选中这部分K线 可以看到标记公蕴价值差距的区域内部 成交量比较小 说明卖单或买单严重不足 订单必须向上匹配卖单",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "1h",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+        "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+        "stop_rule": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "gap",
+          "volume"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          778,
+          2030
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "1h",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_57b5ab435b0f",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -20884,6 +21580,138 @@
       }
     },
     {
+      "cluster_id": "cl_dd83c8922951",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "e1f5b2516650e73c",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "b94b0937a672a538",
+        "e1f5b2516650e73c"
+      ],
+      "idea_key": "idea_c3301143f754",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "e1f5b2516650e73c",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=3Xfb-U-E5iQ"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表 交易机会主要关注区间里的 三个位置 OTE区的最好 一是引发结构突破的那个定单快 优先级最高 二是被反向打破 往往会被回测的突破快 三是位移墙 缺口大的供应价值缺口 FVG 这是大资金在推动价格的表现 清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会",
+      "completeness": 26,
+      "quote_length": 252,
+      "representative": {
+        "claim_id": "e1f5b2516650e73c",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "3Xfb-U-E5iQ",
+        "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+        "published_at": null,
+        "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+        "language": "zh-Hans",
+        "quoted_text": "下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表 标记出最近一次的波段 用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势 0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注区间里的 三个位置 OTE区的最好 一是引发结构突破的那个定单快 优先级最高 二是被反向打破 往往会被回测的突破快 三是位移墙 缺口大的供应价值缺口 FVG 这是大资金在推动价格的表现",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": "趋势",
+        "entry_rule": "0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会",
+        "exit_rule": "0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会",
+        "stop_rule": "清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 如果方向不一致 仓位就尽量降低 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "gap",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "标记出最近一次的波段 用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势 0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": 1,
+          "period": null,
+          "raw": [
+            "50%",
+            "一次"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1826
+        ],
+        "context_fill_parts": [
+          "stop",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表"
+            },
+            {
+              "block": "breakout",
+              "indicator": "range",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "交易机会主要关注区间里的 三个位置 OTE区的最好 一是引发结构突破的那个定单快 优先级最高"
+            },
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "二是被反向打破 往往会被回测的突破快 三是位移墙 缺口大的供应价值缺口 FVG 这是大资金在推动价格的表现"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效"
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 50.0,
+            "unit": "percent",
+            "fraction": null,
+            "text": "0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_7908368878f9",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -21008,6 +21836,127 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_a4a861e4f5a2",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "b0edc5923d4820c4",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "273ce129501892d9",
+        "b0edc5923d4820c4"
+      ],
+      "idea_key": "idea_4ed33aa799c7",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "b0edc5923d4820c4",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=yQplEJEKBJk"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": "15m",
+      "direction": "both",
+      "rule_text": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+      "completeness": 25,
+      "quote_length": 275,
+      "representative": {
+        "claim_id": "b0edc5923d4820c4",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "yQplEJEKBJk",
+        "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+        "published_at": null,
+        "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+        "language": "zh-Hans",
+        "quoted_text": "以15分钟级别的比特币美元交易队为例 对于15分钟内的日内交易 诸州时间框架可以设置为一天 当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置 输牛点指标适用于股票、外汇、加密货币市场 并且适用于任何周期 我们只需要根据这些汇值的位置分析价格行为",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "15m",
+        "direction": "both",
+        "regime": "趋势",
+        "entry_rule": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点",
+        "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+        "stop_rule": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          745,
+          2115
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "15m",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "price",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多"
+            },
+            {
+              "block": "price_action",
+              "indicator": "low",
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "low",
+            "operator": "below",
+            "period": null,
+            "value": 1.0,
+            "unit": "points",
+            "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -21888,6 +22837,130 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_44b5a70b52ce",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "3951d81c4139ea9f",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "3951d81c4139ea9f",
+        "7136def4b00a851f"
+      ],
+      "idea_key": "idea_2956f44ff24b",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "3951d81c4139ea9f",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=yQplEJEKBJk"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": "15m",
+      "direction": "long",
+      "rule_text": "价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近 不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+      "completeness": 23,
+      "quote_length": 263,
+      "representative": {
+        "claim_id": "3951d81c4139ea9f",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "yQplEJEKBJk",
+        "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+        "published_at": null,
+        "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+        "language": "zh-Hans",
+        "quoted_text": "如果打开显示摆动点 那么更高的高点 更高的低点 更低的高点 更低的低点 这些描述趋势的信息 就会标记在图表中 趋势一目了然 订单块与我们常说的 供给需求区概念类似 可以把订单块视为广义的供需区 不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例 价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "15m",
+        "direction": "long",
+        "regime": "趋势",
+        "entry_rule": "价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+        "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+        "stop_rule": "不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "support",
+          "resistance",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          575,
+          1838
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "15m",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多"
+            },
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "level",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -24508,6 +25581,128 @@
       }
     },
     {
+      "cluster_id": "cl_bde32a015dc3",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "58cc4233dfeb8528",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "0944dabd1732d856",
+        "58cc4233dfeb8528"
+      ],
+      "idea_key": "idea_722f1b0c3cc0",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "58cc4233dfeb8528",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=3Xfb-U-E5iQ"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "4h",
+      "direction": null,
+      "rule_text": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+      "completeness": 17,
+      "quote_length": 260,
+      "representative": {
+        "claim_id": "58cc4233dfeb8528",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "3Xfb-U-E5iQ",
+        "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+        "published_at": null,
+        "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+        "language": "zh-Hans",
+        "quoted_text": "不管你是新手 还是已经交易多年的交易员 这套模型都能帮你捕捉到 高胜率的交易机会 模型涉及到两个时间周期 大时间周期 比如周限 日限或4小时 用于确认市场趋势和主要区间 直别等高或等低点这些外部流动性 小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "4h",
+        "direction": null,
+        "regime": "趋势",
+        "entry_rule": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏",
+        "exit_rule": "0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 先标出波段的高点与低点 利用这两个毛点画出一价区 我们就在这个区域找卖出机会 接着在一价区内",
+        "stop_rule": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用",
+        "target_rule": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "pullback",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1526
+        ],
+        "context_fill_parts": [
+          "target",
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "4h",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些"
+            },
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "high",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_a912fcb682dc",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -25760,6 +26955,118 @@
             "unit": null,
             "fraction": null,
             "text": "他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_dd4ef9920c8e",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "870b8825773d346f",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "64b60805e9907a20",
+        "870b8825773d346f"
+      ],
+      "idea_key": "idea_ec080e3faee0",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "870b8825773d346f",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=3Xfb-U-E5iQ"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "1h",
+      "direction": "both",
+      "rule_text": "直接就打到了前低的支撑位 再看一个多单的例子 在周限级别 这场形成了标准的看涨结构 走势出现了更高的高点 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认",
+      "completeness": 14,
+      "quote_length": 263,
+      "representative": {
+        "claim_id": "870b8825773d346f",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "3Xfb-U-E5iQ",
+        "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+        "published_at": null,
+        "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+        "language": "zh-Hans",
+        "quoted_text": "直接就打到了前低的支撑位 再看一个多单的例子 在周限级别 这场形成了标准的看涨结构 走势出现了更高的高点 和更高的低点 我们首先从大周期上划分波段 确定出折扣区 在这个区间找到一个强势的看涨定单块 并等待价格回彻到这里 等待价格回撤到这里 当价格进入订单快后 切换到一小时图 找入场位置 可以看到 价格先是下迫短期的低点 清洗了流动性 逼引了空头入场 然后迅速反包上迫 形成反转信号 我们可以在回彩结构位的时候入场做多 价格随后出现了强势的上行 并形成了新的FVG作为动能确认 价格一路创出新高 这个模型不仅适用于加密货币市场",
+        "asset_class": "crypto",
+        "assets": [],
+        "timeframe": "1h",
+        "direction": "long",
+        "regime": "区间",
+        "entry_rule": "并等待价格回彻到这里 等待价格回撤到这里 当价格进入订单快后 切换到一小时图 找入场位置 可以看到 价格先是下迫短期的低点 清洗了流动性 逼引了空头入场 然后迅速反包上迫 形成反转信号 我们可以在回彩结构位的时候入场做多",
+        "exit_rule": "破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认",
+        "stop_rule": "完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置 是不是提前锁定盈利 要取决于你对模型的信心",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "support"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          434,
+          1986
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "stop"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "1h",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "直接就打到了前低的支撑位 再看一个多单的例子 在周限级别 这场形成了标准的看涨结构 走势出现了更高的高点"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认"
           }
         },
         "testability": "testable",
@@ -29735,6 +31042,129 @@
       }
     },
     {
+      "cluster_id": "cl_88ab98c5d798",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "5a7e58b154fe3275",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "5a7e58b154fe3275"
+      ],
+      "idea_key": "idea_4ed33aa799c7",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "5a7e58b154fe3275",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=yQplEJEKBJk"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": "1h",
+      "direction": "both",
+      "rule_text": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+      "completeness": 25,
+      "quote_length": 267,
+      "representative": {
+        "claim_id": "5a7e58b154fe3275",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "yQplEJEKBJk",
+        "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+        "published_at": null,
+        "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+        "language": "zh-Hans",
+        "quoted_text": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置 输牛点指标适用于股票、外汇、加密货币市场 并且适用于任何周期 我们只需要根据这些汇值的位置分析价格行为 在这些位置附近发现可能的逆转或突破信号 找到确定性强的交易机会就可以 好了",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "1h",
+        "direction": "both",
+        "regime": "趋势",
+        "entry_rule": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点",
+        "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+        "stop_rule": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          791,
+          2115
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "1h",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "price",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多"
+            },
+            {
+              "block": "price_action",
+              "indicator": "low",
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "low",
+            "operator": "below",
+            "period": null,
+            "value": 1.0,
+            "unit": "points",
+            "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_115c1f49087f",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -33209,6 +34639,233 @@
       }
     },
     {
+      "cluster_id": "cl_43f363b2ee1f",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "c0509fc6cd0da26a",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "c0509fc6cd0da26a"
+      ],
+      "idea_key": "idea_58e3350633b0",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "c0509fc6cd0da26a",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=yQplEJEKBJk"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": "15m",
+      "direction": "long",
+      "rule_text": "只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+      "completeness": 18,
+      "quote_length": 261,
+      "representative": {
+        "claim_id": "c0509fc6cd0da26a",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "yQplEJEKBJk",
+        "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+        "published_at": null,
+        "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+        "language": "zh-Hans",
+        "quoted_text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 因为溢价过高 这才是正常的交易市场的运行方式 与散户的高买低卖有着本质区别 我们就可以在上升趋势中 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念 包括市场结构 流动性以及价格的运动行为 这绝对是你最应该拥有的指标 唯一的不足是聪明钱概念指标 还少一个输走点功能 我认为它不应该被忽略 我们打开指标搜索栏 输入PivotPoints Standard",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "15m",
+        "direction": "both",
+        "regime": "趋势",
+        "entry_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+        "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+        "stop_rule": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1291,
+          2115
+        ],
+        "context_fill_parts": [
+          "stop",
+          "asset",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "15m",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "low",
+            "operator": "below",
+            "period": null,
+            "value": 1.0,
+            "unit": "points",
+            "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_a7304e483c63",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "f7716fb15b372458",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "f7716fb15b372458"
+      ],
+      "idea_key": "idea_58e3350633b0",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "f7716fb15b372458",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=yQplEJEKBJk"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": "1h",
+      "direction": "long",
+      "rule_text": "只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+      "completeness": 18,
+      "quote_length": 255,
+      "representative": {
+        "claim_id": "f7716fb15b372458",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "yQplEJEKBJk",
+        "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+        "published_at": null,
+        "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+        "language": "zh-Hans",
+        "quoted_text": "这些位置作为支撑阻力的参考非常有用 如果你是日内交易者 便宜天的最高价和最低价 就能提供很好的机会 如果你是做1小时 4小时级别的中短线交易者 也可以选择前1周或前1个月的高点和低点作为参考 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 因为溢价过高 这才是正常的交易市场的运行方式 与散户的高买低卖有着本质区别 我们就可以在上升趋势中 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "1h",
+        "direction": "both",
+        "regime": "趋势",
+        "entry_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+        "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+        "stop_rule": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "support",
+          "resistance",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1195,
+          2115
+        ],
+        "context_fill_parts": [
+          "stop",
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "1h",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "low",
+            "operator": "below",
+            "period": null,
+            "value": 1.0,
+            "unit": "points",
+            "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_e226052952f1",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -34664,6 +36321,127 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_4ccab7ab5bb3",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "7d208ee86eaf7209",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "7d208ee86eaf7209"
+      ],
+      "idea_key": "idea_722f1b0c3cc0",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "7d208ee86eaf7209",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=3Xfb-U-E5iQ"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "1h",
+      "direction": null,
+      "rule_text": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+      "completeness": 17,
+      "quote_length": 257,
+      "representative": {
+        "claim_id": "7d208ee86eaf7209",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "3Xfb-U-E5iQ",
+        "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+        "published_at": null,
+        "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+        "language": "zh-Hans",
+        "quoted_text": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 在ICT体系中 结构破坏是趋势恢复的新号 在上升趋势中 价格突破前一个波段高点 并收盘在上方 下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "1h",
+        "direction": null,
+        "regime": "趋势",
+        "entry_rule": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏",
+        "exit_rule": "0.618和0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 先标出波段的高点与低点 利用这两个毛点画出一价区 我们就在这个区域找卖出机会 接着在一价区内",
+        "stop_rule": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用",
+        "target_rule": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+        "risk_rule": null,
+        "filters": [
+          "breakout",
+          "pullback",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1624
+        ],
+        "context_fill_parts": [
+          "target",
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "1h",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些"
+            },
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "high",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -36150,6 +37928,116 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_9b58eba68467",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "a084c44b08e59851",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "a084c44b08e59851"
+      ],
+      "idea_key": "idea_80cdda45b7a8",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "a084c44b08e59851",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=3Xfb-U-E5iQ"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "找到其中的看涨订单块 最后价格在小周期内 清扫了短期的低点流动性 然后大资金买单介入 导致价格反包 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认",
+      "completeness": 14,
+      "quote_length": 237,
+      "representative": {
+        "claim_id": "a084c44b08e59851",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "3Xfb-U-E5iQ",
+        "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+        "published_at": null,
+        "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+        "language": "zh-Hans",
+        "quoted_text": "找到其中的看涨订单块 最后价格在小周期内 清扫了短期的低点流动性 然后大资金买单介入 导致价格反包 破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认 到达了指引目标 特略不难 执行力越高 标意就越稳 不管是外汇市场 还是加密货币 人性都是一样的 流动性在哪 钱就在哪 便诱导大多数人进场 再反方向收割 交易就是一场狩猎 好了 娱乐节目没有任何投资建议 检查一下 是否点击了订阅按钮 以免错过更加有利可图的交易策略 祝你早安晚安 拜拜",
+        "asset_class": "crypto",
+        "assets": [],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": "趋势",
+        "entry_rule": "流动性在哪 钱就在哪 便诱导大多数人进场 再反方向收割 交易就是一场狩猎 好了 娱乐节目没有任何投资建议",
+        "exit_rule": "到达了指引目标 特略不难 执行力越高 标意就越稳 不管是外汇市场 还是加密货币 人性都是一样的",
+        "stop_rule": "完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置 是不是提前锁定盈利 要取决于你对模型的信心",
+        "target_rule": "到达了指引目标 特略不难 执行力越高 标意就越稳 不管是外汇市场 还是加密货币 人性都是一样的",
+        "risk_rule": null,
+        "filters": [
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          749,
+          1986
+        ],
+        "context_fill_parts": [
+          "stop",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "找到其中的看涨订单块 最后价格在小周期内 清扫了短期的低点流动性 然后大资金买单介入 导致价格反包"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",

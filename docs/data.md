@@ -1,5 +1,19 @@
 # Data notes
 
+## Written-archive mining pass (2026-12-29)
+
+The five `web-*` written channels were compared against their site indexes and stored in `data/blog/`. Discovery and fetching used the existing polite fetcher (`youtube-credibility-blog/1.0 (+repo)` User-Agent, robots.txt checks, 1 s per host, cache in `data/blog/_cache`). For Substack channels the public `/api/v1/archive?sort=new&limit=25` listing (cursor pagination) was cross-checked with `sitemap.xml` and the RSS feed; the `audience` field identified free (`everyone`) versus paid (`only_paid`, `only_subscribers`, `founding`) posts. The blog runner now uses that listing for Substack hosts, marks paid posts, skips them before fetching and records them in the existing `skipped_paid` manifest counter; RSS/sitemap fallback remains. No paid post text was fetched or stored. The Quantified Strategies main site returns HTTP 403 to cloud fetchers (known); its Substack archive was reachable. No other cloud-IP block was seen.
+
+| Channel | Total posts found | Free posts | Paid/members-only skipped | Stored before | Added | Stored after | Route |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Quantified Strategies | 694 | 133 | 561 | 78 | 55 | 133 | Substack archive API + sitemap cross-check |
+| PyQuant News | 407 post URLs | 407 | 0 known | 407 + 1 GitHub README = 408 | 0 | 408 | sitemap (173 newsletter + 234 free-python-resources; GitHub README separately) |
+| Algomatic Trading Database | 87 | 64 | 23 | 64 | 0 | 64 | Substack archive API + sitemap cross-check |
+| The Algorithmic Advantage | 90 | 90 | 0 | 80 | 10 | 90 | Substack archive API + sitemap cross-check |
+| HangukQuant Research | 312 | 153 | 159 | 153 | 0 | 153 | Substack archive API + sitemap cross-check |
+
+Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Advantage), 743 paid/members-only skipped, 0 fetch errors. Stored five-channel total rose from 783 to 848; `data/blog/parquet/blog.parquet` has 890 rows including the other blog channels. New tests cover the Substack archive paid-skip path (`tests/blog/test_blog.py`). PyQuant News listing `/the-pyquant-newsletter` returns 404 and `/free-python-resources` is a partial listing (29 links); the sitemap count matched all stored URLs. Claims and clusters from these posts are documented in `docs/claims.md`; the new Keltner block/spec is in `docs/backtest-status.md`.
+
 ## Datasets (2026-12-29)
 
 All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 549 files, 185.8 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.

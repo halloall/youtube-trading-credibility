@@ -1,7 +1,7 @@
 # Backtest summary
 
-Generated: 2026-12-29T19:29:14+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 138; done: 68; no signal: 5; blocked: 65; not run: 0.
+Generated: 2026-12-29T20:01:00+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 139; done: 69; no signal: 5; blocked: 65; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -27,6 +27,7 @@ Total specs: 138; done: 68; no signal: 5; blocked: 65; not run: 0.
 | 242f92a1d357b3f2 | 投机实验室 | TSLA | 1d | mixed | quoted | 94 | 44 | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done | literal |
 | 447493867ff60685 | 投机实验室 | TSLA | 1d | mixed | quoted | 94 | 44 | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done | literal |
 | 0ab8021fcb04eb4d | 罗尼交易指南 | CL | 1d | mixed | quoted | 2038 | 95 | 1199 | 30.19% | 0.32 | -98.64% | 98.68% | 73.5% | -97.93% | -36.16% | done | literal |
+| 740e62e5d7ea3d59 | Quantified Strategies | SPY | 1d | mixed | inferred | 174 | 24 | 149 | 30.20% | 0.95 | -3.50% | 20.09% | 72.5% | -18.34% | 18.17% | done | default |
 | 1b3648078f29bd3e | Quantified Strategies | SPY | 1d | mixed | quoted | 34 | 1 | 33 | 33.33% | 1.57 | 8.45% | 6.87% | 67.0% | 9.47% | -0.93% | done | literal |
 | a5db66a995619ea6 | 投机实验室 | BTC-USD | 4h | mixed | quoted | 274 | 0 | 271 | 45.39% | 0.85 | -13.50% | 20.88% | 66.5% | -15.11% | 1.90% | done | literal |
 | f4e64b9a6d77dce8 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 53 | 0 | 51 | 35.29% | 1.03 | 0.98% | 12.76% | 65.0% | -2.87% | 3.97% | done | literal |

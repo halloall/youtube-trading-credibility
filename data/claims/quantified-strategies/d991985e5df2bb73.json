@@ -1,0 +1,84 @@
+{
+  "claim_id": "d991985e5df2bb73",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d831f03fb284338",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-crossover-trading",
+  "published_at": "2026-04-04T14:01:44Z",
+  "title": "Moving Average Crossover Trading Strategy",
+  "language": "en",
+  "quoted_text": "Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market. Below you see the Golden Cross’ performance from 1960 until today (excluding dividends): The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "bear market",
+  "entry_rule": "The annual return is 6.9% compared to 7.4% for buy and hold.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "However, you are invested at only 70%, so the risk-adjusted return is 9.88%.",
+  "filters": [
+    "sma",
+    "golden_cross",
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.9,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.9%",
+      "7.4%",
+      "70%",
+      "9.88%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market."
+      },
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_below",
+        "period": 50.0,
+        "value": null,
+        "text": "Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market."
+      },
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Below you see the Golden Cross’ performance from 1960 until today (excluding dividends):"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

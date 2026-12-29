@@ -4,7 +4,7 @@ Source claim: PyQuant News (`1f8dcaf0f4b7d1c0`), video/source: https://www.pyqua
 Claim quote (truncated): "Case Study: Backtesting a Mean Reversion Strategy To illustrate the process of backtesting, let’s consider a simple mean reversion strategy. The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average. Step-by-Step Backtesting Process"
 
 Spec: [specs/1f8dcaf0f4b7d1c0.yaml](../../specs/1f8dcaf0f4b7d1c0.yaml). Machine-readable results: [data/backtest/1f8dcaf0f4b7d1c0.json](../../data/backtest/1f8dcaf0f4b7d1c0.json).
-Generated: 2026-12-29T19:27:49+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-29T19:59:17+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

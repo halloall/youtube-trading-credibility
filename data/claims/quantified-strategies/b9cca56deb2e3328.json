@@ -1,0 +1,67 @@
+{
+  "claim_id": "b9cca56deb2e3328",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a669599f09ff1f4f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2",
+  "published_at": "2026-03-20T10:26:16Z",
+  "title": "The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas",
+  "language": "en",
+  "quoted_text": "Win Rate: A low 51.4%. Average Loss: The average loss on these days is -0.77%, while the average win is only 0.60%. Even when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single expiration day remain negative. Trading Strategy Ideas: The May 2022 Monthly Edge",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Even when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single expiration day remain negative.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Win Rate: A low 51.4%. Average Loss: The average loss on these days is -0.77%, while the average win is only 0.60%.",
+  "claimed_numbers": {
+    "win_rate_pct": 51.4,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "51.4%",
+      "0.77%",
+      "0.60%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "Even when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single expiration day remain negative."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

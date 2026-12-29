@@ -1,0 +1,55 @@
+{
+  "claim_id": "109852462eec43bc",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2a1a8f2bf8b9f247",
+  "source_url": "https://quantifiedstrategies.substack.com/p/russell-2000-death-cross-trading-38d",
+  "published_at": "2024-08-27T09:56:13Z",
+  "title": "Russell 2000 Death Cross Trading Strategy: Backtesting and Returns Analysis",
+  "language": "en",
+  "quoted_text": "A Russell 2000 Death Cross occurs when the 50-day moving average of the Russell 2000 index crosses below its 200-day moving average. This is often seen as a bearish signal, but a new study by Rob Hanna on his blog QuantifiableEdges suggests otherwise. Let’s look at the Russell 2000 death cross trading strategy.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "3434f75e76f8ba60",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "63855b8c9ba612d9",
+  "source_url": "https://quantifiedstrategies.substack.com/p/8-night-strategies-trading-overnight",
+  "published_at": "2024-08-07T11:44:01Z",
+  "title": "8 Night Strategies Trading (Overnight Trading Strategies)",
+  "language": "en",
+  "quoted_text": "At the end of the post, we update the results of an overnight trading strategy we published in 2014. Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day. Since 1993, this strategy has made 643 trades with an average gain of 0.13% per trade and a win rate of 65%.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day.",
+  "exit_rule": "Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Since 1993, this strategy has made 643 trades with an average gain of 0.13% per trade and a win rate of 65%.",
+  "claimed_numbers": {
+    "win_rate_pct": 65.0,
+    "return_pct": 0.13,
+    "multiple": null,
+    "trade_count": 643,
+    "period": null,
+    "raw": [
+      "win rate of 65%",
+      "0.13%",
+      "65%",
+      "643 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1355
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

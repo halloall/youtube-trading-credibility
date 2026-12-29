@@ -1,0 +1,61 @@
+{
+  "claim_id": "d80724427ae8b260",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5ebaada0e9796209",
+  "source_url": "https://quantifiedstrategies.substack.com/p/williams-r-trading-strategy-williams-203",
+  "published_at": "2024-08-21T10:46:14Z",
+  "title": "Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)",
+  "language": "en",
+  "quoted_text": "We backtest the Williams %R trading strategy on the S&P 500 (SPY) and we make the following trading rules: Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30. By using optimization we get, perhaps as expected, the best results on short lookback periods.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30.",
+  "exit_rule": "Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -4,6 +4,12 @@ This file explains how the shortlist backtests are produced and what they do
 **not** prove. Read it before you use any number from `data/backtest/summary.json`
 or `docs/strategies/<claim_id>.md`.
 
+## Free written-archive pass additions (2026-12-29)
+
+- `keltner_breakout`: EMA(period) +/- atr_mult * ATR(period), with explicit `period`, `atr_mult`, `relation` (`above_upper`/`below_lower`) and `atr_method` (default simple average `KELTNER_ATR_METHOD = "sma"`, matching the repo ATR convention when the post does not name Wilder vs simple). The claim `740e62e5d7ea3d59` states six days and a 1.3 ATR; no threshold was invented.
+- `typical_price_exit`: close above (or below) the typical price `(high + low + close) / 3`, stated as the Keltner post's sell rule (`Sell when the close is above the typical price. Exit at the close.`). The post gives no explicit stop; the documented blog default signal-bar-extreme stop is used for fixed-risk sizing and declared in the spec defaults.
+- Direction for `740e62e5d7ea3d59` is inferred long from the entry/exit prose (buy weakness below the lower band, sell reversion above typical price), declared `direction_source: inferred`; the extracted claim's short direction was a keyword artifact. No paid post content was fetched, and no matching rule was loosened.
+
 ## How many claims were tested (multiple testing)
 
 - `docs/claims-shortlist.md` lists **15 claims**.

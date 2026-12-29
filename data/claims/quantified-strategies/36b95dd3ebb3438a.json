@@ -1,0 +1,61 @@
+{
+  "claim_id": "36b95dd3ebb3438a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "cc25088fe042a9c6",
+  "source_url": "https://quantifiedstrategies.substack.com/p/buying-or-selling-stocks-in-a-volatile",
+  "published_at": "2024-02-29T18:22:10Z",
+  "title": "Buying or Selling Stocks in a Volatile Market: Backtest Analysis with Historical Data",
+  "language": "en",
+  "quoted_text": "Let’s find out: Short-term traders should continue doing business as usual. If you’re a long-term investor and have many years left until you are going to withdraw money from your account, you should buy when volatility picks up — not sell. Let’s look at how the strategy has performed overall (shown in the image below) since the year 2000 (we backtest QQQ — the ETF for Nasdaq 100).",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If you’re a long-term investor and have many years left until you are going to withdraw money from your account, you should buy when volatility picks up — not sell.",
+  "exit_rule": "If you’re a long-term investor and have many years left until you are going to withdraw money from your account, you should buy when volatility picks up — not sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Let’s look at how the strategy has performed overall (shown in the image below) since the year 2000 (we backtest QQQ — the ETF for Nasdaq 100)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

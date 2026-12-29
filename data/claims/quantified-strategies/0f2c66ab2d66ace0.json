@@ -1,0 +1,66 @@
+{
+  "claim_id": "0f2c66ab2d66ace0",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2e071d85509d4df5",
+  "source_url": "https://quantifiedstrategies.substack.com/p/is-short-interest-a-bearish-or-bullish",
+  "published_at": "2026-03-04T14:01:31Z",
+  "title": "Is Short Interest A Bearish Or Bullish Signal?",
+  "language": "en",
+  "quoted_text": "But the figure itself does not explain why traders are pessimistic. High Short Interest and Future Returns (Backtest) A common belief is that high short interest is a contrarian buy signal. The research, however, largely points in the opposite direction. A frequently cited study, The Predictiveness of Short Interest by Nasdaq (Brian Bruce), analyzed Russell 3000 stocks over roughly two decades.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A common belief is that high short interest is a contrarian buy signal.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2375
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A frequently cited study, The Predictiveness of Short Interest by Nasdaq (Brian Bruce), analyzed Russell 3000 stocks over roughly two decades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

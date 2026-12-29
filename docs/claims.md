@@ -4,6 +4,12 @@ This step turns collected text (YouTube transcripts and written blog/Telegram po
 
 The rule extractor runs first. A language-model pass is a later, optional step (see the last section); it is not implemented and is not required for the current pipeline.
 
+## Free-archive mining pass (2026-12-29)
+
+The five `web-*` written channels were re-mined from their free archives with the polite fetcher and the committed prose patterns unchanged. Discovery checked Substack archive API pagination against sitemap XML and RSS for Quantified Strategies (694 total / 133 free), Algomatic Trading Database (87 / 64), The Algorithmic Advantage (90 / 90) and HangukQuant Research (312 / 153), and PyQuant News's sitemap (439 locations, 407 post-like URLs: 173 newsletter + 234 free-python-resources). 65 missing free posts were fetched (55 Quantified Strategies, 10 The Algorithmic Advantage); 743 paid/members-only posts were skipped and counted in the blog manifest (`skipped_paid`); 0 fetch errors. No matching rule was loosened.
+
+`python3 scripts/claims/extract.py --source blog --channel quantified-strategies,algomatic-trading-database,algorithmic-advantage,hangukquant-research,pyquant-news --export-parquet` processed the 65 new posts (40 with claims) and created **111 claims** (101 Quantified Strategies, 10 The Algorithmic Advantage), with 23 duplicates: 2 testable, 42 partly_testable, 67 not_testable. `python3 scripts/claims/build_clusters.py --idea-window-days 14` then produced 669 testable claims and 319 clusters (was 642 / 303; the rebuild also clustered 16 older testable claims in non-credible channels). The only new complete untested cluster from the five written channels is Quantified Strategies Keltner Channel `cl_018ace2d1abf` (claim `740e62e5d7ea3d59`), now a ready spec after adding the Keltner entry and typical-price exit blocks. The remaining new partly_testable claims keep their exact missing-field reasons (for example Williams %R `5ebaada0e9796209` missing entry condition; OPEX Seasonality `62a4ba431ffe30ee` missing timeframe; The Algorithmic Advantage `f195420fda59d8e3` missing asset, entry condition, exit or stop).
+
 ## Claim schema
 
 Every claim record validates against `schemas/claim.schema.json` (JSON Schema Draft 2020-12). All fields are present; unknown values are `null` or an empty list.

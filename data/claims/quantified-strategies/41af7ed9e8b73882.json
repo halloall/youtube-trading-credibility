@@ -1,0 +1,66 @@
+{
+  "claim_id": "41af7ed9e8b73882",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a669599f09ff1f4f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2",
+  "published_at": "2026-03-20T10:26:16Z",
+  "title": "The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas",
+  "language": "en",
+  "quoted_text": "Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration, often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day. Backtesting this strategy has revealed several key insights:",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.",
+  "exit_rule": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    58,
+    2418
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration, often called OPEX week."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -412,6 +412,20 @@ def _bollinger(close: np.ndarray, period: int, mult: float) -> tuple[np.ndarray,
     return mid, mid + mult * sd, mid - mult * sd
 
 
+def _keltner(
+    high: np.ndarray,
+    low: np.ndarray,
+    close: np.ndarray,
+    period: int,
+    atr_mult: float,
+    atr_method: str = dflt.KELTNER_ATR_METHOD,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Keltner bands: EMA(period) +/- atr_mult * ATR(period)."""
+    mid = ind.ema(close, period)
+    atr_vals = ind.atr(high, low, close, period, method=atr_method)
+    return mid, mid + atr_mult * atr_vals, mid - atr_mult * atr_vals
+
+
 def _zscore(close: np.ndarray, period: int) -> np.ndarray:
     s = pd.Series(close, dtype=np.float64)
     mid = s.rolling(period, min_periods=period).mean().to_numpy(dtype=np.float64)
@@ -1325,6 +1339,22 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         if relation == "above_upper":
             return finite & (c > upper)
         return finite & (c < lower)
+    if kind == "keltner_breakout":
+        _, upper, lower = _keltner(
+            ctx["high"],
+            ctx["low"],
+            c,
+            int(block["period"]),
+            float(block["atr_mult"]),
+            str(block.get("atr_method", dflt.KELTNER_ATR_METHOD)),
+        )
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above_upper" if side == "long" else "below_lower"
+        finite = np.isfinite(upper) & np.isfinite(lower) & np.isfinite(c)
+        if relation == "above_upper":
+            return finite & (c > upper)
+        return finite & (c < lower)
     if kind == "zscore":
         z = _zscore(c, int(block.get("period", 20)))
         return _compare(z, str(block["op"]), float(block["value"]))
@@ -1487,6 +1517,12 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
         if relation == "below_lower":
             return finite & (c < lower)
         return finite & (c > upper)
+    if kind == "typical_price_exit":
+        typical = (ctx["high"] + ctx["low"] + c) / 3.0
+        finite = np.isfinite(typical) & np.isfinite(c)
+        if str(block.get("relation", "above")) == "below":
+            return finite & (c < typical)
+        return finite & (c > typical)
     if kind == "zscore_exit":
         z = _zscore(c, int(block.get("period", 20)))
         return _compare(z, str(block["op"]), float(block["value"]))
@@ -1612,6 +1648,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "prev_high_exit",
             "williams_r_exit",
             "bollinger_exit",
+            "typical_price_exit",
             "zscore_exit",
             "session_end_exit",
             "pair_flip_exit",

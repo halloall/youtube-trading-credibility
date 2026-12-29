@@ -1,0 +1,53 @@
+claim_id: 740e62e5d7ea3d59
+channel: Quantified Strategies
+title: Keltner Channel Strategy
+source_url: https://quantifiedstrategies.substack.com/p/keltner-channel-strategy
+source_type: blog
+published_at: '2025-07-15T10:32:11Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  keltner_atr_method: sma
+  default_stop: signal_bar_extreme
+direction_source: inferred
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: keltner_breakout
+  period: 6
+  atr_mult: 1.3
+  atr_method: sma
+  relation: below_lower
+  basis: 'Trading rules: the close closes below the lower Keltner band and the position is entered at the close. The post states a 6-day period and a 1.3 ATR setting for the reported backtest.'
+exit:
+- block: typical_price_exit
+  relation: above
+  basis: 'Sell when the close is above the typical price ((high + low + close) / 3); exit at the close.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: signal-bar extreme stop used for fixed-risk sizing because the post states no explicit stop.'
+target:
+  block: none
+  basis: Exit is set by the stated close above typical price; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote states 'The close closes below the lower band. Enter at the close.' and 'Sell when the close is above the "typical price". Exit at the close.'
+- Post states the reported backtest uses six days and a 1.3 ATR; Keltner bands are EMA(period) +/- atr_mult * ATR(period), matching the standard Keltner formula. The post does not name the ATR method; simple average true range is the documented repo convention.
+- 'Direction inferred long: the rule buys weakness below the lower band and sells the reversion above typical price; the extracted claim direction short is a keyword artifact.'
+- 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2025-07-15.'

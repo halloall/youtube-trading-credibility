@@ -51,6 +51,65 @@ def _sort_items(items: list[dict]) -> list[dict]:
     return [item for _, item in indexed]
 
 
+def _substack_archive_items(fetcher, base_url: str) -> list[dict] | None:
+    """All public Substack archive posts via the public archive API.
+
+    Uses audience metadata to mark paid/members-only posts so they can be
+    skipped and counted as skipped_paid without fetching their pages. Returns
+    None when the API is unavailable/not allowed so existing RSS tests and
+    fallbacks keep working. Only called when the host is a substack.com site.
+    """
+    allowed = getattr(fetcher, "allowed", None)
+    if not callable(allowed):
+        return None
+    parts = urllib.parse.urlsplit(base_url)
+    host = (parts.hostname or "").lower()
+    if not host.endswith(".substack.com"):
+        return None
+    api_base = f"{parts.scheme or 'https'}://{host}/api/v1/archive?sort=new&limit=25"
+    if not allowed(api_base):
+        return None
+    items: list[dict] = []
+    seen_urls: set[str] = set()
+    cursor: str | None = None
+    seen_cursors: set[str] = set()
+    for _page in range(200):
+        url = api_base + (f"&cursor={urllib.parse.quote(cursor, safe='')}" if cursor else "")
+        try:
+            payload = fetcher.fetch(url)
+        except FetchError:
+            return None if not items else items
+        try:
+            data = json.loads(payload)
+        except ValueError:
+            return None if not items else items
+        posts = data.get("posts") if isinstance(data, dict) else data
+        if not isinstance(posts, list):
+            return None if not items else items
+        for post in posts:
+            if not isinstance(post, dict):
+                continue
+            link = str(post.get("canonical_url") or "").split("?", 1)[0].strip()
+            if not link or link.rstrip("/") in seen_urls:
+                continue
+            seen_urls.add(link.rstrip("/"))
+            audience = str(post.get("audience") or "everyone").strip().lower()
+            items.append(
+                {
+                    "title": str(post.get("title") or ""),
+                    "url": link,
+                    "published_at": post.get("post_date"),
+                    "paid": audience != "everyone",
+                }
+            )
+        next_cursor = data.get("nextCursor") if isinstance(data, dict) else None
+        if not next_cursor or not posts or str(next_cursor) in seen_cursors:
+            break
+        seen_cursors.add(str(next_cursor))
+        cursor = str(next_cursor)
+    return items or None
+
+
 def _substack_sitemap_items(fetcher, base_url: str) -> list[dict]:
     """Older Substack posts from the public /sitemap.xml, if robots allows it."""
     allowed = getattr(fetcher, "allowed", None)
@@ -68,6 +127,10 @@ def _substack_sitemap_items(fetcher, base_url: str) -> list[dict]:
 
 
 def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> tuple[list[dict], list[str]]:
+    if source.type == "rss":
+        archive_items = _substack_archive_items(fetcher, source.base_url)
+        if archive_items:
+            return archive_items, ["substack_archive"]
     try:
         listing_html = fetcher.fetch(source.base_url)
     except FetchError:
@@ -171,6 +234,12 @@ def fetch_source(
         item_id = item.get("item_id") or item_id_for_url(url)
         if item_id in known_ids:
             stats["existing"] += 1
+            processed += 1
+            continue
+        if item.get("paid"):
+            # Archive metadata marks members-only posts; skip before fetching
+            # and record them with the existing skipped_paid counter.
+            stats["skipped_paid"] += 1
             processed += 1
             continue
         try:

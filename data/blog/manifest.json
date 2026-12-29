@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-29T15:36:31Z",
+  "updated_at": "2026-12-29T19:48:13Z",
   "totals": {
-    "stored": 1,
-    "existing": 45,
+    "stored": 66,
+    "existing": 807,
     "errors": 0,
-    "skipped_paid": 0,
-    "sources_fetched": 6,
-    "sources_skipped": 21
+    "skipped_paid": 743,
+    "sources_fetched": 10,
+    "sources_skipped": 17
   },
   "channels": {
     "xtrader-maojie": {
@@ -207,7 +207,13 @@
         {
           "type": "rss",
           "base_url": "https://quantifiedstrategies.substack.com/feed",
-          "skipped": "fetch failed: robots.txt disallows https://quantifiedstrategies.substack.com/feed"
+          "listing_sources": [
+            "substack_archive"
+          ],
+          "stored": 55,
+          "existing": 78,
+          "errors": 0,
+          "skipped_paid": 561
         },
         {
           "type": "html_index",
@@ -228,7 +234,7 @@
             "sitemap"
           ],
           "stored": 0,
-          "existing": 10,
+          "existing": 173,
           "errors": 0,
           "skipped_paid": 0
         },
@@ -250,7 +256,7 @@
             "sitemap"
           ],
           "stored": 0,
-          "existing": 10,
+          "existing": 234,
           "errors": 0,
           "skipped_paid": 0
         }
@@ -264,7 +270,13 @@
         {
           "type": "rss",
           "base_url": "https://algomatictrading.substack.com/feed",
-          "skipped": "fetch failed: robots.txt disallows https://algomatictrading.substack.com/feed"
+          "listing_sources": [
+            "substack_archive"
+          ],
+          "stored": 0,
+          "existing": 64,
+          "errors": 0,
+          "skipped_paid": 23
         }
       ]
     },
@@ -276,7 +288,13 @@
         {
           "type": "rss",
           "base_url": "https://algoadvantage.substack.com/feed",
-          "skipped": "fetch failed: robots.txt disallows https://algoadvantage.substack.com/feed"
+          "listing_sources": [
+            "substack_archive"
+          ],
+          "stored": 10,
+          "existing": 80,
+          "errors": 0,
+          "skipped_paid": 0
         }
       ]
     },
@@ -288,7 +306,13 @@
         {
           "type": "rss",
           "base_url": "https://hangukquant.substack.com/feed",
-          "skipped": "fetch failed: robots.txt disallows https://hangukquant.substack.com/feed"
+          "listing_sources": [
+            "substack_archive"
+          ],
+          "stored": 0,
+          "existing": 153,
+          "errors": 0,
+          "skipped_paid": 159
         }
       ]
     }
@@ -458,57 +482,17 @@
       "channel_id": "web-quantifiedstrategies",
       "channel_name": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
-      "type": "rss",
-      "base_url": "https://quantifiedstrategies.substack.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "fetch failed: robots.txt disallows https://quantifiedstrategies.substack.com/feed"
-    },
-    {
-      "channel_id": "web-quantifiedstrategies",
-      "channel_name": "Quantified Strategies",
-      "channel_slug": "quantified-strategies",
       "type": "html_index",
       "base_url": "https://www.quantifiedstrategies.com/",
       "free": "free",
       "match": "different_content",
       "reason": "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
-    },
-    {
-      "channel_id": "web-algomatictrading",
-      "channel_name": "Algomatic Trading Database",
-      "channel_slug": "algomatic-trading-database",
-      "type": "rss",
-      "base_url": "https://algomatictrading.substack.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "fetch failed: robots.txt disallows https://algomatictrading.substack.com/feed"
-    },
-    {
-      "channel_id": "web-algoadvantage",
-      "channel_name": "The Algorithmic Advantage",
-      "channel_slug": "algorithmic-advantage",
-      "type": "rss",
-      "base_url": "https://algoadvantage.substack.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "fetch failed: robots.txt disallows https://algoadvantage.substack.com/feed"
-    },
-    {
-      "channel_id": "web-hangukquant",
-      "channel_name": "HangukQuant Research",
-      "channel_slug": "hangukquant-research",
-      "type": "rss",
-      "base_url": "https://hangukquant.substack.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "fetch failed: robots.txt disallows https://hangukquant.substack.com/feed"
     }
   ],
   "last_run": {
-    "at": "2026-12-29T15:36:31Z",
-    "channel": "all",
-    "max_items": 10,
+    "at": "2026-12-29T19:48:13Z",
+    "channel": "quantified-strategies,algomatic-trading-database,algorithmic-advantage,hangukquant-research,pyquant-news",
+    "max_items": 10000,
     "include_candidates": false
   }
 }

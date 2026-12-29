@@ -1,0 +1,59 @@
+{
+  "claim_id": "a465797f47b9a07a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "ca2415a8c95d2733",
+  "source_url": "https://quantifiedstrategies.substack.com/p/is-the-death-cross-the-kiss-of-death",
+  "published_at": "2026-04-20T08:01:57Z",
+  "title": "Is The Death Cross The Kiss of Death?",
+  "language": "en",
+  "quoted_text": "Backtesting works and is a very valuable tool. There have only been 33 Death Crosses in the S&P 500 since 1960. The average gain per trade is a low 2.1%, meaning almost all the gains have happened when the opposite of a Death Cross happened - the Golden Cross. Max drawdown was 67%, bigger than buy-and-hold’s 55%. Clearly, the equity curve is very erratic.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Max drawdown was 67%, bigger than buy-and-hold’s 55%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The average gain per trade is a low 2.1%, meaning almost all the gains have happened when the opposite of a Death Cross happened - the Golden Cross.",
+  "filters": [
+    "golden_cross",
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Backtesting works and is a very valuable tool. The average gain per trade is a low 2.1%, meaning almost all the gains have happened when the opposite of a Death Cross happened - the Golden Cross.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 67.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2.1%",
+      "67%",
+      "55%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

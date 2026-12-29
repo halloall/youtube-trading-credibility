@@ -1,0 +1,81 @@
+{
+  "claim_id": "a3ebc96ef7c4a7a2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d831f03fb284338",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-crossover-trading",
+  "published_at": "2026-04-04T14:01:44Z",
+  "title": "Moving Average Crossover Trading Strategy",
+  "language": "en",
+  "quoted_text": "The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%. Max drawdown is 33% compared to buy-and-hold’s 55%. The golden cross might underperform in bullish markets, but it keeps you out during a bear market. It is important to note that the Golden Cross is a lagging indicator.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "bear market",
+  "entry_rule": "The annual return is 6.9% compared to 7.4% for buy and hold. Max drawdown is 33% compared to buy-and-hold’s 55%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "However, you are invested at only 70%, so the risk-adjusted return is 9.88%.",
+  "filters": [
+    "golden_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.9,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.9%",
+      "7.4%",
+      "70%",
+      "9.88%",
+      "33%",
+      "55%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    405,
+    1905
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "The golden cross might underperform in bullish markets, but it keeps you out during a bear market."
+      },
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "It is important to note that the Golden Cross is a lagging indicator."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

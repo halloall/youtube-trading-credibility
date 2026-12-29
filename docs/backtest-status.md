@@ -1,6 +1,56 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
-## Specialist-blocks pass (2026-12-29): monthly last-N calendar and two-leg sequential run; HMA/MACD, RSI divergence and Nasdaq stay blocked
+## Free written-archive mining pass (2026-12-29): 65 free posts fetched, 111 new claims, 1 new Keltner spec tested
+
+`data/backtest/summary.json`: **139 specs** = **69 done**, **5 no signal**, **65 blocked**, **0 not run**. Multiple-testing count: **69**. This pass mined the free archives of the five `web-*` written channels, fetched 65 missing free posts, re-ran the committed claim extractor, clustering and 14-day dedup, added the Keltner entry and typical-price exit blocks with tests, and ran all 69 ready specs through `scripts/backtest/run_all.py` (exit 0). No scoring threshold, band, per-channel cap or rule-text matching changed. Blocked totals remain **59 rule**, **3 indicator**, **3 both**, **0 data-only**. No new price series or paid data was added.
+
+### Free archive discovery and fetch
+
+Discovery used the existing polite fetcher (`youtube-credibility-blog/1.0 (+repo)`, robots.txt allowed for all tested endpoints, cache in `data/blog/_cache`). For Substack channels the public archive API (`/api/v1/archive?sort=new&limit=25`, paginated with `cursor`) was checked against `sitemap.xml` and the RSS feed; the archive API `audience` field identified free (`everyone`) versus paid (`only_paid`, `only_subscribers`, `founding`) posts. The blog runner now uses that archive listing for Substack hosts, marks paid posts, skips them before fetching and records them in the existing `skipped_paid` manifest counter; RSS/sitemap fallback remains for non-Substack sites and offline fixtures. PyQuant News was checked with its sitemap (439 locations, 407 post-like URLs: 173 newsletter + 234 free-python-resources) plus the existing GitHub README source. The Quantified Strategies main site returns HTTP 403 to cloud fetchers (unchanged known block); its Substack archive was reachable. No other cloud-IP block was observed and no payment or login was used.
+
+| Channel | Total posts found | Free posts | Paid/members-only skipped | Stored before | Added | Stored after | Route |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Quantified Strategies | 694 | 133 | 561 | 78 | 55 | 133 | Substack archive API + sitemap cross-check |
+| PyQuant News | 407 post URLs | 407 | 0 known | 407 + 1 GitHub README = 408 | 0 | 408 | sitemap (173 newsletter + 234 free-python-resources) |
+| Algomatic Trading Database | 87 | 64 | 23 | 64 | 0 | 64 | Substack archive API + sitemap cross-check |
+| The Algorithmic Advantage | 90 | 90 | 0 | 80 | 10 | 90 | Substack archive API + sitemap cross-check |
+| HangukQuant Research | 312 | 153 | 159 | 153 | 0 | 153 | Substack archive API + sitemap cross-check |
+
+Fetch summary: 65 new free posts stored (55 Quantified Strategies, 10 The Algorithmic Advantage), 743 paid/members-only posts skipped and counted (561 Quantified, 23 Algomatic, 159 HangukQuant), 0 fetch errors. `data/blog/parquet/blog.parquet` now has 890 rows. No paid post content was stored.
+
+### Claims, clusters and new spec
+
+Claim extractor with the committed prose patterns processed the 65 new posts (40 with claims): **111 new claims** (101 Quantified Strategies, 10 The Algorithmic Advantage), 23 duplicates; 2 testable, 42 partly_testable, 67 not_testable. Clustering with the unchanged 14-day dedup gave 669 testable claims and 319 clusters (up from 303; 16 older unclustered testable claims in non-credible channels became clustered on the rebuild). From the five credible written channels the only new complete untested cluster was Quantified Strategies `cl_018ace2d1abf` (representative `740e62e5d7ea3d59`), the Keltner Channel strategy. The credible written-channel queue is now **0 waiting**; 132 clusters covered. The 16 extra clusters are outside these channels (投机实验室 12, 罗尼交易指南 3, Quantified Strategies 1).
+
+New engine blocks (with named constant `KELTNER_ATR_METHOD = "sma"` in `defaults.py`): `keltner_breakout` entry (EMA(period) +/- atr_mult * ATR(period), explicit period/atr_mult/relation/atr_method) and `typical_price_exit` (close above/below `(high+low+close)/3`). Tests: `tests/test_backtest_keltner.py` (3 passed; also `tests/blog/test_blog.py` 20 passed including archive paid-skip test). The new spec `specs/740e62e5d7ea3d59.yaml` uses SPY daily, long, close-of-bar entry when close is below the lower Keltner band with period 6 and 1.3 ATR (the post's reported backtest settings), and exit at close when close is above typical price; the post gives no explicit stop so the documented blog default signal-bar-extreme stop is used (`rule_source: mixed`, `interpretation: default`, direction inferred long; the extracted claim's short direction was a keyword artifact).
+
+| Spec id | Channel | Asset / timeframe | Trades | Win rate | Profit factor | Return | Max DD | Random pctl | IS / OOS | Counted? |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `740e62e5d7ea3d59` | Quantified Strategies | SPY / 1d | 149 | 30.20% | 0.947 | -3.50% | 20.09% | 72.5% | -18.34% / +18.17% | yes (149 >= 20), default stop |
+
+- Quote states: close below lower band -> enter at close; close above typical price -> exit at close; reported backtest uses six days and a 1.3 ATR. Keltner ATR lookback is the stated band period (standard Keltner formula); ATR method simple average is the repo convention because the post does not name Wilder vs simple. Stop default is documented, not an invented threshold.
+- Signals: 174 long, 1 skipped position open, 24 skipped invalid stop; final equity $9,649.69; average hold 1.13 bars; exposure 3.41%. Walk-forward IS 100 trades -18.34% PF 0.61; OOS 49 trades +18.17% PF 1.80.
+
+### Rules that stay blocked / unclustered from the new text
+
+No new spec file remains blocked: the Keltner cluster was the only complete untested cluster from these five channels and is now ready and tested. The other 109 new claims did not form complete executable clusters under the committed extractor; 42 are partly_testable and 67 not_testable. Examples with exact extractor missing fields (not loosened in this pass): Quantified Strategies Williams %R (`5ebaada0e9796209`) missing `entry condition` (the post's entry sentence was not parsed by the committed prose patterns); OPEX Seasonality (`62a4ba431ffe30ee`) missing `timeframe`; Moving Average Crossover (`8d831f03fb284338`) missing `asset, entry condition, exit or stop`; Gold Strategy (`7654086afec9ac7f`) missing `timeframe, entry condition, exit or stop`; The Algorithmic Advantage `f195420fda59d8e3` missing `asset, entry condition, exit or stop`. All previously blocked specs keep their existing exact reasons below.
+
+### Bands, queue and site after the pass
+
+| Channel | Band | Score | Tested claims | Trades | Change |
+| --- | --- | ---: | ---: | ---: | --- |
+| The Algorithmic Advantage | gray | 58.13 | 1 | 196 | unchanged |
+| PyQuant News | black | 31.23 | 7 | 3,528 | unchanged |
+| Algomatic Trading Database | gray | 24.39 | 2 | 807 | unchanged |
+| Quantified Strategies | black | 19.15 | 24 | 7,049 | was 18.91, 23 tested, 6,900; new Keltner spec counted |
+| The Rumers | black | 14.53 | 3 | 870 | unchanged |
+| 罗尼交易指南 | black | 6.95 | 3 | 2,353 | unchanged |
+| 投机实验室 | black | 2.21 | 20 | 25,739 | unchanged |
+| HangukQuant Research | gray | — | 0 | 0 | unchanged |
+
+Thresholds unchanged. Forward bands rebuilt and unchanged. Site rebuilt: **103 pages**, 25 published channels, **60 tested claims**, **40,542 trades**, 69 tested-rule rows, 76 rule cards. Queue: **319 clusters** = 314 eligible, 132 covered, 3 black-band repeats held back, 5 incomplete, 179 waiting (176 投机实验室 + 3 罗尼交易指南); credible written-channel waiting = **0**. Previously waiting was 164 all 投机实验室; the 16 newly surfaced clusters are older unclustered non-credible claims.
+
+## Specialist-blocks pass (2026-12-29): monthly last-N calendar and two-leg sequential run; HMA/MACD, RSI divergence and Nasdaq stay blocked (2026-12-29): monthly last-N calendar and two-leg sequential run; HMA/MACD, RSI divergence and Nasdaq stay blocked
 
 `data/backtest/summary.json`: **138 specs** = **68 done**, **5 no signal**, **65 blocked**, **0 not run**. Multiple-testing count: **68**. This pass built the specialist engine blocks, added unit tests, reran all 68 ready specs through `scripts/backtest/run_all.py` (exit 0), rescored and rebuilt the site. No scoring threshold or rule-text matching was changed. Blocked totals: **59 rule**, **3 indicator**, **3 both**, **0 data-only**. No new price series was added.
 

@@ -1,0 +1,61 @@
+{
+  "claim_id": "79aa8c21d70c4c33",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8499b2fb1ba1f1f4",
+  "source_url": "https://quantifiedstrategies.substack.com/p/making-money-in-a-bear-market-2-simple",
+  "published_at": "2025-09-07T08:51:35Z",
+  "title": "Making Money in a Bear Market: 2 Simple Steps with Rules",
+  "language": "en",
+  "quoted_text": "If you’re a stock trader, you probably know why short-selling is difficult. Most of the time, shorting is just a money-wasting exercise. But in a bear market, short strategies start working. Thus, make sure you are prepared and have a few short strategies at hand. Below is a backtest of a strategy that trades S&P 500 (SPY) using both market directions with identical (but opposite) trading signals.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "bear market",
+  "entry_rule": "But in a bear market, short strategies start working. Thus, make sure you are prepared and have a few short strategies at hand.",
+  "exit_rule": "If you’re a stock trader, you probably know why short-selling is difficult.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Below is a backtest of a strategy that trades S&P 500 (SPY) using both market directions with identical (but opposite) trading signals."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

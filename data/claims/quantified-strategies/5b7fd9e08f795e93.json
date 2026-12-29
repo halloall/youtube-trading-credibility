@@ -1,0 +1,54 @@
+{
+  "claim_id": "5b7fd9e08f795e93",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c5550a56a442b124",
+  "source_url": "https://quantifiedstrategies.substack.com/p/dont-use-a-stop-loss-do-this-instead",
+  "published_at": "2026-03-06T14:42:36Z",
+  "title": "Don't Use A Stop-Loss, Do This Instead",
+  "language": "en",
+  "quoted_text": "Diversify Strategies: Combine trend-following and mean-reversion strategies to offset losses in one with gains in another. Trade Different Asset Classes: Stocks, bonds, and gold often move independently, reducing overall risk. Mix Market Directions: Include both long and short strategies for balanced exposure. Use Multiple Time Frames: Combine day trades with swing trades they rarely correlate.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Trade Different Asset Classes: Stocks, bonds, and gold often move independently, reducing overall risk.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

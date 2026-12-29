@@ -1,0 +1,85 @@
+{
+  "claim_id": "740e62e5d7ea3d59",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "1817fc6c3d9220a4",
+  "source_url": "https://quantifiedstrategies.substack.com/p/keltner-channel-strategy",
+  "published_at": "2025-07-15T10:32:11Z",
+  "title": "Keltner Channel Strategy",
+  "language": "en",
+  "quoted_text": "The close closes below the lower band. Enter at the close. Sell when the close is above the “typical price”. Exit at the close. Optimize by using a period from 2 to 25 days. We optimize by using different ATRs from 1 to 2. The best results are clustered around 6-10 days (periods) and an ATR from 1 to 1.5.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Enter at the close.",
+  "exit_rule": "Sell when the close is above the “typical price”. Exit at the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    850
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The close closes below the lower band."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": 10.0,
+        "value": null,
+        "text": "The best results are clustered around 6-10 days (periods) and an ATR from 1 to 1.5."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Sell when the close is above the “typical price”."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

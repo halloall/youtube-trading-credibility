@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-29T19:29:27+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2026-12-29T20:01:25+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -35,10 +35,10 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 ## Totals
 
-- Clusters total: 303
-- Clusters eligible (complete rule): 298
-- Clusters waiting for a spec: 164
-- Clusters already covered by an existing spec (same cluster): 131
+- Clusters total: 319
+- Clusters eligible (complete rule): 314
+- Clusters waiting for a spec: 179
+- Clusters already covered by an existing spec (same cluster): 132
 - **Specs skipped because the creator has a black band and the idea repeats:** 3
 - Incomplete clusters (not eligible): 5
 
@@ -55,11 +55,11 @@ Skipped now because the creator has a black band and the idea repeats: **3**.
 | Algomatic Trading Database | yes | gray | 2 | yes | 0 | 12 | 10 | 0 | 0 | 10 | 2 |
 | The Algorithmic Advantage | yes | gray | 1 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
 | PyQuant News | yes | black | 7 | yes | 0 | 15 | 14 | 0 | 0 | 14 | 1 |
-| Quantified Strategies | yes | black | 23 | yes | 0 | 55 | 53 | 0 | 0 | 53 | 2 |
+| Quantified Strategies | yes | black | 24 | yes | 0 | 56 | 54 | 0 | 0 | 54 | 2 |
 | The Rumers | yes | black | 3 | yes | 0 | 9 | 9 | 0 | 0 | 9 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
-| 罗尼交易指南 | no | black | 3 | no | 2 | 12 | 12 | 0 | 0 | 12 | 0 |
-| 投机实验室 | no | black | 20 | no | 2 | 198 | 198 | 164 | 3 | 31 | 0 |
+| 罗尼交易指南 | no | black | 3 | no | 2 | 15 | 15 | 3 | 0 | 12 | 0 |
+| 投机实验室 | no | black | 20 | no | 2 | 210 | 210 | 176 | 3 | 31 | 0 |
 
 ## Open question
 

@@ -1,0 +1,66 @@
+{
+  "claim_id": "b017feacabe2d6f7",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2e071d85509d4df5",
+  "source_url": "https://quantifiedstrategies.substack.com/p/is-short-interest-a-bearish-or-bullish",
+  "published_at": "2026-03-04T14:01:31Z",
+  "title": "Is Short Interest A Bearish Or Bullish Signal?",
+  "language": "en",
+  "quoted_text": "A study published in the Journal of Financial Economics examined stock performance following periods of high short interest. It found that: Stocks with high short interest tend to experience negative abnormal returns over time. Stocks with low short interest tend to generate positive abnormal returns. Importantly, the effect was economically meaningful, not just statistically significant.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A study published in the Journal of Financial Economics examined stock performance following periods of high short interest. Stocks with high short interest tend to experience negative abnormal returns over time.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1048,
+    3441
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Stocks with high short interest tend to experience negative abnormal returns over time."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

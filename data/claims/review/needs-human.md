@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-29T17:51:19Z
-Total needs_human claims: 7960
+Generated: 2026-12-29T19:50:05Z
+Total needs_human claims: 8069
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -3759,6 +3759,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 0aa73e2a184d82ac
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Shifting focus to Takahe Capital's trading strategies, the conversation explored their two primary standalone trading programs. The first, a classic trend-following system, is built on breakout models. This program is characterized by its long-term focus, with an average holding period of trades extending to 200 days, and occasionally even longer.
+
+decision: 
+
 ## The Algorithmic Advantage - 15e2fd1519be5df8
 - confidence: 0.3
 - testability: partly_testable
@@ -4524,6 +4533,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 8ca548aedb1aac28
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Podcast Episode 009 - The Sydney Special - The New Turtle Traders & The Genius of Classic Trend Following The financial Markets are in a perpetual state of flux, constantly evolving with changes in technology, shifts in regulatory landscapes, and the dynamic entry and exit of market players, all while business cycles ebb and flow.
+
+decision: 
+
 ## The Algorithmic Advantage - 8dac45947bb71192
 - confidence: 0.2
 - testability: not_testable
@@ -4593,6 +4611,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: For traders, this study highlights a robust and adaptable strategy, providing several key insights: Long-Only Trend Following: The strategy’s success lies in its ability to adapt to market trends by entering long positions when momentum is strong and exiting to avoid downturns. Traders can apply this approach to industries, sectors, or even individual assets showing strong upward trends.
+
+decision: 
+
+## The Algorithmic Advantage - ac5fa1dad690016f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Evolving Trading Strategies Art's evolution of trading strategies was a major focus of the episode. He detailed the development of his methods, a blend of long-term trend following and short-term models, and his unique approach to short selling. His strategies demonstrated a sophisticated balance of risk and reward. Challenges in Attracting AUM
 
 decision: 
 
@@ -5046,6 +5073,24 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 571b53faf0c6b99f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: These traders became known as 'the turtles'. With us today is one of those trainees, who now has a track record that extends many decades, and a new breed of adherents to these principles Enter the modern-day "turtles" that adhere to a "classic trend-following" approach. How do they navigate the markets, and what adaptations have they made? What principles guide their actions?
+
+decision: 
+
+## The Algorithmic Advantage - 5c0082d978e222e0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Risk management and diversification are critical components of Rich's trading strategy. He discusses the importance of positive skew in trade distributions and the necessity of cutting losses short while letting profits run. His method involves extensive diversification across various markets and systems, adapting to the medium to long-term trends that characterize these fractal market structures.
+
+decision: 
+
 ## The Algorithmic Advantage - 5d24bba79404e061
 - confidence: 0.15
 - testability: not_testable
@@ -5217,6 +5262,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 92ad373f5a130edf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: David trades mega-cap US equities with a very strong focus on risk management. He includes a specific strategy in his portfolio that kicks in to profit and hedge his positions when other strategies might be entering a difficult regime. David is an accomplished musician and we have an interesting chat about the relationship between music and trading!
+
+decision: 
+
 ## The Algorithmic Advantage - 975c0f847afe1b38
 - confidence: 0.15
 - testability: not_testable
@@ -5241,6 +5295,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Additionally, markets do not always rise they can also decline sharply. Excluding short trades could increase the warehoused risk in your portfolio, as many return streams may suddenly become positively correlated at the worst times. This can lead to an increase in negative skew, even with the application of regime filters.
+
+decision: 
+
+## The Algorithmic Advantage - 98eaa80bf91a782f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: His detailed explanation of this strategy balances the inherent risks with potential rewards, emphasizing the critical role of risk management. He illustrates how balancing long and short systems and diversifying across various parameters can create a more resilient trading approach.
 
 decision: 
 
@@ -5487,6 +5550,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - d9df1f1309b14e06
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In the face of such uncertainty, how do we navigate these turbulent waters? How can we effectively process the barrage of information available? Does the conventional wisdom of "buy and hold" withstand scrutiny when faced with substantial drawdowns of 50% or more? How do we truly maximize returns and minimise draw-downs? Are there secrets to investing hidden in plain sight?
+
+decision: 
+
 ## The Algorithmic Advantage - dbc6f8f7dccefbc6
 - confidence: 0.15
 - testability: not_testable
@@ -5691,6 +5763,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: In financial markets, it’s not the prices themselves that tell us what’s happening, but the actions behind them. Markets are made not of static data points, but of processes—of buying and selling, of capital moving in and out, of decisions made in response to shifting tides of sentiment. These actions send ripples through the market, creating feedback loops that amplify or dampen movements.
+
+decision: 
+
+## The Algorithmic Advantage - 16b273941cb0e792
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This pivot marked the beginning of an illustrious career that would eventually see him making waves on Wall Street. A Stint at Solomon Brothers: The First Major Breakthrough Marc’s entry into Wall Street came through an unexpected opportunity with Solomon Brothers. His academic work caught the attention of the firm, leading to an offer he couldn’t refuse.
 
 decision: 
 
@@ -6294,6 +6375,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Samir was on the podcast in Episodes 50 & 51 by the way. A fixed cutoff sells you out of positions that were about to recover, and doing that repeatedly compounds into more damage than simply holding through one larger drawdown ever would, what he calls death by a thousand cuts.
+
+decision: 
+
+## The Algorithmic Advantage - bd4d9d725a971fd7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For those who are 'business minded' about their trading, we think you'll enjoy the show. Happy trading & investing. Linus, with a career spanning over two decades, began by recounting his entry into the futures market in 2001. His journey through various roles in CTA and hedge funds had led him to create a significant tool in the trading world: the Nilsson Hedge database.
 
 decision: 
 
@@ -38652,6 +38742,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - b9cca56deb2e3328
+- confidence: 0.65
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: Win Rate: A low 51.4%. Average Loss: The average loss on these days is -0.77%, while the average win is only 0.60%. Even when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single expiration day remain negative. Trading Strategy Ideas: The May 2022 Monthly Edge
+
+decision: 
+
 ## Quantified Strategies - bd44f31ed5e6fd5c
 - confidence: 0.65
 - testability: partly_testable
@@ -39084,6 +39183,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - abbd3eec21f08e6f
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Short interest represents the number of shares currently sold short but not yet repurchased, expressed as a percentage of total shares outstanding. Investors also track the short-interest ratio, often called “days to cover.” This metric divides total short interest by average daily trading volume and estimates how many days it would take short sellers to buy back their positions.
+
+decision: 
+
 ## Quantified Strategies - abc8e1d75abae965
 - confidence: 0.6
 - testability: partly_testable
@@ -39318,6 +39426,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 0f2c66ab2d66ace0
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: But the figure itself does not explain why traders are pessimistic. High Short Interest and Future Returns (Backtest) A common belief is that high short interest is a contrarian buy signal. The research, however, largely points in the opposite direction. A frequently cited study, The Predictiveness of Short Interest by Nasdaq (Brian Bruce), analyzed Russell 3000 stocks over roughly two decades.
+
+decision: 
+
 ## Quantified Strategies - 0fefac1c15395209
 - confidence: 0.55
 - testability: partly_testable
@@ -39408,12 +39525,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 3434f75e76f8ba60
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: At the end of the post, we update the results of an overnight trading strategy we published in 2014. Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day. Since 1993, this strategy has made 643 trades with an average gain of 0.13% per trade and a win rate of 65%.
+
+decision: 
+
 ## Quantified Strategies - 34fdea9cc89a2971
 - confidence: 0.55
 - testability: partly_testable
 - assets: SPY, TLT
 - timeframe: daily
 - quote: Use fund data from its actual inception and account consistently for splits and distributions. Label any earlier index history used as a proxy. A monthly rotation backtest should only include funds a trader could buy at that month’s rebalance. A daily signal using the final close needs an explicit assumption about when the order could be filled.
+
+decision: 
+
+## Quantified Strategies - 41af7ed9e8b73882
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: weekly
+- quote: Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration, often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day. Backtesting this strategy has revealed several key insights:
 
 decision: 
 
@@ -39768,12 +39903,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 9bacc26c8082f1fd
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: We own stocks this week and stay in cash the rest of the time. If Monday is a holiday, we enter on Tuesday. Likewise, if Friday is a holiday, we exit on Thursday. The equity chart below shows the compounding returns of being only invested in the S&P 500 during the options expiration week (from the open of the week to the close of the week — 100 000 compounded)
+
+decision: 
+
 ## Quantified Strategies - a3b91fc14c0c9bbe
 - confidence: 0.55
 - testability: partly_testable
 - assets: GOLD
 - timeframe: daily
 - quote: currency movements Because these events occur outside US trading hours, they can create gaps or price adjustments at the next open. Testing the overnight edge in gold To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments. Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX).
+
+decision: 
+
+## Quantified Strategies - a3ebc96ef7c4a7a2
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%. Max drawdown is 33% compared to buy-and-hold’s 55%. The golden cross might underperform in bullish markets, but it keeps you out during a bear market. It is important to note that the Golden Cross is a lagging indicator.
 
 decision: 
 
@@ -39912,6 +40065,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - d48f263c79e8ee99
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: These two are often different when the last calendar day is either on a weekend or holiday. If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below.
+
+decision: 
+
 ## Quantified Strategies - d4d1792fbf7e2726
 - confidence: 0.55
 - testability: partly_testable
@@ -39921,12 +40083,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - d80724427ae8b260
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: We backtest the Williams %R trading strategy on the S&P 500 (SPY) and we make the following trading rules: Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30. By using optimization we get, perhaps as expected, the best results on short lookback periods.
+
+decision: 
+
 ## Quantified Strategies - d8edcda2b59c10e0
 - confidence: 0.55
 - testability: partly_testable
 - assets: BTC
 - timeframe: daily
 - quote: This is the long trade the lower-band short has a separate curve and a very different outcome. 2. Lower-band Bitcoin short The same study also tested selling Bitcoin short after a downside break and buying it back as the price recovered. The compounded curve was poor.
+
+decision: 
+
+## Quantified Strategies - d991985e5df2bb73
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market. Below you see the Golden Cross’ performance from 1960 until today (excluding dividends): The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%.
 
 decision: 
 
@@ -39981,6 +40161,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: RSI moves between 0 and 100, and traders commonly use it to identify whether a market may be overbought or oversold. Traditionally, an RSI reading above 70 is considered overbought, while a reading below 30 is considered oversold. Obviously, a low RSI does not automatically mean you should buy, and a high RSI does not automatically mean you should sell.
+
+decision: 
+
+## Quantified Strategies - eff87d83dd906483
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Also, please remember that the week is often referred to as OPEX week. Based on the assumed positive effect options expiration has on stock returns, we can backtest a simple trading strategy that buys on the open of the options expiration week and exits on the close of the options expiration day (usually a Friday). We own stocks this week and stay in cash the rest of the time.
 
 decision: 
 
@@ -40254,6 +40443,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - f5ad6ad379d25ea0
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The Golden Cross is a specific, widely followed bullish signal that occurs when the 50-day SMA crosses above the 200-day SMA. Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market. Below you see the Golden Cross’ performance from 1960 until today (excluding dividends): The annual return is 6.9% compared to 7.4% for buy and hold.
+
+decision: 
+
 ## Quantified Strategies - ff85b87e859703d1
 - confidence: 0.5
 - testability: partly_testable
@@ -40323,6 +40521,15 @@ decision:
 - assets: SPY
 - timeframe: daily
 - quote: Compounding Strategy We run the good old 200-day moving average crossover system for the S&P 500 from 1960 to today. When we use a simple moving average, the CAGR is 6.86%: If we switch to an exponential average (EMA), the average increases to 7.17% per year:
+
+decision: 
+
+## Quantified Strategies - 109852462eec43bc
+- confidence: 0.45
+- testability: partly_testable
+- assets: IWM
+- timeframe: daily
+- quote: A Russell 2000 Death Cross occurs when the 50-day moving average of the Russell 2000 index crosses below its 200-day moving average. This is often seen as a bearish signal, but a new study by Rob Hanna on his blog QuantifiableEdges suggests otherwise. Let’s look at the Russell 2000 death cross trading strategy.
 
 decision: 
 
@@ -41262,6 +41469,24 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 03a219b509159a16
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: You might want to swap TQQQ with QLD (2x leverage to Nasdaq 100). Rebalancing for Success You need an annual rebalance. This step occurs on the first trading day of January each year to restore the portfolio's target weightings. The results from backtesting indicate that rebalancing annually or quarterly does not significantly alter the outcome. Why This Simple Method Might Deliver
+
+decision: 
+
+## Quantified Strategies - 03c19db8ba49cae3
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30. By using optimization we get, perhaps as expected, the best results on short lookback periods. We used a minimum lookback period of two days and a maximum of 25 days.
+
+decision: 
+
 ## Quantified Strategies - 0eff5d2db4f14221
 - confidence: 0.4
 - testability: partly_testable
@@ -41307,6 +41532,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 1c1a6e95806d3522
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: This distinction is critical, especially for newer traders. These are the results N-days after an overbought occurrence for the S&P 500: The Mistake Many Traders Make Many traders interpret overbought as a strong short signal. But the data suggests something different. An overbought market is often a strong market experiencing temporary friction, not the start of a collapse.
+
+decision: 
+
 ## Quantified Strategies - 2036cf6e4988f057
 - confidence: 0.4
 - testability: partly_testable
@@ -41334,12 +41568,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 36b95dd3ebb3438a
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Let’s find out: Short-term traders should continue doing business as usual. If you’re a long-term investor and have many years left until you are going to withdraw money from your account, you should buy when volatility picks up — not sell. Let’s look at how the strategy has performed overall (shown in the image below) since the year 2000 (we backtest QQQ — the ETF for Nasdaq 100).
+
+decision: 
+
 ## Quantified Strategies - 3bbefc25b1e90403
 - confidence: 0.4
 - testability: partly_testable
 - assets: SPY
 - timeframe: -
 - quote: This SPY study gives a deeper setback more time to play out. Its published backtest recorded 128 trades and 5% market exposure, useful context for judging the opportunity frequency. 35. Low-risk pullback study. Examine the drawdown behind the strategy’s name. Read “low risk” as a question to investigate.
+
+decision: 
+
+## Quantified Strategies - 3c3a8b4600bf2810
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: This is something you can take advantage of when you are building strategies. You are looking to find edges from holding from the close to the next open. The time frame is short, but there are reasons why this should work. Just have a look at the below chart that shows the accumulated returns of owning the S&P 500 from the close to the open the next day since SPY’s inception in 1993.
 
 decision: 
 
@@ -41376,6 +41628,15 @@ decision:
 - assets: QQQ, SPY
 - timeframe: daily
 - quote: QQQ holiday setup with a 200-day filter study. 36. Turn-of-month SPY trade with a moving-average filter The turn of the month gives SPY a scheduled entry window. Its relationship to the average determines whether that month’s entry is taken an investor cannot infer eligibility from the date alone. Turn-of-month SPY trade with a moving-average filter study.
+
+decision: 
+
+## Quantified Strategies - 4e0393600f65babc
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: The backtests below are done on S&P 500/SPY from its inception in 1993 until today. SPY is the oldest ETF still around and thus has a long time series to backtest on. We have built a long AND short bear strategy that only trades when volatility picks up during a bear market. Both long and short have three parameters to enter a trade and just one parameter to define when to exit the trade.
 
 decision: 
 
@@ -41469,6 +41730,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 79aa8c21d70c4c33
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: If you’re a stock trader, you probably know why short-selling is difficult. Most of the time, shorting is just a money-wasting exercise. But in a bear market, short strategies start working. Thus, make sure you are prepared and have a few short strategies at hand. Below is a backtest of a strategy that trades S&P 500 (SPY) using both market directions with identical (but opposite) trading signals.
+
+decision: 
+
 ## Quantified Strategies - 7c3478a0d90debe6
 - confidence: 0.4
 - testability: partly_testable
@@ -41487,6 +41757,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 866f0ec89aa56562
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: What is the best day of the week to Buy Bitcoin? We analyzed long-term BTC data to find out whether timing your purchases actually makes a difference, and the results are surprisingly consistent. Here’s what the data reveals 👇 📊 When Bitcoin returns are broken down by weekday, a clear pattern appears:
+
+decision: 
+
 ## Quantified Strategies - 8747520c4cfe2f8d
 - confidence: 0.4
 - testability: partly_testable
@@ -41502,6 +41781,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: For instance, an oversold asset often delivers stronger short-term returns than an overbought one. A robust mean-reversion strategy accounts for the broader upward bias in the stock market and looks for buying opportunities when prices decline under otherwise supportive conditions. The expectation is that, like a stretched rubber band, prices will eventually snap back toward their average level.
+
+decision: 
+
+## Quantified Strategies - 90240ce56b8d36ce
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: It found that: Stocks with high short interest tend to experience negative abnormal returns over time. Stocks with low short interest tend to generate positive abnormal returns. Importantly, the effect was economically meaningful, not just statistically significant. Further evidence comes from a December 2016 CFA Institute study titled Short Interest and Aggregate Stock Returns.
 
 decision: 
 
@@ -41559,12 +41847,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - a465797f47b9a07a
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Backtesting works and is a very valuable tool. There have only been 33 Death Crosses in the S&P 500 since 1960. The average gain per trade is a low 2.1%, meaning almost all the gains have happened when the opposite of a Death Cross happened - the Golden Cross. Max drawdown was 67%, bigger than buy-and-hold’s 55%. Clearly, the equity curve is very erratic.
+
+decision: 
+
 ## Quantified Strategies - a60b06608fddd9d0
 - confidence: 0.4
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: 23. Connors multiple up/down days Count repeated up or down sessions to identify a short stretch of persistent buying or selling. The exit in the original test determines how much of any rebound is captured. Connors multiple up/down days study. 24. Individual stocks hitting an N-day low
+
+decision: 
+
+## Quantified Strategies - a8dbea7db3691920
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: ✅ If you invest using weekly DCA, timing may offer a slight edge ✅ Late Sunday or early Monday entries have historically been favorable ✅ The edge is small — but small, repeatable advantages compound over time There you have it: Monday is the best day of the week to buy Bitcoin. This isn’t a prediction. It’s a statistical tendency.
 
 decision: 
 
@@ -41583,6 +41889,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: When too many are bearish, only a slight change in optimism might turn the market around. We test by going long at the end of the week when it turns negative, and we sell four weeks later. Below is the cumulative profits since 1987. We do another AAII and Market Sentiment Indicators backtest changing the criteria, and we go long when the bull-bear-spread is lower than -20.
+
+decision: 
+
+## Quantified Strategies - b017feacabe2d6f7
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: A study published in the Journal of Financial Economics examined stock performance following periods of high short interest. It found that: Stocks with high short interest tend to experience negative abnormal returns over time. Stocks with low short interest tend to generate positive abnormal returns. Importantly, the effect was economically meaningful, not just statistically significant.
 
 decision: 
 
@@ -41694,6 +42009,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - ef7fc653fdfd7ac9
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Is High Short Interest a Good or Bad Strategy? Additional academic research supports these conclusions. A study published in the Journal of Financial Economics examined stock performance following periods of high short interest. It found that: Stocks with high short interest tend to experience negative abnormal returns over time.
+
+decision: 
+
 ## Quantified Strategies - f03d7d02f6ef010a
 - confidence: 0.4
 - testability: partly_testable
@@ -41802,6 +42126,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 327b72a734611e7b
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: * There have been 25 Russell Death Crosses since 1988. * The S&P 500 rose in 21 of those cases (84%). * The biggest winner was in 2020, when the S&P 500 gained 60.8%. * The most recent Russell Death Cross occurred in 2022, and the S&P 500 has fallen since then. * Drawdowns were generally sizable, even for the winners. Below is the equity curve of the strategy (shown in the image)
+
+decision: 
+
 ## Quantified Strategies - 34d58769dcaad463
 - confidence: 0.35
 - testability: partly_testable
@@ -41862,6 +42195,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: A five-minute SPY backtest of gap fills, ordinary pullbacks, and the first midpoint retest. SPY returned to the midpoint of 73.11% of its five-minute fair value gaps within an hour. That sounds promising if you like to buy pullbacks. But suppose you waited for the midpoint, bought at the next open, and held for 30 minutes.
+
+decision: 
+
+## Quantified Strategies - 5b7fd9e08f795e93
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Diversify Strategies: Combine trend-following and mean-reversion strategies to offset losses in one with gains in another. Trade Different Asset Classes: Stocks, bonds, and gold often move independently, reducing overall risk. Mix Market Directions: Include both long and short strategies for balanced exposure. Use Multiple Time Frames: Combine day trades with swing trades they rarely correlate.
 
 decision: 
 
@@ -42360,6 +42702,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 376a3c05ea205bd0
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The Golden Cross Strategy and Backtest Reference The Golden Cross is a specific, widely followed bullish signal that occurs when the 50-day SMA crosses above the 200-day SMA. Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market.
+
+decision: 
+
 ## Quantified Strategies - 3806652b60661dfd
 - confidence: 0.3
 - testability: partly_testable
@@ -42423,6 +42774,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 427246ea66686fe4
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: This event often draws significant media attention and fuels speculation about an impending bear market. But is that concern justified? We’ll explore that question through backtesting further below. Death Cross example Below is a visual example of a Death Cross in the cash index of the S&P 500: As you can see, amid the COVID-19 crisis in late March 2020, there was a Death Cross.
+
+decision: 
+
 ## Quantified Strategies - 42cd7113d30bfdf6
 - confidence: 0.3
 - testability: partly_testable
@@ -42483,6 +42843,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: Keltner channels place bands around a moving average using a measure of trading range. The pullback version treats a move toward an outer band as a stretch. A volatility surge can widen that band while price is falling. Keltner channel pullback study. 39. SPY stochastic with adaptive and volume averages The stochastic reading describes a close within its range.
+
+decision: 
+
+## Quantified Strategies - 4b60920106d8dd49
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This downward crossover suggests a potential shift in momentum. What is the Death Cross? In most cases, traders use the 50-day and 200-day moving averages: When the 50-day average falls beneath the 200-day average, a Death Cross is said to have formed. This event often draws significant media attention and fuels speculation about an impending bear market. But is that concern justified?
 
 decision: 
 
@@ -42819,6 +43188,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 7c7a1e7955d81cca
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Commonly used combinations include the 9/21 EMA for short-term trading, the 20/50 SMA for swing trades, and the 50/200 SMA for long-term trend following. The Golden Cross Strategy and Backtest Reference The Golden Cross is a specific, widely followed bullish signal that occurs when the 50-day SMA crosses above the 200-day SMA.
+
+decision: 
+
 ## Quantified Strategies - 7d09eb0b94a47664
 - confidence: 0.3
 - testability: partly_testable
@@ -42843,6 +43221,15 @@ decision:
 - assets: SPY, QQQ
 - timeframe: -
 - quote: The morning’s gain is an input and cannot be included in the profit on the later position. SPY morning-return signal traded in the final half hour study. 76. Nasdaq-100 pullback during range expansion Nasdaq-100 weakness arrives while price ranges are expanding. The range condition selects a different set of pullbacks from a fixed percentage decline.
+
+decision: 
+
+## Quantified Strategies - 8355d489c4a86282
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: A Death Cross is a technical signal that occurs when a short-term moving average crosses below a long-term moving average. This downward crossover suggests a potential shift in momentum. What is the Death Cross? In most cases, traders use the 50-day and 200-day moving averages:
 
 decision: 
 
@@ -43143,6 +43530,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - b02faa926dbe452b
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Performance Metrics: The strategy produced a compound annual growth rate (CAGR) of 2% and an average weekly gain of 0.2%. Time in Market: Traders are only invested approximately 18% of the time, meaning the returns are concentrated in a short window. Historical Context: This effect has been most prominent from 1990 onward, coinciding with the rise of derivatives as major trading vehicles.
+
+decision: 
+
 ## Quantified Strategies - b407991e6806dc87
 - confidence: 0.3
 - testability: partly_testable
@@ -43302,6 +43698,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: The trade still needs confirmation during that next session. QQQ intraday VWAP rebound after an oversold prior close study. 29. QQQ RSI pullback with EMA slope as its sole additional filter This QQQ variant uses EMA slope as the sole additional filter. It helps isolate whether requiring a rising trend improves the raw RSI pullback.
+
+decision: 
+
+## Quantified Strategies - ccead87839b935c3
+- confidence: 0.3
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: This is often seen as a bearish signal, but a new study by Rob Hanna on his blog QuantifiableEdges suggests otherwise. Let’s look at the Russell 2000 death cross trading strategy. This is a strategy that is very easy to backtest, but we let Hanna’s results speak for itself.
 
 decision: 
 
@@ -43617,6 +44022,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: Turn-of-month backtest and equity curve 38. Overnight rebound after an unusually large drop An unusually large decline can leave traders wondering whether the selling will continue overnight. This study measures SPY from that session’s close to the following open. The definition of a large drop is central to the test.
+
+decision: 
+
+## Quantified Strategies - 0a6698b0ebeeebe8
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, GLD
+- timeframe: -
+- quote: This article is based on an article by Allocate Smartly called Gold Cross-Asset Momentum. The strategy uses two 12-month total return signals: one for gold (via GLD) and one for 10-year U.S. Treasuries (IEF). When both returns are positive at month-end, you go long gold. If either is negative, you stay in cash until the next signal. This dual-momentum filter avoids many low-performance periods.
 
 decision: 
 
@@ -44070,6 +44484,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - a1a88fc980e4b3f1
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Pattern Detection: Formations were identified using proprietary code rather than visual inspection. We have the code and rules in plain English. Trade Execution: Patterns were detected at the close of day t, with an entry at that same close. Holding Periods: We tested various short-term horizons, including 1, 2, 3, 5, and up to 20 trading days.
+
+decision: 
+
 ## Quantified Strategies - a2ae7bd68510564c
 - confidence: 0.25
 - testability: partly_testable
@@ -44112,6 +44535,15 @@ decision:
 - assets: GLD, USO, CL
 - timeframe: -
 - quote: A short position also requires realistic borrowing and execution assumptions when turning a backtest into a trade. 97. GLD intraday long. The companion long study asks a different question from the short. Compare their signal dates and returns before assuming that reversing one rule reproduces the other. 98. USO overnight crude oil.
+
+decision: 
+
+## Quantified Strategies - b14c86d22b2fb834
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: It tends to rise during market turmoil, helping to cushion downturns. • 33% TQQQ: This fund offers 3x leveraged exposure to the Nasdaq-100 Index, amplifying returns during bullish market trends. An alternative to TQQQ is QLD, which provides 2x leverage to the Nasdaq 100. This is the equity curve from 2012 until today (BTAL started trading in late 2011):
 
 decision: 
 
@@ -44196,12 +44628,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - c5312c904bba44c8
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The edge comes mostly from avoiding long stretches of weak gold performance. Because gold can go long periods of underperformance and cash returns vary, this strategy works best as a small part of a diversified portfolio or as an overlay signal confirming other gold trades.
+
+decision: 
+
 ## Quantified Strategies - c564ae406f5b6e6e
 - confidence: 0.25
 - testability: partly_testable
 - assets: SPY, TLT
 - timeframe: -
 - quote: 9. Pairs trading Pairs trading studies how two instruments move relative to each other. A trader can hold one long and one short to focus on the difference between their returns. Both positions can still lose money at the same time, and borrowing or execution costs can change the result. Our archive tested a long SPY, short TLT setup after large moves in opposite directions.
+
+decision: 
+
+## Quantified Strategies - c8bd2ba37d80be31
+- confidence: 0.25
+- testability: partly_testable
+- assets: GLD, GOLD
+- timeframe: -
+- quote: However, it has worked less well during the roaring bull market over the last to decades (since GLD’s inception): In backtests, the annualized return on GLD has been roughly ~6 % using this rule, compared with buy-and-hold around ~10 % (results vary by timeframe and cash returns). The edge comes mostly from avoiding long stretches of weak gold performance.
 
 decision: 
 
@@ -44247,6 +44697,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: SPY long when NAAIM exposure falls below its average NAAIM measures active managers’ reported equity exposure. A reading below its own average is the input here. The trade buys SPY, so the survey publication time determines when an order is possible. SPY long when NAAIM exposure falls below its average study. 47. SPY long when NAAIM exposure rises above its average
+
+decision: 
+
+## Quantified Strategies - e994a81e918fdf94
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: • Wednesdays and Fridays also show relatively solid performance • Sundays and Thursdays tend to lag behind Put simply: Buying just before Monday has historically provided a small statistical advantage. Why Is Monday the Best Day of The Week? 👉 It’s the “Weekend Effect”. Even though Bitcoin trades 24/7, market behavior still changes throughout the week:
 
 decision: 
 
@@ -44331,12 +44790,39 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 12bcbb754059c25d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We try to find something tradeable out of these simple numbers but it’s not easy. However, the “boring” buying on weakness and selling on strength seems to work pretty well. Entry is at the open next day and exit is at 1130 the same day (only day trades). Buying on the close gives approximately the same results. However, drawdowns are a lot bigger.
+
+decision: 
+
+## Quantified Strategies - 15209808cd080cb2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Max drawdown is 33% compared to buy-and-hold’s 55%. The golden cross might underperform in bullish markets, but it keeps you out during a bear market. It is important to note that the Golden Cross is a lagging indicator. Because it relies on long-term averages, a significant portion of the price move has often already occurred by the time the signal appears.
+
+decision: 
+
 ## Quantified Strategies - 19c16e475f3b527b
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: A worked example using an ETF pullback Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend. You could define the uptrend as a close above a specified moving average and the pullback as two consecutive lower closes. Observe those conditions after the close, enter at the next session’s open, and define the exit in advance.
+
+decision: 
+
+## Quantified Strategies - 19d564ffd0f90460
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The average gain per trade is a low 2.1%, meaning almost all the gains have happened when the opposite of a Death Cross happened - the Golden Cross. Max drawdown was 67%, bigger than buy-and-hold’s 55%. Clearly, the equity curve is very erratic. Perhaps not a kiss of death, but it’s not a particularly good period to be invested after a Death Cross.
 
 decision: 
 
@@ -44385,6 +44871,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 240d3990308392d8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Then, you may place a market sell order or a limit sell order at the breakout level if the breakout candlestick is too long. You might put a stop-loss order above the resistance level formed by the triple top to limit potential losses in case the trade doesn’t go as expected. However, most backtest reveal that stop-losses make a strategy perform worse.
+
+decision: 
+
 ## Quantified Strategies - 247e07a42c390f7c
 - confidence: 0.2
 - testability: not_testable
@@ -44427,6 +44922,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: According to the paper, the Turtles used two related systems: What was tested? Modified trading rules The paper backtested the original Turtle strategies first, then examined whether changes to trade direction, trend filters, position sizing, and exits could improve the performance. The paper modified these rules, but it builds on system 2: First, trade long only. Do not sell short.
+
+decision: 
+
+## Quantified Strategies - 2cbf803252fac143
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Average unleveraged gain per trade: 0.33% (after commissions and slippage of 0.03% per trade) Win ratio: 69% Profit factor: 2 Annual returns (CAGR): 3.3% (assuming no leverage) Exposure/time in the market: 13% Risk-adjusted return: 24% Max.
 
 decision: 
 
@@ -44475,6 +44979,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 350e62572088b422
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The most robust results were not found in individual signals but by combining the five best patterns into a single rule-based strategy. To optimize performance, we modified the exit rule: rather than a fixed holding period, the strategy exits the position when the price closes above the previous day’s high.
+
+decision: 
+
 ## Quantified Strategies - 35139eccf600bd2a
 - confidence: 0.2
 - testability: not_testable
@@ -44490,6 +45003,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If someone says they buy a dip in an uptrend, translate both terms into rules. You might define an uptrend as the close above a moving average and a dip as a sequence of lower closes. A stop order and a next-open exit respond differently to an overnight gap, so record which one your test uses.
+
+decision: 
+
+## Quantified Strategies - 38854edf88056c68
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Since 1993, this strategy has made 643 trades with an average gain of 0.13% per trade and a win rate of 65%. The max drawdown is 8%. If you exit at the close the next day, you can increase the average gain per trade to 0.24%. However, the win rate drops to 60%, and the max drawdown doubles to 17%.
 
 decision: 
 
@@ -44538,6 +45060,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 417d9653d246a3cc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: However, you are invested at only 70%, so the risk-adjusted return is 9.88%. Max drawdown is 33% compared to buy-and-hold’s 55%. The golden cross might underperform in bullish markets, but it keeps you out during a bear market. It is important to note that the Golden Cross is a lagging indicator.
+
+decision: 
+
 ## Quantified Strategies - 42f87c61ddb51384
 - confidence: 0.2
 - testability: not_testable
@@ -44580,6 +45111,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 1. Wait for unusually strong short-term weakness. 2. Buy after the signal. 3. Exit when price rebounds or after a limited number of days. Mean reversion is very different from trend following.
+
+decision: 
+
+## Quantified Strategies - 4b09a148fa15e2d2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For a Long Position: MAE is the difference between your entry price and the lowest price reached during the trade. For a Short Position: MAE is the difference between your entry price and the highest price reached during the trade. Maximum Favorable Excursion (MFE) MFE measures the peak unrealized profit attained during a trade before it is closed.
 
 decision: 
 
@@ -44763,6 +45303,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 86d9df5f0287e58e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: To trade the Triple Top pattern, you have to wait for the pattern to be confirmed by a break below the support level. Then, you may place a market sell order or a limit sell order at the breakout level if the breakout candlestick is too long. You might put a stop-loss order above the resistance level formed by the triple top to limit potential losses in case the trade doesn’t go as expected.
+
+decision: 
+
 ## Quantified Strategies - 8716fd5051b8cd8e
 - confidence: 0.2
 - testability: not_testable
@@ -44817,6 +45366,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 8f32bc3bd6d0c0d7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Buying on the close gives approximately the same results. However, drawdowns are a lot bigger. So using this approach you don’t get paid for holding overnight (from yesterday’s close). The equity curve for all trades going long if low is in the last hour and going short if high is in the last hour looks like the image shown below.
+
+decision: 
+
 ## Quantified Strategies - 9282ea778dbf0716
 - confidence: 0.2
 - testability: not_testable
@@ -44862,6 +45420,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 9593c66d85e489a7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In other words, short interest contains genuine information about future performance. What About Short Squeezes? High short interest is often associated with the possibility of a short squeeze, as famously seen in the GameStop episode a few years back. A short squeeze occurs when a rising price forces short sellers to buy back shares to limit losses, accelerating the rally.
+
+decision: 
+
 ## Quantified Strategies - 95c378846cb93dcc
 - confidence: 0.2
 - testability: not_testable
@@ -44877,6 +45444,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: In the archived test starting in 1960, the strategy made 58 trades and returned 5.7% annualized excluding dividends, with 64% market exposure and a 30% maximum drawdown. The source leaves the fill and cost assumptions unspecified. A false breakout can send price straight back inside the range. A wide exit band can also give back a sizable part of a winning move before the trade closes. 4.
+
+decision: 
+
+## Quantified Strategies - 999d70f4b7ef40ab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Bullish Harami 5. Three Inside Up 4. Bullish Piercing Line 3. Dark Cloud Cover 2. Three Outside Down The winner was: Bearish Engulfing
+
+decision: 
+
+## Quantified Strategies - 99d2aed7aff5e854
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Curtis Faith: One of the original Turtle Traders, Faith discovered that trend-following systems performed better in terms of CAGR, Sharpe ratio, and drawdowns when stops were removed. Mean-Reverting Markets: In markets where prices often rebound, exiting with a stop-loss means selling just when expected returns are rising. Why Stop-Losses Fail More Often Than You Think
 
 decision: 
 
@@ -45105,6 +45690,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - c999a61db4ee2f70
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Defining the Metrics Maximum Adverse Excursion (MAE) MAE quantifies the maximum unrealized loss a trade experiences from the moment of entry to its lowest point (for long positions) or highest point (for short positions) before the trade is either closed or turns back in your favor. For a Long Position: MAE is the difference between your entry price and the lowest price reached during the trade.
+
+decision: 
+
 ## Quantified Strategies - cb405036ad38e63f
 - confidence: 0.2
 - testability: not_testable
@@ -45165,6 +45759,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: RSI-based averaging-down setup with a prior-high exit The averaging-down strategy can add exposure after further weakness and exits on recovery relative to a prior high. Calculate losses on the full accumulated position, since the largest exposure can arrive during the deepest decline. RSI-based averaging-down setup with a prior-high exit study. Composite and alternative RSI measures 15.
+
+decision: 
+
+## Quantified Strategies - d3e11b94e6d60f1f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: hashtag#fills: 59 hashtag#wins: 37 Avg: 0.220 The equity curve for all trades going long, if low, is in the last hour, and going short, if high, is in the last hour, which looks like the image shown below.
 
 decision: 
 
@@ -45393,6 +45996,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 0aceb6fc9d05861b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Bearish Crossover: Occurs when the fast moving average crosses below the slow moving average, indicating weakening momentum and a possible downtrend. Commonly used combinations include the 9/21 EMA for short-term trading, the 20/50 SMA for swing trades, and the 50/200 SMA for long-term trend following. The Golden Cross Strategy and Backtest Reference
+
+decision: 
+
 ## Quantified Strategies - 0b2ba483accb2033
 - confidence: 0.15
 - testability: not_testable
@@ -45408,6 +46020,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Pay attention to how the source handles interruptions, such as a flat close between two declining sessions. Multiple days up and down study 20. Keltner Channel pullback Keltner Channels use average true range to adjust the width of the envelope around price. The study describes a six-day setting and an ATR multiplier.
+
+decision: 
+
+## Quantified Strategies - 1d033728f772e051
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But the data suggests something different. An overbought market is often a strong market experiencing temporary friction, not the start of a collapse. When traders aggressively short strength, they often fight underlying momentum. Small pullbacks may occur, but sustained downtrends are far less reliable than expected. What Overbought Really Tells Us
 
 decision: 
 
@@ -45609,6 +46230,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 4cf8b1bc2131ed1c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Annual Return: 8.3%. Maximum Drawdown: 13%. Starting with an initial capital of 100,000, this systematic approach grew the account to approximately 1.4 million. These results demonstrate that while many patterns fail to add value, a quantified strategy using the right filters and exit rules can provide a decent long-term edge. By backtesting, you can find candlestick patterns that actually work.
+
+decision: 
+
 ## Quantified Strategies - 4f1e61743121faed
 - confidence: 0.15
 - testability: not_testable
@@ -45624,6 +46254,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A stochastic reading locates the close within its recent range. An ETF can sit near the bottom of that range while its longer trend still rises. 25. RSI pullback. The relative strength index measures the balance of recent gains and losses. The question is whether weakness measured this way offers a better entry than an ordinary day. 26.
+
+decision: 
+
+## Quantified Strategies - 519a642ac9ecced9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Thus, it doesn’t make sense to ask “why”. Presumably, the win ratio is pretty low at about 51%. Simons and the Medallion Fund conceal their trades. If an asset shows an anomaly at 11 AM, they conceal their trades by not buying precisely at 11 AM. They use leverage because of their extreme diversification. Leverage is the main driver of returns.
 
 decision: 
 
@@ -45834,6 +46473,24 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 828f01e0cf2643b4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Use Multiple Time Frames: Combine day trades with swing trades they rarely correlate. Control Position Size: Smaller trades reduce the impact of a single loss and prevent emotional mistakes. Time-Based Exits: Many trading edges decay over time. Exiting after a set period or bar count can outperform rigid price stops. The Takeaway Stop-losses are tools for survival, not profit maximization.
+
+decision: 
+
+## Quantified Strategies - 838c7d1ab1f75966
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Bear market strategy refers to the techniques traders and investors use to trade the market during a bear run. They include entry, exit, trade management, and risk management strategies investors use to protect their assets and even make some profits during a bear market. We backtest a bear market strategy in the stock market.
+
+decision: 
+
 ## Quantified Strategies - 85495104dd2049b4
 - confidence: 0.15
 - testability: not_testable
@@ -45867,6 +46524,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: They bought currencies with higher measured risk and sold those with lower readings. The paper reports a 5.72% annual excess return for that portfolio. This result concerns differences across a group of countries. It gives no stand-alone signal to buy the currency of a country when a particular headline breaks. Geopolitical Risk and Currency Returns. What should a forex backtest charge for?
+
+decision: 
+
+## Quantified Strategies - 90422db52b4453c2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Not a prediction of bearish trends Instead of immediately shorting, we might: Reduce new long entries temporarily Wait for pullbacks before buying Avoid chasing extended moves Why Data Matters for New Traders One of the biggest transitions in trading happens when we move from stories to statistics: Backtests reveal tendencies.
 
 decision: 
 
@@ -45921,6 +46587,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: That makes it easy to ask whether Tuesday actually behaves differently from other sessions after a drop. The study reported 212 trades, a 56% win rate and a 0.3% average gain. Compare it with a similar trade on other weekdays to see what the Monday filter adds. Turnaround Tuesday entry and backtest 36. Wednesday turnaround after Tuesday weakness
+
+decision: 
+
+## Quantified Strategies - a1d38603d8dfeeb2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Stocks with low short interest tend to generate positive abnormal returns. Importantly, the effect was economically meaningful, not just statistically significant. Further evidence comes from a December 2016 CFA Institute study titled Short Interest and Aggregate Stock Returns. The authors found that high short interest predicts a lower equity risk premium and weaker future excess returns.
 
 decision: 
 
@@ -45993,6 +46668,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Modified Turtle breakout The modified Turtle study requires a channel breakout and adds a long-term trend filter. Its reported portfolio results span several markets and use position-sizing assumptions. Modified Turtle breakout study. 53. Fibonacci reversal A measured retracement locates a potential reversal.
+
+decision: 
+
+## Quantified Strategies - b1e0c11ed79f8386
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: These stocks may provide more consistent returns and less risk, and in they have also proven to offer a better return than high volatility returns (in the long run). In the short run, however, they might be better which is why they may not appeal to day traders and swing traders. Let’s first look at the volatility of low and high volatility stocks.
 
 decision: 
 
@@ -46095,6 +46779,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - c7519fee852eae56
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: As new traders, we naturally think in terms of balance. If something rises too much, it should fall. Indicators like RSI reinforce this belief. When RSI moves above extreme levels, the chart visually screams that price has gone “too far.” And psychologically, selling strength feels smart. So instead of asking whether overbought markets reverse, we should ask a better question:
+
+decision: 
+
 ## Quantified Strategies - c9db966115246a92
 - confidence: 0.15
 - testability: not_testable
@@ -46122,6 +46815,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - cc1675479d61bde5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Evaluating Risk-Reward: Comparing these two metrics allows for a deeper evaluation of a trade’s efficiency. If your MAE is consistently much larger than your MFE, you are risking significantly more than you are potentially gaining, indicating a need to rethink your exit strategy. Practical Application and Data Analysis
+
+decision: 
+
 ## Quantified Strategies - ccd3fce3de4642d1
 - confidence: 0.15
 - testability: not_testable
@@ -46146,6 +46848,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Two down closes into Monday study 15. Volatility contraction within a trend A narrow session in an uptrend can give you a defined entry condition without having to guess when the next large move will occur. The original setup pairs the contraction with a price-based exit. Try comparing narrow sessions inside and outside a rising trend to see how much the trend requirement changes the result.
+
+decision: 
+
+## Quantified Strategies - cf300bc6ca3f2f6d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A sample size that is too small can underestimate risk and fail to account for extreme market behavior. Traders often represent this data using a scatter plot, which allows for a visual comparison of MAE and MFE against established Stop Loss and Take Profit levels. These metrics can be expressed in various formats depending on the trader’s preference, including:
 
 decision: 
 
@@ -46203,6 +46914,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - e55bb1314b45729b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How A Moving Average Crossover Trading Strategy Works The core logic of the strategy depends on the direction of the crossover: Bullish Crossover: Occurs when the fast moving average crosses above the slow moving average, suggesting rising momentum and a potential uptrend. The fast moving average is sshortyer than the slow one.
+
+decision: 
+
 ## Quantified Strategies - e9ff0f77a6e692a4
 - confidence: 0.15
 - testability: not_testable
@@ -46230,6 +46950,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - ebb492e3bf9c1a01
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Optimizing Profit Targets: MFE helps you see if you are “leaving money on the table”. If your average profit is significantly lower than the average MFE of your trades, it suggests that adjusting your Take Profit levels higher could capture more of the move. Evaluating Risk-Reward: Comparing these two metrics allows for a deeper evaluation of a trade’s efficiency.
+
+decision: 
+
 ## Quantified Strategies - f16a1c89ec61b729
 - confidence: 0.15
 - testability: not_testable
@@ -46248,12 +46977,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - f25321f7a0f5f9d0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A moving average crossover trading strategy is an objective, rule-based trading strategy that uses two or more moving averages to generate buy and sell signals based on trend shifts. This approach eliminates guesswork by providing mechanical triggers: a signal is created the moment a shorter-period (fast) moving average intersects a longer-period (slow) moving average.
+
+decision: 
+
 ## Quantified Strategies - f42caf613eefc70b
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: For reading chart carousels alongside group posts, see our guide to trading strategies on Instagram. For a chart to compare with a group’s breakout call, start with TraderLion’s example of breakout volume in our Instagram guide. For testing ideas suggested in shorter replies, see our guide to trading strategies on Threads.
+
+decision: 
+
+## Quantified Strategies - f43ca90ca184e129
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Is Death Cross In Trading Good or Bad? Most commentators speculate that a Death Cross signals potential lower prices ahead. Many articles conclude the Death Cross has proven to be a pretty reliable indicator. Presumably, it has predicted some of the worst bear markets: 1929, 1938, 1974, and 2008. However, a moving average only looks back and is a lagging indicator.
 
 decision: 
 
@@ -46272,6 +47019,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Compare the size of normal winning trades with realistic round-trip costs. Relative value, trend filters and combined systems A pairs trade can gain when one asset outperforms another even if both fall. A trend filter asks a different question: does a pullback behave differently in a rising market? 76. Mean reversion with trend following. Study a pullback alongside a broader trend signal.
+
+decision: 
+
+## Quantified Strategies - f66ae915a46ac2e2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Takeaway Stop-losses are tools for survival, not profit maximization. If your goal is a healthier, higher-return portfolio, focus on uncorrelated strategies, varied time frames, multiple market directions, diverse asset classes, smart position sizing, and time-based exits. Relying on a single price trigger may keep you “safe” in the short term, but it could also be quietly capping your gains.
+
+decision: 
+
+## Quantified Strategies - f82d7c1e34bd76e9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The fast moving average is sshortyer than the slow one. Bearish Crossover: Occurs when the fast moving average crosses below the slow moving average, indicating weakening momentum and a possible downtrend. Commonly used combinations include the 9/21 EMA for short-term trading, the 20/50 SMA for swing trades, and the 50/200 SMA for long-term trend following.
 
 decision: 
 
@@ -46392,6 +47157,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 10b4b47797da7b22
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Merger arbitrage is a specialized trading strategy that seeks to capitalize on price differentials between a target company’s stock price and the offer price during a merger or acquisition. This strategy involves taking advantage of market inefficiencies created by the uncertainty surrounding such corporate events. But is it an effective strategy for trading? Does the reward outweigh the risks?
+
+decision: 
+
 ## Quantified Strategies - 10c68967e7792452
 - confidence: 0.1
 - testability: not_testable
@@ -46407,6 +47181,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: On its own, it is probably not tradable after costs. However, it can potentially be improved with filters. For example, one experimental strategy we are testing: Buy at the close Sell at the next open Use a few simple filters (including a seasonal component) Results from testing:
+
+decision: 
+
+## Quantified Strategies - 14cc4e5ed1dfb09a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Everyone says you should “always use a stop-loss.” It’s the golden rule of trading blogs, courses, and forums. But what if that advice is actually holding your portfolio back? Backtesting and historical data suggest that the best stop-loss strategy may be to have none at all. Stop-losses are often a trade-off between survival and profit—and in many cases, they reduce the latter.
 
 decision: 
 
@@ -46518,12 +47301,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 2c81169c17065979
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Trading works in much the same way. Small, consistent improvements can add up. For example, we manually enter our trades into a spreadsheet every day. While it might seem easier to export the data automatically, doing it manually forces us to review every trade and often helps us notice details we might otherwise miss.
+
+decision: 
+
 ## Quantified Strategies - 2da63bc823e3055c
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: First, all ETFs were tested using historical data. Future markets can behave differently. Second, this experiment primarily studied long-side short-term mean reversion. It does not tell us which ETF is best for short-selling rallies. Third, ETFs have different histories and different structural characteristics. Fourth, transaction costs and actual fills vary.
+
+decision: 
+
+## Quantified Strategies - 2eccf9102271e131
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Why Traders Who Rely on Stop Losses Often Earn Less We don’t use a stop-loss we do this instead: trade smaller sizes and diversify over many strategies. Everyone says you should “always use a stop-loss.” It’s the golden rule of trading blogs, courses, and forums. But what if that advice is actually holding your portfolio back?
 
 decision: 
 
@@ -46770,6 +47571,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 61dd9c8ad97613c4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It suggests that many market participants believe the stock is overvalued or likely to fall. But the figure itself does not explain why traders are pessimistic. High Short Interest and Future Returns (Backtest) A common belief is that high short interest is a contrarian buy signal. The research, however, largely points in the opposite direction.
+
+decision: 
+
 ## Quantified Strategies - 6212cc729356c3f4
 - confidence: 0.1
 - testability: not_testable
@@ -46842,6 +47652,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 70ed4167ca8ead2d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Which means, by definition, there’s no edge. No predictive power. No consistent way to beat the market. Simons didn’t buy it. Not because of ideology, but because of data. He believed that hidden inside market noise were small, subtle patterns, anomalies, that could be discovered, measured, and exploited. Tiny edges.
+
+decision: 
+
 ## Quantified Strategies - 71638e9b38655032
 - confidence: 0.1
 - testability: not_testable
@@ -46896,6 +47715,24 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 759d55697d6e0bd9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: ✅ 100% backtested and data-driven strategies (10+ years) 📅 Hurry! Offer valid only from today until 2nd of December 2024 Buy one strategy from our strategy list, and mail us which bonus strategy you would like to receive. 👉 Don’t miss this opportunity to level up your trading game—act now!
+
+decision: 
+
+## Quantified Strategies - 771371fb43da1380
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Today, we test what happens after a stock becomes overbought. Why? Because one of the first things many of us learn in trading is this: When a market is overbought, it’s time to sell. It sounds logical. Prices have already gone up. Buyers must be exhausted.
+
+decision: 
+
 ## Quantified Strategies - 78359e4803c6aa2e
 - confidence: 0.1
 - testability: not_testable
@@ -46938,6 +47775,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If you’re modeling a strategy, specify when the signal becomes observable and when your order could actually be filled. Include every qualifying day during the test period and document any exclusions. Consecutive qualifying days can come from one extended market sell-off. Report the number of signals and describe whether they cluster in a few episodes.
+
+decision: 
+
+## Quantified Strategies - 832f39684be01057
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: My path to becoming a full-time trader began in August 2001, sparked by a perfect storm of being laid off after the dot-com bubble and a personal breakup. Before entering the markets, I earned an MSc from Heriot-Watt University and a business degree from the Norwegian School of Management, followed by two years as an auditor.
 
 decision: 
 
@@ -46995,6 +47841,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 98c89bf34f7438e5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Psychological Edge Understanding MAE is also a tool for trading psychology. Many traders abandon valid strategies because they cannot tolerate the “heat” or drawdowns of live trades. Knowing a system's historical MAE helps you to better tolerate inevitable losses and avoid emotional biases, such as selling at the bottom.
+
+decision: 
+
 ## Quantified Strategies - 998e49dfe4ac1a41
 - confidence: 0.1
 - testability: not_testable
@@ -47010,6 +47865,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The difference is not enormous. That itself is encouraging. If an edge disappears completely when the exit changes slightly, we should be suspicious. Here, several exit methods produced broadly similar results. This was one of the strongest findings in the entire experiment. At the top we had: MTUM: median PF 2.68
+
+decision: 
+
+## Quantified Strategies - 9a5c9a6b6f56e121
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We have built a long AND short bear strategy that only trades when volatility picks up during a bear market. Both long and short have three parameters to enter a trade and just one parameter to define when to exit the trade. Long and short trades are the same for both market directions, but opposite values (of course).
 
 decision: 
 
@@ -47040,6 +47904,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - a1eb8c0a94d3fdad
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Thus, we can develop night trading strategies to take advantage of this bias. At the end of the post, we update the results of an overnight trading strategy we published in 2014. After-hours trading is when you buy and sell between the official market hours. Overnight trading is not like that. You place orders at the close or just seconds before the close.
+
+decision: 
+
 ## Quantified Strategies - a2d0fdbde533b382
 - confidence: 0.1
 - testability: not_testable
@@ -47058,12 +47931,48 @@ decision:
 
 decision: 
 
+## Quantified Strategies - a79d2db0c56430b7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Refining Stop Losses: By analyzing the MAE of a large sample of historical trades, you can identify the level of drawdown at which trades typically fail to recover. If your current stop-loss is consistently much wider than your strategy’s typical MAE, you might be able to shorten your stops, thereby improving your overall returns.
+
+decision: 
+
+## Quantified Strategies - a807e5144f4ec8ba
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But the path there didn’t start with brilliance. It started with failure. The “Gut-Wrenching” Beginning Like most people entering the market, Simons began with intuition. This is probably how most people approach the markets (unless you’re an engineer ). No models.
+
+decision: 
+
 ## Quantified Strategies - a9e50588e5b5d2a8
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Also record how much collateral the short side ties up. Similar premium amounts on the two sides can conceal very different potential losses. 6. Buy a stock straddle ahead of earnings A scheduled earnings release gives the straddle buyer a specific reason to expect movement. Gao, Xing and Zhang examined short-term, at-the-money stock straddles from 1996 through 2013.
+
+decision: 
+
+## Quantified Strategies - ab2dbf97da731c21
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We own stocks this week and stay in cash the rest of the time. If Monday is a holiday, we enter on Tuesday. Likewise, if Friday is a holiday, we exit on Thursday.
+
+decision: 
+
+## Quantified Strategies - acfed475d6e85045
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is unlikely to continue endlessly, as 2022 proved. Step 2: Trade both from the long and short side If you’re a stock trader, you probably know why short-selling is difficult. Most of the time, shorting is just a money-wasting exercise. But in a bear market, short strategies start working.
 
 decision: 
 
@@ -47082,6 +47991,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If a decision depends on the final closing print, when would the order have been sent? A test that uses the closing auction should establish that the information needed for the signal was available before the order deadline. Moving the entry to the next morning changes the question completely. By then the entire overnight move has taken place. 3.
+
+decision: 
+
+## Quantified Strategies - b24ed1723163c0ac
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The years from 2010 until 2022 have been a very long bullish cycle that was fueled by money printing, quantitative easing, and in some parts of the world even negative nominal interest rates. This is unlikely to continue endlessly, as 2022 proved. Step 2: Trade both from the long and short side If you’re a stock trader, you probably know why short-selling is difficult.
 
 decision: 
 
@@ -47118,6 +48036,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: FXI low close within a narrow range study. 21. Connors Double Seven Connors’ Double Seven buys a short closing low within a longer uptrend and exits on a closing high. Seven names the lookback it does not prescribe a week-long holding period. Connors Double Seven study.
+
+decision: 
+
+## Quantified Strategies - bc2fa2883c22706e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Every trader has experienced the anxiety of watching a trade move immediately into the red before eventually turning profitable. Conversely, we’ve all watched a winning trade peak, only to see those profits evaporate before we finally hit “sell.” To improve a trading strategy, you must move beyond just looking at the final win or loss
 
 decision: 
 
@@ -47181,6 +48108,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Today, we look at what the eighth wonder of trading is - compounding returns (the eighth wonder presumably said by Albert Einstein). Most traders focus on entries, exits, win rates, and indicators. But sometimes the biggest difference in long-term returns comes from something much simpler: how small details move the needle.
+
+decision: 
+
+## Quantified Strategies - c400b1288a9c158a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 🔥 Buy One Trading Strategy, Get One FREE! 🔥 Black Friday Special Offer 🎉 This Black Friday, we’re doubling your value!
 
 decision: 
 
@@ -47319,12 +48255,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - dae495872349ac1f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Overnight trading is not like that. You place orders at the close or just seconds before the close. You sell at the open the next day or put in a limit or market order at or very near the opening bell. There are good reasons why you should keep positions overnight, at least in the stock market. Some markets rise during the night period.
+
+decision: 
+
 ## Quantified Strategies - db3ecbc9192894c2
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: These details are hard to recover from a screenshot alone. When you reproduce a test, keep your choices separate from the author’s. A commission estimate, a different entry time, or replacing an index with an ETF can explain why results diverge. Write the simplest version first. If you add a volatility filter afterward, save a separate version so you can see which choice changed the result.
+
+decision: 
+
+## Quantified Strategies - dbf4b196c5ca5ae0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Rolling Returns A useful way to evaluate long-term performance is by looking at rolling returns. This approach calculates the annualized return for every possible starting point in history rather than relying on a single entry date. It reduces the impact of timing luck and provides a more realistic picture of how the market behaves. When using rolling returns, the data shows that:
 
 decision: 
 
@@ -47352,6 +48306,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Find Quantified Strategies on Twitter If you searched for Quantified Strategies Twitter or Quantified Strategies X, the account is @QuantifiedStrat. Use the feed to find research questions, then turn one idea into a clearly defined event, an observable entry, and a comparison you can reproduce. Our Substack research archive is another place to explore systematic strategy examples.
+
+decision: 
+
+## Quantified Strategies - dde986ed54427168
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Volatility and bear markets are related: volatility “always” picks up when the market goes down. Is this good or bad for a trader or investor? Should you buy or sell stocks in a volatile market? Let’s find out: Short-term traders should continue doing business as usual.
 
 decision: 
 
@@ -47562,12 +48525,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - fb6dbd68007d9769
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Both long and short have three parameters to enter a trade and just one parameter to define when to exit the trade. Long and short trades are the same for both market directions, but opposite values (of course). The equity curve of the long and short strategy looks like the image shown below.
+
+decision: 
+
 ## Quantified Strategies - fd10a2f2310cbc87
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Strategies that select individual stocks, especially from historical index members, can be heavily affected. Momentum strategies may be particularly vulnerable because they often buy stocks that have recently gone up a lot, including speculative companies that later crash or disappear.
+
+decision: 
+
+## Quantified Strategies - fd1f0e19bef4e017
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For example, we manually enter our trades into a spreadsheet every day. While it might seem easier to export the data automatically, doing it manually forces us to review every trade and often helps us notice details we might otherwise miss. When we were day trading stocks in the past, this sometimes meant entering hundreds of trades per day. Keep a trading journal
 
 decision: 
 

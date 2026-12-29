@@ -1,0 +1,52 @@
+{
+  "claim_id": "03a219b509159a16",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "f692aa1d585a749b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-nasdaq-beating-2-etf-strategy",
+  "published_at": "2025-08-22T08:10:11Z",
+  "title": "The Nasdaq-Beating 2-ETF Strategy",
+  "language": "en",
+  "quoted_text": "You might want to swap TQQQ with QLD (2x leverage to Nasdaq 100). Rebalancing for Success You need an annual rebalance. This step occurs on the first trading day of January each year to restore the portfolio's target weightings. The results from backtesting indicate that rebalancing annually or quarterly does not significantly alter the outcome. Why This Simple Method Might Deliver",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This step occurs on the first trading day of January each year to restore the portfolio's target weightings.",
+  "stop_rule": null,
+  "target_rule": "This step occurs on the first trading day of January each year to restore the portfolio's target weightings.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

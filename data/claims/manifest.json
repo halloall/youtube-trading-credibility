@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-29T17:51:19Z",
+  "updated_at": "2026-12-29T19:50:05Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 8627,
+    "claims": 8738,
     "channels": 9,
-    "sources_processed": 1097,
-    "sources_with_claims": 762,
-    "testable": 667,
-    "partly_testable": 2796,
-    "not_testable": 5164,
-    "pending": 667,
-    "needs_human": 7960
+    "sources_processed": 1162,
+    "sources_with_claims": 802,
+    "testable": 669,
+    "partly_testable": 2838,
+    "not_testable": 5231,
+    "pending": 669,
+    "needs_human": 8069
   },
   "by_channel": {
     "algomatic-trading-database": {
@@ -27,12 +27,12 @@
     "algorithmic-advantage": {
       "channel": "The Algorithmic Advantage",
       "channel_id": "web-algoadvantage",
-      "total": 348,
+      "total": 358,
       "testable": 2,
-      "partly_testable": 82,
-      "not_testable": 264,
+      "partly_testable": 83,
+      "not_testable": 273,
       "pending": 2,
-      "needs_human": 346
+      "needs_human": 356
     },
     "hangukquant-research": {
       "channel": "HangukQuant Research",
@@ -77,12 +77,12 @@
     "quantified-strategies": {
       "channel": "Quantified Strategies",
       "channel_id": "web-quantifiedstrategies",
-      "total": 1114,
-      "testable": 110,
-      "partly_testable": 633,
-      "not_testable": 371,
-      "pending": 110,
-      "needs_human": 1004
+      "total": 1215,
+      "testable": 112,
+      "partly_testable": 674,
+      "not_testable": 429,
+      "pending": 112,
+      "needs_human": 1103
     },
     "speculation-lab": {
       "channel": "投机实验室",
@@ -106,22 +106,22 @@
     }
   },
   "by_testability": {
-    "testable": 667,
-    "partly_testable": 2796,
-    "not_testable": 5164
+    "testable": 669,
+    "partly_testable": 2838,
+    "not_testable": 5231
   },
   "by_source_type": {
-    "blog": 2904,
+    "blog": 3015,
     "telegram": 3,
     "video": 5720
   },
   "by_asset_class": {
-    "crypto": 641,
+    "crypto": 644,
     "equity": 385,
-    "etf": 949,
-    "futures": 561,
+    "etf": 976,
+    "futures": 565,
     "fx": 58,
-    "unknown": 6033
+    "unknown": 6110
   },
   "by_timeframe": {
     "15m": 125,
@@ -129,42 +129,42 @@
     "1m": 98,
     "4h": 182,
     "5m": 111,
-    "daily": 1540,
-    "unknown": 6228,
-    "weekly": 114
+    "daily": 1560,
+    "unknown": 6316,
+    "weekly": 117
   },
   "by_review": {
-    "pending": 667,
+    "pending": 669,
     "accepted": 0,
     "rejected": 0,
-    "needs_human": 7960
+    "needs_human": 8069
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-29T17:51:19Z",
-    "source": "all",
-    "channel": "all",
+    "at": "2026-12-29T19:50:05Z",
+    "source": "blog",
+    "channel": "quantified-strategies,algomatic-trading-database,algorithmic-advantage,hangukquant-research,pyquant-news",
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 1602,
-    "sources_excluded": 505,
-    "sources_skipped": 1089,
+    "sources_seen": 848,
+    "sources_excluded": 0,
+    "sources_skipped": 783,
     "sources_quality_skipped": 0,
-    "sources_processed": 8,
-    "sources_with_claims": 8,
-    "claims_created": 105,
-    "claims_duplicates": 3,
+    "sources_processed": 65,
+    "sources_with_claims": 40,
+    "claims_created": 111,
+    "claims_duplicates": 23,
     "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 7960
+    "count": 8069
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
-    "count": 667
+    "count": 669
   }
 }

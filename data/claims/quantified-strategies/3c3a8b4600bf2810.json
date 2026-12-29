@@ -1,0 +1,61 @@
+{
+  "claim_id": "3c3a8b4600bf2810",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "11db2c54c8572d10",
+  "source_url": "https://quantifiedstrategies.substack.com/p/overnight-trading-strategies-nighttime-ee0",
+  "published_at": "2024-05-18T12:35:38Z",
+  "title": "Overnight Trading Strategies: Nighttime Trading Tactics and Insights",
+  "language": "en",
+  "quoted_text": "This is something you can take advantage of when you are building strategies. You are looking to find edges from holding from the close to the next open. The time frame is short, but there are reasons why this should work. Just have a look at the below chart that shows the accumulated returns of owning the S&P 500 from the close to the open the next day since SPY’s inception in 1993.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The time frame is short, but there are reasons why this should work.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Just have a look at the below chart that shows the accumulated returns of owning the S&P 500 from the close to the open the next day since SPY’s inception in 1993."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

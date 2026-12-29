@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2026-12-29T17:51:19Z
-Total testable claims: 667
+Generated: 2026-12-29T19:50:05Z
+Total testable claims: 669
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 22 testable
 
@@ -103,10 +103,12 @@ No testable claims.
 | 77c49dd516ddb9d9 | MSFT | daily | entry: It calculates two averages of recent closing prices (one short-term, one long-term) and buys when the short-term average crosses above the long-term average. / target/exit: The reverse counts as a sell signal. |
 | 9b3a1574f91f43b8 | SPY | daily | entry: The strategy buys when the z-score drops below -1.5 / target/exit: The strategy buys when the z-score drops below -1.5 and exits when the price returns to its average (the z-score crosses above 0). |
 
-## Quantified Strategies (quantified-strategies, web-quantifiedstrategies) - 110 testable
+## Quantified Strategies (quantified-strategies, web-quantifiedstrategies) - 112 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 740e62e5d7ea3d59 | SPY | daily | entry: The close closes below the lower band. The best results are clustered around 6-10 days (periods) and an ATR from 1 to 1.5. / target/exit: Sell when the close is above the “typical price”. |
+| a517953ce6d62767 | SPY | daily | entry: The close closes below the lower band. / target/exit: Sell when the close is above the “typical price”. |
 | 23ab820e82e2e962 | SPY | daily | entry: The three-period SPY RSI study tested entering at the next open instead of the signal close, while retaining the same close-based recovery / target/exit: The three-period SPY RSI study tested entering at the next open instead of the signal close, while retaining the same close-based recovery exit. |
 | d984144ef4209d2f | SPY | daily | entry: The three-period SPY RSI study tested entering at the next open instead of the signal close, while retaining the same close-based recovery / target/exit: The three-period SPY RSI study tested entering at the next open instead of the signal close, while retaining the same close-based recovery exit. |
 | 1f55d57cde605c48 | SPY | daily | entry: Pullback trading strategies buy after a decline in anticipation of a rebound. / target/exit: The rule gives the trader a way to recognize a rebound, but the price at that exit can still be below the purchase price. |

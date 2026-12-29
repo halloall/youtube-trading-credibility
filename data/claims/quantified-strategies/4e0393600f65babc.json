@@ -1,0 +1,61 @@
+{
+  "claim_id": "4e0393600f65babc",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9188eaccd83f99c7",
+  "source_url": "https://quantifiedstrategies.substack.com/p/bear-market-trading-strategies-what",
+  "published_at": "2025-09-21T07:59:57Z",
+  "title": "BEAR MARKET TRADING STRATEGIES — WHAT IS IT? (RULES, SETUP, BACKTEST, RETURNS) 📉📊",
+  "language": "en",
+  "quoted_text": "The backtests below are done on S&P 500/SPY from its inception in 1993 until today. SPY is the oldest ETF still around and thus has a long time series to backtest on. We have built a long AND short bear strategy that only trades when volatility picks up during a bear market. Both long and short have three parameters to enter a trade and just one parameter to define when to exit the trade.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "bear market",
+  "entry_rule": "Both long and short have three parameters to enter a trade and just one parameter to define when to exit the trade.",
+  "exit_rule": "Both long and short have three parameters to enter a trade and just one parameter to define when to exit the trade.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The backtests below are done on S&P 500/SPY from its inception in 1993 until today."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

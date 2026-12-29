@@ -191,6 +191,64 @@ channels:
     assert items[0]["published_at"] == "2026-12-02T09:21:34Z"
 
 
+def test_run_fetch_substack_archive_skips_paid_without_fetching(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: Quantified Strategies
+    channel_id: web-quantifiedstrategies
+    slug: quantified-strategies
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: rss
+        base_url: https://quantifiedstrategies.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+""",
+        encoding="utf-8",
+    )
+    archive = (
+        '{"posts":['
+        '{"title":"Free post","canonical_url":"https://quantifiedstrategies.substack.com/p/free",'
+        '"post_date":"2026-12-28T10:16:22Z","audience":"everyone"},'
+        '{"title":"Paid post","canonical_url":"https://quantifiedstrategies.substack.com/p/paid",'
+        '"post_date":"2026-12-27T10:16:22Z","audience":"only_paid"}'
+        '],"nextCursor":null}'
+    )
+
+    class ArchiveFetcher(FakeFetcher):
+        def allowed(self, _url):
+            return True
+
+    fake = ArchiveFetcher(
+        {
+            "https://quantifiedstrategies.substack.com/api/v1/archive?sort=new&limit=25": archive,
+            "https://quantifiedstrategies.substack.com/p/free": fixture("substack_free_article.html"),
+        }
+    )
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=10,
+        fetcher=fake,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 1
+    assert summary["totals"]["skipped_paid"] == 1
+    row = summary["channels"]["quantified-strategies"]["sources"][0]
+    assert row["listing_sources"] == ["substack_archive"]
+    assert row["skipped_paid"] == 1
+    assert "https://quantifiedstrategies.substack.com/p/paid" not in fake.calls
+    items = load_all_items(data_dir)
+    assert [i["url"] for i in items] == ["https://quantifiedstrategies.substack.com/p/free"]
+
+
 def test_parse_sitemap():
     items = parse_sitemap(fixture("tradesmax_sitemap.xml"), "https://www.tradesmax.com/sitemap.xml")
     assert len(items) == 20

@@ -1,0 +1,57 @@
+{
+  "claim_id": "327b72a734611e7b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2a1a8f2bf8b9f247",
+  "source_url": "https://quantifiedstrategies.substack.com/p/russell-2000-death-cross-trading-38d",
+  "published_at": "2024-08-27T09:56:13Z",
+  "title": "Russell 2000 Death Cross Trading Strategy: Backtesting and Returns Analysis",
+  "language": "en",
+  "quoted_text": "* There have been 25 Russell Death Crosses since 1988. * The S&P 500 rose in 21 of those cases (84%). * The biggest winner was in 2020, when the S&P 500 gained 60.8%. * The most recent Russell Death Cross occurred in 2022, and the S&P 500 has fallen since then. * Drawdowns were generally sizable, even for the winners. Below is the equity curve of the strategy (shown in the image)",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "* The S&P 500 rose in 21 of those cases (84%). * The biggest winner was in 2020, when the S&P 500 gained 60.8%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 60.8,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "84%",
+      "60.8%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

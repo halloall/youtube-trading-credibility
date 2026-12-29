@@ -1,0 +1,16 @@
+{
+  "item_id": "5ebaada0e9796209",
+  "channel_id": "web-quantifiedstrategies",
+  "channel_name": "Quantified Strategies",
+  "channel_slug": "quantified-strategies",
+  "title": "Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)",
+  "published_at": "2024-08-21T10:46:14Z",
+  "url": "https://quantifiedstrategies.substack.com/p/williams-r-trading-strategy-williams-203",
+  "source_type": "rss",
+  "source_url": "https://quantifiedstrategies.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T19:48:13Z",
+  "char_count": 1061,
+  "text": "In this post, we explain how to use Williams %R in a trading strategy, and finally, we backtest trading strategies to see if Williams %R works. Does it work? Our conclusion is that Williams %R seems to work pretty well.\n\nWe backtest the Williams %R trading strategy on the S&P 500 (SPY) and we make the following trading rules:\n\nEntry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30.\n\nBy using optimization we get, perhaps as expected, the best results on short lookback periods. We used a minimum lookback period of two days and a maximum of 25 days. All tests gave a profit factor of two or more, except for 25 days which produced 1.9.\n\nThe best result is by using a two-day lookback period. This gives the equity curve shown below.\n\nWe test different trading strategies to get the comparison with RSI and explain which works best for different settings. Check out here>>\n\nhttps://www.quantifiedstrategies.com/williams-r-trading-strategy/"
+}

@@ -56,6 +56,7 @@ ALLOWED_ENTRY_BLOCKS = (
     "close_lowest",
     "williams_r",
     "bollinger_breakout",
+    "keltner_breakout",
     "zscore",
     "momentum_cross",
     "weekday_pullback",
@@ -82,6 +83,7 @@ ALLOWED_EXIT_BLOCKS = (
     "prev_high_exit",
     "williams_r_exit",
     "bollinger_exit",
+    "typical_price_exit",
     "zscore_exit",
     "session_end_exit",
     "pair_flip_exit",
@@ -378,6 +380,11 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
+        elif kind == "keltner_breakout":
+            _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be an integer >= 2")
+            _require(_is_number(block.get("atr_mult")) and float(block.get("atr_mult")) > 0, f"{prefix}.atr_mult must be a positive number")
+            _require(block.get("relation", "auto") in ("above_upper", "below_lower", "auto"), f"{prefix}.relation is invalid")
+            _require(block.get("atr_method", "sma") in ALLOWED_ATR_METHODS, f"{prefix}.atr_method must be sma or wilder")
         elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout", "linreg_hook", "pair_flip", "vix_term_entry", "fomc_entry"):
             if kind == "ma_cross":
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
@@ -619,6 +626,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_number(block.get("value")), f"exit[{idx}].value must be a number")
         if block.get("block") == "prev_high_exit":
             _require(_is_int(block.get("lookback", 1)) and block.get("lookback", 1) >= 1, f"exit[{idx}].lookback must be a positive integer")
+        if block.get("block") == "typical_price_exit":
+            _require(block.get("relation", "above") in ("above", "below"), f"exit[{idx}].relation must be above or below")
         if block.get("block") == "session_end_exit":
             _require(timeframe != "1d", f"exit[{idx}].session_end_exit requires an intraday timeframe")
         if block.get("block") == "macd_cross_exit":

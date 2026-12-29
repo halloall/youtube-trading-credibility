@@ -1,0 +1,68 @@
+{
+  "claim_id": "abbd3eec21f08e6f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2e071d85509d4df5",
+  "source_url": "https://quantifiedstrategies.substack.com/p/is-short-interest-a-bearish-or-bullish",
+  "published_at": "2026-03-04T14:01:31Z",
+  "title": "Is Short Interest A Bearish Or Bullish Signal?",
+  "language": "en",
+  "quoted_text": "Short interest represents the number of shares currently sold short but not yet repurchased, expressed as a percentage of total shares outstanding. Investors also track the short-interest ratio, often called “days to cover.” This metric divides total short interest by average daily trading volume and estimates how many days it would take short sellers to buy back their positions.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Investors also track the short-interest ratio, often called “days to cover.” This metric divides total short interest by average daily trading volume and estimates how many days it would take short sellers to buy back their positions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1808
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Investors also track the short-interest ratio, often called “days to cover.” This metric divides total short interest by average daily trading volume and estimates how many days it would take short sellers to buy back their positions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

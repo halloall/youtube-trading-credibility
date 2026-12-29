@@ -1,0 +1,62 @@
+{
+  "claim_id": "86d9df5f0287e58e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d086f38c9244b23a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/triple-top-chart-pattern-trading",
+  "published_at": "2024-05-03T20:36:00Z",
+  "title": "Triple Top Chart Pattern Trading Strategy Explained — Does It Work? (Backtest Analysis)",
+  "language": "en",
+  "quoted_text": "To trade the Triple Top pattern, you have to wait for the pattern to be confirmed by a break below the support level. Then, you may place a market sell order or a limit sell order at the breakout level if the breakout candlestick is too long. You might put a stop-loss order above the resistance level formed by the triple top to limit potential losses in case the trade doesn’t go as expected.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then, you may place a market sell order or a limit sell order at the breakout level if the breakout candlestick is too long.",
+  "stop_rule": "You might put a stop-loss order above the resistance level formed by the triple top to limit potential losses in case the trade doesn’t go as expected.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You might put a stop-loss order above the resistance level formed by the triple top to limit potential losses in case the trade doesn’t go as expected."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
