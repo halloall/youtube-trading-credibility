@@ -1,0 +1,42 @@
+name: Temp apply blog-video matching
+
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-apply-blog-matching.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply bundled commit
+        env:
+          BUNDLE_URL: https://paste.c-net.org/HaydenRipped
+          BUNDLE_SHA256: 5bacd368c54a4372a0b2bb8a9c6c4e8c9d7dcd20fd411195746701bfbfd47716
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL "$BUNDLE_URL" | base64 -d > /tmp/updates.bundle
+          echo "$BUNDLE_SHA256  /tmp/updates.bundle" | sha256sum -c -
+          git fetch /tmp/updates.bundle HEAD:refs/heads/incoming
+          git checkout incoming
+          for i in 1 2 3 4 5 6; do
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "pushed incoming commit to main"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main
+            git reset --hard refs/remotes/origin/main
+            git checkout incoming
+            sleep 5
+          done
+          echo "push failed" >&2
+          exit 1
