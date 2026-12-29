@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          curl -fsSL --retry 3 -o /tmp/phase4_all.tgz "https://tmpfiles.org/dl/wiApE6tIdOGY/phase4_all.tgz"
+          curl -fsSL --retry 3 -o /tmp/phase4_all.tgz "https://tmpfiles.org/dl/1798519833.152bcc9723ec1ec9/wiApE6tIdOGY/phase4_all.tgz"
           tar xzf /tmp/phase4_all.tgz -C .
           git add -A
           if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
