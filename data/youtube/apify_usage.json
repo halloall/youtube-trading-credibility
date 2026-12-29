@@ -1,16 +1,46 @@
 {
   "schema": "Apify run ledger: 1 run = 1 successful transcript ($0.00276); error rows (TranscriptsDisabled etc.) are free; buckets are UTC calendar months.",
-  "updated_at": "2026-12-29T01:13:42Z",
+  "updated_at": "2026-12-29T01:33:00Z",
   "monthly_cap": 1800,
-  "months": {},
-  "totals": {
-    "runs": 0,
-    "transcripts": 0,
-    "no_captions": 0,
-    "errors": 0,
-    "requests": 0,
-    "batch_calls": 0,
-    "invocations": 0
+  "months": {
+    "2026-12": {
+      "runs": 3,
+      "transcripts": 3,
+      "no_captions": 90,
+      "errors": 7,
+      "requests": 100,
+      "batch_calls": 1,
+      "invocations": 1,
+      "last_run_at": "2026-12-29T01:33:00Z"
+    }
   },
-  "last_run": null
+  "totals": {
+    "runs": 3,
+    "transcripts": 3,
+    "no_captions": 90,
+    "errors": 7,
+    "requests": 100,
+    "batch_calls": 1,
+    "invocations": 1
+  },
+  "last_run": {
+    "enabled": true,
+    "month": "2026-12",
+    "max_runs": 1800,
+    "monthly_cap": 1800,
+    "runs_spent": 3,
+    "runs_spent_this_month": 3,
+    "monthly_remaining": 1797,
+    "run_remaining": 1797,
+    "batch_calls": 1,
+    "transcripts": 3,
+    "no_captions": 90,
+    "errors": 7,
+    "requests": 100,
+    "estimated_cost_usd": 0.0083,
+    "estimated_cost_this_month_usd": 0.0083,
+    "stop_reason": "",
+    "started_at": "2026-12-29T01:22:31Z",
+    "finished_at": "2026-12-29T01:33:00Z"
+  }
 }
