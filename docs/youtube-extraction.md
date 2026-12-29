@@ -102,7 +102,7 @@ Why: yt-dlp is blocked from datacenter IPs (Buffy cloud VM and GitHub Actions bo
 
 ### Source order (`--source`)
 
-- `auto` (default): yt-dlp first (probed once on the first pending video); when the IP is blocked or rate-limited, the rest of the run switches to Apify batches. Apify handles up to 100 ids per actor run and stores the metadata in the catalog. For ids Apify returns as `TranscriptsDisabled` (catalog reason `no_captions`), Supadata is called when `--supadata-max-credits > 0`. Whisper is last (only when `--whisper` is on and yt-dlp can download audio). TubeAlfred is off in `auto` while Apify is enabled. Permanent non-caption errors from Apify (e.g. `NoTranscriptFound`, catalog reason `no_transcript_found`) are terminal and never sent to Supadata.
+- `auto` (default): yt-dlp first (probed once on the first upload yt-dlp would actually attempt; transcribed and captions-off rows are skipped by the probe); when the IP is blocked or rate-limited, the rest of the run switches to Apify batches (the batch scan restarts the probed channel from the top and fills batches round-robin across channels). Apify handles up to 100 ids per actor run and stores the metadata in the catalog. For ids Apify returns as `TranscriptsDisabled` (catalog reason `no_captions`), Supadata is called when `--supadata-max-credits > 0`. Whisper is last (only when `--whisper` is on and yt-dlp can download audio). TubeAlfred is off in `auto` while Apify is enabled. Permanent non-caption errors from Apify (e.g. `NoTranscriptFound`, catalog reason `no_transcript_found`) are terminal and never sent to Supadata.
 - `apify`: Apify batches only (no yt-dlp probe), with the same Supadata fallback for `TranscriptsDisabled` ids.
 - `supadata`: Supadata only, one video per request (needs catalog dates for the month window; no yt-dlp calls).
 - `tubealfred`: extra option, TubeAlfred only (`--tubealfred-max-credits`, default 0 = off).
@@ -114,7 +114,8 @@ Why: yt-dlp is blocked from datacenter IPs (Buffy cloud VM and GitHub Actions bo
 - Cost: $0.00276 per successful transcript (one "run" in the ledger). Error rows (`error: true`, `success: false`, e.g. `error_type: "TranscriptsDisabled"`) are not charged.
 - Mapping: `non_timestamped` -> `text`, `timestamped` -> `segments` (`start`/`duration` in seconds -> `{"start", "end", "text"}`), `language_code` normalized (`zh-Hans`, `zh-Hant`, `en`), `is_generated`/`source_type` -> `transcript_source` `auto` or `manual`; same `TRANSCRIPT_FIELDS` row as yt-dlp/TubeAlfred. Metadata `title`, `description`, `channel_id`, `channel_name`, `video_duration_seconds`/`total_seconds`, `view_count`, `tags`, `was_live`, `upload_date` -> catalog fields (`view_count`, `tags`, `was_live` are catalog fields now).
 - Error rows: `TranscriptsDisabled` -> result `no_captions` with catalog `transcript_status: unavailable`, `transcript_reason: no_captions` (the only Supadata candidate); other permanent errors -> `unavailable` with the snake_case error type as reason (e.g. `no_transcript_found`); transient errors (`IpBlocked`, `RequestBlocked`, ...) are not cached, the row stays failed and is retried on a later run.
-- Cache: `data/youtube/apify_cache.jsonl` stores transcripts and no_captions rows keyed by `video_id`; a repeat run (or a rerun after a crash) reads the cache first and never pays twice. Cached transcripts are pruned once the catalog row is `ok`.
+- Cache: `data/youtube/apify_cache.jsonl` stores transcripts and no_captions rows keyed by `video_id`; a repeat run (or a rerun after a crash) reads the cache first and never pays twice. Cached transcripts are pruned once the catalog row is `ok`. Cached captions-off rows are replayed for free on later runs to retry Supadata (see below), so they are not sent to the actor again.
+- Batch selection: up to 100 ids per actor call, collected round-robin across the active channels, capped by the remaining run and monthly budget; only ids missing from the cache are sent to the actor.
 - Budget: `--apify-max-runs N` (default 0 = Apify off; hard cap on successful transcripts in this run), `--apify-monthly-cap` (default 1800) against `data/youtube/apify_usage.json`. The batch size is capped by the remaining run and monthly budget, so spend can never exceed the cap. Ledger fields per UTC month: `runs`, `transcripts`, `no_captions`, `errors`, `requests`, `batch_calls`, `invocations`.
 
 ### Supadata (`src/youtube/supadata.py`)
@@ -209,29 +210,30 @@ To continue a partially finished backfill: dispatch `youtube-backfill.yml` again
 | After each new batch | Classify new videos, update catalog | Freebuff session (effort ultra) |
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
-## First backfill status (as of 2026-12-29 00:10 UTC)
+## Backfill status (as of 2026-12-29 02:35 UTC)
 
-| Channel | Uploads listed (cap 500) | Catalog rows (RSS) | Transcripts |
-| --- | ---: | ---: | ---: |
-| XTrader猫姐美股 | 255 | 15 | 0 |
-| ARK Invest | 500 (capped) | 15 | 0 |
-| Brooks Trading Course | 498 | 15 | 0 |
-| 罗尼交易指南 | 500 (capped) | 15 | 0 |
-| The Rumers | 71 | 15 | 0 |
-| StockTalkwithJay美股 | 240 | 15 | 0 |
-| 投机实验室 | 174 | 15 | 0 |
-| 美股投资网 | 483 | 15 | 0 |
-| The Inner Circle Trader | 500 (capped) | 15 | 0 |
-| Money or Life 美股频道 | 348 | 15 | 0 |
-| 牛顿师兄 | 447 | 15 | 0 |
-| **Total** | **4,016** | **165** | **0** |
+Real runs via `youtube-backfill.yml` (`source=auto`, `apify_max_runs=1800`, `supadata_max_credits=50`, `channel=all`, `months=12`, `max_transcripts=150`; one job at a time). yt-dlp is blocked on every runner, so every run goes Apify batches -> Supadata for `TranscriptsDisabled` only.
 
-- In git: `data/youtube/catalog.jsonl` (165 rows, all `transcript_status: pending`), `data/youtube/uploads/*.json` (11 listing caches), `data/youtube/manifest.json`. No `data/youtube/transcripts/` files yet.
-- Remaining backfill: 165 catalog videos + 4,016 listed uploads (4,013 not yet in the catalog). The exact count inside the 12-month window is unknown until upload dates are resolved from metadata, which is blocked. The 3 channels capped at 500 uploads need `--max-list 0` to list older uploads.
-- Blocked fetches (2026-12-28 23:47 UTC, Buffy cloud VM, egress 147.135.105.33): every metadata/player request -> `Sign in to confirm you're not a bot`; 3 blocked errors; exit code 3; 0 transcripts.
-- Blocked fetches (2026-12-29 00:06 UTC, GitHub Actions `youtube-backfill.yml` run 52413949864, Azure eastus2): same block on the first 3 channels; exit code 3 -> workflow warning; 0 transcript attempts; 0 transcripts; data commit `7aa0927`.
-- TubeAlfred: no CLI and no key in the Buffy VM or in Actions, so the limited-credit fallback was not used.
-- To unblock: run from an IP YouTube allows (residential machine: `uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150`, repeat until remaining is 0), or give yt-dlp authenticated YouTube cookies, or add a transcript API key (Manifold, 250 free credits/month) as fallback.
+- Spend: Apify 233 / 1,800 runs used this month (233 successful transcripts, about $0.64 of the free-plan allowance at $0.00276 each; 416 ids requested in 7 actor calls, 32 transient item errors, rest error rows TranscriptsDisabled/NoTranscriptFound are free). Supadata 62 / 100 credits used this month (3 generated transcripts, 3 errors, 6 requests); the remaining 38 credits are below the ~40-50 credits of the next captions-off video, so Supadata stops at once (`monthly_cap`) until 2027-01.
+- Catalog: 444 videos, 236 transcripts (68 human captions, 168 auto captions; all from Apify), 117 pending (47 not decided yet + 70 captions-off `pending/no_captions` waiting for Supadata credits), 78 unavailable (75 XTrader `no_captions` + 3 `no_transcript_found`), 13 failed (transient Apify/Supadata item errors, retried next run). Remaining listed backlog: 3,665.
+
+| Channel | Uploads listed (cap 500) | Transcripts | Pending | Unavailable | Failed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| XTrader猫姐美股 | 255 | 5 | 14 | 78 | 3 |
+| ARK Invest | 500 (capped) | 42 | 10 | 0 | 0 |
+| Brooks Trading Course | 498 | 42 | 0 | 0 | 0 |
+| 罗尼交易指南 | 500 (capped) | 2 | 15 | 0 | 0 |
+| The Rumers | 71 | 39 | 11 | 0 | 2 |
+| StockTalkwithJay美股 | 240 | 10 | 24 | 0 | 0 |
+| 投机实验室 | 174 | 30 | 6 | 0 | 3 |
+| 美股投资网 | 483 | 37 | 3 | 0 | 2 |
+| The Inner Circle Trader | 500 (capped) | 28 | 4 | 0 | 0 |
+| Money or Life 美股频道 | 348 | 1 | 14 | 0 | 3 |
+| 牛顿师兄 | 447 | 0 | 16 | 0 | 0 |
+| **Total** | **4,016** | **236** | **117** | **78** | **13** |
+
+- Blockers: yt-dlp stays blocked from datacenter IPs (Buffy cloud VM and GitHub Actions; expected, `auto` falls through to Apify). Supadata free plan = 100 credits/month, so only 3 captions-off videos were AI-transcribed so far; XTrader's recent uploads are ~87% captions-off (`TranscriptsDisabled`, long videos ~20 min = ~40 credits each), so most stay `pending/no_captions` until Supadata credits reset. Four channels are capped at 500 listed uploads (`--max-list 0` lifts the cap).
+- To continue: dispatch `youtube-backfill.yml` again with the same inputs (each run ≈ 70-85 Apify transcripts, ~$0.20-0.25). While Supadata is capped, `pending/no_captions` rows still take part of the 150 attempts per run as free cache replays (no Apify charge, no Supadata request).
 
 ## Order of work
 
