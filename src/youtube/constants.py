@@ -106,6 +106,47 @@ SUPADATA_POLL_MAX_ATTEMPTS = 45
 SUPADATA_UNKNOWN_DURATION_ESTIMATE = 30
 SUPADATA_USAGE_FILENAME = "supadata_usage.json"
 
+# loader.to / y2down.cc audio download (p.savenow.to API) for the whisper fallback.
+# Free key: 25 requests on the account, then pay-as-you-go (crypto only).
+WEBDL_API_KEY_ENV = "VIDEODOWNLOADAPI_KEY"
+WEBDL_BASE_URL = "https://p.savenow.to"
+WEBDL_DOWNLOAD_PATH = "/api/v2/download"
+WEBDL_TIMEOUT_SECONDS = 40.0
+WEBDL_POLL_INTERVAL_SECONDS = 2.0
+WEBDL_POLL_TIMEOUT_SECONDS = 180.0
+WEBDL_DEFAULT_MONTHLY_CAP = 25
+WEBDL_FORMATS = ("mp3", "360")
+WEBDL_USAGE_FILENAME = "webdl_usage.json"
+
+# Free HTTP proxy pool for yt-dlp audio downloads (no key, no cost).
+# Only use free proxies for public video fetches; never for logins, keys or payments.
+# Sources in probe order: pre-tested monosans lists first (http, then socks5), proxifly next,
+# raw proxyscrape last.  A source list is already sorted fastest first, so only the first N
+# entries from each source are probed (N = --proxy-pool-size, default 120).
+PROXY_SOURCES = (
+    ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt", "http"),
+    ("monosans-socks5", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt", "socks5"),
+    ("proxifly-http", "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/http/data.txt", "http"),
+    (
+        "proxyscrape-http",
+        "https://api.proxyscrape.com/v4/free-proxy-list/get"
+        "?request=display_proxies&protocol=http&proxy_format=protocolipport&format=text&timeout=5000",
+        "http",
+    ),
+)
+PROXY_LIST_URL = PROXY_SOURCES[-1][1]
+PROXY_POOL_FILENAME = "proxy_pool.json"
+PROXY_PROBE_URL = "https://www.youtube.com/watch?v={video_id}"
+PROXY_PROBE_TIMEOUT_SECONDS = 7.0
+PROXY_PROBE_WORKERS = 30
+PROXY_MAX_TRIES_DEFAULT = 8
+PROXY_POOL_SIZE_DEFAULT = 120
+PROXY_MIN_AUDIO_BYTES = 100 * 1024
+PROXY_AUDIO_MAX_AGE_SECONDS = 3600.0
+PROXY_YTDLP_TIMEOUT_SECONDS = 180.0
+PROXY_DURATION_MARGIN_SECONDS = 30.0
+PROXY_DURATION_MARGIN_RATIO = 0.15
+
 # HTTP behaviour for the RSS fetcher.
 RSS_TIMEOUT_SECONDS = 25
 RSS_RETRIES = 2

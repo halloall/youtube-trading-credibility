@@ -26,7 +26,11 @@ from .constants import (
     SLEEP_MIN_SECONDS,
     SUPADATA_API_KEY_ENV,
     SUPADATA_DEFAULT_MONTHLY_CAP,
+    PROXY_MAX_TRIES_DEFAULT,
+    PROXY_POOL_SIZE_DEFAULT,
     TUBEALFRED_DEFAULT_MONTHLY_CAP,
+    WEBDL_API_KEY_ENV,
+    WEBDL_DEFAULT_MONTHLY_CAP,
     WHISPER_COMPUTE_TYPE,
     WHISPER_MAX_PER_RUN,
     WHISPER_MODEL,
@@ -51,6 +55,13 @@ from .supadata import (
     SupadataClient,
     SupadataError,
     estimate_credits as supadata_estimate_credits,
+)
+from .webdl import (
+    STOP_KINDS as WEBDL_STOP_KINDS,
+    DownloadClient as WebdlClient,
+    ProxyPool,
+    WebdlBudget,
+    WebdlError,
 )
 from .manifest import build_manifest, load_uploads_cache, save_manifest, save_uploads_cache
 from .rss import fetch_channel_rss
@@ -98,6 +109,9 @@ def _new_channel_stats() -> dict:
         "supadata_transcripts": 0,
         "supadata_no_captions": 0,
         "supadata_errors": 0,
+        "webdl_transcripts": 0,
+        "webdl_errors": 0,
+        "proxy_transcripts": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
         "tubealfred_errors": 0,
@@ -178,6 +192,9 @@ class Fetcher:
         apify_cache: dict[str, dict] | None = None,
         supadata: SupadataClient | None = None,
         supadata_budget: SupadataBudget | None = None,
+        webdl: WebdlClient | None = None,
+        webdl_budget: WebdlBudget | None = None,
+        proxy_pool: ProxyPool | None = None,
         blocked_threshold: int = BLOCKED_THRESHOLD,
         failure_threshold: int = FAILURE_THRESHOLD,
         log: Logger = print,
@@ -188,8 +205,26 @@ class Fetcher:
         self.transcript_index = transcript_index
         self.stats = stats
         self.source = source if source in SOURCES else "auto"
-        self.whisper_active = (bool(whisper) or self.source == "whisper") and self.source not in ("tubealfred", "supadata")
+        uses_webdl = self.source in ("auto", "apify", "whisper")
+        self.webdl = (
+            webdl
+            if uses_webdl and webdl is not None and webdl_budget is not None and webdl_budget.max_requests > 0
+            else None
+        )
+        self.webdl_budget = webdl_budget if self.webdl is not None else None
+        self.webdl_stopped = False
+        self.webdl_stop_kind = ""
+        # webdl is the audio source for whisper, so enabling it activates whisper too.
+        self.whisper_active = (
+            (bool(whisper) or self.source == "whisper" or self.webdl is not None)
+            and self.source not in ("tubealfred", "supadata")
+        )
         self.whisper_enabled = self.whisper_active
+        self.proxy_pool = (
+            proxy_pool
+            if uses_webdl and self.whisper_active and proxy_pool is not None and proxy_pool.max_tries > 0
+            else None
+        )
         self.whisper_remaining = max(0, int(whisper_max)) if self.whisper_active else 0
         self.whisper_used = 0
         self.whisper_model = whisper_model
@@ -780,8 +815,9 @@ class Fetcher:
                 )
                 return "old"
             if reason == "no_captions" and self.supadata is not None:
-                # TranscriptsDisabled: AI generation (Supadata) or the free whisper route.  When
-                # Supadata cannot run right now (stopped/limit/budget) the row stays pending: the
+                # TranscriptsDisabled: AI generation (Supadata) first, then yt-dlp via free
+                # proxy, then savenow API audio + whisper when Supadata is capped / out of
+                # budget / stopped.  When none can run right now the row stays pending: the
                 # Apify result is cached (free), so a later run retries without a new Apify run.
                 # route says which pass picks the row up next: 'supadata' while this month's
                 # credits cover the estimate, else 'whisper'.  Rows already routed to whisper are
@@ -798,17 +834,26 @@ class Fetcher:
                     "updated_at": fetched_at,
                 }
                 if routed_whisper or self.supadata_stopped:
+                    whisper_outcome = self._webdl_whisper_attempt(video_id, channel, row, stats)
+                    if whisper_outcome == "transcript":
+                        return "transcript"
                     self._merge([pending_update])
                     return "unavailable"
                 sd_outcome, sd_detail = self._supadata_request(video_id, channel, row, stats)
                 if sd_outcome == "transcript":
                     return "old" if old else "transcript"
                 if sd_outcome == "credits":
+                    whisper_outcome = self._webdl_whisper_attempt(video_id, channel, row, stats)
+                    if whisper_outcome == "transcript":
+                        return "transcript"
                     self._merge([pending_update])
                     return "unavailable"
                 if sd_outcome == "error":
                     if self.supadata_stopped:
-                        # 429 limit / auth: Supadata did not decide on this video; retry later.
+                        # 429 limit / auth: Supadata did not decide on this video; try webdl+whisper, else retry later.
+                        whisper_outcome = self._webdl_whisper_attempt(video_id, channel, row, stats)
+                        if whisper_outcome == "transcript":
+                            return "transcript"
                         self._merge([pending_update])
                         return "unavailable"
                     return self._record_failure(f"supadata error: {sd_detail}", video_id, channel, stats, kind="supadata")
@@ -830,7 +875,9 @@ class Fetcher:
             )
             can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
             if can_whisper:
-                whisper_outcome = self._whisper_video(video_id, channel, row, stats, first_request=False)
+                whisper_outcome = self._webdl_whisper_attempt(video_id, channel, row, stats) if self.webdl is not None else None
+                if whisper_outcome is None:
+                    whisper_outcome = self._whisper_video(video_id, channel, row, stats, first_request=False)
                 if whisper_outcome == "transcript":
                     return "transcript"
             stats["no_captions"] += 1
@@ -1025,8 +1072,12 @@ class Fetcher:
             return self._process_supadata_only(video_id, channel, row, stats, cutoff=cutoff)
 
         whisper_only = self.source == "whisper" or bool(
-            row and row.get("transcript_status") == "unavailable" and can_whisper
-        )
+            row
+            and row.get("transcript_status") in ("unavailable", "pending")
+            and row.get("transcript_reason") == "no_captions"
+            and can_whisper
+            and self.webdl is not None
+        ) or bool(row and row.get("transcript_status") == "unavailable" and can_whisper)
 
         meta: dict | None = None
         if not whisper_only:
@@ -1131,17 +1182,31 @@ class Fetcher:
                 return outcome
 
         fetched_at = utcnow_iso()
-        self._merge(
-            [
-                {
-                    "video_id": video_id,
-                    "channel_id": channel.id,
-                    "channel_name": row.get("channel_name") or channel.name,
-                    "transcript_status": "unavailable",
-                    "updated_at": fetched_at,
-                }
-            ]
+        keep_no_captions = terminal_no_captions or (
+            self.source == "whisper" and row.get("transcript_reason") == "no_captions"
         )
+        if keep_no_captions:
+            # Audio download or whisper gave no transcript this time (for example the free
+            # proxy pool found no working proxy).  Keep the captions-off row queued so a
+            # later run retries it; do not turn it into a terminal unavailable row.
+            kept_status = row.get("transcript_status") if row.get("transcript_status") in ("pending", "unavailable") else "unavailable"
+            update = {
+                "video_id": video_id,
+                "channel_id": channel.id,
+                "channel_name": row.get("channel_name") or channel.name,
+                "transcript_status": kept_status,
+                "transcript_reason": "no_captions",
+                "updated_at": fetched_at,
+            }
+        else:
+            update = {
+                "video_id": video_id,
+                "channel_id": channel.id,
+                "channel_name": row.get("channel_name") or channel.name,
+                "transcript_status": "unavailable",
+                "updated_at": fetched_at,
+            }
+        self._merge([update])
         stats["no_captions"] += 1
         title = str(row.get("title") or "")[:70]
         self.log(f"[no-captions] {channel.name} | {video_id} | {title}")
@@ -1153,14 +1218,80 @@ class Fetcher:
             self.whisper_error = reason
             self.log(f"[whisper] disabled for this run: {reason}")
 
+    def _mark_webdl_stopped(self, kind: str, reason: str) -> None:
+        self.webdl_stopped = True
+        if not self.webdl_stop_kind:
+            self.webdl_stop_kind = kind
+        if self.webdl_budget is not None and not self.webdl_budget.stop_reason:
+            self.webdl_budget.stop_reason = reason
+
+    def _webdl_whisper_attempt(self, video_id: str, channel: Channel, row: dict, stats: dict) -> str | None:
+        """Try the webdl audio + whisper fallback; None when webdl is off, stopped or not ready."""
+        if self.webdl is None or self.webdl_budget is None or self.webdl_stopped:
+            return None
+        if not (self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken):
+            return None
+        return self._whisper_video(video_id, channel, row, stats, first_request=False)
+
     def _whisper_video(self, video_id: str, channel: Channel, row: dict, stats: dict, *, first_request: bool) -> str | None:
         if first_request:
             self.client.sleep_between_videos()
         else:
             self.client.sleep_short()
         workdir = tempfile.mkdtemp(prefix="yt-audio-")
+        used_webdl = False
+        used_proxy = False
         try:
-            audio_path = self.client.download_audio(video_id, workdir)
+            audio_path = None
+            # Audio sources in order: yt-dlp via free proxy (no key, no cost), then savenow API.
+            if self.proxy_pool is not None and not self.proxy_pool.exhausted:
+                audio_path = self.proxy_pool.download_audio(
+                    video_id,
+                    workdir,
+                    expected_duration=row.get("duration"),
+                )
+                if audio_path is not None:
+                    used_proxy = True
+            if audio_path is None and self.webdl is not None:
+                budget = self.webdl_budget
+                if budget is None:  # pragma: no cover - guarded by Fetcher.__init__
+                    shutil.rmtree(workdir, ignore_errors=True)
+                    return None
+                reason = budget.check()
+                if self.webdl_stopped or reason is not None:
+                    why = self.webdl_stop_kind or reason or "stopped"
+                    text = (
+                        f"webdl request budget reached ({why}): spent {budget.run_requests}/{budget.max_requests} requests this run, "
+                        f"{budget.month_spent}/{budget.monthly_cap} this month"
+                    )
+                    self._mark_webdl_stopped(self.webdl_stop_kind or "credits", text)
+                    self.stopped = True
+                    self.stop_kind = "webdl_requests"
+                    self.stop_reason = self.stop_reason or text
+                    self.log(f"[webdl] stopped for this run: {text}")
+                    shutil.rmtree(workdir, ignore_errors=True)
+                    return None
+                try:
+                    audio_path = self.webdl.fetch_audio_file(video_id, workdir)
+                except WebdlError as exc:
+                    budget.record_call(video_id, "mp3", row.get("title") or "", False, error=exc.message)
+                    stats["webdl_errors"] += 1
+                    self.log(f"[webdl:{exc.kind}] {video_id}: {exc.message[:200]}")
+                    if exc.kind in WEBDL_STOP_KINDS:
+                        self._mark_webdl_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                        self.stopped = True
+                        self.stop_kind = "webdl_requests"
+                        self.stop_reason = f"webdl stopped ({exc.kind}): {exc.message[:160]}"
+                        self.log(f"[webdl] stopped for this run: {exc.kind} ({exc.message[:160]})")
+                    shutil.rmtree(workdir, ignore_errors=True)
+                    return None
+                title = str((getattr(self.webdl, "last_result", None) or {}).get("title") or row.get("title") or "")
+                budget.record_call(video_id, "mp3", title, True)
+                used_webdl = True
+            if audio_path is None and self.proxy_pool is None and self.webdl is None:
+                audio_path = self.client.download_audio(video_id, workdir)
+            if audio_path is None:
+                return None
             result = transcribe_audio(
                 audio_path,
                 workdir,
@@ -1187,6 +1318,7 @@ class Fetcher:
 
         fetched_at = utcnow_iso()
         language = result.get("language") or channel.lang or None
+        reason = "generated_from_audio" if (used_webdl or used_proxy) else None
         transcript_row = build_transcript_row(
             video_id=video_id,
             channel_id=channel.id,
@@ -1198,6 +1330,7 @@ class Fetcher:
             description=row.get("description"),
             language=language,
             transcript_source="whisper",
+            transcript_reason=reason,
             fetched_at=fetched_at,
             text=result["text"],
             segments=result["segments"],
@@ -1211,6 +1344,7 @@ class Fetcher:
                     "channel_id": channel.id,
                     "transcript_status": "ok",
                     "transcript_source": "whisper",
+                    "transcript_reason": reason,
                     "language": language,
                     "fetched_at": fetched_at,
                     "updated_at": fetched_at,
@@ -1221,10 +1355,24 @@ class Fetcher:
         self.whisper_used += 1
         stats["transcripts_new"] += 1
         stats["whisper"] += 1
+        if used_webdl:
+            stats["webdl_transcripts"] += 1
+            if self.webdl_budget is not None:
+                self.webdl_budget.record_transcript()
+        if used_proxy:
+            stats["proxy_transcripts"] += 1
         self.consecutive_failures = 0
-        self.log(f"[ok] {channel.name} | {video_id} | whisper | {language} | {len(result['text'])} chars")
+        source_tag = "whisper:proxy" if used_proxy else ("whisper:webdl" if used_webdl else "whisper")
+        self.log(
+            f"[ok] {channel.name} | {video_id} | {source_tag} | {language} | {len(result['text'])} chars"
+            + (
+                f" | webdl {self.webdl_budget.run_requests}/{self.webdl_budget.max_requests} this run, "
+                f"{self.webdl_budget.month_spent}/{self.webdl_budget.monthly_cap} this month"
+                if used_webdl and self.webdl_budget is not None
+                else ""
+            )
+        )
         return "transcript"
-
 
 # --------------------------------------------------------------------------- summary
 
@@ -1232,8 +1380,9 @@ class Fetcher:
 def _base_summary(command: str, started_at: str, params: dict, stats: dict[str, dict], notes: list[str]) -> dict:
     total_keys = (
         "transcripts_new", "manual", "auto", "whisper", "apify_transcripts", "apify_no_captions", "apify_errors",
-        "supadata_transcripts", "supadata_no_captions", "supadata_errors", "tubealfred_transcripts",
-        "tubealfred_no_captions", "tubealfred_errors", "no_captions", "unavailable_videos", "failed",
+        "supadata_transcripts", "supadata_no_captions", "supadata_errors", "webdl_transcripts", "webdl_errors",
+        "proxy_transcripts",
+        "tubealfred_transcripts", "tubealfred_no_captions", "tubealfred_errors", "no_captions", "unavailable_videos", "failed",
         "blocked_errors", "rate_limited_errors", "attempts", "rss_new",
     )
     totals = {key: sum(int(s.get(key) or 0) for s in stats.values()) for key in total_keys}
@@ -1340,6 +1489,42 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
             )
         else:
             lines.append(f"Supadata: off ({supadata.get('disabled_reason') or 'not enabled'})")
+    proxy = summary.get("proxy")
+    if isinstance(proxy, dict):
+        if proxy.get("enabled"):
+            lines.append(
+                "proxy pool: pool size {ps} | max tries {mt} | fresh working {ok} | tried {tr} | downloads {dl} | "
+                "failures {fl} | state: {state}".format(
+                    ps=proxy.get("pool_size", 0),
+                    mt=proxy.get("max_tries", 0),
+                    ok=proxy.get("probed_working", 0),
+                    tr=proxy.get("tried", 0),
+                    dl=proxy.get("downloads", 0),
+                    fl=proxy.get("failures", 0),
+                    state="exhausted" if proxy.get("exhausted") else "ok",
+                )
+            )
+        else:
+            lines.append(f"proxy pool: off ({proxy.get('disabled_reason') or 'not enabled'})")
+    webdl = summary.get("webdl")
+    if isinstance(webdl, dict):
+        if webdl.get("enabled"):
+            lines.append(
+                "webdl requests: this run {run}/{mx} | this month {month}/{cap} (remaining {rem}) | "
+                "successes {ok} | errors {err} | whisper transcripts {tr} | state: {state}".format(
+                    run=webdl.get("requests", 0),
+                    mx=webdl.get("max_requests", 0),
+                    month=webdl.get("requests_this_month", 0),
+                    cap=webdl.get("monthly_cap", 0),
+                    rem=webdl.get("monthly_remaining", 0),
+                    ok=webdl.get("successes", 0),
+                    err=webdl.get("errors", 0),
+                    tr=webdl.get("transcripts", 0),
+                    state=("stopped: " + str(webdl.get("stop_reason"))) if webdl.get("stop_reason") else "ok",
+                )
+            )
+        else:
+            lines.append(f"webdl: off ({webdl.get('disabled_reason') or 'not enabled'})")
     if summary.get("blocked") or summary.get("rate_limited") or summary.get("stop_reason"):
         lines.append(f"STATUS: STOPPED ({summary.get('stop_kind') or 'error'}) - {summary.get('stop_reason')}")
     else:
@@ -1399,7 +1584,7 @@ def _fetcher_exit_code(fetcher: Fetcher) -> int:
     """
     if not fetcher.stopped:
         return 0
-    if fetcher.stop_kind == "credits" or fetcher.stop_kind.startswith(("tubealfred_", "apify_", "supadata_")):
+    if fetcher.stop_kind == "credits" or fetcher.stop_kind.startswith(("tubealfred_", "apify_", "supadata_", "webdl_")):
         return 0
     return 3
 
@@ -1582,6 +1767,88 @@ def _auto_tubealfred_off(
     return None, None, info
 
 
+def _setup_webdl(
+    data_dir: Path,
+    *,
+    source: str,
+    max_requests: int,
+    monthly_cap: int,
+    api_key: str | None,
+    log: Logger,
+) -> tuple[WebdlClient | None, WebdlBudget | None, dict]:
+    """Create the webdl download client + request ledger when enabled.
+
+    Off by default: --webdl-max-requests 0 keeps webdl off.  A missing
+    VIDEODOWNLOADAPI_KEY logs a warning and skips the path without failing the run.
+    """
+    info: dict = {
+        "enabled": False,
+        "source": source,
+        "max_requests": max(0, int(max_requests)),
+        "monthly_cap": max(0, int(monthly_cap)),
+        "requests": 0,
+        "successes": 0,
+        "errors": 0,
+        "transcripts": 0,
+        "requests_this_month": 0,
+        "monthly_remaining": max(0, int(monthly_cap)),
+        "stop_reason": "",
+    }
+    if source not in ("auto", "apify", "whisper"):
+        info["disabled_reason"] = f"source={source} does not use webdl"
+        return None, None, info
+    if int(max_requests) <= 0:
+        info["disabled_reason"] = "--webdl-max-requests is 0 (source is off)"
+        return None, None, info
+    key = (api_key if api_key is not None else os.environ.get(WEBDL_API_KEY_ENV, "")).strip()
+    if not key:
+        reason = "VIDEODOWNLOADAPI_KEY is not set; webdl skipped"
+        info["disabled_reason"] = reason
+        log(f"[webdl] WARNING: {reason}")
+        return None, None, info
+    budget = WebdlBudget(data_dir, max_requests=max_requests, monthly_cap=monthly_cap, log=log)
+    client = WebdlClient(api_key=key, log=log)
+    info["enabled"] = True
+    if budget.month_remaining <= 0:
+        log(
+            f"[webdl] WARNING: monthly cap reached ({budget.month_spent}/{budget.monthly_cap} requests in {budget.month}); "
+            "no webdl requests can be spent this run"
+        )
+    return client, budget, info
+
+
+def _setup_proxy_pool(
+    data_dir: Path,
+    *,
+    source: str,
+    max_tries: int,
+    pool_size: int,
+    log: Logger,
+) -> tuple[ProxyPool | None, dict]:
+    """Create the free proxy pool for yt-dlp audio when enabled (no key needed)."""
+    info: dict = {
+        "enabled": False,
+        "source": source,
+        "max_tries": max(0, int(max_tries)),
+        "pool_size": max(0, int(pool_size)),
+        "pool_file": str(Path(data_dir) / "proxy_pool.json"),
+        "probed_working": 0,
+        "tried": 0,
+        "downloads": 0,
+        "failures": 0,
+        "exhausted": False,
+    }
+    if source not in ("auto", "apify", "whisper"):
+        info["disabled_reason"] = f"source={source} does not use the proxy pool"
+        return None, info
+    if int(max_tries) <= 0 or int(pool_size) <= 0:
+        info["disabled_reason"] = "--proxy-max-tries or --proxy-pool-size is 0 (proxy pool is off)"
+        return None, info
+    pool = ProxyPool(data_dir, max_tries=max_tries, pool_size=pool_size, log=log)
+    info["enabled"] = True
+    return pool, info
+
+
 def _setup_paid_sources(
     data_dir: Path,
     *,
@@ -1595,9 +1862,14 @@ def _setup_paid_sources(
     supadata_max_credits: int,
     supadata_monthly_cap: int,
     supadata_api_key: str | None,
+    webdl_max_requests: int = 0,
+    webdl_monthly_cap: int = WEBDL_DEFAULT_MONTHLY_CAP,
+    webdl_api_key: str | None = None,
+    proxy_max_tries: int = PROXY_MAX_TRIES_DEFAULT,
+    proxy_pool_size: int = PROXY_POOL_SIZE_DEFAULT,
     log: Logger,
 ) -> dict:
-    """Set up TubeAlfred, Apify and Supadata clients, budgets, summary dicts and notes."""
+    """Set up TubeAlfred, Apify, Supadata, webdl and proxy pool clients, budgets, summary dicts and notes."""
     tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
         data_dir,
         source=source,
@@ -1622,6 +1894,21 @@ def _setup_paid_sources(
         api_key=supadata_api_key,
         log=log,
     )
+    webdl_client, webdl_budget, webdl_info = _setup_webdl(
+        data_dir,
+        source=source,
+        max_requests=webdl_max_requests,
+        monthly_cap=webdl_monthly_cap,
+        api_key=webdl_api_key,
+        log=log,
+    )
+    proxy_pool, proxy_info = _setup_proxy_pool(
+        data_dir,
+        source=source,
+        max_tries=proxy_max_tries,
+        pool_size=proxy_pool_size,
+        log=log,
+    )
     tubealfred_client, tubealfred_budget, ta_info = _auto_tubealfred_off(
         source, tubealfred_client, tubealfred_budget, ta_info, apify_client, log
     )
@@ -1642,6 +1929,8 @@ def _setup_paid_sources(
         "tubealfred": (tubealfred_client, tubealfred_budget, ta_info),
         "apify": (apify_client, apify_budget, apify_info),
         "supadata": (supadata_client, supadata_budget, supadata_info),
+        "webdl": (webdl_client, webdl_budget, webdl_info),
+        "proxy": (proxy_pool, proxy_info),
         "notes": notes,
         "transcripts_off": (source in ("tubealfred", "apify", "supadata") and (tubealfred_client, apify_client, supadata_client)[("tubealfred", "apify", "supadata").index(source)] is None),
     }
@@ -1735,7 +2024,8 @@ def _process_candidates(
                 fetcher.stop_kind = ""
                 fetcher.stop_reason = ""
                 fetcher.consecutive_blocks = 0
-                fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
+                if fetcher.webdl is None:
+                    fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
                 batch_mode = True
                 index = probe_index  # the probe video goes through Apify too
                 log("[apify] yt-dlp is blocked on this IP; switching to Apify batch mode for the remaining videos")
@@ -1845,6 +2135,11 @@ def run_monitor(
     supadata_max_credits: int = 0,
     supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
     supadata_api_key: str | None = None,
+    webdl_max_requests: int = 0,
+    webdl_monthly_cap: int = WEBDL_DEFAULT_MONTHLY_CAP,
+    webdl_api_key: str | None = None,
+    proxy_max_tries: int = PROXY_MAX_TRIES_DEFAULT,
+    proxy_pool_size: int = PROXY_POOL_SIZE_DEFAULT,
     dry_run: bool = False,
     out_path: str | Path | None = None,
     sleep_min: float = SLEEP_MIN_SECONDS,
@@ -1900,6 +2195,10 @@ def run_monitor(
             "apify_monthly_cap": apify_monthly_cap,
             "supadata_max_credits": supadata_max_credits,
             "supadata_monthly_cap": supadata_monthly_cap,
+            "webdl_max_requests": webdl_max_requests,
+            "webdl_monthly_cap": webdl_monthly_cap,
+            "proxy_max_tries": proxy_max_tries,
+            "proxy_pool_size": proxy_pool_size,
         },
         stats,
         notes,
@@ -1929,15 +2228,24 @@ def run_monitor(
             supadata_max_credits=supadata_max_credits,
             supadata_monthly_cap=supadata_monthly_cap,
             supadata_api_key=supadata_api_key,
+            webdl_max_requests=webdl_max_requests,
+            webdl_monthly_cap=webdl_monthly_cap,
+            webdl_api_key=webdl_api_key,
+            proxy_max_tries=proxy_max_tries,
+            proxy_pool_size=proxy_pool_size,
             log=log,
         )
         tubealfred_client, tubealfred_budget, ta_info = sources["tubealfred"]
         apify_client, apify_budget, apify_info = sources["apify"]
         supadata_client, supadata_budget, supadata_info = sources["supadata"]
+        webdl_client, webdl_budget, webdl_info = sources["webdl"]
+        proxy_pool, proxy_info = sources["proxy"]
         notes.extend(sources["notes"])
         summary["tubealfred"] = ta_info
         summary["apify"] = apify_info
         summary["supadata"] = supadata_info
+        summary["webdl"] = webdl_info
+        summary["proxy"] = proxy_info
         transcript_index = load_transcript_index(data_dir)
         fetcher = Fetcher(
             data_dir,
@@ -1954,6 +2262,9 @@ def run_monitor(
             apify_budget=apify_budget,
             supadata=supadata_client,
             supadata_budget=supadata_budget,
+            webdl=webdl_client,
+            webdl_budget=webdl_budget,
+            proxy_pool=proxy_pool,
             log=log,
         )
         # New videos first (newest first), then pending rows from earlier runs.
@@ -1988,6 +2299,8 @@ def run_monitor(
             summary["apify"] = apify_budget.finish()
             prune_apify_cache(data_dir, catalog)
         summary["supadata"] = supadata_budget.finish() if supadata_budget is not None else supadata_info
+        summary["webdl"] = webdl_budget.finish() if webdl_budget is not None else webdl_info
+        summary["proxy"] = {**proxy_info, **proxy_pool.summary()} if proxy_pool is not None else proxy_info
         exit_code = _fetcher_exit_code(fetcher)
         summary["totals"] = _base_summary("monitor", started_at, {}, stats, notes)["totals"]
         for cid, s in stats.items():
@@ -2204,6 +2517,11 @@ def run_backfill(
     supadata_max_credits: int = 0,
     supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
     supadata_api_key: str | None = None,
+    webdl_max_requests: int = 0,
+    webdl_monthly_cap: int = WEBDL_DEFAULT_MONTHLY_CAP,
+    webdl_api_key: str | None = None,
+    proxy_max_tries: int = PROXY_MAX_TRIES_DEFAULT,
+    proxy_pool_size: int = PROXY_POOL_SIZE_DEFAULT,
     dry_run: bool = False,
     sleep_min: float = SLEEP_MIN_SECONDS,
     sleep_max: float = SLEEP_MAX_SECONDS,
@@ -2240,6 +2558,10 @@ def run_backfill(
         "apify_monthly_cap": apify_monthly_cap,
         "supadata_max_credits": supadata_max_credits,
         "supadata_monthly_cap": supadata_monthly_cap,
+        "webdl_max_requests": webdl_max_requests,
+        "webdl_monthly_cap": webdl_monthly_cap,
+        "proxy_max_tries": proxy_max_tries,
+        "proxy_pool_size": proxy_pool_size,
         "cutoff": to_utc_iso(cutoff),
     }
     summary = _base_summary("backfill", started_at, params, stats, notes)
@@ -2249,6 +2571,8 @@ def run_backfill(
         summary["tubealfred"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
         summary["apify"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
         summary["supadata"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
+        summary["webdl"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
+        summary["proxy"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
         log(format_summary(summary, {ch.id: ch.name for ch in channels}))
         return summary, exit_code
 
@@ -2311,15 +2635,24 @@ def run_backfill(
         supadata_max_credits=supadata_max_credits,
         supadata_monthly_cap=supadata_monthly_cap,
         supadata_api_key=supadata_api_key,
+        webdl_max_requests=webdl_max_requests,
+        webdl_monthly_cap=webdl_monthly_cap,
+        webdl_api_key=webdl_api_key,
+        proxy_max_tries=proxy_max_tries,
+        proxy_pool_size=proxy_pool_size,
         log=log,
     )
     tubealfred_client, tubealfred_budget, ta_info = sources["tubealfred"]
     apify_client, apify_budget, apify_info = sources["apify"]
     supadata_client, supadata_budget, supadata_info = sources["supadata"]
+    webdl_client, webdl_budget, webdl_info = sources["webdl"]
+    proxy_pool, proxy_info = sources["proxy"]
     notes.extend(sources["notes"])
     summary["tubealfred"] = ta_info
     summary["apify"] = apify_info
     summary["supadata"] = supadata_info
+    summary["webdl"] = webdl_info
+    summary["proxy"] = proxy_info
     transcripts_off = skip_transcripts or sources["transcripts_off"]
     if not transcripts_off and listings:
         transcript_index = load_transcript_index(data_dir)
@@ -2339,6 +2672,9 @@ def run_backfill(
             apify_cache=load_apify_cache(data_dir) if apify_client is not None else None,
             supadata=supadata_client,
             supadata_budget=supadata_budget,
+            webdl=webdl_client,
+            webdl_budget=webdl_budget,
+            proxy_pool=proxy_pool,
             log=log,
         )
         cursors = {ch.id: 0 for ch in channels}
@@ -2379,7 +2715,8 @@ def run_backfill(
                         fetcher.stop_kind = ""
                         fetcher.stop_reason = ""
                         fetcher.consecutive_blocks = 0
-                        fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
+                        if fetcher.webdl is None:
+                            fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
                         # Batch scan restarts from the top of this channel so cached captions-off
                         # rows before the probe are retried too (Apify cache hit, free).
                         cursors[p_ch.id] = 0
@@ -2591,6 +2928,10 @@ def run_backfill(
         prune_apify_cache(data_dir, catalog)
     if supadata_budget is not None:
         summary["supadata"] = supadata_budget.finish()
+    if webdl_budget is not None:
+        summary["webdl"] = webdl_budget.finish()
+    if proxy_pool is not None:
+        summary["proxy"] = {**proxy_info, **proxy_pool.summary()}
     summary["totals"] = _base_summary("backfill", started_at, params, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)
@@ -2621,6 +2962,11 @@ def run_fetch_ids(
     supadata_max_credits: int = 0,
     supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
     supadata_api_key: str | None = None,
+    webdl_max_requests: int = 0,
+    webdl_monthly_cap: int = WEBDL_DEFAULT_MONTHLY_CAP,
+    webdl_api_key: str | None = None,
+    proxy_max_tries: int = PROXY_MAX_TRIES_DEFAULT,
+    proxy_pool_size: int = PROXY_POOL_SIZE_DEFAULT,
     sleep_min: float = SLEEP_MIN_SECONDS,
     sleep_max: float = SLEEP_MAX_SECONDS,
     max_retries: int = MAX_RETRIES,
@@ -2676,6 +3022,10 @@ def run_fetch_ids(
             "apify_monthly_cap": apify_monthly_cap,
             "supadata_max_credits": supadata_max_credits,
             "supadata_monthly_cap": supadata_monthly_cap,
+            "webdl_max_requests": webdl_max_requests,
+            "webdl_monthly_cap": webdl_monthly_cap,
+            "proxy_max_tries": proxy_max_tries,
+            "proxy_pool_size": proxy_pool_size,
         },
         stats,
         notes,
@@ -2693,15 +3043,24 @@ def run_fetch_ids(
         supadata_max_credits=supadata_max_credits,
         supadata_monthly_cap=supadata_monthly_cap,
         supadata_api_key=supadata_api_key,
+        webdl_max_requests=webdl_max_requests,
+        webdl_monthly_cap=webdl_monthly_cap,
+        webdl_api_key=webdl_api_key,
+        proxy_max_tries=proxy_max_tries,
+        proxy_pool_size=proxy_pool_size,
         log=log,
     )
     tubealfred_client, tubealfred_budget, ta_info = sources["tubealfred"]
     apify_client, apify_budget, apify_info = sources["apify"]
     supadata_client, supadata_budget, supadata_info = sources["supadata"]
+    webdl_client, webdl_budget, webdl_info = sources["webdl"]
+    proxy_pool, proxy_info = sources["proxy"]
     notes.extend(sources["notes"])
     summary["tubealfred"] = ta_info
     summary["apify"] = apify_info
     summary["supadata"] = supadata_info
+    summary["webdl"] = webdl_info
+    summary["proxy"] = proxy_info
     if resolved and not sources["transcripts_off"]:
         client = _make_client(
             ytdlp_bin=ytdlp_bin,
@@ -2726,6 +3085,9 @@ def run_fetch_ids(
             apify_budget=apify_budget,
             supadata=supadata_client,
             supadata_budget=supadata_budget,
+            webdl=webdl_client,
+            webdl_budget=webdl_budget,
+            proxy_pool=proxy_pool,
             log=log,
         )
         _process_candidates(fetcher, resolved, source=source, max_attempts=max_transcripts, stats=stats, log=log)
@@ -2744,6 +3106,10 @@ def run_fetch_ids(
         prune_apify_cache(data_dir, catalog)
     if supadata_budget is not None:
         summary["supadata"] = supadata_budget.finish()
+    if webdl_budget is not None:
+        summary["webdl"] = webdl_budget.finish()
+    if proxy_pool is not None:
+        summary["proxy"] = {**proxy_info, **proxy_pool.summary()}
     summary["totals"] = _base_summary("fetch", started_at, {}, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)

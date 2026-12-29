@@ -16,10 +16,13 @@ from .constants import (
     DEFAULT_MAX_TRANSCRIPTS,
     DEFAULT_MONITOR_MAX_TRANSCRIPTS,
     MAX_RETRIES,
+    PROXY_MAX_TRIES_DEFAULT,
+    PROXY_POOL_SIZE_DEFAULT,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
     SUPADATA_DEFAULT_MONTHLY_CAP,
     TUBEALFRED_DEFAULT_MONTHLY_CAP,
+    WEBDL_DEFAULT_MONTHLY_CAP,
     WHISPER_MAX_PER_RUN,
     YTDLP_PINNED_VERSION,
     default_channels_file,
@@ -98,6 +101,40 @@ def _add_transcript_source_args(parser: argparse.ArgumentParser) -> None:
         type=int,
         default=TUBEALFRED_DEFAULT_MONTHLY_CAP,
         help=f"Monthly TubeAlfred credit cap from the ledger (default {TUBEALFRED_DEFAULT_MONTHLY_CAP})",
+    )
+    parser.add_argument(
+        "--webdl-max-requests",
+        type=int,
+        default=0,
+        help=(
+            "Max loader.to/p.savenow.to audio requests this run for the whisper fallback "
+            "(default 0 = webdl off; free key has 25 requests on the account)"
+        ),
+    )
+    parser.add_argument(
+        "--webdl-monthly-cap",
+        type=int,
+        default=WEBDL_DEFAULT_MONTHLY_CAP,
+        help=f"Monthly webdl request cap from the ledger (default {WEBDL_DEFAULT_MONTHLY_CAP})",
+    )
+    parser.add_argument(
+        "--proxy-max-tries",
+        type=int,
+        default=PROXY_MAX_TRIES_DEFAULT,
+        help=(
+            "Max free HTTP proxies to try per video for the yt-dlp audio path "
+            f"(default {PROXY_MAX_TRIES_DEFAULT}; 0 = proxy pool off)"
+        ),
+    )
+    parser.add_argument(
+        "--proxy-pool-size",
+        type=int,
+        default=PROXY_POOL_SIZE_DEFAULT,
+        help=(
+            "Probe only the first N proxies from each free list source (monosans http and "
+            "socks5, proxifly, proxyscrape) and keep up to N working proxies "
+            f"(default {PROXY_POOL_SIZE_DEFAULT})"
+        ),
     )
 
 
@@ -333,6 +370,10 @@ def _cmd_fetch(args) -> int:
         apify_monthly_cap=args.apify_monthly_cap,
         supadata_max_credits=args.supadata_max_credits,
         supadata_monthly_cap=args.supadata_monthly_cap,
+        webdl_max_requests=args.webdl_max_requests,
+        webdl_monthly_cap=args.webdl_monthly_cap,
+        proxy_max_tries=args.proxy_max_tries,
+        proxy_pool_size=args.proxy_pool_size,
         sleep_min=args.sleep_min,
         sleep_max=args.sleep_max,
         max_retries=args.max_retries,
@@ -362,6 +403,10 @@ def _cmd_backfill(args) -> int:
         apify_monthly_cap=args.apify_monthly_cap,
         supadata_max_credits=args.supadata_max_credits,
         supadata_monthly_cap=args.supadata_monthly_cap,
+        webdl_max_requests=args.webdl_max_requests,
+        webdl_monthly_cap=args.webdl_monthly_cap,
+        proxy_max_tries=args.proxy_max_tries,
+        proxy_pool_size=args.proxy_pool_size,
         dry_run=args.dry_run,
         sleep_min=args.sleep_min,
         sleep_max=args.sleep_max,

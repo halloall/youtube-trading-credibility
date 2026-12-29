@@ -18,6 +18,7 @@ TRANSCRIPT_FIELDS = (
     "description",
     "language",
     "transcript_source",
+    "transcript_reason",
     "fetched_at",
     "text",
     "segments",

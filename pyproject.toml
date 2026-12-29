@@ -13,7 +13,9 @@ dependencies = [
     # YouTube extractor (src/youtube, scripts/youtube)
     "PyYAML>=6.0.2",
     "faster-whisper>=1.2.0",
+    "av>=14,<19",
     "yt-dlp==2026.12.12",
+    "PySocks>=1.7.1,<2",
     "exchange-calendars>=4.11,<5",
 ]
 
