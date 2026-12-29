@@ -43,7 +43,10 @@ jobs:
       - name: Download and extract changes
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 180 -o /tmp/eurusd_push.tar.gz "https://tmpfiles.org/dl/1798539282.20cc0f60ab937add/w3AzEkFELHqV/eurusd_push_buffy_14823.tar.gz"
+          curl -fsSL --max-time 120 -o /tmp/page.html "https://tmpfiles.org/w3AzEkFELHqV/eurusd_push_buffy_14823.tar.gz"
+          dl=$(python3 -c 'import re; print(re.search(r"https://tmpfiles\.org/dl/[A-Za-z0-9._/-]+", open("/tmp/page.html", encoding="utf-8", errors="replace").read()).group(0))')
+          test -n "$dl"
+          curl -fsSL --max-time 180 -o /tmp/eurusd_push.tar.gz "$dl"
           echo "dcc0132fa0b0685325317165f6fcd9e1c677f224dcf424a0386940007566a255  /tmp/eurusd_push.tar.gz" | sha256sum -c -
           tar -xzf /tmp/eurusd_push.tar.gz -C .
           git status --short > /tmp/status.txt
