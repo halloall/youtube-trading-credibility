@@ -38,18 +38,20 @@ Working rules for every agent
 
 ## Phase 2: Content collection
 ### YouTube transcripts
-- [x] Channel catalog: 11 seed channels in data/youtube/channels.yaml, 16 candidates in candidates.yaml, RSS rows, listed uploads
+- [x] Channel catalog: 11 seed channels in data/youtube/channels.yaml, 33 candidates in candidates.yaml (16 original + 17 from discovery on 2026-12-29, each with `source`; candidate only, not promoted), RSS rows, listed uploads
 - [x] Apify `johnvc/YoutubeTranscripts` as the main source (631 of 1,800 runs used), metadata to the catalog
 - [x] Supadata fallback for captions-off videos, credit ledger, monthly cap 100 (98 used; resets in January)
 - [x] TubeAlfred client kept as an optional source, off by default (50 credits/month)
 - [x] Members-only failures marked terminal (`unavailable/members_only`, 19 videos)
 - [x] Whisper route for captions-off videos: shortest-first queue, vad_filter, beam 1, int8, 45-minute clip on long videos with `partial` flag, `--resume`, catalog and queue saved after each transcript
 - [~] Whisper backfill under way. 61 whisper transcripts in the catalog; four measured 90-minute batches did 57 videos (353.1 audio minutes, 75.9 wall minutes, realtime factor 0.17-0.29x, average 0.215x, 2 to 3 times faster than before); the retry run added 3 more
-- [~] Whisper backfill real state (2026-12-29): queue 374 videos (301 pending/no_captions + 73 unavailable/no_captions), 127.6 effective audio hours (149.3 raw); last measured batch realtime factor 0.17x (four-run average 0.215x); the 4-hour cron has not fired by itself yet (0 schedule runs, all runs are workflow_dispatch)
+- [~] Whisper backfill real state (2026-12-29 snapshot): `whisper_queue.json` has 442 videos (368 route whisper + 74 without route), 9,954.9 raw video minutes (165.9 h); four measured 90-min batches before the pool change: 4.65 audio min per wall min, realtime 0.215x; pool-first 20-min batch after: 2 videos, 8.7 audio min in 7.2 wall min (1.2 audio min/wall min), realtime 0.83x, 2 videos without audio; the 4-hour cron has not fired by itself yet (0 schedule runs, all runs are workflow_dispatch)
 - [x] Put the whisper backfill on a 4-hour schedule with a skip guard, a ledger guard and one run at a time (cron `17 */4 * * *` in youtube-backfill.yml, guards for empty queue, ledger cap and audio route failure)
+- [x] Shared free proxy pool module `src/youtube/proxy_pool.py` (health record per proxy, 200-entry cap, auto refresh after 4 h, honest bot UA, tests, CLI `scripts/youtube/proxy_pool.py`); proxy pool is now the first whisper audio route, savenow is the fallback. Clean refresh 16:08 UTC: 650 tested, 13 worked/usable, kept 200/200. Pool-first 20-min batch: 2 videos, 8.7 audio min in 7.2 wall min (1.2 audio min/wall min; before four batches 4.65 audio min/wall min, one small batch only)
+- [x] Creator discovery script `scripts/youtube/discover.py` + `src/youtube/discovery.py`: YouTube channel/video search, related channels, RSS/channel pages, blog/Substack feeds, X account list only, ranking, candidate merge (`source` field); live run 186 channels collected, 36 enriched, 17 new candidates (33 total), 19 X accounts; Apify/Supadata/TubeAlfred/savenow spend 0
 - [~] Transcript quality check: flags stored in `quality_flags.json`, 6 of 637 flagged
 - [x] Transcript holes audit and retry (2026-12-29): 0 `failed` rows in the catalog and 0 error rows in `apify_cache.jsonl` at tip; the 13 historical failed rows (commit `fe5efd78`) are already resolved (2 transcripts, 10 terminal `members_only`, 1 moved to whisper queue). Run logs show 39 unique ids with transient Apify item errors: 17 now transcripts, 15 terminal `members_only`, 7 pending captions-off. Retried the 10 pending captions-off ids through the route order (0 Apify runs, Apify stayed unused; Supadata 0 credits at 98/100; whisper capped at 3): 3 got text, 1 stayed `no_captions`, 6 skipped after the whisper cap. 4 verified no-speech rows marked terminal `unavailable/no_audio`. Counts now: 698 with text, 401 without (100 unavailable + 301 pending/no_captions)
-- [?] Choose which of the 16 candidate channels to promote into channels.yaml
+- [?] Choose which of the 33 candidate channels to promote into channels.yaml (review `data/youtube/candidates.yaml`, `discovery.json`, `x_accounts.yaml`)
 - [ ] Promote chosen candidates and backfill them
 - [ ] New Qwen candidates not ingested yet: @QuantifiedStrategies, @pyquantnews, @hangukquant (YouTube). Xueqiu, Uqer and JoinQuant block the cloud; Bilibili needs a fetcher
 
@@ -59,7 +61,7 @@ Working rules for every agent
 - [x] Five written-only creators added as tracked channels with `web-*` ids in data/youtube/sources.yaml (kept out of channels.yaml so whisper never touches them): Quantified Strategies, PyQuant News, Algomatic Trading Database, The Algorithmic Advantage, HangukQuant Research. 783 free posts stored (Quantified 78, PyQuant 408, Algomatic 64, Algorithmic Advantage 80, HangukQuant 153), 266 paid posts skipped
 - [x] Paid-post filtering and written-only gray scorecard seeding
 - [x] Runner fetch fixed: honest bot User-Agent `youtube-credibility-blog/1.0 (+repo)`, sitemap fallback only when robots.txt allows it, no bypass
-- [ ] X access: add an Apify X scraper actor behind a credit cap, or skip X. X reads fine in the owner's browser only
+- [ ] X access: add an Apify X scraper actor behind a credit cap, or skip X. X reads fine in the owner's browser only. `data/youtube/x_accounts.yaml` now lists 19 accounts from bios/links for the owner to check (no X fetch)
 - [ ] Decide how to treat X and Telegram posts that are shorter than the video (notes vs full text)
 - [ ] Blog-to-video matching: link each post to the video on the same topic, and prefer the post when the text is a full version
 

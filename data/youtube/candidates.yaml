@@ -1,108 +1,411 @@
-# Candidate channels found by yt-dlp search on 2026-12-28. All active (checked via YouTube RSS).
-# Status: candidate. Promote to channels.yaml after review/backfill.
+# Candidate channels from discovery (YouTube search, related channels, RSS, bio links).
+# Status: candidate only. The owner decides whether to promote any channel into channels.yaml.
 candidates:
-  - name: Algovibes
-    id: UC87aeHqMrlR6ED0w2SVi5nw
-    handle: "@Algovibes"
-    lang: en
-    kind: day trading strategies, backtests
-    latest_upload: 2026-12-28
-  - name: TheOneLanceB
-    id: UCzksXiC-Ju-DTIZmMiaOVfQ
-    handle: "@TheOneLanceB"
-    lang: en
-    kind: swing trading strategies
-    latest_upload: 2026-12-28
-  - name: Louis Trading
-    id: UCJJ2W0jG0SQPV4_z0wMjL8Q
-    handle: "@LouisSMC"
-    lang: zh-Hans
-    kind: gold 1m strategy
-    latest_upload: 2026-12-16
-  - name: TradingLab
-    id: UCCbv0qixG-cyokxEY3kELtg
-    handle: "@TradingLabOfficial"
-    lang: en
-    kind: price action strategies
-    latest_upload: 2026-12-21
-  - name: LEI (TheMarketMemo)
-    id: UCZyTcQHJGKkGeotf0vWA7Rg
-    handle: "@TheMarketMemo"
-    lang: zh-Hant
-    kind: trend trading
-    latest_upload: 2026-12-26
-  - name: Trade with Pat
-    id: UC04-HvUvHG4hpMnQx07ObYQ
-    handle: "@TradewithPat"
-    lang: en
-    kind: day trading strategy
-    latest_upload: 2026-12-28
-  - name: 美投讲美股
-    id: UCBUH38E0ngqvmTqdchWunwQ
-    handle: "@MeiTouJun"
-    lang: zh-Hans
-    kind: investing / stock analysis
-    latest_upload: 2026-12-27
-  - name: 阳光财经
-    id: UC2I5em6UyBpQiO-8ZW0nV3w
-    handle: "@SUNNYFINANCE"
-    lang: zh-Hans
-    kind: US stocks / macro research
-    latest_upload: 2026-12-25
-  - name: D的財富鏈
-    id: UCVGYz_TsbJRiDykog88EFQg
-    handle: "@DWealthChain"
-    lang: zh-Hant
-    kind: US stock picks (AI theme)
-    latest_upload: 2026-12-26
-  - name: mio来了
-    id: UCnKF3a8uDDkLBc9V5hTTM6Q
-    handle: "@投資入門必修課"
-    lang: zh-Hant
-    kind: moving average strategy
-    latest_upload: 2026-12-24
-  - name: DayDreamCapital
-    id: UCbn2JyNWYLa2Aw2ayU3yUIw
-    handle: "@DayDreamCapital"
-    lang: zh-Hant
-    kind: short-term trading guide
-    latest_upload: 2026-12-28
-  - name: 已泰
-    id: UCLIFrck8EUhjRySvJAALa9Q
-    handle: "@Yitalks"
-    lang: zh-Hant
-    kind: 5m intraday strategy (EMA + Williams fractals)
-    latest_upload: 2026-12-20
-  - name: Zac美股笔记
-    id: UCawshLsWXrFnYhAlnmn0h2A
-    handle: "@Zac-Stock-Journal"
-    lang: zh-Hans
-    kind: US stock picks / levels
-    latest_upload: 2026-12-27
-  - name: Raghee Horner
-    id: UC8YRFsqXIjtDIpfpfqyC0hg
-    handle: "@ragheehorner"
-    lang: en
-    kind: price action trading
-    latest_upload: 2026-12-28
-  - name: Matthew Manuel
-    id: UCFasPY5wDBF_2dabVUDWQXg
-    handle: "@MatthewManuel1"
-    lang: en
-    kind: swing trading for beginners
-    latest_upload: 2026-12-28
-  - name: EllyDTrades
-    id: UCGv_7EUJY6QVJMTFMPHnPgQ
-    handle: "@makemoneytradingoptions"
-    lang: en
-    kind: options / strategy backtests
-    latest_upload: 2026-12-25
-
+- name: Algovibes
+  id: UC87aeHqMrlR6ED0w2SVi5nw
+  handle: '@Algovibes'
+  lang: en
+  kind: day trading strategies, backtests
+  latest_upload: 2026-12-28
+- name: TheOneLanceB
+  id: UCzksXiC-Ju-DTIZmMiaOVfQ
+  handle: '@TheOneLanceB'
+  lang: en
+  kind: swing trading strategies
+  latest_upload: 2026-12-28
+- name: Louis Trading
+  id: UCJJ2W0jG0SQPV4_z0wMjL8Q
+  handle: '@LouisSMC'
+  lang: zh-Hans
+  kind: gold 1m strategy
+  latest_upload: 2026-12-16
+- name: TradingLab
+  id: UCCbv0qixG-cyokxEY3kELtg
+  handle: '@TradingLabOfficial'
+  lang: en
+  kind: price action strategies
+  latest_upload: 2026-12-21
+- name: LEI (TheMarketMemo)
+  id: UCZyTcQHJGKkGeotf0vWA7Rg
+  handle: '@TheMarketMemo'
+  lang: zh-Hant
+  kind: trend trading
+  latest_upload: 2026-12-26
+- name: Trade with Pat
+  id: UC04-HvUvHG4hpMnQx07ObYQ
+  handle: '@TradewithPat'
+  lang: en
+  kind: day trading strategy
+  latest_upload: 2026-12-28
+- name: 美投讲美股
+  id: UCBUH38E0ngqvmTqdchWunwQ
+  handle: '@MeiTouJun'
+  lang: zh-Hans
+  kind: investing / stock analysis
+  latest_upload: 2026-12-27
+- name: 阳光财经
+  id: UC2I5em6UyBpQiO-8ZW0nV3w
+  handle: '@SUNNYFINANCE'
+  lang: zh-Hans
+  kind: US stocks / macro research
+  latest_upload: 2026-12-25
+- name: D的財富鏈
+  id: UCVGYz_TsbJRiDykog88EFQg
+  handle: '@DWealthChain'
+  lang: zh-Hant
+  kind: US stock picks (AI theme)
+  latest_upload: 2026-12-26
+- name: mio来了
+  id: UCnKF3a8uDDkLBc9V5hTTM6Q
+  handle: '@投資入門必修課'
+  lang: zh-Hant
+  kind: moving average strategy
+  latest_upload: 2026-12-24
+- name: DayDreamCapital
+  id: UCbn2JyNWYLa2Aw2ayU3yUIw
+  handle: '@DayDreamCapital'
+  lang: zh-Hant
+  kind: short-term trading guide
+  latest_upload: 2026-12-28
+- name: 已泰
+  id: UCLIFrck8EUhjRySvJAALa9Q
+  handle: '@Yitalks'
+  lang: zh-Hant
+  kind: 5m intraday strategy (EMA + Williams fractals)
+  latest_upload: 2026-12-20
+- name: Zac美股笔记
+  id: UCawshLsWXrFnYhAlnmn0h2A
+  handle: '@Zac-Stock-Journal'
+  lang: zh-Hans
+  kind: US stock picks / levels
+  latest_upload: 2026-12-27
+- name: Raghee Horner
+  id: UC8YRFsqXIjtDIpfpfqyC0hg
+  handle: '@ragheehorner'
+  lang: en
+  kind: price action trading
+  latest_upload: 2026-12-28
+- name: Matthew Manuel
+  id: UCFasPY5wDBF_2dabVUDWQXg
+  handle: '@MatthewManuel1'
+  lang: en
+  kind: swing trading for beginners
+  latest_upload: 2026-12-28
+- name: EllyDTrades
+  id: UCGv_7EUJY6QVJMTFMPHnPgQ
+  handle: '@makemoneytradingoptions'
+  lang: en
+  kind: options / strategy backtests
+  latest_upload: 2026-12-25
+- name: Swing Trading and Coffee
+  id: UC8RPLwZ7_EgF4kR0KlBQEOQ
+  handle: '@SwingTradingandCoffee'
+  link: https://www.youtube.com/channel/UC8RPLwZ7_EgF4kR0KlBQEOQ
+  lang: en
+  kind: ''
+  upload_count: 327
+  last_upload: '2026-12-26'
+  captions: null
+  rule_signal: true
+  rule_phrase: breakout
+  score: 106
+  source: youtube_channel_search:swing trading strategy
+  written_sources:
+  - type: rss
+    url: https://swingtradingandcoffee.substack.com/feed
+    free: free
+    posts_seen: 2
+  x_accounts:
+  - https://x.com/swingtrader52
+  search_terms:
+  - swing trading strategy
+  discovered_at: '2026-12-29'
+- name: Simple Swing Trading
+  id: UCE07m5dviDYGkJsnvXJNvBg
+  handle: '@simpleswingtrading'
+  link: https://www.youtube.com/channel/UCE07m5dviDYGkJsnvXJNvBg
+  lang: en
+  kind: ''
+  upload_count: 50
+  last_upload: '2026-12-28'
+  captions: null
+  rule_signal: true
+  rule_phrase: backtest
+  score: 104
+  source: youtube_channel_search:swing trading strategy
+  written_sources:
+  - type: rss
+    url: https://simpleswingtrading.substack.com/feed
+    free: free
+    posts_seen: 3
+  search_terms:
+  - swing trading strategy
+  discovered_at: '2026-12-29'
+- name: 美股大数据
+  id: UCZrzu9pvaTEvxITTATBq2fQ
+  handle: '@StockWe'
+  link: https://www.youtube.com/channel/UCZrzu9pvaTEvxITTATBq2fQ
+  lang: zh-Hans
+  kind: ''
+  upload_count: 76
+  last_upload: '2026-12-27'
+  captions: null
+  rule_signal: true
+  rule_phrase: 抄底
+  score: 96
+  source: related:美股投资网
+  related_to: 美股投资网
+  x_accounts:
+  - https://x.com/StockWe_Com
+  discovered_at: '2026-12-29'
+- name: Day Trading Geek
+  id: UC0kZJEdb71gpMuJ9q04WyYg
+  handle: '@Godswillelolen'
+  link: https://www.youtube.com/channel/UC0kZJEdb71gpMuJ9q04WyYg
+  lang: en
+  kind: ''
+  upload_count: 219
+  last_upload: '2026-12-16'
+  captions: null
+  rule_signal: true
+  rule_phrase: backtest
+  score: 94
+  source: youtube_channel_search:day trading strategy
+  x_accounts:
+  - https://x.com/Godswillelolen
+  search_terms:
+  - day trading strategy
+  discovered_at: '2026-12-29'
+- name: 罗尼的图表
+  id: UCxrzgR-F4jG2ISilVvAZZkA
+  handle: '@luonidetubiao'
+  link: https://www.youtube.com/channel/UCxrzgR-F4jG2ISilVvAZZkA
+  lang: zh-Hans
+  kind: ''
+  upload_count: 90
+  last_upload: '2026-12-29'
+  captions: null
+  rule_signal: true
+  rule_phrase: 金叉
+  score: 94
+  source: youtube_channel_search:罗尼交易指南
+  x_accounts:
+  - https://x.com/luonidetubiao
+  search_terms:
+  - 罗尼交易指南
+  discovered_at: '2026-12-29'
+- name: AI賦能:量化交易策略Lab(原財富自由大師的頻道)
+  id: UCQ_ur3qOQhzPLpX5zNk9lWQ
+  handle: '@QuantRich-2025'
+  link: https://www.youtube.com/channel/UCQ_ur3qOQhzPLpX5zNk9lWQ
+  lang: zh-Hant
+  kind: ''
+  upload_count: 53
+  last_upload: '2026-11-09'
+  captions: null
+  rule_signal: true
+  rule_phrase: 突破
+  score: 93
+  source: youtube_channel_search:交易策略 回测
+  search_terms:
+  - 交易策略 回测
+  - 量化交易 策略
+  discovered_at: '2026-12-29'
+- name: 布欧的量化日记
+  id: UCph2WI_i_AVpsxsDfSZ3w6w
+  handle: '@quant_buou'
+  link: https://www.youtube.com/channel/UCph2WI_i_AVpsxsDfSZ3w6w
+  lang: zh-Hans
+  kind: ''
+  upload_count: 123
+  last_upload: '2026-11-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: 做多
+  score: 93
+  source: youtube_channel_search:量化交易 策略
+  search_terms:
+  - 量化交易 策略
+  - 交易策略 回测
+  discovered_at: '2026-12-29'
+- name: Price Action Trading
+  id: UCYR9nWL8WhD6gr64yRg3PtQ
+  handle: '@PriceActionTradingLive'
+  link: https://www.youtube.com/channel/UCYR9nWL8WhD6gr64yRg3PtQ
+  lang: en
+  kind: ''
+  upload_count: 336
+  last_upload: '2026-12-26'
+  captions: null
+  rule_signal: true
+  rule_phrase: breakout
+  score: 92
+  source: youtube_channel_search:price action trading
+  search_terms:
+  - price action trading
+  discovered_at: '2026-12-29'
+- name: Trading Strategie Analyse
+  id: UCYTE8Y6z35_AfaeJLIz2LQA
+  handle: '@TradingStrategieAnalyse'
+  link: https://www.youtube.com/channel/UCYTE8Y6z35_AfaeJLIz2LQA
+  lang: en
+  kind: ''
+  upload_count: 155
+  last_upload: '2026-12-21'
+  captions: null
+  rule_signal: true
+  rule_phrase: backtest
+  score: 92
+  source: youtube_channel_search:trading strategy backtest
+  search_terms:
+  - trading strategy backtest
+  discovered_at: '2026-12-29'
+- name: 交易倫 - AT
+  id: UCGTDHRerNo4eIyaliexDxtA
+  handle: '@LunTrading'
+  link: https://www.youtube.com/channel/UCGTDHRerNo4eIyaliexDxtA
+  lang: zh-Hant
+  kind: ''
+  upload_count: 74
+  last_upload: '2026-12-16'
+  captions: null
+  rule_signal: true
+  rule_phrase: 做多
+  score: 92
+  source: youtube_channel_search:交易策略 回测
+  search_terms:
+  - 交易策略 回测
+  discovered_at: '2026-12-29'
+- name: 华尔街美股猫叔
+  id: UCCl8tAFXFe2IgJU6cjSd62Q
+  handle: '@HRJMaoShu'
+  link: https://www.youtube.com/channel/UCCl8tAFXFe2IgJU6cjSd62Q
+  lang: zh-Hans
+  kind: ''
+  upload_count: 619
+  last_upload: '2026-12-29'
+  captions: null
+  rule_signal: true
+  rule_phrase: 买入
+  score: 92
+  source: youtube_channel_search:XTrader猫姐美股
+  search_terms:
+  - XTrader猫姐美股
+  discovered_at: '2026-12-29'
+- name: 发明者量化
+  id: UC4bq0ZsWEAqarPYv8k-T4RA
+  handle: '@%E5%8F%91%E6%98%8E%E8%80%85%E9%87%8F%E5%8C%96'
+  link: https://www.youtube.com/channel/UC4bq0ZsWEAqarPYv8k-T4RA
+  lang: zh-Hans
+  kind: ''
+  upload_count: 219
+  last_upload: '2026-12-28'
+  captions: null
+  rule_signal: true
+  rule_phrase: 均线
+  score: 92
+  source: youtube_channel_search:量化交易 策略
+  search_terms:
+  - 量化交易 策略
+  discovered_at: '2026-12-29'
+- name: Laofeng Trading
+  id: UC6WClMPoj6kuZCG556SWnBg
+  handle: '@laofengtrading'
+  link: https://www.youtube.com/channel/UC6WClMPoj6kuZCG556SWnBg
+  lang: zh-Hans
+  kind: ''
+  upload_count: 810
+  last_upload: '2026-12-23'
+  captions: null
+  rule_signal: true
+  rule_phrase: 入场
+  score: 88
+  source: youtube_channel_search:期货 交易策略
+  search_terms:
+  - 期货 交易策略
+  discovered_at: '2026-12-29'
+- name: 老赵美股研究院
+  id: UCe30h_Xj3jlQUKESq9OPU2w
+  handle: '@zhaoinvesting'
+  link: https://www.youtube.com/channel/UCe30h_Xj3jlQUKESq9OPU2w
+  lang: zh-Hans
+  kind: ''
+  upload_count: 32
+  last_upload: '2026-12-14'
+  captions: null
+  rule_signal: true
+  rule_phrase: 买入
+  score: 88
+  source: youtube_channel_search:美股 交易策略
+  search_terms:
+  - 美股 交易策略
+  discovered_at: '2026-12-29'
+- name: ChineseFN 中文投資網
+  id: UCPgM9Mc_fHYoSz9iKzDaMMw
+  handle: '@Chinesefncom'
+  link: https://www.youtube.com/channel/UCPgM9Mc_fHYoSz9iKzDaMMw
+  lang: zh-Hans
+  kind: ''
+  upload_count: 10000
+  last_upload: '2026-12-23'
+  captions: null
+  rule_signal: true
+  rule_phrase: 抄底
+  score: 86
+  source: youtube_channel_search:美股投资网
+  x_accounts:
+  - https://x.com/BrantChinesefn
+  search_terms:
+  - 美股投资网
+  discovered_at: '2026-12-29'
+- name: Ross Cameron - Warrior Trading
+  id: UCBayuhgYpKNbhJxfExYkPfA
+  handle: '@DaytradeWarrior'
+  link: https://www.youtube.com/channel/UCBayuhgYpKNbhJxfExYkPfA
+  lang: en
+  kind: ''
+  upload_count: 3700
+  last_upload: '2026-12-28'
+  captions: null
+  rule_signal: true
+  rule_phrase: breakdown
+  score: 86
+  source: youtube_channel_search:day trading strategy
+  x_accounts:
+  - https://x.com/warriortrading
+  search_terms:
+  - day trading strategy
+  discovered_at: '2026-12-29'
+- name: Speculation Lab
+  id: UC6EQFEiEaOh9BFwf9X0q3yQ
+  handle: '@speculationlab'
+  link: https://www.youtube.com/channel/UC6EQFEiEaOh9BFwf9X0q3yQ
+  lang: en
+  kind: ''
+  upload_count: 3
+  last_upload: '2026-11-06'
+  captions: null
+  rule_signal: true
+  rule_phrase: entry
+  score: 82
+  source: related:投机实验室 (Speculation Lab)
+  related_to: 投机实验室 (Speculation Lab)
+  discovered_at: '2026-12-29'
 skipped:
-  - {name: Henry秒懂美股, reason: inactive since 2026-09}
-  - {name: Crypto妙手缠缘, reason: inactive since 2026-05}
-  - {name: 麦田美股, reason: inactive since 2026-03}
-  - {name: The Trading Channel, reason: inactive since 2024}
-  - {name: Mark Tilbury / Humphrey Yang, reason: personal finance, not trading}
-  - {name: CNBC Awaaz / Dhan, reason: India market, not US/crypto/gold}
-  - {name: Charles Schwab, reason: broker education, not a creator with picks}
+- name: Henry秒懂美股
+  reason: inactive since 2026-09
+- name: Crypto妙手缠缘
+  reason: inactive since 2026-05
+- name: 麦田美股
+  reason: inactive since 2026-03
+- name: The Trading Channel
+  reason: inactive since 2024
+- name: Mark Tilbury / Humphrey Yang
+  reason: personal finance
+  not trading: null
+- name: CNBC Awaaz / Dhan
+  reason: India market
+  not US/crypto/gold: null
+- name: Charles Schwab
+  reason: broker education
+  not a creator with picks: null

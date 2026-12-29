@@ -1,0 +1,911 @@
+"""Free HTTP proxy pool with per-proxy health records for yt-dlp audio downloads.
+
+The whisper drain uses a saved pool instead of searching for proxies on every
+run.  Source lists come from GitHub repos that re-test their own lists hourly
+(monosans http/socks5, proxifly http, proxyscrape http last).  Every proxy has
+a small health record in ``data/youtube/proxy_pool.json``:
+
+- ``last_ok``: last successful watch-page probe or verified audio download (UTC ISO)
+- ``last_checked``: last probe check (UTC ISO)
+- ``last_download``: last verified audio download (UTC ISO)
+- ``last_failed``: last failed probe or download (UTC ISO)
+- ``successes``: successful probes + verified downloads
+- ``downloads``: verified audio downloads
+- ``failures``: failed probes + failed downloads
+- ``consecutive_failures``: failures since the last success (dead after 3)
+- ``source``: list name the proxy came from
+- ``last_error``: short last error text
+
+The pool is capped at 200 entries.  Dead or stale proxies are dropped and the
+best entries (fresh, recently downloaded, most successes, fewest failures) are
+kept.  A pool entry is usable when ``last_ok`` is fresh (default 1 hour), it
+was not benched after a failed download (1 hour), and its last probe did not
+fail.  When no entry is fresh (the 4-hour schedule, or any later run), the pool
+is re-probed from the lists and saved again.
+
+SECURITY: a free proxy can read and change all traffic through it.  Use free
+proxies only for public video fetches; never send logins, API keys or payment
+data through them.  Probes and list fetches use an honest bot user-agent.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import ssl
+import subprocess
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+from .constants import (
+    PROXY_AUDIO_MAX_AGE_SECONDS,
+    PROXY_BENCH_SECONDS,
+    PROXY_DROP_CONSECUTIVE_FAILURES,
+    PROXY_DURATION_MARGIN_RATIO,
+    PROXY_DURATION_MARGIN_SECONDS,
+    PROXY_ENTRY_MAX_AGE_SECONDS,
+    PROXY_LIST_URL,
+    PROXY_MAX_TRIES_DEFAULT,
+    PROXY_MIN_AUDIO_BYTES,
+    PROXY_POOL_FILENAME,
+    PROXY_POOL_MAX_ENTRIES,
+    PROXY_POOL_RECHECK_SECONDS,
+    PROXY_POOL_SIZE_DEFAULT,
+    PROXY_PROBE_TIMEOUT_SECONDS,
+    PROXY_PROBE_URL,
+    PROXY_PROBE_VIDEO_ID,
+    PROXY_PROBE_WORKERS,
+    PROXY_SOURCES,
+    PROXY_USER_AGENT,
+    PROXY_YTDLP_TIMEOUT_SECONDS,
+    YOUTUBE_WATCH_URL,
+)
+from .util import atomic_write_json, parse_utc, to_utc_iso, utcnow, utcnow_iso
+
+Logger = Callable[[str], None]
+
+POOL_SCHEMA = (
+    "Free proxy pool: health per proxy (last_ok, last_checked, last_download, last_failed, "
+    "successes, downloads, failures, consecutive_failures, source). At most 200 entries; "
+    "refresh at least every 4 hours."
+)
+
+
+def proxy_pool_path(data_dir: str | Path) -> Path:
+    return Path(data_dir) / PROXY_POOL_FILENAME
+
+
+def _utc(moment: datetime | None) -> datetime:
+    if moment is None:
+        return utcnow()
+    if moment.tzinfo is None:
+        return moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
+
+
+def _stamp(moment: datetime) -> str:
+    return to_utc_iso(moment) or utcnow_iso()
+
+
+def _age_seconds(stamp: object, now: datetime) -> float | None:
+    if not stamp:
+        return None
+    moment = parse_utc(str(stamp))
+    if moment is None:
+        return None
+    return (now - moment).total_seconds()
+
+
+def _normalize_entry(raw: dict | None) -> dict:
+    data = raw if isinstance(raw, dict) else {}
+    last_ok = data.get("last_ok")
+    last_download = data.get("last_download")
+    failures = int(data.get("failures") or 0)
+    successes = data.get("successes")
+    if successes is None:
+        successes = 1 if (last_ok or last_download) else 0
+    consecutive = data.get("consecutive_failures")
+    if consecutive is None:
+        consecutive = 0 if last_ok else failures
+    entry: dict[str, Any] = {
+        "last_ok": last_ok,
+        "last_checked": data.get("last_checked"),
+        "successes": int(successes or 0),
+        "downloads": int(data.get("downloads") or (1 if last_download else 0)),
+        "failures": failures,
+        "consecutive_failures": int(consecutive or 0),
+    }
+    for key in ("last_download", "last_failed", "source", "last_error"):
+        value = data.get(key)
+        if value:
+            entry[key] = value
+    return entry
+
+
+def new_pool() -> dict:
+    return {"schema": POOL_SCHEMA, "updated_at": None, "last_refresh": None, "proxies": {}}
+
+
+def load_pool(data_dir: str | Path) -> dict:
+    path = proxy_pool_path(data_dir)
+    pool = new_pool()
+    if not path.exists():
+        return pool
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return pool
+    if not isinstance(raw, dict):
+        return pool
+    proxies = raw.get("proxies")
+    if isinstance(proxies, dict):
+        pool["proxies"] = {
+            str(proxy): _normalize_entry(entry)
+            for proxy, entry in proxies.items()
+            if isinstance(entry, dict)
+        }
+    pool["updated_at"] = raw.get("updated_at")
+    if isinstance(raw.get("last_refresh"), dict):
+        pool["last_refresh"] = raw["last_refresh"]
+    return pool
+
+
+def is_fresh(entry: dict, now: datetime, *, max_age_seconds: float = PROXY_AUDIO_MAX_AGE_SECONDS) -> bool:
+    """True when last_ok is recent and the last probe did not fail after it."""
+    age = _age_seconds(entry.get("last_ok"), now)
+    if age is None or age > float(max_age_seconds) or age < -300:
+        return False
+    last_ok = parse_utc(str(entry.get("last_ok")))
+    last_checked = parse_utc(str(entry.get("last_checked") or ""))
+    if last_ok is not None and last_checked is not None and last_checked > last_ok:
+        return False
+    return True
+
+
+def is_benched(entry: dict, now: datetime, *, bench_seconds: float = PROXY_BENCH_SECONDS) -> bool:
+    age = _age_seconds(entry.get("last_failed"), now)
+    return age is not None and 0 <= age <= float(bench_seconds)
+
+
+def usable_proxies(
+    pool: dict,
+    now: datetime,
+    *,
+    limit: int | None = None,
+    max_age_seconds: float = PROXY_AUDIO_MAX_AGE_SECONDS,
+) -> list[str]:
+    """Fresh, not benched proxies; verified downloads first, then successes and recency."""
+    moment = _utc(now)
+    entries = pool.get("proxies") or {}
+    rows: list[tuple[str, dict]] = []
+    for proxy, raw in entries.items():
+        entry = _normalize_entry(raw)
+        if not is_fresh(entry, moment, max_age_seconds=max_age_seconds):
+            continue
+        if is_benched(entry, moment):
+            continue
+        rows.append((str(proxy), entry))
+
+    def rank(item: tuple[str, dict]) -> tuple:
+        proxy, entry = item
+        download_age = _age_seconds(entry.get("last_download"), moment)
+        recent_download = 0 if (download_age is not None and download_age <= PROXY_AUDIO_MAX_AGE_SECONDS) else 1
+        ok_age = _age_seconds(entry.get("last_ok"), moment)
+        return (
+            recent_download,
+            -int(entry.get("successes") or 0),
+            int(entry.get("failures") or 0),
+            ok_age if ok_age is not None else 1e12,
+            proxy,
+        )
+
+    rows.sort(key=rank)
+    chosen = [proxy for proxy, _ in rows]
+    if limit is not None:
+        chosen = chosen[: max(0, int(limit))]
+    return chosen
+
+
+def prune_pool(
+    pool: dict,
+    now: datetime,
+    *,
+    max_entries: int = PROXY_POOL_MAX_ENTRIES,
+    max_age_seconds: float = PROXY_ENTRY_MAX_AGE_SECONDS,
+    drop_failures: int = PROXY_DROP_CONSECUTIVE_FAILURES,
+) -> tuple[dict, dict]:
+    """Drop dead/stale proxies and cap the pool at max_entries best entries."""
+    moment = _utc(now)
+    raw_entries = pool.get("proxies") if isinstance(pool.get("proxies"), dict) else {}
+    kept: dict[str, dict] = {}
+    dropped_dead = 0
+    for proxy, raw in raw_entries.items():
+        if not isinstance(raw, dict):
+            dropped_dead += 1
+            continue
+        entry = _normalize_entry(raw)
+        if int(entry.get("consecutive_failures") or 0) >= int(drop_failures):
+            dropped_dead += 1
+            continue
+        checked_age = _age_seconds(entry.get("last_checked") or entry.get("last_ok"), moment)
+        ok_age = _age_seconds(entry.get("last_ok"), moment)
+        if (checked_age is None or checked_age > float(max_age_seconds)) and (
+            ok_age is None or ok_age > float(max_age_seconds)
+        ):
+            dropped_dead += 1
+            continue
+        kept[str(proxy)] = entry
+
+    dropped_over_cap = 0
+    if len(kept) > int(max_entries):
+        def rank(item: tuple[str, dict]) -> tuple:
+            proxy, entry = item
+            fresh = 0 if is_fresh(entry, moment) else 1
+            download_age = _age_seconds(entry.get("last_download"), moment)
+            recent_download = 0 if (download_age is not None and download_age <= PROXY_BENCH_SECONDS) else 1
+            ok_age = _age_seconds(entry.get("last_ok"), moment)
+            return (
+                fresh,
+                recent_download,
+                -int(entry.get("successes") or 0),
+                int(entry.get("failures") or 0),
+                -int(entry.get("downloads") or 0),
+                ok_age if ok_age is not None else 1e12,
+                proxy,
+            )
+
+        ordered = sorted(kept.items(), key=rank)
+        dropped_over_cap = len(ordered) - int(max_entries)
+        kept = dict(ordered[: int(max_entries)])
+
+    pool["proxies"] = kept
+    return pool, {"dead": dropped_dead, "over_cap": dropped_over_cap, "kept": len(kept)}
+
+
+def save_pool(
+    data_dir: str | Path,
+    pool: dict,
+    *,
+    now: datetime | None = None,
+    max_entries: int = PROXY_POOL_MAX_ENTRIES,
+) -> Path:
+    """Write the pool JSON (compact), enforcing the max entry count."""
+    if len(pool.get("proxies") or {}) > int(max_entries):
+        prune_pool(pool, _utc(now), max_entries=max_entries)
+    pool.setdefault("schema", POOL_SCHEMA)
+    pool.setdefault("last_refresh", None)
+    pool["proxies"] = {str(k): _normalize_entry(v) for k, v in (pool.get("proxies") or {}).items()}
+    pool["updated_at"] = utcnow_iso()
+    path = proxy_pool_path(data_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(path, pool, indent=None)
+    return path
+
+
+def parse_proxy_list(text: str, default_scheme: str = "http") -> list[str]:
+    """Parse a proxy list (`protocol://ip:port` or bare `ip:port`); keep valid unique entries.
+
+    Bare lines (monosans http.txt / socks5.txt) get ``default_scheme`` from the source.
+    """
+    proxies: list[str] = []
+    seen: set[str] = set()
+    for raw in str(text or "").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "://" not in line:
+            if not default_scheme:
+                continue
+            line = f"{default_scheme}://{line}"
+        parsed = urllib.parse.urlsplit(line)
+        if parsed.scheme not in ("http", "https", "socks4", "socks5"):
+            continue
+        if not parsed.hostname:
+            continue
+        try:
+            port = parsed.port
+        except ValueError:
+            continue
+        if not port or not (0 < port < 65536):
+            continue
+        normalized = f"{parsed.scheme}://{parsed.hostname}:{port}"
+        if normalized not in seen:
+            seen.add(normalized)
+            proxies.append(normalized)
+    return proxies
+
+
+def fetch_proxy_list(url: str = PROXY_LIST_URL, *, default_scheme: str = "http", timeout: float = 20.0) -> list[str]:
+    """Download one free proxy list (plain text, one proxy per line) and parse it."""
+    request = urllib.request.Request(
+        url, headers={"User-Agent": PROXY_USER_AGENT, "Accept": "text/plain"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            text = response.read().decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise ProxyPoolError("network", f"proxy list fetch failed: {exc}") from exc
+    return parse_proxy_list(text, default_scheme=default_scheme)
+
+
+class ProxyPoolError(RuntimeError):
+    def __init__(self, kind: str, message: str):
+        super().__init__(message)
+        self.kind = kind
+        self.message = message
+
+
+def _default_proxy_http_status(url: str, proxy: str, timeout: float) -> int:
+    """HTTP status of ``url`` through ``proxy``; curl handles http and socks5 proxies."""
+    curl = shutil.which("curl")
+    if curl:
+        proxy_arg = "socks5h://" + proxy[len("socks5://") :] if proxy.startswith("socks5://") else proxy
+        proc = subprocess.run(
+            [
+                curl,
+                "--silent",
+                "--show-error",
+                "--output",
+                "/dev/null",
+                "--write-out",
+                "%{http_code}",
+                "--proxy",
+                proxy_arg,
+                "--max-time",
+                str(timeout),
+                "--user-agent",
+                PROXY_USER_AGENT,
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout + 5,
+            check=False,
+        )
+        code = (proc.stdout or "").strip()
+        return int(code) if proc.returncode == 0 and code.isdigit() else 0
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({"http": proxy, "https": proxy}),
+    )
+    request = urllib.request.Request(url, headers={"User-Agent": PROXY_USER_AGENT})
+    with opener.open(request, timeout=timeout) as response:
+        return int(response.status)
+
+
+def probe_proxy(
+    proxy: str,
+    video_id: str,
+    *,
+    timeout: float = PROXY_PROBE_TIMEOUT_SECONDS,
+    request_fn: Callable[[str, str, float], int] | None = None,
+) -> bool:
+    """True when the proxy answers HTTP 200 for the YouTube watch page."""
+    fn = request_fn or _default_proxy_http_status
+    url = PROXY_PROBE_URL.format(video_id=video_id)
+    try:
+        return int(fn(url, proxy, timeout)) == 200
+    except (ssl.SSLError, OSError, urllib.error.URLError, TimeoutError, ValueError):
+        return False
+    except Exception:  # noqa: BLE001 - a broken proxy must never crash the run
+        return False
+
+
+def _safe_probe(fn: Callable[[str, str], bool], proxy: str, video_id: str) -> bool:
+    try:
+        return bool(fn(proxy, video_id))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def probe_proxies(
+    proxies: list[str],
+    video_id: str,
+    *,
+    timeout: float = PROXY_PROBE_TIMEOUT_SECONDS,
+    workers: int = PROXY_PROBE_WORKERS,
+    probe_fn: Callable[[str, str], bool] | None = None,
+) -> list[str]:
+    """Probe proxies in parallel (default 30 workers); return the working ones in input order."""
+    if not proxies:
+        return []
+    fn = probe_fn or (lambda proxy, vid: probe_proxy(proxy, vid, timeout=timeout))
+    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
+        results = list(pool.map(lambda proxy: _safe_probe(fn, proxy, video_id), proxies))
+    return [proxy for proxy, good in zip(proxies, results) if good]
+
+
+def _candidates_for_source(listed: list[str], scheme: str, *, seen: set[str], probe_limit: int) -> list[str]:
+    candidates: list[str] = []
+    for raw in listed or []:
+        item = str(raw).strip()
+        if not item:
+            continue
+        if "://" not in item:
+            item = f"{scheme}://{item}"
+        if item in seen or item in candidates:
+            continue
+        candidates.append(item)
+    return candidates[: max(0, int(probe_limit))]
+
+
+def refresh_pool(
+    data_dir: str | Path,
+    *,
+    max_entries: int = PROXY_POOL_MAX_ENTRIES,
+    probe_limit: int = PROXY_POOL_SIZE_DEFAULT,
+    probe_workers: int = PROXY_PROBE_WORKERS,
+    probe_timeout: float = PROXY_PROBE_TIMEOUT_SECONDS,
+    video_id: str = PROXY_PROBE_VIDEO_ID,
+    sources: tuple[tuple[str, str, str], ...] | None = None,
+    list_fetcher: Callable[[str], list[str]] | None = None,
+    probe_fn: Callable[[str, str], bool] | None = None,
+    now: Callable[[], datetime] | datetime | None = None,
+    log: Logger | None = None,
+    recheck_existing: bool = True,
+) -> dict:
+    """Probe the hourly-tested source lists, update health records and save the pool.
+
+    Only the first ``probe_limit`` entries of each source are probed (the lists are
+    sorted fastest first).  Existing pool entries not in the lists are re-checked too
+    so dead ones can be dropped on the schedule.  Returns refresh statistics.
+    """
+    logger = log or (lambda msg: None)
+    moment = _utc(now() if callable(now) else now)
+    stamp = _stamp(moment)
+    pool = load_pool(data_dir)
+    entries: dict = pool["proxies"]
+    chosen_sources = tuple(sources) if sources is not None else tuple(PROXY_SOURCES)
+    fetcher = list_fetcher or fetch_proxy_list
+    probe = probe_fn or (lambda proxy, vid: probe_proxy(proxy, vid, timeout=probe_timeout))
+    tested = 0
+    worked = 0
+    seen: set[str] = set()
+    by_source: dict[str, dict] = {}
+
+    def apply_result(proxy: str, ok: bool, source: str, *, count_source: bool = True) -> None:
+        nonlocal tested, worked
+        entry = _normalize_entry(entries.get(proxy))
+        entry["last_checked"] = stamp
+        if source:
+            entry["source"] = source
+        if ok:
+            if count_source:
+                worked += 1
+            entry["successes"] = int(entry.get("successes") or 0) + 1
+            entry["consecutive_failures"] = 0
+            entry.pop("last_error", None)
+            if not is_benched(entry, moment):
+                entry["last_ok"] = stamp
+        else:
+            entry["failures"] = int(entry.get("failures") or 0) + 1
+            entry["consecutive_failures"] = int(entry.get("consecutive_failures") or 0) + 1
+            entry["last_error"] = "probe failed"
+        entries[proxy] = entry
+
+    for name, url, scheme in chosen_sources:
+        stats = {"tested": 0, "worked": 0}
+        by_source[name] = stats
+        try:
+            listed = fetcher(url)
+        except Exception as exc:  # noqa: BLE001 - one source failure must not stop the rest
+            message = getattr(exc, "message", None) or str(exc)
+            logger(f"[proxy] {name} list fetch failed: {str(message)[:160]}")
+            stats["error"] = str(message)[:160]
+            continue
+        candidates = _candidates_for_source(listed, scheme, seen=seen, probe_limit=probe_limit)
+        if not candidates:
+            continue
+        seen.update(candidates)
+        tested += len(candidates)
+        stats["tested"] = len(candidates)
+        logger(
+            f"[proxy] {name}: probing {len(candidates)} proxies "
+            f"(first {probe_limit}, timeout {probe_timeout:.0f}s)"
+        )
+        working = probe_proxies(
+            candidates,
+            video_id,
+            timeout=probe_timeout,
+            workers=probe_workers,
+            probe_fn=probe,
+        )
+        working_set = set(working)
+        for proxy in candidates:
+            apply_result(proxy, proxy in working_set, name)
+        stats["worked"] = len(working)
+        logger(f"[proxy] {name}: {len(working)} of {len(candidates)} proxies reached YouTube")
+
+    recheck_names: list[str] = []
+    if recheck_existing:
+        recheck_names = [proxy for proxy in entries if proxy not in seen][: max(0, int(max_entries))]
+    if recheck_names:
+        stats = {"tested": len(recheck_names), "worked": 0, "recheck": True}
+        by_source["pool-recheck"] = stats
+        tested += len(recheck_names)
+        working = probe_proxies(
+            recheck_names,
+            video_id,
+            timeout=probe_timeout,
+            workers=probe_workers,
+            probe_fn=probe,
+        )
+        working_set = set(working)
+        for proxy in recheck_names:
+            apply_result(proxy, proxy in working_set, "", count_source=True)
+        stats["worked"] = len(working)
+
+    pool, pruned = prune_pool(pool, moment, max_entries=max_entries)
+    usable = usable_proxies(pool, moment, limit=max_entries)
+    stats_out = {
+        "at": stamp,
+        "tested": tested,
+        "worked": worked,
+        "by_source": by_source,
+        "kept": len(pool["proxies"]),
+        "usable": len(usable),
+        "dropped_dead": pruned["dead"],
+        "dropped_over_cap": pruned["over_cap"],
+        "max_entries": int(max_entries),
+        "probe_limit": int(probe_limit),
+    }
+    pool["last_refresh"] = stats_out
+    save_pool(data_dir, pool, now=moment, max_entries=max_entries)
+    logger(
+        f"[proxy] pool refreshed: tested {tested}, worked {worked}, usable {len(usable)}, "
+        f"kept {len(pool['proxies'])}/{max_entries} (dropped dead {pruned['dead']}, "
+        f"over cap {pruned['over_cap']})"
+    )
+    return stats_out
+
+
+def pool_stale(pool: dict, now: datetime, *, recheck_seconds: float = PROXY_POOL_RECHECK_SECONDS) -> bool:
+    """True when the pool was never refreshed or the last refresh is old."""
+    last = (pool.get("last_refresh") or {}).get("at") if isinstance(pool.get("last_refresh"), dict) else None
+    age = _age_seconds(last, _utc(now))
+    return age is None or age > float(recheck_seconds) or not usable_proxies(pool, _utc(now))
+
+
+def resolve_ffprobe() -> str | None:
+    ffmpeg_bin = os.environ.get("FFMPEG_BIN")
+    if ffmpeg_bin:
+        candidate = Path(ffmpeg_bin).with_name("ffprobe")
+        if candidate.exists():
+            return str(candidate)
+    return shutil.which("ffprobe")
+
+
+def media_duration_seconds(path: str | Path) -> float | None:
+    """Read the media duration with ffprobe (None when unavailable)."""
+    ffprobe = resolve_ffprobe()
+    if not ffprobe:
+        return None
+    try:
+        proc = subprocess.run(
+            [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if proc.returncode != 0:
+        return None
+    try:
+        value = float((proc.stdout or "").strip().splitlines()[0])
+    except (ValueError, IndexError):
+        return None
+    return value if value > 0 else None
+
+
+def verify_audio_file(
+    path: str | Path,
+    *,
+    expected_duration: float | None = None,
+    min_bytes: int = PROXY_MIN_AUDIO_BYTES,
+    duration_probe: Callable[[str | Path], float | None] | None = None,
+) -> tuple[bool, str]:
+    """Check a downloaded audio file: exists, > 100 KB, ftyp magic, duration roughly matches."""
+    file_path = Path(path)
+    if not file_path.is_file():
+        return False, "missing file"
+    size = file_path.stat().st_size
+    if size <= int(min_bytes):
+        return False, f"file too small ({size} bytes <= {int(min_bytes)})"
+    with file_path.open("rb") as fh:
+        head = fh.read(16)
+    if b"ftyp" not in head:
+        return False, "missing ftyp header"
+    if expected_duration:
+        probe = duration_probe or media_duration_seconds
+        try:
+            actual = probe(file_path)
+        except Exception:  # noqa: BLE001
+            actual = None
+        if actual is not None:
+            margin = max(PROXY_DURATION_MARGIN_SECONDS, float(expected_duration) * PROXY_DURATION_MARGIN_RATIO)
+            if abs(float(actual) - float(expected_duration)) > margin:
+                return False, f"duration mismatch ({actual:.0f}s vs catalog {float(expected_duration):.0f}s)"
+    return True, "ok"
+
+
+def _ytdlp_command() -> list[str]:
+    from .ytdlp import resolve_ytdlp_command
+
+    return resolve_ytdlp_command()
+
+
+def _run_ytdlp_proxy(
+    proxy: str,
+    video_id: str,
+    workdir: str | Path,
+    *,
+    command: list[str] | None = None,
+    timeout: float = PROXY_YTDLP_TIMEOUT_SECONDS,
+) -> Path:
+    """Run yt-dlp through one proxy; return the audio file path (raises ProxyPoolError on failure)."""
+    wd = Path(workdir)
+    wd.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        *(command or _ytdlp_command()),
+        "--ignore-config",
+        "--no-warnings",
+        "--no-progress",
+        "--no-playlist",
+        "--socket-timeout",
+        "30",
+        "--extractor-retries",
+        "0",
+        "--retries",
+        "3",
+        "--fragment-retries",
+        "2",
+        "--proxy",
+        proxy,
+        "--js-runtimes",
+        "node",
+        "-f",
+        "bestaudio[ext=m4a]/bestaudio",
+        "-o",
+        str(wd / "%(id)s.%(ext)s"),
+        YOUTUBE_WATCH_URL.format(video_id=video_id),
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ProxyPoolError("timeout", f"yt-dlp through proxy timed out after {timeout:.0f}s") from exc
+    except OSError as exc:
+        raise ProxyPoolError("client", f"yt-dlp failed to start: {exc}") from exc
+    files = [
+        p
+        for p in sorted(wd.glob(f"{video_id}*"))
+        if p.is_file() and p.suffix not in (".part", ".ytdl", ".vtt", ".json")
+    ]
+    if proc.returncode != 0 or not files:
+        text = "\n".join(part for part in (proc.stderr, proc.stdout) if part).strip()
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        message = lines[-1] if lines else f"yt-dlp exit {proc.returncode}"
+        raise ProxyPoolError("failed", message[:300])
+    return files[0]
+
+
+class ProxyPool:
+    """Use the saved free proxy pool first for yt-dlp audio; refresh it when stale."""
+
+    def __init__(
+        self,
+        data_dir: str | Path,
+        *,
+        max_tries: int = PROXY_MAX_TRIES_DEFAULT,
+        pool_size: int = PROXY_POOL_SIZE_DEFAULT,
+        max_entries: int = PROXY_POOL_MAX_ENTRIES,
+        probe_timeout: float = PROXY_PROBE_TIMEOUT_SECONDS,
+        probe_workers: int = PROXY_PROBE_WORKERS,
+        max_age_seconds: float = PROXY_AUDIO_MAX_AGE_SECONDS,
+        recheck_seconds: float = PROXY_POOL_RECHECK_SECONDS,
+        list_url: str | None = None,
+        sources: tuple[tuple[str, str, str], ...] | None = None,
+        list_fetcher: Callable[[str], list[str]] | None = None,
+        probe_fn: Callable[[str, str], bool] | None = None,
+        attempt_fn: Callable[[str, str, Path], Path] | None = None,
+        duration_probe: Callable[[str | Path], float | None] | None = None,
+        now: Callable[[], datetime] | None = None,
+        log: Logger | None = None,
+    ):
+        self.data_dir = Path(data_dir)
+        self.max_tries = max(0, int(max_tries))
+        # pool_size is the probe budget per source on a refresh (first N entries).
+        self.pool_size = max(1, int(pool_size))
+        self.max_entries = max(1, int(max_entries))
+        self.probe_timeout = float(probe_timeout)
+        self.probe_workers = max(1, int(probe_workers))
+        self.max_age_seconds = float(max_age_seconds)
+        self.recheck_seconds = float(recheck_seconds)
+        if sources is not None:
+            self.sources = tuple(sources)
+        elif list_url is not None:
+            self.sources = (("custom", list_url, "http"),)
+        elif list_fetcher is not None:
+            self.sources = ((PROXY_SOURCES[0][0], PROXY_SOURCES[0][1], PROXY_SOURCES[0][2]),)
+        else:
+            self.sources = tuple(PROXY_SOURCES)
+        self.list_url = self.sources[0][1] if self.sources else PROXY_LIST_URL
+        self.list_fetcher = list_fetcher or fetch_proxy_list
+        self.probe_fn = probe_fn or (lambda proxy, vid: probe_proxy(proxy, vid, timeout=self.probe_timeout))
+        self.attempt_fn = attempt_fn or _run_ytdlp_proxy
+        self.duration_probe = duration_probe
+        self.now = now or utcnow
+        self.log: Logger = log or (lambda msg: None)
+        self.tried = 0
+        self.downloads = 0
+        self.failures = 0
+        self.exhausted = False
+        self.last_refresh: dict = {}
+        self._pool: dict = load_pool(self.data_dir)
+
+    # ------------------------------------------------------------ cache / health
+    def _moment(self) -> datetime:
+        return _utc(self.now())
+
+    def _stamp(self) -> str:
+        return _stamp(self._moment())
+
+    def fresh_proxies(self) -> list[str]:
+        """Usable cached proxies (fresh last_ok, not benched), best first, up to max_entries."""
+        return usable_proxies(
+            self._pool,
+            self._moment(),
+            limit=self.max_entries,
+            max_age_seconds=self.max_age_seconds,
+        )
+
+    def mark_ok(self, proxy: str) -> None:
+        stamp = self._stamp()
+        entries = self._pool.setdefault("proxies", {})
+        entry = _normalize_entry(entries.get(proxy))
+        entry["last_ok"] = stamp
+        entry["last_download"] = stamp
+        entry["successes"] = int(entry.get("successes") or 0) + 1
+        entry["downloads"] = int(entry.get("downloads") or 0) + 1
+        entry["consecutive_failures"] = 0
+        entry.pop("last_error", None)
+        entries[proxy] = entry
+        save_pool(self.data_dir, self._pool, now=self._moment(), max_entries=self.max_entries)
+
+    def mark_failed(self, proxy: str, reason: str = "") -> None:
+        stamp = self._stamp()
+        entries = self._pool.setdefault("proxies", {})
+        entry = _normalize_entry(entries.get(proxy))
+        entry["last_checked"] = stamp
+        entry["last_failed"] = stamp
+        entry["failures"] = int(entry.get("failures") or 0) + 1
+        entry["consecutive_failures"] = int(entry.get("consecutive_failures") or 0) + 1
+        if reason:
+            entry["last_error"] = str(reason)[:200]
+        entries[proxy] = entry
+        prune_pool(self._pool, self._moment(), max_entries=self.max_entries)
+        save_pool(self.data_dir, self._pool, now=self._moment(), max_entries=self.max_entries)
+
+    # ------------------------------------------------------------ refreshing
+    def probe_list(self, video_id: str, *, refresh: bool = False) -> list[str]:
+        """Refresh the pool from the source lists and return usable proxies."""
+        if self.exhausted and not refresh:
+            return []
+        stats = refresh_pool(
+            self.data_dir,
+            max_entries=self.max_entries,
+            probe_limit=self.pool_size,
+            probe_workers=self.probe_workers,
+            probe_timeout=self.probe_timeout,
+            video_id=video_id or PROXY_PROBE_VIDEO_ID,
+            sources=self.sources,
+            list_fetcher=self.list_fetcher,
+            probe_fn=self.probe_fn,
+            now=self.now,
+            log=self.log,
+        )
+        self.last_refresh = stats
+        self._pool = load_pool(self.data_dir)
+        usable = self.fresh_proxies()
+        if not usable:
+            self.exhausted = True
+            self.log("[proxy] no working proxies from any source; proxy source stopped for this run")
+        return usable
+
+    def candidates(self, video_id: str, *, refresh: bool = False) -> list[str]:
+        """Saved fresh pool first; when the pool is stale or empty, re-check on the schedule."""
+        if self.exhausted:
+            return []
+        if refresh:
+            return self.probe_list(video_id, refresh=True)
+        fresh = self.fresh_proxies()
+        if fresh:
+            return fresh
+        return self.probe_list(video_id, refresh=False)
+
+    # ------------------------------------------------------------ download
+    def download_audio(
+        self,
+        video_id: str,
+        dest: str | Path,
+        *,
+        expected_duration: float | None = None,
+        max_tries: int | None = None,
+    ) -> Path | None:
+        """Try up to max_tries pooled proxies one by one; return a verified file or None."""
+        if self.max_tries <= 0:
+            return None
+        tries = max(1, self.max_tries if max_tries is None else int(max_tries))
+        candidates = self.candidates(video_id)
+        if not candidates:
+            return None
+        directory = Path(dest)
+        directory.mkdir(parents=True, exist_ok=True)
+        attempted = 0
+        for proxy in candidates:
+            if attempted >= tries:
+                break
+            attempted += 1
+            self.tried += 1
+            workdir = Path(tempfile.mkdtemp(prefix="yt-proxy-", dir=str(directory)))
+            try:
+                path = self.attempt_fn(proxy, video_id, workdir)
+                ok, reason = verify_audio_file(
+                    path,
+                    expected_duration=expected_duration,
+                    duration_probe=self.duration_probe,
+                )
+                if not ok:
+                    self.mark_failed(proxy, reason)
+                    self.failures += 1
+                    self.log(f"[proxy] {proxy} download rejected: {reason}")
+                    continue
+                self.mark_ok(proxy)
+                self.downloads += 1
+                self.log(f"[proxy] ok {video_id} via {proxy} ({Path(path).stat().st_size} bytes)")
+                return Path(path)
+            except ProxyPoolError as exc:
+                self.mark_failed(proxy, exc.message)
+                self.failures += 1
+                self.log(f"[proxy:{exc.kind}] {proxy} failed for {video_id}: {exc.message[:160]}")
+            except Exception as exc:  # noqa: BLE001
+                self.mark_failed(proxy, str(exc))
+                self.failures += 1
+                self.log(f"[proxy] {proxy} failed for {video_id}: {exc}")
+        self.log(f"[proxy] no working proxy after {attempted} tries for {video_id}")
+        return None
+
+    def summary(self) -> dict:
+        return {
+            "enabled": self.max_tries > 0,
+            "max_tries": self.max_tries,
+            "pool_size": self.pool_size,
+            "max_entries": self.max_entries,
+            "pool_entries": len(self._pool.get("proxies") or {}),
+            "probed_working": len(self.fresh_proxies()),
+            "tested": int((self.last_refresh or {}).get("tested") or 0),
+            "worked": int((self.last_refresh or {}).get("worked") or 0),
+            "tried": self.tried,
+            "downloads": self.downloads,
+            "failures": self.failures,
+            "exhausted": self.exhausted,
+        }

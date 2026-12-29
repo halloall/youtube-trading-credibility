@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Refresh or inspect the free proxy pool (data/youtube/proxy_pool.json).
+
+Examples:
+  uv run python scripts/youtube/proxy_pool.py --refresh
+  uv run python scripts/youtube/proxy_pool.py --refresh --probe-limit 120 --max-entries 200
+  uv run python scripts/youtube/proxy_pool.py --status
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from youtube.constants import (  # noqa: E402
+    PROXY_POOL_MAX_ENTRIES,
+    PROXY_POOL_SIZE_DEFAULT,
+    default_data_dir,
+)
+from youtube.proxy_pool import (  # noqa: E402
+    load_pool,
+    refresh_pool,
+    usable_proxies,
+)
+from youtube.util import utcnow  # noqa: E402
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Refresh or inspect the free proxy pool")
+    parser.add_argument("--data-dir", default=None, help="Data directory (default: data/youtube)")
+    parser.add_argument("--refresh", action="store_true", help="Probe the source lists and save the pool")
+    parser.add_argument("--status", action="store_true", help="Print the saved pool health summary")
+    parser.add_argument("--probe-limit", type=int, default=PROXY_POOL_SIZE_DEFAULT, help="Probe only the first N entries of each source list")
+    parser.add_argument("--max-entries", type=int, default=PROXY_POOL_MAX_ENTRIES, help="Maximum pool entries kept on disk (default 200)")
+    parser.add_argument("--probe-workers", type=int, default=30, help="Parallel probe workers")
+    parser.add_argument("--probe-timeout", type=float, default=7.0, help="Probe timeout in seconds")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
+    if args.refresh:
+        stats = refresh_pool(
+            data_dir,
+            max_entries=args.max_entries,
+            probe_limit=args.probe_limit,
+            probe_workers=args.probe_workers,
+            probe_timeout=args.probe_timeout,
+            log=lambda msg: print(msg, flush=True),
+        )
+        print(json.dumps(stats, ensure_ascii=False, indent=2))
+        return 0
+    pool = load_pool(data_dir)
+    now = utcnow()
+    usable = usable_proxies(pool, now, limit=args.max_entries)
+    summary = {
+        "path": str(data_dir / "proxy_pool.json"),
+        "updated_at": pool.get("updated_at"),
+        "last_refresh": pool.get("last_refresh"),
+        "entries": len(pool.get("proxies") or {}),
+        "usable_now": len(usable),
+        "top": usable[:10],
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

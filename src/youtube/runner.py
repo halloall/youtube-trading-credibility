@@ -61,10 +61,10 @@ from .supadata import (
     SupadataError,
     estimate_credits as supadata_estimate_credits,
 )
+from .proxy_pool import PROXY_POOL_MAX_ENTRIES, ProxyPool
 from .webdl import (
     STOP_KINDS as WEBDL_STOP_KINDS,
     DownloadClient as WebdlClient,
-    ProxyPool,
     WebdlBudget,
     WebdlError,
 )
@@ -1287,9 +1287,17 @@ class Fetcher:
             max_seconds = None
         try:
             audio_path = None
-            # Audio sources in order: savenow API (primary when --webdl-max-requests > 0),
-            # then yt-dlp via the free proxy pool as fallback when savenow fails.
-            if self.webdl is not None:
+            # Audio sources in order: the saved free proxy pool first (no key, no cost),
+            # then the savenow API as the existing paid-key fallback when the pool fails.
+            if self.proxy_pool is not None and not self.proxy_pool.exhausted:
+                audio_path = self.proxy_pool.download_audio(
+                    video_id,
+                    workdir,
+                    expected_duration=row.get("duration"),
+                )
+                if audio_path is not None:
+                    used_proxy = True
+            if audio_path is None and self.webdl is not None:
                 budget = self.webdl_budget
                 if budget is None:  # pragma: no cover - guarded by Fetcher.__init__
                     shutil.rmtree(workdir, ignore_errors=True)
@@ -1323,14 +1331,6 @@ class Fetcher:
                         title = str((getattr(self.webdl, "last_result", None) or {}).get("title") or row.get("title") or "")
                         budget.record_call(video_id, "mp3", title, True)
                         used_webdl = True
-            if audio_path is None and self.proxy_pool is not None and not self.proxy_pool.exhausted:
-                audio_path = self.proxy_pool.download_audio(
-                    video_id,
-                    workdir,
-                    expected_duration=row.get("duration"),
-                )
-                if audio_path is not None:
-                    used_proxy = True
             if audio_path is None and self.proxy_pool is None and self.webdl is None:
                 audio_path = self.client.download_audio(video_id, workdir)
             if audio_path is None:
@@ -1567,10 +1567,14 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
     if isinstance(proxy, dict):
         if proxy.get("enabled"):
             lines.append(
-                "proxy pool: pool size {ps} | max tries {mt} | fresh working {ok} | tried {tr} | downloads {dl} | "
-                "failures {fl} | state: {state}".format(
+                "proxy pool: probe limit {ps} | max tries {mt} | entries {pe}/{me} | tested {ts} | worked {wk} | "
+                "fresh usable {ok} | tried {tr} | downloads {dl} | failures {fl} | state: {state}".format(
                     ps=proxy.get("pool_size", 0),
                     mt=proxy.get("max_tries", 0),
+                    pe=proxy.get("pool_entries", 0),
+                    me=proxy.get("max_entries", PROXY_POOL_MAX_ENTRIES),
+                    ts=proxy.get("tested", 0),
+                    wk=proxy.get("worked", 0),
                     ok=proxy.get("probed_working", 0),
                     tr=proxy.get("tried", 0),
                     dl=proxy.get("downloads", 0),
@@ -1905,8 +1909,11 @@ def _setup_proxy_pool(
         "source": source,
         "max_tries": max(0, int(max_tries)),
         "pool_size": max(0, int(pool_size)),
+        "max_entries": PROXY_POOL_MAX_ENTRIES,
         "pool_file": str(Path(data_dir) / "proxy_pool.json"),
         "probed_working": 0,
+        "tested": 0,
+        "worked": 0,
         "tried": 0,
         "downloads": 0,
         "failures": 0,

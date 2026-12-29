@@ -315,7 +315,7 @@ def test_download_drops_failed_proxy_and_uses_next(tmp_path):
     assert path is not None and path.exists()
     assert attempted == ["http://p1:1", "http://p2:2"]
     cache = json.loads(proxy_pool_path(tmp_path).read_text())
-    assert cache["proxies"]["http://p1:1"]["last_ok"] is None
+    assert cache["proxies"]["http://p1:1"]["last_failed"] == "2026-12-29T12:00:00Z"
     assert cache["proxies"]["http://p1:1"]["failures"] == 1
     assert cache["proxies"]["http://p2:2"]["last_ok"] == "2026-12-29T12:00:00Z"
     # p1 is no longer fresh for the next video; p2 is first.
@@ -446,7 +446,7 @@ def _make_fetcher(data_dir, monkeypatch, *, proxy_pool=None, webdl_audio=None, b
     return fetcher, _channel()
 
 
-def test_fallback_order_webdl_then_proxy_then_whisper(tmp_path, monkeypatch):
+def test_fallback_order_proxy_then_whisper_skips_webdl(tmp_path, monkeypatch):
     transcribe_calls = _fake_transcribe(monkeypatch)
     data_dir = tmp_path / "data"
     data_dir.mkdir()
@@ -468,7 +468,7 @@ def test_fallback_order_webdl_then_proxy_then_whisper(tmp_path, monkeypatch):
 
         def fetch_audio_file(self, video_id, dest):
             self.calls.append(video_id)
-            raise WebdlError("failed", "download failed")
+            raise AssertionError("savenow must not be called when the proxy pool audio succeeded")
 
     fake_webdl = FakeWebdl()
     from youtube.webdl import WebdlBudget
@@ -480,7 +480,7 @@ def test_fallback_order_webdl_then_proxy_then_whisper(tmp_path, monkeypatch):
     row = fetcher.catalog["4a_80du_GCg"]
     outcome = fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False)
     assert outcome == "transcript"
-    assert fake_webdl.calls == ["4a_80du_GCg"]  # savenow tried first, failed -> proxy fallback used
+    assert fake_webdl.calls == []  # proxy pool is the first choice
     assert len(transcribe_calls) == 1
     transcript_file = next((data_dir / "transcripts").rglob("*.jsonl"))
     transcript = read_jsonl(transcript_file)[0]
@@ -489,12 +489,12 @@ def test_fallback_order_webdl_then_proxy_then_whisper(tmp_path, monkeypatch):
     assert transcript["text"] == "hello world from proxy audio"
     assert fetcher.stats["proxy_transcripts"] == 1
     assert fetcher.stats["webdl_transcripts"] == 0
-    assert fetcher.stats["webdl_errors"] == 1
-    assert budget.run_requests == 1
+    assert fetcher.stats["webdl_errors"] == 0
+    assert budget.run_requests == 0
     assert transcript["language"] == "en"
 
 
-def test_fallback_order_webdl_audio_skips_proxy(tmp_path, monkeypatch):
+def test_fallback_order_proxy_failure_then_webdl(tmp_path, monkeypatch):
     transcribe_calls = _fake_transcribe(monkeypatch)
     data_dir = tmp_path / "data"
     data_dir.mkdir()
@@ -502,9 +502,9 @@ def test_fallback_order_webdl_audio_skips_proxy(tmp_path, monkeypatch):
     proxy_pool = make_pool(
         data_dir,
         max_tries=2,
-        list_fetcher=lambda url: ["http://good:8086"],
+        list_fetcher=lambda url: ["http://bad:8086"],
         probe_fn=lambda proxy, vid: True,
-        attempt_fn=lambda proxy, vid, workdir: (_ for _ in ()).throw(AssertionError("proxy must not be called when savenow audio succeeded")),
+        attempt_fn=lambda proxy, vid, workdir: (_ for _ in ()).throw(WebdlError("failed", "proxy download failed")),
         duration_probe=lambda p: 34.0,
     )
 
@@ -527,7 +527,7 @@ def test_fallback_order_webdl_audio_skips_proxy(tmp_path, monkeypatch):
     )
     row = fetcher.catalog["4a_80du_GCg"]
     assert fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False) == "transcript"
-    assert fake_webdl.calls == ["4a_80du_GCg"]
+    assert fake_webdl.calls == ["4a_80du_GCg"]  # proxy failed -> savenow fallback used
     assert len(transcribe_calls) == 1
     transcript_file = next((data_dir / "transcripts").rglob("*.jsonl"))
     transcript = read_jsonl(transcript_file)[0]
@@ -647,7 +647,7 @@ def test_download_failed_proxy_is_benched_for_an_hour(tmp_path):
         attempt_fn=attempt_fn,
         duration_probe=lambda p: 34.0,
     )
-    assert pool3.probe_list("v3", refresh=True) == ["http://a:1", "http://b:2", "http://c:3"]
+    assert set(pool3.probe_list("v3", refresh=True)) == {"http://a:1", "http://b:2", "http://c:3"}
 
 
 def test_audio_failure_keeps_captions_off_row_queued(tmp_path, monkeypatch):

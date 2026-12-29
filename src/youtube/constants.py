@@ -157,6 +157,19 @@ PROXY_AUDIO_MAX_AGE_SECONDS = 3600.0
 PROXY_YTDLP_TIMEOUT_SECONDS = 180.0
 PROXY_DURATION_MARGIN_SECONDS = 30.0
 PROXY_DURATION_MARGIN_RATIO = 0.15
+# Pool is saved in data/youtube/proxy_pool.json; hard cap 200 entries.
+PROXY_POOL_MAX_ENTRIES = 200
+# Re-check on the 4-hour workflow schedule: pool entries older than this are re-probed.
+PROXY_POOL_RECHECK_SECONDS = 4 * 3600.0
+# Drop entries that have not been checked successfully for 7 days, or that failed
+# PROXY_DROP_CONSECUTIVE_FAILURES times in a row (dead proxies).
+PROXY_ENTRY_MAX_AGE_SECONDS = 7 * 24 * 3600.0
+PROXY_DROP_CONSECUTIVE_FAILURES = 3
+PROXY_BENCH_SECONDS = 3600.0
+# Honest bot user-agent for proxy list fetches and watch-page probes (no browser spoofing).
+PROXY_USER_AGENT = "youtube-credibility-bot/1.0 (+https://github.com/halloall/youtube-trading-credibility)"
+# Public video used for the watch-page probe.
+PROXY_PROBE_VIDEO_ID = "946sFU0XHCc"
 
 # HTTP behaviour for the RSS fetcher.
 RSS_TIMEOUT_SECONDS = 25
