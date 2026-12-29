@@ -1,0 +1,99 @@
+name: Transcript quality check
+
+# Weekly Monday 05:00 UTC and manual dispatch: check stored YouTube transcripts
+# against video duration, write quality_report.json + quality_report.md (and the
+# side flags file), and commit only the two report files. No secrets.
+# One job only; repo total = 7 + 1 = 8 jobs (at the 8-job limit).
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      cjk_chars_per_minute:
+        description: "Minimum CJK characters per minute"
+        default: "40"
+        required: false
+        type: string
+      latin_chars_per_60s:
+        description: "Minimum Latin characters per 60 seconds"
+        default: "120"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transcript-quality
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Run transcript quality check
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/check_quality.py \
+            --cjk-chars-per-minute "${{ inputs.cjk_chars_per_minute || '40' }}" \
+            --latin-chars-per-60s "${{ inputs.latin_chars_per_60s || '120' }}" \
+            | tee quality.log
+          {
+            echo "### Transcript quality check"
+            echo '```'
+            cat quality.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit report files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/youtube/quality_report.json data/youtube/quality_report.md
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+          git commit -m "data(youtube): transcript quality report $(date -u +%F)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed report commit."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push report commit after 5 attempts"
+          exit 1

@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 from typing import Any, Iterator
 
+from youtube.quality import flags_for_video, load_quality_flags
 from youtube.util import to_utc_iso, utcnow_iso
 
 from .extractor import EXTRACTOR_VERSION, extract_claims
@@ -311,6 +312,7 @@ def run_extract(
     timestamp = now or utcnow_iso()
     config = load_scan_config(config_path)
     sources = collect_sources(data_dir, source, channel_spec, sources_file, config_path=config_path)
+    quality_flags = load_quality_flags(data_dir / "youtube")
 
     index_rows = load_index(data_dir)
     processed = load_processed(data_dir)
@@ -321,6 +323,7 @@ def run_extract(
         "sources_seen": len(sources),
         "sources_excluded": 0,
         "sources_skipped": 0,
+        "sources_quality_skipped": 0,
         "sources_processed": 0,
         "sources_with_claims": 0,
         "claims_created": 0,
@@ -365,10 +368,18 @@ def run_extract(
         if key in processed_sources and not force:
             counters["sources_skipped"] += 1
             continue
+        meta = src["meta"]
+        video_flags = (
+            flags_for_video(quality_flags, str(meta.get("source_id") or ""))
+            if meta.get("source_type") == "video"
+            else []
+        )
+        if "empty" in video_flags:
+            counters["sources_quality_skipped"] += 1
+            continue
         if limit and processed_this_run >= int(limit):
             break
         processed_this_run += 1
-        meta = src["meta"]
         channel_slug = src["channel_slug"]
 
         removed_for_source: list[str] = []
@@ -394,6 +405,15 @@ def run_extract(
             meta,
             min_confidence=float(min_confidence),
         )
+        if any(flag in video_flags for flag in ("too_short", "truncated")):
+            for claim in claims:
+                confidence = round(max(0.0, float(claim.get("confidence") or 0.0) - 0.2), 2)
+                claim["confidence"] = confidence
+                claim["review"] = (
+                    "pending"
+                    if claim.get("testability") == "testable" and confidence >= 0.5
+                    else "needs_human"
+                )
         written_for_source = 0
         duplicates_for_source = 0
         for claim in claims:
@@ -425,6 +445,7 @@ def run_extract(
                 "duplicates": duplicates_for_source,
                 "processed_at": timestamp,
                 "extractor_version": EXTRACTOR_VERSION,
+                "quality_flags": video_flags,
             }
 
     last_run = {

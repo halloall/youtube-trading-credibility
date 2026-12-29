@@ -890,3 +890,90 @@ def test_negative_source_is_processed_with_zero_claims(tmp_path: Path):
     )
     assert again["counters"]["sources_processed"] == 0
     assert again["counters"]["sources_skipped"] == 1
+
+
+def test_runner_skips_empty_and_downweights_too_short_and_truncated(tmp_path: Path):
+    data = tmp_path / "data"
+    video = load_fixture("en_video.json")
+    flags_by_video = {
+        "Q_EMPTY": ("empty", ["empty"]),
+        "Q_SHORT": ("too_short", ["too_short"]),
+        "Q_TRUNC": ("truncated", ["truncated"]),
+        "Q_FRESH": ("ok", []),
+    }
+    for video_id, (quality, _flags) in flags_by_video.items():
+        channel_id = f"UC_{video_id}"
+        channel_dir = data / "youtube" / "transcripts" / channel_id
+        channel_dir.mkdir(parents=True)
+        row = {
+            "video_id": video_id,
+            "channel_id": channel_id,
+            "channel_name": f"Test {video_id}",
+            "title": video["title"],
+            "published_at": "2026-12-29T00:00:00Z",
+            "duration": 120,
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "language": "en",
+            "transcript_source": "auto",
+            "fetched_at": "2026-12-29T00:00:00Z",
+            "text": video["text"],
+            "segments": [{"start": 0.0, "end": 120.0, "text": "all"}],
+        }
+        (channel_dir / "2026-12.jsonl").write_text(
+            json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    data_youtube = data / "youtube"
+    quality_flags = {
+        video_id: {
+            "quality": quality,
+            "flags": flags,
+            "duration": 120,
+            "chars": len(video["text"]),
+            "end_gap_seconds": 0.0,
+            "repeat_count": 1,
+        }
+        for video_id, (quality, flags) in flags_by_video.items()
+    }
+    (data_youtube / "quality_flags.json").write_text(
+        json.dumps(quality_flags, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    sources_file = data_youtube / "sources.yaml"
+    sources_file.write_text("channels: []\n", encoding="utf-8")
+
+    base_meta = {
+        "channel": "Test Q_FRESH",
+        "channel_id": "UC_Q_FRESH",
+        "source_type": "video",
+        "source_id": "Q_FRESH",
+        "source_url": "https://www.youtube.com/watch?v=Q_FRESH",
+        "published_at": "2026-12-29T00:00:00Z",
+        "title": video["title"],
+        "language": "en",
+    }
+    base_confidences = sorted(c["confidence"] for c in extract_claims(video["text"], base_meta))
+    assert base_confidences
+
+    summary = run_extract(
+        source="youtube",
+        data_dir=data,
+        sources_file=sources_file,
+        config_path=None,
+        now="2026-12-29T00:00:00Z",
+    )
+    assert summary["counters"]["sources_quality_skipped"] == 1
+    assert summary["counters"]["sources_processed"] == 3
+
+    rows = load_index(data)
+    by_source: dict[str, list[float]] = {}
+    for row in rows:
+        by_source.setdefault(str(row.get("source_id")), []).append(float(row["confidence"]))
+    assert "Q_EMPTY" not in by_source
+    assert sorted(by_source["Q_FRESH"]) == base_confidences
+    downweighted = sorted(max(0.0, round(c - 0.2, 2)) for c in base_confidences)
+    assert sorted(by_source["Q_SHORT"]) == downweighted
+    assert sorted(by_source["Q_TRUNC"]) == downweighted
+
+    processed = json.loads((data / "claims" / "processed.json").read_text(encoding="utf-8"))
+    assert "video:Q_EMPTY" not in processed["sources"]
+    assert processed["sources"]["video:Q_SHORT"]["quality_flags"] == ["too_short"]
+    assert processed["sources"]["video:Q_TRUNC"]["quality_flags"] == ["truncated"]

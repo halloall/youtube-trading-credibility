@@ -1,0 +1,337 @@
+{
+  "generated_at": "2026-12-29T05:43:06Z",
+  "since": null,
+  "thresholds": {
+    "cjk_min_chars_per_minute": 40.0,
+    "latin_min_chars_per_60_seconds": 120.0,
+    "empty_min_chars": 50,
+    "truncated_gap_seconds": 60.0,
+    "repeat_min_count": 5,
+    "repeat_min_chars": 20,
+    "repeat_min_share": 0.2
+  },
+  "total_transcripts": 638,
+  "flagged_transcripts": 6,
+  "by_reason": {
+    "empty": 0,
+    "too_short": 2,
+    "truncated": 4,
+    "repetitive": 0
+  },
+  "by_channel": {
+    "ARK Invest": {
+      "total": 137,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "Brooks Trading Course": {
+      "total": 128,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "Money or Life 美股频道": {
+      "total": 6,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "StockTalkwithJay美股": {
+      "total": 13,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "The Inner Circle Trader": {
+      "total": 93,
+      "flagged": 4,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 4,
+        "repetitive": 0
+      }
+    },
+    "The Rumers": {
+      "total": 82,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "XTrader猫姐美股": {
+      "total": 6,
+      "flagged": 2,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 2,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "投机实验室": {
+      "total": 59,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "罗尼交易指南": {
+      "total": 5,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
+    "美股投资网": {
+      "total": 109,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    }
+  },
+  "signals": {
+    "short_for_duration": {
+      "reason": "too_short",
+      "count": 2,
+      "video_ids": [
+        "1uT9CqVXMJY",
+        "dyvGeG5upcY"
+      ],
+      "target_video_id": "946sFU0XHCc",
+      "target_in_stored_transcripts": false,
+      "target_detail": null
+    },
+    "repetitive_text": {
+      "reason": "repetitive",
+      "count": 0,
+      "video_ids": []
+    }
+  },
+  "worst_offenders": [
+    {
+      "video_id": "dyvGeG5upcY",
+      "channel": "XTrader猫姐美股",
+      "duration": 123.0,
+      "chars": 186,
+      "words": 30,
+      "cjk_chars": 0,
+      "chars_per_minute": 90.73,
+      "floor_chars": 246.0,
+      "ratio_to_floor": 0.7561,
+      "end_gap_seconds": 7.66,
+      "flags": [
+        "too_short"
+      ],
+      "quality": "too_short"
+    },
+    {
+      "video_id": "1uT9CqVXMJY",
+      "channel": "XTrader猫姐美股",
+      "duration": 87.0,
+      "chars": 170,
+      "words": 26,
+      "cjk_chars": 0,
+      "chars_per_minute": 117.24,
+      "floor_chars": 174.0,
+      "ratio_to_floor": 0.977,
+      "end_gap_seconds": 3.11,
+      "flags": [
+        "too_short"
+      ],
+      "quality": "too_short"
+    },
+    {
+      "video_id": "0olLwAiLa3o",
+      "channel": "The Inner Circle Trader",
+      "duration": 3863.0,
+      "chars": 13821,
+      "words": 2586,
+      "cjk_chars": 0,
+      "chars_per_minute": 214.67,
+      "floor_chars": 7726.0,
+      "ratio_to_floor": 1.7889,
+      "end_gap_seconds": 2821.9,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "xpH0wDANtmM",
+      "channel": "The Inner Circle Trader",
+      "duration": 1791.0,
+      "chars": 16598,
+      "words": 3178,
+      "cjk_chars": 0,
+      "chars_per_minute": 556.05,
+      "floor_chars": 3582.0,
+      "ratio_to_floor": 4.6337,
+      "end_gap_seconds": 143.04,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "HFWqQelvrJw",
+      "channel": "The Inner Circle Trader",
+      "duration": 3162.0,
+      "chars": 35828,
+      "words": 6805,
+      "cjk_chars": 0,
+      "chars_per_minute": 679.85,
+      "floor_chars": 6324.0,
+      "ratio_to_floor": 5.6654,
+      "end_gap_seconds": 70.09,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "PP1-i0ti_tQ",
+      "channel": "The Inner Circle Trader",
+      "duration": 2269.0,
+      "chars": 27608,
+      "words": 5269,
+      "cjk_chars": 0,
+      "chars_per_minute": 730.05,
+      "floor_chars": 4538.0,
+      "ratio_to_floor": 6.0837,
+      "end_gap_seconds": 352.12,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    }
+  ],
+  "flagged": [
+    {
+      "video_id": "0olLwAiLa3o",
+      "channel": "The Inner Circle Trader",
+      "duration": 3863.0,
+      "chars": 13821,
+      "words": 2586,
+      "cjk_chars": 0,
+      "chars_per_minute": 214.67,
+      "floor_chars": 7726.0,
+      "ratio_to_floor": 1.7889,
+      "end_gap_seconds": 2821.9,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "HFWqQelvrJw",
+      "channel": "The Inner Circle Trader",
+      "duration": 3162.0,
+      "chars": 35828,
+      "words": 6805,
+      "cjk_chars": 0,
+      "chars_per_minute": 679.85,
+      "floor_chars": 6324.0,
+      "ratio_to_floor": 5.6654,
+      "end_gap_seconds": 70.09,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "PP1-i0ti_tQ",
+      "channel": "The Inner Circle Trader",
+      "duration": 2269.0,
+      "chars": 27608,
+      "words": 5269,
+      "cjk_chars": 0,
+      "chars_per_minute": 730.05,
+      "floor_chars": 4538.0,
+      "ratio_to_floor": 6.0837,
+      "end_gap_seconds": 352.12,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "xpH0wDANtmM",
+      "channel": "The Inner Circle Trader",
+      "duration": 1791.0,
+      "chars": 16598,
+      "words": 3178,
+      "cjk_chars": 0,
+      "chars_per_minute": 556.05,
+      "floor_chars": 3582.0,
+      "ratio_to_floor": 4.6337,
+      "end_gap_seconds": 143.04,
+      "flags": [
+        "truncated"
+      ],
+      "quality": "truncated"
+    },
+    {
+      "video_id": "1uT9CqVXMJY",
+      "channel": "XTrader猫姐美股",
+      "duration": 87.0,
+      "chars": 170,
+      "words": 26,
+      "cjk_chars": 0,
+      "chars_per_minute": 117.24,
+      "floor_chars": 174.0,
+      "ratio_to_floor": 0.977,
+      "end_gap_seconds": 3.11,
+      "flags": [
+        "too_short"
+      ],
+      "quality": "too_short"
+    },
+    {
+      "video_id": "dyvGeG5upcY",
+      "channel": "XTrader猫姐美股",
+      "duration": 123.0,
+      "chars": 186,
+      "words": 30,
+      "cjk_chars": 0,
+      "chars_per_minute": 90.73,
+      "floor_chars": 246.0,
+      "ratio_to_floor": 0.7561,
+      "end_gap_seconds": 7.66,
+      "flags": [
+        "too_short"
+      ],
+      "quality": "too_short"
+    }
+  ]
+}

@@ -45,7 +45,7 @@ Working rules for every agent
 - [~] Keep dispatching runs until the pending backlog (117 rows, 70 of them captions-off) is small
 - [ ] When Supadata credits reset in January, resume the captions-off queue (mostly 猫姐 and Money or Life)
 - [ ] Skip cached captions-off rows in the attempt count while Supadata is capped
-- [ ] Quality check on stored transcripts: flag transcripts much shorter than the video duration (the 946sFU0XHCc AI transcript was only ~1,100 chars for a 13 minute video), and re-fetch or mark partial
+- [ ] Quality check on stored transcripts: flag transcripts much shorter than the video duration, and re-fetch or mark partial
 - [ ] Check the 32 transient Apify item errors and 13 `failed` rows; retry them
 - [?] Choose which of the 16 candidate channels to promote into channels.yaml
 - [ ] Promote chosen candidates and backfill them
