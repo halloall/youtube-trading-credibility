@@ -2,6 +2,18 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-28 (YouTube extractor + first backfill)
+
+Built the YouTube video/transcript extractor and ran the first 12-month backfill for the 11 tracked channels in `data/youtube/channels.yaml`.
+
+- Code: `src/youtube/` (`channels`, `rss`, `vtt`, `catalog`, `storage`, `ytdlp`, `transcript`, `whisper`, `manifest`, `exporter`, `runner`, `cli`); CLI wrappers in `scripts/youtube/` (`channels.py`, `rss.py`, `monitor.py`, `list_uploads.py`, `fetch_transcripts.py`, `backfill.py`, `export_parquet.py`, `status.py`); tests in `tests/youtube/` (25 tests, fixture VTT + RSS XML, no network). Merged `pyproject.toml`/`uv.lock` with the marketdb deps (hatchling wheel = `src/youtube` + `src/marketdb`, console script `youtube-extract`); `requirements.txt` adds PyYAML, faster-whisper, yt-dlp==2026.12.12. Full pytest: 41 passed (16 marketdb + 25 youtube).
+- Workflows: `.github/workflows/youtube-daily.yml` (cron 06:00 UTC + manual: RSS monitor, transcripts for new/pending videos, commit `data/youtube/`; 1 job) and `.github/workflows/youtube-backfill.yml` (manual: inputs `channel`, `months`, `max_transcripts`, `whisper`, `whisper_max`; 1 job). Both use uv Python 3.12, actions/cache for pinned yt-dlp binary + uv cache, shared concurrency group `youtube-pipeline`, exit code 3 (YouTube block) -> warning.
+- Extractor rules: RSS feed (free, last 15) -> catalog; flat playlist listing (free) cached in `data/youtube/uploads/<channel_id>.json`; metadata + ONE caption language per video (manual captions first, then auto; language priority = channel language, then `en`, `zh-Hans`, `zh-Hant`); VTT cleaned to plain text + timestamped segments; whisper fallback (`small`, CPU int8) is opt-in (`--whisper`, default max 5/run). Sequential calls, sleep 2-5 s between videos, retries with backoff (429 waits 60-300 s), stop after 3 consecutive blocked errors, cap 150 transcript attempts per backfill run.
+- Storage: `data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl` (one row per video, has `text` + `segments`), `data/youtube/catalog.jsonl` (one row per known video, no text; statuses pending/ok/unavailable/failed), `data/youtube/manifest.json` (counts, ranges, last run), optional Parquet export `scripts/youtube/export_parquet.py` (zstd level 17). JSONL in git is ~1.2 MB, well under 100 MB.
+- First backfill (local Buffy cloud VM, 2026-12-28 23:47 UTC): RSS 165 videos (15 per channel) in catalog; flat playlists listed 4,016 uploads (XTrader 255, ARK 500 capped, Brooks 498, 罗尼 500 capped, Rumers 71, StockTalkwithJay 240, Speculation Lab 174, 美股投资网 483, ICT 500 capped, Money or Life 348, 牛顿师兄 447); transcripts 0. YouTube blocked every watch/player request from this VM IP with `Sign in to confirm you're not a bot` (all yt-dlp player clients, youtube-transcript-api and direct watch page); run stopped after 3 blocked errors (exit 3) and saved catalog + listings. TubeAlfred not available in this VM (no CLI/key), not used.
+- No transcripts yet: 165 RSS videos + 4,016 listed uploads remain. Backfill must run from an IP YouTube allows (GitHub Actions `youtube-backfill.yml` dispatch, or a residential machine): `uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150`; repeat until remaining is 0. `--max-list 0` lifts the 500-upload listing cap per channel.
+- Next: run backfill from allowed IP / Actions, then classify videos.
+
 ## 2026-12-28 (market data pipeline v1)
 
 Built the market data pipeline and full local datasets.

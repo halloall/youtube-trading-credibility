@@ -1,31 +1,74 @@
-# YouTube information extraction: plan, limits and schedule
+# YouTube information extraction: plan, limits, pipeline and status
 
 Goal: keep a clean catalog of videos + transcripts for tracked trading creators, cheaply and without blocks.
 
 ## What we store per video
 
-- video_id, channel_id, channel_handle, title, published_at (UTC), duration, language (manual/auto captions), url, description.
-- transcript text with timestamps, source (manual / auto / TubeAlfred), fetch time.
-- Later: classification (strategy / pick / fundamentals / other) and extracted picks.
+Catalog row (`data/youtube/catalog.jsonl`, one JSON object per known video, no transcript text):
 
-Storage: JSONL per channel in repo while small (transcripts are ~10-50 KB each; ~2,000 videos is under ~100 MB); move to GitHub Releases if over 100 MB. Cache by video_id so nothing is fetched twice.
+- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `fetched_at`, `updated_at`.
+
+Transcript row (`data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl`, month = UTC month of `published_at`, falling back to `fetched_at`):
+
+- all metadata fields above plus `text` (clean plain text) and `segments` (`[{"start": 2.5, "end": 4.0, "text": "..."}, ...]`, start/end in seconds; VTT markup and rolling auto-caption duplicates removed).
+
+Other files under `data/youtube/`:
+
+- `channels.yaml`: tracked channel registry (11 channels).
+- `candidates.yaml`: candidate channels for later review (not fetched by the pipeline).
+- `uploads/<channel_id>.json`: cached flat-playlist listing of the channel's `/videos` tab (newest first: `video_id`, `title`, `duration`, `url`). Used as the backfill queue; upload dates are resolved from the catalog or yt-dlp metadata.
+- `manifest.json`: totals and per-channel counts (catalog rows, dated rows, transcripts by source, pending/unavailable/failed, uploads listed, date ranges) plus the last run summary (`last_run`).
+- `parquet/transcripts.parquet`: optional export (`scripts/youtube/export_parquet.py`), zstd level 17. JSONL stays in git while total data is under 100 MB; if it grows past 100 MB, move transcripts to a GitHub Release asset and keep the catalog in git.
+
+Everything is keyed by `video_id`: catalog merge dedupes by `video_id`, transcript upsert replaces the row in its month file, and videos with `transcript_status` `ok` or `unavailable` are skipped on later runs (pass `--whisper` to retry `unavailable` videos with audio transcription).
+
+## Pipeline code
+
+Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` lists the same packages for pip/GitHub Actions.
+
+| Path | Purpose |
+| --- | --- |
+| `src/youtube/channels.py` | Load `channels.yaml`; select by `all`, id, handle or name. |
+| `src/youtube/rss.py` | Fetch and parse YouTube RSS (Atom) feeds: last 15 uploads per channel, free, no key. |
+| `src/youtube/vtt.py` | WebVTT parser/cleaner: strips tags/entities, removes rolling auto-caption duplicates, returns plain text + timestamped segments. |
+| `src/youtube/catalog.py` | `catalog.jsonl` load/save/merge/dedupe; plain metadata refreshes never downgrade existing transcripts. |
+| `src/youtube/storage.py` | Per-channel monthly transcript JSONL, upsert by `video_id`, transcript index. |
+| `src/youtube/ytdlp.py` | yt-dlp wrapper: flat channel listing, metadata, ONE subtitle language per video, audio download; error classification (blocked / rate_limited / unavailable / ...), retries with backoff, optional upgrade-on-fail. |
+| `src/youtube/transcript.py` | Caption track choice: manual captions first, then auto captions; language priority = channel language, then `en`, `zh-Hans`, `zh-Hant`. Exactly one language key is requested per video. |
+| `src/youtube/whisper.py` | Opt-in fallback: yt-dlp audio -> ffmpeg 16 kHz mono WAV -> faster-whisper `small` on CPU `int8`; source = `whisper`. |
+| `src/youtube/manifest.py`, `exporter.py` | Manifest counts/date ranges; JSONL -> Parquet (zstd level 17). |
+| `src/youtube/runner.py`, `cli.py` | Monitor / backfill / fetch / list-uploads / export / status logic and CLI. |
+| `scripts/youtube/*.py` | Thin CLI wrappers: `channels.py`, `rss.py`, `monitor.py`, `list_uploads.py`, `fetch_transcripts.py`, `backfill.py`, `export_parquet.py`, `status.py`. |
+| `tests/youtube/` | 25 pytest tests without network: VTT cleaning (fixture VTT), RSS parsing (fixture XML), catalog dedupe, track selection, storage. |
 
 ## Sources and limits
 
 | Source | Cost | Limit | Use for |
 | --- | --- | --- | --- |
-| YouTube RSS feed (`youtube.com/feeds/videos.xml?channel_id=...`) | free | last 15 uploads, no transcript | daily new-video check |
+| YouTube RSS feed (`youtube.com/feeds/videos.xml?channel_id=...`) | free | last 15 uploads, no transcript | daily new-video check, seed metadata |
 | yt-dlp (direct in scripts) | free | may be blocked on cloud IP; needs throttling | channel uploads list + transcripts in bulk |
-| TubeAlfred CLI (our key) | credits (free plan = 50/month, resets monthly) | small budget | channel discovery search, gap filling when yt-dlp fails |
+| faster-whisper (local CPU) | free | slow; opt-in, capped per run | videos with no captions at all |
+| TubeAlfred CLI (our key) | credits (free plan = 50/month) | small budget | channel discovery search, gap filling when yt-dlp fails |
 | Freebuff session on user's computer (hallo) | user's Freebuff hours | residential IP | fallback for transcripts if cloud IP is blocked |
 
-TubeAlfred balance cannot be checked with the current key (no billing.read scope). Assume <= 50 credits/month. Spend at most ~10/month on discovery search and keep the rest for gaps.
+TubeAlfred balance cannot be checked with the current key (no billing.read scope). Assume <= 50 credits/month. Spend at most ~10/month on discovery search and keep the rest for gaps. Do not use TubeAlfred in bulk.
 
-Other limits: YouTube throttles bursts. yt-dlp concurrency 2-3, sleep 2-5 s between requests, retry with backoff, cap 150-200 transcripts per run. Request only ONE subtitle language per video (multiple languages in one call hit HTTP 429). GitHub Actions on a public repo is free; keep <= 8 parallel jobs total.
+Politeness and limits built into the scripts:
+
+- yt-dlp calls are sequential (one at a time), sleep 2-5 s (default, `--sleep-min/--sleep-max`) between videos, and 1-2 s between the metadata call and the subtitle/audio call of the same video.
+- One subtitle language per video: metadata (`yt-dlp -J`) lists available tracks, then one download call requests exactly one key via `--sub-langs`.
+- Retries with exponential backoff (HTTP 429 waits 60 s, 120 s, 240 s ... max 300 s). Transient failures retry up to 3 times.
+- Blocked detection: "Sign in to confirm you're not a bot" / `LOGIN_REQUIRED` stops the run after 3 consecutive blocked videos (exit code 3); the run still saves catalog/listing updates. 5 consecutive other failures also stop the run.
+- Cap of 150 transcript attempts per backfill run (`--max-transcripts`, default 150) and 50 per daily monitor run. `--whisper` is opt-in with `--whisper-max` (default 5 per run).
+- `--upgrade-ytdlp-on-fail`: when extraction fails and a standalone `yt-dlp` binary is used, tries `yt-dlp -U` once and retries. yt-dlp is pinned to `2026.12.12` in `pyproject.toml`, `requirements.txt`, `src/youtube/constants.py` and the workflow caches.
 
 ### yt-dlp test (2026-12-28, Buffy cloud)
 
-Installed yt-dlp 2026.12.12 binary. Fetched auto subtitles for a test video successfully (en VTT file), then got HTTP 429 on the 4th subtitle track in the same call. Conclusion: the free local route works from cloud; fetch one language per video, throttle.
+Earlier test in the day: yt-dlp 2026.12.12 fetched auto subtitles for a test video successfully, then got HTTP 429 on the 4th subtitle track in the same call. Conclusion: one language per video, throttle.
+
+### Cloud IP block observed during the first backfill (2026-12-28, evening UTC)
+
+From the Buffy cloud VM (egress 147.135.105.33), RSS feeds and flat channel listings work, but every watch/player request returns `LOGIN_REQUIRED: Sign in to confirm you're not a bot` (all yt-dlp player clients, `youtube-transcript-api`, and the direct watch page). That blocks metadata, subtitles and audio for now. The scripts detect this, stop after 3 blocked attempts, save what worked (RSS + listings), and exit with code 3. TubeAlfred was not available in this VM (no CLI, no key), so it was not used.
 
 ## Hosted YouTube APIs evaluated (2026-12-28)
 
@@ -38,27 +81,66 @@ Installed yt-dlp 2026.12.12 binary. Fetched auto subtitles for a test video succ
 | BulkTranscripts, TranscriptFetch | ChatGPT/Claude apps | n/a | not usable from Buffy scripts; skip |
 | anaisbetts/mcp-youtube | MIT, local, stdio MCP | free via yt-dlp | thin wrapper over yt-dlp; we call yt-dlp directly, so not needed |
 
-Decision: yt-dlp direct is primary (free, unlimited, tested working). TubeAlfred stays. If cloud IP blocks yt-dlp, add Manifold as the fallback with a user-provided key.
+Decision: yt-dlp direct is primary (free). TubeAlfred stays. If the cloud IP blocks yt-dlp, add Manifold as the fallback with a user-provided key, or run the scripts from a residential machine / GitHub Actions runner.
+
+## How to run
+
+Local (uv):
+
+```sh
+uv sync
+uv run python scripts/youtube/channels.py                  # list tracked channels
+uv run python scripts/youtube/rss.py --new-only            # latest uploads not in catalog (free)
+uv run python scripts/youtube/monitor.py --fetch           # daily monitor: RSS + transcripts for new/pending videos
+uv run python scripts/youtube/list-uploads.py --channel "ARK Invest" --months 12 --limit 500
+uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150 --max-list 500
+uv run python scripts/youtube/backfill.py --channel "罗尼交易指南" --months 12 --max-transcripts 50
+uv run python scripts/youtube/backfill.py --months 12 --whisper --whisper-max 5   # opt-in audio fallback
+uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel all
+uv run python scripts/youtube/status.py                    # counts per channel + last run
+uv run python scripts/youtube/export_parquet.py            # data/youtube/parquet/transcripts.parquet (zstd 17)
+uv run pytest                                              # all tests, no network
+```
+
+The same commands work through the installed CLI: `uv run youtube-extract <command> ...` (`channels`, `rss`, `list-uploads`, `monitor`, `fetch`, `backfill`, `export`, `status`, `check-ytdlp`).
+
+Pip/venv alternative: `pip install -r requirements.txt` and set `PYTHONPATH=src` (the wrapper scripts already add `src/`).
+
+Exit codes: `0` = done (individual video failures are counted in the summary), `3` = stopped early by YouTube block / HTTP 429 / consecutive failures (data saved), `1` = fatal error.
+
+### GitHub Actions
+
+- `.github/workflows/youtube-daily.yml`: cron `0 6 * * *` (06:00 UTC) + `workflow_dispatch` (inputs `max_transcripts`, `whisper`, `whisper_max`). Runs `monitor.py --fetch`, uploads the log artifact, commits `data/youtube/` changes with `GITHUB_TOKEN`. Exit 3 from a YouTube block becomes a workflow warning.
+- `.github/workflows/youtube-backfill.yml`: manual `workflow_dispatch` with inputs `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `whisper` (default `false`), `whisper_max` (default `5`). Runs `backfill.py --upgrade-ytdlp-on-fail`, commits `data/youtube/`.
+- Both workflows run 1 job, use `astral-sh/setup-uv` with uv-managed Python 3.12, `actions/cache` for the pinned yt-dlp binary (`~/.cache/yt-dlp/yt-dlp`, key `yt-dlp-<os>-2026.12.12`), the uv cache and (backfill) the whisper model cache. They share the concurrency group `youtube-pipeline` (`cancel-in-progress: false`), so the YouTube pipeline never runs in parallel with itself and total parallel jobs stay <= 8.
+
+To continue a partially finished backfill: dispatch `youtube-backfill.yml` again (or rerun `backfill.py`). RSS + cached listings are reused; only `pending`/`failed` videos are attempted, up to `max_transcripts` per run. To cover more uploads per channel than the latest 500, pass `--max-list 0` (all uploads; slower).
 
 ## Pipeline stages
 
-1. **Channel registry** (`data/youtube/channels.yaml`): channel_id, handle, language, notes, date added. Seed with user's list (10-20 channels). Until the user gives names, discover candidates with TubeAlfred search (few credits) plus known channels.
-2. **Backfill (one-off):** for each seed channel, list uploads for the last 12 months (yt-dlp flat playlist, then RSS/YouTube page). Fetch transcripts day by day in batches of <= 200/run. Save as JSONL -> Parquet (zstd 17).
-3. **Daily monitor (GitHub Actions cron, 06:00 UTC):** read RSS for every channel (free, fast), compare with catalog, fetch transcripts for new videos only, commit new rows + manifest. Manual trigger for backfill.
+1. **Channel registry** (`data/youtube/channels.yaml`): 11 seed channels with channel_id, handle, language, kind.
+2. **Backfill (repeatable):** RSS seed -> flat playlist listing per channel (cached) -> round-robin metadata/date filter -> transcript fetch, 150 attempts per run. Saves JSONL + catalog + manifest. Optional Parquet export (zstd 17).
+3. **Daily monitor (GitHub Actions cron, 06:00 UTC):** read RSS for every channel (free, fast), compare with catalog, fetch transcripts for new (and still pending) videos, commit new rows + manifest.
 4. **Classification (Freebuff session, after each batch):** LLM sorts each video into strategy / pick / fundamentals / other and extracts picks (ticker, direction, date). Runs as a separate heavy-coding session, not inside Actions.
 
 ## Schedule
 
 | When | What | Runs on |
 | --- | --- | --- |
-| Now (one-off) | Seed registry + 12-month backfill in batches | Actions manual run / local session |
-| Weekly, Mon 05:00 UTC | Channel discovery via TubeAlfred search (<= 3 calls), review new channels | Actions manual or Buffy trigger |
-| Daily, 06:00 UTC | RSS check + fetch new transcripts | GitHub Actions cron |
+| Now (one-off, repeatable) | 12-month backfill in batches of <= 150 transcripts | Actions manual run / local session |
+| Weekly, Mon 05:00 UTC | Channel discovery via yt-dlp search / TubeAlfred (<= 3 calls), review `candidates.yaml` | Actions manual or Buffy trigger |
+| Daily, 06:00 UTC | RSS check + fetch new transcripts | `.github/workflows/youtube-daily.yml` |
 | After each new batch | Classify new videos, update catalog | Freebuff session (effort ultra) |
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
+## First backfill status (2026-12-28)
+
+See the section below (updated after the first backfill run).
+
+<!-- BACKFILL_STATUS -->
+
 ## Order of work
 
-1. Build extractor scripts + tests (yt-dlp wrapper, RSS check, catalog merge, manifest).
-2. Collect channel list from user, backfill.
+1. ~~Build extractor scripts + tests (yt-dlp wrapper, RSS check, catalog merge, manifest).~~ Done 2026-12-28.
+2. ~~Collect channel list from user~~ (11 channels in `channels.yaml`); backfill in progress.
 3. Classify, then feed into think/score/backtest phases.
