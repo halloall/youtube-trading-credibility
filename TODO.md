@@ -1,0 +1,103 @@
+# TODO: youtube-trading-credibility
+
+Goal: find which trading YouTube channels are worth following and which are not. We collect what they publish, turn every testable claim into a rule card, backtest the claim on real market data, and score each creator. The end result is a red list (good, recommended), a black list (not recommended), a GitHub Pages site, and a daily English brief.
+
+Legend: `[x]` done, `[~]` in progress, `[ ]` not started, `[?]` needs the owner's decision.
+
+Working rules for every agent
+- Read AGENTS.md and MEMORY.md first. Keep them current.
+- Small data goes into git as Parquet with zstd 17. Only files above 100 MB go into a Release.
+- Backtests run in GitHub Actions with `uv`, Python 3.12. No more than 8 parallel jobs in the repo; run one heavy job at a time.
+- Never commit secrets. Keys live in repo secrets (APIFY_TOKEN, SUPADATA_API_KEY, TUBEALFRED_API_KEY).
+- Before every push: `git fetch origin && git pull --rebase origin main`. Other chats work in the same repo at the same time.
+- Every claim needs a written rule card before a backtest. State every choice. No look-ahead. Fees and slippage always on.
+- Report real numbers, never estimates. If something was not verified, say so.
+
+## Phase 0: Repo and docs
+- [x] Public repo, README, AGENTS.md, MEMORY.md, PLAN.md, .gitignore
+- [x] docs/data.md, docs/data-quality.md, docs/youtube-extraction.md
+- [x] Makefile (all, refresh, validate, deep-validate, test)
+
+## Phase 1: Market data (done)
+- [x] Daily OHLCV for 521 tickers, 1962-01-02 to 2026-12-28, 4,457,696 rows
+- [x] 5m BTC-USD from Binance since 2017-08, 983,477 rows
+- [x] 1m BTC-USD rebuilt from Binance klines: 501,082 rows since 2026-01-15, 0 flat, 0 zero-volume, 0 gaps
+- [x] 5m SPY 60 sessions, 5m QQQ 120 of 293 sessions, 1m SPY 7 sessions, 1m QQQ 240 of 242 sessions
+- [x] Deep validation: 0 hard failures, 605 warnings, Yahoo cross-check exact
+- [x] Full data copy in git: 527 Parquet files, 141.2 MB, largest 21.3 MB; data/README.md inventory; scripts/pull_data.sh sparse clone
+- [x] Fresh sparse clone verified (AAPL daily 11,603 rows, BTC 1m 501,082 rows)
+
+### Open data decisions for the owner
+- [?] Intraday equity gaps: refill 5m QQQ (173 missing sessions), 1m SPY (short), 1m QQQ (2 days) from another source, or accept the short windows
+- [?] Daily history before 2000 is partly close-only, and HUBB 1994-10-31 (+886%) and NVR 1993-10-01 (+2,633%) are unadjusted reverse splits. Suggested default OHLC backtest start: 2000-01-01
+- [?] Daily BTC-USD (Yahoo) differs from Binance on 221 days. Pick one venue as the canonical BTC price
+- [?] Note mismatch: manifest says 13 repaired daily rows, docs say 14. Pick one wording
+- [ ] Add a data-freshness check to CI: fail if the newest daily date is older than 5 trading days
+
+## Phase 2: Content collection
+### YouTube transcripts (in progress)
+- [x] Channel catalog: 11 seed channels in data/youtube/channels.yaml, 16 candidates in candidates.yaml, 165 RSS rows, 4,016 listed uploads
+- [x] yt-dlp path (blocked from cloud IPs; kept as first try)
+- [x] Apify `johnvc/YoutubeTranscripts` as the main source, up to 100 ids per call, metadata to the catalog
+- [x] Supadata generate as the only fallback for captions-off videos, credit ledger, monthly cap 100
+- [x] TubeAlfred client kept as an optional source, off by default, credit ledger, monthly cap 50
+- [~] Backfill runs in youtube-backfill.yml: 236 transcripts so far (68 manual, 168 auto), Apify 233 of 1,800 runs (~$0.64), Supadata 62 of 100 credits
+- [~] Keep dispatching runs until the pending backlog (117 rows, 70 of them captions-off) is small
+- [ ] When Supadata credits reset in January, resume the captions-off queue (mostly 猫姐 and Money or Life)
+- [ ] Skip cached captions-off rows in the attempt count while Supadata is capped
+- [ ] Quality check on stored transcripts: flag transcripts much shorter than the video duration (the 946sFU0XHCc AI transcript was only ~1,100 chars for a 13 minute video), and re-fetch or mark partial
+- [ ] Check the 32 transient Apify item errors and 13 `failed` rows; retry them
+- [?] Choose which of the 16 candidate channels to promote into channels.yaml
+- [ ] Promote chosen candidates and backfill them
+
+### Blogs and written posts (in progress)
+- [x] Find which channels have written versions: ARK Invest (ark-invest.com/articles), Brooks (brookspriceaction.com), 投机实验室 on X (@labspeculation, mirror haowenji.com), Money or Life on X and Patreon (partly paid), 猫姐 on X and Weibo, 罗尼 on Telegram (t.me/LNJYZN, public), Jay on X, 牛顿师兄 paid 知识星球
+- [x] Telegram public channels read fine without login: `https://t.me/s/<channel>` returns the posts as HTML
+- [x] X (Twitter) has no working free keyless route from a cloud IP: syndication, vxtwitter, fxtwitter, nitter forks and r.jina.ai all fail or return nothing
+- [~] Build src/blog/ fetcher: RSS, sitemap, HTML index, Telegram; store clean text in data/blog/; daily workflow
+- [ ] X access: add an Apify X scraper actor (small budget, e.g. apidojo/tweet-scraper) as an optional source behind a credit cap, or skip X if the cost is not worth it
+- [ ] Decide how to treat X and Telegram posts that are shorter than the video (notes vs full text)
+- [ ] Blog-to-video matching: link each post to the video on the same topic, and prefer the post when the text is a full version
+
+## Phase 3: From text to claims
+- [ ] Claim schema (JSON schema in docs/): channel, video, timeframe, asset class, tickers, long/short, entry rule, exit rule, stop, risk, claimed result, confidence, timestamp in the video
+- [ ] Extractor that turns a transcript or post into structured claims (LLM step, run in Actions with a cheap model, with a strict schema and a validation pass)
+- [ ] Claim card writer: every claim gets a rule card in docs/strategies/ with all ambiguities resolved
+- [ ] Claim deduplication and clustering (the same idea repeated across videos counts once for scoring, but the number of repeats matters)
+- [ ] Triage: claims that can be backtested vs opinions and news talk that cannot
+- [ ] Manual review queue for ambiguous claims
+
+## Phase 4: Backtests
+- [x] First claim tested: MACD triple divergence (投机实验室, 946sFU0XHCc). Claim did not hold: 12 triple signals on 4h since 2022-07, not 4; 11 traded, 6 won, PF 1.02
+- [x] Reusable pieces: resampling, cost model (0.05% taker per side + 1 tick slippage), 1% risk sizing, metrics, report writer, backtest-macd.yml workflow (36 s)
+- [ ] General backtest engine in src/backtest/: signal plugins for common templates (indicator crossover, divergence, breakout, mean reversion, trend filter, seasonality, position sizing advice), with tests
+- [ ] Add daily and 1h timeframes to the MACD rule card test (the first run only did 4h and 15m)
+- [ ] Test the "10 indicators" video claim by claim as separate cards
+- [ ] Equity backtester: daily and intraday stock tests, long-only long/short, borrow and funding assumptions stated
+- [ ] Forward-return scoring engine: for each channel's actionable call on a date, measure the return at 1 week, 1 month, 1 quarter, 1 year against a benchmark (SPY, BTC)
+- [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index (data/results/)
+
+## Phase 5: Scorecards and the red/black list
+- [ ] Channel scorecard: number of claims tested, win rate, profit factor, average return at 1w / 1m / 1q / 1y vs benchmark, after costs, sample size, and a confidence note
+- [ ] Scoring rules written down in docs/scoring.md before any list is published
+- [ ] Red list = good, recommended creators; black list = not recommended; gray = too little data
+- [ ] Generate list data (data/scorecards/index.json) from the results, never by hand
+- [ ] Re-check and re-score every month
+
+## Phase 6: GitHub Pages and the daily brief
+- [ ] GitHub Pages site: red list and black list, each channel with score, tested claims, and links to the rule cards and the backtest reports
+- [ ] Daily 08:00 ET English brief for red-list non-EN/ZH creators (new video, summary, any testable claim)
+- [ ] Keep the nightly check that looks for new content and starts the classification step
+
+## Phase 7: Maintenance
+- [ ] Secrets rotation note in docs
+- [ ] Budgets written down: Apify 1,800 runs/month free, Supadata 100 credits/month, TubeAlfred 50/month
+- [ ] Remove temp bootstrap workflows after each use
+- [ ] Archive old chats and keep MEMORY.md tidy
+
+## Next up (in order)
+1. Finish the transcript backfill run loop (chat: YouTube extractor and backfill).
+2. Finish the blog and Telegram fetcher, and decide on X via Apify (chat: Blog sources for channels).
+3. Claim schema and the claim extractor, run on the transcripts already stored.
+4. General backtest engine and the forward-return scoring engine.
+5. Scorecards, then the red/black list, then the Pages site.
