@@ -1,6 +1,6 @@
 # Transcript quality report
 
-Generated: 2026-12-29T05:43:06Z
+Generated: 2026-12-29T06:06:02Z
 Stored transcripts: 638 | Flagged: 6
 Thresholds: CJK 40.0 chars/min, Latin 120.0 chars/60s, empty < 50 chars, truncated gap > 60.0 s, repetitive >= 5 repeats and >= 0.2 char share
 
