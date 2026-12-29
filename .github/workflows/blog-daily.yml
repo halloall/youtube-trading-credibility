@@ -1,0 +1,134 @@
+name: Blog daily fetch
+
+# Daily 07:00 UTC (after the 06:00 UTC YouTube daily): fetch new written posts from
+# free public sources in data/youtube/sources.yaml. No secrets needed.
+# One job only; total jobs in the repo stay at 5 (under the limit of 8).
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel: all, a channel id/name/slug, or a comma-separated list"
+        default: "all"
+        required: false
+        type: string
+      blog_max_items:
+        description: "Max new items per source per run"
+        default: "10"
+        required: false
+        type: string
+      include_candidates:
+        description: "Also fetch free sources for candidate channels"
+        default: false
+        required: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Cache blog responses
+        uses: actions/cache@v4
+        with:
+          path: data/blog/_cache
+          key: blog-cache-${{ github.run_id }}
+          restore-keys: |
+            blog-cache-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run blog tests (offline)
+        run: uv run --frozen pytest tests/blog
+
+      - name: Fetch new blog posts
+        id: run
+        shell: bash
+        run: |
+          set +e
+          args=(--channel "${{ inputs.channel || 'all' }}"
+                --source blog
+                --blog-max-items "${{ inputs.blog_max_items || '10' }}"
+                --export-parquet
+                --out run.json)
+          if [ "${{ inputs.include_candidates }}" = "true" ]; then args+=(--include-candidates); fi
+          uv run --frozen python scripts/blog/fetch_blog.py "${args[@]}" 2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Blog daily fetch"
+            echo '```'
+            tail -n 60 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-daily-log-${{ github.run_id }}
+          path: |
+            run.log
+            run.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit data changes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "data(blog): daily fetch $(date -u +%F)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed data commit."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push data commit after 5 attempts"
+          exit 1
