@@ -1,0 +1,95 @@
+{
+  "claim_id": "ba708de702d19686",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Zn4M5oPyy-U",
+  "source_url": "https://www.youtube.com/watch?v=Zn4M5oPyy-U",
+  "published_at": null,
+  "title": "20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率",
+  "language": "zh-Hans",
+  "quoted_text": "那买盘变弱的时候 下落的幅度也会非常惊人 也就是说 找到连续多天大幅上涨的品种 捕捉它们动能出现问题的转折点 就有概率获得非常好的交易机会 这个转折点就在第一次收盘转阴的那一天 那天 追高的买家完全没有反应的时间会被直接套住 做多的止损单和做空的突破型资金会推动价格继续下跌 这样价格大概率就不会只跌一根K线就停住 所以策略的规则非常清楚 第一步是确认行情 价格必须连续 且有至少有三天的大涨 五天十天当然更好 时间越长越好 时间越长",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "做多的止损单和做空的突破型资金会推动价格继续下跌 这样价格大概率就不会只跌一根K线就停住 所以策略的规则非常清楚",
+  "exit_rule": "就要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 比如30分钟15分钟这种 当发现价格站上前一日收盘价上方后",
+  "stop_rule": "做多的止损单和做空的突破型资金会推动价格继续下跌 这样价格大概率就不会只跌一根K线就停住 所以策略的规则非常清楚",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就有概率获得非常好的交易机会 这个转折点就在第一次收盘转阴的那一天 那天 追高的买家完全没有反应的时间会被直接套住",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1496
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "做多的止损单和做空的突破型资金会推动价格继续下跌 这样价格大概率就不会只跌一根K线就停住 所以策略的规则非常清楚"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做多的止损单和做空的突破型资金会推动价格继续下跌 这样价格大概率就不会只跌一根K线就停住 所以策略的规则非常清楚"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "做多的止损单和做空的突破型资金会推动价格继续下跌 这样价格大概率就不会只跌一根K线就停住 所以策略的规则非常清楚"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "就要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 比如30分钟15分钟这种 当发现价格站上前一日收盘价上方后"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

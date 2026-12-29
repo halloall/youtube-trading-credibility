@@ -1,0 +1,69 @@
+{
+  "claim_id": "59f7eee8345d79e6",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "fmInSU3lZvM",
+  "source_url": "https://www.youtube.com/watch?v=fmInSU3lZvM",
+  "published_at": null,
+  "title": "绝了！！29岁华裔交易员Steven单日赚600万，独特的做空策略细节全公开，可以在Tradingview筛选器完美布置他的选币选股设置，非常高效！！ #实盘交易 #daytrading #大空头",
+  "language": "zh-Hans",
+  "quoted_text": "识别出价格可能会出现逆转的位置 比如关键的阻力位置 结构区域 价格形态 指标信号等等 然后密切关注这些位置附近的交易量动态 高的交易量可以说明 这个价格位置有活跃的多空交投行为 很可能有大资金正在出货 也就是说 如果价格暴涨到一个阻力区后 这里出现了非常明显的成交量增加 这就表明 很多资金正在这个价格位置卖出 交易量越高越好 等这些资金耗尽了交易量 这时候再入场才比较稳妥 需要注意 一定要避免在第一根爆拉的k线上做空 这时候的多头攻势太强 需要回避 也不能看到一些风吹草动就开仓平仓 市场上能盈利的只有不到百分之十的少数人 当大多数人被诱导指向一个方向",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这时候再入场才比较稳妥 需要注意 一定要避免在第一根爆拉的k线上做空 这时候的多头攻势太强 需要回避 也不能看到一些风吹草动就开仓平仓 市场上能盈利的只有不到百分之十的少数人 当大多数人被诱导指向一个方向",
+  "exit_rule": "这里出现了非常明显的成交量增加 这就表明 很多资金正在这个价格位置卖出 交易量越高越好 等这些资金耗尽了交易量 需要回避 也不能看到一些风吹草动就开仓平仓 市场上能盈利的只有不到百分之十的少数人 当大多数人被诱导指向一个方向",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "需要回避 也不能看到一些风吹草动就开仓平仓 市场上能盈利的只有不到百分之十的少数人 当大多数人被诱导指向一个方向",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之十"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2129
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "识别出价格可能会出现逆转的位置 比如关键的阻力位置 结构区域 价格形态 指标信号等等 然后密切关注这些位置附近的交易量动态"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

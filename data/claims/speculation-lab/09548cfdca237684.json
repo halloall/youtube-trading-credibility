@@ -1,0 +1,81 @@
+{
+  "claim_id": "09548cfdca237684",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "jWvGKH3gQ0U",
+  "source_url": "https://www.youtube.com/watch?v=jWvGKH3gQ0U",
+  "published_at": null,
+  "title": "越南顶级交易员Brando用了多年的策略，用6000美金赚了1000万的男人！！公开了自己70%—80%胜率的交易策略，关键位+催化剂+归零仓位法=超额回报！#brandotrader #高胜率策略",
+  "language": "zh-Hans",
+  "quoted_text": "标普500在选举前的几个月其实一直在5700美金下方盘整 特朗普的连任带来有利于经济增长 和放松管制的政策预期 市场也是因此高开 这就成为了趋势延续的宏观驱动 5700美金的阻力位 在之前已连续很多周成为了天花板 就是上不去 大选后价格直接跳空企稳在了5700上方 这在技术分析上就算确认了突破 Brando说 当时他在价格站稳5700之后就买入了看涨期权 之后标普500在一个月内上涨了超过400点 最高接近6147美金 这就是一次技术突破与重大政治催化剂完美结合的经典案例 新手交易员经常会在没有催化剂的情况下去做交易",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "当时他在价格站稳5700之后就买入了看涨期权 之后标普500在一个月内上涨了超过400点 最高接近6147美金",
+  "exit_rule": null,
+  "stop_rule": "比如冒5000美金的风险设置20%的止损 就不如将总仓位缩小到1000美元 这1000美元就作为最大风险",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这就是一次技术突破与重大政治催化剂完美结合的经典案例 新手交易员经常会在没有催化剂的情况下去做交易",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    70,
+    2109
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "当时他在价格站稳5700之后就买入了看涨期权 之后标普500在一个月内上涨了超过400点 最高接近6147美金"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 20.0,
+      "unit": "percent",
+      "text": "比如冒5000美金的风险设置20%的止损 就不如将总仓位缩小到1000美元 这1000美元就作为最大风险"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

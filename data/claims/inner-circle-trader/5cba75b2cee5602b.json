@@ -1,0 +1,73 @@
+{
+  "claim_id": "5cba75b2cee5602b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "uT68tcowU-c",
+  "source_url": "https://www.youtube.com/watch?v=uT68tcowU-c",
+  "published_at": null,
+  "title": "ICT Forex & Futures Market Review October 4, 2025",
+  "language": "en",
+  "quoted_text": "Breaks lower. The bodies are respecting the upper quadrant. Doesn't come up to the top of this buy side balance outside efficiency. Measure your volume imbalance and then breaks lower, hits the low of it, and then sells off and comes right back up to that same inversion fair gap and then just hammers and bangs in between 40% of the weekly range and 30% of the weekly range.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Doesn't come up to the top of this buy side balance outside efficiency.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8041,
+    10416
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Measure your volume imbalance and then breaks lower, hits the low of it, and then sells off and comes right back up to that same inversion fair gap and then just hammers and bangs in between 40% of the weekly range and 30% of the weekly range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

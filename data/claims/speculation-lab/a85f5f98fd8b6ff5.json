@@ -1,0 +1,75 @@
+{
+  "claim_id": "a85f5f98fd8b6ff5",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "fmInSU3lZvM",
+  "source_url": "https://www.youtube.com/watch?v=fmInSU3lZvM",
+  "published_at": null,
+  "title": "绝了！！29岁华裔交易员Steven单日赚600万，独特的做空策略细节全公开，可以在Tradingview筛选器完美布置他的选币选股设置，非常高效！！ #实盘交易 #daytrading #大空头",
+  "language": "zh-Hans",
+  "quoted_text": "比如密集成交区供应区 这些实测经常有效的 还有第一波冲高后 留下的上影线中部附近 所以我们可以多多关注筛选器中的k线形态一栏中 长上影线是否出现 周期设置成十五分钟或者一小时 不用设置指标 山寨币变化太快 指标经常会滞后 密切关注价格暴涨后 到达关键区域附近时的交易量动态 如果成交量增加明显 价格却停滞不前 就表明很多资金正在这个价格水平卖出 阻力很大 创新高的币种上方没有参照区 很危险 要等第一波上涨结束 价格出现抛物线波动后 再次到达关键区域时再考虑入场 第三步是风险管理 一定只用自己不感到害怕的资金量进行交易 这样情绪才不会太容易受波动的影响",
+  "asset_class": "crypto",
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "阻力很大 创新高的币种上方没有参照区 很危险 要等第一波上涨结束 价格出现抛物线波动后 再次到达关键区域时再考虑入场",
+  "exit_rule": "密切关注价格暴涨后 到达关键区域附近时的交易量动态 如果成交量增加明显 价格却停滞不前 就表明很多资金正在这个价格水平卖出",
+  "stop_rule": "最终的止损设置必须是 强制性的前一个波段高点上方止损 止损不能模糊 一定要硬性清楚 止损幅度可以尽量放宽",
+  "target_rule": null,
+  "risk_rule": "第三步是风险管理 一定只用自己不感到害怕的资金量进行交易 这样情绪才不会太容易受波动的影响",
+  "filters": [
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1417,
+    3006
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "阻力很大 创新高的币种上方没有参照区 很危险 要等第一波上涨结束 价格出现抛物线波动后 再次到达关键区域时再考虑入场"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "最终的止损设置必须是 强制性的前一个波段高点上方止损 止损不能模糊 一定要硬性清楚 止损幅度可以尽量放宽"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,89 @@
+{
+  "claim_id": "c18cb10b7bde7e41",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "h4XTEKaqp_s",
+  "source_url": "https://www.youtube.com/watch?v=h4XTEKaqp_s",
+  "published_at": null,
+  "title": "必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略",
+  "language": "zh-Hans",
+  "quoted_text": "第二步是识别入场结构 不能在价格第一次触及 或突破盘整边界的时候入场 我们要等一个特定的突破失败结构 也就是价格要先突破盘整区失败 突破未能延续表示动能不强 我们可以再标记出这个突破的发起点 到突破顶点 这个波段的成交量分布图 第三步是入场 当价格回到低成交量节点的位置 我们可以观察是否有与回归方向一致的主动订单 这是有大资金在推动价格回归的痕迹 止损还是设置在主动大单的后方 并加上一些小的缓冲空间 每笔交易的风险同样不能超过账户资金的0.5% 止盈可以在当前盘整区间的控制点POC位置 因为POC是交易量最密集的位置 所以均值回归到这里的概率最高",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "第二步是识别入场结构 不能在价格第一次触及 或突破盘整边界的时候入场 我们要等一个特定的突破失败结构 这个波段的成交量分布图 第三步是入场 当价格回到低成交量节点的位置 我们可以观察是否有与回归方向一致的主动订单",
+  "exit_rule": "止盈可以在当前盘整区间的控制点POC位置 因为POC是交易量最密集的位置 所以均值回归到这里的概率最高",
+  "stop_rule": "这是有大资金在推动价格回归的痕迹 止损还是设置在主动大单的后方 并加上一些小的缓冲空间 每笔交易的风险同样不能超过账户资金的0.5%",
+  "target_rule": "止盈可以在当前盘整区间的控制点POC位置 因为POC是交易量最密集的位置 所以均值回归到这里的概率最高",
+  "risk_rule": "这是有大资金在推动价格回归的痕迹 止损还是设置在主动大单的后方 并加上一些小的缓冲空间 每笔交易的风险同样不能超过账户资金的0.5%",
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "第二步是识别入场结构 不能在价格第一次触及 或突破盘整边界的时候入场 我们要等一个特定的突破失败结构 这是有大资金在推动价格回归的痕迹 止损还是设置在主动大单的后方 并加上一些小的缓冲空间 每笔交易的风险同样不能超过账户资金的0.5%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    418,
+    2199
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "第二步是识别入场结构 不能在价格第一次触及 或突破盘整边界的时候入场 我们要等一个特定的突破失败结构"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 0.5,
+      "unit": "percent",
+      "text": "这是有大资金在推动价格回归的痕迹 止损还是设置在主动大单的后方 并加上一些小的缓冲空间 每笔交易的风险同样不能超过账户资金的0.5%"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈可以在当前盘整区间的控制点POC位置 因为POC是交易量最密集的位置 所以均值回归到这里的概率最高"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

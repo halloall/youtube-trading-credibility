@@ -1,0 +1,103 @@
+{
+  "claim_id": "72533a1d14ffc6a9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "dupK4CXT7tU",
+  "source_url": "https://www.youtube.com/watch?v=dupK4CXT7tU",
+  "published_at": null,
+  "title": "极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统",
+  "language": "zh-Hans",
+  "quoted_text": "为了避免信号在K线还没收盘时就反复出现消失 可以添加一个barstate isconfirmed 条件 确保只有在K线收盘后才确认买卖信号 这样可以尽量避免出现重绘的现象 策略会在满足做多条件的k线下方绘制绿色的三角形 满足做空条件的k线上方是红色三角形 并在下一根K线的开盘价入场 进入空头的规则相反 要求是在日线图表中 当前k线的最高点要高于前一根k线的最高点 最低点也要低于前一根k线的最低点 这样形成一种外包形态 同时外包k线的收盘价要高于前一根k线的最高价 满足这些条件 我们就可以在下一日K线开盘的时候入场做空",
+  "asset_class": "crypto",
+  "assets": [
+    "XRP",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "条件 确保只有在K线收盘后才确认买卖信号 这样可以尽量避免出现重绘的现象 策略会在满足做多条件的k线下方绘制绿色的三角形 满足做空条件的k线上方是红色三角形 并在下一根K线的开盘价入场 进入空头的规则相反 要求是在日线图表中",
+  "exit_rule": null,
+  "stop_rule": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 也就是多单的止损设置在前一根K线的最低价 空单止损设在前一根K线的最高价 为了避免价格出现假突破或者被轻易扫掉",
+  "target_rule": "可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价 空单止盈就是在外包线的最低价 第二种是风险回报比止盈 策略计算的是开仓点到止损价的距离是风险",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1108,
+    2369
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "XRP",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "条件 确保只有在K线收盘后才确认买卖信号 这样可以尽量避免出现重绘的现象 策略会在满足做多条件的k线下方绘制绿色的三角形"
+      },
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "满足做空条件的k线上方是红色三角形 并在下一根K线的开盘价入场 进入空头的规则相反 要求是在日线图表中"
+      },
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "同时外包k线的收盘价要高于前一根k线的最高价 满足这些条件 我们就可以在下一日K线开盘的时候入场做空"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

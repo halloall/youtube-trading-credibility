@@ -1,0 +1,63 @@
+{
+  "claim_id": "d0656524bd7cf22e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "jWvGKH3gQ0U",
+  "source_url": "https://www.youtube.com/watch?v=jWvGKH3gQ0U",
+  "published_at": null,
+  "title": "越南顶级交易员Brando用了多年的策略，用6000美金赚了1000万的男人！！公开了自己70%—80%胜率的交易策略，关键位+催化剂+归零仓位法=超额回报！#brandotrader #高胜率策略",
+  "language": "zh-Hans",
+  "quoted_text": "股价直接暴涨了超过25% 同时通胀数据出现了降温迹象 劳动力市场趋于稳定 这些因素共同推动了科技板块以及整体市场的看涨情绪 在确认了价格结构和宏观的信号之后 Brando在5150到5160美金区间 买入了看涨的期权 之后标普500在两周内上涨了超过200点 他这个仓位的盈利据说单笔超过了一百万美金 这就是基于关键价格水平加新闻确认的 高确定性交易 具体使用的时候 建议选择周合约或者月合约作为交易工具 关键水平需要在日线和周线图这种大级别周期上找",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "在确认了价格结构和宏观的信号之后 Brando在5150到5160美金区间 买入了看涨的期权",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "之后标普500在两周内上涨了超过200点 他这个仓位的盈利据说单笔超过了一百万美金 这就是基于关键价格水平加新闻确认的",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "股价直接暴涨了超过25% 之后标普500在两周内上涨了超过200点 他这个仓位的盈利据说单笔超过了一百万美金 这就是基于关键价格水平加新闻确认的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "股价直接暴涨了超过25%"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

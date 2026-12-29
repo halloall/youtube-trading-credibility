@@ -1,0 +1,60 @@
+{
+  "claim_id": "87025b4990357632",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Zn4M5oPyy-U",
+  "source_url": "https://www.youtube.com/watch?v=Zn4M5oPyy-U",
+  "published_at": null,
+  "title": "20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率",
+  "language": "zh-Hans",
+  "quoted_text": "尤其是有时候止损单都无法匹配成交 所以止损不能模糊 必须硬性执行并持续观察止损有没有被触发 止损幅度不能超过两天的平均盈利 比如一个月的日均盈利是100美元 那单次的最大损失就不能超过200 否则一次止损可能让几天甚至几周的努力都白费 这样的交易长期来看就没有意义 止盈方面 随着价格下跌 可以分批锁定利润 有效避免利润大幅回撤 如果看到反弹仍然压在前一日的收盘价下方 也可以选择加一些仓位 如果走势确认动能彻底被破坏 可以留一小部分多持有一段时间 等待更大的跌幅",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "止损幅度不能超过两天的平均盈利 比如一个月的日均盈利是100美元 那单次的最大损失就不能超过200",
+  "target_rule": null,
+  "risk_rule": "也可以选择加一些仓位 如果走势确认动能彻底被破坏 可以留一小部分多持有一段时间 等待更大的跌幅",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "止损幅度不能超过两天的平均盈利 比如一个月的日均盈利是100美元 那单次的最大损失就不能超过200 否则一次止损可能让几天甚至几周的努力都白费 这样的交易长期来看就没有意义 止盈方面",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 100.0,
+      "unit": "price",
+      "text": "止损幅度不能超过两天的平均盈利 比如一个月的日均盈利是100美元 那单次的最大损失就不能超过200"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

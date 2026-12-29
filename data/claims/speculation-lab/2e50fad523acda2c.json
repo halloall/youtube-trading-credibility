@@ -1,0 +1,72 @@
+{
+  "claim_id": "2e50fad523acda2c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "dupK4CXT7tU",
+  "source_url": "https://www.youtube.com/watch?v=dupK4CXT7tU",
+  "published_at": null,
+  "title": "极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统",
+  "language": "zh-Hans",
+  "quoted_text": "直到止损或再转天收盘出现盈利 策略会在每天开盘时检查浮盈 讲完了所有策略的设置 接下来我就进行一下广泛的测试 并筛选出五种最适用这套策略的品种 回测用的是前高前低的止损 和FPO止盈法配合的设置 这样胜率和收益率最高 止损缓冲设置成一 周期是日线图 测试时间都是2020年1月1日至今 每次开单金额是100000美金 初始资金设置成120000 默认不会叠加持仓 这样避免信号重复触发时会重复进场 排名第一的是瑞波币 总共出现了78次交易机会",
+  "asset_class": "crypto",
+  "assets": [
+    "XRP"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "默认不会叠加持仓 这样避免信号重复触发时会重复进场 排名第一的是瑞波币 总共出现了78次交易机会",
+  "exit_rule": "并筛选出五种最适用这套策略的品种 回测用的是前高前低的止损 和FPO止盈法配合的设置 这样胜率和收益率最高",
+  "stop_rule": "直到止损或再转天收盘出现盈利 策略会在每天开盘时检查浮盈 讲完了所有策略的设置 接下来我就进行一下广泛的测试 并筛选出五种最适用这套策略的品种 回测用的是前高前低的止损 和FPO止盈法配合的设置 这样胜率和收益率最高",
+  "target_rule": "并筛选出五种最适用这套策略的品种 回测用的是前高前低的止损 和FPO止盈法配合的设置 这样胜率和收益率最高",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "直到止损或再转天收盘出现盈利 策略会在每天开盘时检查浮盈 讲完了所有策略的设置 接下来我就进行一下广泛的测试 并筛选出五种最适用这套策略的品种 回测用的是前高前低的止损 和FPO止盈法配合的设置 这样胜率和收益率最高",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 78,
+    "period": "2020年1月1日至今",
+    "raw": [
+      "78次交易",
+      "2020年1月1日至今"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "XRP",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "直到止损或再转天收盘出现盈利 策略会在每天开盘时检查浮盈 讲完了所有策略的设置 接下来我就进行一下广泛的测试"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "并筛选出五种最适用这套策略的品种 回测用的是前高前低的止损 和FPO止盈法配合的设置 这样胜率和收益率最高"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

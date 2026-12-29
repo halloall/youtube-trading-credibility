@@ -1,0 +1,91 @@
+{
+  "claim_id": "1ba34fb5609c1898",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Zn4M5oPyy-U",
+  "source_url": "https://www.youtube.com/watch?v=Zn4M5oPyy-U",
+  "published_at": null,
+  "title": "20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率",
+  "language": "zh-Hans",
+  "quoted_text": "不能提前预判 也不能感觉价格涨的太多就认为要跌 就盲目做空 可以用直线标记出前一日K线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场小部分仓位试仓 破前一日K线的收盘价后 再入场主要仓位 也就是说 当你看到走弱迹象的时候就可以用小仓位入场试探 但是主要的仓位就必须要等价格跌破前一日的收盘价之后再开单 整个策略逻辑依赖于价格翻红 并被压制在前一日K线的收盘价下方 如果价格重新站上前一日K线的收盘价并稳住 做空的逻辑就会失效 这时候必须立刻止损出局 关于什么是站上稳住",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "不能提前预判 也不能感觉价格涨的太多就认为要跌 就盲目做空 可以用直线标记出前一日K线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场小部分仓位试仓",
+  "exit_rule": "就要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 比如30分钟15分钟这种 当发现价格站上前一日收盘价上方后",
+  "stop_rule": "如果价格重新站上前一日K线的收盘价并稳住 做空的逻辑就会失效 这时候必须立刻止损出局 关于什么是站上稳住",
+  "target_rule": "止盈可以在当日收盘的时候先止盈一大部分仓位 剩余部分可以再持有一段博取更高的利润 首阴日的策略不难",
+  "risk_rule": "只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场小部分仓位试仓 破前一日K线的收盘价后 再入场主要仓位 也就是说 当你看到走弱迹象的时候就可以用小仓位入场试探",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1896
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场小部分仓位试仓"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "如果价格重新站上前一日K线的收盘价并稳住 做空的逻辑就会失效 这时候必须立刻止损出局 关于什么是站上稳住"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果价格重新站上前一日K线的收盘价并稳住 做空的逻辑就会失效 这时候必须立刻止损出局 关于什么是站上稳住"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈可以在当日收盘的时候先止盈一大部分仓位 剩余部分可以再持有一段博取更高的利润 首阴日的策略不难"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

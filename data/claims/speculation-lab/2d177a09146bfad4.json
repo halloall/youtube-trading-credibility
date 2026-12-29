@@ -1,0 +1,73 @@
+{
+  "claim_id": "2d177a09146bfad4",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "h4XTEKaqp_s",
+  "source_url": "https://www.youtube.com/watch?v=h4XTEKaqp_s",
+  "published_at": null,
+  "title": "必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略",
+  "language": "zh-Hans",
+  "quoted_text": "CVD 因此能提前发出行情可能反转的信号 这种时候我们就可以将止损移动到保本的位置 或者提前离场 每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置 也就是这根成交量最密集的红线这里 当价格到达POC就要全部平仓 Fabio说 他通过观察市场 可能有超过70%的概率会在这里发生反转或是进入新的盘整 高动能跟踪趋势模型就是在趋势明确的情况下获取高确定性收益 但是市场的常态更多还是震荡盘整 趋势模型使用的时机不对 就容易频繁止损 所以我们还需要准备一套完全不同的逻辑来应对",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": "CVD 因此能提前发出行情可能反转的信号 这种时候我们就可以将止损移动到保本的位置 或者提前离场 每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置",
+  "stop_rule": "CVD 因此能提前发出行情可能反转的信号 这种时候我们就可以将止损移动到保本的位置 或者提前离场 但是市场的常态更多还是震荡盘整 趋势模型使用的时机不对 就容易频繁止损 所以我们还需要准备一套完全不同的逻辑来应对",
+  "target_rule": "每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置",
+  "risk_rule": "每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置",
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置 他通过观察市场 可能有超过70%的概率会在这里发生反转或是进入新的盘整 高动能跟踪趋势模型就是在趋势明确的情况下获取高确定性收益",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "70%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "CVD 因此能提前发出行情可能反转的信号 这种时候我们就可以将止损移动到保本的位置 或者提前离场"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 0.5,
+      "unit": "percent",
+      "fraction": null,
+      "text": "每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

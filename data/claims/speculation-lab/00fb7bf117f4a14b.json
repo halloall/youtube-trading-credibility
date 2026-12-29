@@ -1,0 +1,62 @@
+{
+  "claim_id": "00fb7bf117f4a14b",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "dupK4CXT7tU",
+  "source_url": "https://www.youtube.com/watch?v=dupK4CXT7tU",
+  "published_at": null,
+  "title": "极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统",
+  "language": "zh-Hans",
+  "quoted_text": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 也就是多单的止损设置在前一根K线的最低价 空单止损设在前一根K线的最高价 为了避免价格出现假突破或者被轻易扫掉 策略中加入了一个可调参数buffer_multi缓冲倍数 它的作用是在原本的止损价基础上 再额外增加一段缓冲 默认情况下 这个缓冲值等于周期为14的ATR的0.2倍 我们可以根据不同品种和市场波动率自行调整 第二种止损策略是ATR动态止损 策略会计算长度为14的Atr值 再乘以一个可以调节的Atr倍数",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 也就是多单的止损设置在前一根K线的最低价 空单止损设在前一根K线的最高价 为了避免价格出现假突破或者被轻易扫掉",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "策略中加入了一个可调参数buffer_multi缓冲倍数 它的作用是在原本的止损价基础上 再额外增加一段缓冲 默认情况下 这个缓冲值等于周期为14的ATR的0.2倍 我们可以根据不同品种和市场波动率自行调整",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 0.2,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.2倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

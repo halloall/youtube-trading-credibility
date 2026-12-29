@@ -1,0 +1,59 @@
+{
+  "claim_id": "7559051334c488cc",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "dA2CHAN1DzY",
+  "source_url": "https://www.youtube.com/watch?v=dA2CHAN1DzY",
+  "published_at": null,
+  "title": "Trading Premarket and Regular Session Liquidity",
+  "language": "en",
+  "quoted_text": "Find that at okay. It's not there. So when price ran above this high here, I was really interested in seeing that as a short. Why? Because we were going into the 8:30 you news injection where we have volatility flood the market and it's all during a time",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So when price ran above this high here, I was really interested in seeing that as a short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So when price ran above this high here, I was really interested in seeing that as a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

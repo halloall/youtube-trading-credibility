@@ -1,0 +1,95 @@
+{
+  "claim_id": "ecb43fcb982103dd",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "dupK4CXT7tU",
+  "source_url": "https://www.youtube.com/watch?v=dupK4CXT7tU",
+  "published_at": null,
+  "title": "极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统",
+  "language": "zh-Hans",
+  "quoted_text": "市场反而经常走弱 所以他给这种信号取了个名字叫外包线策略 外包线策略的多头规则是 在日线图表上 当前k线的最高点需要高于前一根k线的最高点 最低点也要跌破前一根k线的最低点 这样形成一种外包形态 同时外包K线的收盘价要低于前一根k线的最低价 满足这些条件 就可以在下一日K线的开盘价入场做多 我们打开tradingview下方的Pine编辑器 在脚本中 首先是设定外包线的基本条件 也就是当前K线的最高价要高于前一根的最高价 同时最低价要低于前一根的最低价 这样的形态就被定义为外包线Outside Bar 在买入信号的判定中",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "同时外包K线的收盘价要低于前一根k线的最低价 满足这些条件 就可以在下一日K线的开盘价入场做多 同时最低价要低于前一根的最低价 这样的形态就被定义为外包线Outside Bar 在买入信号的判定中",
+  "exit_rule": "除了必须满足外包线的条件 还要要求当前K线的收盘价低于前一根K线的最低价 在卖出信号中是要求当前K线的收盘价高于前一根K线的最高价",
+  "stop_rule": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 也就是多单的止损设置在前一根K线的最低价 空单止损设在前一根K线的最高价 为了避免价格出现假突破或者被轻易扫掉",
+  "target_rule": "可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价 空单止盈就是在外包线的最低价 第二种是风险回报比止盈 策略计算的是开仓点到止损价的距离是风险",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1941
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "同时外包K线的收盘价要低于前一根k线的最低价 满足这些条件 就可以在下一日K线的开盘价入场做多"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "同时最低价要低于前一根的最低价 这样的形态就被定义为外包线Outside Bar 在买入信号的判定中"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

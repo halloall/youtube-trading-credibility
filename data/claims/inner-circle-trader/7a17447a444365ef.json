@@ -1,0 +1,73 @@
+{
+  "claim_id": "7a17447a444365ef",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "b4DOrfGau8w",
+  "source_url": "https://www.youtube.com/watch?v=b4DOrfGau8w",
+  "published_at": null,
+  "title": "Trading All Time Highs and Disregarding TGIF",
+  "language": "en",
+  "quoted_text": "Breaks and delivers right below 24,735. Then it has this kind of gnarly retracement in here. and then ultimately comes back down and does a much more meaningful uh slide lower, which is, you know, it's part of the game when you're trading uh short when it's primarily bullish. But if the setup's there, folks, take it when you have a little bit more experience.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "and then ultimately comes back down and does a much more meaningful uh slide lower, which is, you know, it's part of the game when you're trading uh short when it's primarily bullish.",
+  "exit_rule": null,
+  "stop_rule": "Here's where again where the entry short was and then my fill and then finally getting stopped out on last two cuz I trailed the stop loss to halfway point consequent encroachment of the first got that little gnarly retracement in here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5194,
+    7555
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Breaks and delivers right below 24,735."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Here's where again where the entry short was and then my fill and then finally getting stopped out on last two cuz I trailed the stop loss to halfway point consequent encroachment of the first got that little gnarly retracement in here."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
