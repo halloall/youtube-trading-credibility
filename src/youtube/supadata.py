@@ -40,9 +40,11 @@ from .constants import (
     SUPADATA_CREDITS_PER_MINUTE,
     SUPADATA_DEFAULT_MONTHLY_CAP,
     SUPADATA_MAX_RETRIES,
+    SUPADATA_MIN_REQUEST_INTERVAL,
     SUPADATA_POLL_INTERVAL_SECONDS,
     SUPADATA_POLL_MAX_ATTEMPTS,
     SUPADATA_POLL_TIMEOUT_SECONDS,
+    SUPADATA_RATE_LIMIT_BACKOFF,
     SUPADATA_TIMEOUT_SECONDS,
     SUPADATA_TRANSCRIPT_PATH,
     SUPADATA_UNKNOWN_DURATION_ESTIMATE,
@@ -168,6 +170,27 @@ def _billed_credits(headers: dict[str, str] | None) -> int | None:
     return None
 
 
+def is_rate_limit_response(body: bytes) -> bool:
+    """True for a 429 caused by the request-rate limit (retry later), False for quota
+    exhaustion (``Plan usage limit was exceeded.`` / ``upgradeUrl``) and unknown bodies."""
+    text = body.decode("utf-8", errors="replace").strip() if body else ""
+    payload: Any = None
+    if text:
+        try:
+            payload = json.loads(text)
+        except ValueError:
+            payload = None
+    if isinstance(payload, dict):
+        if payload.get("upgradeUrl"):
+            return False
+        details = " ".join(str(payload.get(key) or "") for key in ("details", "message")).lower()
+    else:
+        details = text.lower()
+    if any(word in details for word in ("plan usage", "quota", "monthly")):
+        return False
+    return "rate limit" in details or "too many requests" in details
+
+
 def _error_message(body: bytes, status: int) -> str:
     text = body.decode("utf-8", errors="replace").strip() if body else ""
     if text:
@@ -281,6 +304,7 @@ class SupadataClient:
         poll_interval: float = SUPADATA_POLL_INTERVAL_SECONDS,
         poll_timeout: float = SUPADATA_POLL_TIMEOUT_SECONDS,
         poll_max_attempts: int = SUPADATA_POLL_MAX_ATTEMPTS,
+        min_request_interval: float = SUPADATA_MIN_REQUEST_INTERVAL,
         transport: Transport | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
@@ -293,10 +317,24 @@ class SupadataClient:
         self.poll_interval = float(poll_interval)
         self.poll_timeout = float(poll_timeout)
         self.poll_max_attempts = max(1, int(poll_max_attempts))
+        self.min_request_interval = max(0.0, float(min_request_interval))
         self.transport: Transport = transport or _urllib_request
         self.sleep = sleep
         self.clock = clock
         self.log: Logger = log or (lambda msg: None)
+        self._last_request_at: float | None = None
+
+    def _throttle(self) -> None:
+        """Keep at least ``min_request_interval`` seconds between HTTP requests
+        (the free plan allows 1 request per second)."""
+        if self.min_request_interval <= 0:
+            return
+        now = self.clock()
+        if self._last_request_at is not None:
+            wait = self.min_request_interval - (now - self._last_request_at)
+            if wait > 0:
+                self.sleep(wait)
+        self._last_request_at = self.clock()
 
     def transcript_url(self, video_id: str, *, mode: str = "generate") -> str:
         query = urllib.parse.urlencode(
@@ -322,6 +360,7 @@ class SupadataClient:
         attempts = self.max_retries + 1
         last_error: SupadataError | None = None
         for attempt in range(1, attempts + 1):
+            self._throttle()
             try:
                 status, response_headers, body = self.transport("GET", url, headers, None, self.timeout)
             except SupadataError as exc:
@@ -340,13 +379,16 @@ class SupadataClient:
                     status=int(status),
                     retry_after=_retry_after_seconds(response_headers),
                 )
-                if kind not in RETRYABLE_KINDS:
+                rate_limited = int(status) == 429 and is_rate_limit_response(body)
+                if kind not in RETRYABLE_KINDS and not rate_limited:
                     raise error
                 last_error = error
             if attempt >= attempts:
                 break
             delay = last_error.retry_after if (last_error is not None and last_error.retry_after is not None) else None
-            if delay is None:
+            if delay is None and last_error is not None and last_error.status == 429:
+                delay = SUPADATA_RATE_LIMIT_BACKOFF
+            elif delay is None:
                 delay = min(SUPADATA_BACKOFF_MAX, SUPADATA_BACKOFF_BASE * (2 ** (attempt - 1)))
             self.log(
                 f"[supadata] {video_id}: {last_error.kind} (HTTP {last_error.status or 'n/a'}); "
@@ -405,6 +447,7 @@ class SupadataClient:
                 break
             self.sleep(self.poll_interval)
             polls += 1
+            self._throttle()
             try:
                 status, _response_headers, body = self.transport("GET", self.job_url(job_id), headers, None, self.timeout)
             except SupadataError as exc:
@@ -437,6 +480,9 @@ class SupadataClient:
                     raise SupadataError("job_failed", f"Supadata job {job_id} failed: {message}", status=int(status))
                 continue  # queued / active: keep polling
             kind = classify_http_status(int(status))
+            if int(status) == 429 and is_rate_limit_response(body):
+                last_status = "HTTP 429 rate limit"
+                continue  # next poll waits poll_interval (>= 1 s)
             if kind in RETRYABLE_KINDS:
                 last_status = f"HTTP {status}"
                 continue

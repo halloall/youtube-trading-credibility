@@ -270,7 +270,68 @@ def test_client_retries_5xx_then_succeeds():
     result = client.fetch_transcript(VIDEO_ID, lang="en", duration_seconds=120)
     assert result["result"] == "transcript" and result["text"] == "hello world"
     assert result["credits"] == 2
-    assert sleeps == [10.0] and len(transport.calls) == 2
+    assert sleeps[0] == 10.0 and all(s <= 1.25 for s in sleeps[1:]) and len(transport.calls) == 2
+
+
+def test_client_429_rate_limit_is_retried_then_succeeds():
+    clock = FakeClock()
+    transport = FakeTransport(
+        [
+            (
+                429,
+                {},
+                b'{"error":"limit-exceeded","message":"Limit Exceeded","details":"Request rate limit on current plan was exceeded."}',
+            ),
+            _json_response(200, {"content": "hello", "lang": "en"}, {"x-billable-requests": "2"}),
+        ]
+    )
+    client = SupadataClient(API_KEY, transport=transport, sleep=clock.sleep, clock=clock.clock)
+    result = client.fetch_transcript(VIDEO_ID, lang="en", duration_seconds=120)
+    assert result["result"] == "transcript" and result["text"] == "hello"
+    assert len(transport.calls) == 2 and clock.sleeps == [5.0]
+
+
+def test_client_429_quota_exhaustion_is_not_retried():
+    clock = FakeClock()
+    body = (
+        b'{"error":"limit-exceeded","message":"Limit Exceeded","details":"Plan usage limit was exceeded.",'
+        b'"upgradeUrl":"https://dash.supadata.ai/organizations/x/settings/organization/billing"}'
+    )
+    transport = FakeTransport([(429, {}, body)])
+    client = SupadataClient(API_KEY, transport=transport, sleep=clock.sleep, clock=clock.clock)
+    with pytest.raises(SupadataError) as excinfo:
+        client.fetch_transcript(VIDEO_ID, duration_seconds=300)
+    assert excinfo.value.kind == "limit" and excinfo.value.status == 429
+    assert len(transport.calls) == 1 and clock.sleeps == []
+
+
+def test_client_spaces_requests_by_min_interval():
+    clock = FakeClock()
+    transport = FakeTransport(
+        [
+            _json_response(200, {"content": "one", "lang": "en"}),
+            _json_response(200, {"content": "two", "lang": "en"}),
+        ]
+    )
+    client = SupadataClient(API_KEY, transport=transport, sleep=clock.sleep, clock=clock.clock)
+    assert client.fetch_transcript("vid00000001", lang="en", duration_seconds=60)["text"] == "one"
+    assert client.fetch_transcript("vid00000002", lang="en", duration_seconds=60)["text"] == "two"
+    assert len(transport.calls) == 2 and clock.sleeps == [pytest.approx(1.25)]
+
+
+def test_client_429_rate_limit_during_poll_keeps_polling():
+    clock = FakeClock()
+    transport = FakeTransport(
+        [
+            _json_response(202, {"jobId": "job-1"}, {"x-billable-requests": "2"}),
+            (429, {}, b'{"error":"limit-exceeded","message":"Limit Exceeded","details":"Global request rate limit was exceeded."}'),
+            _json_response(200, {"status": "completed", "content": "done", "lang": "en"}),
+        ]
+    )
+    client = SupadataClient(API_KEY, transport=transport, sleep=clock.sleep, clock=clock.clock)
+    result = client.fetch_transcript(VIDEO_ID, duration_seconds=60)
+    assert result["result"] == "transcript" and result["text"] == "done"
+    assert len(transport.calls) == 3 and clock.sleeps == [2.0, 2.0]
 
 
 # --------------------------------------------------------------------------- budget + ledger
