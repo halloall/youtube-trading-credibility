@@ -269,3 +269,10 @@ Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, 
 1. ~~Build extractor scripts + tests (yt-dlp wrapper, RSS check, catalog merge, manifest).~~ Done 2026-12-28.
 2. ~~Collect channel list from user~~ (11 channels in `channels.yaml`); backfill in progress.
 3. Classify, then feed into think/score/backtest phases.
+
+
+## Whisper backfill batch mode (2026-12-29)
+- `--source whisper` processes the remaining dedup whisper queue (pending/failed route whisper + `unavailable/no_captions`) shortest first (`items` in `whisper_queue.json`), not grouped by channel. Queue file is rewritten after every transcript/video.
+- Decode defaults: VAD on, greedy `beam_size=1`, `condition_on_previous_text=False`, CPU `int8`, `cpu_threads` = CPU count, `num_workers=1`, `no_speech_threshold=0.5`. Videos longer than 90 min are clipped to the first 45 min with ffmpeg `-t`, and the transcript gets `partial: true` and `transcribed_seconds`.
+- Batches are capped by effective audio time: `--whisper-max-audio-minutes` default 90 (clipped videos count as 45 min); `--resume` continues from catalog state (rows with `transcript_status: ok` are skipped). Workflow `youtube-backfill.yml` has a 360-minute timeout, one job, no matrix, and passes `--whisper-max-audio-minutes` and `--resume`.
+- Catalog and `whisper_queue.json` are saved immediately after each transcript write (`_persist_after_transcript`), so canceled runs keep completed rows.

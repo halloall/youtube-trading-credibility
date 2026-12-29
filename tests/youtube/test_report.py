@@ -125,3 +125,70 @@ def test_report_cli_export_only_skips_table(tmp_path, capsys):
     captured = capsys.readouterr().out
     assert "Whisper queue (route: whisper)" not in captured
     assert out.exists() and json.loads(out.read_text(encoding="utf-8"))["totals"]["videos"] == 3
+
+
+def test_whisper_queue_includes_no_captions_unavailable_rows_shortest_first():
+    from youtube.report import is_whisper_queue_row, whisper_effective_seconds, whisper_work_rows
+
+    catalog = {
+        "vLong": {
+            "video_id": "vLong",
+            "channel_id": "UCa",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "duration": 7200,
+            "published_at": "2026-12-01T00:00:00Z",
+        },
+        "vNoCap": {
+            "video_id": "vNoCap",
+            "channel_id": "UCa",
+            "transcript_status": "unavailable",
+            "transcript_reason": "no_captions",
+            "duration": 100,
+            "published_at": "2026-12-02T00:00:00Z",
+        },
+        "vMid": {
+            "video_id": "vMid",
+            "channel_id": "UCb",
+            "transcript_status": "failed",
+            "route": "whisper",
+            "duration": 500,
+            "published_at": "2026-12-03T00:00:00Z",
+        },
+        "vOk": {
+            "video_id": "vOk",
+            "channel_id": "UCb",
+            "transcript_status": "ok",
+            "route": "whisper",
+            "duration": 10,
+        },
+    }
+    assert is_whisper_queue_row(catalog["vNoCap"]) is True
+    assert is_whisper_queue_row(catalog["vOk"]) is False
+    assert whisper_effective_seconds(catalog["vLong"]) == 45 * 60
+    rows = whisper_work_rows(catalog)
+    assert [row["video_id"] for row in rows] == ["vNoCap", "vMid", "vLong"]
+    queue = build_whisper_queue(catalog, generated_at="2026-12-29T00:00:00Z")
+    assert queue["order"] == "shortest_first"
+    assert [item["video_id"] for item in queue["items"]] == ["vNoCap", "vMid", "vLong"]
+    assert queue["items"][-1]["partial_clip_seconds"] == 45 * 60
+    assert queue["totals"]["videos"] == 3
+    assert queue["totals"]["effective_duration_seconds"] == 100 + 500 + 2700
+
+
+def test_write_whisper_queue_updates_file(tmp_path):
+    from youtube.report import write_whisper_queue
+
+    catalog = {
+        "v1": {
+            "video_id": "v1",
+            "channel_id": "UCa",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "duration": 60,
+        }
+    }
+    path = write_whisper_queue(tmp_path, catalog)
+    assert path == tmp_path / "whisper_queue.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert [item["video_id"] for item in data["items"]] == ["v1"]

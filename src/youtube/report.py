@@ -11,7 +11,11 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .catalog import catalog_path, catalog_sort_key, load_catalog
-from .constants import default_data_dir
+from .constants import (
+    WHISPER_LONG_VIDEO_SECONDS,
+    WHISPER_MAX_CLIP_SECONDS,
+    default_data_dir,
+)
 from .util import atomic_write_json, utcnow_iso
 
 WHISPER_QUEUE_ROUTE = "whisper"
@@ -40,9 +44,70 @@ def _megabytes(num_bytes: int | None) -> float | None:
     return round(num_bytes / (1024 * 1024), 2)
 
 
+def is_whisper_queue_row(row: dict) -> bool:
+    """True when the row still needs whisper audio transcription.
+
+    Includes rows routed to whisper (``route: whisper``, pending/failed) and
+    captions-off rows already marked ``unavailable/no_captions`` (the dedup
+    whisper queue).  Rows with ``transcript_status: ok`` are excluded.
+    """
+    status = row.get("transcript_status")
+    if status == "ok":
+        return False
+    reason = row.get("transcript_reason")
+    if status == "unavailable":
+        return reason == "no_captions"
+    if status in ("pending", "failed"):
+        return row.get("route") == WHISPER_QUEUE_ROUTE or reason == "no_captions"
+    return False
+
+
+def whisper_effective_seconds(row: dict) -> int | None:
+    """Audio seconds this row will be transcribed for the whisper batch.
+
+    Videos longer than 90 minutes are clipped to the first 45 minutes, so the
+    batch budget counts the clipped length.
+    """
+    duration = row.get("duration")
+    if duration is None:
+        return None
+    try:
+        seconds = float(duration)
+    except (TypeError, ValueError):
+        return None
+    if seconds <= 0:
+        return 0
+    if seconds > WHISPER_LONG_VIDEO_SECONDS:
+        return int(WHISPER_MAX_CLIP_SECONDS)
+    return int(round(seconds))
+
+
+def whisper_duration_sort_key(row: dict) -> tuple:
+    """Shortest first (unknown duration last), then newest, then video id."""
+    duration = row.get("duration")
+    known = 0
+    seconds = 0.0
+    if duration is not None:
+        try:
+            seconds = float(duration)
+            known = 1 if seconds >= 0 else 0
+        except (TypeError, ValueError):
+            known = 0
+    published = str(row.get("published_at") or "")
+    # higher ISO timestamp first for ties -> invert by using a negated marker
+    return (0 if known else 1, seconds, tuple(-ord(ch) for ch in published), str(row.get("video_id") or ""))
+
+
+def whisper_work_rows(catalog: dict[str, dict]) -> list[dict]:
+    """Remaining whisper queue rows in processing order: shortest first."""
+    rows = [row for row in catalog.values() if is_whisper_queue_row(row)]
+    rows.sort(key=whisper_duration_sort_key)
+    return rows
+
+
 def whisper_queue_rows(catalog: dict[str, dict]) -> list[dict]:
-    """Catalog rows with ``route == 'whisper'``, grouped by channel then newest first."""
-    rows = [row for row in catalog.values() if row.get("route") == WHISPER_QUEUE_ROUTE]
+    """Catalog rows in the whisper queue, grouped view sorted by channel."""
+    rows = [row for row in catalog.values() if is_whisper_queue_row(row)]
     rows.sort(key=catalog_sort_key)
     return rows
 
@@ -50,11 +115,18 @@ def whisper_queue_rows(catalog: dict[str, dict]) -> list[dict]:
 def whisper_queue_item(row: dict) -> dict:
     duration = row.get("duration")
     audio_bytes = estimate_audio_bytes(duration)
+    effective = whisper_effective_seconds(row)
     return {
         "video_id": row.get("video_id"),
+        "channel_id": row.get("channel_id"),
+        "channel_name": row.get("channel_name") or "",
         "title": row.get("title") or "",
         "published_at": row.get("published_at"),
         "duration": duration,
+        "effective_duration_seconds": effective,
+        "partial_clip_seconds": effective if duration is not None and int(duration) > WHISPER_LONG_VIDEO_SECONDS else None,
+        "transcript_status": row.get("transcript_status"),
+        "route": row.get("route"),
         "url": row.get("url") or "",
         "audio_size_estimate_bytes": audio_bytes,
         "audio_size_estimate_mb": _megabytes(audio_bytes),
@@ -95,9 +167,13 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
     total_bytes = sum(group["audio_size_estimate_bytes"] for group in channels)
     total_duration = sum(group["duration_seconds"] for group in channels)
     known_durations = sum(group["duration_known_videos"] for group in channels)
+    ordered_items = [whisper_queue_item(row) for row in whisper_work_rows(catalog)]
+    effective_total = sum(int(item["effective_duration_seconds"] or 0) for item in ordered_items)
     return {
         "generated_at": generated_at or utcnow_iso(),
         "route": WHISPER_QUEUE_ROUTE,
+        "order": "shortest_first",
+        "items": ordered_items,
         "audio_size_estimate": {
             "assumed_bitrate_kbps": WHISPER_AUDIO_KBPS,
             "bytes_per_second": WHISPER_AUDIO_KBPS * 1000 // 8,
@@ -109,9 +185,22 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
             "duration_known_videos": known_durations,
             "audio_size_estimate_bytes": total_bytes,
             "audio_size_estimate_mb": _megabytes(total_bytes),
+            "effective_duration_seconds": effective_total,
+            "partial_clip_seconds": int(WHISPER_MAX_CLIP_SECONDS),
+            "long_video_threshold_seconds": int(WHISPER_LONG_VIDEO_SECONDS),
         },
         "channels": channels,
     }
+
+
+def write_whisper_queue(data_dir: str | Path, catalog: dict[str, dict]) -> Path:
+    """Write the remaining whisper queue (shortest first) to data_dir/whisper_queue.json.
+
+    Compact JSON keeps the file small (it is rewritten after every transcript).
+    """
+    target = Path(data_dir) / "whisper_queue.json"
+    atomic_write_json(target, build_whisper_queue(catalog), indent=None)
+    return target
 
 
 def format_duration(seconds: int | float | None) -> str:

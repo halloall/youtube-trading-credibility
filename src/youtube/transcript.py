@@ -106,6 +106,8 @@ def build_transcript_row(
     fetched_at: str,
     text: str,
     segments: list[dict],
+    partial: bool = False,
+    transcribed_seconds: float | None = None,
 ) -> dict:
     return {
         "video_id": video_id,
@@ -122,6 +124,8 @@ def build_transcript_row(
         "fetched_at": fetched_at,
         "text": text,
         "segments": segments,
+        "partial": bool(partial),
+        "transcribed_seconds": transcribed_seconds,
     }
 
 

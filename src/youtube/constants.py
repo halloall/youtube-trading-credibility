@@ -56,6 +56,13 @@ DESCRIPTION_MAX_CHARS = 500
 WHISPER_MODEL = "small"
 WHISPER_COMPUTE_TYPE = "int8"
 WHISPER_MAX_PER_RUN = 5
+WHISPER_VAD_FILTER = True
+WHISPER_BEAM_SIZE = 1
+WHISPER_CONDITION_ON_PREVIOUS_TEXT = False
+WHISPER_NO_SPEECH_THRESHOLD = 0.5
+WHISPER_LONG_VIDEO_SECONDS = 90 * 60
+WHISPER_MAX_CLIP_SECONDS = 45 * 60
+WHISPER_MAX_AUDIO_MINUTES_DEFAULT = 90.0
 
 # TubeAlfred REST transcript fallback (https://tubealfred.com/docs).
 # 1 credit per available transcript, 0 credits for unavailable (no captions) transcripts.

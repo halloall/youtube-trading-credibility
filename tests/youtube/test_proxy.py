@@ -403,6 +403,7 @@ def _fake_transcribe(monkeypatch):
         language_hint=None,
         channel_lang=None,
         log=None,
+        **kwargs,
     ):
         calls.append(str(audio_path))
         return {

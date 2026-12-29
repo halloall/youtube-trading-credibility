@@ -32,6 +32,9 @@ from .constants import (
     WEBDL_API_KEY_ENV,
     WEBDL_DEFAULT_MONTHLY_CAP,
     WHISPER_COMPUTE_TYPE,
+    WHISPER_LONG_VIDEO_SECONDS,
+    WHISPER_MAX_AUDIO_MINUTES_DEFAULT,
+    WHISPER_MAX_CLIP_SECONDS,
     WHISPER_MAX_PER_RUN,
     WHISPER_MODEL,
     YOUTUBE_WATCH_URL,
@@ -64,6 +67,7 @@ from .webdl import (
     WebdlError,
 )
 from .manifest import build_manifest, load_uploads_cache, save_manifest, save_uploads_cache
+from .report import whisper_effective_seconds, whisper_work_rows, write_whisper_queue
 from .rss import fetch_channel_rss
 from .storage import load_transcript_index, upsert_transcript
 from .transcript import build_transcript_row, select_track_from_metadata
@@ -225,8 +229,15 @@ class Fetcher:
             if uses_webdl and self.whisper_active and proxy_pool is not None and proxy_pool.max_tries > 0
             else None
         )
-        self.whisper_remaining = max(0, int(whisper_max)) if self.whisper_active else 0
+        # Dedicated whisper batches are bounded by audio time, not by video count.
+        if self.whisper_active:
+            self.whisper_remaining = 10**9 if self.source == "whisper" else max(0, int(whisper_max))
+        else:
+            self.whisper_remaining = 0
         self.whisper_used = 0
+        self.whisper_chars_run = 0
+        self.whisper_audio_seconds = 0.0
+        self.whisper_partial = 0
         self.whisper_model = whisper_model
         self.whisper_compute_type = whisper_compute_type
         self.whisper_broken = False
@@ -279,6 +290,18 @@ class Fetcher:
     def _merge(self, rows: Iterable[dict]) -> list[str]:
         self.catalog, new_ids = merge_catalog(self.catalog, rows)
         return new_ids
+
+    def _persist_after_transcript(self) -> None:
+        """Save catalog + queue immediately after a transcript write.
+
+        A canceled job must not lose the catalog row for a transcript that is
+        already on disk.
+        """
+        save_catalog(catalog_path(self.data_dir), self.catalog)
+        try:
+            write_whisper_queue(self.data_dir, self.catalog)
+        except OSError:
+            pass
 
     # ------------------------------------------------------------------ errors
     def _record_failure(self, message: str, video_id: str, channel: Channel, stats: dict, *, kind: str = "") -> str:
@@ -457,6 +480,7 @@ class Fetcher:
                 }
             ]
         )
+        self._persist_after_transcript()
         stats["transcripts_new"] += 1
         stats[source] += 1
         stats["tubealfred_transcripts"] += 1
@@ -653,6 +677,7 @@ class Fetcher:
                 }
             ]
         )
+        self._persist_after_transcript()
         stats["transcripts_new"] += 1
         stats[source] += 1
         stats["supadata_transcripts"] += 1
@@ -775,6 +800,7 @@ class Fetcher:
                     }
                 ]
             )
+            self._persist_after_transcript()
             stats["transcripts_new"] += 1
             stats[source] += 1
             stats["apify_transcripts"] += 1
@@ -1159,6 +1185,7 @@ class Fetcher:
                         }
                     ]
                 )
+                self._persist_after_transcript()
                 stats["transcripts_new"] += 1
                 stats[source] += 1
                 self.consecutive_failures = 0
@@ -1241,6 +1268,13 @@ class Fetcher:
         workdir = tempfile.mkdtemp(prefix="yt-audio-")
         used_webdl = False
         used_proxy = False
+        duration_seconds = row.get("duration")
+        max_seconds = None
+        try:
+            if duration_seconds is not None and float(duration_seconds) > WHISPER_LONG_VIDEO_SECONDS:
+                max_seconds = float(WHISPER_MAX_CLIP_SECONDS)
+        except (TypeError, ValueError):
+            max_seconds = None
         try:
             audio_path = None
             # Audio sources in order: savenow API (primary when --webdl-max-requests > 0),
@@ -1298,6 +1332,7 @@ class Fetcher:
                 compute_type=self.whisper_compute_type,
                 language_hint=channel.lang or None,
                 channel_lang=channel.lang or None,
+                max_seconds=max_seconds,
                 log=self.log,
             )
         except YtdlpError as exc:
@@ -1312,6 +1347,12 @@ class Fetcher:
         finally:
             shutil.rmtree(workdir, ignore_errors=True)
 
+        partial = bool(result.get("partial"))
+        transcribed_seconds = result.get("transcribed_seconds")
+        if transcribed_seconds is not None:
+            self.whisper_audio_seconds += float(transcribed_seconds)
+        if partial:
+            self.whisper_partial += 1
         if not result.get("text") or not result.get("segments"):
             return None
 
@@ -1333,6 +1374,8 @@ class Fetcher:
             fetched_at=fetched_at,
             text=result["text"],
             segments=result["segments"],
+            partial=partial,
+            transcribed_seconds=transcribed_seconds,
         )
         upsert_transcript(self.data_dir, transcript_row)
         self.transcript_index[video_id] = {"transcript_source": "whisper", "language": language}
@@ -1350,8 +1393,10 @@ class Fetcher:
                 }
             ]
         )
+        self._persist_after_transcript()
         self.whisper_remaining -= 1
         self.whisper_used += 1
+        self.whisper_chars_run += len(result["text"])
         stats["transcripts_new"] += 1
         stats["whisper"] += 1
         if used_webdl:
@@ -1364,6 +1409,7 @@ class Fetcher:
         source_tag = "whisper:proxy" if used_proxy else ("whisper:webdl" if used_webdl else "whisper")
         self.log(
             f"[ok] {channel.name} | {video_id} | {source_tag} | {language} | {len(result['text'])} chars"
+            + (f" | partial {int(transcribed_seconds)}s" if partial and transcribed_seconds is not None else f" | full {int(transcribed_seconds)}s" if transcribed_seconds is not None else "")
             + (
                 f" | webdl {self.webdl_budget.run_requests}/{self.webdl_budget.max_requests} this run, "
                 f"{self.webdl_budget.month_spent}/{self.webdl_budget.monthly_cap} this month"
@@ -1426,6 +1472,22 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
             r=t.get("rate_limited_errors", 0),
         )
     )
+    wb = summary.get("whisper_batch")
+    if isinstance(wb, dict):
+        lines.append(
+            "whisper batch: videos {v} | audio {a:.1f} min | wall {w:.1f} min | realtime {rt}x | "
+            "chars {ch} | partial {p} | remaining {rem} ({rem_eff:.1f} effective audio min, {rem_raw:.1f} raw min)".format(
+                v=wb.get("videos_done", 0),
+                a=float(wb.get("audio_minutes") or 0.0),
+                w=float(wb.get("wall_minutes") or 0.0),
+                rt=(f"{wb.get('realtime_factor'):.2f}" if wb.get("realtime_factor") is not None else "n/a"),
+                ch=wb.get("chars_written", 0),
+                p=wb.get("partial_transcripts", 0),
+                rem=wb.get("remaining", 0),
+                rem_eff=float(wb.get("remaining_effective_minutes") or 0.0),
+                rem_raw=float(wb.get("remaining_raw_minutes") or 0.0),
+            )
+        )
     ta = summary.get("tubealfred")
     if isinstance(ta, dict):
         if ta.get("enabled"):
@@ -2125,6 +2187,8 @@ def run_monitor(
     source: str = "auto",
     whisper: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
+    whisper_max_audio_minutes: float = WHISPER_MAX_AUDIO_MINUTES_DEFAULT,
+    resume: bool = False,
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
     tubealfred_api_key: str | None = None,
@@ -2507,6 +2571,8 @@ def run_backfill(
     source: str = "auto",
     whisper: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
+    whisper_max_audio_minutes: float = WHISPER_MAX_AUDIO_MINUTES_DEFAULT,
+    resume: bool = False,
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
     tubealfred_api_key: str | None = None,
@@ -2551,6 +2617,8 @@ def run_backfill(
         "source": source,
         "whisper": whisper,
         "whisper_max": whisper_max,
+        "whisper_max_audio_minutes": whisper_max_audio_minutes,
+        "resume": bool(resume),
         "tubealfred_max_credits": tubealfred_max_credits,
         "tubealfred_monthly_cap": tubealfred_monthly_cap,
         "apify_max_runs": apify_max_runs,
@@ -2680,6 +2748,79 @@ def run_backfill(
         done = {ch.id: ch.id not in listings for ch in channels}
         attempts = 0
         apify_batch_mode = fetcher.apify is not None and source == "apify"
+
+        if source == "whisper":
+            # Audio-time batch mode: process the remaining whisper queue shortest first
+            # until about whisper_max_audio_minutes of audio (clipped videos count 45 min).
+            batch_started = time.monotonic()
+            budget_seconds = max(0.0, float(whisper_max_audio_minutes)) * 60.0
+            processed_audio = 0.0
+            videos_done = 0
+            queue_rows = whisper_work_rows(fetcher.catalog)
+            write_whisper_queue(data_dir, fetcher.catalog)
+            log(
+                f"[whisper-batch] resume={bool(resume)} | queue {len(queue_rows)} | "
+                f"budget {float(whisper_max_audio_minutes):g} min audio | order shortest_first"
+            )
+            channels_by_id = {ch.id: ch for ch in channels}
+            for qrow in queue_rows:
+                if fetcher.stopped or fetcher.whisper_broken:
+                    break
+                vid = str(qrow.get("video_id") or "")
+                if not vid or vid in fetcher.transcript_index or qrow.get("transcript_status") == "ok":
+                    continue
+                ch = channels_by_id.get(str(qrow.get("channel_id") or ""))
+                if ch is None:
+                    continue
+                eff_s = float(whisper_effective_seconds(qrow) or 0)
+                if budget_seconds > 0 and processed_audio > 0 and processed_audio + eff_s > budget_seconds:
+                    log(
+                        f"[whisper-batch] budget reached after {processed_audio/60:.1f} min audio; "
+                        f"next {vid} needs {eff_s/60:.1f} min"
+                    )
+                    break
+                attempts += 1
+                stats[ch.id]["attempts"] += 1
+                before_used = fetcher.whisper_used
+                before_audio = fetcher.whisper_audio_seconds
+                outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
+                delta_audio = max(0.0, fetcher.whisper_audio_seconds - before_audio)
+                if outcome == "transcript" and fetcher.whisper_used > before_used:
+                    videos_done += 1
+                    processed_audio += delta_audio if delta_audio > 0 else eff_s
+                else:
+                    processed_audio += delta_audio
+                # Queue file is updated after every processed video, so a canceled run loses no progress.
+                write_whisper_queue(data_dir, fetcher.catalog)
+                if budget_seconds > 0 and processed_audio >= budget_seconds:
+                    break
+            wall_seconds = time.monotonic() - batch_started
+            remaining_rows = whisper_work_rows(fetcher.catalog)
+            remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in remaining_rows)
+            remaining_raw = sum(float(r.get("duration") or 0) for r in remaining_rows)
+            summary["whisper_batch"] = {
+                "resume": bool(resume),
+                "audio_minutes": round(processed_audio / 60.0, 2),
+                "max_audio_minutes": float(whisper_max_audio_minutes),
+                "videos_done": videos_done,
+                "chars_written": fetcher.whisper_chars_run,
+                "partial_transcripts": fetcher.whisper_partial,
+                "wall_seconds": round(wall_seconds, 1),
+                "wall_minutes": round(wall_seconds / 60.0, 2),
+                "realtime_factor": round(wall_seconds / processed_audio, 3) if processed_audio > 0 else None,
+                "remaining": len(remaining_rows),
+                "remaining_effective_minutes": round(remaining_eff / 60.0, 1),
+                "remaining_raw_minutes": round(remaining_raw / 60.0, 1),
+            }
+            summary["whisper_used"] = fetcher.whisper_used
+            summary["whisper_audio_seconds"] = round(fetcher.whisper_audio_seconds, 1)
+            log(
+                f"[whisper-batch] done: videos {videos_done} | audio {processed_audio/60:.1f} min | "
+                f"wall {wall_seconds/60:.1f} min | realtime {summary['whisper_batch']['realtime_factor']}x | "
+                f"chars {fetcher.whisper_chars_run} | remaining {len(remaining_rows)}"
+            )
+            # Skip the normal per-channel/direct/while loops; the summary block below still runs.
+            attempts = max_transcripts
 
         if fetcher.apify is not None and source == "auto":
             # Probe yt-dlp once on the first candidate yt-dlp would actually attempt; when the IP is

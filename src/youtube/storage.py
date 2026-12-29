@@ -22,6 +22,8 @@ TRANSCRIPT_FIELDS = (
     "fetched_at",
     "text",
     "segments",
+    "partial",
+    "transcribed_seconds",
 )
 
 
