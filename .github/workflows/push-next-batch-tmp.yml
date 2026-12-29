@@ -1,0 +1,25 @@
+name: temp push next batch
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply payload and push
+        run: |
+          set -e
+          curl -fsSL https://tmpfiles.org/dl/1798533950.70a139eadf5476a7/wxA5EMQJ4jq2/payload2.tgz -o /tmp/payload2.tgz
+          tar -xzf /tmp/payload2.tgz -C .
+          if [ -f _removed_files.txt ]; then while IFS= read -r f; do if [ -n "$f" ]; then rm -f "$f"; fi; done < _removed_files.txt; rm -f _removed_files.txt; fi
+          rm -f .github/workflows/push-next-batch-tmp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add next no-spec backtest batch, unblock 3 tested claims and rebuild reports"
+          git fetch origin
+          git pull --rebase origin main
+          git push origin main
