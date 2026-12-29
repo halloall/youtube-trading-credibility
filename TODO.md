@@ -15,6 +15,7 @@ Working rules for every agent
 - Speed matters: `uv`, ta-lib, numba, numpy, multicore where useful. Do not abuse free budgets.
 
 ## Phase 0: Repo and docs
+- [x] Priority-queue backtest pass: created 20 new specs (7 ready + 13 blocked) from the front creators within the unchanged 8-per-channel / 20-per-run caps; added small engine blocks (`ema_vs_past`, `rolling_vwap_discount`, `demarker`, `close_lowest`, `rsi_exit`, `macd_cross_exit`, `ma_cross_exit`, `prev_high_exit`) with tests; ran all 7 ready specs; rebuilt scorecards, forward bands and site. Bands unchanged: Quantified Strategies black 22.12 (7 tested claims, was 18.35/5), PyQuant News gray 41.87 (3 tested claims, was 0), others unchanged. Queue now 231 waiting, 49 black repeats held back. See docs/backtest-status.md.
 - [x] Public repo, README, AGENTS.md, MEMORY.md, PLAN.md, .gitignore
 - [x] docs/data.md, docs/data-quality.md, docs/youtube-extraction.md
 - [x] Makefile (all, refresh, validate, deep-validate, test)

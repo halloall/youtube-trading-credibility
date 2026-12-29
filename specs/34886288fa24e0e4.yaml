@@ -1,0 +1,22 @@
+claim_id: 34886288fa24e0e4
+channel: Quantified Strategies
+title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+source_type: blog
+published_at: '2026-11-23T10:17:17Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: data
+blocked_reason: Rule uses a VIX breakout as a SPY signal and exits at 11:30 on the entry day; the VIX breakout threshold is
+  not stated and VIX data is not stored.
+notes:
+- The setup is a simple way to compare early-session reversals following late buying or selling. Original long and short equity
+  curve 50. VIX breakout as a SPY signal The VIX measures expected volatility, and a breakout can flag a change in market
+  conditions. This strategy uses that move to time a trade in SPY.
+- 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+direction_source: quoted
+needed_data:
+- VIX daily series for the rule window
+- SPY intraday bars around 11:30 entry day

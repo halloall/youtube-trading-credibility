@@ -11,20 +11,20 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="29">Scorecard computed on <strong>2026-12-29</strong> · <strong>29</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="34">Scorecard computed on <strong>2026-12-29</strong> · <strong>34</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Quantified Strategies</h1>
 <p><span class="badge badge-black">black</span></p>
 <p class="band-wording">Black = not recommended.</p>
 <dl class="stats">
-<div><dt>Score</dt><dd>18.35</dd></div>
-<div><dt>Tested claims</dt><dd>5</dd></div>
-<div><dt>Total trades</dt><dd>1829</dd></div>
+<div><dt>Score</dt><dd>22.12</dd></div>
+<div><dt>Tested claims</dt><dd>7</dd></div>
+<div><dt>Total trades</dt><dd>2834</dd></div>
 <div><dt>Winning claims</dt><dd>3</dd></div>
 </dl>
-<p class="reason"><strong>Band reason:</strong> Black: score 18.35 is below the 40 black threshold across 5 tested claims and 1829 trades.</p>
-<p class="defaults-note">Default interpretations: 0 of 5 tested claims use defaults.</p>
+<p class="reason"><strong>Band reason:</strong> Black: score 22.12 is below the 40 black threshold across 7 tested claims and 2834 trades.</p>
+<p class="defaults-note">Default interpretations: 2 of 7 tested claims use defaults.</p>
 <section class="forward-returns" id="forward-track-record">
 <h2>Forward track record (separate evidence)</h2>
 <p class="muted">The backtest band and the forward band are separate evidence; a red forward band on a gray backtest channel is not a recommendation. Forward band: gray when there are fewer than 30 scored calls, red when the mean excess return is above 0 and the hit rate is at least 50%, black otherwise.</p>
@@ -82,6 +82,34 @@
 <td><a href="../strategies/943188fcdb64b070.html">Rule card</a></td>
 </tr>
 <tr>
+<td>4 QQQ trading strategies (Backtested with Settings)<br><span class="muted">1d4909dc59397bb2</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>QQQ</td>
+<td>1d</td>
+<td class="num">323</td>
+<td class="num">35.0%</td>
+<td class="num">0.85</td>
+<td class="num">-19.08%</td>
+<td class="num">26.98%</td>
+<td class="num">63.5%</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/1d4909dc59397bb2.html">Rule card</a></td>
+</tr>
+<tr>
+<td>57 Pullback Trading Strategies for Buying Weakness<br><span class="muted">c495056adf96b2e5</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>SPY</td>
+<td>1d</td>
+<td class="num">682</td>
+<td class="num">23.9%</td>
+<td class="num">0.91</td>
+<td class="num">-24.60%</td>
+<td class="num">35.75%</td>
+<td class="num">53.0%</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/c495056adf96b2e5.html">Rule card</a></td>
+</tr>
+<tr>
 <td>A 24-Hour Trading Strategy in USO (#CL - WTI)<br><span class="muted">f96f6f1403e3a74a</span><br><span class="muted">1 rule, said in 1 video</span></td>
 <td>SPY</td>
 <td>1d</td>
@@ -109,14 +137,33 @@
 <td>Counted; failed (total return is not above 0)</td>
 <td><a href="../strategies/1162491b1c5cf85a.html">Rule card</a></td>
 </tr>
+<tr>
+<td>Five Algorithmic Trading Strategies for the Stock Market<br><span class="muted">bc70096a4b6f2493</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>SPY</td>
+<td>1d</td>
+<td class="num">17</td>
+<td class="num">58.8%</td>
+<td class="num">0.77</td>
+<td class="num">-1.33%</td>
+<td class="num">2.14%</td>
+<td class="num">47.0%</td>
+<td>mixed</td>
+<td>Failed / excluded: fewer than 20 trades</td>
+<td><a href="../strategies/bc70096a4b6f2493.html">Rule card</a></td>
+</tr>
 </tbody></table></div>
 <h2>Blocked rules (not tested)</h2>
 <p class="muted">These rules are blocked, so they are not tested and not scored.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Rule source</th><th>Blocker</th><th>Why it is blocked</th><th>Needed data</th><th>Rule card</th></tr></thead><tbody>
+<tr><td>65 SPY Trading Strategies (Settings, Rules And Backtests)<br><span class="muted">34886288fa24e0e4</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>data</td><td>Rule uses a VIX breakout as a SPY signal and exits at 11:30 on the entry day; the VIX breakout threshold is not stated and VIX data is not stored.</td><td>VIX daily series for the rule window; SPY intraday bars around 11:30 entry day</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>A Crude Oil Trading Strategy: Weakness And Rebound<br><span class="muted">4285d4e62ac719ae</span></td><td>CL</td><td>1d</td><td>quoted</td><td>rule</td><td>Entry sentence describes market behavior but gives no executable buy or sell action.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>What Happens to Stocks When They Are Added to the Nasdaq-100?<br><span class="muted">4780868ba7dbd38f</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>50 Moving Average Trading Strategies for Entries and Exits<br><span class="muted">9ff1a89390a267ad</span></td><td>GOLD</td><td>1d</td><td>quoted</td><td>rule</td><td>Extracted sentence mixes two separate studies (buy an SMA cross downward and buy an SMA cross upward) with a fixed holding period but gives no SMA periods or holding-period length.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>5 Swing Trading Strategies for Beginners<br><span class="muted">a007832cdf55d720</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>rule</td><td>Entry needs a band defined earlier in the article (&#x27;that band you calculated&#x27;); the claim does not state the band formula or value.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>65 SPY Trading Strategies (Settings, Rules And Backtests)<br><span class="muted">b20b3bed1dd401f8</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>rule</td><td>Entry says &#x27;buys weakness&#x27; with no numeric RSI threshold or executable entry condition.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>A Crude Oil Trading Strategy: Weakness And Rebound<br><span class="muted">ccef35102b853e9f</span></td><td>USO</td><td>1d</td><td>quoted</td><td>rule</td><td>Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>50 Moving Average Trading Strategies for Entries and Exits<br><span class="muted">f7b257ac02d48bb2</span></td><td>BTC</td><td>1d</td><td>quoted</td><td>rule</td><td>Modified Turtle study excerpt gives no breakout lookback, no long-average period and no exit rule; the cited figures are not rules.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 </tbody></table></div>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

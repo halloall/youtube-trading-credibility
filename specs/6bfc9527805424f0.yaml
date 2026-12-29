@@ -1,0 +1,21 @@
+claim_id: 6bfc9527805424f0
+channel: Algomatic Trading Database
+title: 'Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins'
+source_url: https://algomatictrading.substack.com/p/escape-discretionary-trading-automate
+source_type: blog
+published_at: '2025-05-01T10:55:09Z'
+status: blocked
+rule_source: quoted
+asset: GOLD
+timeframe: 1d
+blocker: indicator
+blocked_reason: Rule needs the MACD histogram hook and a Hull Moving Average trend filter; the engine has no Hull MA or MACD
+  histogram-hook block.
+notes:
+- 'Here''s the key: We''re using the MACD indicator to find momentum upticks in gold. The strategy buys when: The MACD line
+  is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the
+  short-term trend. The MACD line above zero establishes the overall bullish bias. The histogram "hook" pinpoints short-term
+  positive momentum.'
+- 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+direction_source: quoted
+indicator: Hull Moving Average

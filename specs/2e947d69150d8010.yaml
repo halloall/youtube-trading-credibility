@@ -1,0 +1,55 @@
+claim_id: 2e947d69150d8010
+channel: PyQuant News
+title: 'PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners'
+source_url: https://www.pyquantnews.com/the-pyquant-newsletter/2-tools-professional-backtesting-step-by-stepzipline-beginners
+source_type: blog
+published_at: '2023-03-04T00:00:00Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 14
+  slow_period: 50
+  direction: bullish
+  basis: When the 14-day moving average crosses over the 50-day moving average, buy 100 shares.
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 14
+  slow_period: 50
+  direction: bearish
+  basis: When the 14-day moving average crosses under the 50-day moving average, sell.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: the claim gives no entry timing or stop, so entry is at the next open and the stop is the signal-bar
+  low.'
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2023-03-04.'

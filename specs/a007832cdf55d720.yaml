@@ -1,0 +1,20 @@
+claim_id: a007832cdf55d720
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: '2026-03-19T10:04:17Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: Entry needs a band defined earlier in the article ('that band you calculated'); the claim does not state the
+  band formula or value.
+notes:
+- 'You also need the IBS indicator: IBS is (Close - Low) / (High - Low). It tells you where the close is relative to the day’s
+  range. If SPY closes under that band you calculated and the IBS is lower than 0.3, you go long at the close. The exit is
+  simple. You sell when the close is higher than yesterday’s high. You are selling into strength. The green and red arrows
+  show you where you buy and sell:'
+- 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+direction_source: quoted

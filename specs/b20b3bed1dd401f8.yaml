@@ -1,0 +1,19 @@
+claim_id: b20b3bed1dd401f8
+channel: Quantified Strategies
+title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+source_type: blog
+published_at: '2026-11-23T10:17:17Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: Entry says 'buys weakness' with no numeric RSI threshold or executable entry condition.
+notes:
+- A sharply oversold RSI reading can flag a promising dip, but it doesn’t tell you when the rebound has run its course. This
+  setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit). The close-entry test averaged
+  0.8% per trade, dropping to 0.6% with entry at the next open. That difference shows how much of the rebound can occur before
+  the next opening bell.
+- 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+direction_source: quoted

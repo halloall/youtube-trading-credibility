@@ -821,7 +821,83 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return _macd_cross_mask(block, ctx, side)
     if kind == "prev_close_break":
         return _prev_close_break_mask(ctx, side)
+    if kind == "ema_vs_past":
+        values = ind.ema(c, int(block["period"]))
+        lookback = int(block.get("lookback", 1))
+        past = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            past[lookback:] = values[:-lookback]
+        finite = np.isfinite(values) & np.isfinite(past)
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above" if side == "long" else "below"
+        if relation == "above":
+            return finite & (values > past)
+        return finite & (values < past)
+    if kind == "rolling_vwap_discount":
+        period = int(block.get("period", 10))
+        pct = float(block.get("pct", 1.0)) / 100.0
+        typical = (ctx["high"] + ctx["low"] + c) / 3.0
+        pv = pd.Series(typical * ctx["volume"]).rolling(period, min_periods=period).sum().to_numpy(dtype=np.float64)
+        vol = pd.Series(ctx["volume"]).rolling(period, min_periods=period).sum().to_numpy(dtype=np.float64)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            vwap = np.where(vol > 0, pv / vol, np.nan)
+        finite = np.isfinite(vwap) & np.isfinite(c)
+        relation = str(block.get("relation", "below"))
+        if relation == "above":
+            return finite & (c >= vwap * (1.0 + pct))
+        return finite & (c <= vwap * (1.0 - pct))
+    if kind == "demarker":
+        period = int(block.get("period", 5))
+        prev_c = _prev(c)
+        dmax = np.maximum(ctx["high"] - prev_c, 0.0)
+        dmin = np.maximum(prev_c - ctx["low"], 0.0)
+        sum_max = pd.Series(dmax).rolling(period, min_periods=period).sum().to_numpy(dtype=np.float64)
+        sum_min = pd.Series(dmin).rolling(period, min_periods=period).sum().to_numpy(dtype=np.float64)
+        denom = sum_max + sum_min
+        with np.errstate(divide="ignore", invalid="ignore"):
+            dm = np.where(denom > 0, 100.0 * sum_max / denom, np.nan)
+        return _compare(dm, str(block["op"]), float(block["value"]))
+    if kind == "close_lowest":
+        lookback = int(block.get("lookback", 7))
+        rolling_min = pd.Series(c).rolling(lookback, min_periods=lookback).min().to_numpy(dtype=np.float64)
+        return np.isfinite(rolling_min) & np.isfinite(c) & (c <= rolling_min)
     raise ValueError(f"unknown entry block: {kind}")
+
+
+def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Exit condition masks that do not depend on the open position side."""
+    kind = block.get("block")
+    c = ctx["close"]
+    n = ctx["n"]
+    if kind == "rsi_exit":
+        return ind.rsi_threshold_signal(c, int(block["period"]), str(block["op"]), float(block["value"]))
+    if kind == "macd_cross_exit":
+        line, sig, _ = ind.macd(
+            c,
+            int(block.get("fast", 12)),
+            int(block.get("slow", 26)),
+            int(block.get("signal", 9)),
+        )
+        prev_line = _prev(line)
+        prev_sig = _prev(sig)
+        finite = np.isfinite(line) & np.isfinite(sig) & np.isfinite(prev_line) & np.isfinite(prev_sig)
+        if str(block.get("direction", "bearish")) == "bullish":
+            return finite & (line > sig) & (prev_line <= prev_sig)
+        return finite & (line < sig) & (prev_line >= prev_sig)
+    if kind == "ma_cross_exit":
+        return ind.ma_cross_signal(
+            c,
+            int(block["fast_period"]),
+            int(block["slow_period"]),
+            str(block.get("ma_type", "sma")),
+            str(block.get("direction", "bearish")),
+        )
+    if kind == "prev_high_exit":
+        prev_h = _prev(ctx["high"])
+        finite = np.isfinite(c) & np.isfinite(prev_h)
+        return finite & (c > prev_h)
+    return np.zeros(n, dtype=bool)
 
 
 def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
@@ -870,6 +946,9 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         for b in spec["exit"]
         if b.get("block") in ("calendar_exit", "futures_expiration_exit")
     ]
+    ctx["exit_event_masks"].extend(
+        (str(b.get("block")), _rule_exit_mask(b, ctx)) for b in spec["exit"] if b.get("block") in ("rsi_exit", "macd_cross_exit", "ma_cross_exit", "prev_high_exit")
+    )
     stop = spec["stop"]
     if stop["block"] == "signal_bar_extreme_atr":
         ctx["atr"] = ind.atr(
@@ -1750,6 +1829,9 @@ def run_analysis(
     window_start = df.index[start_idx]
     window_end = df.index[end_idx - 1] + ctx["bar_delta"]
     split_time = window_start + 0.7 * (window_end - window_start)
+    # Match the index time unit so searchsorted never fails on sub-unit offsets
+    # (daily files can use datetime64[s] while split_time is finer).
+    split_time = split_time.floor(getattr(df.index, "unit", "ns") or "ns")
     split_idx = int(df.index.searchsorted(split_time, side="left"))
     split_idx = max(start_idx + 1, min(end_idx - 1, split_idx))
     is_res = simulate_context(ctx, start_idx, split_idx)

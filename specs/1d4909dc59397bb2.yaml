@@ -1,0 +1,62 @@
+claim_id: 1d4909dc59397bb2
+channel: Quantified Strategies
+title: 4 QQQ trading strategies (Backtested with Settings)
+source_url: https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
+source_type: blog
+published_at: '2026-11-12T20:56:00Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_threshold
+  period: 3
+  op: <
+  value: 22.0
+  basis: 'At the daily close: RSI(3) is below 22.'
+- block: ema_vs_past
+  period: 100
+  lookback: 5
+  relation: above
+  basis: 'At the daily close: the 100-day EMA is higher than it was five trading sessions ago.'
+- block: rolling_vwap_discount
+  period: 10
+  pct: 1.0
+  relation: below
+  basis: 'At the daily close: QQQ closes at least 1% below its 10-day rolling VWAP.'
+exit:
+- block: rsi_exit
+  period: 3
+  op: '>'
+  value: 55.0
+  basis: Starting the session after entry, sell at the close when RSI(3) is above 55.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: the claim gives no stop-loss, so the signal-bar low is used as the stop. Entry timing (next session
+  open) and all three entry conditions and the RSI(3) exit are stated.'
+- 'Cluster repeat_count: 9; source videos: 1; latest claim date: 2026-11-12.'

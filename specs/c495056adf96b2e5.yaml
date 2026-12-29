@@ -1,0 +1,54 @@
+claim_id: c495056adf96b2e5
+channel: Quantified Strategies
+title: 57 Pullback Trading Strategies for Buying Weakness
+source_url: https://quantifiedstrategies.substack.com/p/pullback-trading-strategies
+source_type: blog
+published_at: '2025-11-04T10:03:00Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_hold_bars: 5
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: SPY must be above its 200-day moving average.
+- block: close_lowest
+  lookback: 7
+  basis: A close at the lowest closing price of the past seven sessions triggers a purchase.
+exit:
+- block: time_exit
+  bars: 5
+  basis: 'Default interpretation: the extracted claim gives no exit rule, so close after 5 bars.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: the entry is stated (SPY above 200-day SMA and close at the 7-session low), but the extracted claim
+  gives no exit, so the documented 5-bar hold and signal-bar low stop are used.'
+- 'Cluster repeat_count: 6; source videos: 1; latest claim date: 2025-11-04.'

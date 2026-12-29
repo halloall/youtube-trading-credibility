@@ -1,6 +1,62 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
-## Current status after the default-interpretation pass
+## Priority-queue pass (2026-12-29, after cross-video idea dedup)
+
+`data/backtest/summary.json`: **71 specs** = **41 done**, **4 no signal**, **26 blocked**, **0 not run**. Multiple-testing count: **41** (was 34). This pass added **20 new spec files** (7 ready + 13 blocked) from the front creators, within the unchanged caps (8 per channel, 20 total). No scoring threshold, cap, or forward rule changed.
+
+Bands after this pass (thresholds unchanged): **no channel changed band**. Quantified Strategies stays **black**, score 22.12 (was 18.35), tested claims 7 (was 5), trades 2,834. PyQuant News stays **gray**, now with 3 tested claims and score 41.87 (was 0 tested claims, no score; 41.87 is between the 40 black and 65 red thresholds). The Rumers stays gray with 2 tested claims; Algomatic Trading Database, The Algorithmic Advantage and HangukQuant Research stay gray with 0 tested claims. Forward bands were rebuilt and are unchanged.
+
+Front creators that moved: Quantified Strategies (5 to 7 tested claims, score 18.35 to 22.12, still black) and PyQuant News (0 to 3 tested claims, first real score 41.87, still gray). Algomatic Trading Database, The Algorithmic Advantage and The Rumers added no new tested claim this pass.
+
+### New ready specs run (all 7 use the documented default path and show the badge)
+
+| Spec id | Channel | Asset / timeframe | Trades | Return | Random pctl | Counted? |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| `1d4909dc59397bb2` | Quantified Strategies | QQQ / 1d | 323 | -19.08% | 63.5% | yes |
+| `c495056adf96b2e5` | Quantified Strategies | SPY / 1d | 682 | -24.60% | 53.0% | yes |
+| `bc70096a4b6f2493` | Quantified Strategies | SPY / 1d | 17 | -1.33% | 47.0% | no (<20 trades) |
+| `35f79339ad39c787` | PyQuant News | AAPL / 1d | 395 | -61.36% | 1.0% | yes |
+| `1f8dcaf0f4b7d1c0` | PyQuant News | AAPL / 1d | 1,527 | -100.00% | 1.0% | yes |
+| `318537e983c70a24` | PyQuant News | BTC-USD / 1d | 9 | -9.06% | 9.5% | no (<20 trades) |
+| `2e947d69150d8010` | PyQuant News | SPY / 1d | 89 | +29.64% | 33.0% | yes |
+
+Small engine blocks added with tests for real rules: entry `ema_vs_past`, `rolling_vwap_discount`, `demarker`, `close_lowest`; exit `rsi_exit`, `macd_cross_exit`, `ma_cross_exit`, `prev_high_exit`. Also fixed walk-forward split time rounding for daily files stored as `datetime64[s]`. No default value was added to change a stated rule; defaults cover only unstated stop, entry timing, missing exit (5-bar hold) or example MA/MACD settings and are listed in each spec's `defaults:` map.
+
+### New blocked specs (13, not tested)
+
+| Spec id | Channel | Blocker | Reason |
+| --- | --- | --- | --- |
+| `a007832cdf55d720` | Quantified Strategies | rule | Entry needs a band defined earlier in the article; the band formula/value is not in the claim. |
+| `b20b3bed1dd401f8` | Quantified Strategies | rule | Entry says "buys weakness" with no numeric RSI threshold or executable entry. |
+| `f7b257ac02d48bb2` | Quantified Strategies | rule | Modified Turtle excerpt gives no breakout lookback, long-average period or exit. |
+| `34886288fa24e0e4` | Quantified Strategies | data | VIX breakout threshold is not stated and VIX data is not stored; exit is 11:30 on entry day. |
+| `9ff1a89390a267ad` | Quantified Strategies | rule | Mixes two opposite SMA-cross studies with unstated SMA periods and holding-period length. |
+| `e7c0dd3354c26112` | PyQuant News | rule | Extracted text is code-template prose with no entry price, signal or exit. |
+| `99f40652e5f09068` | PyQuant News | rule | Long-term SMA period is not stated; extracted quote stops at short_period 50. |
+| `c0db376fafd2b387` | PyQuant News | rule | Trades long TLT and short SPY at the same time; engine supports one position per spec. |
+| `3122c5dca91047d0` | Algomatic Trading Database | indicator | Custom ProRealCode RSI Divergence indicator [3, 40, 70, 20]; no such block. |
+| `4db51ce26cac1524` | Algomatic Trading Database | rule | Bullet summary only; no numeric entry, exit, stop or timeframe. |
+| `6bfc9527805424f0` | Algomatic Trading Database | indicator | Needs MACD histogram hook and Hull Moving Average; engine has neither. |
+| `e6f037e942fc87b0` | Algomatic Trading Database | indicator | Custom ProRealCode RSI Divergence indicator [3, 40, 70, 20]; no such block. |
+| `f6f28751b9f7c62d` | Algomatic Trading Database | rule | Exit says high "X days ago"; X is a placeholder, not a number. |
+
+### Clusters still waiting per channel (after this pass)
+
+- Algomatic Trading Database: 4 waiting (plus 2 incomplete, 6 already covered by specs including blocked ones)
+- The Algorithmic Advantage: 2 waiting
+- PyQuant News: 7 waiting (plus 1 incomplete)
+- Quantified Strategies: 37 waiting (plus 16 black-band repeats held back, 2 incomplete)
+- The Rumers: 4 waiting
+- HangukQuant Research: 0 waiting
+- 罗尼交易指南: 5 waiting (plus 7 black-band repeats held back)
+- 投机实验室: 172 waiting (plus 26 black-band repeats held back)
+
+Total waiting: **231**; already tested clusters: **18**; black-band repeats held back: **49**; incomplete: **5**.
+
+---
+
+
+## Status after the default-interpretation pass (previous run)
 
 `data/backtest/summary.json`: **51 specs** = **34 done**, **4 no signal**, **13 blocked**, **0 not run**. Multiple-testing count: **34** (was 23).
 

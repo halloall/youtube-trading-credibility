@@ -48,6 +48,10 @@ ALLOWED_ENTRY_BLOCKS = (
     "volume_support_resistance",
     "macd_cross",
     "prev_close_break",
+    "ema_vs_past",
+    "rolling_vwap_discount",
+    "demarker",
+    "close_lowest",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -56,6 +60,10 @@ ALLOWED_EXIT_BLOCKS = (
     "time_exit",
     "calendar_exit",
     "futures_expiration_exit",
+    "rsi_exit",
+    "macd_cross_exit",
+    "ma_cross_exit",
+    "prev_high_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
@@ -265,7 +273,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
-        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action"):
+        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest"):
             if kind == "ma_cross":
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
                 fast = block.get("fast_period")
@@ -314,6 +322,20 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                 _require(block.get("pattern", "close_beyond_range") in ("engulfing", "close_beyond_range"), f"{prefix}.pattern must be engulfing or close_beyond_range")
                 if "prev_color" in block:
                     _require(block.get("prev_color") in ("green", "red"), f"{prefix}.prev_color must be green or red")
+            elif kind == "ema_vs_past":
+                _require(_is_int(block.get("period")) and block.get("period") >= 1, f"{prefix}.period must be a positive integer")
+                _require(_is_int(block.get("lookback")) and block.get("lookback") >= 1, f"{prefix}.lookback must be a positive integer")
+                _require(block.get("relation", "auto") in ("above", "below", "auto"), f"{prefix}.relation is invalid")
+            elif kind == "rolling_vwap_discount":
+                _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be >= 2")
+                _require(_is_number(block.get("pct")) and 0 <= float(block.get("pct")) < 100, f"{prefix}.pct must be in [0, 100)")
+                _require(block.get("relation", "below") in ("above", "below"), f"{prefix}.relation must be above or below")
+            elif kind == "demarker":
+                _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be >= 2")
+                _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+                _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"{prefix}.value must be between 0 and 100")
+            elif kind == "close_lowest":
+                _require(_is_int(block.get("lookback")) and block.get("lookback") >= 2, f"{prefix}.lookback must be >= 2")
         elif kind == "trendline":
             _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
             _require(_is_int(block.get("min_touches", 2)) and block.get("min_touches", 2) >= 2, f"{prefix}.min_touches must be >= 2")
@@ -395,6 +417,25 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(block.get("ma_type", "ema") in ("sma", "ema"), f"exit[{idx}].ma_type must be sma or ema")
             _require(_is_int(block.get("period", 9)) and block.get("period", 9) >= 1, f"exit[{idx}].period must be a positive integer")
             _require(block.get("relation", "auto") in ("above", "below", "auto"), f"exit[{idx}].relation is invalid")
+        if block.get("block") == "rsi_exit":
+            _require(_is_int(block.get("period")) and block.get("period") >= 2, f"exit[{idx}].period must be >= 2")
+            _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
+            _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"exit[{idx}].value must be between 0 and 100")
+        if block.get("block") == "macd_cross_exit":
+            fast = block.get("fast", 12)
+            slow = block.get("slow", 26)
+            signal = block.get("signal", 9)
+            _require(_is_int(fast) and fast >= 1, f"exit[{idx}].fast must be a positive integer")
+            _require(_is_int(slow) and slow > fast, f"exit[{idx}].slow must be an integer greater than fast")
+            _require(_is_int(signal) and signal >= 1, f"exit[{idx}].signal must be a positive integer")
+            _require(block.get("direction", "bearish") in ("bullish", "bearish"), f"exit[{idx}].direction must be bullish or bearish")
+        if block.get("block") == "ma_cross_exit":
+            _require(block.get("ma_type", "sma") in ("sma", "ema"), f"exit[{idx}].ma_type must be sma or ema")
+            fast = block.get("fast_period")
+            slow = block.get("slow_period")
+            _require(_is_int(fast) and fast >= 1, f"exit[{idx}].fast_period must be a positive integer")
+            _require(_is_int(slow) and slow > fast, f"exit[{idx}].slow_period must be greater than fast_period")
+            _require(block.get("direction", "bearish") in ("bullish", "bearish"), f"exit[{idx}].direction must be bullish or bearish")
         if block.get("block") == "qullamaggie_manage":
             partial_after_bars = block.get("partial_after_bars", 5)
             partial_fraction = block.get("partial_fraction", 0.5)

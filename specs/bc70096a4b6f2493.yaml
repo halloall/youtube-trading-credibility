@@ -1,0 +1,50 @@
+claim_id: bc70096a4b6f2493
+channel: Quantified Strategies
+title: Five Algorithmic Trading Strategies for the Stock Market
+source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
+source_type: blog
+published_at: '2026-02-19T12:54:27Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: demarker
+  period: 5
+  op: <
+  value: 10.0
+  basis: Using a 5-day lookback, enter when the DeMarker indicator drops below 10.
+exit:
+- block: prev_high_exit
+  basis: Exit when the close rises above yesterday's high.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Default interpretation: the claim gives no entry timing or stop, so entry is at the next open and the stop is the signal-bar
+  low. DeMarker uses the standard 0-100 formula over 5 bars.'
+- 'Cluster repeat_count: 4; source videos: 1; latest claim date: 2026-02-19.'

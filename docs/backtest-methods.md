@@ -168,6 +168,15 @@ target), `pullback_depth` (breakout then fixed percent pullback),
 No look-ahead is used: percentile windows and ranges use only prior bars and
 swing pivots are confirmed only after their right-side bars exist.
 
+Priority-queue pass additions (2026-12-29): entry blocks `ema_vs_past`
+(EMA now vs N bars ago), `rolling_vwap_discount` (close at least X% below or
+above a rolling VWAP), `demarker` (standard 0-100 DeMarker with period and
+threshold) and `close_lowest` (close at the lowest close of the last N bars);
+exit blocks `rsi_exit` (RSI crosses a threshold), `macd_cross_exit` (MACD line
+crosses its signal line), `ma_cross_exit` (fast MA crosses a slow MA) and
+`prev_high_exit` (close above yesterday's high). These blocks use only stated
+numbers in the spec; defaults still live in the documented default path.
+
 A missing asset/timeframe spec uses the channel's usual asset and the spec
 timeframe when the channel posts name one (The Rumers: QQQ 15m and 1h, resampled
 from stored QQQ 5m); otherwise it defaults to SPY daily and says so in the spec

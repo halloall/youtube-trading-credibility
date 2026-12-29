@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-29T15:44:35+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2026-12-29T16:06:53+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds, the 8-per-channel cap, or how a result is scored.
 
@@ -14,9 +14,9 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 - Clusters total: 303
 - Clusters eligible (complete rule): 298
-- Clusters waiting for a spec: 251
-- Clusters already covered by an existing spec (same cluster): 6
-- **Specs skipped because the creator has a black band and the idea repeats:** 41
+- Clusters waiting for a spec: 231
+- Clusters already covered by an existing spec (same cluster): 18
+- **Specs skipped because the creator has a black band and the idea repeats:** 49
 - Incomplete clusters (not eligible): 5
 
 ## Creators that move to the front
@@ -27,17 +27,21 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 - Quantified Strategies
 - The Rumers
 
-Skipped now because the creator has a black band and the idea repeats: **41**.
+Skipped now because the creator has a black band and the idea repeats: **49**.
 
 ## Queue per creator
 
 | Creator | Backtest band | Tested claims | Forward red? | Tier | Clusters | Eligible | Waiting | Held back (black repeat) | Already tested cluster | Incomplete |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Algomatic Trading Database | gray | 0 | yes | 0 | 12 | 10 | 9 | 0 | 1 | 2 |
+| Algomatic Trading Database | gray | 0 | yes | 0 | 12 | 10 | 4 | 0 | 6 | 2 |
 | The Algorithmic Advantage | gray | 0 | yes | 0 | 2 | 2 | 2 | 0 | 0 | 0 |
-| PyQuant News | gray | 0 | yes | 0 | 15 | 14 | 14 | 0 | 0 | 1 |
-| Quantified Strategies | black | 5 | yes | 0 | 55 | 53 | 45 | 8 | 0 | 2 |
+| PyQuant News | gray | 3 | yes | 0 | 15 | 14 | 7 | 0 | 7 | 1 |
+| Quantified Strategies | black | 7 | yes | 0 | 55 | 53 | 37 | 16 | 0 | 2 |
 | The Rumers | gray | 2 | yes | 0 | 9 | 9 | 4 | 0 | 5 | 0 |
 | HangukQuant Research | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
 | 罗尼交易指南 | black | 3 | no | 2 | 12 | 12 | 5 | 7 | 0 | 0 |
 | 投机实验室 | black | 19 | no | 2 | 198 | 198 | 172 | 26 | 0 | 0 |
+
+## Open question
+
+The cross-video idea match still uses the exact normalized rule text. Paraphrases of the same rule from one creator therefore count as separate ideas and separate clusters. We keep this exact match for now; loosening it is an open question for a later change, not part of this pass.

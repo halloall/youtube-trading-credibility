@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T14:29:18+00:00",
+  "generated_at": "2026-12-29T16:06:52+00:00",
   "computed_on": "2026-12-29",
   "source": "data/backtest/summary.json",
   "rules_doc": "docs/scoring.md",
   "min_claims": 3,
   "min_trades": 100,
   "min_claim_trades": 20,
-  "multiple_testing_attempts": 34,
+  "multiple_testing_attempts": 41,
   "weights": {
     "profit_factor": 0.25,
     "total_return": 0.2,
@@ -23,6 +23,129 @@
   },
   "channel_count": 8,
   "channels": [
+    {
+      "name": "PyQuant News",
+      "channel_id": "web-pyquantnews",
+      "tested_claims": 3,
+      "total_trades": 2011,
+      "score": 41.87,
+      "band": "gray",
+      "reason": "Gray: score 41.87 is between the 40 black threshold and the 65 red threshold, so there is no clear signal.",
+      "winning_claims": 1,
+      "defaults_used": 3,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-29",
+      "blocked_claims": [
+        "99f40652e5f09068",
+        "c0db376fafd2b387",
+        "e7c0dd3354c26112"
+      ],
+      "no_signal_claims": [],
+      "claims": [
+        {
+          "claim_id": "2e947d69150d8010",
+          "title": "PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners",
+          "asset": "SPY",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "entry_timing": "next_open",
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 89,
+          "profit_factor": 1.437143684279005,
+          "total_return": 0.2963971996067176,
+          "max_drawdown": 0.20262965293725976,
+          "random_control_percentile": 0.33,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": 0.13957732626903296,
+          "score": 52.41,
+          "winning": true,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        },
+        {
+          "claim_id": "35f79339ad39c787",
+          "title": "PyQuant News: Creating and Backtesting Trading Strategies with Backtrader",
+          "asset": "AAPL",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "macd_fast": 12,
+            "macd_slow": 26,
+            "macd_signal": 9,
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 395,
+          "profit_factor": 0.5211055352806494,
+          "total_return": -0.6136229012961205,
+          "max_drawdown": 0.8677142735375106,
+          "random_control_percentile": 1.0,
+          "adjusted_percentile": 1.0,
+          "out_of_sample_return": 1.166388368347183,
+          "score": 46.51,
+          "winning": false,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        },
+        {
+          "claim_id": "1f8dcaf0f4b7d1c0",
+          "title": "PyQuant News: Guide to Quantitative Trading Strategies and Backtesting",
+          "asset": "AAPL",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "entry_timing": "next_open",
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 1527,
+          "profit_factor": 0.0038497095048241866,
+          "total_return": -0.9999965423866893,
+          "max_drawdown": 0.9999979621432038,
+          "random_control_percentile": 1.0,
+          "adjusted_percentile": 1.0,
+          "out_of_sample_return": 0.5505645516018853,
+          "score": 40.05,
+          "winning": false,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        },
+        {
+          "claim_id": "318537e983c70a24",
+          "title": "PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data",
+          "asset": "BTC-USD",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "ma_periods": [
+              50,
+              200
+            ],
+            "entry_timing": "next_open",
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 9,
+          "profit_factor": 0.0,
+          "total_return": -0.09060146074843545,
+          "max_drawdown": 0.09060146074843542,
+          "random_control_percentile": 0.095,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": -0.03133282537850701,
+          "score": 27.5,
+          "winning": false,
+          "counted": false,
+          "duplicate_of": null,
+          "excluded_reason": "fewer_than_20_trades"
+        }
+      ]
+    },
     {
       "name": "The Rumers",
       "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -97,19 +220,24 @@
     {
       "name": "Quantified Strategies",
       "channel_id": "web-quantifiedstrategies",
-      "tested_claims": 5,
-      "total_trades": 1829,
-      "score": 18.35,
+      "tested_claims": 7,
+      "total_trades": 2834,
+      "score": 22.12,
       "band": "black",
-      "reason": "Black: score 18.35 is below the 40 black threshold across 5 tested claims and 1829 trades.",
+      "reason": "Black: score 22.12 is below the 40 black threshold across 7 tested claims and 2834 trades.",
       "winning_claims": 3,
-      "defaults_used": 0,
+      "defaults_used": 2,
       "duplicate_penalty": 0.0,
       "computed_on": "2026-12-29",
       "blocked_claims": [
+        "34886288fa24e0e4",
         "4285d4e62ac719ae",
         "4780868ba7dbd38f",
-        "ccef35102b853e9f"
+        "9ff1a89390a267ad",
+        "a007832cdf55d720",
+        "b20b3bed1dd401f8",
+        "ccef35102b853e9f",
+        "f7b257ac02d48bb2"
       ],
       "no_signal_claims": [],
       "claims": [
@@ -177,6 +305,53 @@
           "excluded_reason": null
         },
         {
+          "claim_id": "1d4909dc59397bb2",
+          "title": "4 QQQ trading strategies (Backtested with Settings)",
+          "asset": "QQQ",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 323,
+          "profit_factor": 0.8534885027659501,
+          "total_return": -0.19076228648274018,
+          "max_drawdown": 0.26976559735827976,
+          "random_control_percentile": 0.635,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": 0.02467047330641381,
+          "score": 31.63,
+          "winning": false,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        },
+        {
+          "claim_id": "c495056adf96b2e5",
+          "title": "57 Pullback Trading Strategies for Buying Weakness",
+          "asset": "SPY",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "default_hold_bars": 5,
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 682,
+          "profit_factor": 0.911168133565418,
+          "total_return": -0.24597161483139096,
+          "max_drawdown": 0.357540923942425,
+          "random_control_percentile": 0.53,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": -0.0363889686132961,
+          "score": 27.7,
+          "winning": false,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        },
+        {
           "claim_id": "f96f6f1403e3a74a",
           "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
           "asset": "SPY",
@@ -217,6 +392,30 @@
           "counted": true,
           "duplicate_of": null,
           "excluded_reason": null
+        },
+        {
+          "claim_id": "bc70096a4b6f2493",
+          "title": "Five Algorithmic Trading Strategies for the Stock Market",
+          "asset": "SPY",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "default",
+          "defaults": {
+            "entry_timing": "next_open",
+            "default_stop": "signal_bar_extreme"
+          },
+          "trades": 17,
+          "profit_factor": 0.7677814950077969,
+          "total_return": -0.013324870803838484,
+          "max_drawdown": 0.021406167033129697,
+          "random_control_percentile": 0.47,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": -0.005199194453489375,
+          "score": 41.11,
+          "winning": false,
+          "counted": false,
+          "duplicate_of": null,
+          "excluded_reason": "fewer_than_20_trades"
         }
       ]
     },
@@ -895,7 +1094,13 @@
       "defaults_used": 0,
       "duplicate_penalty": 0.0,
       "computed_on": "2026-12-29",
-      "blocked_claims": [],
+      "blocked_claims": [
+        "3122c5dca91047d0",
+        "4db51ce26cac1524",
+        "6bfc9527805424f0",
+        "e6f037e942fc87b0",
+        "f6f28751b9f7c62d"
+      ],
       "no_signal_claims": [],
       "claims": [
         {
@@ -924,22 +1129,6 @@
     {
       "name": "HangukQuant Research",
       "channel_id": "web-hangukquant",
-      "tested_claims": 0,
-      "total_trades": 0,
-      "score": null,
-      "band": "gray",
-      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
-      "winning_claims": 0,
-      "defaults_used": 0,
-      "duplicate_penalty": 0.0,
-      "computed_on": "2026-12-29",
-      "blocked_claims": [],
-      "no_signal_claims": [],
-      "claims": []
-    },
-    {
-      "name": "PyQuant News",
-      "channel_id": "web-pyquantnews",
       "tested_claims": 0,
       "total_trades": 0,
       "score": null,

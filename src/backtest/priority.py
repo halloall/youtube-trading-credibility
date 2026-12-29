@@ -371,5 +371,12 @@ def render_queue_markdown(doc: dict[str, Any]) -> str:
                 inc=row.get("incomplete_clusters") or 0,
             )
         )
-    lines.append("")
+    lines.extend(
+        [
+            "",
+            "## Open question",
+            "",
+            "The cross-video idea match still uses the exact normalized rule text. Paraphrases of the same rule from one creator therefore count as separate ideas and separate clusters. We keep this exact match for now; loosening it is an open question for a later change, not part of this pass.",
+        ]
+    )
     return "\n".join(lines).rstrip() + "\n"
