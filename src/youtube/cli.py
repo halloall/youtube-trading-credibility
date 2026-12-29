@@ -107,7 +107,7 @@ def _add_transcript_source_args(parser: argparse.ArgumentParser) -> None:
         type=int,
         default=0,
         help=(
-            "Max loader.to/p.savenow.to audio requests this run for the whisper fallback "
+            "Max loader.to/p.savenow.to audio requests this run for the whisper first audio route "
             "(default 0 = webdl off; free key has 25 requests on the account)"
         ),
     )

@@ -851,9 +851,9 @@ class Fetcher:
                 )
                 return "old"
             if reason == "no_captions" and self.supadata is not None:
-                # TranscriptsDisabled: AI generation (Supadata) first, then yt-dlp via free
-                # proxy, then savenow API audio + whisper when Supadata is capped / out of
-                # budget / stopped.  When none can run right now the row stays pending: the
+                # TranscriptsDisabled: AI generation (Supadata) first, then savenow API audio
+                # + whisper (savenow first, free proxy pool fallback) when Supadata is capped /
+                # out of budget / stopped.  When none can run right now the row stays pending: the
                 # Apify result is cached (free), so a later run retries without a new Apify run.
                 # route says which pass picks the row up next: 'supadata' while this month's
                 # credits cover the estimate, else 'whisper'.  Rows already routed to whisper are
@@ -1263,7 +1263,7 @@ class Fetcher:
             self.webdl_budget.stop_reason = reason
 
     def _webdl_whisper_attempt(self, video_id: str, channel: Channel, row: dict, stats: dict) -> str | None:
-        """Try the webdl audio + whisper fallback; None when webdl is off, stopped or not ready."""
+        """Try the savenow-first audio + whisper path; None when webdl is off, stopped or not ready."""
         if self.webdl is None or self.webdl_budget is None or self.webdl_stopped:
             return None
         if not (self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken):
@@ -1287,17 +1287,9 @@ class Fetcher:
             max_seconds = None
         try:
             audio_path = None
-            # Audio sources in order: the saved free proxy pool first (no key, no cost),
-            # then the savenow API as the existing paid-key fallback when the pool fails.
-            if self.proxy_pool is not None and not self.proxy_pool.exhausted:
-                audio_path = self.proxy_pool.download_audio(
-                    video_id,
-                    workdir,
-                    expected_duration=row.get("duration"),
-                )
-                if audio_path is not None:
-                    used_proxy = True
-            if audio_path is None and self.webdl is not None:
+            # Audio sources in order: the savenow API first when enabled, then the free proxy
+            # pool as the fallback when savenow fails or is off.
+            if self.webdl is not None:
                 budget = self.webdl_budget
                 if budget is None:  # pragma: no cover - guarded by Fetcher.__init__
                     shutil.rmtree(workdir, ignore_errors=True)
@@ -1331,6 +1323,14 @@ class Fetcher:
                         title = str((getattr(self.webdl, "last_result", None) or {}).get("title") or row.get("title") or "")
                         budget.record_call(video_id, "mp3", title, True)
                         used_webdl = True
+            if audio_path is None and self.proxy_pool is not None and not self.proxy_pool.exhausted:
+                audio_path = self.proxy_pool.download_audio(
+                    video_id,
+                    workdir,
+                    expected_duration=row.get("duration"),
+                )
+                if audio_path is not None:
+                    used_proxy = True
             if audio_path is None and self.proxy_pool is None and self.webdl is None:
                 audio_path = self.client.download_audio(video_id, workdir)
             if audio_path is None:

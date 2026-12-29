@@ -709,7 +709,7 @@ def _run_ytdlp_proxy(
 
 
 class ProxyPool:
-    """Use the saved free proxy pool first for yt-dlp audio; refresh it when stale."""
+    """Use the saved free proxy pool as the yt-dlp audio fallback; refresh it when stale."""
 
     def __init__(
         self,
