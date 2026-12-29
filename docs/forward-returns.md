@@ -9,16 +9,32 @@ right at fixed horizons after the source was published.
 
 - A call is a claim with `direction` equal to `long` or `short`, at least one
   stored daily asset, and a source date.
-- The source date comes from the claim `published_at`, then the YouTube catalog
-  video `published_at` for video claims, then the blog index `published_at` for
-  blog or Telegram claims. The call date is the UTC date of that source date.
+- The call date comes from the first available date source, and every call
+  records it in `date_source`:
+  - `claim`: the date stated in the claim itself (`published_at`).
+  - `video`: the upload date of the claim's source video id from the channel
+    catalog (`data/youtube/catalog.jsonl` or `catalog.json`; the
+    `published_at`/`upload_date` field).
+  - `post`: the post date of the claim's blog or Telegram post id from the blog
+    index or post files.
+  - `none`: no date source exists. The claim stays excluded and is not scored.
+- The call date is the UTC date of that source date. The source video id or post
+  id is already stored on the claim (`source_id`, or `video_id`/`post_id`).
+- The catalog had some video rows with no `published_at`. Their upload dates
+  were filled from the video's public YouTube watch page and recorded in
+  `data/forward/video_dates.json`. No date is guessed from titles or
+  descriptions.
+- A call on an old video is scored from the video's date, so a 2023 claim is
+  measured in 2023, not today.
 - Assets are mapped to stored daily tickers. `BTC` maps to `BTC-USD`. Only
   tickers with `data/daily/ticker=<ticker>/part.parquet` are used.
 - A claim with more than one stored asset becomes one call per asset, with
   `call_id = <claim_id>:<ticker>`.
-- Directional claims with a stored asset but no source date are not scored. The
-  counts by channel are recorded in `data/forward/summary.json` and
-  `summary.md`; missing dates are not guessed from titles or descriptions.
+- Directional claims with a stored asset but no date source (`none`) are not
+  scored. The counts by channel and the `date_source_split` are recorded in
+  `data/forward/summary.json` and `summary.md`. The `none` count in
+  `date_source_split` is the number of excluded claims with a stored asset but
+  no date source; `claim`/`video`/`post` count calls.
 
 ## Entry, exit and horizons
 
@@ -72,10 +88,11 @@ right at fixed horizons after the source was published.
 
 ## Outputs
 
-- `data/forward/calls.json`: every eligible call with call date, entry date and
-  price, each horizon's numbers and status.
-- `data/forward/summary.json`: input counts, exclusions, benchmarks, and per
-  channel / per horizon aggregates.
+- `data/forward/calls.json`: every eligible call with call date, `date_source`
+  (`claim`, `video` or `post`), entry date and price, each horizon's numbers
+  and status.
+- `data/forward/summary.json`: input counts, `date_source_split`, exclusions,
+  benchmarks, and per channel / per horizon aggregates.
 - `data/forward/summary.md`: readable version of the summary.
 
 Run with:

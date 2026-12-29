@@ -512,6 +512,7 @@ def test_home_shows_forward_return_table_with_sample_sizes(tmp_path: Path):
     forward = {
         "price_data_through": "2026-12-28",
         "minimum_calls_for_confidence": 30,
+        "date_source_split": {"claim": 0, "video": 2, "post": 0, "none": 0},
         "horizons": [
             {"key": "1w", "label": "1 week", "trading_days": 5},
             {"key": "1m", "label": "1 month", "trading_days": 21},
@@ -556,3 +557,5 @@ def test_home_shows_forward_return_table_with_sample_sizes(tmp_path: Path):
     assert "+1.23% (n=2)" in home
     assert "Too small to trust: n=2 &lt; 30." in home
     assert "Open calls: 2." in home
+    assert "Date source split: claim=0, video=2, post=0, none=0" in home
+    assert "measured in 2023, not today" in home

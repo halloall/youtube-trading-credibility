@@ -446,7 +446,16 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
         exclusion_note = (
             f" Input: {esc(input_counts.get('eligible_calls', 0))} eligible calls from "
             f"{esc(input_counts.get('eligible_claims', 0))} claims; "
-            f"{esc(missing_date)} directional claims with a stored asset but no source date are not scored."
+            f"{esc(missing_date)} directional claims with a stored asset but no date source stay excluded (`none`)."
+        )
+    split = forward.get("date_source_split") or {}
+    split_note = ""
+    if split:
+        split_note = (
+            " Date source split: "
+            f"claim={esc(split.get('claim', 0))}, video={esc(split.get('video', 0))}, "
+            f"post={esc(split.get('post', 0))}, none={esc(split.get('none', 0))} "
+            "(claim/video/post are calls; none is excluded claims)."
         )
     parts = [
         '<section class="forward-returns" id="forward-returns">',
@@ -456,7 +465,13 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
         f"<strong>{esc(price_through)}</strong>. <strong>No fees or slippage are applied.</strong> "
         "Each number shows its sample size (n). A horizon with fewer than "
         f"<strong>{threshold}</strong> scored calls is too small to trust and is marked."
-        f"{exclusion_note}</p>",
+        f"{exclusion_note}{split_note}</p>",
+        "<p>Call date source: <strong>claim</strong> = date stated in the claim, "
+        "<strong>video</strong> = upload date of the source video in the channel catalog, "
+        "<strong>post</strong> = date of the blog or Telegram post. "
+        "<strong>A call on an old video is scored from the video's date, so a 2023 claim is "
+        "measured in 2023, not today.</strong> Claims with no date source stay excluded "
+        "(<code>none</code>).</p>",
     ]
     for channel in channels:
         ch_horizons = channel.get("horizons") or {}

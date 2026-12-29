@@ -75,34 +75,35 @@
 </section>
 <section class="forward-returns" id="forward-returns">
 <h2>Forward returns after calls</h2>
-<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through <strong>2026-12-28</strong>. <strong>No fees or slippage are applied.</strong> Each number shows its sample size (n). A horizon with fewer than <strong>30</strong> scored calls is too small to trust and is marked. Input: 59 eligible calls from 48 claims; 222 directional claims with a stored asset but no source date are not scored.</p>
+<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through <strong>2026-12-28</strong>. <strong>No fees or slippage are applied.</strong> Each number shows its sample size (n). A horizon with fewer than <strong>30</strong> scored calls is too small to trust and is marked. Input: 306 eligible calls from 270 claims; 0 directional claims with a stored asset but no date source stay excluded (`none`). Date source split: claim=59, video=247, post=0, none=0 (claim/video/post are calls; none is excluded claims).</p>
+<p>Call date source: <strong>claim</strong> = date stated in the claim, <strong>video</strong> = upload date of the source video in the channel catalog, <strong>post</strong> = date of the blog or Telegram post. <strong>A call on an old video is scored from the video's date, so a 2023 claim is measured in 2023, not today.</strong> Claims with no date source stay excluded (<code>none</code>).</p>
 <article class="forward-channel">
-<h3>The Inner Circle Trader</h3><p class="muted">Total calls: 5</p>
+<h3>The Inner Circle Trader</h3><p class="muted">Total calls: 32</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=5</td>
-<td>100.0% (n=5)</td>
-<td>-0.01% (n=5)</td>
-<td>0.00% (n=5)</td>
-<td><span class="small-sample">Too small to trust: n=5 &lt; 30.</span> Too small to mean anything: only 5 scored calls at this horizon (minimum 30).</td>
+<td>n=32</td>
+<td>71.9% (n=32)</td>
+<td>-0.91% (n=32)</td>
+<td>-0.47% (n=32)</td>
+<td>Approximate t-like statistic = -1.96 from 32 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=2</td>
-<td>0.0% (n=2)</td>
-<td>-2.86% (n=2)</td>
-<td>-2.86% (n=2)</td>
-<td><span class="small-sample">Too small to trust: n=2 &lt; 30.</span> Too small to mean anything: only 2 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+<td>n=29</td>
+<td>51.7% (n=29)</td>
+<td>+0.50% (n=29)</td>
+<td>0.00% (n=29)</td>
+<td><span class="small-sample">Too small to trust: n=29 &lt; 30.</span> Too small to mean anything: only 29 scored calls at this horizon (minimum 30). Open calls: 3.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=0</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 5.</td>
+<td>n=27</td>
+<td>25.9% (n=27)</td>
+<td>+0.99% (n=27)</td>
+<td>0.00% (n=27)</td>
+<td><span class="small-sample">Too small to trust: n=27 &lt; 30.</span> Too small to mean anything: only 27 scored calls at this horizon (minimum 30). Open calls: 5.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -110,81 +111,81 @@
 <td>— (n=0)</td>
 <td>— (n=0)</td>
 <td>— (n=0)</td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 5.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 32.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3>The Rumers</h3><p class="muted">Total calls: 5</p>
+<h3>The Rumers</h3><p class="muted">Total calls: 80</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=5</td>
-<td>0.0% (n=5)</td>
-<td>+0.61% (n=5)</td>
-<td>+0.28% (n=5)</td>
-<td><span class="small-sample">Too small to trust: n=5 &lt; 30.</span> Too small to mean anything: only 5 scored calls at this horizon (minimum 30).</td>
+<td>n=80</td>
+<td>43.8% (n=80)</td>
+<td>-0.27% (n=80)</td>
+<td>0.00% (n=80)</td>
+<td>Approximate t-like statistic = -0.78 from 80 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=5</td>
-<td>0.0% (n=5)</td>
-<td>-8.23% (n=5)</td>
-<td>-15.23% (n=5)</td>
-<td><span class="small-sample">Too small to trust: n=5 &lt; 30.</span> Too small to mean anything: only 5 scored calls at this horizon (minimum 30).</td>
+<td>n=80</td>
+<td>46.2% (n=80)</td>
+<td>+3.68% (n=80)</td>
+<td>0.00% (n=80)</td>
+<td>Approximate t-like statistic = 2.18 from 80 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=0</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 5.</td>
+<td>n=75</td>
+<td>58.7% (n=75)</td>
+<td>+5.94% (n=75)</td>
+<td>+2.19% (n=75)</td>
+<td>Approximate t-like statistic = 3.15 from 75 scored calls; this is a rough signal, not proof. Open calls: 5.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
-<td>n=0</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 5.</td>
+<td>n=41</td>
+<td>41.5% (n=41)</td>
+<td>+53.54% (n=41)</td>
+<td>+6.11% (n=41)</td>
+<td>Approximate t-like statistic = 3.23 from 41 scored calls; this is a rough signal, not proof. Open calls: 39.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3>投机实验室</h3><p class="muted">Total calls: 36</p>
+<h3>投机实验室</h3><p class="muted">Total calls: 181</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=36</td>
-<td>63.9% (n=36)</td>
-<td>-0.77% (n=36)</td>
-<td>0.00% (n=36)</td>
-<td>Approximate t-like statistic = -2.83 from 36 scored calls; this is a rough signal, not proof.</td>
+<td>n=181</td>
+<td>53.0% (n=181)</td>
+<td>-0.34% (n=181)</td>
+<td>0.00% (n=181)</td>
+<td>Approximate t-like statistic = -2.68 from 181 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=1</td>
-<td>0.0% (n=1)</td>
-<td>0.00% (n=1)</td>
-<td>0.00% (n=1)</td>
-<td><span class="small-sample">Too small to trust: n=1 &lt; 30.</span> Too small to mean anything: only 1 scored call at this horizon (minimum 30). Open calls: 35.</td>
+<td>n=146</td>
+<td>46.6% (n=146)</td>
+<td>-0.96% (n=146)</td>
+<td>0.00% (n=146)</td>
+<td>Approximate t-like statistic = -2.39 from 146 scored calls; this is a rough signal, not proof. Open calls: 35.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=0</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 36.</td>
+<td>n=64</td>
+<td>46.9% (n=64)</td>
+<td>+1.72% (n=64)</td>
+<td>0.00% (n=64)</td>
+<td>Approximate t-like statistic = 2.82 from 64 scored calls; this is a rough signal, not proof. Open calls: 117.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
-<td>n=0</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td>— (n=0)</td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 36.</td>
+<td>n=3</td>
+<td>0.0% (n=3)</td>
+<td>0.00% (n=3)</td>
+<td>0.00% (n=3)</td>
+<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30). Open calls: 178.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">

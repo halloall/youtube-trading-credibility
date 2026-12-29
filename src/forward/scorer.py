@@ -61,6 +61,11 @@ def utc_date(value: Any) -> date | None:
     text = str(value).strip()
     if not text:
         return None
+    if len(text) == 8 and text.isdigit():
+        try:
+            return datetime.strptime(text, "%Y%m%d").date()
+        except ValueError:
+            return None
     try:
         dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
@@ -106,19 +111,89 @@ def load_claims(root: Path) -> list[dict[str, Any]]:
     return _read_jsonl(path)
 
 
+def _read_json_table(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    if path.suffix == ".jsonl":
+        return _read_jsonl(path)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    if isinstance(data, dict):
+        for key in ("rows", "items", "data"):
+            if isinstance(data.get(key), list):
+                data = data[key]
+                break
+        else:
+            return [value for value in data.values() if isinstance(value, dict)]
+    if isinstance(data, list):
+        return [row for row in data if isinstance(row, dict)]
+    return []
+
+
+def _first_source_date(row: dict[str, Any]) -> date | None:
+    """Return the first valid upload/post date from known source fields."""
+    for key in (
+        "published_at",
+        "upload_date",
+        "publish_date",
+        "published_date",
+        "publishedAt",
+        "uploadDate",
+        "datePublished",
+        "post_date",
+        "date",
+    ):
+        if row.get(key):
+            when = utc_date(row.get(key))
+            if when is not None:
+                return when
+    return None
+
+
+def _add_source_dates(table: dict[str, date], row: dict[str, Any]) -> None:
+    when = _first_source_date(row)
+    if when is None:
+        return
+    for key in ("video_id", "source_id", "item_id", "post_id", "message_id", "id"):
+        value = row.get(key)
+        if value:
+            table[str(value)] = when
+    url = row.get("url") or row.get("source_url")
+    if url:
+        table.setdefault(str(url), when)
+
+
 def load_catalog_dates(root: Path) -> tuple[dict[str, date], dict[str, date]]:
+    """Load video upload dates and blog/Telegram post dates.
+
+    Video dates come from data/youtube/catalog.jsonl (or catalog.json and any
+    channel catalog). Post dates come from the blog index and any blog post
+    files. Only dates stored in those files are used; no date is guessed.
+    """
     video_dates: dict[str, date] = {}
-    for row in _read_jsonl(root / "data" / "youtube" / "catalog.jsonl"):
-        video_id = row.get("video_id") or row.get("source_id")
-        when = utc_date(row.get("published_at"))
-        if video_id and when is not None:
-            video_dates[str(video_id)] = when
+    youtube_dir = root / "data" / "youtube"
+    if youtube_dir.is_dir():
+        files: set[Path] = set(youtube_dir.rglob("*catalog*.json*"))
+        channel_dir = youtube_dir / "channels"
+        if channel_dir.is_dir():
+            files.update(channel_dir.rglob("*.json*"))
+        for path in sorted(files):
+            for row in _read_json_table(path):
+                _add_source_dates(video_dates, row)
+
     blog_dates: dict[str, date] = {}
-    for row in _read_jsonl(root / "data" / "blog" / "index.jsonl"):
-        item_id = row.get("item_id") or row.get("source_id")
-        when = utc_date(row.get("published_at"))
-        if item_id and when is not None:
-            blog_dates[str(item_id)] = when
+    blog_dir = root / "data" / "blog"
+    if blog_dir.is_dir():
+        files = {
+            path
+            for path in blog_dir.rglob("*.json*")
+            if path.is_file() and path.suffix in (".json", ".jsonl")
+        }
+        for path in sorted(files):
+            for row in _read_json_table(path):
+                _add_source_dates(blog_dates, row)
     return video_dates, blog_dates
 
 
@@ -136,22 +211,43 @@ def available_daily_tickers(root: Path) -> set[str]:
 def resolve_call_date(
     claim: dict[str, Any],
     video_dates: dict[str, date],
-    blog_dates: dict[str, date],
-) -> tuple[date | None, str | None]:
-    own = utc_date(claim.get("published_at"))
-    if own is not None:
-        return own, "claim"
-    source_id = str(claim.get("source_id") or "")
+    post_dates: dict[str, date],
+) -> tuple[date | None, str]:
+    """Resolve the call date and its source: claim, video, post, or none."""
+    for field in ("published_at", "published_date", "post_date", "date"):
+        own = utc_date(claim.get(field))
+        if own is not None:
+            return own, "claim"
+
+    source_ids = [
+        str(claim.get(field))
+        for field in ("source_id", "video_id", "post_id", "message_id", "source_url")
+        if claim.get(field)
+    ]
+
+    def lookup(table: dict[str, date]) -> date | None:
+        for value in source_ids:
+            if value in table:
+                return table[value]
+        return None
+
     source_type = str(claim.get("source_type") or "").lower()
-    order: list[tuple[str, dict[str, date]]] = (
-        [("catalog", video_dates), ("blog", blog_dates)]
-        if source_type == "video"
-        else [("blog", blog_dates), ("catalog", video_dates)]
-    )
-    for source, table in order:
-        if source_id and source_id in table:
-            return table[source_id], source
-    return None, None
+    if source_type in ("video", "youtube"):
+        when = lookup(video_dates)
+        if when is not None:
+            return when, "video"
+    elif source_type in ("blog", "telegram", "post", "article", "rss", "html_index"):
+        when = lookup(post_dates)
+        if when is not None:
+            return when, "post"
+    else:
+        when = lookup(video_dates)
+        if when is not None:
+            return when, "video"
+        when = lookup(post_dates)
+        if when is not None:
+            return when, "post"
+    return None, "none"
 
 
 def load_daily_bars(root: Path, ticker: str) -> DailyBars | None:
@@ -418,6 +514,7 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
     ]
     excluded_no_asset = 0
     missing_date_by_channel: dict[str, int] = {}
+    date_source_split: dict[str, int] = {"claim": 0, "video": 0, "post": 0, "none": 0}
     eligible_claim_ids: set[str] = set()
     calls: list[dict[str, Any]] = []
     all_used_dates: list[date] = []
@@ -433,9 +530,10 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
             excluded_no_asset += 1
             continue
         call_date, date_source = resolve_call_date(claim, video_dates, blog_dates)
-        if call_date is None or date_source is None:
+        if call_date is None or date_source == "none":
             channel = str(claim.get("channel") or "Unknown")
             missing_date_by_channel[channel] = missing_date_by_channel.get(channel, 0) + 1
+            date_source_split["none"] = date_source_split.get("none", 0) + 1
             continue
         eligible_claim_ids.add(str(claim.get("claim_id") or ""))
         if len(tickers) > 1:
@@ -448,6 +546,7 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
                 prices[benchmark] = load_daily_bars(root_path, benchmark)
             call = score_call(claim, ticker, call_date, date_source, prices)
             calls.append(call)
+            date_source_split[date_source] = date_source_split.get(date_source, 0) + 1
             for ticker_key in (ticker, benchmark):
                 bars = prices.get(ticker_key)
                 if bars and bars.dates:
@@ -483,6 +582,7 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
         "fees_applied": False,
         "fees_note": FEES_NOTE,
         "benchmarks": BENCHMARKS,
+        "date_source_split": date_source_split,
         "input_counts": {
             "claims_total": len(claims),
             "directional_claims": len(directional),
@@ -501,8 +601,9 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
         "excluded": {
             "missing_source_date_by_channel": dict(sorted(missing_date_by_channel.items())),
             "missing_source_date_note": (
-                "Directional claims with a stored asset but no source date in data/claims, "
-                "the YouTube catalog or the blog index are not scored."
+                "Directional claims with a stored asset and no claim date, no source video "
+                "upload date, and no blog/Telegram post date are not scored. The none count "
+                "in date_source_split is the number of these excluded claims."
             ),
         },
         "channels": channels,
@@ -525,6 +626,13 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         "5th, 21st, 63rd or 252nd trading bar after the call date. A horizon past the newest "
         "stored data is `open` and is not scored.",
         "",
+        "Call date source: `claim` = date stated in the claim, `video` = upload date of the "
+        "source video in the channel catalog, `post` = date of the blog or Telegram post, "
+        "`none` = no date source (the claim stays excluded).",
+        "",
+        "A call on an old video is scored from the video's date, so a 2023 claim is measured "
+        "in 2023, not today.",
+        "",
         "Excess return is raw asset return minus benchmark return. A short call is right when "
         "its directional return is above zero (the sign flips).",
         "",
@@ -541,6 +649,13 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         else:
             value_text = str(value)
         lines.append(f"- `{key}`: {value_text}")
+    split = summary.get("date_source_split") or {}
+    if split:
+        lines.append(
+            "- `date_source_split`: "
+            + ", ".join(f"{key}={value}" for key, value in split.items())
+            + " (none = excluded claims with a stored asset but no date source)"
+        )
     excluded = summary.get("excluded") or {}
     missing_by_channel = excluded.get("missing_source_date_by_channel") or {}
     if missing_by_channel:
@@ -613,5 +728,9 @@ def run_forward_scoring(root: str | Path) -> dict[str, Any]:
         "scored_1m": summary["input_counts"]["scored_calls_by_horizon"].get("1m", 0),
         "scored_1q": summary["input_counts"]["scored_calls_by_horizon"].get("1q", 0),
         "scored_1y": summary["input_counts"]["scored_calls_by_horizon"].get("1y", 0),
+        "date_claim": summary["date_source_split"].get("claim", 0),
+        "date_video": summary["date_source_split"].get("video", 0),
+        "date_post": summary["date_source_split"].get("post", 0),
+        "date_none": summary["date_source_split"].get("none", 0),
     }
     return {"calls": calls, "summary": summary, "counts": counts}

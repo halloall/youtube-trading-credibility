@@ -62,12 +62,13 @@ def _claim(
     published_at: str | None,
     *,
     source_id: str | None = None,
+    source_type: str = "video",
 ) -> dict:
     return {
         "claim_id": claim_id,
         "channel": channel,
         "channel_id": f"UC{channel.replace(' ', '')}",
-        "source_type": "video",
+        "source_type": source_type,
         "source_id": source_id or f"vid{claim_id}",
         "source_url": f"https://www.youtube.com/watch?v={source_id or claim_id}",
         "published_at": published_at,
@@ -78,14 +79,21 @@ def _claim(
     }
 
 
-def _write_inputs(root: Path, claims: list[dict], catalog: list[dict] | None = None) -> None:
+def _write_inputs(
+    root: Path,
+    claims: list[dict],
+    catalog: list[dict] | None = None,
+    blog: list[dict] | None = None,
+) -> None:
     with (root / "data" / "claims" / "index.jsonl").open("w", encoding="utf-8") as fh:
         for claim in claims:
             fh.write(json.dumps(claim, ensure_ascii=False) + "\n")
     with (root / "data" / "youtube" / "catalog.jsonl").open("w", encoding="utf-8") as fh:
         for row in catalog or []:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    (root / "data" / "blog" / "index.jsonl").write_text("", encoding="utf-8")
+    with (root / "data" / "blog" / "index.jsonl").open("w", encoding="utf-8") as fh:
+        for row in blog or []:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def test_known_answer_long_and_open_horizons(tmp_path: Path):
@@ -201,7 +209,7 @@ def test_open_horizon_no_next_bar_and_catalog_date(tmp_path: Path):
     )
 
     catalog_call = by_id["catfallback:AAA"]
-    assert catalog_call["date_source"] == "catalog"
+    assert catalog_call["date_source"] == "video"
     assert catalog_call["call_date"] == "2026-01-02"
     assert catalog_call["horizons"]["1w"]["raw_return"] == pytest.approx(0.10)
 
@@ -219,21 +227,70 @@ def test_open_horizon_no_next_bar_and_catalog_date(tmp_path: Path):
     assert catalog_channel["horizons"]["1w"]["n"] == 1
 
 
+def test_date_source_post_and_upload_date_field(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim(
+            "post1",
+            "Post Channel",
+            "long",
+            ["AAA"],
+            None,
+            source_id="post-1",
+            source_type="telegram",
+        ),
+        _claim(
+            "vidfield",
+            "Video Field Channel",
+            "long",
+            ["AAA"],
+            None,
+            source_id="vid-upload",
+        ),
+    ]
+    catalog = [{"video_id": "vid-upload", "upload_date": "20260102"}]
+    blog = [{"item_id": "post-1", "published_at": "2026-01-02T15:00:00Z"}]
+    _write_inputs(root, claims, catalog, blog)
+
+    calls, summary = score_from_root(root)
+    by_id = {call["call_id"]: call for call in calls}
+    post_call = by_id["post1:AAA"]
+    assert post_call["date_source"] == "post"
+    assert post_call["call_date"] == "2026-01-02"
+    assert post_call["horizons"]["1w"]["raw_return"] == pytest.approx(0.10)
+    video_call = by_id["vidfield:AAA"]
+    assert video_call["date_source"] == "video"
+    assert video_call["call_date"] == "2026-01-02"
+    assert summary["date_source_split"] == {"claim": 0, "video": 1, "post": 1, "none": 0}
+
+
 def test_missing_source_date_is_excluded_and_counted(tmp_path: Path):
     root = _base_root(tmp_path)
     claims = [
         _claim("undated", "Undated Channel", "long", ["AAA"], None, source_id="vid-missing"),
+        _claim(
+            "undatedpost",
+            "Undated Channel",
+            "long",
+            ["AAA"],
+            None,
+            source_id="post-missing",
+            source_type="telegram",
+        ),
         _claim("nodata", "Undated Channel", "short", ["NQ"], "2026-01-02T12:00:00Z"),
     ]
-    _write_inputs(root, claims)
+    catalog = [{"video_id": "vid-missing", "published_at": None, "title": "no date field here"}]
+    blog = [{"item_id": "post-missing", "published_at": None}]
+    _write_inputs(root, claims, catalog, blog)
 
     calls, summary = score_from_root(root)
     assert calls == []
-    assert summary["input_counts"]["directional_claims"] == 2
-    assert summary["input_counts"]["directional_with_stored_asset"] == 1
+    assert summary["input_counts"]["directional_claims"] == 3
+    assert summary["input_counts"]["directional_with_stored_asset"] == 2
     assert summary["input_counts"]["directional_without_stored_asset"] == 1
-    assert summary["input_counts"]["directional_missing_source_date"] == 1
-    assert summary["excluded"]["missing_source_date_by_channel"] == {"Undated Channel": 1}
+    assert summary["input_counts"]["directional_missing_source_date"] == 2
+    assert summary["excluded"]["missing_source_date_by_channel"] == {"Undated Channel": 2}
+    assert summary["date_source_split"] == {"claim": 0, "video": 0, "post": 0, "none": 2}
     assert summary["channels"] == []
 
 
@@ -284,6 +341,8 @@ def test_cli_writes_outputs_and_site_table_marks_small_samples(tmp_path: Path, c
     html = render_forward_section(summary)
     assert "Forward returns after calls" in html
     assert "No fees or slippage are applied" in html
+    assert "Date source split: claim=1, video=0, post=0, none=0" in html
+    assert "measured in 2023, not today" in html
     assert "100.0% (n=1)" in html
     assert "+5.00% (n=1)" in html
     assert "Too small to trust: n=1 &lt; 30." in html
