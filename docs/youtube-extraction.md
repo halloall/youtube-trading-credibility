@@ -70,6 +70,10 @@ Earlier test in the day: yt-dlp 2026.12.12 fetched auto subtitles for a test vid
 
 From the Buffy cloud VM (egress 147.135.105.33), RSS feeds and flat channel listings work, but every watch/player request returns `LOGIN_REQUIRED: Sign in to confirm you're not a bot` (all yt-dlp player clients, `youtube-transcript-api`, and the direct watch page). That blocks metadata, subtitles and audio for now. The scripts detect this, stop after 3 blocked attempts, save what worked (RSS + listings), and exit with code 3. TubeAlfred was not available in this VM (no CLI, no key), so it was not used.
 
+### GitHub Actions runner also blocked (2026-12-29, 00:06 UTC)
+
+First manual dispatch of `youtube-backfill.yml` (`channel=all`, `months=12`, `max_transcripts=150`, run `52413949864`, runner on Azure `eastus2`): RSS seed and cached listings were reused, then the first metadata probe on each of the first 3 channels (XTrader猫姐美股, ARK Invest, Brooks Trading Course; last error on `92eb5353mSQ`) returned the same `Sign in to confirm you're not a bot` block. The run stopped after 3 blocked errors (exit code 3, which the workflow turns into a warning): 0 transcript attempts, 0 transcripts. The workflow still committed catalog + manifest (`7aa0927`). GitHub-hosted runners cannot fetch YouTube transcripts either; use a residential IP (Freebuff on the user's computer) or authenticated cookies / a transcript API key.
+
 ## Hosted YouTube APIs evaluated (2026-12-28)
 
 | Option | Free allowance | Cost per transcript | Verdict |
@@ -81,7 +85,7 @@ From the Buffy cloud VM (egress 147.135.105.33), RSS feeds and flat channel list
 | BulkTranscripts, TranscriptFetch | ChatGPT/Claude apps | n/a | not usable from Buffy scripts; skip |
 | anaisbetts/mcp-youtube | MIT, local, stdio MCP | free via yt-dlp | thin wrapper over yt-dlp; we call yt-dlp directly, so not needed |
 
-Decision: yt-dlp direct is primary (free). TubeAlfred stays. If the cloud IP blocks yt-dlp, add Manifold as the fallback with a user-provided key, or run the scripts from a residential machine / GitHub Actions runner.
+Decision: yt-dlp direct is primary (free). TubeAlfred stays. If the cloud IP blocks yt-dlp, add Manifold as the fallback with a user-provided key, or run the scripts from a residential machine (GitHub-hosted runners were also blocked; see the status section).
 
 ## How to run
 
@@ -92,7 +96,7 @@ uv sync
 uv run python scripts/youtube/channels.py                  # list tracked channels
 uv run python scripts/youtube/rss.py --new-only            # latest uploads not in catalog (free)
 uv run python scripts/youtube/monitor.py --fetch           # daily monitor: RSS + transcripts for new/pending videos
-uv run python scripts/youtube/list-uploads.py --channel "ARK Invest" --months 12 --limit 500
+uv run python scripts/youtube/list_uploads.py --channel "ARK Invest" --months 12 --max-list 500
 uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150 --max-list 500
 uv run python scripts/youtube/backfill.py --channel "罗尼交易指南" --months 12 --max-transcripts 50
 uv run python scripts/youtube/backfill.py --months 12 --whisper --whisper-max 5   # opt-in audio fallback
@@ -133,11 +137,29 @@ To continue a partially finished backfill: dispatch `youtube-backfill.yml` again
 | After each new batch | Classify new videos, update catalog | Freebuff session (effort ultra) |
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
-## First backfill status (2026-12-28)
+## First backfill status (as of 2026-12-29 00:10 UTC)
 
-See the section below (updated after the first backfill run).
+| Channel | Uploads listed (cap 500) | Catalog rows (RSS) | Transcripts |
+| --- | ---: | ---: | ---: |
+| XTrader猫姐美股 | 255 | 15 | 0 |
+| ARK Invest | 500 (capped) | 15 | 0 |
+| Brooks Trading Course | 498 | 15 | 0 |
+| 罗尼交易指南 | 500 (capped) | 15 | 0 |
+| The Rumers | 71 | 15 | 0 |
+| StockTalkwithJay美股 | 240 | 15 | 0 |
+| 投机实验室 | 174 | 15 | 0 |
+| 美股投资网 | 483 | 15 | 0 |
+| The Inner Circle Trader | 500 (capped) | 15 | 0 |
+| Money or Life 美股频道 | 348 | 15 | 0 |
+| 牛顿师兄 | 447 | 15 | 0 |
+| **Total** | **4,016** | **165** | **0** |
 
-<!-- BACKFILL_STATUS -->
+- In git: `data/youtube/catalog.jsonl` (165 rows, all `transcript_status: pending`), `data/youtube/uploads/*.json` (11 listing caches), `data/youtube/manifest.json`. No `data/youtube/transcripts/` files yet.
+- Remaining backfill: 165 catalog videos + 4,016 listed uploads (4,013 not yet in the catalog). The exact count inside the 12-month window is unknown until upload dates are resolved from metadata, which is blocked. The 3 channels capped at 500 uploads need `--max-list 0` to list older uploads.
+- Blocked fetches (2026-12-28 23:47 UTC, Buffy cloud VM, egress 147.135.105.33): every metadata/player request -> `Sign in to confirm you're not a bot`; 3 blocked errors; exit code 3; 0 transcripts.
+- Blocked fetches (2026-12-29 00:06 UTC, GitHub Actions `youtube-backfill.yml` run 52413949864, Azure eastus2): same block on the first 3 channels; exit code 3 -> workflow warning; 0 transcript attempts; 0 transcripts; data commit `7aa0927`.
+- TubeAlfred: no CLI and no key in the Buffy VM or in Actions, so the limited-credit fallback was not used.
+- To unblock: run from an IP YouTube allows (residential machine: `uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150`, repeat until remaining is 0), or give yt-dlp authenticated YouTube cookies, or add a transcript API key (Manifold, 250 free credits/month) as fallback.
 
 ## Order of work
 
