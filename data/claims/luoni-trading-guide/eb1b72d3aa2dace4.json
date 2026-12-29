@@ -1,0 +1,82 @@
+{
+  "claim_id": "eb1b72d3aa2dace4",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "QfpiveDGJTk",
+  "source_url": "https://www.youtube.com/watch?v=QfpiveDGJTk",
+  "published_at": null,
+  "title": "9月10日-黄金反复试探趋势线，今晚PPI见分晓！",
+  "language": "zh-Hans",
+  "quoted_text": "包括23.6跌破 我们也是看去向下走的 但是它就是硬要往上去 你怎么办呢 你要考虑到这种情况 对吧 我们看回条 我们不做空了 而这个地方突破只有小周期在这 突破力度是有限的 所以你现在看到这种小汇条 如果再来一次这种小弱弱的力度的突破 这个地方在很多指标上就会出现定倍力 这个时候去做一些空 比如说空到这儿 甚至空到去日信都可以 明白了 现在多头有一丢丢的在这里 是弱了 有一点点是弱的迹象 所以真的想要去进的 就不用着急",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "对吧 我们看回条 我们不做空了 而这个地方突破只有小周期在这 突破力度是有限的 所以你现在看到这种小汇条",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "如果再来一次这种小弱弱的力度的突破 这个地方在很多指标上就会出现定倍力 这个时候去做一些空",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1857
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "对吧 我们看回条 我们不做空了 而这个地方突破只有小周期在这 突破力度是有限的 所以你现在看到这种小汇条"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 90.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

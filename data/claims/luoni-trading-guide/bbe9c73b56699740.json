@@ -1,0 +1,90 @@
+{
+  "claim_id": "bbe9c73b56699740",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "DBUUoQPnxu0",
+  "source_url": "https://www.youtube.com/watch?v=DBUUoQPnxu0",
+  "published_at": null,
+  "title": "9月14日-比特币两次精准测试支撑后反弹，信号比点位更值得复盘",
+  "language": "zh-Hans",
+  "quoted_text": "然后就是等价格继续回调 来再一次测试底部支撑位 我们在下方再去做做就好了 然后更极端的回调还是一样 不变对吧 如果价格继续来测试 到下面趋势线 继续去看多 如果跌破 我们再去考虑做工 这是后面的事情了 大概率不会到了 来继续看一下ZC这个就非常标准了 也是提前给了大家进场位 就是趋势线这里测试 以及50%回调线测试 非常精准测试之后 现在开始发力 并且在这样的一个支撑位 收出了一个看掌吞没的K线形态 建议大家继续耐心的去实藏 好 再来看下一个ETC 这个产品价格在上一次测试前期高点的时候 这里是一个短期的指引",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "大概率不会到了 来继续看一下ZC这个就非常标准了 也是提前给了大家进场位 就是趋势线这里测试",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "然后就是等价格继续回调 来再一次测试底部支撑位 我们在下方再去做做就好了 然后更极端的回调还是一样 以及50%回调线测试 非常精准测试之后 现在开始发力 并且在这样的一个支撑位 收出了一个看掌吞没的K线形态",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "50%",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1841
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "然后就是等价格继续回调 来再一次测试底部支撑位 我们在下方再去做做就好了 然后更极端的回调还是一样"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "不变对吧 如果价格继续来测试 到下面趋势线 继续去看多 如果跌破 我们再去考虑做工 这是后面的事情了"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "以及50%回调线测试 非常精准测试之后 现在开始发力 并且在这样的一个支撑位 收出了一个看掌吞没的K线形态"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

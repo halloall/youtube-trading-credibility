@@ -1,0 +1,86 @@
+{
+  "claim_id": "204dd4e74d2eda70",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "A1U9ZdRjutY",
+  "source_url": "https://www.youtube.com/watch?v=A1U9ZdRjutY",
+  "published_at": "2026-12-18T08:06:19Z",
+  "title": "12月18日-比特币反弹精准触及压力位，回落行情还会持续吗？",
+  "language": "zh-Hans",
+  "quoted_text": "来再看一下一台房 一台房的这个四小时级别 震荡区间依然不变 然后一小时级别 我们说了一个小小区别线 如果你想参考在这可以空 但是如果你参考一小时趋势线的话 在这儿空的话 那就是第一个直损 像趋势线这儿的直损 那你就一定会被损掉 第二个放置损的方式 前高上方 那你就一定不会被损掉 还有一个进场 就是前期高点 这直接进场的空 那你现在就赚钱 明白了 所以想一下你自己的交易策略 平时怎么样的 这一波的回调下来 由于小石头级别前高 这完成突破 这个回彩很有可能在这 会有一定的反弹 明白了 那这个在日内可能会有一些小机会啊",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": "那你就一定会被损掉 第二个放置损的方式 前高上方 那你就一定不会被损掉 还有一个进场 就是前期高点 这直接进场的空 那你现在就赚钱 明白了 所以想一下你自己的交易策略 平时怎么样的 这一波的回调下来",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这一波反弹 那你第一目标就是23.6% 或者说前面这一片叫一米级曲车 同时也是这个小高点 这一片作为你的第一目标",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1670
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "那你就一定会被损掉 第二个放置损的方式 前高上方 那你就一定不会被损掉 还有一个进场 就是前期高点"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这直接进场的空 那你现在就赚钱 明白了 所以想一下你自己的交易策略 平时怎么样的 这一波的回调下来"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 23.6,
+      "unit": "percent",
+      "fraction": null,
+      "text": "这一波反弹 那你第一目标就是23.6% 或者说前面这一片叫一米级曲车 同时也是这个小高点 这一片作为你的第一目标"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

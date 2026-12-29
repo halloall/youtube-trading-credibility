@@ -1,0 +1,71 @@
+{
+  "claim_id": "0f108b564b444cce",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "E4TsYnYhIqk",
+  "source_url": "https://www.youtube.com/watch?v=E4TsYnYhIqk",
+  "published_at": "2026-12-23T02:34:49Z",
+  "title": "12月23日-比特币小时图冲高回落，4小时震荡坚持区间交易思路",
+  "language": "zh-Hans",
+  "quoted_text": "然后现在又调回来 局部小石图有这样的一个正当上行的预期在这 但是还是不太建议去操作 最好还是等到上面 前高招去考虑做空 然后调下来之后这个地方再去做多 现在没有太多操作空间 然后一小时周期或者说更小周期 你真的想要去做多的话 局部在这一段去拉一个非班达器的回调线 重点考虑的还是50%和61.8%两个这样的回调位 再去考虑做做 好吧 这也是一个日内的小短度 不建议持有太久 正常来讲 我们的四条级别是目前没有交易机会的 然后再回到这个周线图 观察一下上周的状态 上周依然还是收了一个小信心 对吧",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "前高招去考虑做空 然后调下来之后这个地方再去做多 现在没有太多操作空间 然后一小时周期或者说更小周期 你真的想要去做多的话 局部在这一段去拉一个非班达器的回调线 重点考虑的还是50%和61.8%两个这样的回调位",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1399
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "你真的想要去做多的话 局部在这一段去拉一个非班达器的回调线 重点考虑的还是50%和61.8%两个这样的回调位"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,96 @@
+{
+  "claim_id": "dfa1c2547239c0f8",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "3GwEtBVJbHE",
+  "source_url": "https://www.youtube.com/watch?v=3GwEtBVJbHE",
+  "published_at": null,
+  "title": "10月14日-大饼 83000 关口反复洗盘，CPI 与美债风暴来袭前务必管住手！",
+  "language": "zh-Hans",
+  "quoted_text": "比如价格再一次来测试它 你也可以考虑去空它 四头GBA线阶段 没有说跌破趋势线就来到空头 并没有四头GBA整体还是一样 多头发力 回调 在发力回调只是回调的非常深的 但是有效地点依然在这 也就是说这一波并没有去跌破它 那到时候来测试这的时候 依然是一个非常好的做多的位置 明白了 来再看一下黄金 黄金价格又一次测试 去日县昨天 对 这就是纯送的位置 两次测试 两次送到嘴里 黄金就是这么准 说了一万次 你要做的就是永远相信他 那他今天再来一次 我就看你信不信 好吧 还有就是有可能你今天选择信的时候就被他突破扫损 然后就得出一个结论",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "那到时候来测试这的时候 依然是一个非常好的做多的位置 明白了 来再看一下黄金 黄金价格又一次测试",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "比如价格再一次来测试它 你也可以考虑去空它 四头GBA线阶段 没有说跌破趋势线就来到空头 并没有四头GBA整体还是一样 那到时候来测试这的时候 依然是一个非常好的做多的位置 明白了 来再看一下黄金 黄金价格又一次测试",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    454,
+    2197
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "比如价格再一次来测试它 你也可以考虑去空它 四头GBA线阶段 没有说跌破趋势线就来到空头 并没有四头GBA整体还是一样"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "多头发力 回调 在发力回调只是回调的非常深的 但是有效地点依然在这 也就是说这一波并没有去跌破它"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "多头发力 回调 在发力回调只是回调的非常深的 但是有效地点依然在这 也就是说这一波并没有去跌破它"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "那他今天再来一次 我就看你信不信 好吧 还有就是有可能你今天选择信的时候就被他突破扫损 然后就得出一个结论"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

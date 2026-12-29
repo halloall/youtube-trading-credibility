@@ -1,0 +1,80 @@
+{
+  "claim_id": "24a2071a5f419380",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "vDo_rUHXSX8",
+  "source_url": "https://www.youtube.com/watch?v=vDo_rUHXSX8",
+  "published_at": null,
+  "title": "9月7日-比特币被压制一周了，这周能一举冲上去吗？",
+  "language": "zh-Hans",
+  "quoted_text": "再破 我们就继续往上看50再破 就看61.8 上方还有蛮大的空间的 所以不要着急 市场会给到你明确信号的 每天见池来打卡 该有机会的时候出信号的时候 我一定会喊你们的 我每天都会扫一遍盘面 有交易机会的 或者说重点关注的都会给到你 有明确方向的我也都会质疑你 好吧 然后再看一下 LiteB我们上一次是在这个地方进场做多的 对吧 只算在这 目前来讲前期高点已经破 这个指引位早就指引掉了 线接段还是一样 建议有多单的继续耐心去持藏 非常好的一笔位置 耐心持藏 前高想要落带可以落一部分 然后这里可以拉出一个非帮那些的扩展线",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "ETR"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "或者说重点关注的都会给到你 有明确方向的我也都会质疑你 好吧 然后再看一下 LiteB我们上一次是在这个地方进场做多的",
+  "exit_rule": "一个小时干了1000点的行情 把很多这个仓位管理不合适的朋友们啊 直接全部扫出场了 对吧 呃 这里一定是可以去做一些清仓小短空的 然后就是价格继续掉下来 再一次测试是云支撑 前地这里也是一个小",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "或者说重点关注的都会给到你 有明确方向的我也都会质疑你 好吧 然后再看一下 LiteB我们上一次是在这个地方进场做多的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2135
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "再破 我们就继续往上看50再破 就看61.8 上方还有蛮大的空间的 所以不要着急 市场会给到你明确信号的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "一个小时干了1000点的行情 把很多这个仓位管理不合适的朋友们啊 直接全部扫出场了 对吧 呃"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

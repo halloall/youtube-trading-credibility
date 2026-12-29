@@ -1,0 +1,97 @@
+{
+  "claim_id": "9859c0a9648130a5",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "DBUUoQPnxu0",
+  "source_url": "https://www.youtube.com/watch?v=DBUUoQPnxu0",
+  "published_at": null,
+  "title": "9月14日-比特币两次精准测试支撑后反弹，信号比点位更值得复盘",
+  "language": "zh-Hans",
+  "quoted_text": "好再看下一个 白银同样 这个水平支撑测试 反弹了非常标准了 我们提前就已经给到大家了 那现在要做的就是等再一次 喽 如果没进场的下一次测试 你依然是可以在这里继续去做动 明白了 然后如果大阴线完成跌破 这个地方就是有关键位置的破位 是有一些短线追空的机会的 短线追空的时候目标往哪看 这个地方我们可以去拉出一个 非斑打器的扩展线 往下追空的话 目标短期先看百分百的扩展位 差不多60点四复进了 来继续再看一下 原油就很爽了 关键的水平阻力位 这个要先突破之后 我们在这进场 进场之后现在你要做的就是耐心持舱 没有什么好选的",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "喽 如果没进场的下一次测试 你依然是可以在这里继续去做动 明白了 然后如果大阴线完成跌破 这个地方就是有关键位置的破位 关键的水平阻力位 这个要先突破之后 我们在这进场 进场之后现在你要做的就是耐心持舱 没有什么好选的",
+  "exit_rule": "是有一些短线追空的机会的 短线追空的时候目标往哪看 这个地方我们可以去拉出一个 非斑打器的扩展线 往下追空的话 目标短期先看百分百的扩展位 差不多60点四复进了 来继续再看一下 原油就很爽了",
+  "stop_rule": null,
+  "target_rule": "是有一些短线追空的机会的 短线追空的时候目标往哪看 这个地方我们可以去拉出一个 非斑打器的扩展线 往下追空的话 目标短期先看百分百的扩展位 差不多60点四复进了 来继续再看一下 原油就很爽了",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "好再看下一个 白银同样 这个水平支撑测试 反弹了非常标准了 我们提前就已经给到大家了 那现在要做的就是等再一次 喽 如果没进场的下一次测试 你依然是可以在这里继续去做动 明白了 然后如果大阴线完成跌破 这个地方就是有关键位置的破位",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    724,
+    2310
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "喽 如果没进场的下一次测试 你依然是可以在这里继续去做动 明白了 然后如果大阴线完成跌破 这个地方就是有关键位置的破位"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "喽 如果没进场的下一次测试 你依然是可以在这里继续去做动 明白了 然后如果大阴线完成跌破 这个地方就是有关键位置的破位"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "关键的水平阻力位 这个要先突破之后 我们在这进场 进场之后现在你要做的就是耐心持舱 没有什么好选的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "往下追空的话 目标短期先看百分百的扩展位 差不多60点四复进了 来继续再看一下 原油就很爽了"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

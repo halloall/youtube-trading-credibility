@@ -1,0 +1,68 @@
+{
+  "claim_id": "230ae11b9dbdd323",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "QfpiveDGJTk",
+  "source_url": "https://www.youtube.com/watch?v=QfpiveDGJTk",
+  "published_at": null,
+  "title": "9月10日-黄金反复试探趋势线，今晚PPI见分晓！",
+  "language": "zh-Hans",
+  "quoted_text": "就在10号啊 来看一下这些产品 还是先从比特币开始 4月20周期比特币依然是在这震荡啊 然后小周期一小时呢 继续走一个震荡下行小回调 不用太多的去理会这样的一个细节的变化 重点还是去看4月20周期别的一个震荡区间内的一个小操作啊 不做多上面做空 然后以及日选图级别关键阻力带出现大阳线之后的动作 对吧 一个是直接追多 一个就是灰彩再去看多 就这几种情况没有别的了 然后极端的情况也说了 就是四二级别出现这种超声回调 能测试到50% 61.8%之后 我们再去做多 其他的不用理 好再看一下一大榜 一大榜 同样啊 4LGB这根上升趋势线依然称之了",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": "震荡",
+  "entry_rule": "不做多上面做空 然后以及日选图级别关键阻力带出现大阳线之后的动作 对吧 一个是直接追多 一个就是灰彩再去看多 61.8%之后 我们再去做多 其他的不用理 好再看一下一大榜 一大榜 同样啊 4LGB这根上升趋势线依然称之了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "不做多上面做空 然后以及日选图级别关键阻力带出现大阳线之后的动作 对吧 一个是直接追多 一个就是灰彩再去看多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

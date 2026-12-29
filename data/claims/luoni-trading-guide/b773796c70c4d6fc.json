@@ -1,0 +1,81 @@
+{
+  "claim_id": "b773796c70c4d6fc",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "我是王岭 我们还是先来看比特币 别别意 昨天又一次去冲击8万7 但是没有突破 刚好测试到这个前高站 现在又被压制 线阶段比特币还是继续看这个区间的调整 你的主思路依然还是保持多头 测试区时线依然保持做多 突破之后依然保持追多的思路就行了 然后现在这个状态 现在这个状态没有这个仓位的建议还是等一等",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "现在又被压制 线阶段比特币还是继续看这个区间的调整 你的主思路依然还是保持多头 测试区时线依然保持做多",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的",
+  "risk_rule": "突破之后依然保持追多的思路就行了 然后现在这个状态 现在这个状态没有这个仓位的建议还是等一等",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "昨天又一次去冲击8万7",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1158
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "但是没有突破 刚好测试到这个前高站"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,98 @@
+{
+  "claim_id": "17f8beabd4fc6d4b",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "来到这我们去做多就行了 对不对 如果你已经有多弹无所谓 继续持层 你的资讯最少是在这 对吧 最好是在这 听明白了 然后如果继续往上发力的话 日线图级别就是看上面 前高这 对不对 你下一次参与的位置就在这的空担 就这么简单 然后突破了就看多就行了 会了吧 就这么简单 我现在已经告诉了你未来 可能一个月的行情了 你只需要在关键的位置动手 就行了 其他时间段 里都别理 我来看okb okb这两天又突然开始发力 日线图发力 最近的日前图一直在正当上行还是蛮 这个蛮强的啊 然后前期的这里的一个转换位其实是完成了突破",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "来到这我们去做多就行了 对不对 如果你已经有多弹无所谓 继续持层 你的资讯最少是在这 对吧",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "最好是在这 听明白了 然后如果继续往上发力的话 日线图级别就是看上面 前高这 对不对 你下一次参与的位置就在这的空担",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2238
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "最好是在这 听明白了 然后如果继续往上发力的话 日线图级别就是看上面 前高这 对不对 你下一次参与的位置就在这的空担"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "就这么简单 然后突破了就看多就行了 会了吧 就这么简单 我现在已经告诉了你未来 可能一个月的行情了"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "日线图发力 最近的日前图一直在正当上行还是蛮 这个蛮强的啊 然后前期的这里的一个转换位其实是完成了突破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

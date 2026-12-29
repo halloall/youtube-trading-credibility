@@ -1,0 +1,81 @@
+{
+  "claim_id": "926c861704b05ad7",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "DBUUoQPnxu0",
+  "source_url": "https://www.youtube.com/watch?v=DBUUoQPnxu0",
+  "published_at": null,
+  "title": "9月14日-比特币两次精准测试支撑后反弹，信号比点位更值得复盘",
+  "language": "zh-Hans",
+  "quoted_text": "只有很多没有耐心等收线的人 在这根阳线冲的时候可能追进去 然后就追在了山顶上 现在的一个状态价格很明显 又回到了震荡区间 我们依然是去看区间挣道 想要继续看多的话 同样必须有大洋线冲上去 再去考虑多头 然后就是等价格继续回调 来再一次测试底部支撑位 我们在下方再去做做就好了 然后更极端的回调还是一样 不变对吧 如果价格继续来测试 到下面趋势线 继续去看多 如果跌破 我们再去考虑做工 这是后面的事情了 大概率不会到了 来继续看一下ZC这个就非常标准了 也是提前给了大家进场位 就是趋势线这里测试",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "大概率不会到了 来继续看一下ZC这个就非常标准了 也是提前给了大家进场位 就是趋势线这里测试",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "然后就是等价格继续回调 来再一次测试底部支撑位 我们在下方再去做做就好了 然后更极端的回调还是一样",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1731
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "然后就是等价格继续回调 来再一次测试底部支撑位 我们在下方再去做做就好了 然后更极端的回调还是一样"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "不变对吧 如果价格继续来测试 到下面趋势线 继续去看多 如果跌破 我们再去考虑做工 这是后面的事情了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

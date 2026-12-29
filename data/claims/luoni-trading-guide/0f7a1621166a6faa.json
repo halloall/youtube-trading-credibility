@@ -1,0 +1,74 @@
+{
+  "claim_id": "0f7a1621166a6faa",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "E4TsYnYhIqk",
+  "source_url": "https://www.youtube.com/watch?v=E4TsYnYhIqk",
+  "published_at": "2026-12-23T02:34:49Z",
+  "title": "12月23日-比特币小时图冲高回落，4小时震荡坚持区间交易思路",
+  "language": "zh-Hans",
+  "quoted_text": "其实我们就需要在日线图这一段去拉一个肥胞大气的回调线 也就是说如果这个一太网继续向上发力 比如说突破了日线图这个回调线的23.6%的回调位的话 我们就继续往上看到38.2% 就是前期的这个转换位 当然这个动作出现比的比也会出现反弹的 还有就是这个高点突破不了的话 这里 这个高点突破不了的话 我们还是在这考虑做空的 小周期交易的选手呢 你的执行力一定要跟上 对啊 这些位置就是你标准 进场做空的位置 现在就复应 没什么好说的 对啊 非常简单了啊 然后前第一站也是 当期你依然可以看这个区间整大 然后一小时周期能不能看这根趋势线啊 这根两个地点连起来 想看这个趋势线也行",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "区间",
+  "entry_rule": "这里 这个高点突破不了的话 我们还是在这考虑做空的 小周期交易的选手呢 你的执行力一定要跟上 对啊 这些位置就是你标准 进场做空的位置 现在就复应 没什么好说的 对啊 非常简单了啊 然后前第一站也是",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "23.6%",
+      "38.2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2067
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "这里 这个高点突破不了的话 我们还是在这考虑做空的 小周期交易的选手呢 你的执行力一定要跟上"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

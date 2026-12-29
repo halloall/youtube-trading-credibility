@@ -1,0 +1,87 @@
+{
+  "claim_id": "4056aa99d77cfe45",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "mj4AjdJ_tT4",
+  "source_url": "https://www.youtube.com/watch?v=mj4AjdJ_tT4",
+  "published_at": null,
+  "title": "10月23日-比特币再次下探80000，这个位置为什么被反复测试？",
+  "language": "zh-Hans",
+  "quoted_text": "黄金昨天的4小时级别前期低点 水平支撑直接完成跌破 对不对?这个地方我们特意强调了 有效性啊 就跟印线有效跌破 我们昨天玩直播的时候也说了 一定要等他收陷 收陷这就是一个有效破位 有效破位 你就是直接追空的行情 没有其他可说的 明白了 然后下一个目标就是前期的第一点点吧 有人今天早上问能不能做多 不要着急 不要着急 空单持舱的时候 你看到虽然一根反弹阳线 但是并不代表说 直接能飞上去 这个地方很有可能 还会继续续继续续往下挣一挣 我们在这里的多单尽量挂极限一点 因为你的支寸可能要比较大才行 明白了",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "你就是直接追空的行情 没有其他可说的 明白了 然后下一个目标就是前期的第一点点吧 有人今天早上问能不能做多",
+  "exit_rule": "测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空 就这么简单啊没破这个曲折线之前你就永远让为他吃成有效",
+  "stop_rule": null,
+  "target_rule": "然后你的短期目标就可以认为 价格会不会在这个时间调整 短期目标就看向浅高 看向这个水平阻力位",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    956,
+    2704
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "黄金昨天的4小时级别前期低点 水平支撑直接完成跌破 对不对?这个地方我们特意强调了 有效性啊"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "就跟印线有效跌破 我们昨天玩直播的时候也说了 一定要等他收陷 收陷这就是一个有效破位 有效破位"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "然后你的短期目标就可以认为 价格会不会在这个时间调整 短期目标就看向浅高 看向这个水平阻力位"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

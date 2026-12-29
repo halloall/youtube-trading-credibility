@@ -1,0 +1,107 @@
+{
+  "claim_id": "fd0eb496cb53a180",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "KrZbqvRm4oM",
+  "source_url": "https://www.youtube.com/watch?v=KrZbqvRm4oM",
+  "published_at": null,
+  "title": "10月29日-比特币8万拉锯战，还要磨多久才能选出方向？",
+  "language": "zh-Hans",
+  "quoted_text": "有人真的通过他赚到钱了 这个关键阻力位特意强调了 对吧 昨天有人也已经在这做空了 而且也看到了关键的回调位 这就指引立场 甚至在这翻手去做多 然后现在今天掉下来 这个印象是无情的跌破这个地方 那现在该怎么办 暂时不碰 想要去做多建议从这儿去拉一个飞波的回调线 你会看到正好扎在50% 前期这个转换位置 有一丢丢反弹 但我依然不建议你碰下一个想要去参与短多的找这儿 61.8这个地方 这儿有一些短多的机会 看看今天会不会给到你 好吧 然后如果再跌破 那就是前递了 来到下面这一片 再去考虑做多 我再来看一下XRP同样",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "有人真的通过他赚到钱了 这个关键阻力位特意强调了 对吧 昨天有人也已经在这做空了 而且也看到了关键的回调位 这就指引立场 甚至在这翻手去做多 然后现在今天掉下来 这个印象是无情的跌破这个地方 那现在该怎么办",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "有人真的通过他赚到钱了 这个关键阻力位特意强调了 对吧 昨天有人也已经在这做空了 而且也看到了关键的回调位 暂时不碰 想要去做多建议从这儿去拉一个飞波的回调线 你会看到正好扎在50% 前期这个转换位置",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1983
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "有人真的通过他赚到钱了 这个关键阻力位特意强调了 对吧 昨天有人也已经在这做空了 而且也看到了关键的回调位"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "这就指引立场 甚至在这翻手去做多 然后现在今天掉下来 这个印象是无情的跌破这个地方 那现在该怎么办"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "暂时不碰 想要去做多建议从这儿去拉一个飞波的回调线 你会看到正好扎在50% 前期这个转换位置"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "看看今天会不会给到你 好吧 然后如果再跌破 那就是前递了 来到下面这一片 再去考虑做多 我再来看一下XRP同样"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

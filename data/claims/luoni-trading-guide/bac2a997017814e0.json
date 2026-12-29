@@ -1,0 +1,92 @@
+{
+  "claim_id": "bac2a997017814e0",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "整体方向没有变 日线最近就是在偏多 现在就是在调整 对吧 调整阶段它随便震荡的 跟你没关系 能力加碼不要理他 然后上升趋势线 4L级别的 以及4L级别的水平支撑 对吧 那最好的就是继续在这震荡 来到这我们去做多就行了 对不对 如果你已经有多弹无所谓 继续持层 你的资讯最少是在这 对吧 最好是在这 听明白了 然后如果继续往上发力的话 日线图级别就是看上面 前高这 对不对 你下一次参与的位置就在这的空担 就这么简单 然后突破了就看多就行了 会了吧 就这么简单 我现在已经告诉了你未来 可能一个月的行情了",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "来到这我们去做多就行了 对不对 如果你已经有多弹无所谓 继续持层 你的资讯最少是在这 对吧",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "最好是在这 听明白了 然后如果继续往上发力的话 日线图级别就是看上面 前高这 对不对 你下一次参与的位置就在这的空担",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2137
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "最好是在这 听明白了 然后如果继续往上发力的话 日线图级别就是看上面 前高这 对不对 你下一次参与的位置就在这的空担"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "就这么简单 然后突破了就看多就行了 会了吧 就这么简单 我现在已经告诉了你未来 可能一个月的行情了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

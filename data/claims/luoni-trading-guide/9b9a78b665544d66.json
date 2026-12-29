@@ -1,0 +1,80 @@
+{
+  "claim_id": "9b9a78b665544d66",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "mj4AjdJ_tT4",
+  "source_url": "https://www.youtube.com/watch?v=mj4AjdJ_tT4",
+  "published_at": null,
+  "title": "10月23日-比特币再次下探80000，这个位置为什么被反复测试？",
+  "language": "zh-Hans",
+  "quoted_text": "它就是在真当上系 能听懂我在说什么吗 来继续再看一下以太 以太最近也是沿着日线图上中趋势线一直在做 最近在这儿争当 我们也是特别强调了这个地方 非常期待它一直持续横盘 在这儿冲上去的时候 昨天也说过了 可能会再次回落测试 对吧 你要做的就是继续等它测试 测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空 就这么简单啊没破这个曲折线之前你就永远让为他吃成有效 来来的比也是一样对不对 昨天我们说了回来你就再做这么就给你一次机会吗 前期高两条水平阻力位还是压住了 对吧啊然后这小周期这个曲折线就忽略就行了 啊这可有可无的东西",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "可能会再次回落测试 对吧 你要做的就是继续等它测试 测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空",
+  "exit_rule": "可能会再次回落测试 对吧 你要做的就是继续等它测试 测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "可能会再次回落测试 对吧 你要做的就是继续等它测试 测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空 就这么简单啊没破这个曲折线之前你就永远让为他吃成有效 来来的比也是一样对不对 昨天我们说了回来你就再做这么就给你一次机会吗",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次机会"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2193
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "可能会再次回落测试 对吧 你要做的就是继续等它测试 测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "可能会再次回落测试 对吧 你要做的就是继续等它测试 测试曲折线继续做多如果单一线跌破可以去短线的清仓的追空"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

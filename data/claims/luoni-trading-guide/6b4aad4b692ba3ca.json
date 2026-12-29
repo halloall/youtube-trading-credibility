@@ -1,0 +1,69 @@
+{
+  "claim_id": "6b4aad4b692ba3ca",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "NtK8FDgImc4",
+  "source_url": "https://www.youtube.com/watch?v=NtK8FDgImc4",
+  "published_at": null,
+  "title": "10月20日-比特币支撑位反复扫2000点，这种走势通常怎么结束？",
+  "language": "zh-Hans",
+  "quoted_text": "不用太着急 整体的方向还是认为在这样的一个大的区间里面去振荡 目前还是处于区间中部 这个地方非常的随机 听明白 非常随机 不太适合做一些大的方向性的交易 在这里就是下一根是什么 你都没法去判断 你重点要去做的依然还是等它来下面支撑位做多 等它再上催 上面处理位去做空 回了吧就这么简单 然后这个地方能不能参与也能 小试图级别这一波的上涨 你看 拉出一个非非拨辑回调线 你会发现价格精准的测试流是1.8的回调位 对吧 这就是黄金就这么准 所以如果你是小试图周期交易 又会飞播的话",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "听明白 非常随机 不太适合做一些大的方向性的交易 在这里就是下一根是什么 你都没法去判断 你重点要去做的依然还是等它来下面支撑位做多 等它再上催 上面处理位去做空 回了吧就这么简单 然后这个地方能不能参与也能 小试图级别这一波的上涨",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    616,
+    2293
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "听明白 非常随机 不太适合做一些大的方向性的交易 在这里就是下一根是什么 你都没法去判断 你重点要去做的依然还是等它来下面支撑位做多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

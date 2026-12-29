@@ -1,0 +1,80 @@
+{
+  "claim_id": "85aaa8ed5ef8ef09",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "xPrVIL-YZiM",
+  "source_url": "https://www.youtube.com/watch?v=xPrVIL-YZiM",
+  "published_at": "2026-12-16T03:54:41Z",
+  "title": "12月16日-比特币小周期维持震荡偏空，关注前低支撑做多机会。",
+  "language": "zh-Hans",
+  "quoted_text": "对于偏空的一个行情 我们尽量是保持阻力位 做空的频率或者说藏位 都要比下面做多要大一点 对吧 时常时间也会久一点 你在下面去做多也没问题 但是你的仓位和持长时间都要小 明白了 这是做交易的最基本的东西 你一定要顺应这个大的趋势去做 然后再看一下黄金 黄金这个昨天晚上我们直播的时候 给了一个非常棒的一个策略 好 昨天直播时候在这 在这 好 昨天晚上我们8点多直播在这 好 我们这一波小周期 看出了一个非常明显的多头",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "做空的频率或者说藏位 都要比下面做多要大一点 对吧 时常时间也会久一点 你在下面去做多也没问题 但是你的仓位和持长时间都要小 明白了 这是做交易的最基本的东西",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点",
+  "risk_rule": "对吧 时常时间也会久一点 你在下面去做多也没问题 但是你的仓位和持长时间都要小 明白了 这是做交易的最基本的东西",
+  "filters": [
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    167,
+    2374
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "对于偏空的一个行情 我们尽量是保持阻力位"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

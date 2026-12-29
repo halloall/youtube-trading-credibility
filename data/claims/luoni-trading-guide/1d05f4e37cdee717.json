@@ -1,0 +1,82 @@
+{
+  "claim_id": "1d05f4e37cdee717",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "A1U9ZdRjutY",
+  "source_url": "https://www.youtube.com/watch?v=A1U9ZdRjutY",
+  "published_at": "2026-12-18T08:06:19Z",
+  "title": "12月18日-比特币反弹精准触及压力位，回落行情还会持续吗？",
+  "language": "zh-Hans",
+  "quoted_text": "这个地方有可能会走一个突破 回彩一下看得没有机会再往上冲一冲 有可能会有这个动作出现啊 然后甚至说快一点往上冲 因为一小时级别很明显这一段 那是一个非常明显的一个历节的表现 也就是今天很有可能是震荡了 今天怎么样 周五了 我说了很多次啊 周五新开仓你尽量就了结掉 甚至是不新开仓 明白了 然后这一段你也可以拉一个Fable 如果你看多的话 对吧 现在是测试50%的毁调位 想去看多了 回来测试61.8% 也能看多 明白了 然后就是周五 周五",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "周五了 我说了很多次啊 周五新开仓你尽量就了结掉 甚至是不新开仓 明白了 然后这一段你也可以拉一个Fable",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这一波反弹 那你第一目标就是23.6% 或者说前面这一片叫一米级曲车 同时也是这个小高点 这一片作为你的第一目标",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "周五了 我说了很多次啊 周五新开仓你尽量就了结掉 甚至是不新开仓 明白了 然后这一段你也可以拉一个Fable 现在是测试50%的毁调位 想去看多了 回来测试61.8% 也能看多 明白了 然后就是周五 周五",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1051,
+    2608
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "这个地方有可能会走一个突破 回彩一下看得没有机会再往上冲一冲 有可能会有这个动作出现啊 然后甚至说快一点往上冲"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 23.6,
+      "unit": "percent",
+      "fraction": null,
+      "text": "这一波反弹 那你第一目标就是23.6% 或者说前面这一片叫一米级曲车 同时也是这个小高点 这一片作为你的第一目标"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

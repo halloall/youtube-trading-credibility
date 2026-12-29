@@ -1,0 +1,75 @@
+{
+  "claim_id": "8117876be4fdae9e",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "r3wGi7U5E4g",
+  "source_url": "https://www.youtube.com/watch?v=r3wGi7U5E4g",
+  "published_at": null,
+  "title": "10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？",
+  "language": "zh-Hans",
+  "quoted_text": "因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式 是等它掉下来 如果再给你这样的一个测试 再去考虑做多 这个时候你的经常位在这 对吧 只算还是一样避开它往下放 这个时候你的影馈比 其实就是非常可以的了 所以线接的无论多空 你都等一等 当然你这里有多单已经持仓的就耐心持有 小空的话往上走 测试上的时候再去短空",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "exit_rule": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "stop_rule": "因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方",
+  "target_rule": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1514
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

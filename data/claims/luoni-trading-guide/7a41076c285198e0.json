@@ -1,0 +1,84 @@
+{
+  "claim_id": "7a41076c285198e0",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "你只在关键位置去动手就行了 这里是关键位置 对吧 前高这有小小的倾倉短空的机会 但你要知道你要顺势交易 所以只有在你支撑位做多的时候 仓位可以稍微大一点 持仓时间可以稍微长一点 再看一下热线图 热线图这个地方前期被突破之后 现在基本上宣告多头了 所以现在我们需要再等一根阳线的突破才可以 而且这根力度最好是大一点 如果特别小的话 很有可能就会再一次回调 到时候出现的时候我们再说 总之保持多头 然后一带方也是一样 继续保持4LGB的趋势线 沿着它正当上行 现在又测试 对吧 你看测试之后立马给根阳线 还是蛮敏感的 这个地方还是跟比特币一样",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "所以只有在你支撑位做多的时候 仓位可以稍微大一点 持仓时间可以稍微长一点 再看一下热线图 热线图这个地方前期被突破之后",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的",
+  "risk_rule": "所以只有在你支撑位做多的时候 仓位可以稍微大一点 持仓时间可以稍微长一点 再看一下热线图 热线图这个地方前期被突破之后",
+  "filters": [
+    "breakout",
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "很有可能就会再一次回调 到时候出现的时候我们再说 总之保持多头 然后一带方也是一样 继续保持4LGB的趋势线",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1428
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所以只有在你支撑位做多的时候 仓位可以稍微大一点 持仓时间可以稍微长一点 再看一下热线图 热线图这个地方前期被突破之后"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

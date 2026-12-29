@@ -1,0 +1,78 @@
+{
+  "claim_id": "f822aace1f8465cc",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "mj4AjdJ_tT4",
+  "source_url": "https://www.youtube.com/watch?v=mj4AjdJ_tT4",
+  "published_at": null,
+  "title": "10月23日-比特币再次下探80000，这个位置为什么被反复测试？",
+  "language": "zh-Hans",
+  "quoted_text": "这里也是日线图级别的非常关键的小地点 大概也能撑住 说不定这里就是今年的地点了 好吧 这个位置最近一定要重点关注一下 再看一下原油这一波肯定是给您又吃爽了 原油这里做了N次多了 对不对 然后你的目标昨天说了前期高连章 就顺利指引 顺利指引现在怎么办?也是一个可以空的地方 前提是一个止损必须避开这个影片往上放 能接受再考虑在这去做空 明白了 如果价格再来一次证 你就再做多一次 回了吧 就这么简单 每天我都在给你们做这样的交易计划",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "能接受再考虑在这去做空 明白了 如果价格再来一次证 你就再做多一次 回了吧 就这么简单 每天我都在给你们做这样的交易计划",
+  "exit_rule": "对不对 然后你的目标昨天说了前期高连章",
+  "stop_rule": "就顺利指引 顺利指引现在怎么办?也是一个可以空的地方 前提是一个止损必须避开这个影片往上放",
+  "target_rule": "然后你的短期目标就可以认为 价格会不会在这个时间调整 短期目标就看向浅高 看向这个水平阻力位",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这个位置最近一定要重点关注一下 再看一下原油这一波肯定是给您又吃爽了 原油这里做了N次多了 能接受再考虑在这去做空 明白了 如果价格再来一次证 你就再做多一次 回了吧 就这么简单 每天我都在给你们做这样的交易计划",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1208,
+    2704
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "能接受再考虑在这去做空 明白了 如果价格再来一次证 你就再做多一次 回了吧 就这么简单 每天我都在给你们做这样的交易计划"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "然后你的短期目标就可以认为 价格会不会在这个时间调整 短期目标就看向浅高 看向这个水平阻力位"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

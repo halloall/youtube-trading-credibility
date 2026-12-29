@@ -1,0 +1,82 @@
+{
+  "claim_id": "fb75b85f47abe180",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Qo9L74m5fOM",
+  "source_url": "https://www.youtube.com/watch?v=Qo9L74m5fOM",
+  "published_at": null,
+  "title": "10月19日-比特币支撑有效的情况下，本周冲90000需要哪些条件？",
+  "language": "zh-Hans",
+  "quoted_text": "本周还是一样 重点关注的就是价格继续往上冲的时候 测试这些关键的多重压制的位置去考虑做空 然后继续往下掉的时候 测试底部的视频支撑位 继续考虑去做多就好了 其他的位置尽量先不碰 有人说这根趋势线被突破了 这个趋势线目前来看可有可无 你不理他都行 他明白了 重点还是上下两个水平的位置 耐心的等一等 机会是瞪出来的 最近黄天波动比较小 不太适合去做一些趋势的行情 只适合在正当区间里面去操作",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "测试这些关键的多重压制的位置去考虑做空 然后继续往下掉的时候 测试底部的视频支撑位 继续考虑去做多就好了 其他的位置尽量先不碰 有人说这根趋势线被突破了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "在小石图你的目标就非常清晰了 就左边的高点 12345往上看就行了 懂了吧 线阶段有多单级持藏",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    457,
+    2190
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "测试底部的视频支撑位 继续考虑去做多就好了 其他的位置尽量先不碰 有人说这根趋势线被突破了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "在小石图你的目标就非常清晰了 就左边的高点 12345往上看就行了 懂了吧 线阶段有多单级持藏"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

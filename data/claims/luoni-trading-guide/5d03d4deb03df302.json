@@ -1,0 +1,82 @@
+{
+  "claim_id": "5d03d4deb03df302",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "xPrVIL-YZiM",
+  "source_url": "https://www.youtube.com/watch?v=xPrVIL-YZiM",
+  "published_at": "2026-12-16T03:54:41Z",
+  "title": "12月16日-比特币小周期维持震荡偏空，关注前低支撑做多机会。",
+  "language": "zh-Hans",
+  "quoted_text": "就会更长一些 能听明白了 来再看以太坊 同样没有变化 小周期依然是区间交易 这个正当区间 我也提前标给你们了 然后昨天给了一个一小时级别 这里拉了一个非帮大气的回调线 然后50% 38.2%这几个交易机会 说过了 比如说今天在网上充50 你依然可以去空 在网上充 61.8依然可以去空 好吧 然后做多的机会 同样 只有一个就是前期低点帐 如果掉下来 我们在这去做多 然后也是这里 你还是可以参考一根趋势线 比如说想上测试趋势线 一起去空都行 好吧 那昨天你看到了是这里的38.2测试 其实同时也是前期的这个",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "说过了 比如说今天在网上充50 你依然可以去空 在网上充 61.8依然可以去空 好吧 然后做多的机会 同样 只有一个就是前期低点帐 如果掉下来 我们在这去做多 然后也是这里 你还是可以参考一根趋势线",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "38.2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1756
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就会更长一些 能听明白了 来再看以太坊 同样没有变化 小周期依然是区间交易 这个正当区间 我也提前标给你们了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

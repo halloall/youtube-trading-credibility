@@ -1,0 +1,89 @@
+{
+  "claim_id": "546bd5c0e2408e64",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "对不对 每天我都在给你们做交易计划 我的视频就相当于在给你做交易计划 我视频力和群里都不很担 但是该有的方向位置 我都会给到你 对不对 这一段你也可以画一根趋势线 这是第一次画的趋势线 然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗 对不对 再次测试 这儿又可以做空 对吧 短期在这个区间 再去看调整 然后我如果向下跌破 我们就继续往下看 现在跌破就是这个为毒的事情了 4LGB跌破 然后怎么办 短期可以清倉追空在这跌破之后 然后重中之重依然是关注底部支撑",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "对不对 再次测试 这儿又可以做空 对吧 短期在这个区间 再去看调整 然后我如果向下跌破 我们就继续往下看",
+  "exit_rule": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗",
+  "stop_rule": null,
+  "target_rule": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "但是该有的方向位置 我都会给到你 对不对 这一段你也可以画一根趋势线 这是第一次画的趋势线 然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    699,
+    2438
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "对不对 再次测试 这儿又可以做空 对吧 短期在这个区间 再去看调整 然后我如果向下跌破 我们就继续往下看"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "对不对 再次测试 这儿又可以做空 对吧 短期在这个区间 再去看调整 然后我如果向下跌破 我们就继续往下看"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "d14c55060b62254a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "14sTCZs-q70",
+  "source_url": "https://www.youtube.com/watch?v=14sTCZs-q70",
+  "published_at": null,
+  "title": "年初巨献！！Wyckoff努力与结果超级指标，专业交易员的趋势反转探测工具，结合成交量支撑阻力简直无敌，简单好用！ #wyckofftrading #聪明钱指标 #成交量指标",
+  "language": "zh-Hans",
+  "quoted_text": "指标显示的阻力位 或者固定的指营比例等方式 通投的规则正相反 第一 MCD指标要与价格出现协调的顶背力 第二顶背力形成的过程中 EVERX指标要在30参考线的上方 出现死差信号 两个条件全部满足 自差所对应的K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场位置 只损选择在 VS指标显示的最近阻力位置附近 指营同样选择分批指营的方式 可以看到 这比交易的盈利空间非常可观 好了 娱乐节目没有任何投资建议 如果你已经考虑使用这套交易策略 一定要在经常做的品种和时间周期回测复盘",
+  "asset_class": "equity",
+  "assets": [
+    "MCD"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "自差所对应的K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场位置 只损选择在",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1311,
+    2609
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "MCD",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "指标显示的阻力位 或者固定的指营比例等方式 通投的规则正相反 第一 MCD指标要与价格出现协调的顶背力"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

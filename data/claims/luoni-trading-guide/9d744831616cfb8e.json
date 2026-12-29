@@ -1,0 +1,84 @@
+{
+  "claim_id": "9d744831616cfb8e",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "xPrVIL-YZiM",
+  "source_url": "https://www.youtube.com/watch?v=xPrVIL-YZiM",
+  "published_at": "2026-12-16T03:54:41Z",
+  "title": "12月16日-比特币小周期维持震荡偏空，关注前低支撑做多机会。",
+  "language": "zh-Hans",
+  "quoted_text": "同样 只有一个就是前期低点帐 如果掉下来 我们在这去做多 然后也是这里 你还是可以参考一根趋势线 比如说想上测试趋势线 一起去空都行 好吧 那昨天你看到了是这里的38.2测试 其实同时也是前期的这个 关键的支撑阻力转换位的测试 这给了两次小短空的机会 今天有可能会在网上穿一下 你最好在50和61.8区做空会比较合适 好再看一下Near还是要再提醒一下大家 现阶段依然是空难耐心吃仓 做多的话去等一等 测试区日县这里一个做多的机会就好了 这里非常好的机会耐心的去等一下 日县土级别 来到这的话基本上也是前期的这样的一个小高点的附近",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "同样 只有一个就是前期低点帐 如果掉下来 我们在这去做多 然后也是这里 你还是可以参考一根趋势线 关键的支撑阻力转换位的测试 这给了两次小短空的机会 今天有可能会在网上穿一下 你最好在50和61.8区做空会比较合适",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "关键的支撑阻力转换位的测试 这给了两次小短空的机会 今天有可能会在网上穿一下 你最好在50和61.8区做空会比较合适",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1922
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "关键的支撑阻力转换位的测试 这给了两次小短空的机会 今天有可能会在网上穿一下 你最好在50和61.8区做空会比较合适"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

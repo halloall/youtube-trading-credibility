@@ -1,0 +1,81 @@
+{
+  "claim_id": "2b13e8706a38c758",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "r3wGi7U5E4g",
+  "source_url": "https://www.youtube.com/watch?v=r3wGi7U5E4g",
+  "published_at": null,
+  "title": "10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？",
+  "language": "zh-Hans",
+  "quoted_text": "尤其是现在正在测试日线图级别的水平支撑 4L级别其实也是前期的高低点的支撑带 这个地方是没有被跌破的 不要认为破了去追空非常危险 唯一的能小短空的地方就是等他再一次回来 测试趋势线或者说以这个速率测试前期高点 水平阻力位和趋势线的一个双重压制 这里是有一些空的机会 否则现在是不太适合去做空的 然后现在能不能做多呢也不太适合 因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "水平阻力位和趋势线的一个双重压制 这里是有一些空的机会 否则现在是不太适合去做空的 然后现在能不能做多呢也不太适合 因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方",
+  "exit_rule": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "stop_rule": "因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方",
+  "target_rule": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "不要认为破了去追空非常危险 唯一的能小短空的地方就是等他再一次回来 测试趋势线或者说以这个速率测试前期高点",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1362
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "因为位置不太好 如果你在这做多的话 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "a68c4954b2f27f5d",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Qo9L74m5fOM",
+  "source_url": "https://www.youtube.com/watch?v=Qo9L74m5fOM",
+  "published_at": null,
+  "title": "10月19日-比特币支撑有效的情况下，本周冲90000需要哪些条件？",
+  "language": "zh-Hans",
+  "quoted_text": "水平支撑拉出来 这两个交叉的位置 双重支撑位 这是一个今天日内交易 比较好的一个经常做多的位置 这个地方为什么掉下来 来我们把肥胞胎期的扩展线拿出来 你就知道了 又是一个百分百扩展为的测试 对非常标准的一个测试 这个我们教了很多次了 现在你要做的就是继续等 等测试下面支撑位 我们继续再去做多就行了 好吧 然后今天给大家提个醒 这一周的周六 咱们社区内部还是依然会进行一起 干活直播分享 周六晚上八点 大家提前定好闹钟 具体的内容到时候我们会发海报出来 好了 以上就是今天罗英的策略 全部的内容",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "水平支撑拉出来 这两个交叉的位置 双重支撑位 这是一个今天日内交易 比较好的一个经常做多的位置 对非常标准的一个测试 这个我们教了很多次了 现在你要做的就是继续等 等测试下面支撑位 我们继续再去做多就行了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "在小石图你的目标就非常清晰了 就左边的高点 12345往上看就行了 懂了吧 线阶段有多单级持藏",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    900,
+    2190
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "对非常标准的一个测试 这个我们教了很多次了 现在你要做的就是继续等 等测试下面支撑位 我们继续再去做多就行了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "在小石图你的目标就非常清晰了 就左边的高点 12345往上看就行了 懂了吧 线阶段有多单级持藏"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

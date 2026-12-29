@@ -1,0 +1,80 @@
+{
+  "claim_id": "7e79aead9e0d35ab",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Qo9L74m5fOM",
+  "source_url": "https://www.youtube.com/watch?v=Qo9L74m5fOM",
+  "published_at": null,
+  "title": "10月19日-比特币支撑有效的情况下，本周冲90000需要哪些条件？",
+  "language": "zh-Hans",
+  "quoted_text": "这里就不用再去考虑它了 然后小试图级别的这一根趋日线很明显 你甚至是可以去做一些修正 对呀 明显是一个加速上信 然后现在价格充上去回落 要落哪里呢 就是前期这个转换 正好是趋日线这里 水平支撑拉出来 这两个交叉的位置 双重支撑位 这是一个今天日内交易 比较好的一个经常做多的位置 这个地方为什么掉下来 来我们把肥胞胎期的扩展线拿出来 你就知道了 又是一个百分百扩展为的测试 对非常标准的一个测试 这个我们教了很多次了 现在你要做的就是继续等 等测试下面支撑位 我们继续再去做多就行了",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "水平支撑拉出来 这两个交叉的位置 双重支撑位 这是一个今天日内交易 比较好的一个经常做多的位置 对非常标准的一个测试 这个我们教了很多次了 现在你要做的就是继续等 等测试下面支撑位 我们继续再去做多就行了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "你就该指引指引 可以留一部分仓位 继续往上看一看 在小石图你的目标就非常清晰了 就左边的高点",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    808,
+    2190
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "对非常标准的一个测试 这个我们教了很多次了 现在你要做的就是继续等 等测试下面支撑位 我们继续再去做多就行了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "你就该指引指引 可以留一部分仓位 继续往上看一看 在小石图你的目标就非常清晰了 就左边的高点"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

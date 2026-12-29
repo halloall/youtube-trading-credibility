@@ -1,0 +1,82 @@
+{
+  "claim_id": "0211d0defa4856c9",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "QfpiveDGJTk",
+  "source_url": "https://www.youtube.com/watch?v=QfpiveDGJTk",
+  "published_at": null,
+  "title": "9月10日-黄金反复试探趋势线，今晚PPI见分晓！",
+  "language": "zh-Hans",
+  "quoted_text": "所有给你私信的 给你一个什么Q群号啊 什么乱七八糟东西的 一定要小心 好吧 我可以跟你讲百分之百是诈骗 不要理就行了 好吧 大家保护好自己啊 这个我保护不了你们啊 我只能提醒到位啊 来再看一下这个ZC 昨天还说了啊 这点可能直接冲上去 对不对 什么叫做 逢低错多不等于你可以先去做空 这里犹豫期往下走 包括23.6跌破 我们也是看去向下走的 但是它就是硬要往上去 你怎么办呢 你要考虑到这种情况 对吧 我们看回条 我们不做空了 而这个地方突破只有小周期在这 突破力度是有限的 所以你现在看到这种小汇条",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "昨天还说了啊 这点可能直接冲上去 对不对 什么叫做 逢低错多不等于你可以先去做空 这里犹豫期往下走 对吧 我们看回条 我们不做空了 而这个地方突破只有小周期在这 突破力度是有限的 所以你现在看到这种小汇条",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之百"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1745
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "对吧 我们看回条 我们不做空了 而这个地方突破只有小周期在这 突破力度是有限的 所以你现在看到这种小汇条"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 90.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

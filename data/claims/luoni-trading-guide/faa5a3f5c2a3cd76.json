@@ -1,0 +1,77 @@
+{
+  "claim_id": "faa5a3f5c2a3cd76",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "xPrVIL-YZiM",
+  "source_url": "https://www.youtube.com/watch?v=xPrVIL-YZiM",
+  "published_at": "2026-12-16T03:54:41Z",
+  "title": "12月16日-比特币小周期维持震荡偏空，关注前低支撑做多机会。",
+  "language": "zh-Hans",
+  "quoted_text": "在这去做一个反向的反弹 1比1 1比2 都是一个非常好的进场位 对原油 最近也是跌了蛮久了 多时候在这抓一些小反弹 概率还是蛮大的 然后很有可能就在今天 因为今天有API和EIA的数据",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "1比2 都是一个非常好的进场位",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1202,
+    2583
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "在这去做一个反向的反弹"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "在这拉了个飞波 61.8%的一个目标位 价格是影线直接到了 但是我们给指引的时候是会往上收一点"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

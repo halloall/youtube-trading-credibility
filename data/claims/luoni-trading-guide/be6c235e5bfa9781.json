@@ -1,0 +1,81 @@
+{
+  "claim_id": "be6c235e5bfa9781",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "KrZbqvRm4oM",
+  "source_url": "https://www.youtube.com/watch?v=KrZbqvRm4oM",
+  "published_at": null,
+  "title": "10月29日-比特币8万拉锯战，还要磨多久才能选出方向？",
+  "language": "zh-Hans",
+  "quoted_text": "其实我们在上一段这里就已经看出来了 很明显的力量不足 所以我之前一直说如果下一波冲上去 你在9万附近 也是需要离场 再等回调 我们再去考虑的 所以现阶段是不是个进场 如果你是日线图交易 那就无所谓 这一片随时可以进 你的止损最少在他下面 能接受再去考虑作多 而这是一个相对长期的一个持藏 如果在小周期日内的交易 那就没有特别多的交易机会了 只有这些关键位置的参与的机会 对吧 短期关键位置参与 比如说今天再次来这 这有一些断度 对吧 下一次再次来前高 有一些短空 就这些操作 其他的没有 中间你再去操作就非常随机了",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "也是需要离场 再等回调 我们再去考虑的 所以现阶段是不是个进场 如果你是日线图交易 那就无所谓",
+  "exit_rule": "也是需要离场 再等回调 我们再去考虑的 所以现阶段是不是个进场 如果你是日线图交易 那就无所谓",
+  "stop_rule": "这一片随时可以进 你的止损最少在他下面 能接受再去考虑作多 而这是一个相对长期的一个持藏 如果在小周期日内的交易",
+  "target_rule": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "那就没有特别多的交易机会了 只有这些关键位置的参与的机会 对吧 短期关键位置参与 比如说今天再次来这 这有一些断度 对吧 下一次再次来前高 有一些短空 就这些操作 其他的没有 中间你再去操作就非常随机了",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1364
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "也是需要离场 再等回调 我们再去考虑的 所以现阶段是不是个进场 如果你是日线图交易 那就无所谓"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

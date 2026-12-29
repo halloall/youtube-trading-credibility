@@ -1,0 +1,81 @@
+{
+  "claim_id": "d7ead591a5c5477c",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "NtK8FDgImc4",
+  "source_url": "https://www.youtube.com/watch?v=NtK8FDgImc4",
+  "published_at": null,
+  "title": "10月20日-比特币支撑位反复扫2000点，这种走势通常怎么结束？",
+  "language": "zh-Hans",
+  "quoted_text": "对吧 无论它能不能调到这 从中间起飞也是一样 非常好的一个动作 然后现在在小周期的情况也是 4小时级别这个支撑位先看好啊 端期内还不会跌破 然后一小时级别 我们之前给了这个像像曲直线 这两个点确定了这根线 然后你要去做空 第一个位置就在这 看到了吗 当然前期这里的一个转换位 也是一个空的位置啊 然后现在你看今天又测试一次 这个地方啊 需要注意一下 小周期这里 这一次没有创新低 很有可能这里会压不住 但是还是那句话 没有破之前",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这两个点确定了这根线 然后你要去做空 第一个位置就在这 看到了吗 当然前期这里的一个转换位",
+  "exit_rule": "日线突围是一样 这个位置必须在网上破 破了之后看9万 9万的时候短线的离场看回落 然后继续往上看",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "也是一个空的位置啊 然后现在你看今天又测试一次 这个地方啊 需要注意一下 小周期这里 这一次没有创新低",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    77,
+    2291
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "4小时级别这个支撑位先看好啊 端期内还不会跌破 然后一小时级别 我们之前给了这个像像曲直线"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "日线突围是一样 这个位置必须在网上破 破了之后看9万 9万的时候短线的离场看回落 然后继续往上看"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2026-12-29T07:57:46Z
-Total testable claims: 473
+Generated: 2026-12-29T08:28:04Z
+Total testable claims: 474
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 1 testable
 
@@ -21,10 +21,11 @@ No testable claims.
 
 No testable claims.
 
-## 罗尼交易指南 (luoni-trading-guide, UCWRAtzLosbGhVt4-fDDSNPw) - 18 testable
+## 罗尼交易指南 (luoni-trading-guide, UCWRAtzLosbGhVt4-fDDSNPw) - 19 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| d81a435260975a9d | GOLD | daily | entry: 很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧 / stop: 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 / target/exit: 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式 |
 | 0665fe0baeeda459 | GOLD | daily | entry: 要着急再去空了等这个位置等这里等它再来测试想要空在上面去空明白了然后回来你在趋势线这里置音然后可以再 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不 / stop: 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行 / target/exit: 它好吧你的目标都先看到前高一旦这儿完成突破那基本上就要奔到这个位置去了来继续再看一下原油原油没有太大 |
 | 0ab8021fcb04eb4d | CL | daily | entry: 8 % 这两个位置如果能测试到再去做多它然后就是如果极限的回调再次跌下来再次测试这个水平支撑位我们在下面再多 / stop: 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行 / target/exit: 它好吧你的目标都先看到前高一旦这儿完成突破那基本上就要奔到这个位置去了来继续再看一下原油原油没有太大 |
 | 0bbea590b407ff65 | CL | daily | entry: 它好吧你的目标都先看到前高一旦这儿完成突破那基本上就要奔到这个位置去了来继续再看一下原油原油没有太大 / stop: 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行 / target/exit: 它好吧你的目标都先看到前高一旦这儿完成突破那基本上就要奔到这个位置去了来继续再看一下原油原油没有太大 |

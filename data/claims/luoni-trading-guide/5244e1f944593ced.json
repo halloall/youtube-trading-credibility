@@ -1,0 +1,70 @@
+{
+  "claim_id": "5244e1f944593ced",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "NtK8FDgImc4",
+  "source_url": "https://www.youtube.com/watch?v=NtK8FDgImc4",
+  "published_at": null,
+  "title": "10月20日-比特币支撑位反复扫2000点，这种走势通常怎么结束？",
+  "language": "zh-Hans",
+  "quoted_text": "然后近期的空依然是在做的是次趋势的回调 主趋势在哪里 依然是在这里 还是相对偏多的 分清楚自己在什么周期做的什么交易 来再看一下红金 红金四小时也还是被这根下降趋势县压着 对吧 我们在等这里的测试去空了 来一小时看一下就明确一点 等这个位置去做空 然后结果昨天的价格来到之前的小小的组理位 测试一下直接掉下来 现在也是一样 不用太着急 整体的方向还是认为在这样的一个大的区间里面去振荡 目前还是处于区间中部 这个地方非常的随机 听明白 非常随机 不太适合做一些大的方向性的交易 在这里就是下一根是什么 你都没法去判断 你重点要去做的依然还是等它来下面支撑位做多",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "等这个位置去做空 然后结果昨天的价格来到之前的小小的组理位 测试一下直接掉下来 现在也是一样 听明白 非常随机 不太适合做一些大的方向性的交易 在这里就是下一根是什么 你都没法去判断 你重点要去做的依然还是等它来下面支撑位做多",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    454,
+    2293
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "听明白 非常随机 不太适合做一些大的方向性的交易 在这里就是下一根是什么 你都没法去判断 你重点要去做的依然还是等它来下面支撑位做多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

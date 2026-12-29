@@ -1,0 +1,83 @@
+{
+  "claim_id": "f3730ba9c280f425",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "QfpiveDGJTk",
+  "source_url": "https://www.youtube.com/watch?v=QfpiveDGJTk",
+  "published_at": null,
+  "title": "9月10日-黄金反复试探趋势线，今晚PPI见分晓！",
+  "language": "zh-Hans",
+  "quoted_text": "就这几种情况没有别的了 然后极端的情况也说了 就是四二级别出现这种超声回调 能测试到50% 61.8%之后 我们再去做多 其他的不用理 好再看一下一大榜 一大榜 同样啊 4LGB这根上升趋势线依然称之了 对吧 未来有机会啊 继续这样向下运行的话 我们就继续保持这些关键 执程为做空的思路嘛 对不对 无非我每天讲他就是想让你多提高一下警惕啊 该有的提醒我要给到你 你只需要去在关键的位置进程就行了 其他的不要想太多 好吧 然后有个事情要跟大家再提醒一下 最近发现我后台多了 太多太多一些诈骗留言了",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "61.8%之后 我们再去做多 其他的不用理 好再看一下一大榜 一大榜 同样啊 4LGB这根上升趋势线依然称之了 对吧 未来有机会啊 继续这样向下运行的话 我们就继续保持这些关键 执程为做空的思路嘛 对不对",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1443
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就这几种情况没有别的了 然后极端的情况也说了 就是四二级别出现这种超声回调 能测试到50%"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 90.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

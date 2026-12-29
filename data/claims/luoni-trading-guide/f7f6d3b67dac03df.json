@@ -1,0 +1,73 @@
+{
+  "claim_id": "f7f6d3b67dac03df",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "DBUUoQPnxu0",
+  "source_url": "https://www.youtube.com/watch?v=DBUUoQPnxu0",
+  "published_at": null,
+  "title": "9月14日-比特币两次精准测试支撑后反弹，信号比点位更值得复盘",
+  "language": "zh-Hans",
+  "quoted_text": "水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多 来测试到前高之后这里依然是有一些短空的交易机会 然后在大级别日线和周线本周就期盼一下 能不能持续法律上涨最终出现大洋线 能够突破掉这个阻力带 一旦突破之后就是中耳巴颈的开启多头的时候 耐心等待一下 再看一下以太坊同样 4条纸别依然是在这个区间里面去整张调整 这个地方出现了一个突破回彩的一个状态 直接扫回来的一个状态 这个地方很多人就会觉得是不是假突破 实际上你放到4小时级别去看的话 这个地方等收线之后你是不可能去追多的",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

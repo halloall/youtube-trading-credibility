@@ -1,0 +1,81 @@
+{
+  "claim_id": "c74890b48642c3b9",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Qo9L74m5fOM",
+  "source_url": "https://www.youtube.com/watch?v=Qo9L74m5fOM",
+  "published_at": null,
+  "title": "10月19日-比特币支撑有效的情况下，本周冲90000需要哪些条件？",
+  "language": "zh-Hans",
+  "quoted_text": "我们拉收盘架的话 非常明显 价格是在测试61.8的直升位 对吧 有这个位置就继续进场做多就行了 然后这里的趋势线其实是我们可以去修正两条趋势线 这里一条 这里修正一条 这个位置也是一样 测试趋势线依然是一个考虑做多的位置 听明白了 这没进场的话 等一等 这可能会磨一下 没那么快 磨一下测试一个更好的位置 只损最少在这 对吧 看个多 到这已经45倍影溃笔了 非常夸张了 来继续看下一个黄金 混凝呢 这个价格依然是4小时趋势县压着 整体是偏空的",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "我们拉收盘架的话 非常明显 价格是在测试61.8的直升位 对吧 有这个位置就继续进场做多就行了 然后这里的趋势线其实是我们可以去修正两条趋势线 这里一条 这里修正一条 这个位置也是一样 测试趋势线依然是一个考虑做多的位置",
+  "exit_rule": "下一个目标就是只本9万 9万的时候再次强调之前强调过 一定要这里的多单先短期的离场 如果你是做小周期波段的9万就离场",
+  "stop_rule": null,
+  "target_rule": "下一个目标就是只本9万 9万的时候再次强调之前强调过 一定要这里的多单先短期的离场 如果你是做小周期波段的9万就离场 在小石图你的目标就非常清晰了 就左边的高点 12345往上看就行了 懂了吧 线阶段有多单级持藏",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "对吧 看个多 到这已经45倍影溃笔了 非常夸张了 来继续看下一个黄金 混凝呢",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 45.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "45倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    204,
+    2190
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "我们拉收盘架的话 非常明显 价格是在测试61.8的直升位 对吧 有这个位置就继续进场做多就行了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "下一个目标就是只本9万 9万的时候再次强调之前强调过 一定要这里的多单先短期的离场 如果你是做小周期波段的9万就离场"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

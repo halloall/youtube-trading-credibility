@@ -1,0 +1,97 @@
+{
+  "claim_id": "515bea1c5a8cad3a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "现在跌破就是这个为毒的事情了 4LGB跌破 然后怎么办 短期可以清倉追空在这跌破之后 然后重中之重依然是关注底部支撑 我们继续去做多了一个思路 回了吧 黄金非常明确了 黄金都明确的不能再明确了 精准的不能再精准了 大多数情况 你都是因为没有耐心去等待一个好的位置去进场 以及进场之后的仓位管理不合适 以及执行支损不合适 导致你都亏钱 根本就不是说开错了方向亏钱 听明白了 再看一下这个原油 原油最近呢 沿着趋势线正当上行 这里我说了 可能会来来回回反反复复 然后趋势线跌破这音乐 不要去追空 没有操作空间啊 要做的就是等它继续掉下来",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "我们继续去做多了一个思路 回了吧 黄金非常明确了 黄金都明确的不能再明确了 精准的不能再精准了 大多数情况 你都是因为没有耐心去等待一个好的位置去进场 以及进场之后的仓位管理不合适 以及执行支损不合适",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗",
+  "risk_rule": "大多数情况 你都是因为没有耐心去等待一个好的位置去进场 以及进场之后的仓位管理不合适 以及执行支损不合适",
+  "filters": [
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    903,
+    2438
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "现在跌破就是这个为毒的事情了 4LGB跌破 然后怎么办 短期可以清倉追空在这跌破之后 然后重中之重依然是关注底部支撑"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "现在跌破就是这个为毒的事情了 4LGB跌破 然后怎么办 短期可以清倉追空在这跌破之后 然后重中之重依然是关注底部支撑"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "这里我说了 可能会来来回回反反复复 然后趋势线跌破这音乐 不要去追空 没有操作空间啊 要做的就是等它继续掉下来"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "然后这个高点出来 我们修正一次趋势线 这个修正的趋势线还明显 在这一次测试 对下来 然后下一次你的目标不就是这里吗"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

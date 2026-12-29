@@ -1,0 +1,81 @@
+{
+  "claim_id": "9838eff6b244fd92",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "a9bl3qhYtvU",
+  "source_url": "https://www.youtube.com/watch?v=a9bl3qhYtvU",
+  "published_at": null,
+  "title": "比特币横盘三周，小周期多次支撑位做多机会，耐心等待日线完成突破",
+  "language": "zh-Hans",
+  "quoted_text": "往下跌破 怎么办? 建议来到最少50% 或者说再往下来到61.8% 两个位置再去考虑接受 好吧 其他就不用管它了 然后往上突破是最好的 这是我们最想看到的突破完成直接追 如果回彩继续装上上车就行了 现在的比特币依然保持这样的一个回调 找支撑做多的思路就行了 没有其他的可以动的 现在在测试算是28.2回调位 这个位置有可能直接起来 也可能往下两个位置去测试 总之你要做的就是回调找支撑去做多就行了 四条是短期来看其实动能还是在这了",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "找支撑做多的思路就行了 没有其他的可以动的 现在在测试算是28.2回调位 这个位置有可能直接起来 也可能往下两个位置去测试 总之你要做的就是回调找支撑去做多就行了 四条是短期来看其实动能还是在这了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "建议来到最少50% 或者说再往下来到61.8% 两个位置再去考虑接受 好吧 其他就不用管它了",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    577,
+    2302
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "找支撑做多的思路就行了 没有其他的可以动的 现在在测试算是28.2回调位 这个位置有可能直接起来"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "也可能往下两个位置去测试 总之你要做的就是回调找支撑去做多就行了 四条是短期来看其实动能还是在这了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

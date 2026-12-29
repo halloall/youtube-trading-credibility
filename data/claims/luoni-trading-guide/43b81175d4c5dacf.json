@@ -1,0 +1,89 @@
+{
+  "claim_id": "43b81175d4c5dacf",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "1sd3b9avepY",
+  "source_url": "https://www.youtube.com/watch?v=1sd3b9avepY",
+  "published_at": null,
+  "title": "9月29日-比特币回调放缓，日线布林中轨能不能撑住？",
+  "language": "zh-Hans",
+  "quoted_text": "好吧 这是一个双重支撑 上升趋势线以及飞波回调位 这个位置去做都是非常合适的 然后这个时候呢 在四小时级别 你就可以认为上面是个投简顶的形成 在这根跌破的时候 投简顶的形成 它一倍的一个距离基本上就是来到这 那来到这的话 怎么来呢 为什么这能撑住怎么来 影线扎一下 对吧 一根K线就搞定了 所以你在这做多指损最少在这 最好的指损永远都是低点下方 两个之所谓考虑一下 能接受再去参与 还是那句话控制好仓位比什么都重要 比你决定好 做对方向要重要一万倍 其实做交易的时候 方向并没有那么重要 可能会很颠覆一些新手投资者的认知",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "那来到这的话 怎么来呢 为什么这能撑住怎么来 影线扎一下 对吧 一根K线就搞定了 所以你在这做多指损最少在这",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "最好的指损永远都是低点下方 两个之所谓考虑一下 能接受再去参与 还是那句话控制好仓位比什么都重要",
+  "filters": [
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "在四小时级别 你就可以认为上面是个投简顶的形成 在这根跌破的时候 投简顶的形成 它一倍的一个距离基本上就是来到这 比你决定好 做对方向要重要一万倍 其实做交易的时候 方向并没有那么重要 可能会很颠覆一些新手投资者的认知",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "一倍",
+      "一万倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1829
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "好吧 这是一个双重支撑 上升趋势线以及飞波回调位 这个位置去做都是非常合适的 然后这个时候呢"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "在四小时级别 你就可以认为上面是个投简顶的形成 在这根跌破的时候 投简顶的形成 它一倍的一个距离基本上就是来到这"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "最好的指损永远都是低点下方 两个之所谓考虑一下 能接受再去参与 还是那句话控制好仓位比什么都重要"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

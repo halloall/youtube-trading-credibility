@@ -1,0 +1,75 @@
+{
+  "claim_id": "ecc0f582fe6c8fa3",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "DBUUoQPnxu0",
+  "source_url": "https://www.youtube.com/watch?v=DBUUoQPnxu0",
+  "published_at": null,
+  "title": "9月14日-比特币两次精准测试支撑后反弹，信号比点位更值得复盘",
+  "language": "zh-Hans",
+  "quoted_text": "我们给了无数次的交易机会 无论4小时1小时 正当区间的下轨 这里都是我们去做多的机会 一小时你会看到这里有精准的 一次两次三次甚至四次做多的机会 对吧这一波短线的去做多 一比一是非常轻松的 然后现在状态这一波下跌明显是非常的缓慢的 水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多 来测试到前高之后这里依然是有一些短空的交易机会 然后在大级别日线和周线本周就期盼一下 能不能持续法律上涨最终出现大洋线 能够突破掉这个阻力带 一旦突破之后就是中耳巴颈的开启多头的时候 耐心等待一下 再看一下以太坊同样",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "我们给了无数次的交易机会 无论4小时1小时 正当区间的下轨 这里都是我们去做多的机会 一小时你会看到这里有精准的 一次两次三次甚至四次做多的机会 对吧这一波短线的去做多 一比一是非常轻松的 然后现在状态这一波下跌明显是非常的缓慢的",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "我们给了无数次的交易机会 无论4小时1小时 正当区间的下轨 这里都是我们去做多的机会 一小时你会看到这里有精准的 一次两次三次甚至四次做多的机会 对吧这一波短线的去做多 一比一是非常轻松的 然后现在状态这一波下跌明显是非常的缓慢的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "水平支撑很有可能在本周能够撑得住 我们还是在跌破之前依然认为它支撑有效 你能做的还是在支撑位置里继续考虑去做多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

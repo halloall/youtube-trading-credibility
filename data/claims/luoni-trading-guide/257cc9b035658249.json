@@ -1,0 +1,67 @@
+{
+  "claim_id": "257cc9b035658249",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "9pQ_DdkDrM8",
+  "source_url": "https://www.youtube.com/watch?v=9pQ_DdkDrM8",
+  "published_at": null,
+  "title": "9月11日-比特币继续下探，76000这道支撑本周能否扛住？",
+  "language": "zh-Hans",
+  "quoted_text": "以及一些关键的方法 好 再看一下B2B B2B我们最近已经一直在说可能要正当下行 现在一直在这么去走 非常的缓慢 对比一下商长的快速和力度 再看一下这波下行 就知道这波相对弱一点 然后因为整体的这波多头都能还在 然后现在价格测试到了 上方的4小时相体整理下轨这 对吧 这就是我们早就说好了 可以做多的位置 这个地方你也看到了 立马出现一根阳线 当然这个阳线还不足以说让它长到这 而且上涨也不一定会马上垂直上去 对吧 依然还是震荡上心 慢慢往上走就行了 最好是在本周能够重新再去测试上面 然后周末看看能不能充上去",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "然后现在价格测试到了 上方的4小时相体整理下轨这 对吧 这就是我们早就说好了 可以做多的位置",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1309
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "然后现在价格测试到了 上方的4小时相体整理下轨这 对吧 这就是我们早就说好了 可以做多的位置"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "43ac9f3fc5a6071a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "KrZbqvRm4oM",
+  "source_url": "https://www.youtube.com/watch?v=KrZbqvRm4oM",
+  "published_at": null,
+  "title": "10月29日-比特币8万拉锯战，还要磨多久才能选出方向？",
+  "language": "zh-Hans",
+  "quoted_text": "这影线其实三次能让你进场 看到了吗? 然后现在有浮营的短期小指引也没问题 后面的路程你就不去抓了 明白了 指引掉下来 这走了 你等它掉下来 在底下继续做多就行了 因为它有可能会再反弹 对吧 早早上去 你不想经历这个扭移亏 提前走 或者说打幅落带 都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄 直到有一天完成一个方向的突破 破位直接追啊 来看看林克同样 这个趋势线昨天依然给到你了 对吧",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "这影线其实三次能让你进场 看到了吗? 在底下继续做多就行了 因为它有可能会再反弹 对吧 早早上去 你不想经历这个扭移亏 提前走 或者说打幅落带",
+  "exit_rule": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄",
+  "stop_rule": null,
+  "target_rule": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这影线其实三次能让你进场 看到了吗? 在底下继续做多就行了 因为它有可能会再反弹 对吧 早早上去 你不想经历这个扭移亏 提前走 或者说打幅落带",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    104,
+    2320
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "在底下继续做多就行了 因为它有可能会再反弹 对吧 早早上去 你不想经历这个扭移亏 提前走 或者说打幅落带"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "ffa32a3d873e3e18",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "a9bl3qhYtvU",
+  "source_url": "https://www.youtube.com/watch?v=a9bl3qhYtvU",
+  "published_at": null,
+  "title": "比特币横盘三周，小周期多次支撑位做多机会，耐心等待日线完成突破",
+  "language": "zh-Hans",
+  "quoted_text": "上轨 阻力位做空 昨天我们这里的机会呢 继续持藏 又转钱了 那现在看来比特币 好像又要回调的意思 不用管他怎么回调 你要做的就是来了 你就继续做多 听明白了吗? 现阶段还是继续看正当调整 然后这个地方我们拉了一个非关单系的回调线 记得吗?从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办?",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "阻力位做空 昨天我们这里的机会呢 继续持藏 又转钱了 那现在看来比特币 好像又要回调的意思 不用管他怎么回调 你要做的就是来了 你就继续做多 听明白了吗?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    437,
+    2302
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "又转钱了 那现在看来比特币 好像又要回调的意思 不用管他怎么回调 你要做的就是来了 你就继续做多 听明白了吗?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

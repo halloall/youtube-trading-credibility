@@ -1,0 +1,80 @@
+{
+  "claim_id": "70abd3873db1b346",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "KrZbqvRm4oM",
+  "source_url": "https://www.youtube.com/watch?v=KrZbqvRm4oM",
+  "published_at": null,
+  "title": "10月29日-比特币8万拉锯战，还要磨多久才能选出方向？",
+  "language": "zh-Hans",
+  "quoted_text": "然后永远坚持每天打卡 好吧 我都坚持六年在这 给你们日更了 未来也会有第七年 第八年 第九年 十年 甚至二十年 三十年 我会一直做这件事情 你能不能一直陪我一起 也是给自己掌张知识 对不对 给自己的交易保家护航一下 当然你能在咱们社群一期往前走 是更好的 那这个趋势线这里 就是一个是做空的机会 又给了你两次 对吧 然后同样现在也是该指引的位置 其实影线这里已经扎到前期 这个执程带了 今天再来一次 你在这依然有效断多的交易计划 回了吧 来再看一下黄金黄金就更经典了 对不对 昨天晚上冲 昨天晚上冲的时候",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "给自己的交易保家护航一下 当然你能在咱们社群一期往前走 是更好的 那这个趋势线这里 就是一个是做空的机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "又给了你两次 对吧 然后同样现在也是该指引的位置 其实影线这里已经扎到前期 这个执程带了 今天再来一次",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    369,
+    2512
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "又给了你两次 对吧 然后同样现在也是该指引的位置 其实影线这里已经扎到前期 这个执程带了 今天再来一次"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

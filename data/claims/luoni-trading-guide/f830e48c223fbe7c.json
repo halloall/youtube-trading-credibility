@@ -1,0 +1,78 @@
+{
+  "claim_id": "f830e48c223fbe7c",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "lmZxF9_uuJ8",
+  "source_url": "https://www.youtube.com/watch?v=lmZxF9_uuJ8",
+  "published_at": null,
+  "title": "10月6日-比特币多头疲软的时候，还能不能站上87000？历史上这种走势怎么走？",
+  "language": "zh-Hans",
+  "quoted_text": "沿着它正当上行 现在又测试 对吧 你看测试之后立马给根阳线 还是蛮敏感的 这个地方还是跟比特币一样 看这个区域的持续调整 将来还是要去看向上突破 然后如果回调这几个位置 我已经给到大家了 回调之后照关键的位置 我们继续去看多就行了 这里我们是从这个地点到上面去拉的 肥胞那些回调线 测试看多 来继续再看一下NIR这个产品 这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的 其他的位置通通不动 听明白了 只有测试这些关键的位置 再去进场 没有道就不要动 测试前高只能去倾倡短空",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的 其他的位置通通不动 听明白了 只有测试这些关键的位置 再去进场 没有道就不要动 测试前高只能去倾倡短空",
+  "exit_rule": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的",
+  "stop_rule": null,
+  "target_rule": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1645
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "看这个区域的持续调整 将来还是要去看向上突破 然后如果回调这几个位置 我已经给到大家了 回调之后照关键的位置"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这个产品我们在这的多单 继续附营持舱 目标前期高点 到了之后继续在这保持做空就行了 去前交易没有什么好说的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

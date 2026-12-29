@@ -1,0 +1,79 @@
+{
+  "claim_id": "c3fc9a5b1e8257e1",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "3GwEtBVJbHE",
+  "source_url": "https://www.youtube.com/watch?v=3GwEtBVJbHE",
+  "published_at": null,
+  "title": "10月14日-大饼 83000 关口反复洗盘，CPI 与美债风暴来袭前务必管住手！",
+  "language": "zh-Hans",
+  "quoted_text": "4LGb在这儿又开始正当调整 如果你有这个位置的多单 也是让最少的只损在它下面 最好的只损在它下面 你能接受再去做多 然后现在的福音就继续耐心去吃仓 比起是一向来说它回彻都是比较大的 就是一波上涨之后的回彻比较大 我们就每一次就去等一些生回条之后再去切入 会比较好 包括这儿到时候突破之后也是一样 这种破位去追可以 但是很有可能好久不长 然后它又再一次生回条 所以去抓一些回条之后的反向会比较好 这是对于对于这个不同的产品的一些性格 我们做的一些定制化的方案 再看一下XRP啊 这个好久没说了 呃 线阶段的一个状态啊 日线图级别这一波的空啊",
+  "asset_class": "crypto",
+  "assets": [
+    "DOGE",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "你能接受再去做多 然后现在的福音就继续耐心去吃仓 比起是一向来说它回彻都是比较大的 就是一波上涨之后的回彻比较大",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "我们就每一次就去等一些生回条之后再去切入 会比较好 包括这儿到时候突破之后也是一样 这种破位去追可以 但是很有可能好久不长 然后它又再一次生回条 所以去抓一些回条之后的反向会比较好 这是对于对于这个不同的产品的一些性格",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1904
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "DOGE",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "4LGb在这儿又开始正当调整 如果你有这个位置的多单 也是让最少的只损在它下面 最好的只损在它下面"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "我们就每一次就去等一些生回条之后再去切入 会比较好 包括这儿到时候突破之后也是一样 这种破位去追可以"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

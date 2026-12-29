@@ -1,0 +1,95 @@
+{
+  "claim_id": "f69453c76b497063",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "r3wGi7U5E4g",
+  "source_url": "https://www.youtube.com/watch?v=r3wGi7U5E4g",
+  "published_at": null,
+  "title": "10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？",
+  "language": "zh-Hans",
+  "quoted_text": "大概率会比这里低啊 你不要着急 等它更低一点 再去考虑做做 然后做空也是一样 等它回来 再次测试前期这个关键的转换位置 有一些小短空 以及上面前高一些小短空的动作 现在的4小时的以太整体结构上 其实你看到了依然是这样的一个动作 对吧 有效地点在这 还是没有被跌破的 只不过时常回调深了一点 甚至你可以认为价格在这个地点",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "等它更低一点 再去考虑做做 然后做空也是一样 等它回来 再次测试前期这个关键的转换位置 有一些小短空",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2099
+  ],
+  "context_fill_parts": [
+    "asset",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "以及上面前高一些小短空的动作 现在的4小时的以太整体结构上 其实你看到了依然是这样的一个动作"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "对吧 有效地点在这 还是没有被跌破的 只不过时常回调深了一点 甚至你可以认为价格在这个地点"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "对吧 有效地点在这 还是没有被跌破的 只不过时常回调深了一点 甚至你可以认为价格在这个地点"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

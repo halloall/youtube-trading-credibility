@@ -1,0 +1,85 @@
+{
+  "claim_id": "0c7e73347e81267b",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "DBUUoQPnxu0",
+  "source_url": "https://www.youtube.com/watch?v=DBUUoQPnxu0",
+  "published_at": null,
+  "title": "9月14日-比特币两次精准测试支撑后反弹，信号比点位更值得复盘",
+  "language": "zh-Hans",
+  "quoted_text": "日线图级别 我们上次讲过 然后价格去测试到前期日线 这个高点是非常关键的 当测试的时候 这里是有一些小短空的机会 当出现大洋线突破之后 会完成日线图级别23.6的回调位的突破 突破之后我们就继续追多 往上去看到38.2 再突破往上去看到50% 这个是飞播的一些用法 怎么社权都有跟大家讲 所以ETC现在这个状态 能不能在日线图级别反转 还是需要去看左边的有效高点 关键阻力位能不能突破了 4小时级别 基于1小时级别 大家就重点关注 下方这样的一个支撑位 去做多了一个机会 现在还没到 你就耐心地去等一等 再看一下",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "大家就重点关注 下方这样的一个支撑位 去做多了一个机会 现在还没到 你就耐心地去等一等 再看一下",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "往下追空的话 目标短期先看百分百的扩展位 差不多60点四复进了 来继续再看一下 原油就很爽了",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "日线图级别 我们上次讲过 然后价格去测试到前期日线 这个高点是非常关键的 当测试的时候 这里是有一些小短空的机会 再突破往上去看到50% 这个是飞播的一些用法 怎么社权都有跟大家讲 所以ETC现在这个状态",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2254
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "大家就重点关注 下方这样的一个支撑位 去做多了一个机会 现在还没到 你就耐心地去等一等 再看一下"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "往下追空的话 目标短期先看百分百的扩展位 差不多60点四复进了 来继续再看一下 原油就很爽了"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

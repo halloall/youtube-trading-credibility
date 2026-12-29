@@ -1,0 +1,84 @@
+{
+  "claim_id": "db45ec34bd3fbccf",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "KrZbqvRm4oM",
+  "source_url": "https://www.youtube.com/watch?v=KrZbqvRm4oM",
+  "published_at": null,
+  "title": "10月29日-比特币8万拉锯战，还要磨多久才能选出方向？",
+  "language": "zh-Hans",
+  "quoted_text": "你就千万别去老猜它会突破 听明白了 价格掉下来来到水平支撑你就该做多 继续这儿是做多的地方 然后消失度昨天甚至是给了你两三次的进场机会吧 这影线其实三次能让你进场 看到了吗? 然后现在有浮营的短期小指引也没问题 后面的路程你就不去抓了 明白了 指引掉下来 这走了 你等它掉下来 在底下继续做多就行了 因为它有可能会再反弹 对吧 早早上去 你不想经历这个扭移亏 提前走 或者说打幅落带",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "价格掉下来来到水平支撑你就该做多 继续这儿是做多的地方 然后消失度昨天甚至是给了你两三次的进场机会吧 这影线其实三次能让你进场 看到了吗?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "价格掉下来来到水平支撑你就该做多 继续这儿是做多的地方 然后消失度昨天甚至是给了你两三次的进场机会吧 这影线其实三次能让你进场 看到了吗?",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    35,
+    2226
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "你就千万别去老猜它会突破 听明白了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "都可以到下面重新去做多 然后你下一个目标 就又是测试趋势 走吧 然后四小时级别 它会越整越窄"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "d81a435260975a9d",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "r3wGi7U5E4g",
+  "source_url": "https://www.youtube.com/watch?v=r3wGi7U5E4g",
+  "published_at": null,
+  "title": "10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？",
+  "language": "zh-Hans",
+  "quoted_text": "这个产品我们就太舒服了 就不要太舒服 来来回回搞了很多次 然后底部我们也给了几个位置 很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧 那这一次你就要北植损财形 然后小诗读级别这里还走了一个回彩的动作在法理 看到没 所以现在有多单的",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧",
+  "exit_rule": null,
+  "stop_rule": "你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话",
+  "target_rule": "你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "来来回回搞了很多次 然后底部我们也给了几个位置 很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    134,
+    2273
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe",
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

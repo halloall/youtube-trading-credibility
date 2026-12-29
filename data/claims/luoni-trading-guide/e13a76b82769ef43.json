@@ -1,0 +1,79 @@
+{
+  "claim_id": "e13a76b82769ef43",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "A1U9ZdRjutY",
+  "source_url": "https://www.youtube.com/watch?v=A1U9ZdRjutY",
+  "published_at": "2026-12-18T08:06:19Z",
+  "title": "12月18日-比特币反弹精准触及压力位，回落行情还会持续吗？",
+  "language": "zh-Hans",
+  "quoted_text": "那也就是说今天日内的测试这有一些小短多的机会 明白了啊 不要这样看啊 这个地方大概率会震荡 甚至是继续往下行的 所以在这就是吃一个一比一的小短多就行了 要视野拉回到四小时级别依然看区间震荡 甚至是相对偏空的去见震荡 那你更好测留依然是去见上面顶部啊去做空 比下面做多你的仓位要大一点 你的持长时间也会久一点啊 来去看一下尼尔啊 这个快到位置了啊 快到位置了 日线都即便收入趋势线 我们蹲了他很久了啊 可能就是在本周了 后面几天 今天周五周六周日啊 就是几天测试 这里就非常好的做多机会",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": "震荡",
+  "entry_rule": "甚至是相对偏空的去见震荡 那你更好测留依然是去见上面顶部啊去做空 比下面做多你的仓位要大一点 我们蹲了他很久了啊 可能就是在本周了 后面几天 今天周五周六周日啊 就是几天测试 这里就非常好的做多机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这一波反弹 那你第一目标就是23.6% 或者说前面这一片叫一米级曲车 同时也是这个小高点 这一片作为你的第一目标",
+  "risk_rule": "甚至是相对偏空的去见震荡 那你更好测留依然是去见上面顶部啊去做空 比下面做多你的仓位要大一点",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1960
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "甚至是继续往下行的 所以在这就是吃一个一比一的小短多就行了 要视野拉回到四小时级别依然看区间震荡"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 23.6,
+      "unit": "percent",
+      "fraction": null,
+      "text": "这一波反弹 那你第一目标就是23.6% 或者说前面这一片叫一米级曲车 同时也是这个小高点 这一片作为你的第一目标"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "2f8177243a950555",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "1sd3b9avepY",
+  "source_url": "https://www.youtube.com/watch?v=1sd3b9avepY",
+  "published_at": null,
+  "title": "9月29日-比特币回调放缓，日线布林中轨能不能撑住？",
+  "language": "zh-Hans",
+  "quoted_text": "上涨 回调 上涨 回调 上涨 回调 对吧 测试支撑 再上涨 不影响 对吧 所以说大级别的有效支损 只有一个前期这个地点下方 可能到900多了 小级别4小时最少的支损是在这个 趋日县和百分之50支撑位这个地方下面 61.8回调位下面 基本上也到1200附近了 听明白了 就是两个支损 能接受的再去做 这是整体的结构 该有的我都给你讲了 听不明白就多看几遍 很多投资者 最大的问题就是篡位管理 他进场之前也没有任何教育讯化 根本就不知道自己应该在哪进 进的理由是什么 纯凭感觉对吧 折损是多少 不知道 篡位是多少 凭感觉往上一",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "该有的我都给你讲了 听不明白就多看几遍 很多投资者 最大的问题就是篡位管理 他进场之前也没有任何教育讯化",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之50"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    339,
+    2553
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "上涨 回调 上涨 回调 上涨 回调 对吧 测试支撑 再上涨 不影响 对吧 所以说大级别的有效支损"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": 50.0,
+        "value": null,
+        "text": "只有一个前期这个地点下方 可能到900多了 小级别4小时最少的支损是在这个 趋日县和百分之50支撑位这个地方下面"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "61.8回调位下面 基本上也到1200附近了 听明白了 就是两个支损 能接受的再去做 这是整体的结构"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

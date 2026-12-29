@@ -1,0 +1,81 @@
+{
+  "claim_id": "acacd85d582df9c4",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "14sTCZs-q70",
+  "source_url": "https://www.youtube.com/watch?v=14sTCZs-q70",
+  "published_at": null,
+  "title": "年初巨献！！Wyckoff努力与结果超级指标，专业交易员的趋势反转探测工具，结合成交量支撑阻力简直无敌，简单好用！ #wyckofftrading #聪明钱指标 #成交量指标",
+  "language": "zh-Hans",
+  "quoted_text": "SMOOTH改成白色加粗 其他参数保持默认 点击EVERX指标右侧的加号 会出现一条参考线 坐标输入30 同样的操作 再添加一条-30的参考线 我们规定 白线和呈现处在-30参考线下方时 白线向上穿过呈现 就是适合买入的金差 白线和蓝线都处在-30参考线上方 白线向下穿过蓝线 是适合卖出的死差 第二个用到的指标是MACD 我们把样式栏里MACD的线和信号线功能勾掉 其他参数保持不变 第三个用到的指标是基于成交量的支撑阻力指标 我们在指标搜索栏输入全称VolumeBase的Support为了图标简洁 将时间框架1和时间框架2打开",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "MCD"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "白线向上穿过呈现 就是适合买入的金差 白线和蓝线都处在-30参考线上方 白线向下穿过蓝线 是适合卖出的死差",
+  "exit_rule": "白线向上穿过呈现 就是适合买入的金差 白线和蓝线都处在-30参考线上方 白线向下穿过蓝线 是适合卖出的死差",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    223,
+    2489
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "白线向上穿过呈现 就是适合买入的金差 白线和蓝线都处在-30参考线上方 白线向下穿过蓝线 是适合卖出的死差"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "白线向上穿过呈现 就是适合买入的金差 白线和蓝线都处在-30参考线上方 白线向下穿过蓝线 是适合卖出的死差"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
