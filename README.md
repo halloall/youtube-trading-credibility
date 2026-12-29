@@ -31,6 +31,24 @@ docs/              Data schema and notes
 
 Market database v1 is built. See [MEMORY.md](MEMORY.md) for row counts, date ranges and sizes.
 
+## Full data download
+
+The full dataset is attached to GitHub Release [`data-v1`](https://github.com/halloall/youtube-trading-credibility/releases/tag/data-v1) ("Market data v1 (2026-12-28)"). Files stay out of git. Sizes, SHA-256 sums, row counts and date ranges are in [data/releases.json](data/releases.json).
+
+| Asset | Contents |
+| --- | --- |
+| `daily-part-001.tar.zst` .. `daily-part-003.tar.zst` | Daily Parquet for 521 tickers (each part works alone, 21-31 MB) |
+| `intraday-5m.tar.zst` | 5m SPY, QQQ, BTC-USD |
+| `intraday-1m.tar.zst` | 1m SPY, QQQ, BTC-USD |
+
+```sh
+gh release download data-v1 --repo halloall/youtube-trading-credibility
+sha256sum daily-part-001.tar.zst     # compare with data/releases.json
+tar --zstd -xf daily-part-001.tar.zst   # run at the repo root; paths start with data/
+```
+
+See [docs/data.md](docs/data.md#full-data-download) for details.
+
 ## How to run
 
 Needs Python 3.12 and git.

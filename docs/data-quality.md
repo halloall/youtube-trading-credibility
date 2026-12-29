@@ -5,9 +5,10 @@ Checks are repeatable and offline: `make deep-validate` (`scripts/deep_validate.
 per-symbol JSON to `data/_state/deep_validate.json`, gitignored). Yahoo cross-check is a separate
 network script: `.venv/bin/python scripts/crosscheck_yahoo.py`.
 
-Result: **0 hard failures** across all full and sample datasets. 609 warnings, almost all from
+Result: **0 hard failures** across all full and sample datasets. 605 warnings, almost all from
 known Yahoo history limits (zero volume, close-only flat bars, real >25% jumps) and from short
-intraday windows. **No stored data was changed** and no bars were filled or interpolated.
+intraday windows. One stored-data fix: 1m BTC-USD was rebuilt from Binance klines on 2026-12-29
+(see Fixes made). No other stored data was changed and no bars were filled or interpolated.
 
 ## Checks performed
 
@@ -41,15 +42,15 @@ holidays are checked only inside the calendar range (2007-01-01 .. 2026-12-28).
 | OHLC sanity | PASS (0) | PASS (0) | PASS (0) | PASS (0) | PASS (0) | PASS (0) | PASS (0) |
 | Prices > 0 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | Volume >= 0 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| Zero-volume rows | WARN (28,121) | WARN (21) | WARN (129) | WARN (910) | WARN (2) | WARN (699) | WARN (312,936) |
-| High == low runs | WARN (54,134 rows; 78 tickers; longest 5,541 = HUBB) | PASS (0) | PASS (0) | WARN (2,155; longest 25) | PASS (2; longest 1) | PASS (65; longest 2) | WARN (107,602; longest 106,368) |
+| Zero-volume rows | WARN (28,121) | WARN (21) | WARN (129) | WARN (910) | WARN (2) | WARN (699) | PASS (0) |
+| High == low runs | WARN (54,134 rows; 78 tickers; longest 5,541 = HUBB) | PASS (0) | PASS (0) | WARN (2,155; longest 25) | PASS (2; longest 1) | PASS (65; longest 2) | PASS (0) |
 | Outlier jumps > 25% | WARN (1,267: 21 split, 1,246 unexplained) | PASS (0) | PASS (0) | PASS (0) | PASS (0) | PASS (0) | PASS (0) |
 | Timezone UTC / DST-safe | PASS (date32, naive trading date) | PASS | PASS | PASS | PASS | PASS | PASS |
 | Outside-session / holiday / off-grid bars | PASS (0 non-session dates; BTC-USD 24/7) | PASS (0/0/0) | PASS (0/0/0) | PASS (n/a, 24/7) | PASS (0/0/0) | PASS (0/0/0) | PASS (n/a, 24/7) |
 | Session coverage | PASS (0 missing sessions; 5,029/5,029 market sessions covered 2007+) | PASS (60/60) | WARN (120/293; 173 missing) | PASS (24/7) | PASS (7/7) | WARN (240/242; 2 missing) | PASS (24/7) |
-| Grid gaps (trading days only) | PASS (0 missing sessions per ticker) | WARN (4 bars) | WARN (13,497 bars) | WARN (1,715 bars) | WARN (14 bars) | WARN (801 bars) | WARN (24,399 bars) |
+| Grid gaps (trading days only) | PASS (0 missing sessions per ticker) | WARN (4 bars) | WARN (13,497 bars) | WARN (1,715 bars) | WARN (14 bars) | WARN (801 bars) | PASS (0 bars) |
 | Split / dividend sanity | WARN (2 extreme unadjusted jumps) | n/a | n/a | n/a | n/a | n/a | n/a |
-| Daily vs intraday close (>1% days) | WARN (BTC-USD only: 221 / 3,421 days; max 9.5%) | PASS (0/60; max 0.33%) | PASS (0/120; max 0.26%) | WARN (221/3,421; max 9.5%) | PASS (0/7; max 0.13%) | PASS (0/240; max 0.26%) | WARN (1/343; max 1.4%) |
+| Daily vs intraday close (>1% days) | WARN (BTC-USD only: 221 / 3,421 days; max 9.5%) | PASS (0/60; max 0.33%) | PASS (0/120; max 0.26%) | WARN (221/3,421; max 9.5%) | PASS (0/7; max 0.13%) | PASS (0/240; max 0.26%) | PASS (0/348; max 0.36%) |
 
 Sample datasets (`data/sample/`): daily AAPL and MSFT (251 rows each, 2 parts) PASS all checks;
 5m SPY sample (118 rows, 2026-12-24 + 2026-12-28) PASS all hard checks with one gap WARN
@@ -65,7 +66,7 @@ Sample datasets (`data/sample/`): daily AAPL and MSFT (251 rows each, 2 parts) P
 | 5m BTC-USD | 983,477 | 2017-08-17 04:00 .. 2026-12-28 23:15 | 985,192 (24/7) | 1,715 | 34 | 402 bars (33.5 h) from 2018-02-08 00:30Z | 3,421 days, median 0.09%, max 9.5%, 221 days > 1% |
 | 1m SPY | 2,536 | 2026-12-17 14:30 .. 2026-12-28 20:59 | 2,550 (7 sessions) | 14 | 1 | 14 bars (0.23 h) from 2026-12-24 17:46Z | 7 days, max 0.13%, 0 days > 1% |
 | 1m QQQ | 93,219 | 2026-01-12 14:30 .. 2026-12-28 20:59 | 94,020 (242 sessions) | 801 | 22 | 780 bars (13.0 h, 2 sessions) from 2026-02-02 14:30Z | 240 days, max 0.26%, 0 days > 1% |
-| 1m BTC-USD | 476,683 | 2026-01-15 00:00 .. 2026-12-28 23:21 | 501,082 (24/7) | 24,399 | 14,399 | 8,204 bars (136.7 h = 5.7 days) from 2026-02-01 07:16Z | 343 days, median 0.01%, max 1.4%, 1 day > 1% |
+| 1m BTC-USD | 501,082 | 2026-01-15 00:00 .. 2026-12-28 23:21 | 501,082 (24/7) | 0 | 0 | none | 348 days, median 0.07%, max 0.36%, 0 days > 1% |
 
 Daily per-ticker gaps: 0 missing sessions for all 521 tickers between each ticker's own first and
 last date inside the calendar range. 0 non-session dates except BTC-USD (24/7). Old sparse trading
@@ -107,14 +108,15 @@ No systematic bias. Stored data matches the source it was pulled from.
    not. Most look like real events (AIG March 2009, AMD 2016, PCG 2019, CVNA 2023, earnings).
    Two are extreme and almost certainly unadjusted reverse splits: **HUBB 1994-10-31 (+886%)** and
    **NVR 1993-10-01 (+2,633%, close 0.375 -> 10.25, adj_close unchanged)**.
-4. **1m BTC-USD is low quality** (Yahoo/fork source): 312,936 zero-volume bars (65.6%),
-   107,602 flat bars (22.6%, longest run 106,368 bars from 2026-01-15), 24,399 missing bars,
-   14,399 gap runs, longest gap 8,204 bars (5.7 days from 2026-02-01 07:16Z), and the whole
-   2026-01-15..2026-02-01 block is flat. Do not use its volume or high/low for range or
-   liquidity logic.
-5. **BTC venue mismatch:** daily BTC-USD is Yahoo (UTC day close); 5m/1m intraday are Binance
-   BTCUSDT (5m) and Yahoo/fork (1m). Daily close vs last 5m close differs > 1% on 221 of 3,421
-   days (max 9.5%); median 0.09%.
+4. **1m BTC-USD rebuilt (fixed 2026-12-29):** the old Yahoo/fork series (476,683 rows) had
+   312,936 zero-volume bars (65.6%), 107,602 flat bars (22.6%, longest run 106,368 bars from
+   2026-01-15), 24,399 missing bars, 14,399 gap runs and a 5.7-day gap from 2026-02-01. The
+   series is now Binance BTCUSDT 1m klines for the same range: 501,082 rows = complete 24/7
+   grid, 0 zero-volume bars, 0 flat bars, 0 gaps.
+5. **BTC venue mismatch:** daily BTC-USD is Yahoo (UTC day close); 5m and 1m intraday are
+   Binance BTCUSDT. Daily close vs last 5m close (23:55Z) differs > 1% on 221 of 3,421 days
+   (max 9.5%); median 0.09%. Daily close vs last 1m close (23:21Z) differs > 1% on 0 of 348
+   days (max 0.36%).
 6. **5m QQQ is not continuous:** 173 sessions missing between 2026-01-26 and 2026-10-01 (fork ends
    2026-01-23, Yahoo covers ~60 days). 120 of 293 sessions present, 13,497 missing bars.
    5m SPY covers only the last 60 sessions (4 missing bars, 2 on 2026-11-27 and 2 on 2026-12-24).
@@ -132,11 +134,30 @@ No systematic bias. Stored data matches the source it was pulled from.
 
 ## Fixes made
 
-None to stored data. Every hard check passed as stored: 0 duplicate rows, 0 unsorted files,
-correct dtypes (daily `date` date32, `volume` int64 for equities / float64 for BTC; intraday
-`timestamp` datetime64[ms, UTC]), 0 bars outside session hours, 0 bars on holidays, 0 off-grid
-bars, 0 OHLC violations. No rows were removed, reordered or filled. Fixes were limited to new
-validation code, tests, Makefile and docs.
+**1m BTC-USD rebuilt from Binance (2026-12-29).** The Yahoo/fork 1m series failed the quality
+limits: 65.6% zero-volume bars, 22.6% flat bars, 24,399 missing bars, a 5.7-day gap, and 1 of
+343 days with a daily-vs-intraday close difference > 1%. It was replaced with Binance BTCUSDT
+1m klines (data-api.binance.vision, free, no key) for the same range
+2026-01-15T00:00Z..2026-12-28T23:21Z, same schema, same path, same UTC timestamps.
+`scripts/build_intraday.py` and `scripts/refresh.py` now pull 1m BTC from Binance. The
+manifest entry `intraday_1m_BTC-USD` records the new source and the reason.
+
+| Metric | Old (Yahoo/fork) | New (Binance) |
+| --- | ---: | ---: |
+| Rows | 476,683 | 501,082 |
+| Zero-volume bars | 312,936 (65.63%) | 0 (0.00%) |
+| Flat bars (high == low) | 107,602 (22.57%) | 0 (0.00%) |
+| Longest flat run (bars) | 106,368 | 0 |
+| Missing bars (24/7 grid) | 24,399 | 0 |
+| Gap runs | 14,399 | 0 |
+| Longest gap (bars) | 8,204 (136.7 h) | none |
+| Daily-vs-intraday close > 1% (days) | 1 / 343 (max 1.4%) | 0 / 348 (max 0.36%) |
+| Daily-vs-intraday median abs diff | 0.01% | 0.07% |
+
+No other stored data was changed: 0 duplicate rows, 0 unsorted files, correct dtypes (daily
+`date` date32, `volume` int64 for equities / float64 for BTC; intraday `timestamp`
+datetime64[ms, UTC]), 0 bars outside session hours, 0 bars on holidays, 0 off-grid bars,
+0 OHLC violations. No bars were filled or invented.
 
 ## Verdict per dataset
 
@@ -150,17 +171,19 @@ validation code, tests, Makefile and docs.
 | 5m BTC-USD | **OK for multi-year 5m backtests from 2017-08-17.** 99.83% grid fill, 0 OHLC errors, 34 small exchange gaps; no fills applied. |
 | 1m SPY | **Only 7 sessions; demo/sanity checks only.** |
 | 1m QQQ | **OK for 2026 1m work with care** (240/242 sessions, 0.85% bars missing); know the 2 missing sessions. |
-| 1m BTC-USD | **Not reliable for volume or high/low logic** (65.6% zero volume, 22.6% flat bars, 5.7-day gap); rebuild from Binance or exclude. |
+| 1m BTC-USD | **OK for 2026 1m work.** Rebuilt from Binance on 2026-12-29: 501,082 rows = complete 24/7 grid (2026-01-15..2026-12-28), 0 zero volume, 0 flat bars, 0 gaps, 0 overlap days > 1% (max 0.36%). |
 | Samples (daily AAPL/MSFT, 5m SPY) | PASS; good for tests and schema examples only. |
 
 ## Recommended actions (need owner decision)
 
-1. **1m BTC-USD:** rebuild from Binance klines (same free API as 5m, full history) or drop 1m BTC
-   from the strategy universe. If daily and intraday BTC strategies are mixed, rebuild daily
-   BTC-USD from Binance too.
-2. **Intraday equity history:** accept the short windows, or backfill 5m/1m SPY and QQQ from
+1. **Intraday equity history:** accept the short windows, or backfill 5m/1m SPY and QQQ from
    another source and re-pull the 2026-02-02/03 1m QQQ gap and the 1m SPY half-day tail. Missing
    bars are not filled locally.
-3. **Daily history cutoff:** set 2000-01-01 as the default start for OHLC-based backtests, and
+2. **Daily history cutoff:** set 2000-01-01 as the default start for OHLC-based backtests, and
    decide how to handle the two unadjusted reverse splits (HUBB 1994-10-31, NVR 1993-10-01):
    apply the split factor manually or exclude pre-split periods.
+3. **Daily BTC-USD venue:** daily is Yahoo (UTC close); 5m and 1m are Binance. Rebuild daily
+   BTC-USD from Binance too if daily and intraday BTC strategies are mixed, or accept the Yahoo
+   close (5m overlap shows 221 of 3,421 days > 1%, max 9.5%).
+4. **Doc mismatch:** the manifest note says 13 daily rows were repaired on 2026-12-28; README,
+   MEMORY and data notes say 14. Correct the note source or accept 13 as the recorded count.

@@ -2,6 +2,13 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (1m BTC rebuilt from Binance; data-v1 release)
+
+- Rebuilt 1m BTC-USD from Binance BTCUSDT 1m klines (data-api.binance.vision) for the same range 2026-01-15T00:00Z..2026-12-28T23:21Z, same schema, path and UTC timestamps. New: 501,082 rows = all 501,082 expected bars of the 24/7 grid, 0 zero-volume bars, 0 flat bars, 0 gaps, 0 OHLC violations, daily-vs-intraday close >1% on 0/348 days (max 0.36%). Old Yahoo/fork: 476,683 rows, 312,936 zero-volume (65.6%), 107,602 flat (22.6%, longest run 106,368), 24,399 missing bars, 14,399 gap runs, longest gap 8,204 bars (136.7 h), 1/343 overlap days >1% (max 1.4%).
+- `scripts/build_intraday.py` and `scripts/refresh.py` now pull 1m BTC-USD from Binance (incremental in refresh); `data/manifest.json` entry `intraday_1m_BTC-USD` records the Binance source and the reason. `make deep-validate`: 0 hard failures, 605 warnings (was 609). `docs/data-quality.md` and `docs/data.md` updated.
+- GitHub Release tag `data-v1` "Market data v1 (2026-12-28)" created (release id 501670334) with 5 assets built in `release_dist/` (outside git): daily-part-001..003.tar.zst (191/191/139 tickers, 30.84/30.83/21.37 MB), intraday-5m.tar.zst (21.51 MB), intraday-1m.tar.zst (12.56 MB); tar + zstd level 17. Registry: `data/releases.json`; README and docs/data.md "Full data download" sections.
+- Asset upload via the GitHub integration failed: GITHUB_UPLOAD_RELEASE_ASSET needs an Apollo-stored file key; workspace paths return HTTP 403 "The file key does not belong to this project or session" (tried absolute path, relative path, file:// URL and the Cloud Browser staging path). The release has no assets until the upload is unblocked (GitHub token as project secret, or sign-in in the Cloud Browser).
+
 ## 2026-12-29 (deep data-quality validation)
 
 - Added deep validation: `src/marketdb/deepcheck.py`, `scripts/deep_validate.py`, `scripts/crosscheck_yahoo.py`, `tests/test_deep_validate.py` (14 tests, offline), `make deep-validate`, `exchange_calendars>=4.11,<5` in requirements. Report: `docs/data-quality.md`.

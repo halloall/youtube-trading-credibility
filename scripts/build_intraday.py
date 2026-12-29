@@ -24,7 +24,9 @@ from marketdb.summarize import scan_intraday  # noqa: E402
 
 YAHOO_INTERVALS = {"5m": "60d", "1m": "7d"}
 EQUITY_SYMBOLS = {"5m": ["SPY", "QQQ"], "1m": ["SPY", "QQQ"]}
-FORK_SYMBOLS = {"5m": ["QQQ"], "1m": ["QQQ", "BTC-USD"]}
+FORK_SYMBOLS = {"5m": ["QQQ"], "1m": ["QQQ"]}
+# Binance serves 1m klines back to 2017-08-17; keep the 2026-01-15 start of the original window.
+BTC_1M_START = "2026-01-15T00:00:00Z"
 
 
 def dataset_key(interval: str, symbol: str) -> str:
@@ -172,60 +174,37 @@ def main(argv: list[str] | None = None) -> int:
                 status = 2
         elif interval == "5m" and args.skip_binance:
             print("[intraday 5m BTC-USD] skipped binance")
-        else:
-            # 1m BTC-USD: fork snapshot + fresh Yahoo 1m.
-            symbol = "BTC-USD"
+        elif interval == "1m" and not args.skip_binance:
             parts, sources, failed, notes = [], [], [], []
-            if fork_dir is not None:
-                try:
-                    fork_df = read_fork_symbol(fork_dir, interval, symbol, integer_volume=False)
-                    if fork_df is not None and not fork_df.empty:
-                        parts.append(fork_df)
-                        sources.append(
-                            {
-                                "name": "halloall/download fork Yahoo snapshot",
-                                "url": "https://github.com/halloall/download",
-                                "path": f"history/{interval}/{symbol}.parquet",
-                                "rows": int(len(fork_df)),
-                                "range": [
-                                    fork_df["timestamp"].min().isoformat(),
-                                    fork_df["timestamp"].max().isoformat(),
-                                ],
-                            }
-                        )
-                except Exception as exc:  # noqa: BLE001
-                    failed.append(f"fork:{symbol}")
-                    notes.append(f"fork {interval} {symbol} failed: {exc!r}")
-            if not args.skip_yahoo:
-                try:
-                    yf_df = fetch_intraday_yahoo(
-                        symbol, interval, period=YAHOO_INTERVALS[interval], integer_volume=False
+            # 1m BTC-USD from Binance klines (replaces the Yahoo/fork series on 2026-12-29).
+            try:
+                start_ms = int(pd.Timestamp(BTC_1M_START).value // 1_000_000)
+                new = fetch_binance_klines("BTCUSDT", "1m", start_ms=start_ms)
+                if new is not None and not new.empty:
+                    parts.append(new)
+                    sources.append(
+                        {
+                            "name": "Binance public REST API klines (BTCUSDT)",
+                            "url": "https://data-api.binance.vision/api/v3/klines",
+                            "symbol": "BTCUSDT",
+                            "interval": "1m",
+                            "rows_this_pull": int(len(new)),
+                            "range_this_pull": [new["timestamp"].min().isoformat(), new["timestamp"].max().isoformat()],
+                        }
                     )
-                    if yf_df is not None and not yf_df.empty:
-                        parts.append(yf_df)
-                        sources.append(
-                            {
-                                "name": "Yahoo Finance via yfinance",
-                                "url": "https://finance.yahoo.com",
-                                "period_requested": YAHOO_INTERVALS[interval],
-                                "rows": int(len(yf_df)),
-                                "range": [
-                                    yf_df["timestamp"].min().isoformat(),
-                                    yf_df["timestamp"].max().isoformat(),
-                                ],
-                            }
-                        )
-                    else:
-                        notes.append(f"yahoo {interval} {symbol}: no rows returned")
-                except Exception as exc:  # noqa: BLE001
-                    failed.append(f"yahoo:{symbol}")
-                    notes.append(f"yahoo {interval} {symbol} failed: {exc!r}")
-                    print(f"[intraday {interval} {symbol}] yahoo failed: {exc!r}")
+                else:
+                    notes.append("binance returned no new rows")
+            except Exception as exc:  # noqa: BLE001
+                failed.append("binance:BTCUSDT")
+                notes.append(f"binance 1m failed: {exc!r}")
+                print(f"[intraday 1m BTC-USD] binance failed: {exc!r}")
             if parts:
                 merged = merge_frames(parts, "timestamp")
-                write_intraday(repo_root, interval, symbol, merged, sources, pull_time, failed, notes)
+                write_intraday(repo_root, "1m", "BTC-USD", merged, sources, pull_time, failed, notes)
             else:
                 status = 2
+        elif interval == "1m" and args.skip_binance:
+            print("[intraday 1m BTC-USD] skipped binance")
 
     return status
 

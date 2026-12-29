@@ -4,7 +4,7 @@
 - Daily: fetch from a small overlap before each ticker's last stored date, merge (new wins);
   new universe members are fetched with full history.
 - Intraday 5m: Binance BTC-USD from last bar + 1ms; Yahoo 60d for SPY/QQQ (+ fork if present).
-- Intraday 1m: Yahoo 7d for SPY/QQQ/BTC-USD (+ fork if present).
+- Intraday 1m: Binance BTC-USD from last bar + 1ms; Yahoo 7d for SPY/QQQ (+ fork if present).
 Run twice: the second run must not change row counts or date ranges.
 """
 
@@ -30,7 +30,7 @@ from marketdb.universe import load_or_fetch_universe  # noqa: E402
 DAILY_SOURCE = "Yahoo Finance via yfinance (yf.download, interval=1d, auto_adjust=False; Yahoo Adj Close)"
 YAHOO_PERIODS = {"5m": "60d", "1m": "7d"}
 EQUITY_INTRADAY = {"5m": ["SPY", "QQQ"], "1m": ["SPY", "QQQ"]}
-FORK_INTRADAY = {"5m": ["QQQ"], "1m": ["QQQ", "BTC-USD"]}
+FORK_INTRADAY = {"5m": ["QQQ"], "1m": ["QQQ"]}
 
 
 def dataset_key(interval: str, symbol: str) -> str:
@@ -132,9 +132,11 @@ def refresh_intraday(repo_root: Path, fork_dir: Path | None, log=print, skip_bin
     def previous(interval: str, symbol: str) -> dict | None:
         return datasets.get(dataset_key(interval, symbol))
 
-    # ---- 5m BTC-USD from Binance (incremental) ----
-    if not skip_binance:
-        interval, symbol = "5m", "BTC-USD"
+    # ---- 5m and 1m BTC-USD from Binance (incremental) ----
+    for interval in ("5m", "1m"):
+        if skip_binance:
+            continue
+        symbol = "BTC-USD"
         path = intraday_path(repo_root, interval, symbol)
         parts, failed, notes = [], [], []
         sources = list((previous(interval, symbol) or {}).get("sources", []))
@@ -166,16 +168,16 @@ def refresh_intraday(repo_root: Path, fork_dir: Path | None, log=print, skip_bin
         except Exception as exc:  # noqa: BLE001
             failed.append("binance:BTCUSDT")
             notes.append(f"binance refresh failed: {exc!r}")
-            log(f"[refresh 5m BTC-USD] binance failed: {exc!r}")
+            log(f"[refresh {interval} BTC-USD] binance failed: {exc!r}")
         if parts:
             merged = merge_frames(parts, "timestamp")
             _write_intraday(repo_root, interval, symbol, merged, sources[-8:], pull_time, failed, notes)
         else:
-            log("[refresh 5m BTC-USD] no data available")
+            log(f"[refresh {interval} BTC-USD] no data available")
 
-    # ---- 5m and 1m equities + 1m BTC-USD from Yahoo (+ fork) ----
+    # ---- 5m and 1m equities from Yahoo (+ fork) ----
     for interval in ("5m", "1m"):
-        symbols = list(EQUITY_INTRADAY[interval]) + (["BTC-USD"] if interval == "1m" else [])
+        symbols = list(EQUITY_INTRADAY[interval])
         for symbol in symbols:
             integer_volume = symbol != "BTC-USD"
             path = intraday_path(repo_root, interval, symbol)
