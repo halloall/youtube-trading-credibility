@@ -49,8 +49,7 @@ jobs:
           git config user.email "noreply@freebuff.com"
           git rm -f .github/workflows/tmp-forward-push.yml
           git add -A
-          git commit -m "Add asset alias map, forward dedup, expanded forward scoring and site summary" -m "🤖 Generated with Freebuff
-Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Add asset alias map, forward dedup, expanded forward scoring and site summary" -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git fetch origin
           git pull --rebase origin main
           git push origin HEAD:main
