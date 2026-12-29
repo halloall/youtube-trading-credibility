@@ -650,7 +650,6 @@ class Fetcher:
         *,
         from_cache: bool = False,
         cutoff=None,
-        already_unavailable: bool = False,
     ) -> str:
         """Apply one Apify result: catalog metadata, transcript or no_captions, then Supadata / whisper."""
         fetched_at = utcnow_iso()
@@ -726,18 +725,6 @@ class Fetcher:
             return "old" if old else "transcript"
         if kind == "no_captions":
             reason = str(result.get("reason") or "no_captions")
-            self._merge(
-                [
-                    {
-                        "video_id": video_id,
-                        "channel_id": channel.id,
-                        "channel_name": channel_name,
-                        "transcript_status": "unavailable",
-                        "transcript_reason": reason,
-                        "updated_at": fetched_at,
-                    }
-                ]
-            )
             stats["apify_no_captions"] += 1
             title = str(row.get("title") or "")[:70]
             self.log(
@@ -745,22 +732,71 @@ class Fetcher:
                 f"{' | cached' if from_cache else ''}"
             )
             if old:
+                self._merge(
+                    [
+                        {
+                            "video_id": video_id,
+                            "channel_id": channel.id,
+                            "channel_name": channel_name,
+                            "transcript_status": "unavailable",
+                            "transcript_reason": reason,
+                            "updated_at": fetched_at,
+                        }
+                    ]
+                )
                 return "old"
-            outcome = "unavailable"
-            if reason == "no_captions" and self.supadata is not None and not self.supadata_stopped and not already_unavailable:
-                sd_outcome, _sd_detail = self._supadata_request(video_id, channel, row, stats)
+            if reason == "no_captions" and self.supadata is not None:
+                # TranscriptsDisabled: AI generation (Supadata) is the only fallback.  When Supadata
+                # cannot run right now (stopped/limit/budget) the row stays pending: the Apify
+                # result is cached (free), so a later run retries Supadata without a new Apify run.
+                pending_update = {
+                    "video_id": video_id,
+                    "channel_id": channel.id,
+                    "channel_name": channel_name,
+                    "transcript_status": "pending",
+                    "transcript_reason": "no_captions",
+                    "updated_at": fetched_at,
+                }
+                if self.supadata_stopped:
+                    self._merge([pending_update])
+                    return "unavailable"
+                sd_outcome, sd_detail = self._supadata_request(video_id, channel, row, stats)
                 if sd_outcome == "transcript":
-                    outcome = "transcript"
-            if outcome == "unavailable":
-                can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
-                if can_whisper:
-                    whisper_outcome = self._whisper_video(video_id, channel, row, stats, first_request=False)
-                    if whisper_outcome == "transcript":
-                        return "transcript"
-                stats["no_captions"] += 1
-                self.consecutive_failures = 0
-                self.consecutive_blocks = 0
-            return outcome
+                    return "old" if old else "transcript"
+                if sd_outcome == "credits":
+                    self._merge([pending_update])
+                    return "unavailable"
+                if sd_outcome == "error":
+                    if self.supadata_stopped:
+                        # 429 limit / auth: Supadata did not decide on this video; retry later.
+                        self._merge([pending_update])
+                        return "unavailable"
+                    return self._record_failure(f"supadata error: {sd_detail}", video_id, channel, stats, kind="supadata")
+                # Supadata answered (206 / empty content): terminal, not a no_captions retry.
+                terminal_reason = str(sd_detail or "transcript_unavailable")
+            else:
+                terminal_reason = reason
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": channel_name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": terminal_reason,
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
+            if can_whisper:
+                whisper_outcome = self._whisper_video(video_id, channel, row, stats, first_request=False)
+                if whisper_outcome == "transcript":
+                    return "transcript"
+            stats["no_captions"] += 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            return "unavailable"
         # kind == "error": transient per-video error; not cached, retried on the next run.
         stats["apify_errors"] += 1
         message = result.get("message") or result.get("error_type") or "Apify item error"
@@ -779,9 +815,6 @@ class Fetcher:
         outcome_map: dict[str, str] = {}
         if self.apify is None or self.apify_budget is None:
             return [(vid, "disabled") for vid, _ in items]
-        already_unavailable = {
-            vid for vid, _ in items if (self.catalog.get(vid) or {}).get("transcript_status") == "unavailable"
-        }
         client, budget = self.apify, self.apify_budget
         pending: list[tuple[str, Channel]] = []
         for video_id, channel in items:
@@ -885,20 +918,9 @@ class Fetcher:
                 stats,
                 from_cache=from_cache,
                 cutoff=cutoff,
-                already_unavailable=video_id in already_unavailable,
             )
-            if self.supadata is not None and self.supadata_stopped and not self.stopped:
-                sd_budget = self.supadata_budget
-                sd_kind = self.supadata_stop_kind or "credits"
-                self.stopped = True
-                self.stop_kind = f"supadata_{sd_kind}"
-                self.stop_reason = (
-                    f"Supadata stopped ({sd_kind}): spent {sd_budget.run_credits}/{sd_budget.max_credits} this run, "
-                    f"{sd_budget.month_spent}/{sd_budget.monthly_cap} this month"
-                    if sd_budget is not None
-                    else f"Supadata stopped ({sd_kind})"
-                )
-                self.log(f"[supadata] run stops after this batch: {self.stop_reason}")
+        # A Supadata stop (429 limit, auth, budget) only switches Supadata off for the rest of
+        # this run; Apify batches keep going and captions-off rows stay pending for a later run.
         self._save_apify_cache()
         return [(vid, outcome_map.get(vid, "batch_error")) for vid, _ in items]
 
@@ -1548,6 +1570,10 @@ def _whisper_allowed(fetcher: Fetcher) -> bool:
     return fetcher.whisper_active and fetcher.whisper_remaining > 0 and not fetcher.whisper_broken
 
 
+def _supadata_allowed(fetcher: Fetcher) -> bool:
+    return fetcher.supadata is not None and not fetcher.supadata_stopped
+
+
 def _take_next_candidate(
     channels: list[Channel],
     listings: dict[str, list[dict]],
@@ -1556,20 +1582,26 @@ def _take_next_candidate(
     catalog: dict[str, dict],
     cutoff,
     whisper_allowed: bool,
+    supadata_allowed: bool = False,
 ) -> tuple[Channel, dict, int] | None:
     """Take the next candidate upload in round-robin order across the active channels."""
-    for ch in channels:
+    for ch in list(channels):
         if done.get(ch.id):
             continue
         uploads = listings.get(ch.id)
         if not uploads:
             done[ch.id] = True
             continue
-        cursor, entry, is_done = _next_candidate(uploads, cursors.get(ch.id, 0), catalog, cutoff, whisper_allowed)
+        cursor, entry, is_done = _next_candidate(
+            uploads, cursors.get(ch.id, 0), catalog, cutoff, whisper_allowed, supadata_allowed
+        )
         cursors[ch.id] = cursor
         if is_done or entry is None:
             done[ch.id] = True
             continue
+        # Round-robin: the served channel moves to the back of the queue.
+        channels.remove(ch)
+        channels.append(ch)
         return ch, entry, cursor
     return None
 
@@ -1978,8 +2010,14 @@ def _next_candidate(
     catalog: dict[str, dict],
     cutoff,
     whisper_allowed: bool,
+    supadata_allowed: bool = False,
 ) -> tuple[int, dict | None, bool]:
-    """Advance through uploads skipping finished rows. Returns (cursor, entry, done)."""
+    """Advance through uploads skipping finished rows. Returns (cursor, entry, done).
+
+    ``unavailable`` rows with reason ``no_captions`` are still candidates while Supadata is
+    enabled: they go back through the (free) Apify cache and Supadata until Supadata decides
+    (transcript, 206 transcript_unavailable, empty_content) or fails.
+    """
     while cursor < len(uploads):
         entry = uploads[cursor]
         cursor += 1
@@ -1995,6 +2033,8 @@ def _next_candidate(
         if status == "unavailable":
             if _is_older_than((row or {}).get("published_at"), cutoff):
                 return cursor, None, True
+            if (row or {}).get("transcript_reason") == "no_captions" and supadata_allowed:
+                return cursor, entry, False
             if whisper_allowed:
                 return cursor, entry, False
             continue
@@ -2169,7 +2209,7 @@ def run_backfill(
         if fetcher.apify is not None and source == "auto":
             # Probe yt-dlp once on the first pending candidate; when the IP is blocked, use Apify batches.
             probe = _take_next_candidate(
-                channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher)
+                channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher), _supadata_allowed(fetcher)
             )
             if probe is not None:
                 p_ch, p_entry, p_cursor = probe
@@ -2209,7 +2249,7 @@ def run_backfill(
                 batch: list[tuple[str, Channel]] = []
                 while len(batch) < capacity:
                     took = _take_next_candidate(
-                        channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher)
+                        channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher), _supadata_allowed(fetcher)
                     )
                     if took is None:
                         break
@@ -2301,8 +2341,12 @@ def run_backfill(
                 row = catalog.get(entry.get("video_id"))
                 if row and row.get("transcript_status") == "ok":
                     continue
-                if row and row.get("transcript_status") == "unavailable" and not (fetcher.whisper_active and not fetcher.whisper_broken):
-                    continue
+                if row and row.get("transcript_status") == "unavailable":
+                    retryable = (fetcher.whisper_active and not fetcher.whisper_broken) or (
+                        fetcher.supadata is not None and row.get("transcript_reason") == "no_captions"
+                    )
+                    if not retryable:
+                        continue
                 if _is_older_than((row or {}).get("published_at"), cutoff):
                     continue
                 remaining += 1

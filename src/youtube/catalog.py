@@ -189,18 +189,21 @@ def merge_catalog(existing: dict[str, dict], incoming: Iterable[dict]) -> tuple[
 
         incoming_status = row.get("transcript_status")
         old_status = cur.get("transcript_status")
-        has_transcript_update = bool(row.get("transcript_source")) or incoming_status in ("ok", "unavailable", "failed")
+        pending_no_captions = incoming_status == "pending" and row.get("transcript_reason") == "no_captions"
+        has_transcript_update = (
+            bool(row.get("transcript_source")) or incoming_status in ("ok", "unavailable", "failed") or pending_no_captions
+        )
         if has_transcript_update:
             if old_status == "ok" and not row.get("transcript_source"):
                 pass  # never downgrade an existing transcript without a replacement
-            elif incoming_status == "pending" and old_status in ("ok", "unavailable", "failed"):
+            elif incoming_status == "pending" and old_status in ("ok", "unavailable", "failed") and row.get("transcript_reason") != "no_captions":
                 pass
             else:
                 for field in ("transcript_status", "transcript_source", "language", "fetched_at"):
                     value = row.get(field)
                     if value not in (None, ""):
                         cur[field] = value
-                    elif field == "transcript_source" and incoming_status == "ok":
+                    elif field == "transcript_source" and incoming_status in ("ok", "pending"):
                         cur[field] = None
                 # transcript_reason is replaced together with the transcript fields
                 # (for example no_captions on unavailable, cleared again on ok).

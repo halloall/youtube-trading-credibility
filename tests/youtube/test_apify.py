@@ -26,6 +26,7 @@ from youtube.manifest import save_uploads_cache
 from youtube.runner import (
     Fetcher,
     _fetcher_exit_code,
+    _next_candidate,
     _process_candidates,
     _setup_apify,
     run_backfill,
@@ -571,10 +572,12 @@ def test_transcripts_disabled_goes_to_supadata_only(tmp_path):
     assert fetcher.stats_for(CHANNEL.id)["apify_transcripts"] == 1
 
 
-def test_supadata_budget_exhaustion_stops_apify_run(tmp_path):
+def test_supadata_budget_exhaustion_keeps_rows_pending_and_apify_running(tmp_path):
     stats = {}
-    catalog = {"vid2": _catalog_row("vid2", duration=780)}
-    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_disabled_item("vid2")]))
+    catalog = {"vid2": _catalog_row("vid2", duration=780), "vid3": _catalog_row("vid3", duration=780)}
+    apify_transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [_disabled_item(vid) for vid in _ids_from_body(payload)])
+    )
     sd_calls = []
 
     def sd_transport(method, url, headers, body, timeout):  # pragma: no cover - must not be called
@@ -594,14 +597,97 @@ def test_supadata_budget_exhaustion_stops_apify_run(tmp_path):
         supadata_budget=sd_budget,
         log=lambda m: None,
     )
-    outcomes = fetcher.process_apify_batch([("vid2", CHANNEL)])
-    assert outcomes == [("vid2", "unavailable")]
+    outcomes = fetcher.process_apify_batch([("vid2", CHANNEL), ("vid3", CHANNEL)])
+    assert outcomes == [("vid2", "unavailable"), ("vid3", "unavailable")]
     assert sd_calls == []  # estimate 26 credits > remaining 5
     assert sd_budget.run_credits == 0 and sd_budget.run_requests == 0
-    assert fetcher.stopped is True and fetcher.stop_kind == "supadata_credits"
-    assert _fetcher_exit_code(fetcher) == 0
-    assert fetcher.catalog["vid2"]["transcript_status"] == "unavailable"
+    # Supadata stops for this run, but the Apify run and the fetcher keep going.
+    assert fetcher.supadata_stopped is True and fetcher.supadata_stop_kind == "credits"
+    assert fetcher.stopped is False and _fetcher_exit_code(fetcher) == 0
+    for vid in ("vid2", "vid3"):
+        assert fetcher.catalog[vid]["transcript_status"] == "pending"
+        assert fetcher.catalog[vid]["transcript_reason"] == "no_captions"
+        assert vid in load_cache(tmp_path)  # cached Apify result, free to replay next run
+    assert apify_budget.run_batch_calls == 1 and apify_budget.run_runs == 0
+
+
+def test_no_captions_row_retried_via_supadata_from_cache(tmp_path):
+    stats = {}
+    catalog = {"vid2": _catalog_row("vid2", duration=300)}
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_disabled_item("vid2")]))
+    sd_calls = []
+    sd_responses = [
+        (429, {}, b'{"error":"limit-exceeded","message":"Limit Exceeded"}'),
+        _json_response(200, {"content": "你 好 世 界", "lang": "zh"}, {"x-billable-requests": "2"}),
+    ]
+
+    def sd_transport(method, url, headers, body, timeout):
+        sd_calls.append(url)
+        return sd_responses.pop(0)
+
+    apify_client = ApifyClient(API_KEY, transport=apify_transport, sleep=lambda s: None)
+    sd_client = SupadataClient("sd-key", transport=sd_transport, sleep=lambda s: None)
+    apify_budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    sd_budget = SupadataBudget(tmp_path, max_credits=50, monthly_cap=100, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="auto", apify=apify_client, apify_budget=apify_budget,
+        supadata=sd_client, supadata_budget=sd_budget, log=lambda m: None,
+    )
+    assert fetcher.process_apify_batch([("vid2", CHANNEL)]) == [("vid2", "unavailable")]
+    assert len(sd_calls) == 1 and len(apify_transport.calls) == 1
+    assert fetcher.supadata_stopped is True and fetcher.supadata_stop_kind == "limit"
+    assert fetcher.catalog["vid2"]["transcript_status"] == "pending"
     assert fetcher.catalog["vid2"]["transcript_reason"] == "no_captions"
+
+    # Next run: the row is still a candidate, Apify is answered from the cache (no actor call),
+    # and Supadata gets its second chance.
+    assert _next_candidate([{"video_id": "vid2"}], 0, fetcher.catalog, None, False, True)[1] == {"video_id": "vid2"}
+    # An unavailable row with reason no_captions is a candidate only while Supadata is enabled.
+    unavailable_no_captions = {"vid2": {**fetcher.catalog["vid2"], "transcript_status": "unavailable"}}
+    assert _next_candidate([{"video_id": "vid2"}], 0, unavailable_no_captions, None, False, True)[1] == {"video_id": "vid2"}
+    assert _next_candidate([{"video_id": "vid2"}], 0, unavailable_no_captions, None, False, False)[1] is None
+    apify_budget2 = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    sd_budget2 = SupadataBudget(tmp_path, max_credits=50, monthly_cap=100, now=NOW)
+    fetcher2 = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), fetcher.catalog, {}, stats,
+        source="auto", apify=apify_client, apify_budget=apify_budget2,
+        supadata=sd_client, supadata_budget=sd_budget2, log=lambda m: None,
+    )
+    assert fetcher2.process_apify_batch([("vid2", CHANNEL)]) == [("vid2", "transcript")]
+    assert len(apify_transport.calls) == 1  # cache hit, no new Apify call
+    assert apify_budget2.run_batch_calls == 0 and apify_budget2.run_runs == 0
+    assert len(sd_calls) == 2 and sd_budget2.run_credits == 2
+    row = fetcher2.catalog["vid2"]
+    assert row["transcript_status"] == "ok" and row["transcript_source"] == "auto"
+    transcript = [t for t in load_all_transcripts(tmp_path) if t["video_id"] == "vid2"][0]
+    assert transcript["text"] == "你好世界"
+
+
+def test_supadata_206_is_terminal_not_retried(tmp_path):
+    stats = {}
+    catalog = {"vid2": _catalog_row("vid2", duration=300)}
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_disabled_item("vid2")]))
+
+    def sd_transport(method, url, headers, body, timeout):
+        return 206, {"x-billable-requests": "1"}, b""
+
+    apify_client = ApifyClient(API_KEY, transport=apify_transport, sleep=lambda s: None)
+    sd_client = SupadataClient("sd-key", transport=sd_transport, sleep=lambda s: None)
+    apify_budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    sd_budget = SupadataBudget(tmp_path, max_credits=50, monthly_cap=100, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="auto", apify=apify_client, apify_budget=apify_budget,
+        supadata=sd_client, supadata_budget=sd_budget, log=lambda m: None,
+    )
+    assert fetcher.process_apify_batch([("vid2", CHANNEL)]) == [("vid2", "unavailable")]
+    row = fetcher.catalog["vid2"]
+    assert row["transcript_status"] == "unavailable"
+    assert row["transcript_reason"] == "transcript_unavailable"
+    assert sd_budget.run_no_captions == 1 and sd_budget.run_credits == 1
+    # Terminal: not a candidate again even with Supadata enabled.
+    assert _next_candidate([{"video_id": "vid2"}], 0, fetcher.catalog, None, False, True)[1] is None
 
 
 # --------------------------------------------------------------------------- auto switch
@@ -668,7 +754,7 @@ def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, mon
         ),
         encoding="utf-8",
     )
-    ids = {"UCchan1": ["vidA1000001", "vidA2000001"], "UCchan2": ["vidB1000001", "vidB2000001"]}
+    ids = {"UCchan1": ["vidA1000001", "vidA2000001", "vidA3000001"], "UCchan2": ["vidB1000001", "vidB2000001"]}
     for cid, vids in ids.items():
         save_uploads_cache(tmp_path, cid, f"Chan {cid}", [{"video_id": v} for v in vids], limit=500)
     rows = [
@@ -683,6 +769,7 @@ def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, mon
         _disabled_item("vidB1000001"),
         _item("vidA2000001", title="A2", upload_date="2026-12-21"),
         _not_found_item("vidB2000001"),
+        _item("vidA3000001", title="A3", upload_date="2026-12-22"),
     ]
     apify_transport = FakeApifyTransport(
         handler=lambda payload: _json_response(201, [it for it in apify_items if it["video_id"] in _ids_from_body(payload)])
@@ -727,13 +814,15 @@ def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, mon
     )
     assert exit_code == 0
     assert len(apify_transport.calls) == 1
-    assert sorted(_ids_from_body(apify_transport.calls[0]["body"])) == sorted(
-        ["vidA1000001", "vidA2000001", "vidB1000001", "vidB2000001"]
-    )
+    # Round-robin across channels, not channel-by-channel (the yt-dlp probe served UCchan1,
+    # so it moved to the back of the queue for the batch).
+    assert _ids_from_body(apify_transport.calls[0]["body"]) == [
+        "vidB1000001", "vidA1000001", "vidB2000001", "vidA2000001", "vidA3000001"
+    ]
     assert len(sd_calls) == 1 and "v%3DvidB1000001" in sd_calls[0]
 
     transcripts = load_all_transcripts(tmp_path)
-    assert sorted(t["video_id"] for t in transcripts) == ["vidA1000001", "vidA2000001", "vidB1000001"]
+    assert sorted(t["video_id"] for t in transcripts) == ["vidA1000001", "vidA2000001", "vidA3000001", "vidB1000001"]
     by_vid = {t["video_id"]: t for t in transcripts}
     assert by_vid["vidA1000001"]["transcript_source"] == "manual"
     assert by_vid["vidB1000001"]["transcript_source"] == "auto"
@@ -749,22 +838,22 @@ def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, mon
     assert catalog["vidB2000001"]["transcript_reason"] == "no_transcript_found"
 
     assert summary["apify"]["enabled"] is True
-    assert summary["apify"]["runs_spent"] == 2
+    assert summary["apify"]["runs_spent"] == 3
     assert summary["apify"]["batch_calls"] == 1
-    assert summary["apify"]["requests"] == 4
-    assert summary["apify"]["estimated_cost_usd"] == pytest.approx(0.0055)
+    assert summary["apify"]["requests"] == 5
+    assert summary["apify"]["estimated_cost_usd"] == pytest.approx(0.0083)
     assert summary["supadata"]["credits_spent"] == 8
     assert summary["supadata"]["transcripts"] == 1
-    assert summary["channels"]["UCchan1"]["apify_transcripts"] == 2
-    assert summary["channels"]["UCchan1"]["attempts"] == 2
+    assert summary["channels"]["UCchan1"]["apify_transcripts"] == 3
+    assert summary["channels"]["UCchan1"]["attempts"] == 3
     assert summary["channels"]["UCchan2"]["supadata_transcripts"] == 1
     assert summary["channels"]["UCchan2"]["no_captions"] == 1
     assert summary["channels"]["UCchan2"]["attempts"] == 2
     assert summary["tubealfred"]["enabled"] is False
 
     apify_ledger = load_usage(tmp_path)
-    assert apify_ledger["totals"]["runs"] == 2 and apify_ledger["totals"]["batch_calls"] == 1
-    assert apify_ledger["last_run"]["runs_spent"] == 2
+    assert apify_ledger["totals"]["runs"] == 3 and apify_ledger["totals"]["batch_calls"] == 1
+    assert apify_ledger["last_run"]["runs_spent"] == 3
     from youtube.supadata import load_usage as load_sd_usage
 
     sd_ledger = load_sd_usage(tmp_path)
