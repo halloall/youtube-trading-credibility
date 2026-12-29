@@ -1,24 +1,30 @@
 name: General backtest (manual)
 
 # Manual workflow_dispatch only: one job, uv + Python 3.12.
-# Input claim_id selects specs/<claim_id>.yaml. No market data is downloaded:
-# the repo data files are part of the checkout. Uploads the result card, JSON
-# and summary as artifacts and writes the result card to the run page.
+# Input claim_id selects specs/<claim_id>.yaml. Input all=true runs every ready
+# spec through scripts/backtest/run_all.py and writes the combined summary.
+# No market data is downloaded: repo data files are part of the checkout.
 # No secrets are used. Total workflows stay well under the 8-job limit.
 
 on:
   workflow_dispatch:
     inputs:
       claim_id:
-        description: "Claim id to run (specs/<claim_id>.yaml)"
-        required: true
+        description: "Claim id to run (specs/<claim_id>.yaml); leave empty when all is true"
+        required: false
+        default: ""
         type: string
+      all:
+        description: "Run every ready spec (ignores claim_id)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 concurrency:
-  group: backtest-${{ github.event.inputs.claim_id }}
+  group: backtest-${{ github.event.inputs.claim_id || 'all' }}
   cancel-in-progress: false
 
 env:
@@ -28,22 +34,33 @@ env:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Validate claim id
+      - name: Validate dispatch inputs
         env:
           CLAIM_ID: ${{ github.event.inputs.claim_id }}
+          RUN_ALL: ${{ github.event.inputs.all }}
         run: |
-          if ! printf '%s' "$CLAIM_ID" | grep -Eq '^[a-f0-9]{16}$'; then
-            echo "claim_id must be 16 lowercase hex characters" >&2
-            exit 1
+          if [ "$RUN_ALL" = "true" ]; then
+            if [ -n "$CLAIM_ID" ]; then
+              echo "all=true runs every ready spec; leave claim_id empty or set all=false" >&2
+              exit 1
+            fi
+            test -d specs
+            echo "Mode: run every ready spec"
+          else
+            if ! printf '%s' "$CLAIM_ID" | grep -Eq '^[a-f0-9]{16}$'; then
+              echo "claim_id must be 16 lowercase hex characters (or set all=true)" >&2
+              exit 1
+            fi
+            test -f "specs/${CLAIM_ID}.yaml"
+            echo "Mode: run one claim ${CLAIM_ID}"
           fi
-          test -f "specs/${CLAIM_ID}.yaml"
 
       - name: Install uv
         uses: astral-sh/setup-uv@v6
@@ -64,17 +81,38 @@ jobs:
           uv python install "$PYTHON_VERSION"
           uv sync --frozen --python "$PYTHON_VERSION"
 
-      - name: Run general backtest engine tests (offline)
-        run: uv run --frozen pytest tests/test_backtest_engine.py
+      - name: Run full test suite (offline)
+        run: uv run --frozen pytest -q
+
+      - name: Run every ready backtest spec
+        if: github.event.inputs.all == 'true'
+        run: |
+          uv run --frozen python scripts/backtest/run_all.py
+          cat data/backtest/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run one claim backtest
+        if: github.event.inputs.all != 'true'
         env:
           CLAIM_ID: ${{ github.event.inputs.claim_id }}
         run: |
           uv run --frozen python scripts/backtest/run.py --spec "specs/${CLAIM_ID}.yaml"
           cat "docs/strategies/${CLAIM_ID}.md" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload result card, JSON and summary
+      - name: Upload all-ready results, summary and cards
+        if: github.event.inputs.all == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-all-${{ github.run_id }}
+          path: |
+            data/backtest/summary.json
+            data/backtest/summary.md
+            data/backtest/*.json
+            docs/strategies/*.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload one result card, JSON and summary
+        if: github.event.inputs.all != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: backtest-${{ github.event.inputs.claim_id }}-${{ github.run_id }}
@@ -82,5 +120,6 @@ jobs:
             docs/strategies/${{ github.event.inputs.claim_id }}.md
             data/backtest/${{ github.event.inputs.claim_id }}.json
             data/backtest/summary.json
+            data/backtest/summary.md
           if-no-files-found: error
           retention-days: 30
