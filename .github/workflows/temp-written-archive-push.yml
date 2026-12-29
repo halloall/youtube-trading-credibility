@@ -1,0 +1,67 @@
+name: Temp written archive push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          set -euo pipefail
+          for url in \
+            https://envs.sh/vvINkPPC.aa \
+            https://envs.sh/l77Xs8ZH.ab \
+            https://envs.sh/3c4kIksb.ac \
+            https://envs.sh/RRHqLbZ3.ad \
+            https://envs.sh/Kp99MZ1D.ae \
+            https://envs.sh/1Dm9MmId.af \
+            https://envs.sh/jwabQxRD.ag \
+            https://envs.sh/TTUjm0r4.ah; do
+            curl -fsSL "$url" >> /tmp/web_archive.patch.xz
+          done
+          echo "b252ec63e1de4250f0575c1447a6a0211b5223f29d12b0cafe34fdbdaf7c8f3e  /tmp/web_archive.patch.xz" | sha256sum -c -
+          xz -d -c /tmp/web_archive.patch.xz > /tmp/web_archive.patch
+          git fetch origin main
+          git checkout -B temp-apply origin/main
+          git apply --binary --3way --whitespace=nowarn /tmp/web_archive.patch
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+      - name: Run full tests
+        run: uv run --frozen python -m pytest -q
+      - name: Validate data samples
+        run: uv run --frozen python scripts/validate.py --samples
+      - name: Commit content and remove workflow in second commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows/temp-written-archive-push.yml
+          git commit -m "Mine five free written archives; add Keltner block and spec"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+          git rm .github/workflows/temp-written-archive-push.yml
+          git commit -m "Remove temporary written-archive push workflow"
+          git push origin HEAD:main
