@@ -18,6 +18,7 @@ Other files under `data/youtube/`:
 - `candidates.yaml`: candidate channels for later review (not fetched by the pipeline).
 - `uploads/<channel_id>.json`: cached flat-playlist listing of the channel's `/videos` tab (newest first: `video_id`, `title`, `duration`, `url`). Used as the backfill queue; upload dates are resolved from the catalog or yt-dlp metadata.
 - `manifest.json`: totals and per-channel counts (catalog rows, dated rows, transcripts by source, pending/unavailable/failed, uploads listed, date ranges) plus the last run summary (`last_run`).
+- `tubealfred_usage.json`: TubeAlfred credit ledger (credits spent per UTC month, transcripts, no_captions, errors, requests, runs, last run). Keeps repeated runs under the monthly cap.
 - `parquet/transcripts.parquet`: optional export (`scripts/youtube/export_parquet.py`), zstd level 17. JSONL stays in git while total data is under 100 MB; if it grows past 100 MB, move transcripts to a GitHub Release asset and keep the catalog in git.
 
 Everything is keyed by `video_id`: catalog merge dedupes by `video_id`, transcript upsert replaces the row in its month file, and videos with `transcript_status` `ok` or `unavailable` are skipped on later runs (pass `--whisper` to retry `unavailable` videos with audio transcription).
@@ -48,7 +49,7 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | YouTube RSS feed (`youtube.com/feeds/videos.xml?channel_id=...`) | free | last 15 uploads, no transcript | daily new-video check, seed metadata |
 | yt-dlp (direct in scripts) | free | may be blocked on cloud IP; needs throttling | channel uploads list + transcripts in bulk |
 | faster-whisper (local CPU) | free | slow; opt-in, capped per run | videos with no captions at all |
-| TubeAlfred CLI (our key) | credits (free plan = 50/month) | small budget | channel discovery search, gap filling when yt-dlp fails |
+| TubeAlfred REST API (transcript fallback) | 1 credit per available transcript, 0 for no captions; free plan 50/month, Creator $5/month = 3,500 | small budget | transcripts when yt-dlp is blocked; channel discovery search |
 | Freebuff session on user's computer (hallo) | user's Freebuff hours | residential IP | fallback for transcripts if cloud IP is blocked |
 
 TubeAlfred balance cannot be checked with the current key (no billing.read scope). Assume <= 50 credits/month. Spend at most ~10/month on discovery search and keep the rest for gaps. Do not use TubeAlfred in bulk.
@@ -85,7 +86,28 @@ First manual dispatch of `youtube-backfill.yml` (`channel=all`, `months=12`, `ma
 | BulkTranscripts, TranscriptFetch | ChatGPT/Claude apps | n/a | not usable from Buffy scripts; skip |
 | anaisbetts/mcp-youtube | MIT, local, stdio MCP | free via yt-dlp | thin wrapper over yt-dlp; we call yt-dlp directly, so not needed |
 
-Decision: yt-dlp direct is primary (free). TubeAlfred stays. If the cloud IP blocks yt-dlp, add Manifold as the fallback with a user-provided key, or run the scripts from a residential machine (GitHub-hosted runners were also blocked; see the status section).
+Decision: yt-dlp direct is primary (free); TubeAlfred is wired in as the credit-safe transcript fallback (see the next section). If more capacity is needed, add Manifold as a second fallback with a user-provided key, or run the scripts from a residential machine (GitHub-hosted runners were also blocked; see the status section).
+
+## TubeAlfred transcript fallback (credit-safe)
+
+Why: yt-dlp is blocked from datacenter IPs (the Buffy cloud VM and GitHub Actions both get `Sign in to confirm you're not a bot`), but TubeAlfred is a read-only YouTube REST API that returns transcripts from the same cloud IPs (tested 2026-12-29: video `XGprSA41GNA` came back with the full Chinese transcript on the first try).
+
+- Endpoint: `GET https://api.tubealfred.com/v1/youtube/video/{video_id}/transcript/fast`, header `Authorization: Bearer $TUBEALFRED_API_KEY` (env var `TUBEALFRED_API_KEY`; in Actions from `secrets.TUBEALFRED_API_KEY`). Code: `src/youtube/tubealfred.py`.
+- Cost: 1 credit per available transcript; unavailable transcripts (no captions) cost 0 credits. Free plan: 50 credits per month (starter credits expire after 14 days; the allowance resets on the signup anniversary). Creator plan: $5/month for 3,500 credits. Do not use it in bulk on the free plan.
+- Mapping: segments become `{"start", "end", "text"}` in seconds, `transcript_only_text` becomes `text`, `language_code` is normalized (`zh-Hans`, `zh-Hant`, `en`); `is_auto_generated` sets `transcript_source` to `auto` or `manual`, so catalog, storage and the Parquet export need no changes. `availability.status: unavailable` with reason `no_captions` is recorded as `transcript_status: unavailable` + `transcript_reason: no_captions`: terminal, so no request is spent on that video again.
+- Credit safety:
+  - `--tubealfred-max-credits N` (default 0 = off): hard stop when the credits spent in this run reach N.
+  - `--tubealfred-monthly-cap` (default 50): monthly cap read from the ledger `data/youtube/tubealfred_usage.json` (credits spent per UTC calendar month, updated after each run). Repeated workflow or local runs cannot overspend the monthly allowance.
+  - A missing `TUBEALFRED_API_KEY` or N=0 skips the source with a clear warning; the job does not fail.
+  - The run summary prints the exact credit numbers: spent this run / run cap, spent this month / monthly cap, remaining.
+- Sources: `--source auto|ytdlp|tubealfred|whisper` on `scripts/youtube/fetch_transcripts.py` and `scripts/youtube/backfill.py`. `auto` (default) = yt-dlp, then TubeAlfred when enabled, then whisper. `tubealfred` = TubeAlfred only (no yt-dlp metadata/subtitle calls; uploads without a catalog date pause that channel's scan). 401/403/402 disable TubeAlfred for the rest of the run; 429/5xx retry with backoff and then fail the request (failed requests are free).
+
+Switch it on:
+
+1. Save `TUBEALFRED_API_KEY` in GitHub: Settings → Secrets and variables → Actions → New repository secret.
+2. GitHub UI: Actions → "YouTube backfill (manual)" → Run workflow with `source=tubealfred`, `tubealfred_max_credits=50` (other inputs default: `channel=all`, `months=12`, `max_transcripts=150`).
+3. Local: `TUBEALFRED_API_KEY=... uv run python scripts/youtube/backfill.py --source tubealfred --tubealfred-max-credits 50`.
+   One video: `TUBEALFRED_API_KEY=... uv run python scripts/youtube/fetch_transcripts.py --video-id XGprSA41GNA --channel <channel> --source tubealfred --tubealfred-max-credits 1`.
 
 ## How to run
 
@@ -100,6 +122,8 @@ uv run python scripts/youtube/list_uploads.py --channel "ARK Invest" --months 12
 uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150 --max-list 500
 uv run python scripts/youtube/backfill.py --channel "罗尼交易指南" --months 12 --max-transcripts 50
 uv run python scripts/youtube/backfill.py --months 12 --whisper --whisper-max 5   # opt-in audio fallback
+uv run python scripts/youtube/backfill.py --source tubealfred --tubealfred-max-credits 50  # needs TUBEALFRED_API_KEY
+uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel <name> --source tubealfred --tubealfred-max-credits 1
 uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel all
 uv run python scripts/youtube/status.py                    # counts per channel + last run
 uv run python scripts/youtube/export_parquet.py            # data/youtube/parquet/transcripts.parquet (zstd 17)
@@ -115,7 +139,7 @@ Exit codes: `0` = done (individual video failures are counted in the summary), `
 ### GitHub Actions
 
 - `.github/workflows/youtube-daily.yml`: cron `0 6 * * *` (06:00 UTC) + `workflow_dispatch` (inputs `max_transcripts`, `whisper`, `whisper_max`). Runs `monitor.py --fetch`, uploads the log artifact, commits `data/youtube/` changes with `GITHUB_TOKEN`. Exit 3 from a YouTube block becomes a workflow warning.
-- `.github/workflows/youtube-backfill.yml`: manual `workflow_dispatch` with inputs `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `whisper` (default `false`), `whisper_max` (default `5`). Runs `backfill.py --upgrade-ytdlp-on-fail`, commits `data/youtube/`.
+- `.github/workflows/youtube-backfill.yml`: manual `workflow_dispatch` with inputs `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `source` (`auto`/`ytdlp`/`tubealfred`/`whisper`, default `auto`), `tubealfred_max_credits` (default `0` = TubeAlfred off), `whisper` (default `false`), `whisper_max` (default `5`). Runs `backfill.py --upgrade-ytdlp-on-fail`, commits `data/youtube/`. The TubeAlfred key is read from `secrets.TUBEALFRED_API_KEY`; if the secret is missing, the source is skipped with a clear warning and the job does not fail.
 - Both workflows run 1 job, use `astral-sh/setup-uv` with uv-managed Python 3.12, `actions/cache` for the pinned yt-dlp binary (`~/.cache/yt-dlp/yt-dlp`, key `yt-dlp-<os>-2026.12.12`), the uv cache and (backfill) the whisper model cache. They share the concurrency group `youtube-pipeline` (`cancel-in-progress: false`), so the YouTube pipeline never runs in parallel with itself and total parallel jobs stay <= 8.
 
 To continue a partially finished backfill: dispatch `youtube-backfill.yml` again (or rerun `backfill.py`). RSS + cached listings are reused; only `pending`/`failed` videos are attempted, up to `max_transcripts` per run. To cover more uploads per channel than the latest 500, pass `--max-list 0` (all uploads; slower).

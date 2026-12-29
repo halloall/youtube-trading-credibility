@@ -57,6 +57,18 @@ WHISPER_MODEL = "small"
 WHISPER_COMPUTE_TYPE = "int8"
 WHISPER_MAX_PER_RUN = 5
 
+# TubeAlfred REST transcript fallback (https://tubealfred.com/docs).
+# 1 credit per available transcript, 0 credits for unavailable (no captions) transcripts.
+TUBEALFRED_API_KEY_ENV = "TUBEALFRED_API_KEY"
+TUBEALFRED_BASE_URL = "https://api.tubealfred.com"
+TUBEALFRED_TRANSCRIPT_PATH = "/v1/youtube/video/{video_id}/transcript/fast"
+TUBEALFRED_TIMEOUT_SECONDS = 40.0
+TUBEALFRED_MAX_RETRIES = 3
+TUBEALFRED_BACKOFF_BASE = 10.0
+TUBEALFRED_BACKOFF_MAX = 120.0
+TUBEALFRED_DEFAULT_MONTHLY_CAP = 50
+TUBEALFRED_USAGE_FILENAME = "tubealfred_usage.json"
+
 # HTTP behaviour for the RSS fetcher.
 RSS_TIMEOUT_SECONDS = 25
 RSS_RETRIES = 2

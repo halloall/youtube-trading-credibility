@@ -17,6 +17,7 @@ from .constants import (
     MAX_RETRIES,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
+    TUBEALFRED_DEFAULT_MONTHLY_CAP,
     WHISPER_MAX_PER_RUN,
     YTDLP_PINNED_VERSION,
     default_channels_file,
@@ -47,6 +48,27 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--sleep-max", type=float, default=SLEEP_MAX_SECONDS, help="Maximum sleep between videos (s)")
     parser.add_argument("--max-retries", type=int, default=MAX_RETRIES, help="Retries per yt-dlp call (backoff)")
     parser.add_argument("--upgrade-ytdlp-on-fail", action="store_true", help="Try 'yt-dlp -U' once when extraction fails")
+
+
+def _add_transcript_source_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--source",
+        choices=("auto", "ytdlp", "tubealfred", "whisper"),
+        default="auto",
+        help="Transcript source: auto = yt-dlp, then TubeAlfred when enabled, then whisper (default: auto)",
+    )
+    parser.add_argument(
+        "--tubealfred-max-credits",
+        type=int,
+        default=0,
+        help="Max TubeAlfred credits to spend in this run (default 0 = TubeAlfred off)",
+    )
+    parser.add_argument(
+        "--tubealfred-monthly-cap",
+        type=int,
+        default=TUBEALFRED_DEFAULT_MONTHLY_CAP,
+        help=f"Monthly TubeAlfred credit cap from the ledger (default {TUBEALFRED_DEFAULT_MONTHLY_CAP})",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -98,6 +120,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--from-file", default=None, help="File with one video id per line (or JSONL with video_id)")
     p.add_argument("--channel", default=None, help="Channel for video ids that are not in the catalog yet")
     p.add_argument("--max-transcripts", type=int, default=DEFAULT_MAX_TRANSCRIPTS)
+    _add_transcript_source_args(p)
     p.add_argument("--whisper", action="store_true")
     p.add_argument("--whisper-max", type=int, default=WHISPER_MAX_PER_RUN)
 
@@ -110,6 +133,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-list", type=int, default=DEFAULT_MAX_LIST, help="Max newest uploads per channel to list (0 = all)")
     p.add_argument("--refresh-listing", action="store_true", help="Ignore cached upload listings")
     p.add_argument("--skip-transcripts", action="store_true", help="Only refresh RSS + upload listings")
+    _add_transcript_source_args(p)
     p.add_argument("--whisper", action="store_true", help="Opt-in whisper fallback for videos without captions")
     p.add_argument("--whisper-max", type=int, default=WHISPER_MAX_PER_RUN, help="Max whisper transcriptions per run")
     p.add_argument("--dry-run", action="store_true", help="RSS seed only; write nothing")
@@ -270,8 +294,11 @@ def _cmd_fetch(args) -> int:
         channels_file=args.channels_file,
         channel_spec=args.channel,
         max_transcripts=args.max_transcripts,
+        source=args.source,
         whisper=args.whisper,
         whisper_max=args.whisper_max,
+        tubealfred_max_credits=args.tubealfred_max_credits,
+        tubealfred_monthly_cap=args.tubealfred_monthly_cap,
         sleep_min=args.sleep_min,
         sleep_max=args.sleep_max,
         max_retries=args.max_retries,
@@ -292,8 +319,11 @@ def _cmd_backfill(args) -> int:
         max_list=args.max_list,
         refresh_listing=args.refresh_listing,
         skip_transcripts=args.skip_transcripts,
+        source=args.source,
         whisper=args.whisper,
         whisper_max=args.whisper_max,
+        tubealfred_max_credits=args.tubealfred_max_credits,
+        tubealfred_monthly_cap=args.tubealfred_monthly_cap,
         dry_run=args.dry_run,
         sleep_min=args.sleep_min,
         sleep_max=args.sleep_max,

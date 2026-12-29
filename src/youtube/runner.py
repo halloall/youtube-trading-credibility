@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import tempfile
 import time
@@ -20,6 +21,7 @@ from .constants import (
     MAX_RETRIES,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
+    TUBEALFRED_DEFAULT_MONTHLY_CAP,
     WHISPER_COMPUTE_TYPE,
     WHISPER_MAX_PER_RUN,
     WHISPER_MODEL,
@@ -31,6 +33,15 @@ from .manifest import build_manifest, load_uploads_cache, save_manifest, save_up
 from .rss import fetch_channel_rss
 from .storage import load_transcript_index, upsert_transcript
 from .transcript import build_transcript_row, select_track_from_metadata
+from .tubealfred import (
+    LANGS_FOR_REQUEST,
+    SOURCES as TUBEALFRED_SOURCES,
+    STOP_KINDS as TUBEALFRED_STOP_KINDS,
+    TUBEALFRED_API_KEY_ENV,
+    TubeAlfredBudget,
+    TubeAlfredClient,
+    TubeAlfredError,
+)
 from .util import (
     atomic_write_json,
     months_ago,
@@ -56,6 +67,9 @@ def _new_channel_stats() -> dict:
         "manual": 0,
         "auto": 0,
         "whisper": 0,
+        "tubealfred_transcripts": 0,
+        "tubealfred_no_captions": 0,
+        "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
         "failed": 0,
@@ -119,10 +133,13 @@ class Fetcher:
         transcript_index: dict[str, dict],
         stats: dict[str, dict],
         *,
+        source: str = "auto",
         whisper: bool = False,
         whisper_max: int = WHISPER_MAX_PER_RUN,
         whisper_model: str = WHISPER_MODEL,
         whisper_compute_type: str = WHISPER_COMPUTE_TYPE,
+        tubealfred: TubeAlfredClient | None = None,
+        tubealfred_budget: TubeAlfredBudget | None = None,
         blocked_threshold: int = BLOCKED_THRESHOLD,
         failure_threshold: int = FAILURE_THRESHOLD,
         log: Logger = print,
@@ -132,8 +149,10 @@ class Fetcher:
         self.catalog = catalog
         self.transcript_index = transcript_index
         self.stats = stats
-        self.whisper_enabled = bool(whisper)
-        self.whisper_remaining = max(0, int(whisper_max)) if whisper else 0
+        self.source = source if source in TUBEALFRED_SOURCES else "auto"
+        self.whisper_active = (bool(whisper) or self.source == "whisper") and self.source != "tubealfred"
+        self.whisper_enabled = self.whisper_active
+        self.whisper_remaining = max(0, int(whisper_max)) if self.whisper_active else 0
         self.whisper_used = 0
         self.whisper_model = whisper_model
         self.whisper_compute_type = whisper_compute_type
@@ -148,6 +167,15 @@ class Fetcher:
         self.stop_kind = ""
         self.stop_reason = ""
         self.log = log
+        uses_tubealfred = self.source in ("auto", "tubealfred")
+        self.tubealfred = (
+            tubealfred
+            if uses_tubealfred and tubealfred is not None and tubealfred_budget is not None and tubealfred_budget.max_credits > 0
+            else None
+        )
+        self.tubealfred_budget = tubealfred_budget if self.tubealfred is not None else None
+        self.tubealfred_stopped = False
+        self.tubealfred_stop_kind = ""
 
     def stats_for(self, channel_id: str) -> dict:
         return self.stats.setdefault(channel_id, _new_channel_stats())
@@ -214,12 +242,177 @@ class Fetcher:
             return "unavailable"
         return self._record_failure(exc.message, video_id, channel, stats, kind=exc.kind)
 
+    # ------------------------------------------------------------------ tubealfred
+    def _mark_tubealfred_stopped(self, kind: str, reason: str) -> None:
+        self.tubealfred_stopped = True
+        if not self.tubealfred_stop_kind:
+            self.tubealfred_stop_kind = kind
+        if self.tubealfred_budget is not None and not self.tubealfred_budget.stop_reason:
+            self.tubealfred_budget.stop_reason = reason
+
+    def _tubealfred_request(self, video_id: str, channel: Channel, row: dict, stats: dict) -> tuple[str, str]:
+        """Call TubeAlfred once for one video.
+
+        Returns (outcome, detail) with outcome one of: 'transcript', 'unavailable'
+        (no captions, terminal, 0 credits), 'credits' (budget/source stopped),
+        'error' (request failed; caller decides), 'disabled'.
+        """
+        client = self.tubealfred
+        budget = self.tubealfred_budget
+        if client is None or budget is None:
+            return "disabled", ""
+        if self.tubealfred_stopped:
+            return "credits", self.tubealfred_stop_kind or "stopped"
+        reason = budget.check()
+        if reason is not None:
+            self._mark_tubealfred_stopped("credits", reason)
+            self.log(
+                f"[tubealfred] stopped for this run ({reason}): credits this run {budget.run_credits}/{budget.max_credits}, "
+                f"this month {budget.month_spent}/{budget.monthly_cap}"
+            )
+            return "credits", reason
+        language = channel.lang if channel.lang in LANGS_FOR_REQUEST else None
+        budget.note_request()
+        try:
+            result = client.fetch_transcript(video_id, language=language)
+        except TubeAlfredError as exc:
+            budget.record_error()
+            stats["tubealfred_errors"] += 1
+            self.log(f"[tubealfred:{exc.kind}] {video_id}: {exc.message[:200]}")
+            if exc.kind in TUBEALFRED_STOP_KINDS:
+                self._mark_tubealfred_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                self.log(f"[tubealfred] disabled for this run: {exc.kind} ({exc.message[:160]})")
+            return "error", exc.message
+        fetched_at = utcnow_iso()
+        row = row or {}
+        channel_name = row.get("channel_name") or channel.name
+        if result.get("result") == "no_captions":
+            # Unavailable transcript: 0 credits, recorded as a terminal no_captions state.
+            budget.record_no_captions()
+            stats["tubealfred_no_captions"] += 1
+            stats["no_captions"] += 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": channel_name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": "no_captions",
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            title = str(row.get("title") or "")[:70]
+            self.log(f"[no-captions:tubealfred] {channel.name} | {video_id} | {title}")
+            return "unavailable", "no_captions"
+        # Available transcript: 1 credit.
+        budget.record_transcript()
+        source = result.get("source") if result.get("source") in ("manual", "auto") else "auto"
+        transcript_lang = result.get("language") or language
+        transcript_row = build_transcript_row(
+            video_id=video_id,
+            channel_id=channel.id,
+            channel_name=channel_name,
+            title=row.get("title") or "",
+            published_at=row.get("published_at"),
+            duration=row.get("duration"),
+            url=row.get("url"),
+            description=row.get("description"),
+            language=transcript_lang,
+            transcript_source=source,
+            fetched_at=fetched_at,
+            text=result["text"],
+            segments=result["segments"],
+        )
+        upsert_transcript(self.data_dir, transcript_row)
+        self.transcript_index[video_id] = {"transcript_source": source, "language": transcript_lang}
+        self._merge(
+            [
+                {
+                    "video_id": video_id,
+                    "channel_id": channel.id,
+                    "channel_name": channel_name,
+                    "transcript_status": "ok",
+                    "transcript_source": source,
+                    "language": transcript_lang,
+                    "fetched_at": fetched_at,
+                    "updated_at": fetched_at,
+                }
+            ]
+        )
+        stats["transcripts_new"] += 1
+        stats[source] += 1
+        stats["tubealfred_transcripts"] += 1
+        self.consecutive_failures = 0
+        self.consecutive_blocks = 0
+        self.log(
+            f"[ok:tubealfred] {channel.name} | {video_id} | {source} | {transcript_lang} | "
+            f"{len(result['text'])} chars | {len(result['segments'])} segments | "
+            f"credits this run {budget.run_credits}/{budget.max_credits}, this month {budget.month_spent}/{budget.monthly_cap}"
+        )
+        return "transcript", ""
+
+    def _process_tubealfred_only(self, video_id: str, channel: Channel, row: dict | None, stats: dict, *, cutoff=None) -> str:
+        """--source tubealfred: TubeAlfred only; no yt-dlp metadata/subtitle/audio calls."""
+        row = row or {}
+        published = row.get("published_at")
+        if cutoff is not None and not published:
+            # Upload date unknown without yt-dlp metadata; pause scanning this channel.
+            return "needs_metadata"
+        if _is_older_than(published, cutoff):
+            return "old"
+        outcome, detail = self._tubealfred_request(video_id, channel, row, stats)
+        if outcome in ("transcript", "unavailable"):
+            return outcome
+        budget = self.tubealfred_budget
+        if outcome == "credits":
+            self.stopped = True
+            self.stop_kind = "credits"
+            if budget is not None:
+                self.stop_reason = (
+                    f"TubeAlfred credit budget reached ({detail}): spent {budget.run_credits}/{budget.max_credits} this run, "
+                    f"{budget.month_spent}/{budget.monthly_cap} this month"
+                )
+            else:
+                self.stop_reason = f"TubeAlfred stopped ({detail})"
+            return "credits"
+        if outcome == "disabled":
+            return "cached"
+        # outcome == "error": auth/forbidden/wallet errors stop the source; other errors mark the video failed.
+        if self.tubealfred_stopped:
+            self.stopped = True
+            self.stop_kind = f"tubealfred_{self.tubealfred_stop_kind or 'error'}"
+            self.stop_reason = f"TubeAlfred stopped ({self.tubealfred_stop_kind}): {detail[:200]}"
+            return "credits"
+        return self._record_failure(f"tubealfred error: {detail}", video_id, channel, stats, kind="tubealfred")
+
+    def _fallback_after_ytdlp_error(
+        self, exc: YtdlpError, video_id: str, channel: Channel, row: dict | None, stats: dict, *, cutoff=None
+    ) -> str | None:
+        """auto mode: try TubeAlfred after a yt-dlp error; None means keep normal yt-dlp error handling."""
+        if self.source != "auto" or self.tubealfred is None:
+            return None
+        row = row or {}
+        if cutoff is not None:
+            if not row.get("published_at"):
+                return None  # date window cannot be checked without metadata
+            if _is_older_than(row.get("published_at"), cutoff):
+                return "old"
+        outcome, _detail = self._tubealfred_request(video_id, channel, row, stats)
+        if outcome in ("transcript", "unavailable"):
+            self.log(f"[tubealfred] fallback after yt-dlp {exc.kind} on {video_id}: {outcome}")
+            return outcome
+        return None
+
     # ------------------------------------------------------------------ processing
     def process_video(self, video_id: str, channel: Channel, *, cutoff=None) -> str:
-        """Fetch metadata and transcript for one video.
+        """Fetch transcript for one video.
 
         Returns one of: 'transcript', 'unavailable', 'old', 'cached', 'failed',
-        'blocked', 'rate_limited'.
+        'blocked', 'rate_limited', 'needs_metadata', 'credits'.
         """
         stats = self.stats_for(channel.id)
         row = self.catalog.get(video_id)
@@ -228,8 +421,21 @@ class Fetcher:
             stats["skipped_cached"] += 1
             return "cached"
 
-        can_whisper = self.whisper_enabled and self.whisper_remaining > 0 and not self.whisper_broken
-        whisper_only = bool(row and row.get("transcript_status") == "unavailable" and can_whisper)
+        can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
+        terminal_no_captions = bool(
+            row and row.get("transcript_status") == "unavailable" and row.get("transcript_reason") == "no_captions"
+        )
+        if terminal_no_captions and not can_whisper:
+            # Terminal no_captions state (TubeAlfred): never spend a request on it again.
+            stats["skipped_cached"] += 1
+            return "cached"
+
+        if self.source == "tubealfred":
+            return self._process_tubealfred_only(video_id, channel, row, stats, cutoff=cutoff)
+
+        whisper_only = self.source == "whisper" or bool(
+            row and row.get("transcript_status") == "unavailable" and can_whisper
+        )
 
         meta: dict | None = None
         if not whisper_only:
@@ -237,6 +443,9 @@ class Fetcher:
             try:
                 meta = self.client.fetch_metadata(video_id)
             except YtdlpError as exc:
+                fallback = self._fallback_after_ytdlp_error(exc, video_id, channel, row, stats, cutoff=cutoff)
+                if fallback is not None:
+                    return fallback
                 return self._handle_error(exc, video_id, channel, stats, stage="metadata")
             except Exception as exc:  # noqa: BLE001
                 return self._record_failure(f"metadata error: {exc}", video_id, channel, stats, kind="metadata")
@@ -263,6 +472,9 @@ class Fetcher:
                 vtt_text = Path(vtt_path).read_text(encoding="utf-8", errors="replace")
                 plain, segments = clean_vtt(vtt_text)
             except YtdlpError as exc:
+                fallback = self._fallback_after_ytdlp_error(exc, video_id, channel, row, stats, cutoff=cutoff)
+                if fallback is not None:
+                    return fallback
                 return self._handle_error(exc, video_id, channel, stats, stage="subtitle")
             except Exception as exc:  # noqa: BLE001
                 return self._record_failure(f"subtitle processing error: {exc}", video_id, channel, stats, kind="subtitle")
@@ -313,9 +525,15 @@ class Fetcher:
                     f"{len(plain)} chars | {len(segments)} segments"
                 )
                 return "transcript"
-            # Empty captions: treat as no captions and consider whisper fallback.
+            # Empty captions: no yt-dlp transcript; try the fallbacks below.
 
-        can_whisper = self.whisper_enabled and self.whisper_remaining > 0 and not self.whisper_broken
+        # auto mode: yt-dlp gave no transcript -> TubeAlfred (if enabled), then whisper, then no-captions.
+        if self.source == "auto" and self.tubealfred is not None and not terminal_no_captions:
+            ta_outcome, _ta_detail = self._tubealfred_request(video_id, channel, row, stats)
+            if ta_outcome in ("transcript", "unavailable"):
+                return ta_outcome
+
+        can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
         if can_whisper:
             outcome = self._whisper_video(video_id, channel, row, stats, first_request=whisper_only)
             if outcome is not None:
@@ -415,7 +633,11 @@ class Fetcher:
 
 
 def _base_summary(command: str, started_at: str, params: dict, stats: dict[str, dict], notes: list[str]) -> dict:
-    total_keys = ("transcripts_new", "manual", "auto", "whisper", "no_captions", "unavailable_videos", "failed", "blocked_errors", "rate_limited_errors", "attempts", "rss_new")
+    total_keys = (
+        "transcripts_new", "manual", "auto", "whisper", "tubealfred_transcripts", "tubealfred_no_captions",
+        "tubealfred_errors", "no_captions", "unavailable_videos", "failed", "blocked_errors", "rate_limited_errors",
+        "attempts", "rss_new",
+    )
     totals = {key: sum(int(s.get(key) or 0) for s in stats.values()) for key in total_keys}
     totals["remaining_backlog"] = sum(int(s.get("remaining_backlog") or 0) for s in stats.values())
     return {
@@ -458,6 +680,26 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
             r=t.get("rate_limited_errors", 0),
         )
     )
+    ta = summary.get("tubealfred")
+    if isinstance(ta, dict):
+        if ta.get("enabled"):
+            lines.append(
+                "TubeAlfred credits: this run {run}/{mx} | this month {month}/{cap} (remaining {rem}) | "
+                "transcripts {tr} | no captions {nc} | errors {err} | requests {req} | state: {state}".format(
+                    run=ta.get("credits_spent", 0),
+                    mx=ta.get("max_credits", 0),
+                    month=ta.get("credits_spent_this_month", 0),
+                    cap=ta.get("monthly_cap", 0),
+                    rem=ta.get("monthly_remaining", 0),
+                    tr=ta.get("transcripts", 0),
+                    nc=ta.get("no_captions", 0),
+                    err=ta.get("errors", 0),
+                    req=ta.get("requests", 0),
+                    state=("stopped: " + str(ta.get("stop_reason"))) if ta.get("stop_reason") else "ok",
+                )
+            )
+        else:
+            lines.append(f"TubeAlfred: off ({ta.get('disabled_reason') or 'not enabled'})")
     if summary.get("blocked") or summary.get("rate_limited") or summary.get("stop_reason"):
         lines.append(f"STATUS: STOPPED ({summary.get('stop_kind') or 'error'}) - {summary.get('stop_reason')}")
     else:
@@ -496,6 +738,72 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
         lines.append(f"note: {note}")
     lines.append("=" * 72)
     return "\n".join(lines)
+
+
+def _fetcher_exit_code(fetcher: Fetcher) -> int:
+    """Exit 3 = stopped early by a YouTube block / rate limit / failure streak (data saved).
+
+    A planned stop (TubeAlfred credit budget reached) or a TubeAlfred auth/wallet
+    stop keeps exit code 0 so the workflow stays green and the summary explains it.
+    """
+    if not fetcher.stopped:
+        return 0
+    if fetcher.stop_kind == "credits" or fetcher.stop_kind.startswith("tubealfred_"):
+        return 0
+    return 3
+
+
+def _setup_tubealfred(
+    data_dir: Path,
+    *,
+    source: str,
+    max_credits: int,
+    monthly_cap: int,
+    api_key: str | None,
+    log: Logger,
+) -> tuple[TubeAlfredClient | None, TubeAlfredBudget | None, dict]:
+    """Create the TubeAlfred client + credit ledger when the source is enabled.
+
+    Off by default: --tubealfred-max-credits 0 (default) keeps TubeAlfred off.
+    A missing TUBEALFRED_API_KEY logs a warning and skips the source without failing.
+    """
+    info: dict = {
+        "enabled": False,
+        "source": source,
+        "max_credits": max(0, int(max_credits)),
+        "monthly_cap": max(0, int(monthly_cap)),
+        "credits_spent": 0,
+        "credits_spent_this_month": 0,
+        "monthly_remaining": max(0, int(monthly_cap)),
+        "transcripts": 0,
+        "no_captions": 0,
+        "errors": 0,
+        "requests": 0,
+        "stop_reason": "",
+    }
+    if source not in ("auto", "tubealfred"):
+        info["disabled_reason"] = f"source={source} does not use TubeAlfred"
+        return None, None, info
+    if int(max_credits) <= 0:
+        info["disabled_reason"] = "--tubealfred-max-credits is 0 (source is off)"
+        if source == "tubealfred":
+            log("[tubealfred] WARNING: --tubealfred-max-credits is 0, so TubeAlfred is off; pass --tubealfred-max-credits N to enable it")
+        return None, None, info
+    key = (api_key if api_key is not None else os.environ.get(TUBEALFRED_API_KEY_ENV, "")).strip()
+    if not key:
+        reason = "TUBEALFRED_API_KEY is not set; TubeAlfred skipped"
+        info["disabled_reason"] = reason
+        log(f"[tubealfred] WARNING: {reason}")
+        return None, None, info
+    budget = TubeAlfredBudget(data_dir, max_credits=max_credits, monthly_cap=monthly_cap, log=log)
+    client = TubeAlfredClient(api_key=key, log=log)
+    info["enabled"] = True
+    if budget.month_remaining <= 0:
+        log(
+            f"[tubealfred] WARNING: monthly cap reached ({budget.month_spent}/{budget.monthly_cap} credits in {budget.month}); "
+            "no TubeAlfred credits can be spent this run"
+        )
+    return client, budget, info
 
 
 def _make_client(*, ytdlp_bin, sleep_min, sleep_max, max_retries, upgrade_on_fail, log) -> YtdlpClient:
@@ -560,8 +868,12 @@ def run_monitor(
     channel_spec: str = "all",
     fetch: bool = False,
     max_transcripts: int = DEFAULT_MONITOR_MAX_TRANSCRIPTS,
+    source: str = "auto",
     whisper: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
+    tubealfred_max_credits: int = 0,
+    tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
+    tubealfred_api_key: str | None = None,
     dry_run: bool = False,
     out_path: str | Path | None = None,
     sleep_min: float = SLEEP_MIN_SECONDS,
@@ -606,7 +918,7 @@ def run_monitor(
     summary = _base_summary(
         "monitor",
         started_at,
-        {"channel": channel_spec, "fetch": fetch, "max_transcripts": max_transcripts, "whisper": whisper},
+        {"channel": channel_spec, "fetch": fetch, "max_transcripts": max_transcripts, "whisper": whisper, "source": source, "tubealfred_max_credits": tubealfred_max_credits},
         stats,
         notes,
     )
@@ -623,6 +935,15 @@ def run_monitor(
             upgrade_on_fail=upgrade_on_fail,
             log=log,
         )
+        tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+            data_dir,
+            source=source,
+            max_credits=tubealfred_max_credits,
+            monthly_cap=tubealfred_monthly_cap,
+            api_key=tubealfred_api_key,
+            log=log,
+        )
+        summary["tubealfred"] = ta_info
         transcript_index = load_transcript_index(data_dir)
         fetcher = Fetcher(
             data_dir,
@@ -630,8 +951,11 @@ def run_monitor(
             catalog,
             transcript_index,
             stats,
+            source=source,
             whisper=whisper,
             whisper_max=whisper_max,
+            tubealfred=tubealfred_client,
+            tubealfred_budget=tubealfred_budget,
             log=log,
         )
         # New videos first (newest first), then pending rows from earlier runs.
@@ -668,8 +992,8 @@ def run_monitor(
         summary["rate_limited"] = fetcher.stop_kind == "rate_limited"
         summary["stop_kind"] = fetcher.stop_kind
         summary["stop_reason"] = fetcher.stop_reason
-        if fetcher.stopped:
-            exit_code = 3
+        summary["tubealfred"] = tubealfred_budget.finish() if tubealfred_budget is not None else ta_info
+        exit_code = _fetcher_exit_code(fetcher)
         summary["totals"] = _base_summary("monitor", started_at, {}, stats, notes)["totals"]
         for cid, s in stats.items():
             s["remaining_backlog"] = sum(
@@ -817,8 +1141,12 @@ def run_backfill(
     max_list: int = DEFAULT_MAX_LIST,
     refresh_listing: bool = False,
     skip_transcripts: bool = False,
+    source: str = "auto",
     whisper: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
+    tubealfred_max_credits: int = 0,
+    tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
+    tubealfred_api_key: str | None = None,
     dry_run: bool = False,
     sleep_min: float = SLEEP_MIN_SECONDS,
     sleep_max: float = SLEEP_MAX_SECONDS,
@@ -846,14 +1174,18 @@ def run_backfill(
         "months": months,
         "max_transcripts": max_transcripts,
         "max_list": max_list,
+        "source": source,
         "whisper": whisper,
         "whisper_max": whisper_max,
+        "tubealfred_max_credits": tubealfred_max_credits,
+        "tubealfred_monthly_cap": tubealfred_monthly_cap,
         "cutoff": to_utc_iso(cutoff),
     }
     summary = _base_summary("backfill", started_at, params, stats, notes)
     exit_code = 0
 
     if dry_run:
+        summary["tubealfred"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
         log(format_summary(summary, {ch.id: ch.name for ch in channels}))
         return summary, exit_code
 
@@ -904,7 +1236,20 @@ def run_backfill(
         log(f"[list] {ch.name}: {len(uploads)} uploads ({source})")
 
     # Phase 2: round-robin over channels; resolve dates via metadata and fetch transcripts.
-    if not skip_transcripts and listings:
+    tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+        data_dir,
+        source=source,
+        max_credits=tubealfred_max_credits,
+        monthly_cap=tubealfred_monthly_cap,
+        api_key=tubealfred_api_key,
+        log=log,
+    )
+    summary["tubealfred"] = ta_info
+    transcripts_off = skip_transcripts or (source == "tubealfred" and tubealfred_client is None)
+    if source == "tubealfred" and tubealfred_client is None:
+        notes.append(f"TubeAlfred source skipped: {ta_info.get('disabled_reason')}")
+        log(f"[tubealfred] source skipped: {ta_info.get('disabled_reason')}")
+    if not transcripts_off and listings:
         transcript_index = load_transcript_index(data_dir)
         fetcher = Fetcher(
             data_dir,
@@ -912,8 +1257,11 @@ def run_backfill(
             catalog,
             transcript_index,
             stats,
+            source=source,
             whisper=whisper,
             whisper_max=whisper_max,
+            tubealfred=tubealfred_client,
+            tubealfred_budget=tubealfred_budget,
             log=log,
         )
         cursors = {ch.id: 0 for ch in channels}
@@ -932,7 +1280,7 @@ def run_backfill(
                 if uploads is None:
                     done[ch.id] = True
                     continue
-                whisper_allowed = whisper and fetcher.whisper_remaining > 0 and not fetcher.whisper_broken
+                whisper_allowed = fetcher.whisper_active and fetcher.whisper_remaining > 0 and not fetcher.whisper_broken
                 cursor, entry, is_done = _next_candidate(
                     uploads, cursors[ch.id], fetcher.catalog, cutoff, whisper_allowed
                 )
@@ -946,6 +1294,9 @@ def run_backfill(
                     stats[ch.id]["skipped_old"] += 1
                     done[ch.id] = True
                     log(f"[backfill] {ch.name}: reached uploads older than cutoff")
+                elif outcome == "needs_metadata":
+                    done[ch.id] = True
+                    log(f"[backfill] {ch.name}: uploads without a catalog date need yt-dlp metadata; scan paused")
                 elif outcome in ("transcript", "unavailable", "failed"):
                     attempts += 1
                     stats[ch.id]["attempts"] += 1
@@ -969,8 +1320,7 @@ def run_backfill(
         summary["rate_limited"] = fetcher.stop_kind == "rate_limited"
         summary["stop_kind"] = fetcher.stop_kind
         summary["stop_reason"] = fetcher.stop_reason
-        if fetcher.stopped:
-            exit_code = 3
+        exit_code = _fetcher_exit_code(fetcher)
 
         # Remaining backlog per channel: listed uploads not yet checked/fetched.
         for ch in channels:
@@ -985,7 +1335,7 @@ def run_backfill(
                 row = catalog.get(entry.get("video_id"))
                 if row and row.get("transcript_status") == "ok":
                     continue
-                if row and row.get("transcript_status") == "unavailable" and not (whisper and not fetcher.whisper_broken):
+                if row and row.get("transcript_status") == "unavailable" and not (fetcher.whisper_active and not fetcher.whisper_broken):
                     continue
                 if _is_older_than((row or {}).get("published_at"), cutoff):
                     continue
@@ -996,8 +1346,9 @@ def run_backfill(
                 f"[backfill] {ch.name}: in-range checked backlog left {remaining}, "
                 f"scan {'complete' if done.get(ch.id) else 'paused'}"
             )
-    elif skip_transcripts:
-        notes.append("Transcripts skipped (--skip-transcripts); only listing + RSS metadata were updated.")
+    elif transcripts_off:
+        if skip_transcripts:
+            notes.append("Transcripts skipped (--skip-transcripts); only listing + RSS metadata were updated.")
         for ch in channels:
             uploads = listings.get(ch.id)
             if uploads is None:
@@ -1012,6 +1363,8 @@ def run_backfill(
             stats[ch.id]["remaining_backlog"] = remaining
             stats[ch.id]["done_scanning"] = False
 
+    if tubealfred_budget is not None:
+        summary["tubealfred"] = tubealfred_budget.finish()
     summary["totals"] = _base_summary("backfill", started_at, params, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)
@@ -1030,8 +1383,12 @@ def run_fetch_ids(
     channels_file: str | Path | None = None,
     channel_spec: str | None = None,
     max_transcripts: int = DEFAULT_MAX_TRANSCRIPTS,
+    source: str = "auto",
     whisper: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
+    tubealfred_max_credits: int = 0,
+    tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
+    tubealfred_api_key: str | None = None,
     sleep_min: float = SLEEP_MIN_SECONDS,
     sleep_max: float = SLEEP_MAX_SECONDS,
     max_retries: int = MAX_RETRIES,
@@ -1076,12 +1433,31 @@ def run_fetch_ids(
     summary = _base_summary(
         "fetch",
         started_at,
-        {"video_ids": len(ordered), "max_transcripts": max_transcripts, "whisper": whisper},
+        {
+            "video_ids": len(ordered),
+            "max_transcripts": max_transcripts,
+            "source": source,
+            "whisper": whisper,
+            "tubealfred_max_credits": tubealfred_max_credits,
+            "tubealfred_monthly_cap": tubealfred_monthly_cap,
+        },
         stats,
         notes,
     )
     exit_code = 0
-    if resolved:
+    tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+        data_dir,
+        source=source,
+        max_credits=tubealfred_max_credits,
+        monthly_cap=tubealfred_monthly_cap,
+        api_key=tubealfred_api_key,
+        log=log,
+    )
+    summary["tubealfred"] = ta_info
+    if source == "tubealfred" and tubealfred_client is None:
+        notes.append(f"TubeAlfred source skipped: {ta_info.get('disabled_reason')}")
+        log(f"[tubealfred] source skipped: {ta_info.get('disabled_reason')}")
+    if resolved and not (source == "tubealfred" and tubealfred_client is None):
         client = _make_client(
             ytdlp_bin=ytdlp_bin,
             sleep_min=sleep_min,
@@ -1096,8 +1472,11 @@ def run_fetch_ids(
             catalog,
             load_transcript_index(data_dir),
             stats,
+            source=source,
             whisper=whisper,
             whisper_max=whisper_max,
+            tubealfred=tubealfred_client,
+            tubealfred_budget=tubealfred_budget,
             log=log,
         )
         attempts = 0
@@ -1115,8 +1494,9 @@ def run_fetch_ids(
         summary["rate_limited"] = fetcher.stop_kind == "rate_limited"
         summary["stop_kind"] = fetcher.stop_kind
         summary["stop_reason"] = fetcher.stop_reason
-        if fetcher.stopped:
-            exit_code = 3
+        exit_code = _fetcher_exit_code(fetcher)
+    if tubealfred_budget is not None:
+        summary["tubealfred"] = tubealfred_budget.finish()
     summary["totals"] = _base_summary("fetch", started_at, {}, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)

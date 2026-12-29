@@ -21,6 +21,7 @@ CATALOG_FIELDS = (
     "language",
     "transcript_source",
     "transcript_status",
+    "transcript_reason",
     "fetched_at",
     "updated_at",
 )
@@ -42,11 +43,11 @@ def normalize_catalog_row(row: dict) -> dict:
         out[field] = row.get(field)
 
     out["video_id"] = str(out.get("video_id") or "").strip()
-    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "fetched_at", "updated_at"):
+    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "fetched_at", "updated_at"):
         if out.get(field) is not None:
             out[field] = str(out[field]).strip()
         if out.get(field) == "":
-            out[field] = None if field in ("language", "transcript_source", "fetched_at", "updated_at") else ""
+            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "fetched_at", "updated_at") else ""
 
     out["published_at"] = to_utc_iso(out.get("published_at")) if out.get("published_at") else None
     out["fetched_at"] = to_utc_iso(out.get("fetched_at")) if out.get("fetched_at") else None
@@ -160,6 +161,9 @@ def merge_catalog(existing: dict[str, dict], incoming: Iterable[dict]) -> tuple[
                         cur[field] = value
                     elif field == "transcript_source" and incoming_status == "ok":
                         cur[field] = None
+                # transcript_reason is replaced together with the transcript fields
+                # (for example no_captions on unavailable, cleared again on ok).
+                cur["transcript_reason"] = row.get("transcript_reason") or None
         if row.get("updated_at"):
             cur["updated_at"] = row["updated_at"]
 
