@@ -74,10 +74,20 @@ on:
         required: false
         type: boolean
       whisper_max:
-        description: "Max whisper transcriptions this run"
-        default: "5"
+        description: "Max whisper transcriptions this run (0 = no count cap for source whisper; batches by audio minutes)"
+        default: "0"
         required: false
         type: string
+      whisper_max_audio_minutes:
+        description: "Whisper audio-time batch size in minutes (default 90; clips >90 min videos to 45 min)"
+        default: "90"
+        required: false
+        type: string
+      resume:
+        description: "Resume whisper batches from catalog state (skip rows already transcribed)"
+        default: true
+        required: false
+        type: boolean
 
 permissions:
   contents: write
@@ -94,7 +104,7 @@ env:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -175,7 +185,9 @@ jobs:
                 --webdl-monthly-cap "${{ inputs.webdl_monthly_cap || '500' }}"
                 --proxy-max-tries "${{ inputs.proxy_max_tries || '8' }}"
                 --proxy-pool-size "${{ inputs.proxy_pool_size || '120' }}"
-                --whisper-max "${{ inputs.whisper_max || '5' }}"
+                --whisper-max "${{ inputs.whisper_max || '0' }}"
+                --whisper-max-audio-minutes "${{ inputs.whisper_max_audio_minutes || '90' }}"
+                ${{ inputs.resume && '--resume' || '' }}
                 --upgrade-ytdlp-on-fail)
           if [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
           uv run --frozen python scripts/youtube/backfill.py "${args[@]}" 2>&1 | tee run.log
