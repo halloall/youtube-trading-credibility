@@ -11,7 +11,7 @@ Separate credible YouTube stock and trading creators from unreliable ones using 
 5. **Red list and black list**: red for good backtests, good pick records, or factual data-based commentary. Black for poor records or repeated misleading claims. Every label shows its evidence.
 6. **Daily brief**: translate and summarise new videos from red-list creators who do not speak English, Simplified Chinese or Traditional Chinese.
 
-Full plan: [PLAN.md](PLAN.md). Current state: [MEMORY.md](MEMORY.md). Data schema and limits: [docs/data.md](docs/data.md).
+Full plan: [PLAN.md](PLAN.md). Current state: [MEMORY.md](MEMORY.md). Data schema and limits: [docs/data.md](docs/data.md). Data quality report: [docs/data-quality.md](docs/data-quality.md).
 
 ## Repo layout
 
@@ -39,6 +39,7 @@ Needs Python 3.12 and git.
 make all        # one command: create .venv, install requirements, pull all full data, write samples + manifest, validate
 make refresh    # add new bars idempotently, refresh samples, validate
 make validate   # validate data/daily, data/intraday and data/sample
+make deep-validate # deep quality checks: calendars, gaps, splits, overlap, outliers (offline)
 make test       # run pytest (no network)
 ```
 
@@ -54,6 +55,8 @@ Scripts can also be run directly:
 .venv/bin/python scripts/refresh.py                # incremental, idempotent update
 .venv/bin/python scripts/make_samples.py           # git samples with zstd level 3
 .venv/bin/python scripts/validate.py --samples     # checks: schema, dups, OHLC sanity, monotonic time, tz, interval grid
+.venv/bin/python scripts/deep_validate.py          # deep checks per dataset/symbol, writes data/_state/deep_validate.json
+.venv/bin/python scripts/crosscheck_yahoo.py       # online: compare daily sample + 5m SPY/QQQ against fresh Yahoo
 ```
 
 Data sizes (2026-12-28): daily 105 MB, intraday 31 MB, tracked sample 24 KB, manifest 17 KB.

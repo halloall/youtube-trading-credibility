@@ -45,7 +45,7 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 - Small samples in git only; large files in GitHub Releases or HuggingFace, never plain git.
 - Every data pull must be reproducible with a script and record row counts and date ranges in a manifest (`data/manifest.json`).
 - Network calls use `marketdb.retry.with_retries` and record partial failures in the manifest, never hide them.
-- Update the manifest (`scan_daily` / `scan_intraday`) after any data write, and run `scripts/validate.py --samples`.
+- Update the manifest (`scan_daily` / `scan_intraday`) after any data write, and run `scripts/validate.py --samples` and `make deep-validate`.
 - `scripts/refresh.py` must stay idempotent: merge dedupes on date/timestamp with the newest pull winning.
 - Be factual about people: label creators only with numbers and cited claims.
 
@@ -55,5 +55,6 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 make all        # setup venv, full build, samples, manifest, validate (one command)
 make refresh    # incremental refresh + samples + validate
 make validate   # validation only
+make deep-validate # deep quality checks per dataset/symbol (offline; report docs/data-quality.md)
 make test       # pytest, no network
 ```
