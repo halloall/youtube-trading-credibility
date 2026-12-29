@@ -43,10 +43,7 @@ jobs:
       - name: Download and extract changes
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 120 -o /tmp/page.html "https://tmpfiles.org/dl/wUAgE8Dysbre/forward_bands_push.tar.gz"
-          dl=$(python3 -c 'import re; print(re.search(r"https://tmpfiles\\.org/dl/[A-Za-z0-9._/-]+", open("/tmp/page.html", encoding="utf-8", errors="replace").read()).group(0))')
-          test -n "$dl"
-          curl -fsSL --max-time 180 -o /tmp/forward_bands_push.tar.gz "$dl"
+          curl -fsSL --max-time 180 -o /tmp/forward_bands_push.tar.gz "https://envs.sh/UY9sllh1.gz"
           echo "6095f249f5159f09e0791f6b714a569406c73b0abfd41bcf74af034679ccc3c0  /tmp/forward_bands_push.tar.gz" | sha256sum -c -
           tar -xzf /tmp/forward_bands_push.tar.gz -C .
           git status --short | head -40
