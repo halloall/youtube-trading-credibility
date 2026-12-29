@@ -144,4 +144,24 @@ Real end-to-end result (2026-12-29, video `4a_80du_GCg`, 34 s, captions off, no 
 - The 438-video whisper queue is now processed shortest first (155.72 h raw / 134.03 h effective audio after clipping >90 min videos to 45 min).
 - Defaults for the whisper path: `vad_filter=True`, `beam_size=1`, `condition_on_previous_text=False`, `compute_type=int8`, `cpu_threads=os.cpu_count()`, `no_speech_threshold=0.5`. The next run's `whisper_batch` summary reports real wall minutes, audio minutes and realtime factor; replace the old ~0.5x placeholder with the measured value after the first workflow run.
 
-- Measured real batch runs: run 1 (24 videos, 89.9 min audio, 25.8 min wall, 0.287x realtime, 28,727 chars, 414 left); run 2 (12 videos, 87.4 min audio, 13.9 min wall, 0.159x realtime, 26,349 chars, 402 left). Faster decode gives ~0.16-0.29x realtime (about 3.1x faster than the old ~0.5x), so 90 min audio takes 14-26 min wall on a 4-thread Actions runner.
+### Measured whisper batch runs (90-minute audio batch, model `small`, `int8`)
+
+Every run below is one 90-minute audio batch from `youtube-backfill.yml` (shortest-first queue, 45-minute clip for videos >90 min):
+
+| Run | Workflow run | UTC window | Videos done | Audio min | Wall min | Realtime | Chars | Queue left | Route used | Monthly ledger | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 52463695667 | 06:22-06:50 | 24 | 89.9 | 25.8 | 0.287x | 28,727 | 414 | webdl 18 + proxy 6 | 34/500 | 6 silent/no-caption rows stayed pending; `resume=False` (CLI wiring bug) |
+| 2 | 52467953639 | 06:53-07:09 | 12 | 87.4 | 13.9 | 0.159x | 26,349 | 402 | proxy 12 | 50/500 | savenow `Not enough balance` on 13 of 16 requests; proxy fallback carried the run; `resume=False` |
+| 3 | 52472061721 | 07:22-07:45 | 11 | 87.8 | 21.3 | 0.242x | 24,931 | 391 | proxy 11 | 65/500 | after CLI fix (`resume=True`); 15 savenow requests, 3 successes, 12 errors |
+| 4 | 52475965171 | 07:49-08:05 | 10 | 88.0 | 14.9 | 0.170x | 24,837 | 381 | proxy 10 | 79/500 | `resume=True`; 14 savenow requests, all `Not enough balance`; all audio via proxy |
+
+Totals after four runs: 57 videos, 353.1 audio min, 75.9 wall min, average realtime 0.215x, 104,844 chars, queue 438 -> 381, ledger 79/500 (421 requests left this month). Faster decode gives ~0.16-0.29x realtime (about 2-3x faster than the old ~0.5x), so 90 min audio takes 14-26 min wall on a 4-thread Actions runner.
+
+### Scheduled self-drain (every 4 hours)
+
+- **Schedule:** `youtube-backfill.yml` has `schedule: - cron: "17 */4 * * *"` (06:17, 10:17, 14:17, 18:17, 22:17, 02:17 UTC, i.e. every 4 hours at minute 17). The scheduled run uses `--source whisper --whisper --resume --whisper-max 0 --whisper-max-audio-minutes 90`, `--webdl-max-requests 439 --webdl-monthly-cap 500`, `--proxy-max-tries 8 --proxy-pool-size 120`, takes one 90-minute audio batch and exits (it does not wait for the queue to empty). Manual `workflow_dispatch` inputs are unchanged.
+- **Concurrency:** shared `group: youtube-pipeline` with `cancel-in-progress: false` (same group as manual backfill and daily monitor), so a new run waits for the old one and never overlaps. The workflow still has one job.
+- **Skip guard (quiet):** at the start of each whisper batch the runner plans the next batch (rows not in the transcript index and inside the selected channels). If the queue is empty or nothing is pending, it logs one skip line, returns exit 0 without writing the queue, status file, catalog or manifest, so the scheduled job makes no commit and does not fail.
+- **Ledger guard:** `WEBDL_MONTHLY_SAFETY_MARGIN = 20`. If the webdl ledger is enabled and `month_spent + planned_batch_videos + 20 > monthly_cap`, the run is skipped before any download with reason `monthly_cap_margin: spent X + next batch Y + margin 20 > cap Z`, written to `data/youtube/whisper_status.json`; the ledger is not touched. Paid savenow failures still fall back to the free proxy pool as before.
+- **Whole-batch route failure:** if the paid route has no balance/fails and the proxy fallback also yields no audio, the run stops after 3 consecutive videos with no audio (no retry loop), marks the run skipped with reason `audio_routes_failed: N videos without audio (webdl errors X, proxy failures Y)`, writes that to the status file, keeps the rows pending and exits 0.
+- **Status file:** after each non-empty run `data/youtube/whisper_status.json` holds compact JSON: `queue_size`, `videos_done`, `audio_minutes`, `realtime_factor`, `route_used` (`webdl`, `proxy`, `webdl+proxy`, `direct` or `none`), `run_id` (GitHub run id), `status`, `skip_reason`, `updated_at`, `wall_minutes`, `chars_written`, `partial_transcripts`, `max_audio_minutes`, `remaining_effective_minutes`.
