@@ -210,30 +210,31 @@ To continue a partially finished backfill: dispatch `youtube-backfill.yml` again
 | After each new batch | Classify new videos, update catalog | Freebuff session (effort ultra) |
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
-## Backfill status (as of 2026-12-29 02:35 UTC)
+## Backfill status (as of 2026-12-29 03:55 UTC)
 
-Real runs via `youtube-backfill.yml` (`source=auto`, `apify_max_runs=1800`, `supadata_max_credits=50`, `channel=all`, `months=12`, `max_transcripts=150`; one job at a time). yt-dlp is blocked on every runner, so every run goes Apify batches -> Supadata for `TranscriptsDisabled` only.
+Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, `apify_max_runs=1800`, `supadata_max_credits=50`, `channel=all`, `months=12`, `max_transcripts=150`; one job at a time). yt-dlp is blocked on every runner, so every run goes Apify batches -> Supadata for `TranscriptsDisabled` only.
 
-- Spend: Apify 233 / 1,800 runs used this month (233 successful transcripts, about $0.64 of the free-plan allowance at $0.00276 each; 416 ids requested in 7 actor calls, 32 transient item errors, rest error rows TranscriptsDisabled/NoTranscriptFound are free). Supadata 62 / 100 credits used this month (3 generated transcripts, 3 errors, 6 requests); the remaining 38 credits are below the ~40-50 credits of the next captions-off video, so Supadata stops at once (`monthly_cap`) until 2027-01.
-- Catalog: 444 videos, 236 transcripts (68 human captions, 168 auto captions; all from Apify), 117 pending (47 not decided yet + 70 captions-off `pending/no_captions` waiting for Supadata credits), 78 unavailable (75 XTrader `no_captions` + 3 `no_transcript_found`), 13 failed (transient Apify/Supadata item errors, retried next run). Remaining listed backlog: 3,665.
+- Spend: Apify 600 / 1,800 runs used this month (600 successful transcripts, about $1.66 of the free-plan allowance at $0.00276 each; 1,172 ids requested in 19 actor calls; 431 `no_captions` rows and 141 transient item errors are free). Supadata 98 / 100 credits used this month (6 generated transcripts, 4 errors, 10 requests); the 2 remaining credits are below the ~33+ credits of the next captions-off video, so Supadata stops at once (`monthly_cap`) until 2027-01.
+- Runs 8-13 used the skip rule: while Supadata is stopped or cannot afford a queued captions-off row, `pending/no_captions` rows are not candidates, and the summed estimates of captions-off candidates in one batch cannot exceed the credits left this run. Runs 8, 9, 10, 11, 12, 13 added 69, 68, 61, 60, 61, 51 transcripts.
+- Catalog: 1,099 videos, 606 transcripts (169 human captions, 437 auto captions; 603 from Apify, 3 from Supadata AI), 396 pending (355 captions-off `pending/no_captions` queued for Supadata + 41 RSS-seeded rows whose ids are not in the flat uploads listing), 70 unavailable (66 XTrader `no_captions` + 4 `no_transcript_found`), 27 failed (transient Apify item errors, retried next run). Rows without any transcript text: 493. Remaining listed backlog: 2,958 (4,016 listed uploads; 4 channels capped at 500).
 
-| Channel | Uploads listed (cap 500) | Transcripts | Pending | Unavailable | Failed |
+| Channel | Uploads listed (cap 500) | Transcripts | Pending (captions off / other) | Unavailable | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| XTrader猫姐美股 | 255 | 5 | 14 | 78 | 3 |
-| ARK Invest | 500 (capped) | 42 | 10 | 0 | 0 |
-| Brooks Trading Course | 498 | 42 | 0 | 0 | 0 |
-| 罗尼交易指南 | 500 (capped) | 2 | 15 | 0 | 0 |
-| The Rumers | 71 | 39 | 11 | 0 | 2 |
-| StockTalkwithJay美股 | 240 | 10 | 24 | 0 | 0 |
-| 投机实验室 | 174 | 30 | 6 | 0 | 3 |
-| 美股投资网 | 483 | 37 | 3 | 0 | 2 |
-| The Inner Circle Trader | 500 (capped) | 28 | 4 | 0 | 0 |
-| Money or Life 美股频道 | 348 | 1 | 14 | 0 | 3 |
-| 牛顿师兄 | 447 | 0 | 16 | 0 | 0 |
-| **Total** | **4,016** | **236** | **117** | **78** | **13** |
+| XTrader猫姐美股 | 255 | 6 | 76 / 0 | 69 | 0 |
+| ARK Invest | 500 (capped) | 127 | 0 / 10 | 0 | 1 |
+| Brooks Trading Course | 498 | 125 | 0 / 0 | 0 | 3 |
+| 罗尼交易指南 | 500 (capped) | 4 | 68 / 1 | 0 | 0 |
+| The Rumers | 71 | 71 | 0 / 11 | 0 | 0 |
+| StockTalkwithJay美股 | 240 | 10 | 76 / 10 | 0 | 2 |
+| 投机实验室 | 174 | 59 | 7 / 5 | 0 | 12 |
+| 美股投资网 | 483 | 106 | 1 / 3 | 1 | 4 |
+| The Inner Circle Trader | 500 (capped) | 92 | 13 / 0 | 0 | 1 |
+| Money or Life 美股频道 | 348 | 6 | 47 / 0 | 0 | 4 |
+| 牛顿师兄 | 447 | 0 | 67 / 1 | 0 | 0 |
+| **Total** | **4,016** | **606** | **355 / 41** | **70** | **27** |
 
-- Blockers: yt-dlp stays blocked from datacenter IPs (Buffy cloud VM and GitHub Actions; expected, `auto` falls through to Apify). Supadata free plan = 100 credits/month, so only 3 captions-off videos were AI-transcribed so far; XTrader's recent uploads are ~87% captions-off (`TranscriptsDisabled`, long videos ~20 min = ~40 credits each), so most stay `pending/no_captions` until Supadata credits reset. Four channels are capped at 500 listed uploads (`--max-list 0` lifts the cap).
-- To continue: dispatch `youtube-backfill.yml` again with the same inputs (each run ≈ 70-85 Apify transcripts, ~$0.20-0.25). While Supadata is capped, `pending/no_captions` rows still take part of the 150 attempts per run as free cache replays (no Apify charge, no Supadata request).
+- Blockers: yt-dlp stays blocked from datacenter IPs (Buffy cloud VM and GitHub Actions; expected, `auto` falls through to Apify). Supadata free plan = 100 credits/month, almost used (98); XTrader, 罗尼交易指南, StockTalkwithJay美股, Money or Life and 牛顿师兄 uploads are mostly captions-off (`TranscriptsDisabled`), so 355 rows wait as `pending/no_captions` until Supadata credits reset. Notes: the 41 `pending` rows without `no_captions` are RSS entries not present in the flat uploads listing (the backfill walks the listing only); fetch them by video id or via the daily monitor. Some runs log transient RSS 503 warnings (not fatal). Four channels are capped at 500 listed uploads (`--max-list 0` lifts the cap).
+- To continue: dispatch `youtube-backfill.yml` again with the same inputs (each run ≈ 50-70 Apify transcripts, ~$0.15-0.20; captions-off rows are skipped until Supadata credits allow them).
 
 ## Order of work
 
