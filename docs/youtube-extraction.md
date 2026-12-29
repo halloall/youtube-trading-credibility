@@ -6,7 +6,7 @@ Goal: keep a clean catalog of videos + transcripts for tracked trading creators,
 
 Catalog row (`data/youtube/catalog.jsonl`, one JSON object per known video, no transcript text):
 
-- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `view_count`, `tags`, `was_live`, `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `transcript_reason` (`no_captions` / `no_transcript_found` / ...), `route` (`captions` / `supadata` / `whisper`; which pass picks a pending/failed row up next), `fetched_at`, `updated_at`. Apify fills title, description, duration, view count, tags, was_live and (when returned) the upload date, so yt-dlp is no longer needed for metadata.
+- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `view_count`, `tags`, `was_live`, `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `transcript_reason` (`no_captions` / `no_transcript_found` / `members_only` / ...), `route` (`captions` / `supadata` / `whisper`; which pass picks a pending/failed row up next), `fetched_at`, `updated_at`. Apify fills title, description, duration, view count, tags, was_live and (when returned) the upload date, so yt-dlp is no longer needed for metadata.
 
 Transcript row (`data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl`, month = UTC month of `published_at`, falling back to `fetched_at`):
 
@@ -67,7 +67,7 @@ Politeness and limits built into the scripts:
 - yt-dlp calls are sequential (one at a time), sleep 2-5 s (default, `--sleep-min/--sleep-max`) between videos, and 1-2 s between the metadata call and the subtitle/audio call of the same video.
 - One subtitle language per video: metadata (`yt-dlp -J`) lists available tracks, then one download call requests exactly one key via `--sub-langs`.
 - Retries with exponential backoff (HTTP 429 waits 60 s, 120 s, 240 s ... max 300 s). Transient failures retry up to 3 times.
-- Blocked detection: "Sign in to confirm you're not a bot" / `LOGIN_REQUIRED` stops the run after 3 consecutive blocked videos (exit code 3); the run still saves catalog/listing updates. 5 consecutive other failures also stop the run.
+- Blocked detection: "Sign in to confirm you're not a bot" / `LOGIN_REQUIRED` stops the run after 3 consecutive blocked videos (exit code 3); the run still saves catalog/listing updates. 5 consecutive other failures also stop the run, but only when another video/batch is about to be fetched: a streak that ends the candidate list or batch leaves the run complete (exit 0).
 - Cap of 150 transcript attempts per backfill run (`--max-transcripts`, default 150) and 50 per daily monitor run. `--whisper` is opt-in with `--whisper-max` (default 5 per run).
 - `--upgrade-ytdlp-on-fail`: when extraction fails and a standalone `yt-dlp` binary is used, tries `yt-dlp -U` once and retries. yt-dlp is pinned to `2026.12.12` in `pyproject.toml`, `requirements.txt`, `src/youtube/constants.py` and the workflow caches.
 
@@ -113,7 +113,7 @@ Why: yt-dlp is blocked from datacenter IPs (Buffy cloud VM and GitHub Actions bo
 - Call: `POST https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items?token=$APIFY_TOKEN` (header `Authorization: Bearer $APIFY_TOKEN` also sent), body `{"youtube_url": ["https://www.youtube.com/watch?v=<id>", ...], "languages": ["zh-Hans", "zh-Hant", "zh", "en"]}`. Up to 100 URLs per actor run; larger batches are split into chunks of 100.
 - Cost: $0.00276 per successful transcript (one "run" in the ledger). Error rows (`error: true`, `success: false`, e.g. `error_type: "TranscriptsDisabled"`) are not charged.
 - Mapping: `non_timestamped` -> `text`, `timestamped` -> `segments` (`start`/`duration` in seconds -> `{"start", "end", "text"}`), `language_code` normalized (`zh-Hans`, `zh-Hant`, `en`), `is_generated`/`source_type` -> `transcript_source` `auto` or `manual`; same `TRANSCRIPT_FIELDS` row as yt-dlp/TubeAlfred. Metadata `title`, `description`, `channel_id`, `channel_name`, `video_duration_seconds`/`total_seconds`, `view_count`, `tags`, `was_live`, `upload_date` -> catalog fields (`view_count`, `tags`, `was_live` are catalog fields now).
-- Error rows: `TranscriptsDisabled` -> result `no_captions` with catalog `transcript_status: unavailable`, `transcript_reason: no_captions` (the only Supadata candidate); other permanent errors -> `unavailable` with the snake_case error type as reason (e.g. `no_transcript_found`); transient errors (`IpBlocked`, `RequestBlocked`, ...) are not cached, the row stays failed and is retried on a later run.
+- Error rows: `TranscriptsDisabled` -> result `no_captions` with catalog `transcript_status: unavailable`, `transcript_reason: no_captions` (the only Supadata candidate); other permanent errors -> `unavailable` with the snake_case error type as reason (e.g. `no_transcript_found`); transient errors (`IpBlocked`, `RequestBlocked`, ...) are not cached, the row stays failed and is retried on a later run. Members-only errors (message says `members-only` / `join this channel to get access`) are terminal `unavailable/members_only` (`route: null`): never retried, never counted as failed, and they do not extend the consecutive-failure streak.
 - Cache: `data/youtube/apify_cache.jsonl` stores transcripts and no_captions rows keyed by `video_id`; a repeat run (or a rerun after a crash) reads the cache first and never pays twice. Cached transcripts are pruned once the catalog row is `ok`. Cached captions-off rows are replayed for free on later runs to retry Supadata (see below), so they are not sent to the actor again.
 - Batch selection: up to 100 ids per actor call, collected round-robin across the active channels, capped by the remaining run and monthly budget; only ids missing from the cache are sent to the actor.
 - Budget: `--apify-max-runs N` (default 0 = Apify off; hard cap on successful transcripts in this run), `--apify-monthly-cap` (default 1800) against `data/youtube/apify_usage.json`. The batch size is capped by the remaining run and monthly budget, so spend can never exceed the cap. Ledger fields per UTC month: `runs`, `transcripts`, `no_captions`, `errors`, `requests`, `batch_calls`, `invocations`.
@@ -210,7 +210,7 @@ To continue a partially finished backfill: dispatch `youtube-backfill.yml` again
 | After each new batch | Classify new videos, update catalog | Freebuff session (effort ultra) |
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
-## Backfill status (as of 2026-12-29 04:25 UTC)
+## Backfill status (as of 2026-12-29 04:45 UTC)
 
 - Route per pending row (`route` field): `captions` = pending/failed row without a captions-off result, picked up by the normal captions path (yt-dlp probe, then Apify batch by video id, including catalog rows missing from the uploads listing); `supadata` = captions-off row queued for Supadata when this month's credits still cover the video estimate; `whisper` = captions-off row queued for the free audio path (yt-dlp through free proxies, then whisper), never sent to Supadata. `ok` and `unavailable` rows have `route: null`.
 
@@ -218,8 +218,8 @@ Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, 
 
 - Spend: Apify 631 / 1,800 runs used this month (631 successful transcripts, about $1.74 of the free-plan allowance at $0.00276 each; 1,240 ids requested in 20 actor calls; 449 `no_captions` rows and 160 transient item errors are free). Supadata 98 / 100 credits used this month (6 generated transcripts, 4 errors, 10 requests); the 2 remaining credits are below the ~33+ credits of the next captions-off video, so Supadata stays idle (`monthly_cap`) until 2027-01 and the cleanup run spent 0 credits.
 - Runs 8-13 used the skip rule: while Supadata is stopped or cannot afford a queued captions-off row, `pending/no_captions` rows are not candidates, and the summed estimates of captions-off candidates in one batch cannot exceed the credits left this run. Runs 8, 9, 10, 11, 12, 13 added 69, 68, 61, 60, 61, 51 transcripts.
-- By-video-id cleanup (`fetch_transcripts.py`, 68 ids in one Apify batch, 31 transcripts = $0.0856): of the 41 `pending` rows missing from the flat uploads listing, 25 got text and 16 came back `unavailable/no_captions`; of the 27 `failed` rows retried, 6 got text, 2 came back `unavailable/no_captions`, 19 are still `failed` (Apify `video is unplayable` errors, e.g. members-only videos: 投机实验室 12, Money or Life 美股频道 4, 美股投资网 3). Twelve unplayable errors in a row set the consecutive-failure stop at the end of the fetch step (exit 3; data was still saved and committed). Backfill now fetches such unlisted catalog `pending`/`failed` rows by video id first (direct pass).
-- Catalog: 1,099 videos, 637 transcripts (171 human captions, 466 auto captions; 634 from Apify, 3 from Supadata AI), 355 pending (all captions-off `pending/no_captions` with `route: whisper`), 88 unavailable (84 `no_captions` + 4 `no_transcript_found`), 19 failed (`route: captions`). Rows without any transcript text: 462. Remaining listed backlog: 2,958 (4,016 listed uploads; 4 channels capped at 500).
+- By-video-id cleanup (`fetch_transcripts.py`, 68 ids in one Apify batch, 31 transcripts = $0.0856): of the 41 `pending` rows missing from the flat uploads listing, 25 got text and 16 came back `unavailable/no_captions`; of the 27 `failed` rows retried, 6 got text, 2 came back `unavailable/no_captions`, 19 were Apify `video is unplayable` errors (members-only videos: 投机实验室 12, Money or Life 美股频道 4, 美股投资网 3). Those 19 failed rows are now terminal `unavailable/members_only` (`route: null`, migrated in the catalog; recheck note: recheck 投机实验室, Money or Life 美股频道 and 美股投资网 around 2027-06). The consecutive-failure stop now fails the step (exit 3) only when it actually stops early; a streak at the very end of a batch exits 0. Backfill fetches unlisted catalog `pending`/`failed` rows by video id first (direct pass).
+- Catalog: 1,099 videos, 637 transcripts (171 human captions, 466 auto captions; 634 from Apify, 3 from Supadata AI), 355 pending (all captions-off `pending/no_captions` with `route: whisper`), 107 unavailable (84 `no_captions` + 4 `no_transcript_found` + 19 `members_only`), 0 failed. Rows without any transcript text: 462. Remaining listed backlog: 2,958 (4,016 listed uploads; 4 channels capped at 500).
 
 | Channel | Uploads listed (cap 500) | Transcripts | Pending (captions off / other) | Unavailable | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -229,15 +229,15 @@ Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, 
 | 罗尼交易指南 | 500 (capped) | 4 | 68 / 0 | 1 | 0 |
 | The Rumers | 71 | 82 | 0 / 0 | 0 | 0 |
 | StockTalkwithJay美股 | 240 | 13 | 76 / 0 | 9 | 0 |
-| 投机实验室 | 174 | 59 | 7 / 0 | 5 | 12 |
-| 美股投资网 | 483 | 109 | 1 / 0 | 2 | 3 |
+| 投机实验室 | 174 | 59 | 7 / 0 | 17 | 0 |
+| 美股投资网 | 483 | 109 | 1 / 0 | 5 | 0 |
 | The Inner Circle Trader | 500 (capped) | 93 | 13 / 0 | 0 | 0 |
-| Money or Life 美股频道 | 348 | 6 | 47 / 0 | 0 | 4 |
+| Money or Life 美股频道 | 348 | 6 | 47 / 0 | 4 | 0 |
 | 牛顿师兄 | 447 | 0 | 67 / 0 | 1 | 0 |
-| **Total** | **4,016** | **637** | **355 / 0** | **88** | **19** |
+| **Total** | **4,016** | **637** | **355 / 0** | **107** | **0** |
 
 - Blockers: yt-dlp stays blocked from datacenter IPs (Buffy cloud VM and GitHub Actions; expected, `auto` falls through to Apify). Supadata free plan = 100 credits/month, almost used (98); XTrader, 罗尼交易指南, StockTalkwithJay美股, Money or Life and 牛顿师兄 uploads are mostly captions-off (`TranscriptsDisabled`), so 355 rows wait as `pending/no_captions` with `route: whisper` for the free audio path (yt-dlp via free proxies + whisper) built in another chat. Some runs log transient RSS 503 warnings (not fatal). Four channels are capped at 500 listed uploads (`--max-list 0` lifts the cap).
-- To continue: dispatch `youtube-backfill.yml` again with the same inputs (each run ≈ 50-70 Apify transcripts, ~$0.15-0.20). The 355 `route: whisper` rows are skipped by the Apify/Supadata path; the whisper route pass picks them up. For a one-off by-id fetch use `scripts/youtube/fetch_transcripts.py --from-file <ids> --source apify`.
+- To continue: the 19 members-only rows are terminal (`unavailable/members_only`), and the whisper queue is the next pass (recheck note: recheck 投机实验室, Money or Life 美股频道 and 美股投资网 around 2027-06). `python scripts/youtube/report.py` prints the `route: whisper` rows grouped by channel (video id, title, duration, audio size estimate at 64 kbps ≈ 8 KB/s); `scripts/youtube/report.py --export-whisper-queue data/youtube/whisper_queue.json` writes the JSON input list (`data/youtube/whisper_queue.json`: 355 videos in 8 channels, 385,969 s / 107h 12m, ~2.88 GB estimated audio). The 355 `route: whisper` rows are skipped by the Apify/Supadata path. Otherwise dispatch `youtube-backfill.yml` with the same inputs (each run ≈ 50-70 Apify transcripts, ~$0.15-0.20); for a one-off by-id fetch use `scripts/youtube/fetch_transcripts.py --from-file <ids> --source apify`.
 
 ## Order of work
 
