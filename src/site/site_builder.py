@@ -654,11 +654,15 @@ def render_channel_row(channel: dict[str, Any]) -> str:
         "</div>",
         f'<p class="band-wording">{esc(BAND_WORDING[band])}</p>',
         '<dl class="stats">',
-        f'<div><dt>Score</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Score (5 bp headline)</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Band (5 bp headline)</dt><dd>{band_badge(band)}</dd></div>',
+        f'<div><dt>Score (2 bp)</dt><dd>{esc(fmt_score(channel.get("score_2bp", channel.get("score"))))}</dd></div>',
+        f'<div><dt>Band (2 bp)</dt><dd>{band_badge(str(channel.get("band_2bp") or band))}</dd></div>',
         f'<div><dt>Tested claims</dt><dd>{esc(tested if tested is not None else "—")}</dd></div>',
         f'<div><dt>Total trades</dt><dd>{esc(fmt_int(channel.get("total_trades")))}</dd></div>',
         "</dl>",
-        f'<p class="reason"><strong>Band reason:</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+        f'<p class="reason"><strong>Band reason (5 bp headline):</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+        f'<p class="reason"><strong>Band reason (2 bp optimistic):</strong> {esc(channel.get("reason_2bp") or channel.get("reason") or "No reason recorded.")}</p>',
     ]
     if tested_count < SMALL_SAMPLE_CLAIMS:
         parts.append(
@@ -865,7 +869,9 @@ def render_home(
     parts = [
         "<h1>Red and black list</h1>",
         "<p>Every channel below comes from the generated scorecards. The list is generated, not edited by hand. "
-        "Each row shows the score, the sample size and the reason for its band.</p>",
+        "Each row shows the score, the sample size and the reason for its band at both cost levels: "
+        "5 bp commission/fee per side + 1 tick slippage (headline) and 2 bp per side + 1 tick slippage (optimistic). "
+        "A rule that only works at 2 bp is not a good rule.</p>",
         '<p><a href="methods.html">How the scores, costs and bands are calculated</a></p>',
     ]
     for band in BAND_ORDER:
@@ -1063,12 +1069,16 @@ def render_channel_page(
         f'<p><span class="badge badge-{band}">{esc(band)}</span></p>',
         f'<p class="band-wording">{esc(BAND_WORDING[band])}</p>',
         '<dl class="stats">',
-        f'<div><dt>Score</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Score (5 bp headline)</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Band (5 bp headline)</dt><dd>{band_badge(band)}</dd></div>',
+        f'<div><dt>Score (2 bp)</dt><dd>{esc(fmt_score(channel.get("score_2bp", channel.get("score"))))}</dd></div>',
+        f'<div><dt>Band (2 bp)</dt><dd>{band_badge(str(channel.get("band_2bp") or band))}</dd></div>',
         f'<div><dt>Tested claims</dt><dd>{esc(tested if tested is not None else "—")}</dd></div>',
         f'<div><dt>Total trades</dt><dd>{esc(fmt_int(channel.get("total_trades")))}</dd></div>',
         f'<div><dt>Winning claims</dt><dd>{esc(fmt_int(channel.get("winning_claims")))}</dd></div>',
         "</dl>",
-        f'<p class="reason"><strong>Band reason:</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+        f'<p class="reason"><strong>Band reason (5 bp headline):</strong> {esc(channel.get("reason") or "No reason recorded.")}</p>',
+        f'<p class="reason"><strong>Band reason (2 bp optimistic):</strong> {esc(channel.get("reason_2bp") or channel.get("reason") or "No reason recorded.")}</p>',
         f'<p class="defaults-note">Default interpretations: {esc(fmt_int(channel.get("defaults_used", 0)))} of {tested_count} tested claims use defaults.</p>',
     ]
     if tested_count < SMALL_SAMPLE_CLAIMS:
@@ -1090,7 +1100,10 @@ def render_channel_page(
             "<th>Rule</th><th>Asset</th><th>Timeframe</th><th class=\"num\">Trades</th>"
             "<th class=\"num\">Win rate</th><th class=\"num\">Profit factor</th>"
             "<th class=\"num\">Return</th><th class=\"num\">Max drawdown</th>"
-            "<th class=\"num\">Random percentile</th><th>Rule source</th>"
+            "<th class=\"num\">Random percentile</th>"
+            "<th class=\"num\">Score (5 bp)</th><th class=\"num\">Return (2 bp)</th>"
+            "<th class=\"num\">Profit factor (2 bp)</th><th class=\"num\">Random percentile (2 bp)</th>"
+            "<th class=\"num\">Score (2 bp)</th><th>Rule source</th>"
             "<th>Result / why it failed</th><th>Rule card</th>"
             "</tr></thead><tbody>"
         )
@@ -1110,6 +1123,23 @@ def render_channel_page(
                 claim.get("random_control_percentile"),
                 summary_row.get("random_control_percentile"),
             )
+            score_5bp = pick(claim.get("score"), summary_row.get("claim_score"))
+            total_return_2bp = pick(
+                claim.get("total_return_2bp"),
+                summary_row.get("low_cost_total_return"),
+                total_return,
+            )
+            profit_factor_2bp = pick(
+                claim.get("profit_factor_2bp"),
+                summary_row.get("low_cost_profit_factor"),
+                profit_factor,
+            )
+            percentile_2bp = pick(
+                claim.get("random_control_percentile_2bp"),
+                summary_row.get("low_cost_random_control_percentile"),
+                percentile,
+            )
+            score_2bp = pick(claim.get("score_2bp"), score_5bp)
             rule_source = pick(
                 claim.get("rule_source"),
                 summary_row.get("rule_source"),
@@ -1133,6 +1163,11 @@ def render_channel_page(
             parts.append(f'<td class="num">{esc(fmt_pct(total_return))}</td>')
             parts.append(f'<td class="num">{esc(fmt_pct(max_drawdown))}</td>')
             parts.append(f'<td class="num">{esc(fmt_percentile(percentile))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_score(score_5bp))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_pct(total_return_2bp))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_pf(profit_factor_2bp))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_percentile(percentile_2bp))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_score(score_2bp))}</td>')
             parts.append(f"<td>{esc(rule_source)}</td>")
             parts.append(f"<td>{esc(claim_result_text(claim))}</td>")
             parts.append(f"<td>{_card_link(claim_id, cards)}</td>")
@@ -1256,6 +1291,7 @@ def render_methods(index: dict[str, Any], scoring_md: str) -> str:
         f"<li><strong>Duplicate penalty:</strong> {esc(dup)} points per extra repeat of the same rule from the same video, capped at {esc(dup_cap)} points per channel.</li>",
         f"<li><strong>Multiple-testing correction:</strong> N = {esc(attempts)} backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>",
         "<li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>",
+        "<li><strong>Two cost levels:</strong> headline = 5 bp commission/fee per side plus 1 tick adverse slippage per fill; optimistic = 2 bp per side plus the same 1 tick slippage (round-trip fee 4 bp). A rule that only works at 2 bp is not a good rule. Headline stays the published number.</li>",
         "<li><strong>Every tracked channel has a page:</strong> a channel with no tested rule is gray and says so plainly; gray with no tested rule is an honest result, not a missing page.</li>",
         f"<li><strong>Disclaimer:</strong> {esc(DISCLAIMER)}</li>",
         "</ul>",
@@ -1396,6 +1432,18 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         card_parts = [
             '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>'
         ]
+        card_row = summary_by_id.get(stem) or {}
+        if card_row.get("status") == "done":
+            card_parts.append(
+                '<p class="costs-note"><strong>Cost check:</strong> '
+                f"5 bp headline: return {esc(fmt_pct(card_row.get('total_return')))}, "
+                f"profit factor {esc(fmt_pf(card_row.get('profit_factor')))}, "
+                f"random percentile {esc(fmt_percentile(card_row.get('random_control_percentile')))} · "
+                f"2 bp optimistic: return {esc(fmt_pct(card_row.get('low_cost_total_return', card_row.get('total_return'))))}, "
+                f"profit factor {esc(fmt_pf(card_row.get('low_cost_profit_factor', card_row.get('profit_factor'))))}, "
+                f"random percentile {esc(fmt_percentile(card_row.get('low_cost_random_control_percentile', card_row.get('random_control_percentile'))))}. "
+                "A rule that only works at 2 bp is not a good rule.</p>"
+            )
         if is_default:
             card_parts.append(f'<p>{default_badge()}</p>')
         card_channel = card_spec.get("channel") or (summary_by_id.get(stem) or {}).get("channel")

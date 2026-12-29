@@ -752,7 +752,17 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     costs = spec["costs"]
     _require(isinstance(costs, dict), "costs must be a mapping")
     assert isinstance(costs, dict)
-    fee_rate = costs.get("fee_rate")
+    cost_bps_side = costs.get("cost_bps_side")
+    if cost_bps_side is not None:
+        _require(
+            _is_number(cost_bps_side) and cost_bps_side >= 0,
+            "costs.cost_bps_side must be a non-negative number",
+        )
+        fee_rate = float(cost_bps_side) / 10000.0
+    else:
+        fee_rate = costs.get("fee_rate")
+        _require(_is_number(fee_rate) and 0 <= fee_rate < 1, "costs.fee_rate must be a number in [0, 1)")
+        cost_bps_side = float(fee_rate) * 10000.0
     _require(_is_number(fee_rate) and 0 <= fee_rate < 1, "costs.fee_rate must be a number in [0, 1)")
     slippage_ticks = costs.get("slippage_ticks", 0)
     _require(_is_number(slippage_ticks) and slippage_ticks >= 0, "costs.slippage_ticks must be a non-negative number")
@@ -776,6 +786,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     out["costs"]["slippage_ticks"] = float(slippage_ticks)
     out["costs"]["tick_size"] = float(tick_size)
     out["costs"]["fee_rate"] = float(fee_rate)
+    out["costs"]["cost_bps_side"] = float(cost_bps_side)
     out["stop"] = dict(stop)
     out["target"] = dict(target)
     out["entry"] = [dict(b) for b in entry]

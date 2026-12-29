@@ -80,10 +80,22 @@ fills at the open, which can be better than the target price.
 
 ## Fees, slippage and execution
 
-- Every tested spec uses a **0.05% fee per side** (taker fee) and **1 tick of
-  adverse slippage per fill**. One tick is **$0.01** for both BTC and TSLA.
-- Fees are charged on entry notional and each exit notional. Slippage moves
-  entry fills against the trade and exit fills against the trade.
+- Every tested spec is reported at **two cost levels**, side by side. The
+  **headline** number uses **5 basis points (bp) per side** of commission/fee
+  (0.05%) plus **1 tick of adverse slippage per fill** (1 tick is $0.01 for
+  both BTC and TSLA). The **optimistic view** uses **2 bp per side** of
+  commission/fee plus the same 1 tick of adverse slippage per fill. A 2 bp fee
+  per side means a **4 bp round-trip fee** (2 bp on entry and 2 bp on exit),
+  before the one-tick-per-fill slippage is added.
+- The current 5 bp headline stays the published number everywhere. The 2 bp
+  result is a second view shown beside it: if a rule only works at 2 bp per
+  side, it is not a good rule. Both levels are stored in every result file
+  (`cost_scenarios` with `cost_bps_side` 5 and 2), the summary table, the
+  channel scorecards (score and band at each level), and the site. The
+  multiple-testing count does not change with cost.
+- Every tested spec charges fees on entry notional and each exit notional;
+  slippage moves entry fills against the trade and exit fills against the trade.
+  Sizing and all other assumptions are the same at both cost levels.
 - Sizing is fixed risk: **1% of current equity** is risked to the initial stop
   per trade, and notional is **capped at 1x equity**. When the stop distance is
   less than 1% of price, the 1x cap binds and the realised risk is below 1%.

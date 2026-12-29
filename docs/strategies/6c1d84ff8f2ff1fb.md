@@ -4,11 +4,23 @@ Source claim: 投机实验室 (`6c1d84ff8f2ff1fb`), video/source: https://www.yo
 Claim quote (truncated): "要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候 这种暴跌通常拉回去的概率很高 可以找位置尝试开浮盈滚仓 第三种是从最低点反弹至少20% 经过长期盘整后 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三 背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
 
 Spec: [specs/6c1d84ff8f2ff1fb.yaml](../../specs/6c1d84ff8f2ff1fb.yaml). Machine-readable results: [data/backtest/6c1d84ff8f2ff1fb.json](../../data/backtest/6c1d84ff8f2ff1fb.json).
-Generated: 2026-12-29T20:54:29+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-29T21:19:09+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 
-- **Primary run:** 1 trades, 1 wins, win rate 100.00%, profit factor inf, expectancy 1.88R, total return 1.54% at 1.0% risk per trade, max drawdown 0.18%, average hold 3.0 bars (12.0 h), exposure 0.01%.
+- **Cost assumption:** headline = 5 bp per side commission/fee + 1 tick (0.01) adverse slippage per fill; optimistic = 2 bp per side commission/fee + the same 1 tick slippage (round-trip commission 4 bp).
+- **Primary run (5 bp per side):** 1 trades, 1 wins, win rate 100.00%, profit factor inf, expectancy 1.88R, total return 1.54% at 1.0% risk per trade, max drawdown 0.18%, average hold 3.0 bars (12.0 h), exposure 0.01%.
+- **Optimistic run (2 bp per side):** 1 trades, win rate 100.00%, profit factor inf, total return 1.60%, max drawdown 0.15%, random-control percentile 82.5%, in-sample 1.60%, out-of-sample 0.00%.
+
+## Cost comparison
+
+Headline stays the published number. A rule that only works at 2 bp per side is not a good rule.
+
+| Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Random percentile | In-sample return | Out-of-sample return | Total fees |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 bp + 1 tick (headline) | 1 | inf | 1.54% | 0.18% | 82.5 | 1.54% | 0.00% | 10.08 |
+| 2 bp + 1 tick (optimistic) | 1 | inf | 1.60% | 0.15% | 82.5 | 1.60% | 0.00% | 4.03 |
+
 - **Buy-and-hold benchmark (same window):** total return 1043.96%, max drawdown 83.92%, annualised 29.72%; strategy annualised return 0.16%.
 - **Random-entry control (200 runs):** random median total return -0.01% (p05 -3.84% .. p95 3.99%); actual result is at percentile 82.5 of random runs; random median win rate 0.00%.
 - **Walk-forward 70/30:** in-sample (to 2024-03-07 20:00:00) 1 trades, return 1.54%, PF inf; out-of-sample 0 trades, return 0.00%, PF inf.
@@ -87,9 +99,9 @@ Percentile = share of random runs at or below the actual result (higher means th
 
 All fills include the spec's fees and adverse slippage; R is net PnL divided by initial stop risk in dollars (notional capped at 1x equity).
 
-| # | Entry (UTC) | Exit (UTC) | Side | Entry | Stop | Exit | Exit reason | PnL % | R | Hold (bars) |
-| ---: | --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
-| 1 | 2022-03-28 04:00:00 | 2022-03-28 12:00:00 | long | 47049.41 | 46663.56 | 47821.07 | target_1 | 1.539 | 1.88 | 3 |
+| # | Entry (UTC) | Exit (UTC) | Side | Entry | Stop | Exit | Exit reason | PnL % (headline) | R (headline) | PnL % (2 bp) | R (2 bp) | Hold (bars) |
+| ---: | --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2022-03-28 04:00:00 | 2022-03-28 12:00:00 | long | 47049.41 | 46663.56 | 47821.07 | target_1 | 1.539 | 1.88 | 1.600 | 1.95 | 3 |
 
 ## Reproduce
 

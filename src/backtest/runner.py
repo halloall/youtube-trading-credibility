@@ -12,6 +12,13 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from .costs import (
+    COST_SCENARIOS_BPS_SIDE,
+    apply_cost_bps_side,
+    cost_bps_side_from_fee_rate,
+    cost_scenario_key,
+)
+from .defaults import CURRENT_COST_BPS_SIDE, LOW_COST_BPS_SIDE
 from .engine import load_market_data, run_analysis, window_indices
 from .spec import SpecError, load_spec, validate_spec
 
@@ -190,15 +197,67 @@ def render_markdown(result: dict[str, Any]) -> str:
         "No market data was downloaded; all numbers come from the committed JSON."
     )
     lines.append("")
+    cost_bps = float(result.get("cost_bps_side") or spec.get("costs", {}).get("cost_bps_side") or CURRENT_COST_BPS_SIDE)
+    scenarios = result.get("cost_scenarios") or {}
+    low_key = cost_scenario_key(LOW_COST_BPS_SIDE)
+    low_sc = scenarios.get(low_key) or {}
     lines.append("## Verdict")
     lines.append("")
     lines.append(
-        f"- **Primary run:** {m['trades']} trades, {m['wins']} wins, win rate {_pct(m.get('win_rate'))}, "
+        f"- **Cost assumption:** headline = {_num(cost_bps, 0)} bp per side commission/fee "
+        f"+ 1 tick ({_price(spec.get('costs', {}).get('tick_size'))}) adverse slippage per fill; "
+        f"optimistic = {_num(LOW_COST_BPS_SIDE, 0)} bp per side commission/fee + the same 1 tick slippage "
+        f"(round-trip commission {_num(2 * LOW_COST_BPS_SIDE, 0)} bp)."
+    )
+    lines.append(
+        f"- **Primary run ({_num(cost_bps, 0)} bp per side):** {m['trades']} trades, {m['wins']} wins, win rate {_pct(m.get('win_rate'))}, "
         f"profit factor {_pf(m.get('profit_factor'))}, expectancy {_num(m.get('expectancy_R'))}R, "
         f"total return {_pct(m.get('total_return'))} at {spec.get('sizing', {}).get('risk_pct', '—')}% risk per trade, "
         f"max drawdown {_pct(m.get('max_drawdown'))}, average hold {_num(m.get('avg_hold_bars'), 1)} bars "
         f"({_num(m.get('avg_hold_hours'), 1)} h), exposure {_pct(m.get('exposure'))}."
     )
+    if low_sc:
+        lm = low_sc.get("metrics", {})
+        lrc = low_sc.get("random_control", {}).get("total_return", {})
+        lwf = low_sc.get("walk_forward", {})
+        lis = lwf.get("in_sample", {}).get("metrics", {})
+        loos = lwf.get("out_of_sample", {}).get("metrics", {})
+        lines.append(
+            f"- **Optimistic run ({_num(LOW_COST_BPS_SIDE, 0)} bp per side):** {lm.get('trades')} trades, "
+            f"win rate {_pct(lm.get('win_rate'))}, profit factor {_pf(lm.get('profit_factor'))}, "
+            f"total return {_pct(lm.get('total_return'))}, max drawdown {_pct(lm.get('max_drawdown'))}, "
+            f"random-control percentile {_num(None if lrc.get('percentile') is None else 100.0 * lrc['percentile'], 1)}%, "
+            f"in-sample {_pct(lis.get('total_return'))}, out-of-sample {_pct(loos.get('total_return'))}."
+        )
+        lines.append("")
+        lines.append("## Cost comparison")
+        lines.append("")
+        lines.append("Headline stays the published number. A rule that only works at 2 bp per side is not a good rule.")
+        lines.append("")
+        lines.append("| Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Random percentile | In-sample return | Out-of-sample return | Total fees |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for label, sc in (
+            (f"{_num(cost_bps, 0)} bp + 1 tick (headline)", scenarios.get(cost_scenario_key(cost_bps), {})),
+            (f"{_num(LOW_COST_BPS_SIDE, 0)} bp + 1 tick (optimistic)", low_sc),
+        ):
+            sm = sc.get("metrics", {})
+            src = sc.get("random_control", {}).get("total_return", {})
+            swf = sc.get("walk_forward", {})
+            sis = swf.get("in_sample", {}).get("metrics", {})
+            soos = swf.get("out_of_sample", {}).get("metrics", {})
+            cells = [
+                label,
+                str(sm.get("trades", "—")),
+                _pf(sm.get("profit_factor")),
+                _pct(sm.get("total_return")),
+                _pct(sm.get("max_drawdown")),
+                _num(None if src.get("percentile") is None else 100.0 * src["percentile"], 1),
+                _pct(sis.get("total_return")),
+                _pct(soos.get("total_return")),
+                _num(sc.get("total_fees"), 2),
+            ]
+            lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
     lines.append(
         f"- **Buy-and-hold benchmark (same window):** total return {_pct(bench.get('total_return'))}, "
         f"max drawdown {_pct(bench.get('max_drawdown'))}, annualised {_pct(bench.get('annualized_return'))}; "
@@ -418,9 +477,17 @@ def render_markdown(result: dict[str, Any]) -> str:
     lines.append("")
     lines.append("All fills include the spec's fees and adverse slippage; R is net PnL divided by initial stop risk in dollars (notional capped at 1x equity).")
     lines.append("")
-    lines.append("| # | Entry (UTC) | Exit (UTC) | Side | Entry | Stop | Exit | Exit reason | PnL % | R | Hold (bars) |")
-    lines.append("| ---: | --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |")
-    for num, t in enumerate(trades, start=1):
+    low_pnl = low_sc.get("trade_pnl_pct") or []
+    low_r = low_sc.get("trade_r_multiple") or []
+    has_low_trades = len(low_pnl) == len(trades) and len(trades) > 0
+    if has_low_trades:
+        lines.append("| # | Entry (UTC) | Exit (UTC) | Side | Entry | Stop | Exit | Exit reason | PnL % (headline) | R (headline) | PnL % (2 bp) | R (2 bp) | Hold (bars) |")
+        lines.append("| ---: | --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |")
+    else:
+        lines.append("| # | Entry (UTC) | Exit (UTC) | Side | Entry | Stop | Exit | Exit reason | PnL % | R | Hold (bars) |")
+        lines.append("| ---: | --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |")
+    for idx, t in enumerate(trades):
+        num = idx + 1
         cells = [
             str(num),
             _bar_cell(t.get("entry_ts")),
@@ -432,8 +499,13 @@ def render_markdown(result: dict[str, Any]) -> str:
             str(t.get("exit_reason")),
             _num(t.get("pnl_pct"), 3),
             _num(t.get("r_multiple"), 2),
-            str(t.get("bars_held")),
         ]
+        if has_low_trades:
+            cells.extend([
+                _num(low_pnl[idx], 3),
+                _num(low_r[idx] if idx < len(low_r) else None, 2),
+            ])
+        cells.append(str(t.get("bars_held")))
         lines.append("| " + " | ".join(cells) + " |")
     lines.append("")
     lines.append("## Reproduce")
@@ -464,6 +536,15 @@ SUMMARY_COLUMNS = [
     "out_of_sample_return",
     "status",
     "interpretation",
+    "cost_bps_side",
+    "low_cost_bps_side",
+    "low_cost_trades",
+    "low_cost_profit_factor",
+    "low_cost_total_return",
+    "low_cost_max_drawdown",
+    "low_cost_random_control_percentile",
+    "low_cost_in_sample_return",
+    "low_cost_out_of_sample_return",
 ]
 
 
@@ -489,8 +570,8 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
         f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; no signal: {summary.get('no_signal_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation |",
-        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp in-sample return | 2bp out-of-sample return |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in summary.get("specs", []):
         pct = row.get("random_control_percentile")
@@ -514,6 +595,13 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             _pct(row.get("out_of_sample_return")),
             str(row.get("status") or "—"),
             str(row.get("interpretation") or "literal"),
+            "—" if row.get("cost_bps_side") is None else _num(row.get("cost_bps_side"), 0),
+            _pf(row.get("low_cost_profit_factor")),
+            _pct(row.get("low_cost_total_return")),
+            _pct(row.get("low_cost_max_drawdown")),
+            "—" if row.get("low_cost_random_control_percentile") is None else f"{100.0 * float(row['low_cost_random_control_percentile']):.1f}%",
+            _pct(row.get("low_cost_in_sample_return")),
+            _pct(row.get("low_cost_out_of_sample_return")),
         ]
         lines.append("| " + " | ".join(cells) + " |")
     blocked_rows = [r for r in summary.get("specs", []) if r.get("status") == "blocked"]
@@ -619,8 +707,29 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                     "result_json": str(result_path.relative_to(root)),
                     "result_md": f"docs/strategies/{claim_id}.md",
                     "generated_at": res.get("meta", {}).get("generated_at"),
+                    "cost_bps_side": res.get("cost_bps_side", res.get("meta", {}).get("cost_bps_side", CURRENT_COST_BPS_SIDE)),
+                    "low_cost_bps_side": res.get("low_cost_bps_side", res.get("meta", {}).get("low_cost_bps_side", LOW_COST_BPS_SIDE)),
                 }
             )
+            scenarios = res.get("cost_scenarios") or {}
+            low = scenarios.get(cost_scenario_key(LOW_COST_BPS_SIDE)) or scenarios.get("2") or {}
+            if low:
+                lm = low.get("metrics", {})
+                lrc = low.get("random_control", {}).get("total_return", {})
+                lwf = low.get("walk_forward", {})
+                lis_m = lwf.get("in_sample", {}).get("metrics", {})
+                loos_m = lwf.get("out_of_sample", {}).get("metrics", {})
+                row.update(
+                    {
+                        "low_cost_trades": lm.get("trades"),
+                        "low_cost_profit_factor": lm.get("profit_factor"),
+                        "low_cost_total_return": lm.get("total_return"),
+                        "low_cost_max_drawdown": lm.get("max_drawdown"),
+                        "low_cost_random_control_percentile": lrc.get("percentile"),
+                        "low_cost_in_sample_return": lis_m.get("total_return"),
+                        "low_cost_out_of_sample_return": loos_m.get("total_return"),
+                    }
+                )
         elif spec_status == "no_signal":
             row["status"] = "no_signal"
             row["spec_status"] = "no_signal"
@@ -665,11 +774,30 @@ def update_summary(root: str | Path) -> dict[str, Any]:
     return summary
 
 
+def _cost_scenario_payload(analysis: dict[str, Any], *, include_trade_series: bool) -> dict[str, Any]:
+    trades = analysis.get("trades") or []
+    payload: dict[str, Any] = {
+        "metrics": analysis["metrics"],
+        "benchmark": analysis["benchmark"],
+        "random_control": analysis["random_control"],
+        "walk_forward": analysis["walk_forward"],
+        "yearly": analysis["yearly"],
+        "total_fees": sum(float(t.get("fees") or 0.0) for t in trades),
+    }
+    if include_trade_series:
+        payload["trade_pnl_pct"] = [t.get("pnl_pct") for t in trades]
+        payload["trade_r_multiple"] = [t.get("r_multiple") for t in trades]
+    if "sequential_legs" in analysis:
+        payload["sequential_legs"] = analysis["sequential_legs"]
+    return payload
+
+
 def build_result(
     spec_path: str | Path,
     root: str | Path = ".",
     random_runs: int = 200,
     seed: int = 20261229,
+    cost_bps_side: float | None = None,
 ) -> dict[str, Any]:
     root = Path(root)
     spec_path = Path(spec_path)
@@ -681,7 +809,42 @@ def build_result(
         raise BlockedSpecError(spec["claim_id"], spec.get("blocked_reason", "missing blocked_reason"))
     claim = load_claim(root, spec["claim_id"])
     df, data_meta = load_market_data(spec, root)
-    analysis = run_analysis(df, spec, data_meta, random_runs=random_runs, seed=seed)
+    headline_bps = (
+        float(cost_bps_side)
+        if cost_bps_side is not None
+        else float(spec.get("costs", {}).get("cost_bps_side") or cost_bps_side_from_fee_rate(spec["costs"]["fee_rate"]))
+    )
+    headline_spec = apply_cost_bps_side(spec, headline_bps)
+    analysis = run_analysis(df, headline_spec, data_meta, random_runs=random_runs, seed=seed)
+    scenario_payloads: dict[str, dict[str, Any]] = {
+        cost_scenario_key(headline_bps): {
+            "cost_bps_side": headline_bps,
+            "headline": True,
+            "slippage_ticks": float(headline_spec["costs"].get("slippage_ticks", 0)),
+            "tick_size": float(headline_spec["costs"].get("tick_size", 0)),
+            **_cost_scenario_payload(analysis, include_trade_series=False),
+        }
+    }
+    low_bps = float(LOW_COST_BPS_SIDE)
+    if abs(low_bps - headline_bps) > 1e-12:
+        low_spec = apply_cost_bps_side(spec, low_bps)
+        low_analysis = run_analysis(df, low_spec, data_meta, random_runs=random_runs, seed=seed)
+        low_payload = {
+            "cost_bps_side": low_bps,
+            "headline": False,
+            "slippage_ticks": float(low_spec["costs"].get("slippage_ticks", 0)),
+            "tick_size": float(low_spec["costs"].get("tick_size", 0)),
+            **_cost_scenario_payload(low_analysis, include_trade_series=True),
+        }
+    else:
+        low_payload = scenario_payloads[cost_scenario_key(headline_bps)]
+        low_payload = {
+            **low_payload,
+            "headline": False,
+            "trade_pnl_pct": [t.get("pnl_pct") for t in analysis.get("trades") or []],
+            "trade_r_multiple": [t.get("r_multiple") for t in analysis.get("trades") or []],
+        }
+    scenario_payloads[cost_scenario_key(low_bps)] = low_payload
     try:
         rel_spec = str(spec_path.resolve().relative_to(root.resolve()))
     except ValueError:
@@ -699,7 +862,10 @@ def build_result(
         "spec_path": rel_spec,
         "generated_at": generated,
         "engine": "general_backtest_engine_phase4",
-        "spec": _serializable_spec(spec),
+        "spec": _serializable_spec(headline_spec),
+        "cost_bps_side": headline_bps,
+        "low_cost_bps_side": low_bps,
+        "cost_note": "Headline fee per side in bp plus 1 tick adverse slippage per fill; low-cost view keeps 1 tick slippage and uses 2 bp per side fee (4 bp round trip).",
         "data": data_meta,
         "window": {
             "start": analysis["metrics"].get("window_start"),
@@ -712,6 +878,9 @@ def build_result(
     }
     result = {
         "claim_id": spec["claim_id"],
+        "cost_bps_side": headline_bps,
+        "low_cost_bps_side": low_bps,
+        "cost_scenarios": scenario_payloads,
         "meta": meta,
         "metrics": analysis["metrics"],
         "benchmark": analysis["benchmark"],

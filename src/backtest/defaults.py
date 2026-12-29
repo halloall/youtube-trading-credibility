@@ -8,6 +8,11 @@ also listed in ``docs/backtest-methods.md``.
 
 from __future__ import annotations
 
+# Cost assumptions: commission/fee in basis points per side. Slippage stays
+# at 1 tick per fill in both views (see src/backtest/costs.py).
+CURRENT_COST_BPS_SIDE = 5.0
+LOW_COST_BPS_SIDE = 2.0
+
 # Swing/pivot and line defaults.
 SWING_PIVOT_LENGTH = 3
 """3 bars on each side is the shortest stable swing on stored daily and intraday bars."""

@@ -1,5 +1,26 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
+## Two cost levels pass (2026-12-29): 72 specs run at 5 bp and 2 bp per side
+
+Every completed spec now carries two cost assumptions side by side. **Headline** = **5 bp commission/fee per side** + **1 tick ($0.01) adverse slippage per fill** (the existing number, unchanged). **Optimistic** = **2 bp commission/fee per side** + the same 1 tick adverse slippage per fill; the round-trip fee is 4 bp. The multiple-testing count is unchanged at **72**. No matching, dedup, minimum trade count, forward band or queue rule changed; no new specs were added.
+
+All **72** completed specs ran at both levels with **0 failures** (plus the same 5 no-signal and 69 blocked specs; summary 146 specs = 72 done, 5 no signal, 69 blocked, 0 not run). Every old top-level result (metrics, benchmark, random control, walk-forward, yearly, trades) is byte-for-byte unchanged at 5 bp. Each result JSON now has `cost_bps_side` and `cost_scenarios` keyed `"5"` and `"2"`, each with `cost_bps_side` 5 or 2. Result cards, the trades table, summary, scorecards and site show both levels. The 2 bp view is optimistic and the 5 bp headline stays the published number; a rule that only works at 2 bp is not a good rule. No channel changes band at 2 bp. Six individual rules flip from negative to positive total return (Quantified Strategies `740e62e5d7ea3d59`, `5e4f11c7bcf7390a`, `c495056adf96b2e5`, `bb98d46fa212b651`; 罗尼交易指南 `90d132fdb617a4eb`; 投机实验室 `67fe9990807db390`).
+
+Channel return below is the equal-weight average total return of counted tested rules; score and band are the channel scorecard values.
+
+| Channel | Tested claims | Trades | Return 5 bp | Score 5 bp | Band 5 bp | Return 2 bp | Score 2 bp | Band 2 bp |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| Quantified Strategies | 27 | 8,167 | +18.59% | 19.17 | black | +34.56% | 26.73 | black |
+| Algomatic Trading Database | 2 | 807 | -30.84% | 24.39 | gray | -16.34% | 33.43 | gray |
+| The Algorithmic Advantage | 1 | 196 | +43.94% | 58.13 | gray | +50.26% | 60.56 | gray |
+| PyQuant News | 7 | 3,528 | +76.79% | 31.23 | black | +95.09% | 33.69 | black |
+| The Rumers | 3 | 870 | -31.95% | 14.53 | black | -19.88% | 23.43 | black |
+| 罗尼交易指南 | 3 | 2,353 | -66.76% | 6.95 | black | -62.38% | 9.17 | black |
+| 投机实验室 | 20 | 25,739 | -25.25% | 2.21 | black | -15.51% | 5.07 | black |
+| HangukQuant Research | 0 | 0 | — | — | gray | — | — | gray |
+
+Site rebuilt: **106 pages**, 25 channels, **63 tested claims**, **41,660 trades**, 72 tested-rule rows, 79 rule cards. Forward bands and queue are unchanged (only generated timestamps were kept from earlier build). Full `pytest -q` and `scripts/validate.py --samples` passed.
+
 ## One-field-short prose pass (2026-12-29): 9 new testable claims, 7 new specs, 3 ready specs run
 
 `data/backtest/summary.json`: **146 specs** = **72 done**, **5 no signal**, **69 blocked**, **0 not run**. Multiple-testing count: **72**. Re-extracted the five `web-*` channels with the widened prose patterns, re-clustered with the unchanged 14-day dedup (673 -> **676 testable claims**, 319 -> **325 clusters**), built specs for the **7 new complete untested clusters** from these channels (3 ready, 4 blocked), and reran all 72 ready specs through `scripts/backtest/run_all.py` (exit 0). Blocked totals: **62 rule**, **4 indicator**, **3 both**, **0 data-only** (was 59/3/3/0). No scoring threshold, band, per-channel cap, rule-text matching or dedup threshold changed; no new price data or paid/API calls. Five-channel testable claims: 162 -> **169** (+9 new testable records, 2 old performance-summary records reclassified `not_testable`; QS 112 -> 115, Algomatic 22 -> 26, PyQuant 26, Algorithmic Advantage 2, Hanguk 0).

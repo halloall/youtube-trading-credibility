@@ -13,6 +13,8 @@ from typing import Any
 
 import yaml
 
+from backtest.defaults import CURRENT_COST_BPS_SIDE, LOW_COST_BPS_SIDE
+
 WEIGHTS = {
     "profit_factor": 0.25,
     "total_return": 0.20,
@@ -247,6 +249,26 @@ def _load_spec(root: Path, rel_path: str | None, claim_id: str) -> dict[str, Any
     return raw if isinstance(raw, dict) else None
 
 
+def _row_for_low_cost(row: dict[str, Any]) -> dict[str, Any]:
+    """Return a row with 2 bp fields substituted when the summary has them."""
+    if "low_cost_total_return" not in row and "low_cost_random_control_percentile" not in row:
+        return row
+    out = dict(row)
+    for key in (
+        "trades",
+        "profit_factor",
+        "total_return",
+        "max_drawdown",
+        "random_control_percentile",
+        "in_sample_return",
+        "out_of_sample_return",
+    ):
+        low_key = f"low_cost_{key}"
+        if low_key in row:
+            out[key] = row[low_key]
+    return out
+
+
 def _claim_row_sort_key(row: dict[str, Any]) -> tuple[Any, ...]:
     return (
         0 if row.get("counted") else 1,
@@ -336,6 +358,8 @@ def build_scorecards(
             if spec is None:
                 spec = _load_spec(root, row.get("spec_path"), cid)
             score, adj, _ = claim_score(row, n_attempts)
+            low_row = _row_for_low_cost(row)
+            score_2bp, adj_2bp, _ = claim_score(low_row, n_attempts)
             interpretation = "default" if spec and spec.get("interpretation") == "default" else "literal"
             defaults = dict(spec.get("defaults") or {}) if interpretation == "default" else {}
             trades = row.get("trades")
@@ -369,6 +393,14 @@ def build_scorecards(
                     "out_of_sample_return": row.get("out_of_sample_return"),
                     "score": score,
                     "winning": bool((row.get("total_return") or 0.0) > 0.0),
+                    "score_2bp": score_2bp,
+                    "adjusted_percentile_2bp": round(adj_2bp, 6) if adj_2bp is not None else None,
+                    "profit_factor_2bp": low_row.get("profit_factor"),
+                    "total_return_2bp": low_row.get("total_return"),
+                    "max_drawdown_2bp": low_row.get("max_drawdown"),
+                    "random_control_percentile_2bp": low_row.get("random_control_percentile"),
+                    "out_of_sample_return_2bp": low_row.get("out_of_sample_return"),
+                    "winning_2bp": bool((low_row.get("total_return") or 0.0) > 0.0),
                     "counted": counted,
                     "duplicate_of": duplicate_of,
                     "excluded_reason": excluded_reason,
@@ -412,6 +444,26 @@ def build_scorecards(
             min_claims,
             duplicate_penalty,
         )
+        winning_claims_2bp = sum(1 for r in counted_rows if r.get("winning_2bp", r.get("winning")))
+        if total_trades > 0:
+            base_2bp = sum(float(r.get("score_2bp", r["score"])) * int(r["trades"] or 0) for r in counted_rows) / total_trades
+        else:
+            base_2bp = 0.0
+        score_2bp: float | None
+        if tested_claims == 0 or total_trades == 0:
+            score_2bp = None
+        else:
+            score_2bp = round(max(0.0, base_2bp - duplicate_penalty), 2)
+        band_2bp = classify_band(score_2bp, tested_claims, total_trades, winning_claims_2bp, min_claims)
+        reason_2bp = _reason(
+            band_2bp,
+            score_2bp,
+            tested_claims,
+            total_trades,
+            winning_claims_2bp,
+            min_claims,
+            duplicate_penalty,
+        )
         channel_entries.append(
             {
                 "name": name,
@@ -421,6 +473,16 @@ def build_scorecards(
                 "score": score,
                 "band": band,
                 "reason": reason,
+                "cost_bps_side": CURRENT_COST_BPS_SIDE,
+                "score_2bp": score_2bp,
+                "band_2bp": band_2bp,
+                "reason_2bp": reason_2bp,
+                "winning_claims_2bp": winning_claims_2bp,
+                "low_cost_bps_side": LOW_COST_BPS_SIDE,
+                "cost_levels": {
+                    "5": {"cost_bps_side": CURRENT_COST_BPS_SIDE, "score": score, "band": band, "reason": reason},
+                    "2": {"cost_bps_side": LOW_COST_BPS_SIDE, "score": score_2bp, "band": band_2bp, "reason": reason_2bp},
+                },
                 "winning_claims": winning_claims,
                 "defaults_used": defaults_used,
                 "duplicate_penalty": duplicate_penalty,
@@ -459,6 +521,12 @@ def build_scorecards(
         "min_trades": MIN_TOTAL_TRADES,
         "min_claim_trades": MIN_TESTED_TRADES,
         "multiple_testing_attempts": n_attempts,
+        "cost_bps_side": CURRENT_COST_BPS_SIDE,
+        "low_cost_bps_side": LOW_COST_BPS_SIDE,
+        "cost_levels": {
+            "5": {"cost_bps_side": CURRENT_COST_BPS_SIDE, "label": "headline"},
+            "2": {"cost_bps_side": LOW_COST_BPS_SIDE, "label": "optimistic"},
+        },
         "weights": dict(WEIGHTS),
         "thresholds": {
             "red_score": RED_SCORE,
@@ -490,8 +558,8 @@ def render_markdown(index: dict[str, Any]) -> str:
         f"{index.get('min_trades')}; multiple-testing attempts N: "
         f"{index.get('multiple_testing_attempts')}.",
         "",
-        "| Channel | Channel ID | Tested claims | Total trades | Score | Band | Reason |",
-        "| --- | --- | ---: | ---: | ---: | --- | --- |",
+        "| Channel | Channel ID | Tested claims | Total trades | Score | Band | Reason | Score (2 bp) | Band (2 bp) | Reason (2 bp) |",
+        "| --- | --- | ---: | ---: | ---: | --- | --- | ---: | --- | --- |",
     ]
     for ch in index.get("channels", []):
         cells = [
@@ -502,6 +570,9 @@ def render_markdown(index: dict[str, Any]) -> str:
             _fmt_score(ch.get("score")),
             str(ch.get("band") or "—"),
             str(ch.get("reason") or "—"),
+            _fmt_score(ch.get("score_2bp", ch.get("score"))),
+            str(ch.get("band_2bp") or ch.get("band") or "—"),
+            str(ch.get("reason_2bp") or ch.get("reason") or "—"),
         ]
         lines.append("| " + " | ".join(cells) + " |")
     lines.extend(

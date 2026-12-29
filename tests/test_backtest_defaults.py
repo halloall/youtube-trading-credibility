@@ -209,6 +209,27 @@ def test_default_interpretation_requires_defaults_map():
         validate_spec(bad_literal)
 
 
+def test_cost_scenarios_current_and_2bp_recorded():
+    from backtest.costs import apply_cost_bps_side
+
+    spec_path = ROOT / "specs" / "095734a56b55dcf5.yaml"
+    loaded = load_spec(spec_path)
+    assert loaded["costs"]["cost_bps_side"] == pytest.approx(5.0)
+    low_spec = apply_cost_bps_side(loaded, 2.0)
+    assert low_spec["costs"]["fee_rate"] == pytest.approx(0.0002)
+    assert low_spec["costs"]["cost_bps_side"] == pytest.approx(2.0)
+    assert low_spec["costs"]["slippage_ticks"] == loaded["costs"]["slippage_ticks"]
+
+    result = build_result(spec_path, root=ROOT, random_runs=2, seed=1)
+    assert result["cost_bps_side"] == pytest.approx(5.0)
+    scenarios = result["cost_scenarios"]
+    assert scenarios["5"]["cost_bps_side"] == pytest.approx(5.0)
+    assert scenarios["2"]["cost_bps_side"] == pytest.approx(2.0)
+    assert scenarios["2"]["total_fees"] < scenarios["5"]["total_fees"]
+    assert scenarios["2"]["metrics"]["total_return"] > scenarios["5"]["metrics"]["total_return"]
+    assert result["metrics"] == scenarios["5"]["metrics"]
+
+
 def test_default_spec_produces_a_result():
     spec_path = ROOT / "specs" / "095734a56b55dcf5.yaml"
     result = build_result(spec_path, root=ROOT, random_runs=2, seed=1)
