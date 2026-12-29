@@ -1,0 +1,72 @@
+name: MACD triple divergence backtest (manual)
+
+# Manual workflow_dispatch only: one job, uv + Python 3.12.
+# No market data is downloaded: the 5m BTC-USD Parquet file is part of the repo checkout.
+# Uploads the results JSON and trade list as artifacts and writes a summary to the run page.
+# Total concurrent jobs in the repo stay at 3 (1 per workflow), well under the limit of 8.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backtest-macd
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run backtest unit tests (offline)
+        run: uv run --frozen pytest tests/test_backtest_macd.py
+
+      - name: Run MACD triple-divergence backtest
+        run: |
+          mkdir -p out
+          uv run --frozen python scripts/backtest_macd.py \
+            --json out/results.json \
+            --trades out/trades.csv \
+            --summary out/summary.md
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results JSON, trade list and summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: macd-triple-divergence-backtest-${{ github.run_id }}
+          path: |
+            out/results.json
+            out/trades.csv
+            out/summary.md
+          if-no-files-found: error
+          retention-days: 30
