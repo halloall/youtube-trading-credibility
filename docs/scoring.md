@@ -144,6 +144,19 @@ The band decision runs in this order:
 
 Every channel row gives one sentence that states the reason for its band.
 
+## Channel pages
+
+Every tracked channel has a page on the site, including tracked channels in
+`data/youtube/channels.yaml` and `data/youtube/sources.yaml`, channels with
+forward calls and channels with extracted claims. A channel with no tested
+rule still gets its own page. The page says plainly that no rule has been
+tested yet and why it is gray, then shows its forward bands per horizon and
+its call counts.
+
+**Gray with no tested rule is an honest result, not a missing page.** A
+channel can be tracked and still have no tested rule card. That does not mean
+the page is missing.
+
 ## Forward bands (separate evidence)
 
 Forward bands score what each creator said at 1 week (`1w`), 1 month (`1m`),
@@ -205,10 +218,11 @@ Options:
 - `--min-claims N`: override the default minimum tested-claim count of 3.
 
 `scripts/site/build_site.py` reads `data/scorecards/index.json`,
-`data/backtest/summary.json`, the specs and `docs/strategies/*.md`, and writes
-the static public site to `site/`. It fails if a scorecard channel has no page.
-No backtest spec, result file or scorecard input is changed by the scoring or
-site code.
+`data/backtest/summary.json`, the specs, `docs/strategies/*.md`,
+`data/youtube/channels.yaml`, `data/youtube/sources.yaml`, the forward summary
+and the claims index, and writes the static public site to `site/`. It fails if
+a scorecard channel or a tracked channel has no page. No backtest spec, result
+file or scorecard input is changed by the scoring or site code.
 
 ## Disclaimer
 

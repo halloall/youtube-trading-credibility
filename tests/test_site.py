@@ -505,6 +505,74 @@ def test_channel_without_id_or_name_fails(tmp_path: Path):
         site_builder.build_site(root)
 
 
+def test_tracked_channel_without_scorecard_gets_page(tmp_path: Path):
+    root = _make_root(tmp_path)
+    youtube_dir = root / "data" / "youtube"
+    youtube_dir.mkdir(parents=True, exist_ok=True)
+    (youtube_dir / "channels.yaml").write_text(
+        "channels:\n"
+        "  - name: Inner Test Trader\n"
+        "    id: UCinner00000000000000000\n"
+        "  - name: Quiet Tracked Channel\n"
+        "    id: UCquiet00000000000000000\n",
+        encoding="utf-8",
+    )
+    forward_dir = root / "data" / "forward"
+    forward_dir.mkdir(parents=True, exist_ok=True)
+    forward = {
+        "price_data_through": "2026-12-29",
+        "minimum_calls_for_confidence": 30,
+        "horizons": [
+            {"key": "1w", "label": "1 week", "trading_days": 5},
+            {"key": "1m", "label": "1 month", "trading_days": 21},
+            {"key": "1q", "label": "1 quarter", "trading_days": 63},
+            {"key": "1y", "label": "1 year", "trading_days": 252},
+        ],
+        "channels": [
+            {
+                "name": "Inner Test Trader",
+                "channel_id": "UCinner00000000000000000",
+                "calls": 3,
+                "horizons": {
+                    "1w": {"n": 3, "hit_rate": 0.6667, "average_excess_return": 0.01},
+                    "1m": {"n": 2, "hit_rate": 0.5, "average_excess_return": -0.01},
+                },
+            }
+        ],
+    }
+    (forward_dir / "summary.json").write_text(json.dumps(forward), encoding="utf-8")
+
+    counts = build_site(root)
+    out = root / "site"
+    page_path = out / "channels" / "UCinner00000000000000000.html"
+    quiet_path = out / "channels" / "UCquiet00000000000000000.html"
+    assert page_path.is_file()
+    assert quiet_path.is_file()
+    assert counts["channels"] == 5  # 3 scorecard channels + 2 tracked channels
+
+    page = page_path.read_text(encoding="utf-8")
+    assert "Inner Test Trader" in page
+    assert "No rule has been tested yet" in page
+    assert "The channel is gray because there is no tested rule card yet." in page
+    assert "Gray with no tested rule is an honest result, not a missing page." in page
+    assert "Gray = too little data, so no verdict." in page
+    assert "Forward track record (separate evidence)" in page
+    assert "Total forward calls: 3" in page
+    assert "n=3" in page and "66.7%" in page and "+1.00%" in page
+    assert "badge-gray" in page
+
+    quiet = quiet_path.read_text(encoding="utf-8")
+    assert "Quiet Tracked Channel" in quiet
+    assert "No rule has been tested yet" in quiet
+    assert "No forward track record for this channel yet." in quiet
+
+    # Existing scorecard channel pages stay as they are.
+    assert (out / "channels" / "UCgood.html").is_file()
+    methods = (out / "methods.html").read_text(encoding="utf-8")
+    assert "Every tracked channel has a page" in methods
+    assert "an honest result, not a missing page" in methods
+
+
 def test_home_shows_forward_return_table_with_sample_sizes(tmp_path: Path):
     root = _make_root(tmp_path)
     forward_dir = root / "data" / "forward"

@@ -2,6 +2,10 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (Channel page for every tracked channel)
+
+- Site now builds a gray "no rule tested yet" channel page for every tracked channel without a scorecard, plus any channel with forward calls or extracted claims: added pages for XTrader猫姐美股, ARK Invest, Brooks Trading Course, StockTalkwithJay美股, 美股投资网, The Inner Circle Trader, Money or Life 美股频道 and 牛顿师兄 (8 new pages, 16 channel pages total); existing channel pages, bands and thresholds unchanged; updated docs/scoring.md, methods bullet, and tests/test_site.py. This fixes the yellow flag from the forward-bands task: The Inner Circle Trader now has its own page with its forward bands.
+
 ## 2026-12-29 (Forward bands per horizon, separate from backtest bands)
 
 - Added `src/scoring/forward_bands.py` + `scripts/scoring/build_forward_bands.py` with constants 30 scored calls (gray, a low bar), mean excess > 0 and hit rate >= 50% (red), else black; wrote `data/scorecards/forward_bands.json` and `.md`, showed forward bands beside backtest bands on the home forward section and channel pages with the separate-evidence sentence, documented the rules and small-sample caveat in `docs/scoring.md`, added `tests/test_forward_bands.py`, and updated `forward.yml` to rebuild the bands; no backtest band or threshold changed.

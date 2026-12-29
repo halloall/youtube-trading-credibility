@@ -40,6 +40,11 @@ FORWARD_SEPARATE_NOTE = (
     "The backtest band and the forward band are separate evidence; "
     "a red forward band on a gray backtest channel is not a recommendation."
 )
+NO_TESTED_RULE_SENTENCE = (
+    "No rule has been tested yet for this channel, so there is no backtest score. "
+    "The channel is gray because there is no tested rule card yet. "
+    "Gray with no tested rule is an honest result, not a missing page."
+)
 
 
 class SiteBuildError(RuntimeError):
@@ -164,6 +169,156 @@ def _backtest_band_for(
         return by_id[channel_id]
     name = str(channel.get("name") or "")
     return by_name.get(name, "gray")
+
+
+def _load_yaml_channels(path: Path, require_tracked: bool = False) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return []
+    out: list[dict[str, str]] = []
+    for item in data.get("channels") or []:
+        if not isinstance(item, dict):
+            continue
+        if require_tracked and not item.get("tracked"):
+            continue
+        name = str(item.get("name") or "").strip()
+        channel_id = str(item.get("channel_id") or item.get("id") or "").strip()
+        if name or channel_id:
+            out.append({"name": name or channel_id, "channel_id": channel_id})
+    return out
+
+
+def _load_claim_channels(root: Path) -> list[dict[str, Any]]:
+    """Return channels that have extracted claims, with claim counts."""
+    path = root / "data" / "claims" / "index.jsonl"
+    counts: dict[tuple[str, str], dict[str, Any]] = {}
+    if not path.is_file():
+        return []
+    try:
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(item, dict):
+                    continue
+                name = str(item.get("channel") or "").strip()
+                channel_id = str(item.get("channel_id") or "").strip()
+                if not name and not channel_id:
+                    continue
+                key = (channel_id, name)
+                entry = counts.setdefault(
+                    key, {"name": name or channel_id, "channel_id": channel_id, "claims": 0}
+                )
+                entry["claims"] += 1
+    except OSError:
+        return []
+    return list(counts.values())
+
+
+def collect_extra_channel_pages(
+    root: Path,
+    index: dict[str, Any],
+    forward: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    """Return tracked, forward and claims channels that have no scorecard page."""
+    existing = index.get("channels") or []
+    seen_ids = {str(c.get("channel_id")).strip() for c in existing if c.get("channel_id")}
+    seen_names = {str(c.get("name")).strip() for c in existing if c.get("name")}
+
+    candidates: list[dict[str, Any]] = []
+    candidates.extend(_load_yaml_channels(root / "data" / "youtube" / "channels.yaml"))
+    candidates.extend(_load_yaml_channels(root / "data" / "youtube" / "sources.yaml", True))
+    if isinstance(forward, dict):
+        for item in forward.get("channels") or []:
+            if isinstance(item, dict):
+                candidates.append(
+                    {
+                        "name": str(item.get("name") or "").strip(),
+                        "channel_id": str(item.get("channel_id") or "").strip(),
+                    }
+                )
+    claim_channels = _load_claim_channels(root)
+    candidates.extend(claim_channels)
+
+    claims_by_id: dict[str, int] = {}
+    claims_by_name: dict[str, int] = {}
+    for item in claim_channels:
+        count = int(item.get("claims") or 0)
+        cid = str(item.get("channel_id") or "").strip()
+        name = str(item.get("name") or "").strip()
+        if cid:
+            claims_by_id[cid] = claims_by_id.get(cid, 0) + count
+        if name:
+            claims_by_name[name] = claims_by_name.get(name, 0) + count
+
+    extras: list[dict[str, Any]] = []
+    extra_ids: set[str] = set()
+    extra_names: set[str] = set()
+    for candidate in candidates:
+        channel_id = str(candidate.get("channel_id") or "").strip()
+        name = str(candidate.get("name") or "").strip()
+        if not name and not channel_id:
+            continue
+        if channel_id and (channel_id in seen_ids or channel_id in extra_ids):
+            continue
+        if name and (name in seen_names or name in extra_names):
+            continue
+        if channel_id and not name:
+            name = channel_id
+        if name and not channel_id:
+            channel_id = ""
+        claims_count = 0
+        if channel_id:
+            claims_count = claims_by_id.get(channel_id, 0)
+        if not claims_count and name:
+            claims_count = claims_by_name.get(name, 0)
+        extras.append(
+            {
+                "name": name,
+                "channel_id": channel_id,
+                "tested_claims": 0,
+                "total_trades": 0,
+                "score": None,
+                "band": "gray",
+                "reason": NO_TESTED_RULE_SENTENCE,
+                "winning_claims": 0,
+                "duplicate_penalty": 0.0,
+                "claims": [],
+                "blocked_claims": [],
+                "no_signal_claims": [],
+                "claims_count": claims_count,
+            }
+        )
+        if channel_id:
+            extra_ids.add(channel_id)
+        if name:
+            extra_names.add(name)
+    return extras
+
+
+def _forward_channel_link(channel: dict[str, Any], index: dict[str, Any] | None) -> str | None:
+    if isinstance(index, dict):
+        channel_id = str(channel.get("channel_id") or "").strip()
+        name = str(channel.get("name") or "").strip()
+        for item in index.get("channels") or []:
+            if not isinstance(item, dict):
+                continue
+            if channel_id and str(item.get("channel_id") or "").strip() == channel_id:
+                return channel_filename(item)
+            if not channel_id and name and str(item.get("name") or "").strip() == name:
+                return channel_filename(item)
+    try:
+        return channel_filename(channel)
+    except SiteBuildError:
+        return None
 
 
 def _find_forward_channel(forward: dict[str, Any] | None, channel: dict[str, Any]) -> dict[str, Any] | None:
@@ -619,9 +774,16 @@ def render_forward_section(forward: dict[str, Any] | None, index: dict[str, Any]
     for channel in channels:
         ch_horizons = channel.get("horizons") or {}
         backtest_band = _backtest_band_for(channel, backtest_by_id, backtest_by_name)
+        forward_name = str(channel.get("name") or "Unknown channel")
+        forward_href = _forward_channel_link(channel, index)
+        name_html = (
+            f'<a href="channels/{esc(forward_href)}">{esc(forward_name)}</a>'
+            if forward_href
+            else esc(forward_name)
+        )
         parts.append('<article class="forward-channel">')
         parts.append(
-            f"<h3>{esc(channel.get('name') or 'Unknown channel')}</h3>"
+            f"<h3>{name_html}</h3>"
             f'<p class="muted">Total calls: {esc(fmt_int(channel.get("calls")))} · '
             f"Backtest band: {band_badge(backtest_band)}</p>"
         )
@@ -739,6 +901,95 @@ def claim_result_text(claim: dict[str, Any]) -> str:
     return "Counted; winning rule"
 
 
+def _render_forward_track_section(
+    channel: dict[str, Any],
+    band: str,
+    forward: dict[str, Any],
+    total_calls: int | None = None,
+) -> str:
+    parts: list[str] = []
+    forward_channel = _find_forward_channel(forward, channel)
+    horizons = forward.get("horizons") or [
+        {"key": "1w", "label": "1 week", "trading_days": 5},
+        {"key": "1m", "label": "1 month", "trading_days": 21},
+        {"key": "1q", "label": "1 quarter", "trading_days": 63},
+        {"key": "1y", "label": "1 year", "trading_days": 252},
+    ]
+    parts.append('<section class="forward-returns" id="forward-track-record">')
+    parts.append("<h2>Forward track record (separate evidence)</h2>")
+    if total_calls is not None:
+        parts.append(f'<p class="muted">Total forward calls: {esc(fmt_int(total_calls))}</p>')
+    parts.append(
+        f'<p class="muted">{esc(FORWARD_SEPARATE_NOTE)} Forward band: gray when there are '
+        f"fewer than {FORWARD_MIN_SCORED_CALLS} scored calls, red when the mean excess return "
+        f"is above {FORWARD_MIN_MEAN_EXCESS_RETURN:g} and the hit rate is at least "
+        f"{FORWARD_MIN_HIT_RATE * 100:.0f}%, black otherwise.</p>"
+    )
+    if forward_channel is None:
+        parts.append('<p class="empty">No forward track record for this channel yet.</p>')
+    else:
+        ch_horizons = forward_channel.get("horizons") or {}
+        parts.append('<div class="table-wrap"><table class="forward-bands">')
+        parts.append(
+            "<thead><tr><th>Horizon</th><th class=\"num\">Sample size (n)</th>"
+            "<th class=\"num\">Hit rate</th><th class=\"num\">Mean excess return</th>"
+            "<th>Forward band</th><th>Backtest band</th></tr></thead><tbody>"
+        )
+        for horizon in horizons:
+            key = str(horizon.get("key") or "")
+            label = str(horizon.get("label") or key)
+            trading_days = horizon.get("trading_days")
+            row = ch_horizons.get(key) or {}
+            result = band_for_horizon(row)
+            parts.append(
+                "<tr>"
+                f"<td>{esc(label)} ({esc(trading_days)} trading days)</td>"
+                f'<td class="num">n={result["n"]}</td>'
+                f'<td class="num">{esc(fmt_pct(result["hit_rate"], 1))}</td>'
+                f'<td class="num">{esc(fmt_signed_pct(result["mean_excess_return"]))}</td>'
+                f"<td>{forward_band_cell(row)}</td>"
+                f"<td>{band_badge(band)}</td>"
+                "</tr>"
+            )
+        parts.append("</tbody></table></div>")
+    parts.append("</section>")
+    return "\n".join(parts)
+
+
+def render_untested_channel_page(
+    channel: dict[str, Any],
+    forward: dict[str, Any] | None = None,
+    claims_count: int = 0,
+) -> str:
+    name = channel.get("name") or channel.get("channel_id") or "Unknown channel"
+    forward_channel = _find_forward_channel(forward, channel)
+    total_calls = 0
+    if isinstance(forward_channel, dict):
+        try:
+            total_calls = int(forward_channel.get("calls") or 0)
+        except (TypeError, ValueError):
+            total_calls = 0
+    parts = [
+        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        f"<h1>{esc(name)}</h1>",
+        f'<p><span class="badge badge-gray">gray</span></p>',
+        f'<p class="band-wording">{esc(BAND_WORDING["gray"])}</p>',
+        f'<p class="reason"><strong>No tested rule yet:</strong> {esc(NO_TESTED_RULE_SENTENCE)}</p>',
+        '<dl class="stats">',
+        '<div><dt>Score</dt><dd>—</dd></div>',
+        '<div><dt>Tested claims</dt><dd>0</dd></div>',
+        '<div><dt>Total trades</dt><dd>0</dd></div>',
+        f'<div><dt>Extracted claims</dt><dd>{esc(fmt_int(claims_count))}</dd></div>',
+        f'<div><dt>Forward calls</dt><dd>{esc(fmt_int(total_calls))}</dd></div>',
+        "</dl>",
+    ]
+    if isinstance(forward, dict):
+        parts.append(_render_forward_track_section(channel, "gray", forward, total_calls))
+    else:
+        parts.append('<p class="empty">No forward track record for this channel yet.</p>')
+    return "\n".join(parts)
+
+
 def render_channel_page(
     channel: dict[str, Any],
     index: dict[str, Any],
@@ -775,49 +1026,7 @@ def render_channel_page(
         )
 
     if isinstance(forward, dict):
-        forward_channel = _find_forward_channel(forward, channel)
-        horizons = forward.get("horizons") or [
-            {"key": "1w", "label": "1 week", "trading_days": 5},
-            {"key": "1m", "label": "1 month", "trading_days": 21},
-            {"key": "1q", "label": "1 quarter", "trading_days": 63},
-            {"key": "1y", "label": "1 year", "trading_days": 252},
-        ]
-        parts.append('<section class="forward-returns" id="forward-track-record">')
-        parts.append("<h2>Forward track record (separate evidence)</h2>")
-        parts.append(
-            f'<p class="muted">{esc(FORWARD_SEPARATE_NOTE)} Forward band: gray when there are '
-            f"fewer than {FORWARD_MIN_SCORED_CALLS} scored calls, red when the mean excess return "
-            f"is above {FORWARD_MIN_MEAN_EXCESS_RETURN:g} and the hit rate is at least "
-            f"{FORWARD_MIN_HIT_RATE * 100:.0f}%, black otherwise.</p>"
-        )
-        if forward_channel is None:
-            parts.append('<p class="empty">No forward track record for this channel yet.</p>')
-        else:
-            ch_horizons = forward_channel.get("horizons") or {}
-            parts.append('<div class="table-wrap"><table class="forward-bands">')
-            parts.append(
-                "<thead><tr><th>Horizon</th><th class=\"num\">Sample size (n)</th>"
-                "<th class=\"num\">Hit rate</th><th class=\"num\">Mean excess return</th>"
-                "<th>Forward band</th><th>Backtest band</th></tr></thead><tbody>"
-            )
-            for horizon in horizons:
-                key = str(horizon.get("key") or "")
-                label = str(horizon.get("label") or key)
-                trading_days = horizon.get("trading_days")
-                row = ch_horizons.get(key) or {}
-                result = band_for_horizon(row)
-                parts.append(
-                    "<tr>"
-                    f"<td>{esc(label)} ({esc(trading_days)} trading days)</td>"
-                    f'<td class="num">n={result["n"]}</td>'
-                    f'<td class="num">{esc(fmt_pct(result["hit_rate"], 1))}</td>'
-                    f'<td class="num">{esc(fmt_signed_pct(result["mean_excess_return"]))}</td>'
-                    f"<td>{forward_band_cell(row)}</td>"
-                    f"<td>{band_badge(band)}</td>"
-                    "</tr>"
-                )
-            parts.append("</tbody></table></div>")
-        parts.append("</section>")
+        parts.append(_render_forward_track_section(channel, band, forward))
 
     parts.append('<h2>Tested rules</h2>')
     if not claims:
@@ -987,6 +1196,7 @@ def render_methods(index: dict[str, Any], scoring_md: str) -> str:
         f"<li><strong>Duplicate penalty:</strong> {esc(dup)} points per extra repeat of the same rule from the same video, capped at {esc(dup_cap)} points per channel.</li>",
         f"<li><strong>Multiple-testing correction:</strong> N = {esc(attempts)} backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>",
         "<li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>",
+        "<li><strong>Every tracked channel has a page:</strong> a channel with no tested rule is gray and says so plainly; gray with no tested rule is an honest result, not a missing page.</li>",
         f"<li><strong>Disclaimer:</strong> {esc(DISCLAIMER)}</li>",
         "</ul>",
         "</section>",
@@ -1004,10 +1214,15 @@ def write_channel_page(path: Path, page_html: str) -> None:
     path.write_text(page_html, encoding="utf-8")
 
 
-def verify_channel_pages(index: dict[str, Any], site_dir: Path) -> None:
-    """Fail loudly when any scorecard channel has no generated page."""
+def verify_channel_pages(
+    index: dict[str, Any],
+    site_dir: Path,
+    extra_channels: list[dict[str, Any]] | None = None,
+) -> None:
+    """Fail loudly when any scorecard or tracked channel has no generated page."""
     missing: list[str] = []
-    for channel in index.get("channels") or []:
+    to_check = list(index.get("channels") or []) + list(extra_channels or [])
+    for channel in to_check:
         name = channel.get("name") or "Unknown channel"
         channel_id = channel.get("channel_id") or "no channel id"
         try:
@@ -1032,6 +1247,8 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         if isinstance(row, dict) and row.get("claim_id")
     }
     channels = index.get("channels") or []
+    forward_summary = docs.get("forward_summary")
+    extra_channels = collect_extra_channel_pages(root_path, index, forward_summary)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1046,7 +1263,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
 
     pages = 0
     counts = {
-        "channels": len(channels),
+        "channels": len(channels) + len(extra_channels),
         "tested_claims": total_tested_claims(index),
         "total_trades": sum(int(ch.get("total_trades") or 0) for ch in channels),
         "tested_rule_rows": sum(len(ch.get("claims") or []) for ch in channels),
@@ -1084,6 +1301,20 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         write_channel_page(page_path, page_html)
         pages += 1
 
+    for channel in extra_channels:
+        filename = channel_filename(channel)
+        page_path = out_dir / "channels" / filename
+        page_html = render_page(
+            title=f"{channel.get('name') or channel.get('channel_id') or 'Channel'} — Red and black list",
+            body=render_untested_channel_page(
+                channel, forward_summary, int(channel.get("claims_count") or 0)
+            ),
+            index=index,
+            prefix="../",
+        )
+        write_channel_page(page_path, page_html)
+        pages += 1
+
     for stem in sorted(cards):
         card_html = render_markdown(cards[stem])
         page_html = render_page(
@@ -1099,5 +1330,5 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         pages += 1
 
     counts["pages"] = pages
-    verify_channel_pages(index, out_dir)
+    verify_channel_pages(index, out_dir, extra_channels)
     return counts
