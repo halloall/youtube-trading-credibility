@@ -143,3 +143,5 @@ Real end-to-end result (2026-12-29, video `4a_80du_GCg`, 34 s, captions off, no 
 ## Whisper throughput update (2026-12-29)
 - The 438-video whisper queue is now processed shortest first (155.72 h raw / 134.03 h effective audio after clipping >90 min videos to 45 min).
 - Defaults for the whisper path: `vad_filter=True`, `beam_size=1`, `condition_on_previous_text=False`, `compute_type=int8`, `cpu_threads=os.cpu_count()`, `no_speech_threshold=0.5`. The next run's `whisper_batch` summary reports real wall minutes, audio minutes and realtime factor; replace the old ~0.5x placeholder with the measured value after the first workflow run.
+
+- Measured real batch runs: run 1 (24 videos, 89.9 min audio, 25.8 min wall, 0.287x realtime, 28,727 chars, 414 left); run 2 (12 videos, 87.4 min audio, 13.9 min wall, 0.159x realtime, 26,349 chars, 402 left). Faster decode gives ~0.16-0.29x realtime (about 3.1x faster than the old ~0.5x), so 90 min audio takes 14-26 min wall on a 4-thread Actions runner.
