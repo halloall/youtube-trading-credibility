@@ -1,6 +1,6 @@
 {
   "schema": "Supadata credit ledger: 2 credits per minute of generated transcript (x-billable-requests header when present); buckets are UTC calendar months.",
-  "updated_at": "2026-12-29T01:33:00Z",
+  "updated_at": "2026-12-29T01:47:32Z",
   "monthly_cap": 100,
   "months": {
     "2026-12": {
@@ -9,8 +9,8 @@
       "no_captions": 0,
       "errors": 2,
       "requests": 3,
-      "invocations": 1,
-      "last_run_at": "2026-12-29T01:33:00Z"
+      "invocations": 2,
+      "last_run_at": "2026-12-29T01:47:32Z"
     }
   },
   "totals": {
@@ -19,23 +19,23 @@
     "no_captions": 0,
     "errors": 2,
     "requests": 3,
-    "invocations": 1
+    "invocations": 2
   },
   "last_run": {
     "enabled": true,
     "month": "2026-12",
     "max_credits": 50,
     "monthly_cap": 100,
-    "credits_spent": 2,
+    "credits_spent": 0,
     "credits_spent_this_month": 2,
     "monthly_remaining": 98,
-    "run_remaining": 48,
-    "transcripts": 1,
+    "run_remaining": 50,
+    "transcripts": 0,
     "no_captions": 0,
-    "errors": 2,
-    "requests": 3,
-    "stop_reason": "limit: Limit Exceeded (limit-exceeded)",
-    "started_at": "2026-12-29T01:22:31Z",
-    "finished_at": "2026-12-29T01:33:00Z"
+    "errors": 0,
+    "requests": 0,
+    "stop_reason": "",
+    "started_at": "2026-12-29T01:47:14Z",
+    "finished_at": "2026-12-29T01:47:32Z"
   }
 }
