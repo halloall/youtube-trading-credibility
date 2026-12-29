@@ -43,8 +43,8 @@ jobs:
       - name: Download and extract changes
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 180 -o /tmp/forward_bands_push.tar.gz "https://envs.sh/UY9sllh1.gz"
-          echo "6095f249f5159f09e0791f6b714a569406c73b0abfd41bcf74af034679ccc3c0  /tmp/forward_bands_push.tar.gz" | sha256sum -c -
+          curl -fsSL --max-time 180 -o /tmp/forward_bands_push.tar.gz "https://envs.sh/rNqa91GY.gz"
+          echo "f1a9e8d00f0d8550467b926bd4efc91858bee8e0bd59f3eca148e58b68d80a5e  /tmp/forward_bands_push.tar.gz" | sha256sum -c -
           tar -xzf /tmp/forward_bands_push.tar.gz -C .
           git status --short | head -40
 
