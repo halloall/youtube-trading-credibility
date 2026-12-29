@@ -37,7 +37,7 @@ HORIZONS: tuple[tuple[str, str, int], ...] = (
     ("1y", "1 year", 252),
 )
 MIN_CALLS_FOR_CONFIDENCE = 30
-BENCHMARKS = {"stocks": "SPY", "crypto": "BTC-USD"}
+BENCHMARKS = {"stocks": "SPY", "fx": "SPY", "crypto": "BTC-USD"}
 FEES_NOTE = "No fees or slippage are applied to forward returns."
 EXCLUSION_REASONS = ("no_asset", "no_date", "unknown_ticker", "no_price_on_date")
 
@@ -817,7 +817,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         "",
         f"**Fees:** {summary.get('fees_note')}",
         "",
-        "Benchmarks: **SPY** for stocks and ETFs, **BTC-USD** for crypto.",
+        "Benchmarks: **SPY** for stocks, ETFs and FX, **BTC-USD** for crypto.",
         "",
         "Entry is the next daily open after the call date. The horizon exits at the close of the "
         "5th, 21st, 63rd or 252nd trading bar after the call date. A horizon past the newest "

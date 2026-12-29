@@ -85,10 +85,10 @@ Working rules for every agent
 - [ ] Add daily and 1h timeframes to the MACD rule card test
 - [ ] Equity backtester: daily and intraday stock tests, long and short, borrow and funding assumptions stated
 - [x] Forward-return scoring engine: each call measured at 1 week, 1 month, 1 quarter, 1 year against a benchmark
-- [x] Forward dates: video publish date used when a claim has no date, `date_source` on every call (claim 589, video 665, post 0, none 0), 1,254 calls after dedup. All 371 no-date claims got real dates from the YouTube watch page `publishDate` through `scripts/forward/fetch_video_dates.py` (`data/forward/video_dates.json`); catalog rows had no upload date. 5 more video claims got watch-page dates after the wider alias map
-- [x] Asset alias map (`config/asset_aliases.yaml` + `src/forward/aliases.py`): common names, $ tickers, index names (SPY/QQQ/DIA/IWM), crypto (BTC-USD/ETH-USD/DOGE-USD/SOL-USD/BNB-USD), gold/oil (GLD/USO), Simplified/Traditional Chinese; ambiguous text left empty with reason. Added DIA, IWM, ETH-USD daily via yfinance (3 files, 0.5 MB); added TSM, TLT, DXY (Yahoo `DX-Y.NYB`), DOGE-USD, SOL-USD, BNB-USD (6 files, 0.858 MB). All 15 original unknown-ticker claims now get a price
-- [~] Forward sample sizes (deduped): 1 week 1,213, 1 month 1,122, 1 quarter 848, 1 year 161. At 1 week eight channels clear 30 (Quantified Strategies 270, Algomatic Trading Database 31, The Algorithmic Advantage 37, PyQuant News 85, The Inner Circle Trader 291, The Rumers 99, 投机实验室 227, 罗尼交易指南 171); HangukQuant Research stays thin at 2. At 1 month the same eight clear 30 (Quantified 244, Algomatic 30, Algorithmic 37, PyQuant 85, ICT 287, Rumers 99, 投机实验室 189, 罗尼 149). Thin rows stay marked
-- [~] Excluded directional claims: 1,816 no asset (182 ambiguous), 0 no date, 1 unknown ticker (`EURUSD` from a new HangukQuant post). Per horizon still out (open/no price): 1w 41, 1m 132, 1q 406, 1y 1,093
+- [x] Forward dates: video publish date used when a claim has no date, `date_source` on every call (claim 590, video 667, post 0, none 0), 1,257 calls after dedup. All 371 no-date claims got real dates from the YouTube watch page `publishDate` through `scripts/forward/fetch_video_dates.py` (`data/forward/video_dates.json`); catalog rows had no upload date. 5 more video claims got watch-page dates after the wider alias map
+- [x] Asset alias map (`config/asset_aliases.yaml` + `src/forward/aliases.py`): common names, $ tickers, index names (SPY/QQQ/DIA/IWM), crypto (BTC-USD/ETH-USD/DOGE-USD/SOL-USD/BNB-USD), gold/oil (GLD/USO), Simplified/Traditional Chinese; ambiguous text left empty with reason. Added DIA, IWM, ETH-USD daily via yfinance (3 files, 0.5 MB); added TSM, TLT, DXY (Yahoo `DX-Y.NYB`), DOGE-USD, SOL-USD, BNB-USD and EURUSD (`EURUSD=X`) (7 files, 0.990 MB). All 15 original unknown-ticker claims now get a price; `unknown_ticker` is 0
+- [~] Forward sample sizes (deduped): 1 week 1,216, 1 month 1,125, 1 quarter 851, 1 year 162. At 1 week eight channels clear 30 (Quantified Strategies 270, Algomatic Trading Database 31, The Algorithmic Advantage 37, PyQuant News 85, The Inner Circle Trader 291, The Rumers 99, 投机实验室 229, 罗尼交易指南 171); HangukQuant Research stays thin at 3. At 1 month the same eight clear 30 (Quantified 244, Algomatic 30, Algorithmic 37, PyQuant 85, ICT 287, Rumers 99, 投机实验室 191, 罗尼 149). Thin rows stay marked
+- [~] Excluded directional claims: 1,816 no asset (182 ambiguous), 0 no date, 0 unknown ticker. Per horizon still out (open/no price): 1w 41, 1m 132, 1q 406, 1y 1,095
 - [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index
 
 ## Phase 5: Scorecards and the red/black list
@@ -117,6 +117,6 @@ Working rules for every agent
 1. Whisper backfill: put it on a 4-hour schedule and drain the 391-video queue.
 2. Unblock the 27 blocked specs: missing engine blocks and missing price data, then rerun and rescore.
 3. Promote the chosen candidate channels, including the new Qwen finds.
-4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 1 unknown ticker).
+4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 0 unknown ticker).
 5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer (most 1q/1y calls are still open on recent data).
 6. Rebuild the list page from the new scores, then add the daily English brief.

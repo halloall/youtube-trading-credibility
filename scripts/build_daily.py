@@ -19,7 +19,7 @@ from marketdb.universe import load_or_fetch_universe  # noqa: E402
 DAILY_SOURCE = "Yahoo Finance via yfinance (yf.download, interval=1d, auto_adjust=False; Yahoo Adj Close)"
 # Yahoo has no plain DXY quote. DX-Y.NYB is the ICE US Dollar Index series;
 # it is stored under ticker=DXY so claims that name the dollar index can map.
-FETCH_SYMBOL_MAP = {"DXY": "DX-Y.NYB"}
+FETCH_SYMBOL_MAP = {"DXY": "DX-Y.NYB", "EURUSD": "EURUSD=X"}
 
 
 def main(argv: list[str] | None = None) -> int:

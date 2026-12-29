@@ -488,8 +488,8 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
     parts = [
         '<section class="forward-returns" id="forward-returns">',
         "<h2>Forward returns after calls</h2>",
-        "<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and "
-        "BTC-USD for crypto. Entry is the next daily open after the call date. Price data through "
+        "<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and FX "
+        "and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through "
         f"<strong>{esc(price_through)}</strong>. <strong>No fees or slippage are applied.</strong> "
         "Each number shows its sample size (n). A horizon with fewer than "
         f"<strong>{threshold}</strong> scored calls is too small to trust and is marked."

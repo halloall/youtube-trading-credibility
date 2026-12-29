@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:02:39+00:00",
+  "generated_at": "2026-12-29T10:08:43+00:00",
   "price_data_through": "2026-12-29",
   "horizons": [
     {
@@ -28,11 +28,12 @@
   "fees_note": "No fees or slippage are applied to forward returns.",
   "benchmarks": {
     "stocks": "SPY",
+    "fx": "SPY",
     "crypto": "BTC-USD"
   },
   "date_source_split": {
-    "claim": 589,
-    "video": 665,
+    "claim": 590,
+    "video": 667,
     "post": 0,
     "none": 0
   },
@@ -40,8 +41,8 @@
   "dedup": {
     "rule": "One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.",
     "removed": 122,
-    "remaining": 1254,
-    "calls_before": 1376,
+    "remaining": 1257,
+    "calls_before": 1379,
     "removed_by_channel": {
       "Algomatic Trading Database": 3,
       "PyQuant News": 1,
@@ -54,13 +55,13 @@
     },
     "remaining_by_channel": {
       "Algomatic Trading Database": 31,
-      "HangukQuant Research": 2,
+      "HangukQuant Research": 3,
       "PyQuant News": 85,
       "Quantified Strategies": 274,
       "The Algorithmic Advantage": 37,
       "The Inner Circle Trader": 291,
       "The Rumers": 99,
-      "投机实验室": 229,
+      "投机实验室": 231,
       "罗尼交易指南": 206
     }
   },
@@ -68,74 +69,74 @@
     "1w": {
       "label": "1 week",
       "trading_days": 5,
-      "scored": 1213,
-      "out_total": 1858,
+      "scored": 1216,
+      "out_total": 1857,
       "out_by_reason": {
         "no_asset": 1816,
         "no_date": 0,
-        "unknown_ticker": 1,
+        "unknown_ticker": 0,
         "no_price_on_date": 41
       }
     },
     "1m": {
       "label": "1 month",
       "trading_days": 21,
-      "scored": 1122,
-      "out_total": 1949,
+      "scored": 1125,
+      "out_total": 1948,
       "out_by_reason": {
         "no_asset": 1816,
         "no_date": 0,
-        "unknown_ticker": 1,
+        "unknown_ticker": 0,
         "no_price_on_date": 132
       }
     },
     "1q": {
       "label": "1 quarter",
       "trading_days": 63,
-      "scored": 848,
-      "out_total": 2223,
+      "scored": 851,
+      "out_total": 2222,
       "out_by_reason": {
         "no_asset": 1816,
         "no_date": 0,
-        "unknown_ticker": 1,
+        "unknown_ticker": 0,
         "no_price_on_date": 406
       }
     },
     "1y": {
       "label": "1 year",
       "trading_days": 252,
-      "scored": 161,
-      "out_total": 2910,
+      "scored": 162,
+      "out_total": 2911,
       "out_by_reason": {
         "no_asset": 1816,
         "no_date": 0,
-        "unknown_ticker": 1,
-        "no_price_on_date": 1093
+        "unknown_ticker": 0,
+        "no_price_on_date": 1095
       }
     }
   },
   "input_counts": {
     "claims_total": 8140,
     "directional_claims": 2997,
-    "directional_with_stored_asset": 1180,
-    "directional_without_stored_asset": 1817,
+    "directional_with_stored_asset": 1181,
+    "directional_without_stored_asset": 1816,
     "directional_missing_source_date": 0,
-    "eligible_claims": 1180,
-    "eligible_calls": 1254,
-    "calls_before_dedup": 1376,
+    "eligible_claims": 1181,
+    "eligible_calls": 1257,
+    "calls_before_dedup": 1379,
     "multi_asset_claims": 179,
     "scored_calls_by_horizon": {
-      "1w": 1213,
-      "1m": 1122,
-      "1q": 848,
-      "1y": 161
+      "1w": 1216,
+      "1m": 1125,
+      "1q": 851,
+      "1y": 162
     }
   },
   "excluded": {
     "by_reason": {
       "no_asset": 1816,
       "no_date": 0,
-      "unknown_ticker": 1,
+      "unknown_ticker": 0,
       "no_price_on_date": 0
     },
     "ambiguous_claims": 182,
@@ -144,8 +145,7 @@
         "no_asset": 49
       },
       "HangukQuant Research": {
-        "no_asset": 13,
-        "unknown_ticker": 1
+        "no_asset": 13
       },
       "PyQuant News": {
         "no_asset": 145
@@ -6735,20 +6735,6 @@
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
-      },
-      {
-        "claim_id": "53a146e5d2933c52",
-        "channel": "HangukQuant Research",
-        "channel_id": "web-hangukquant",
-        "source_type": "blog",
-        "source_id": "d9ee4e70923d4563",
-        "title": "Notes on Quant Infrastructures",
-        "direction": "short",
-        "claimed_assets": [
-          "EURUSD"
-        ],
-        "reason": "unknown_ticker",
-        "detail": "asset 'EURUSD' has no stored daily series and no alias"
       },
       {
         "claim_id": "53cbdcf9e431aa92",
@@ -22067,83 +22053,83 @@
     {
       "name": "HangukQuant Research",
       "channel_id": "web-hangukquant",
-      "calls": 2,
+      "calls": 3,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 2,
-          "scored_calls": 2,
+          "n": 3,
+          "scored_calls": 3,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
           "hit_rate": 0.0,
-          "average_excess_return": -0.04793821760542244,
-          "median_excess_return": -0.04793821760542244,
-          "average_raw_return": -0.06172224959849543,
-          "median_raw_return": -0.06172224959849543,
-          "t_like": -0.6754257612952362,
+          "average_excess_return": -0.03337478879747539,
+          "median_excess_return": -0.004247931181581288,
+          "average_raw_return": -0.03988848403443701,
+          "median_raw_return": 0.0037790470936798215,
+          "t_like": -0.7674424087799414,
           "small_sample": true,
           "thin": true,
-          "confidence_note": "Too small to mean anything: only 2 scored calls at this horizon (minimum 30)."
+          "confidence_note": "Too small to mean anything: only 3 scored calls at this horizon (minimum 30)."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
-          "n": 2,
-          "scored_calls": 2,
+          "n": 3,
+          "scored_calls": 3,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5,
-          "average_excess_return": -0.11787212625862498,
-          "median_excess_return": -0.11787212625862498,
-          "average_raw_return": -0.11426052029862827,
-          "median_raw_return": -0.11426052029862827,
-          "t_like": -2.2513922777201425,
+          "hit_rate": 0.6666666666666666,
+          "average_excess_return": -0.07410543756033643,
+          "median_excess_return": -0.06551691147660244,
+          "average_raw_return": -0.07985178238969164,
+          "median_raw_return": -0.06700063078944041,
+          "t_like": -1.39321226289344,
           "small_sample": true,
           "thin": true,
-          "confidence_note": "Too small to mean anything: only 2 scored calls at this horizon (minimum 30)."
+          "confidence_note": "Too small to mean anything: only 3 scored calls at this horizon (minimum 30)."
         },
         "1q": {
           "label": "1 quarter",
           "trading_days": 63,
-          "n": 2,
-          "scored_calls": 2,
+          "n": 3,
+          "scored_calls": 3,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.0,
-          "average_excess_return": -0.104792484692879,
-          "median_excess_return": -0.104792484692879,
-          "average_raw_return": -0.050114529002204644,
-          "median_raw_return": -0.050114529002204644,
-          "t_like": -0.8791857595619276,
+          "hit_rate": 0.3333333333333333,
+          "average_excess_return": -0.06175572688368917,
+          "median_excess_return": 0.01440017004836025,
+          "average_raw_return": -0.03521026574700118,
+          "median_raw_return": -0.005401739236594261,
+          "t_like": -0.7608644500432581,
           "small_sample": true,
           "thin": true,
-          "confidence_note": "Too small to mean anything: only 2 scored calls at this horizon (minimum 30)."
+          "confidence_note": "Too small to mean anything: only 3 scored calls at this horizon (minimum 30)."
         },
         "1y": {
           "label": "1 year",
           "trading_days": 252,
-          "n": 1,
-          "scored_calls": 1,
+          "n": 2,
+          "scored_calls": 2,
           "open_calls": 1,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
           "hit_rate": 0.0,
-          "average_excess_return": -0.336178545996096,
-          "median_excess_return": -0.336178545996096,
-          "average_raw_return": -0.3007689702418055,
-          "median_raw_return": -0.3007689702418055,
-          "t_like": null,
+          "average_excess_return": -0.16769370046237242,
+          "median_excess_return": -0.16769370046237242,
+          "average_raw_return": -0.10350230353537826,
+          "median_raw_return": -0.10350230353537826,
+          "t_like": -0.9953043547100929,
           "small_sample": true,
           "thin": true,
-          "confidence_note": "Too small to mean anything: only 1 scored call at this horizon (minimum 30)."
+          "confidence_note": "Too small to mean anything: only 2 scored calls at this horizon (minimum 30)."
         }
       }
     },
@@ -22565,71 +22551,71 @@
     {
       "name": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "calls": 229,
+      "calls": 231,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 227,
-          "scored_calls": 227,
+          "n": 229,
+          "scored_calls": 229,
           "open_calls": 2,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5110132158590308,
-          "average_excess_return": -0.003295131043016241,
+          "hit_rate": 0.5109170305676856,
+          "average_excess_return": -0.0031379896774700613,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.007167042999185091,
-          "median_raw_return": -0.0008582700004847732,
-          "t_like": -2.9352446002513477,
+          "average_raw_return": -0.007073249731944992,
+          "median_raw_return": 0.001418863263945802,
+          "t_like": -2.806054660758574,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -2.94 from 227 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -2.81 from 229 scored calls; this is a rough signal, not proof."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
-          "n": 189,
-          "scored_calls": 189,
+          "n": 191,
+          "scored_calls": 191,
           "open_calls": 40,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.455026455026455,
-          "average_excess_return": -0.009567117323106526,
+          "hit_rate": 0.45549738219895286,
+          "average_excess_return": -0.00956582069752648,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.028151411250915415,
-          "median_raw_return": -0.04227959835630213,
-          "t_like": -2.8804049325916408,
+          "average_raw_return": -0.02812486507928839,
+          "median_raw_return": -0.0420277874719962,
+          "t_like": -2.9105718378630328,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -2.88 from 189 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -2.91 from 191 scored calls; this is a rough signal, not proof."
         },
         "1q": {
           "label": "1 quarter",
           "trading_days": 63,
-          "n": 95,
-          "scored_calls": 95,
+          "n": 97,
+          "scored_calls": 97,
           "open_calls": 134,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.4421052631578947,
-          "average_excess_return": 0.018227679350921278,
+          "hit_rate": 0.44329896907216493,
+          "average_excess_return": 0.016331147495979213,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.022747657940071955,
+          "average_raw_return": -0.02247116186758803,
           "median_raw_return": -0.006631170930694208,
-          "t_like": 3.786191685363734,
+          "t_like": 3.3331700427834066,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = 3.79 from 95 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = 3.33 from 97 scored calls; this is a rough signal, not proof."
         },
         "1y": {
           "label": "1 year",
           "trading_days": 252,
           "n": 8,
           "scored_calls": 8,
-          "open_calls": 221,
+          "open_calls": 223,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,

@@ -226,8 +226,10 @@ tickers:
     asset_class: equity
     names: [PLTR, Palantir]
 
-  # Listed but not stored in data/daily. These resolve to "unknown ticker"
-  # (no daily series) instead of being guessed onto another asset.
+  # Named assets and indices added to data/daily (stored under these tickers).
+  EURUSD:
+    asset_class: fx
+    names: [EURUSD, "EUR/USD", "EUR-USD", "EURUSD=X"]
   DXY:
     asset_class: fx
     names: [DXY, "dollar index", "美元指数", "美元指數"]

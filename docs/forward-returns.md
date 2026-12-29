@@ -79,8 +79,13 @@ is `src/forward/aliases.py`.
   plain `DXY` quote. Explicit aliases map `DOGE`, `SOL` and `BNB` (plus names
   in English and Chinese) to the stored `-USD` series. All 15 unknown-ticker
   claims from the previous run now get a price. One new unknown ticker
-  (`EURUSD`, HangukQuant Research) stays excluded with the unknown-ticker
-  reason.
+  (`EURUSD`, HangukQuant Research) was also added afterwards through
+  `scripts/build_daily.py --tickers EURUSD` (Yahoo `EURUSD=X`, 5,987 rows from
+  2003-12-01) and aliased as `EURUSD`/`EUR/USD`/`EUR-USD`. `unknown_ticker` is
+  now 0. The HangukQuant EURUSD call is scored; two existing 投机实验室
+  multi-asset claims that also name EURUSD gain one EURUSD call each (calls
+  229 -> 231). HangukQuant Research has 3 calls and stays thin at every
+  horizon.
 
 ## Deduplication for scoring
 
@@ -118,9 +123,9 @@ is `src/forward/aliases.py`.
 ## Returns and benchmark
 
 - `raw_return = exit_close / entry_open - 1`.
-- Benchmark: **SPY** for stocks and ETFs, **BTC-USD** for crypto. A BTC-USD
-  call therefore uses BTC-USD as both asset and benchmark, so its excess return
-  is 0 by definition.
+- Benchmark: **SPY** for stocks, ETFs and FX, **BTC-USD** for crypto. A
+  BTC-USD call therefore uses BTC-USD as both asset and benchmark, so its
+  excess return is 0 by definition.
 - `benchmark_return` uses the benchmark open on the entry date and close on the
   exit date.
 - `excess_return = raw_return - benchmark_return` (the difference).

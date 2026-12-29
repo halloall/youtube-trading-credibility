@@ -1132,6 +1132,87 @@
     ]
   },
   {
+    "call_id": "53a146e5d2933c52:EURUSD",
+    "claim_id": "53a146e5d2933c52",
+    "channel": "HangukQuant Research",
+    "channel_id": "web-hangukquant",
+    "title": "Notes on Quant Infrastructures",
+    "source_type": "blog",
+    "source_id": "d9ee4e70923d4563",
+    "source_url": "https://www.research.hangukquant.com/p/notes-on-quant-infrastructures",
+    "direction": "short",
+    "asset": "EURUSD",
+    "claimed_assets": [
+      "EURUSD"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2024-11-29",
+    "date_source": "claim",
+    "entry_date": "2024-12-02",
+    "entry_price": 1.0545742511749268,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2024-12-06",
+        "exit_price": 1.058559536933899,
+        "benchmark_entry_price": 602.969970703125,
+        "benchmark_exit_price": 607.8099975585938,
+        "raw_return": 0.0037790470936798215,
+        "benchmark_return": 0.00802697827526111,
+        "excess_return": -0.004247931181581288,
+        "directional_return": -0.0037790470936798215,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2024-12-30",
+        "exit_price": 1.0429377555847168,
+        "benchmark_entry_price": 602.969970703125,
+        "benchmark_exit_price": 588.219970703125,
+        "raw_return": -0.011034306571818364,
+        "benchmark_return": -0.024462246408059052,
+        "excess_return": 0.013427939836240688,
+        "directional_return": 0.011034306571818364,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2025-02-27",
+        "exit_price": 1.0488777160644531,
+        "benchmark_entry_price": 602.969970703125,
+        "benchmark_exit_price": 585.0499877929688,
+        "raw_return": -0.005401739236594261,
+        "benchmark_return": -0.029719527971284743,
+        "excess_return": 0.024317788734690482,
+        "directional_return": 0.005401739236594261,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "scored",
+        "exit_date": "2025-11-21",
+        "exit_price": 1.1534557342529297,
+        "benchmark_entry_price": 602.969970703125,
+        "benchmark_exit_price": 659.030029296875,
+        "raw_return": 0.09376436317104897,
+        "benchmark_return": 0.09297321809969783,
+        "excess_return": 0.0007911450713511403,
+        "directional_return": -0.09376436317104897,
+        "right": false
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'EURUSD' -> EURUSD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "53a146e5d2933c52"
+    ]
+  },
+  {
     "call_id": "b2ee7322988adbf2:MSFT",
     "claim_id": "b2ee7322988adbf2",
     "channel": "The Rumers",
@@ -17612,7 +17693,81 @@
       }
     },
     "asset_from": "claim_assets",
-    "asset_detail": "alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
+    "asset_detail": "alias 'EURUSD' -> EURUSD; alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "2189ed9f6760894b"
+    ]
+  },
+  {
+    "call_id": "2189ed9f6760894b:EURUSD",
+    "claim_id": "2189ed9f6760894b",
+    "channel": "投机实验室",
+    "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+    "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+    "source_type": "video",
+    "source_id": "6dzxufwE5Ro",
+    "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+    "direction": "short",
+    "asset": "EURUSD",
+    "claimed_assets": [
+      "EURUSD",
+      "QQQ",
+      "BTC"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-02-07",
+    "date_source": "video",
+    "entry_date": "2026-02-09",
+    "entry_price": 1.1826202869415283,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-02-13",
+        "exit_price": 1.1868449449539185,
+        "benchmark_entry_price": 689.4199829101562,
+        "benchmark_exit_price": 681.75,
+        "raw_return": 0.003572286099806199,
+        "benchmark_return": -0.011125269212215128,
+        "excess_return": 0.014697555312021326,
+        "directional_return": -0.003572286099806199,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-03-09",
+        "exit_price": 1.152325987815857,
+        "benchmark_entry_price": 689.4199829101562,
+        "benchmark_exit_price": 678.27001953125,
+        "raw_return": -0.025616251860534178,
+        "benchmark_return": -0.016172962280322056,
+        "excess_return": -0.009443289580212122,
+        "directional_return": 0.025616251860534178,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-05-06",
+        "exit_price": 1.1715774536132812,
+        "benchmark_entry_price": 689.4199829101562,
+        "benchmark_exit_price": 733.8300170898438,
+        "raw_return": -0.009337598424601579,
+        "benchmark_return": 0.0644165171891673,
+        "excess_return": -0.07375411561376888,
+        "directional_return": 0.009337598424601579,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'EURUSD' -> EURUSD; alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
     "repeat_count": 1,
     "repeat_claim_ids": [
       "2189ed9f6760894b"
@@ -17686,7 +17841,7 @@
       }
     },
     "asset_from": "claim_assets",
-    "asset_detail": "alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
+    "asset_detail": "alias 'EURUSD' -> EURUSD; alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
     "repeat_count": 1,
     "repeat_claim_ids": [
       "2189ed9f6760894b"
@@ -17769,7 +17924,81 @@
       }
     },
     "asset_from": "claim_assets",
-    "asset_detail": "alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
+    "asset_detail": "alias 'EURUSD' -> EURUSD; alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "289c24f582748898"
+    ]
+  },
+  {
+    "call_id": "289c24f582748898:EURUSD",
+    "claim_id": "289c24f582748898",
+    "channel": "投机实验室",
+    "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+    "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+    "source_type": "video",
+    "source_id": "6dzxufwE5Ro",
+    "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+    "direction": "long",
+    "asset": "EURUSD",
+    "claimed_assets": [
+      "EURUSD",
+      "QQQ",
+      "BTC"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-02-07",
+    "date_source": "video",
+    "entry_date": "2026-02-09",
+    "entry_price": 1.1826202869415283,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-02-13",
+        "exit_price": 1.1868449449539185,
+        "benchmark_entry_price": 689.4199829101562,
+        "benchmark_exit_price": 681.75,
+        "raw_return": 0.003572286099806199,
+        "benchmark_return": -0.011125269212215128,
+        "excess_return": 0.014697555312021326,
+        "directional_return": 0.003572286099806199,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-03-09",
+        "exit_price": 1.152325987815857,
+        "benchmark_entry_price": 689.4199829101562,
+        "benchmark_exit_price": 678.27001953125,
+        "raw_return": -0.025616251860534178,
+        "benchmark_return": -0.016172962280322056,
+        "excess_return": -0.009443289580212122,
+        "directional_return": -0.025616251860534178,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-05-06",
+        "exit_price": 1.1715774536132812,
+        "benchmark_entry_price": 689.4199829101562,
+        "benchmark_exit_price": 733.8300170898438,
+        "raw_return": -0.009337598424601579,
+        "benchmark_return": 0.0644165171891673,
+        "excess_return": -0.07375411561376888,
+        "directional_return": -0.009337598424601579,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'EURUSD' -> EURUSD; alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
     "repeat_count": 1,
     "repeat_claim_ids": [
       "289c24f582748898"
@@ -17843,7 +18072,7 @@
       }
     },
     "asset_from": "claim_assets",
-    "asset_detail": "alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
+    "asset_detail": "alias 'EURUSD' -> EURUSD; alias 'QQQ' -> QQQ; alias 'BTC' -> BTC-USD",
     "repeat_count": 1,
     "repeat_claim_ids": [
       "289c24f582748898"

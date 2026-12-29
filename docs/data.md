@@ -2,11 +2,11 @@
 
 ## Datasets (2026-12-29)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 538 files, 142.9 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 539 files, 143.0 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + 6 added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD` (532 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds) | 4,522,612 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.3 MB |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + 7 added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD` (533 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds) | 4,528,599 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.5 MB |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) | 4,604 | 2026-10-02 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 112 KB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) | 9,213 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 224 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
@@ -27,7 +27,7 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 
 ### Added daily series for forward-return tickers (2026-12-29)
 
-`python3 scripts/build_daily.py --tickers TSM,TLT,DXY,DOGE-USD,SOL-USD,BNB-USD` wrote six files through the existing yfinance pipeline (Parquet zstd 17, Date32 schema). Total added: 0.858 MB. All six passed: no OHLC violations, no duplicate dates, `ticker` column matches the folder name.
+`python3 scripts/build_daily.py --tickers TSM,TLT,DXY,DOGE-USD,SOL-USD,BNB-USD` wrote six files through the existing yfinance pipeline (Parquet zstd 17, Date32 schema), total 0.858 MB. Later `python3 scripts/build_daily.py --tickers EURUSD` wrote the seventh through the same pipeline (fetch symbol `EURUSD=X`, 5,987 rows, 0.132 MB). Total added: 0.990 MB. All seven passed after repair: no OHLC violations, no duplicate dates, `ticker` column matches the folder name. EURUSD had 134 rows where Yahoo open/close fell outside high/low; high/low were widened to contain open/close and open/close stayed unchanged (recorded in manifest notes).
 
 | Ticker | Path | Source | Rows | Date range | Size | Note |
 | --- | --- | --- | ---: | --- | ---: | --- |
@@ -37,8 +37,9 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 | DOGE-USD | `data/daily/ticker=DOGE-USD/part.parquet` | Yahoo Finance via yfinance | 3,338 | 2017-11-09 .. 2026-12-29 | 0.102 MB | Crypto, 24/7. |
 | SOL-USD | `data/daily/ticker=SOL-USD/part.parquet` | Yahoo Finance via yfinance | 2,455 | 2020-04-10 .. 2026-12-29 | 0.078 MB | Crypto, 24/7. |
 | BNB-USD | `data/daily/ticker=BNB-USD/part.parquet` | Yahoo Finance via yfinance | 3,338 | 2017-11-09 .. 2026-12-29 | 0.105 MB | Crypto, 24/7. |
+| EURUSD | `data/daily/ticker=EURUSD/part.parquet` | Yahoo Finance via yfinance, fetch symbol `EURUSD=X` | 5,987 | 2003-12-01 .. 2026-12-29 | 0.132 MB | FX; 134 rows repaired where Yahoo open/close fell outside high/low (high/low widened to contain open/close; open/close unchanged). |
 
-Manifest after the run: `daily_us_stocks` 532 symbols, 4,522,612 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. `scripts/build_daily.py` now maps `DXY` to fetch symbol `DX-Y.NYB` and stores it as `ticker=DXY`; no series was skipped. `config/asset_aliases.yaml` adds explicit names for `DOGE-USD`, `SOL-USD` and `BNB-USD` so the 15 unknown-ticker claims can resolve to a stored daily series.
+Manifest after the runs: `daily_us_stocks` 533 symbols, 4,528,599 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. `scripts/build_daily.py` maps `DXY` to fetch symbol `DX-Y.NYB` and `EURUSD` to `EURUSD=X`, and stores them as `ticker=DXY` and `ticker=EURUSD`; no series was skipped. `config/asset_aliases.yaml` adds explicit names for `DOGE-USD`, `SOL-USD`, `BNB-USD` and `EURUSD` so the old unknown-ticker claims resolve to stored daily series; `unknown_ticker` is now 0.
 
 ## Schemas
 
@@ -48,7 +49,7 @@ Manifest after the run: `daily_us_stocks` 532 symbols, 4,522,612 rows, 1962-01-0
 
 ## Gaps and limits
 
-- Daily: 14 rows on 2026-12-28 had Yahoo open/close slightly outside high/low. High/low were widened to contain open/close; open/close unchanged. Recorded in manifest notes.
+- Daily: 14 rows on 2026-12-28 had Yahoo open/close slightly outside high/low. High/low were widened to contain open/close; open/close unchanged. Recorded in manifest notes. The added EURUSD series has 134 rows repaired the same way (manifest notes).
 - 5m SPY: the fork has no SPY file (it uses IVV as S&P proxy), so history starts 2026-10-02.
 - 5m QQQ: gap from 2026-01-24 to 2026-10-01 (fork snapshot ends 2026-01-23, Yahoo covers ~60 days). Early closes (Nov 27, Dec 24) have fewer bars.
 - 5m BTC-USD: 1,715 missing bars versus a 24/7 grid (exchange downtime); no bars are filled. The current open bar is dropped.
@@ -61,6 +62,7 @@ Manifest after the run: `daily_us_stocks` 532 symbols, 4,522,612 rows, 1962-01-0
 | Data | Source | History | Notes |
 | --- | --- | --- | --- |
 | US stock/ETF daily OHLCV (includes SPY, QQQ, GLD, USO, TSM, TLT, DXY) | yfinance | 20+ years (GLD from 2004-11-18, USO from 2006-04-10, TSM from 1997-10-09, TLT from 2002-07-30, DXY from 1971-01-04 via DX-Y.NYB) | reliable but unofficial; DXY uses the ICE dollar index series |
+| FX daily OHLCV (EURUSD) | yfinance (`EURUSD=X`) | from 2003-12-01 | reliable but unofficial; Yahoo FX series |
 | Crypto daily OHLCV (BTC-USD, ETH-USD, DOGE-USD, SOL-USD, BNB-USD) | yfinance | varies (DOGE-USD and BNB-USD from 2017-11-09, SOL-USD from 2020-04-10) | 24/7; reliable but unofficial |
 | SPY/QQQ 5m | yfinance | ~60 days | short; weekly refresh needed to build history |
 | SPY/QQQ 1m | yfinance | ~8 days | same as halloall/download snapshots |

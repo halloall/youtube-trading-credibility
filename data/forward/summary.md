@@ -1,11 +1,11 @@
 # Forward-return scoring
 
-Generated: 2026-12-29T10:02:39+00:00
+Generated: 2026-12-29T10:08:43+00:00
 Price data through: 2026-12-29
 
 **Fees:** No fees or slippage are applied to forward returns.
 
-Benchmarks: **SPY** for stocks and ETFs, **BTC-USD** for crypto.
+Benchmarks: **SPY** for stocks, ETFs and FX, **BTC-USD** for crypto.
 
 Entry is the next daily open after the call date. The horizon exits at the close of the 5th, 21st, 63rd or 252nd trading bar after the call date. A horizon past the newest stored data is `open` and is not scored.
 
@@ -23,40 +23,40 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 
 - `claims_total`: 8140
 - `directional_claims`: 2997
-- `directional_with_stored_asset`: 1180
-- `directional_without_stored_asset`: 1817
+- `directional_with_stored_asset`: 1181
+- `directional_without_stored_asset`: 1816
 - `directional_missing_source_date`: 0
-- `eligible_claims`: 1180
-- `eligible_calls`: 1254
-- `calls_before_dedup`: 1376
+- `eligible_claims`: 1181
+- `eligible_calls`: 1257
+- `calls_before_dedup`: 1379
 - `multi_asset_claims`: 179
-- `scored_calls_by_horizon`: 1w=1213, 1m=1122, 1q=848, 1y=161
-- `date_source_split`: claim=589, video=665, post=0, none=0 (none = excluded claims with a stored asset but no date source)
-- `excluded_by_reason` (directional claims): no_asset=1816, no_date=0, unknown_ticker=1, no_price_on_date=0
+- `scored_calls_by_horizon`: 1w=1216, 1m=1125, 1q=851, 1y=162
+- `date_source_split`: claim=590, video=667, post=0, none=0 (none = excluded claims with a stored asset but no date source)
+- `excluded_by_reason` (directional claims): no_asset=1816, no_date=0, unknown_ticker=0, no_price_on_date=0
 - `ambiguous_claims`: 182 (asset left empty with reason)
 
 ## Per horizon: scored calls and calls still out
 
 | Horizon | Scored | Out total | No asset | No date | Unknown ticker | No price on that date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 week (5 trading days) | 1213 | 1858 | 1816 | 0 | 1 | 41 |
-| 1 month (21 trading days) | 1122 | 1949 | 1816 | 0 | 1 | 132 |
-| 1 quarter (63 trading days) | 848 | 2223 | 1816 | 0 | 1 | 406 |
-| 1 year (252 trading days) | 161 | 2910 | 1816 | 0 | 1 | 1093 |
+| 1 week (5 trading days) | 1216 | 1857 | 1816 | 0 | 0 | 41 |
+| 1 month (21 trading days) | 1125 | 1948 | 1816 | 0 | 0 | 132 |
+| 1 quarter (63 trading days) | 851 | 2222 | 1816 | 0 | 0 | 406 |
+| 1 year (252 trading days) | 162 | 2911 | 1816 | 0 | 0 | 1095 |
 
 ## Deduplication
 
 - Rule: One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.
-- Calls before dedup: 1376; removed: 122; remaining: 1254
+- Calls before dedup: 1379; removed: 122; remaining: 1257
 - By channel (removed / remaining):
   - Algomatic Trading Database: 3 removed, 31 remaining
-  - HangukQuant Research: 0 removed, 2 remaining
+  - HangukQuant Research: 0 removed, 3 remaining
   - PyQuant News: 1 removed, 85 remaining
   - Quantified Strategies: 37 removed, 274 remaining
   - The Algorithmic Advantage: 2 removed, 37 remaining
   - The Inner Circle Trader: 6 removed, 291 remaining
   - The Rumers: 10 removed, 99 remaining
-  - 投机实验室: 19 removed, 229 remaining
+  - 投机实验室: 19 removed, 231 remaining
   - 罗尼交易指南: 44 removed, 206 remaining
 
 ## Per channel
@@ -70,14 +70,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 24 | 70.8% | -1.98% | -0.07% | 7 open | **TOO SMALL** — Too small to mean anything: only 24 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 13 | 84.6% | +10.70% | +12.72% | 18 open | **TOO SMALL** — Too small to mean anything: only 13 scored calls at this horizon (minimum 30). |
 
-### HangukQuant Research (2 calls)
+### HangukQuant Research (3 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 2 | 0.0% | -4.79% | -4.79% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 2 | 50.0% | -11.79% | -11.79% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 2 | 0.0% | -10.48% | -10.48% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 1 | 0.0% | -33.62% | -33.62% | 1 open | **TOO SMALL** — Too small to mean anything: only 1 scored call at this horizon (minimum 30). |
+| 1 week (5 trading days) | 3 | 0.0% | -3.34% | -0.42% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 3 | 66.7% | -7.41% | -6.55% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 3 | 33.3% | -6.18% | +1.44% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 2 | 0.0% | -16.77% | -16.77% | 1 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
 
 ### PyQuant News (85 calls)
 
@@ -124,14 +124,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 94 | 55.3% | +3.95% | +1.50% | 5 open | Approximate t-like statistic = 2.51 from 94 scored calls; this is a rough signal, not proof. |
 | 1 year (252 trading days) | 49 | 53.1% | +43.83% | +6.11% | 50 open | Approximate t-like statistic = 3.21 from 49 scored calls; this is a rough signal, not proof. |
 
-### 投机实验室 (229 calls)
+### 投机实验室 (231 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 227 | 51.1% | -0.33% | +0.00% | 2 open | Approximate t-like statistic = -2.94 from 227 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 189 | 45.5% | -0.96% | +0.00% | 40 open | Approximate t-like statistic = -2.88 from 189 scored calls; this is a rough signal, not proof. |
-| 1 quarter (63 trading days) | 95 | 44.2% | +1.82% | +0.00% | 134 open | Approximate t-like statistic = 3.79 from 95 scored calls; this is a rough signal, not proof. |
-| 1 year (252 trading days) | 8 | 12.5% | +0.00% | +0.00% | 221 open | **TOO SMALL** — Too small to mean anything: only 8 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 229 | 51.1% | -0.31% | +0.00% | 2 open | Approximate t-like statistic = -2.81 from 229 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 191 | 45.5% | -0.96% | +0.00% | 40 open | Approximate t-like statistic = -2.91 from 191 scored calls; this is a rough signal, not proof. |
+| 1 quarter (63 trading days) | 97 | 44.3% | +1.63% | +0.00% | 134 open | Approximate t-like statistic = 3.33 from 97 scored calls; this is a rough signal, not proof. |
+| 1 year (252 trading days) | 8 | 12.5% | +0.00% | +0.00% | 223 open | **TOO SMALL** — Too small to mean anything: only 8 scored calls at this horizon (minimum 30). |
 
 ### 罗尼交易指南 (206 calls)
 
