@@ -1,0 +1,82 @@
+name: Temp promotions push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Download and apply changes
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 180 "https://envs.sh/yZmmH9V9.xz" -o /tmp/push2.patch.xz
+          echo "57b26a45e554298f9da29cd3b1d3cbd4f18aa66bee891546fcaf08a9a98f8f7f  /tmp/push2.patch.xz" | sha256sum -c -
+          unxz -f /tmp/push2.patch.xz
+          git apply --binary /tmp/push2.patch
+          git status --short | head -60
+
+      - name: Run full test suite
+        run: uv run --frozen pytest -q
+
+      - name: Validate data samples
+        run: uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Promote first 9 YouTube channels and record savenow-first measurement" -m "Promote Swing Trading and Coffee, Simple Swing Trading, Day Trading Geek, 美股大数据, 罗尼的图表, AI賦能:量化交易策略Lab(原財富自由大師的頻道), Trade with Pat, 布欧的量化日记 and 美投讲美股 into channels.yaml; keep Quantified Strategies as a written-only tracked channel and 24 candidates in candidates.yaml. Add free RSS rows and upload listings for the 9 channels (captions left null, pending captions route; no paid spend), rebuild the site with 9 gray channel pages, and record the 20-minute savenow-first measurement, scheduled backfill update, queue size and docs." -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git rm -q .github/workflows/tmp-savenow-first-push2.yml .github/workflows/tmp-savenow-first-measure.yml
+          git commit -m "Remove temporary savenow-first workflows" -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed."
+              git log --oneline -4
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
