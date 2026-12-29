@@ -40,10 +40,47 @@
       "两次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "就是进场的位置 跌破隧道先别急着出 要先看那根的成交量 量特别大 到了前面平均的三倍 说明有大资金在砸盘"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 0.95,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

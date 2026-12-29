@@ -35,10 +35,47 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "不用去追当天最远的位置 如果是往下突破就反过来做空 不过纳指天生是偏涨 做空很难"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "points",
+      "text": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 0.9,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

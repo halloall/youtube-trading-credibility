@@ -1,0 +1,74 @@
+{
+  "claim_id": "689e3ddb29ac3cd3",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "T7QN-yqryr4",
+  "source_url": "https://www.youtube.com/watch?v=T7QN-yqryr4",
+  "published_at": null,
+  "title": "My Simple A+ Trading Strategy",
+  "language": "en",
+  "quoted_text": "If the price of the asset we are trading is at, above, or near the box high or the swing high, we are only looking to do one thing from this location on the chart, and that is to sell. If the price of the asset we are trading is at, near, or below the box low or the swing low, in between these zones, you and I are only looking to do one thing from there, which is buy.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price of the asset we are trading is at, near, or below the box low or the swing low, in between these zones, you and I are only looking to do one thing from there, which is buy.",
+  "exit_rule": "If the price of the asset we are trading is at, above, or near the box high or the swing high, we are only looking to do one thing from this location on the chart, and that is to sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4111,
+    6481
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If the price of the asset we are trading is at, above, or near the box high or the swing high, we are only looking to do one thing from this location on the chart, and that is to sell."
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If the price of the asset we are trading is at, near, or below the box low or the swing low, in between these zones, you and I are only looking to do one thing from there, which is buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -34,10 +34,47 @@
       "五倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "5m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "剩下的时间就只往回做 价格在公允价上面 就等做空的信号 在公允价下面 就等做多的信号 信号只有两种"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 38.0,
+      "unit": "points",
+      "text": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 1.0,
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

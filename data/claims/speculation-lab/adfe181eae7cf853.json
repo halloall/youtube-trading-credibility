@@ -32,10 +32,55 @@
       "百分之二"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "跟推动反着出 这就是做多的信号 后来价格回到方框里 没有碰到方框下面的止损 8 月 6 日下午再收出上沿"
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "就一路走了 他说最晚到这里 多单怎么也都进场了 第四步 止损放在方框下面 七十四块二以下 目标是这段下跌开始的"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "跟推动反着出 这就是做多的信号 后来价格回到方框里 没有碰到方框下面的止损 8 月 6 日下午再收出上沿"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "就一路走了 他说最晚到这里 多单怎么也都进场了 第四步 止损放在方框下面 七十四块二以下 目标是这段下跌开始的"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

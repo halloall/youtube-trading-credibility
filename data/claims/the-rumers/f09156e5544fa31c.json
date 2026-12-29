@@ -32,10 +32,29 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "text": "Now, the management of this trade becomes that 9 EMA because the stoploss in this case would have to be at the low of day based off of technicals rather than risking that much."
+    },
+    "target_rule": null
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

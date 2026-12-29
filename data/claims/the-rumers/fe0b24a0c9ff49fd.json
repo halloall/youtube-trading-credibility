@@ -1,0 +1,66 @@
+{
+  "claim_id": "fe0b24a0c9ff49fd",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "n4Sth3nkiy0",
+  "source_url": "https://www.youtube.com/watch?v=n4Sth3nkiy0",
+  "published_at": null,
+  "title": "The Only OPENING CANDLE Strategy You Will Ever Need",
+  "language": "en",
+  "quoted_text": "So think who who bought this at this level at this size at 2 a.m. It isn't a physicalbodied individual like a re retail traders aren't up at 2 o'clock 3:00 in the morning. Some some might be buying big heavy positions. It was most likely an algorithmic order that was already staged at that level because that's a huge piece of volume. And mind you, this is no news.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Some some might be buying big heavy positions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3114,
+    5480
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It was most likely an algorithmic order that was already staged at that level because that's a huge piece of volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

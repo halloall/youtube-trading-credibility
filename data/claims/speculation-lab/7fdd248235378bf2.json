@@ -30,10 +30,39 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "糖业 108 价格就是那家店在背后拉的 一下子拉高5块 做空的人爆了一大片 拉完之后 价格马上就又掉了回来"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "里头电报机响了 店员扭过头去听 我不敢再等了 把7张单子拍上去 喊了声平仓 钱还没领到手 后头就有人喊"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

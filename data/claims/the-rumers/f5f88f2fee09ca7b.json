@@ -1,0 +1,84 @@
+{
+  "claim_id": "f5f88f2fee09ca7b",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMURCHLnZVE",
+  "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+  "published_at": null,
+  "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+  "language": "en",
+  "quoted_text": "So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy. So, now I have one first green candlestick.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy.",
+  "exit_rule": null,
+  "stop_rule": "So in this case the stop loss can be placed slightly below the low below the low of that first green candlestick. And because we're already heading towards the mid zone of our RSI, I'm going to just go ahead and move my stop loss below the low of this hourly candlestick.",
+  "target_rule": "And in terms of takerit you can target the previous resistance area and previous high which is right here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14018,
+    16338
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So in this case the stop loss can be placed slightly below the low below the low of that first green candlestick."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And in terms of takerit you can target the previous resistance area and previous high which is right here."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

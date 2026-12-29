@@ -1,0 +1,65 @@
+{
+  "claim_id": "021ae93c57ca98c5",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "NeHq9a51py8",
+  "source_url": "https://www.youtube.com/watch?v=NeHq9a51py8",
+  "published_at": null,
+  "title": "小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！",
+  "language": "zh-Hans",
+  "quoted_text": "大部分股票都跌破了均线 图形走坏了 就不能买回调 只做日内 等价格重新站回均线再说 做得不顺 仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破 埃克森美孚涨得比整个板块还快 一个月 它就从一百二十六涨到了一百五十七 2 月中它回调了三天 跌回九日均线附近 但还是在二十日均线上面 这就是他要的浅回调 2 月 17 日盘中价格开始反弹 他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破",
+  "filters": [
+    "moving_average",
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "翻了一倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

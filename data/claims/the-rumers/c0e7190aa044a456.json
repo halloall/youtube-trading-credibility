@@ -1,0 +1,66 @@
+{
+  "claim_id": "c0e7190aa044a456",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "4zazKDSXlh8",
+  "source_url": "https://www.youtube.com/watch?v=4zazKDSXlh8",
+  "published_at": "2026-10-24T14:30:02Z",
+  "title": "The 15-Minute Candle Strategy I Will Use For Life",
+  "language": "en",
+  "quoted_text": "structure doesn't look like that. Chances are bulls will emerge and buy the dips on that instrument. So, what we should do in most cases, if the asset we're trading is above the 50-day moving average, in a simple formula, most of the trades that we're looking at pertaining to that instrument should be long or on the buy side.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Chances are bulls will emerge and buy the dips on that instrument. So, what we should do in most cases, if the asset we're trading is above the 50-day moving average, in a simple formula, most of the trades that we're looking at pertaining to that instrument should be long or on the buy side.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3573,
+    5900
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, what we should do in most cases, if the asset we're trading is above the 50-day moving average, in a simple formula, most of the trades that we're looking at pertaining to that instrument should be long or on the buy side."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

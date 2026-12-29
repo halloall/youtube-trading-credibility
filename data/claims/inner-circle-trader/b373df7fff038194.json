@@ -1,0 +1,68 @@
+{
+  "claim_id": "b373df7fff038194",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "HFWqQelvrJw",
+  "source_url": "https://www.youtube.com/watch?v=HFWqQelvrJw",
+  "published_at": null,
+  "title": "ICT Price Action Chronicles - MOC Crushing The Buying & Selling Pressure Myth",
+  "language": "en",
+  "quoted_text": "So, what happens if I would have got stopped out? Say it went higher here. Well, once it broke below this again, then I would use this fair value gap to go short again. That that's what I would do. You you're not going to avoid imperfection.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Well, once it broke below this again, then I would use this fair value gap to go short again.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19851,
+    22092
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Well, once it broke below this again, then I would use this fair value gap to go short again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

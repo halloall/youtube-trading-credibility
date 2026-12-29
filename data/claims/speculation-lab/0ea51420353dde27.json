@@ -37,10 +37,38 @@
       "一倍"
     ]
   },
-  "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 1.0,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "柱子开始缩短的第一根先别动 等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "也就是确认那根的最低点 再往下减一个 ATR 止盈到止损幅度的一点一倍就全平 我们拿比特币从二零二二年七月测到现在"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.85,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "pending"
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
 }

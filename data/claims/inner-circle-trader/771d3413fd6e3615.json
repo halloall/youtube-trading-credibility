@@ -30,10 +30,29 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I was showing off the last couple days, and I wanted to show how that stop loss sitting just above that high wasn't getting hit."
+    },
+    "target_rule": null
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

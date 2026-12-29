@@ -1,0 +1,74 @@
+{
+  "claim_id": "578ab690d36d6106",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "d8du4fMvOQU",
+  "source_url": "https://www.youtube.com/watch?v=d8du4fMvOQU",
+  "published_at": null,
+  "title": "Turning Loss Into Gain - Market Alchemy",
+  "language": "en",
+  "quoted_text": "We want to see the body close above that uh 264 level. And then we can submit the idea that we're still onside. And then they'll run for that minor buy side. Okay? So, now there's one candlestick.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And then they'll run for that minor buy side.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, now best case scenario, I get my target, a partial, and let's just watch this thing cook.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25354,
+    27550
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "We want to see the body close above that uh 264 level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, now best case scenario, I get my target, a partial, and let's just watch this thing cook."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

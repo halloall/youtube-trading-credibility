@@ -1,0 +1,79 @@
+{
+  "claim_id": "4bd57a5b15ade411",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMURCHLnZVE",
+  "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+  "published_at": null,
+  "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+  "language": "en",
+  "quoted_text": "We see that sellers stepped in and immediately reversed the price to the downside. So before we add one more rule, I want to summarize what we've got so far. We're looking at the RSI and if the RSI is oversold and below 30, we want to look to the left and see if there is a previous support area, a previous low or a breakout area. In this case, we're going to be looking for a buy.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "In this case, we're going to be looking for a buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7838,
+    10220
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "RSI",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "We're looking at the RSI and if the RSI is oversold and below 30, we want to look to the left and see if there is a previous support area, a previous low or a breakout area."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We're looking at the RSI and if the RSI is oversold and below 30, we want to look to the left and see if there is a previous support area, a previous low or a breakout area."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

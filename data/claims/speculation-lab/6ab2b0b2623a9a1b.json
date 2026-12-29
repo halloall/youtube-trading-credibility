@@ -35,10 +35,38 @@
       "六倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 9.0,
+      "unit": "points",
+      "text": "接着挪到保本 九点三十一分第二处也成交 两手赚了两千七百多美元 前后也就十六分钟 有一笔 A+"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "她说这根阴线要是守不住 价格多半也会去扫最低点 放近一点就少亏一点 止盈分两处"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.65,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

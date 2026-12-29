@@ -38,10 +38,47 @@
       "一倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "得有耐心 再回到二月底那段 二十七号先出的是双背离 八万六千二进场 止损八万两千七 可价格接着往下砸"
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "也就是确认那根的最低点 再往下减一个 ATR 止盈到止损幅度的一点一倍就全平 我们拿比特币从二零二二年七月测到现在"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "也就是确认那根的最低点 再往下减一个 ATR 止盈到止损幅度的一点一倍就全平 我们拿比特币从二零二二年七月测到现在"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 1.0,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

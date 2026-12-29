@@ -34,10 +34,38 @@
       "五倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.7,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

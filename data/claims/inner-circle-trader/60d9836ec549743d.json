@@ -32,10 +32,38 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Where no matter what, I I have a chance to have two runners still with a stop loss that would get me out at the low of the daily volume imbalance."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, that's not a bad target for being forced out of the final two contracts of a 20 lot."
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
-  "confidence": 0.5,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.6,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

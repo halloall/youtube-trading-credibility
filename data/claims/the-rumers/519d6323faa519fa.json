@@ -1,0 +1,76 @@
+{
+  "claim_id": "519d6323faa519fa",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMURCHLnZVE",
+  "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+  "published_at": null,
+  "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+  "language": "en",
+  "quoted_text": "As we can see, we have one red candlestick. Now, in order for me to enter, I want to make sure that the next candlestick goes below the low of this red candlestick. If this happens, I'm going to hit the short sell button. Now we got our confirmation and the market dumped straight to the downside. Now in this example, the stop loss can be placed slightly above that red candlestick right here.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now, in order for me to enter, I want to make sure that the next candlestick goes below the low of this red candlestick.",
+  "exit_rule": "If this happens, I'm going to hit the short sell button.",
+  "stop_rule": "Sometimes the price is going to stop below the resistance and not really touch that resistance.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11017,
+    13411
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Now, in order for me to enter, I want to make sure that the next candlestick goes below the low of this red candlestick."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Sometimes the price is going to stop below the resistance and not really touch that resistance."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

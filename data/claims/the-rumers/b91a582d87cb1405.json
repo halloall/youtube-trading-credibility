@@ -1,0 +1,67 @@
+{
+  "claim_id": "b91a582d87cb1405",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "4zazKDSXlh8",
+  "source_url": "https://www.youtube.com/watch?v=4zazKDSXlh8",
+  "published_at": "2026-10-24T14:30:02Z",
+  "title": "The 15-Minute Candle Strategy I Will Use For Life",
+  "language": "en",
+  "quoted_text": "Now, if it's underneath the 50-day moving average, you may not want to do that, okay? Because it can continue to sell off because it's under distribution. But, a strong in-demand asset should have its dips bought. And that's the most important part the whole entire video. It all revolves around that ATR.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "But, a strong in-demand asset should have its dips bought.",
+  "exit_rule": "Because it can continue to sell off because it's under distribution.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23508,
+    25418
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It all revolves around that ATR."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

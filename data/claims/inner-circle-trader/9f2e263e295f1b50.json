@@ -30,10 +30,30 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then right in here where where I was giving you the review and teaching you that 8 minute long lecture about why we don't look for these relative equal highs in between 7:00 and 9:00 because it's going to the weekly draw, the target I gave you."
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
   "confidence": 0.4,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)",
   "language": "en",
-  "quoted_text": "When the price crossed that 15-minute candle, which was 49 521, that is the entry. The moment it pushes above the candle, that's the entry. So in this case, we would buy it. Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer. Now, I've mentioned this so many times in my last videos.",
+  "quoted_text": "When the price crossed that 15-minute candle, which was 49 521, that is the entry. The moment it pushes above the candle, that's the entry. So in this case, we would buy it.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -30,10 +30,43 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11663,
+    13836
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The moment it pushes above the candle, that's the entry."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer."
+    },
+    "target_rule": null
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

@@ -1,0 +1,93 @@
+{
+  "claim_id": "f62c8bb64976f21d",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "时间越长越好 时间越长 涨幅越大 速度越快 之后回调的幅度也就越深 最好是抛物线式的拉伸 而且一段比一段强 不能是缓慢的上涨 就像微客户的买盘高潮出现 Alex捕捉的就是买盘高潮后的 那段自然回落 这个阶段即使只是短暂的回调 幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开",
+  "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+  "stop_rule": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+  "target_rule": null,
+  "risk_rule": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10721,
+    12990
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "0f6d0f43e244269f",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "LuCo80sOn3k",
+  "source_url": "https://www.youtube.com/watch?v=LuCo80sOn3k",
+  "published_at": null,
+  "title": "90% of Traders Lose Money at the Market Open. I Make It There.",
+  "language": "en",
+  "quoted_text": "We've boxed the 15-minute range on the 15-minute chart, and we confirmed on the daily chart using the ATR that this is a manipulation candle. Now, what do we do next? We have to look for a specific signal to enter the reversal of this candle. And pay attention close to this because if you get this wrong, the rest will not matter. Now, for the entry, we want to drop down to a smaller time frame.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "We have to look for a specific signal to enter the reversal of this candle. Now, for the entry, we want to drop down to a smaller time frame.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6333,
+    8730
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We've boxed the 15-minute range on the 15-minute chart, and we confirmed on the daily chart using the ATR that this is a manipulation candle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

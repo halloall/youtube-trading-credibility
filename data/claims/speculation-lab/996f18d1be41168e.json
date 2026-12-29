@@ -1,0 +1,91 @@
+{
+  "claim_id": "996f18d1be41168e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "8xEw0IlH5O8",
+  "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
+  "published_at": null,
+  "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+  "language": "zh-Hans",
+  "quoted_text": "开盘前用软件的盘前涨幅榜找跳空的股票 查清楚是什么消息 开盘后等第一根一分钟 K 线走完 盯着成交量 价格越过开盘区间高点就买 越过五分钟的高点 他通常会再加一笔 没赶上的 买五分钟或者六十分钟的高点也行 不用抢第一个 止损还是当天最低点 宽度最好在一倍 ADR 以内 最多放到一倍半 卖法也一样 头三到五天趁涨先卖一部分 剩下的用十日线或者二十日线跟 第三种策略是抛物线做空 一只股票短时间里涨得太多太快 回落也会又快又狠 他做的就是见顶以后的这一段 条件有两个 一是涨幅 大盘股几天到几周涨了百分之五十到一百以上",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1m",
+  "direction": "short",
+  "regime": "区间",
+  "entry_rule": "头三到五天趁涨先卖一部分 剩下的用十日线或者二十日线跟 第三种策略是抛物线做空 一只股票短时间里涨得太多太快",
+  "exit_rule": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓 三天后股价跌到了十日线 也就是二十八美元附近 这时候他已经平掉了一多半 12 月 15 日",
+  "stop_rule": "不用抢第一个 止损还是当天最低点 宽度最好在一倍 ADR 以内 最多放到一倍半 卖法也一样",
+  "target_rule": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "不用抢第一个 止损还是当天最低点 宽度最好在一倍 ADR 以内 最多放到一倍半 卖法也一样 回落也会又快又狠 他做的就是见顶以后的这一段 条件有两个 一是涨幅 大盘股几天到几周涨了百分之五十到一百以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.0,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之五十",
+      "一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2481,
+    3739
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "价格越过开盘区间高点就买 越过五分钟的高点 他通常会再加一笔 没赶上的 买五分钟或者六十分钟的高点也行"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "不用抢第一个 止损还是当天最低点 宽度最好在一倍 ADR 以内 最多放到一倍半 卖法也一样"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

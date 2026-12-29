@@ -36,10 +36,21 @@
       "80%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, exit/stop/target rule.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

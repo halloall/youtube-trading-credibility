@@ -1,0 +1,67 @@
+{
+  "claim_id": "46b64120bd9a2394",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMfFmEYOJVM",
+  "source_url": "https://www.youtube.com/watch?v=hMfFmEYOJVM",
+  "published_at": null,
+  "title": "How To Day Trade Using Only $20 Of Risk (Full Tutorial)",
+  "language": "en",
+  "quoted_text": "That becomes the entry. As soon as you get the one candle over another with the test, that becomes your entry. Now, this is a playback, so the entry is going to be a little bit late, but let's just go ahead and buy one here. the stop loss goes underneath the big buyer. Now, when it comes to the mark part, the target, this is why this works so well because it should be the calculation of range.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "That becomes the entry. As soon as you get the one candle over another with the test, that becomes your entry.",
+  "exit_rule": "Now, when it comes to the mark part, the target, this is why this works so well because it should be the calculation of range.",
+  "stop_rule": "the stop loss goes underneath the big buyer.",
+  "target_rule": "Now, when it comes to the mark part, the target, this is why this works so well because it should be the calculation of range.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16237,
+    18633
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "As soon as you get the one candle over another with the test, that becomes your entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

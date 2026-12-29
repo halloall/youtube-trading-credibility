@@ -32,10 +32,30 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "买了一般拿几天到几周就会卖出 她每天早上起来 先看一眼日经期货 日元汇率 美股和半导体指数"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
   "confidence": 0.45,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

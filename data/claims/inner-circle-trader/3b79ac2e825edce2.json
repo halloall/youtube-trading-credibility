@@ -32,10 +32,30 @@
       "20%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "But market then after clear set buy side here trades back down below Friday's midnight opening price and then we settle in in TGIF between the 30 and 20% of the weekly range and close right there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, exit/stop/target rule.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

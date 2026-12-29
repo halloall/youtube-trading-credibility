@@ -1,0 +1,116 @@
+{
+  "claim_id": "dd505702d91a067c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "yk5BM95J5YY",
+  "source_url": "https://www.youtube.com/watch?v=yk5BM95J5YY",
+  "published_at": null,
+  "title": "传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！",
+  "language": "zh-Hans",
+  "quoted_text": "慢慢走下来的不算 这时候就在这条线下面做空 这三种单子都是先有线 再看价格到了线上怎么走 线只告诉你该盯哪儿 价格到了线上的动作 才决定能不能下单 线不一定守得住 价格照样能直接穿过去 所以第二步是等确认 下单之前先想好 价格到了线上 得先做出什么动作你才进 守住 收复 或者突破以后回来踩一下站稳 都得是价格已经走出来的才行 光是觉得它快守住了不算 比如一条周线上的支撑之前守住过三次 这次收盘跌破了 这时候先别动 等价格从下面涨回来 涨回线上面还不够 要等日线收盘也收在线上面 这才算确认 才可以买",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "慢慢走下来的不算 这时候就在这条线下面做空 这三种单子都是先有线 再看价格到了线上怎么走 线只告诉你该盯哪儿",
+  "exit_rule": "收盘跌回一百下面就走 不能是感觉不对再说 也不能是跌多了再走 很多人单子一亏 就开始跟自己商量 所以止损在进场前就定死 到了就走 不在单子里讨价还价 判断跌没跌破 他也是看收盘价 不看盘中",
+  "stop_rule": "第三步是定止损 进场之前就得想好 价格到哪就说明你看错了 这个价要具体到数字 比如在一百美元的支撑上买 所以止损在进场前就定死 到了就走 不在单子里讨价还价 判断跌没跌破 他也是看收盘价 不看盘中",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "都得是价格已经走出来的才行 光是觉得它快守住了不算 比如一条周线上的支撑之前守住过三次 这次收盘跌破了",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    947,
+    2198
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "慢慢走下来的不算 这时候就在这条线下面做空 这三种单子都是先有线 再看价格到了线上怎么走 线只告诉你该盯哪儿"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "下单之前先想好 价格到了线上 得先做出什么动作你才进 守住 收复 或者突破以后回来踩一下站稳"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "都得是价格已经走出来的才行 光是觉得它快守住了不算 比如一条周线上的支撑之前守住过三次 这次收盘跌破了"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "这时候先别动 等价格从下面涨回来 涨回线上面还不够 要等日线收盘也收在线上面 这才算确认 才可以买"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 100.0,
+      "unit": "price",
+      "text": "第三步是定止损 进场之前就得想好 价格到哪就说明你看错了 这个价要具体到数字 比如在一百美元的支撑上买"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "收盘跌回一百下面就走 不能是感觉不对再说 也不能是跌多了再走 很多人单子一亏 就开始跟自己商量"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

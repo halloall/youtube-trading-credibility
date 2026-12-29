@@ -1,0 +1,72 @@
+{
+  "claim_id": "57bcc0b6335a4ec7",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "EC0UuarROyo",
+  "source_url": "https://www.youtube.com/watch?v=EC0UuarROyo",
+  "published_at": null,
+  "title": "ICT Obsidian Teaching",
+  "language": "en",
+  "quoted_text": "So just remember 57.75. This candlestick's close, 54 even. So it's three and a half handles lower than this candlesticks high which is the low of this sell sign and balance buy sign in efficiency. If it were indeed bullish why was it able to close below the inefficiency?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So it's three and a half handles lower than this candlesticks high which is the low of this sell sign and balance buy sign in efficiency.",
+  "exit_rule": "So it's three and a half handles lower than this candlesticks high which is the low of this sell sign and balance buy sign in efficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4407,
+    6678
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So it's three and a half handles lower than this candlesticks high which is the low of this sell sign and balance buy sign in efficiency."
+      },
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If it were indeed bullish why was it able to close below the inefficiency?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

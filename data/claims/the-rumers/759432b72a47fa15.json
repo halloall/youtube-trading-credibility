@@ -1,0 +1,64 @@
+{
+  "claim_id": "759432b72a47fa15",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "EoQDQVblmMY",
+  "source_url": "https://www.youtube.com/watch?v=EoQDQVblmMY",
+  "published_at": null,
+  "title": "The One \" Box Theory\" Strategy That Works Everyday ( Stupid Simple And Proven)",
+  "language": "en",
+  "quoted_text": "If the prices are there, we want to be sell side focused. That could be engineering a short trade or just selling a position we have. But we definitely do not want to buy. The inverse relationship is down towards the bottom. If the prices are close to, at or below that box, do not sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "But we definitely do not want to buy.",
+  "exit_rule": "If the prices are there, we want to be sell side focused. That could be engineering a short trade or just selling a position we have.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2397,
+    4684
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If the prices are close to, at or below that box, do not sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,75 @@
+{
+  "claim_id": "1625cd95039307fb",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMURCHLnZVE",
+  "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+  "published_at": null,
+  "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+  "language": "en",
+  "quoted_text": "In this case, we're going to be looking for a buy. If the RSI is overbought around 70, we want to look to the left and we want to make sure that we are at the previous high or previous breakdown area. In other words, around resistance.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "In this case, we're going to be looking for a buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8170,
+    10405
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "RSI",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "If the RSI is overbought around 70, we want to look to the left and we want to make sure that we are at the previous high or previous breakdown area."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the RSI is overbought around 70, we want to look to the left and we want to make sure that we are at the previous high or previous breakdown area."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

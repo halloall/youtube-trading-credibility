@@ -1,0 +1,90 @@
+{
+  "claim_id": "6083acc44ddb8968",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "cUUIyhTKUsg",
+  "source_url": "https://www.youtube.com/watch?v=cUUIyhTKUsg",
+  "published_at": null,
+  "title": "22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk",
+  "language": "zh-Hans",
+  "quoted_text": "只要做对一次 就能把前期的损失赚回来 甚至抓住几倍甚至十几倍的幅度 这种翻盘的感觉很好 他已经试过很多次 他很喜欢自己的策略 如果各位对这种紧凑止损的打法也有兴趣 接下来我会把他的策略细节全部告诉给各位 我们先看多头的规则 第一步是选股和寻找关键支撑 Martin大部分的交易都是找机会顺势做多 他喜欢在最热流动性最好的板块筛选交易品种 比如去年最火的是量子计算 人工智能这些 他会重点关注里面那些放量大涨后开始横盘整理的品种 然后把它们添加到观察清单 等他们回调到关键位置 这里的关键位置需要用到EMA均线 我们打开TradingView的指标搜索栏",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "横盘",
+  "entry_rule": "我们先看多头的规则 第一步是选股和寻找关键支撑 Martin大部分的交易都是找机会顺势做多",
+  "exit_rule": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损 跌破就离场 Martin八成以上的交易都是做多交易 但这个交易逻辑也适用于做空 看一个空单的例子",
+  "stop_rule": "止损可以设置在入场K线的最低点或是当日价格的最低点 波动大的时候也可以设置在开盘价附近 止损幅度一般控制在1.5%到3%之间 当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "只要做对一次 就能把前期的损失赚回来 甚至抓住几倍甚至十几倍的幅度 这种翻盘的感觉很好 他已经试过很多次",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1467
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "然后把它们添加到观察清单 等他们回调到关键位置 这里的关键位置需要用到EMA均线 我们打开TradingView的指标搜索栏"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.5,
+      "unit": "percent",
+      "text": "止损可以设置在入场K线的最低点或是当日价格的最低点 波动大的时候也可以设置在开盘价附近 止损幅度一般控制在1.5%到3%之间"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

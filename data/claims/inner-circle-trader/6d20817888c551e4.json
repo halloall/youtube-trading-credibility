@@ -1,0 +1,74 @@
+{
+  "claim_id": "6d20817888c551e4",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "djabvhihIM8",
+  "source_url": "https://www.youtube.com/watch?v=djabvhihIM8",
+  "published_at": null,
+  "title": "How New Students Should Start Part 2",
+  "language": "en",
+  "quoted_text": "We want to leave this portion open. Now, because it's consolidation, that's the profile that we're in for the morning session. I'm more inclined in trying to go long because of the gaps in the the influence of the of the gap cuz we have a huge regular trading hours opening range gap. If we look at it through this regular trading hours it be visible easier when we see it like this.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "I'm more inclined in trying to go long because of the gaps in the the influence of the of the gap cuz we have a huge regular trading hours opening range gap.",
+  "exit_rule": null,
+  "stop_rule": "Stop is here underneath this low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15026,
+    17409
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I'm more inclined in trying to go long because of the gaps in the the influence of the of the gap cuz we have a huge regular trading hours opening range gap."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop is here underneath this low."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

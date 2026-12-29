@@ -38,10 +38,38 @@
       "十倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "VWAP 当天的成交量加权均价 这是他唯一在用的日内指标 止损放在当天最高点 用反弹这种进法的"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.65,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

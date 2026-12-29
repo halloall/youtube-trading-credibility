@@ -1,0 +1,104 @@
+{
+  "claim_id": "34e3ede1991098b8",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PdK0L0h8Dek",
+  "source_url": "https://www.youtube.com/watch?v=PdK0L0h8Dek",
+  "published_at": null,
+  "title": "马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "这套方法不看影线 只找收盘价掉头的地方 最简单的办法是把图切成折线图 折线图只把每根 K 线的收盘价连起来 价格在哪里掉头 一眼就能看出来 涨上去又掉头 是一个尖顶 像字母 A 是上面的阻力 跌下来又掉头 是一个尖底 像字母 V 是下面的支撑 这种他们叫 A 位和 V 位 方向变没变 就看收盘价有没有突破前面的尖顶或者尖底 比如价格一路下跌 中途反弹出一个尖顶 又跌了下去 后面只要有一根 K 线收盘站上这个尖顶 方向就从空转成了多 影线穿过去不算 一定要收盘站上才行 在哪个周期站上去 就是哪个周期的方向转多 转多以后 就只找做多的机会",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "影线穿过去不算 一定要收盘站上才行 在哪个周期站上去 就是哪个周期的方向转多 转多以后 就只找做多的机会",
+  "exit_rule": null,
+  "stop_rule": "看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1865
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "价格在哪里掉头 一眼就能看出来 涨上去又掉头 是一个尖顶 像字母 A 是上面的阻力 跌下来又掉头"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "是一个尖底 像字母 V 是下面的支撑 这种他们叫 A 位和 V 位 方向变没变 就看收盘价有没有突破前面的尖顶或者尖底"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "比如价格一路下跌 中途反弹出一个尖顶 又跌了下去 后面只要有一根 K 线收盘站上这个尖顶 方向就从空转成了多"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "影线穿过去不算 一定要收盘站上才行 在哪个周期站上去 就是哪个周期的方向转多 转多以后 就只找做多的机会"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

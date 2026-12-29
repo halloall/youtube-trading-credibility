@@ -34,10 +34,29 @@
       "翻了一倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.5,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

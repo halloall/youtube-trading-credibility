@@ -1,0 +1,81 @@
+{
+  "claim_id": "48fd64f60f97ae7c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "SWcQBRq9EEg",
+  "source_url": "https://www.youtube.com/watch?v=SWcQBRq9EEg",
+  "published_at": null,
+  "title": "他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易",
+  "language": "zh-Hans",
+  "quoted_text": "这些泡沫行情的硬性条件全部符合 第二步是锁定两根线 待价格冲上5美元的当天 就出现了暴跌 半小时内就从5美元跌回了3点多 但在随后的反弹中 价格最高只到了4美元 就再也上不去了 这就留下了一个很好的绝对防守线 当天的散户恐慌线 是前一日的收盘价 在3.2美元左右 第三步是a加的入场点 可以看到价格试图 再次上行但是被防守线压制 我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落 一路向下击穿了前一日的收盘价 做空的条件全部满足 这时候就可以顺势加仓和分批 止盈 娱乐节目没有任何投资建议",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "是前一日的收盘价 在3.2美元左右 第三步是a加的入场点 可以看到价格试图 再次上行但是被防守线压制 我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落",
+  "exit_rule": "一路向下击穿了前一日的收盘价 做空的条件全部满足 这时候就可以顺势加仓和分批 止盈 娱乐节目没有任何投资建议",
+  "stop_rule": "我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落",
+  "target_rule": "一路向下击穿了前一日的收盘价 做空的条件全部满足 这时候就可以顺势加仓和分批 止盈 娱乐节目没有任何投资建议",
+  "risk_rule": "我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    510,
+    1815
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": 4.0,
+      "unit": "price",
+      "text": "我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "一路向下击穿了前一日的收盘价 做空的条件全部满足 这时候就可以顺势加仓和分批 止盈 娱乐节目没有任何投资建议"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -36,10 +36,29 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "他早年也是等冲过上沿才买 止损经常要放到百分之三到八 在前一天的最高点买 止损放当天最低点"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
+  "testability_reason": "Missing: entry condition, target/exit.",
   "confidence": 0.5,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

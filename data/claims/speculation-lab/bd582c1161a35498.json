@@ -1,0 +1,92 @@
+{
+  "claim_id": "bd582c1161a35498",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短 也要立即止损 指营位置要根据行情走势 使用 波浪理论或者其他技术形态判断 策略也有有效期 最好是相应级别的15-50跟k线 比如日线级别的三段顶背离后 该指标形态指示的下跌时长 可能是15-50天 周期可以用在日限和4小时级别 因为一小时级别的效用 只有15到50个小时 也就是一到两天 这么短线的交易时间不确定性很大 当然如果你本身就是短线交易员 也可以尝试 指标形态的背离 就意味着相应的价格势能在减弱 顶背离就是上涨势能的减弱",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短",
+  "exit_rule": null,
+  "stop_rule": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短 也要立即止损 指营位置要根据行情走势 使用 波浪理论或者其他技术形态判断 策略也有有效期 最好是相应级别的15-50跟k线",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5985,
+    8258
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "比如日线级别的三段顶背离后 该指标形态指示的下跌时长 可能是15-50天 周期可以用在日限和4小时级别"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "当然如果你本身就是短线交易员 也可以尝试 指标形态的背离 就意味着相应的价格势能在减弱 顶背离就是上涨势能的减弱"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

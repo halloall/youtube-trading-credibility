@@ -35,10 +35,38 @@
       "六倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 4310.0,
+      "unit": "price",
+      "text": "过了没多久他截了一张图 浮盈四千三百一十美元 几分钟以后 浮盈最高冲到了九千多 已经超过了止损的四倍"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "方向转回了多头 后来金价一路涨到四千五百八十九 到中午才跌到那个止盈价 要是死等那个六倍的止盈"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.6,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

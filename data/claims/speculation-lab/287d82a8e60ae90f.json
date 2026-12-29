@@ -1,0 +1,85 @@
+{
+  "claim_id": "287d82a8e60ae90f",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "一个高位运行的慢速指标 意味着回调只是暂时的 大资金依然掌控着上升的趋势 最后是当价格触及20EMA 并且93指标触及20超迈线时 就入场作多 当快速的93指标 再次向上穿过80超迈线时 获取部分利润 并将其余仓位的止损 移至盈亏平衡的位置 这种设计的逻辑就是 在以确认的强劲上升趋势中 利用短暂的回调进行顺势加仓 反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则 如果你能发现这个 或许会避免很多的亏损发生 第三位是 被人称为是 世界上最好的交易员之一的Larry",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "并且93指标触及20超迈线时 就入场作多 当快速的93指标 再次向上穿过80超迈线时 获取部分利润 并将其余仓位的止损 移至盈亏平衡的位置 这种设计的逻辑就是 在以确认的强劲上升趋势中 利用短暂的回调进行顺势加仓",
+  "exit_rule": "反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则",
+  "stop_rule": "关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近",
+  "target_rule": null,
+  "risk_rule": "并将其余仓位的止损 移至盈亏平衡的位置 这种设计的逻辑就是 在以确认的强劲上升趋势中 利用短暂的回调进行顺势加仓",
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8425,
+    10684
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "并且93指标触及20超迈线时 就入场作多 当快速的93指标 再次向上穿过80超迈线时 获取部分利润"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

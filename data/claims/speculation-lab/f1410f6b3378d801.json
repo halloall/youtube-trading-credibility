@@ -1,0 +1,95 @@
+{
+  "claim_id": "f1410f6b3378d801",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "阻力或者支撑是一个统称 比如结构位、供给需求区、斐波那契 回撤线、趋势线、前高前低附近等等 这些区域都有很多 资金依据这些位置做单 这里存在着非常多 的买入挂单和主动 多单 也有止盈的订单 可以对价格形成明显的阻止作用 这些关键区域的时间周期越大 价格短期的波动幅度也越大 急涨急跌的天量K线打到这里 瞬时反弹的概率会非常高 可以看到 这根大阴线直接达到 了前期的关键支撑 这30%以上的跌幅 场内几乎见不到幸存的多头 巨大的急跌大阴线打到了 偏离很远的重要大级别结构",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "这些区域都有很多 资金依据这些位置做单 这里存在着非常多 的买入挂单和主动 多单",
+  "exit_rule": "50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注",
+  "stop_rule": "单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元 爆仓即止损 当价格上涨2% 到了51",
+  "target_rule": "止盈的第一目标总是大 时间周期的外部流动性 也就是前一个波段的高点或低点 如果预期风险回报低于1:2",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "fibonacci",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "也有止盈的订单 可以对价格形成明显的阻止作用 这些关键区域的时间周期越大 价格短期的波动幅度也越大 这30%以上的跌幅 场内几乎见不到幸存的多头 巨大的急跌大阴线打到了 偏离很远的重要大级别结构",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 30.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8736,
+    10970
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe",
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "阻力或者支撑是一个统称 比如结构位、供给需求区、斐波那契 回撤线、趋势线、前高前低附近等等"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元"
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "止盈的第一目标总是大 时间周期的外部流动性 也就是前一个波段的高点或低点 如果预期风险回报低于1:2"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

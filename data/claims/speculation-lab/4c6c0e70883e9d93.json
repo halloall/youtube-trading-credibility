@@ -1,0 +1,99 @@
+{
+  "claim_id": "4c6c0e70883e9d93",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "SWcQBRq9EEg",
+  "source_url": "https://www.youtube.com/watch?v=SWcQBRq9EEg",
+  "published_at": null,
+  "title": "他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易",
+  "language": "zh-Hans",
+  "quoted_text": "只要跌破这条线 一点动静 就能引发恐慌的抛售和踩踏 如果连续上涨前没有出现过阴线 心理转变会更清晰 小市值股票就是为了收割散户 而散户资金这种时候 因为没有太多参考的位置 大多只能根据前一天的收盘价 来判断强势不强势 另一个是绝对防守线 比如暴跌前的高点 或者下跌反弹后确认的关键阻力位 第三步是找a加入场点 入场需要分批入场 也就是进行左侧试探和右侧确认 因为买入的顶部高潮 一般波动幅度都很大 如果完全跌破前一日的收盘价 才第一次进场 可能的止损空间太大 所以先在暴跌前的顶点附近 走弱的位置 开一点点舱位 去抢占下盈亏比",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "来判断强势不强势 另一个是绝对防守线 比如暴跌前的高点 或者下跌反弹后确认的关键阻力位 第三步是找a加入场点 入场需要分批入场 也就是进行左侧试探和右侧确认 因为买入的顶部高潮 一般波动幅度都很大 如果完全跌破前一日的收盘价",
+  "exit_rule": null,
+  "stop_rule": "反而突破了你的绝对防守线 就说明泡沫还在继续 就必须无条件硬性止损出局 不留一点幻想 由于波动幅度较大 我们就可以在这附近先入一些仓位 入场后只需要把止损设在4美元 上方一点的位置 随后价格冲高回落",
+  "target_rule": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10% 一路向下击穿了前一日的收盘价 做空的条件全部满足 这时候就可以顺势加仓和分批 止盈 娱乐节目没有任何投资建议",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "才第一次进场 可能的止损空间太大 所以先在暴跌前的顶点附近 走弱的位置 开一点点舱位 去抢占下盈亏比",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1815
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "只要跌破这条线 一点动静 就能引发恐慌的抛售和踩踏 如果连续上涨前没有出现过阴线 心理转变会更清晰"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "入场需要分批入场 也就是进行左侧试探和右侧确认 因为买入的顶部高潮 一般波动幅度都很大 如果完全跌破前一日的收盘价"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "反而突破了你的绝对防守线 就说明泡沫还在继续 就必须无条件硬性止损出局 不留一点幻想 由于波动幅度较大"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10%"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

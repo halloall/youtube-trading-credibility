@@ -39,10 +39,29 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这在开单时就要把止损设好 仓位也可以适当放小 这样就可以把止损放宽增加胜率 不止是均线 一些重要的支撑阻力位也可以"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
-  "confidence": 0.75,
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.7,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

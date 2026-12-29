@@ -27,6 +27,7 @@ from .storage import (
     source_key,
     write_claim_file,
     write_review_markdown,
+    write_testable_by_channel,
 )
 
 DEFAULT_SCAN_CONFIG = "config/claims_sources.yaml"
@@ -447,6 +448,8 @@ def run_extract(
         manifest = build_manifest(index_rows, processed_out, last_run)
         review = write_review_markdown(data_dir, index_rows, timestamp)
         manifest["review_markdown"] = review
+        testable_md = write_testable_by_channel(data_dir, index_rows, timestamp)
+        manifest["testable_by_channel"] = testable_md
         from youtube.util import atomic_write_json
 
         atomic_write_json(data_dir / "claims" / "manifest.json", manifest)

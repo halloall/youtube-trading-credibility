@@ -32,10 +32,38 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "到风险回报比1:2左右的位置时 可以选择减半 或把止损移到保本的位置 是否提前锁定盈利 要取决于你对模型的信心"
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "止盈的第一目标总是大 时间周期的外部流动性 也就是前一个波段的高点或低点 如果预期风险回报低于1:2"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

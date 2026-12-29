@@ -1,0 +1,91 @@
+{
+  "claim_id": "eccf2179c6654246",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "爆仓即止损 当价格上涨2% 到了51 000美金的时候 本金就翻倍到2 000U 我们这时候要把杠杆降低到30倍 然后把利润加进去 将仓位价值维持在60 000U 同时可以选择设置止损 在入场价位置保护本金安全 价格上涨5.4%后 到了 52",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "000U 同时可以选择设置止损 在入场价位置保护本金安全 价格上涨5.4%后",
+  "exit_rule": null,
+  "stop_rule": "爆仓即止损 当价格上涨2% 到了51 000U 同时可以选择设置止损 在入场价位置保护本金安全 价格上涨5.4%后",
+  "target_rule": "000美金 甚至达到最终目标156",
+  "risk_rule": "000U 我们这时候要把杠杆降低到30倍 然后把利润加进去 将仓位价值维持在60",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "爆仓即止损 当价格上涨2% 到了51 000美金的时候 本金就翻倍到2",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "5.4%",
+      "翻倍",
+      "30倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9789,
+    11910
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "000U 同时可以选择设置止损 在入场价位置保护本金安全 价格上涨5.4%后"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "爆仓即止损 当价格上涨2% 到了51"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至达到最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

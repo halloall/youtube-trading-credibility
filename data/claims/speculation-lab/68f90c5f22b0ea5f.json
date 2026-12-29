@@ -1,0 +1,104 @@
+{
+  "claim_id": "68f90c5f22b0ea5f",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "tgHiOjIXQOI",
+  "source_url": "https://www.youtube.com/watch?v=tgHiOjIXQOI",
+  "published_at": null,
+  "title": "世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！",
+  "language": "zh-Hans",
+  "quoted_text": "往上 是下一根收得更高 往下 是反弹一下 再跌破刚才的低点 走得太快没等到 就不做 出了方框以后 价格常会回来测一下方框边 这是第二次进场的机会 他常提前在方框边上挂好限价单 要是出去以后没走成 K 线又收回了方框里 是假突破 就往回做 跌破下沿又收回来的做多 他说这种是最好的交易机会 往上冲出去又收回来的 那种就不做 很有意思的一种箱体做法 再说一直不出方框的 就是 D 也就是那种很宽 能来回走好几趟的方框 等价格来回碰过三次 在下沿挂多单 上沿挂空单 可以来回做 最后是不等到方框",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "价格常会回来测一下方框边 这是第二次进场的机会 他常提前在方框边上挂好限价单 要是出去以后没走成 K 线又收回了方框里 是假突破 就往回做 跌破下沿又收回来的做多 他说这种是最好的交易机会",
+  "exit_rule": null,
+  "stop_rule": "假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 目标是方框的对边 一般到了就全平 止损放在前面最近的 高点或低点外面 直接在区域挂的单 止损放在区域外面",
+  "target_rule": "就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 目标是方框的对边 一般到了就全平 止损放在前面最近的 高点或低点外面 直接在区域挂的单 止损放在区域外面",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "往上 是下一根收得更高 往下 是反弹一下 再跌破刚才的低点 走得太快没等到 就不做 出了方框以后 价格常会回来测一下方框边 这是第二次进场的机会 他常提前在方框边上挂好限价单 要是出去以后没走成",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "二次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    123,
+    2367
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "往上 是下一根收得更高 往下 是反弹一下 再跌破刚才的低点 走得太快没等到 就不做 出了方框以后"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "价格常会回来测一下方框边 这是第二次进场的机会 他常提前在方框边上挂好限价单 要是出去以后没走成"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "K 线又收回了方框里 是假突破 就往回做 跌破下沿又收回来的做多 他说这种是最好的交易机会"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

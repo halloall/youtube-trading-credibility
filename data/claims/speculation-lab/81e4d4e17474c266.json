@@ -37,10 +37,29 @@
       "3倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "很容易被止损或者爆仓在最高点最低点 我上一个实盘刚开始的那几单 就是这么亏的 行情波动大的时候"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
-  "confidence": 0.5,
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.45,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

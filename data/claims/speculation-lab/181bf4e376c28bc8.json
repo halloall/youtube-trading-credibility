@@ -1,0 +1,84 @@
+{
+  "claim_id": "181bf4e376c28bc8",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "这种反应亏比的方式 导致交易胜率奇高 不过胜率高到这个地步 盈亏比就不再是必须的东西 但这就非常依赖品种的选择 所以我们一定要去进行广泛的回测 选出几个合适的品种 并用小资金去进行测试 稳定后再继续使用 第二位是胡子哥Alex 他很擅长做空 用2 000的本金做交易 到现在已经赚到了1 156万美金 Alex在多年的交易中发现 价格如果在短时间涨的很急 涨幅很大 那买盘变弱的时候",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "第二位是胡子哥Alex 他很擅长做空 用2",
+  "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+  "stop_rule": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10329,
+    12520
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "156万美金 Alex在多年的交易中发现 价格如果在短时间涨的很急 涨幅很大 那买盘变弱的时候"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,74 @@
+{
+  "claim_id": "41a1d6ef308b86cd",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "F8s_vfK9HaM",
+  "source_url": "https://www.youtube.com/watch?v=F8s_vfK9HaM",
+  "published_at": null,
+  "title": "Trade Management & Removing The Need To Be Right",
+  "language": "en",
+  "quoted_text": "If it starts to do that, I will take another one off right at this high and above because I don't want to see that happen. I want to see price utilize this as an inversion fair value gap, meaning that its first utilization is that of buy side delivery. So if it was bullish, any movement back down in like we saw here should see price going higher.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I want to see price utilize this as an inversion fair value gap, meaning that its first utilization is that of buy side delivery.",
+  "exit_rule": null,
+  "stop_rule": "So while my stop loss on the two contracts remaining gets me out there, this one, if it goes above this high, which is what I'm not comfortable with, I will take a partial on a retracement.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14484,
+    16832
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If it starts to do that, I will take another one off right at this high and above because I don't want to see that happen."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So while my stop loss on the two contracts remaining gets me out there, this one, if it goes above this high, which is what I'm not comfortable with, I will take a partial on a retracement."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

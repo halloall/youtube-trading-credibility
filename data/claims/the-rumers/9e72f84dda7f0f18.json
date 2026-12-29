@@ -1,0 +1,76 @@
+{
+  "claim_id": "9e72f84dda7f0f18",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xtN0U-j_4Jc",
+  "source_url": "https://www.youtube.com/watch?v=xtN0U-j_4Jc",
+  "published_at": null,
+  "title": "The One Line Indicator That Flat Out Delivers",
+  "language": "en",
+  "quoted_text": "So, based off of the information you collected in this video, is the current price of the INQ futures trading above or is it trading below that 9 EMA? I mean, this is simple, right? It's clearly below the 9 EMA, which means we have what? The sell cross buy method. That's the strategy we're going to use.",
+  "asset_class": "futures",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The sell cross buy method.",
+  "exit_rule": "The sell cross buy method.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5796,
+    8100
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": 9.0,
+        "value": null,
+        "text": "So, based off of the information you collected in this video, is the current price of the INQ futures trading above or is it trading below that 9 EMA?"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": 9.0,
+        "value": null,
+        "text": "It's clearly below the 9 EMA, which means we have what?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

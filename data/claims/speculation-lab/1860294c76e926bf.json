@@ -33,10 +33,29 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "价格每扫掉一个小的高点或者低点 就把止损挪一次 不一定要挪到保本"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.5,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

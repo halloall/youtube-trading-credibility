@@ -1,0 +1,132 @@
+{
+  "claim_id": "fa205f964aa3a62a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "80Opy64nU8E",
+  "source_url": "https://www.youtube.com/watch?v=80Opy64nU8E",
+  "published_at": null,
+  "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
+  "language": "zh-Hans",
+  "quoted_text": "进入交易的第一步是先找位置 在日线和一小时图上标出支撑和阻力 价格到了这些地方 不提前挂限价单去接 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手 一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离 价格创新高的这根 K 线 成交量反而比上一个高点那根小 说明量没跟上 新低也一样 盘前的量不能跟开盘后的量比",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟",
+  "exit_rule": null,
+  "stop_rule": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进",
+  "target_rule": "进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 这样一笔单子就要拉两个斐波那契 小的定进场和止损 大的定目标 目标分两档 第一档是大的这根上的三十八点二",
+  "risk_rule": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手",
+  "filters": [
+    "macd",
+    "rsi",
+    "divergence",
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    608,
+    1865
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手"
+      },
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

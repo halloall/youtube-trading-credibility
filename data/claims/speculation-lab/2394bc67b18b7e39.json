@@ -1,0 +1,100 @@
+{
+  "claim_id": "2394bc67b18b7e39",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "EucLjn0Wdnw",
+  "source_url": "https://www.youtube.com/watch?v=EucLjn0Wdnw",
+  "published_at": null,
+  "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
+  "language": "zh-Hans",
+  "quoted_text": "结果大多都站不住 活下来的只有Fabio的IVB策略 IVB策略就是开盘区间突破 他说大家认识他 也都是因为这一套 现在他主要拿它定当天的方向 再看大单真实成交了多少 也就是用订单流来挑进场的位置 纽约开盘后的半小时 是一天里成交最多的一场多空之战 先突破哪一边 就说明哪一方赢了这一仗 当天往往会往这边走 纽约九点半开盘 对应北京时间晚上九点半 大约十一月到三月美国冬令时 是十点半 等开盘后的三十分钟走完 标出这半小时的最高点和最低点 再从这个最高点拉到最低点 画一个成交量分布 成交量分布就是把每个价位成交了多少横着画出来",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "QQQ"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "也都是因为这一套 现在他主要拿它定当天的方向 再看大单真实成交了多少 也就是用订单流来挑进场的位置",
+  "exit_rule": null,
+  "stop_rule": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五 价格冲过区间顶 又回踩进这个框 他在框里标了一笔多单 进场两万六千零三十四 止损放在框下面两万六千零二十",
+  "target_rule": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五 冒十四点 目标两万六千零六十二点五 正好一比二 回踩最低离止损只差一点二五点 之后价格涨过了目标",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume",
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    155,
+    1419
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "结果大多都站不住 活下来的只有Fabio的IVB策略 IVB策略就是开盘区间突破 他说大家认识他"
+      },
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "纽约开盘后的半小时 是一天里成交最多的一场多空之战 先突破哪一边 就说明哪一方赢了这一仗 当天往往会往这边走"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "points",
+      "text": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

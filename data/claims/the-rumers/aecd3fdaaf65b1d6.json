@@ -1,0 +1,68 @@
+{
+  "claim_id": "aecd3fdaaf65b1d6",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "l0j1irTKIUw",
+  "source_url": "https://www.youtube.com/watch?v=l0j1irTKIUw",
+  "published_at": null,
+  "title": "The ONLY INDICATOR I Use Everyday",
+  "language": "en",
+  "quoted_text": "Now, the inverse relationship to that is this. If the price of the asset you are trading is below the 9 EMA, you want to sell that asset. You want to continue to sell that asset. You want to remain selling that asset until the point in time comes when it crosses back through the 9 EMA. Then, and only then, should you buy that asset.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Then, and only then, should you buy that asset.",
+  "exit_rule": "If the price of the asset you are trading is below the 9 EMA, you want to sell that asset. You want to continue to sell that asset.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6387,
+    8721
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": 9.0,
+        "value": null,
+        "text": "If the price of the asset you are trading is below the 9 EMA, you want to sell that asset."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,67 @@
+{
+  "claim_id": "137427053eb2895e",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "V5Y43HLmJT0",
+  "source_url": "https://www.youtube.com/watch?v=V5Y43HLmJT0",
+  "published_at": null,
+  "title": "The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)",
+  "language": "en",
+  "quoted_text": "Now, hands tight behind your back. Based on the information that I gave you, what would you do here? Buy or sell? If you said buy, you're exactly right. We have our sucker move and we're right at the previous low, which is our liquidity zone where the most committed and wellunded buyers are stepping in.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy or sell? If you said buy, you're exactly right.",
+  "exit_rule": "Buy or sell?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7693,
+    9997
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We have our sucker move and we're right at the previous low, which is our liquidity zone where the most committed and wellunded buyers are stepping in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

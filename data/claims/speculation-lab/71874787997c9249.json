@@ -34,10 +34,38 @@
       "五倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 38.0,
+      "unit": "points",
+      "text": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
+  "testability_reason": "Missing: entry condition.",
   "confidence": 0.8,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

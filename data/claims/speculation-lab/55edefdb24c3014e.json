@@ -1,0 +1,78 @@
+{
+  "claim_id": "55edefdb24c3014e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "nvLfAiP3CR8",
+  "source_url": "https://www.youtube.com/watch?v=nvLfAiP3CR8",
+  "published_at": "2026-12-26T03:31:18Z",
+  "title": "专访交易之王 Livermore ！！利弗莫尔 5 大交易策略全公开，关键点策略，最小阻力策略，金字塔加仓策略，关联品种策略，六栏记录法！利佛摩尔亲传小资金发家的手法｜《话很投机》系列第二期",
+  "language": "zh-Hans",
+  "quoted_text": "可是卖早了嘛 中间反弹了几次 本钱又没了 方向对了 时间不对 这个做法得改 改了 看准了也先不动 等市场自己先动 我再跟上去 等市场自己先动 这个动 你是怎么看出来的 比如一只股票 在120到130之间来回震荡很长时间 这时候我不会猜 哪天它冲过130 我才会买 跌破120 我就做空 哪边走着省力 价格就会往哪边走 我管这叫最小阻力线 那会儿我本钱刚没了 好在券商还信得过我 肯让我接着做 1907年 我就照这个方法 等市场真往下走了才动手 一路往下做空 10月24号那天 整个华尔街都借不到钱了 交易所里有个专门借钱的地方",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "震荡",
+  "entry_rule": "这时候我不会猜 哪天它冲过130 我才会买 跌破120 我就做空 哪边走着省力 价格就会往哪边走 等市场真往下走了才动手 一路往下做空 10月24号那天 整个华尔街都借不到钱了 交易所里有个专门借钱的地方",
+  "exit_rule": "我就叫他斯特拉顿吧 他把价格一路往上拉 我做空了1000万蒲式耳 要平仓 就得买回来 可我一买 我直接按市价买 1000万全平了 卖出去的燕麦 我再买回来 只亏了3000美元 玉米我是亏着平的",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "可是卖早了嘛 中间反弹了几次 本钱又没了 方向对了 时间不对 这个做法得改 改了 看准了也先不动 我管这叫最小阻力线 那会儿我本钱刚没了 好在券商还信得过我 肯让我接着做 1907年 我就照这个方法",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "1907年",
+    "raw": [
+      "1907年"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1179,
+    3442
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "这时候我不会猜 哪天它冲过130 我才会买 跌破120 我就做空 哪边走着省力 价格就会往哪边走"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我就叫他斯特拉顿吧 他把价格一路往上拉 我做空了1000万蒲式耳 要平仓 就得买回来 可我一买"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

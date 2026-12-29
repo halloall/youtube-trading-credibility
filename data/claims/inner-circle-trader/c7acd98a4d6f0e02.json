@@ -1,0 +1,64 @@
+{
+  "claim_id": "c7acd98a4d6f0e02",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "J9G1j3-e1GU",
+  "source_url": "https://www.youtube.com/watch?v=J9G1j3-e1GU",
+  "published_at": null,
+  "title": "Predicting Session Low & High With Executions",
+  "language": "en",
+  "quoted_text": "So, I wanted to take my second partial there and then the last one would be here. Okay? Um I wanted to take one off here just to teach you all how to graduate into understanding market maker buy models, sell models. So, there were smooth edges in here. When the price went above that, Let me bring it here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Um I wanted to take one off here just to teach you all how to graduate into understanding market maker buy models, sell models.",
+  "exit_rule": "Um I wanted to take one off here just to teach you all how to graduate into understanding market maker buy models, sell models.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6553,
+    8859
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "When the price went above that, Let me bring it here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

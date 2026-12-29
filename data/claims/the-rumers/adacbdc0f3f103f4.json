@@ -1,0 +1,72 @@
+{
+  "claim_id": "adacbdc0f3f103f4",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "MA9VZz5KDI8",
+  "source_url": "https://www.youtube.com/watch?v=MA9VZz5KDI8",
+  "published_at": null,
+  "title": "The OVERNIGHT TRADING STRATEGY Nobody Talks About (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "Now, as we can see right here, we had one green candlestick, but the price never went above it. What I observe, though, is that we have a bunch of wicks around this area. So all these dips are getting bought up. This indicates that they're buyers stepping in and the move to the downside is getting exhausted and we might see potentially a reversal here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So all these dips are getting bought up.",
+  "exit_rule": null,
+  "stop_rule": "As we can see, my entry got triggered and my stop loss is here slightly underneath.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12292,
+    14646
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Now, as we can see right here, we had one green candlestick, but the price never went above it."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "As we can see, my entry got triggered and my stop loss is here slightly underneath."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

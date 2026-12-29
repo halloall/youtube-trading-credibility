@@ -1,0 +1,67 @@
+{
+  "claim_id": "2129ea451af5bfd5",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "nDlm1wypn68",
+  "source_url": "https://www.youtube.com/watch?v=nDlm1wypn68",
+  "published_at": null,
+  "title": "This Simple Strategy Made Me My First $100k",
+  "language": "en",
+  "quoted_text": "Correct? So that's far enough and deep enough to be considered a valuable pullback for this strategy. So this would be something that we're looking to buy into. Now, from there, all we really need to do at this point is pick the perfect entry. So, now that we've seen it move back, it's above the 50-day moving average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So this would be something that we're looking to buy into. Now, from there, all we really need to do at this point is pick the perfect entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7156,
+    9475
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, now that we've seen it move back, it's above the 50-day moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

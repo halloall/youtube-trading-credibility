@@ -1,0 +1,105 @@
+{
+  "claim_id": "b6303b2784f99fa5",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "0HmddXBIZU0",
+  "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+  "published_at": null,
+  "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格 不选最新价 这样不容易被插针打掉 止损打掉了就重新找拐点 如果没碰到止损 就不要因为情绪提前下车 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关 上方空间不够的单子不做 离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区",
+  "exit_rule": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关 上方空间不够的单子不做 离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下",
+  "stop_rule": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 不选最新价 这样不容易被插针打掉 止损打掉了就重新找拐点 如果没碰到止损 就不要因为情绪提前下车",
+  "target_rule": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关 上方空间不够的单子不做 离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下",
+  "risk_rule": "一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2037,
+    3291
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

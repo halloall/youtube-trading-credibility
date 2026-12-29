@@ -1,0 +1,88 @@
+{
+  "claim_id": "63a6e72fce830662",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "下落的幅度也会非常惊人 也就是说 找到连续多天大幅上涨的币种 捕捉他们动能出现问题的转折点 就有概率获得非常好的交易机会 这个转折点 就在第一次收盘转阴的那一天 那天 追高的买家完全没有反应的时间 会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住 所以策略的规则非常清楚 第一步是确认行情 价格必须连续且至少有3天的大涨 5天10天当然更好 时间越长越好 时间越长 涨幅越大 速度越快 之后回调的幅度也就越深 最好是抛物线式的拉伸 而且一段比一段强",
+  "asset_class": "crypto",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住",
+  "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+  "stop_rule": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就有概率获得非常好的交易机会 这个转折点 就在第一次收盘转阴的那一天 那天 追高的买家完全没有反应的时间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10521,
+    12774
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

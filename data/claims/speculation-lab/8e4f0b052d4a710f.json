@@ -35,10 +35,47 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "交易逻辑失效的位置 如果是做多 可以放在反转k线或最低点下方 也可以放在反转结构被破坏的位置"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "交易逻辑失效的位置 如果是做多 可以放在反转k线或最低点下方 也可以放在反转结构被破坏的位置"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "所以我们的第一目标 先放在均线附近 不能一上来就想着价格必须反包 甚至迎来大的单边行情 进场之后如果是做多"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

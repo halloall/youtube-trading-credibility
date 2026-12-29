@@ -36,10 +36,38 @@
       "20倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "也要避开大的整数关口 止损尽量放在3%以内 因为短线的目标本来就不高 一扛单就是因小失大 行情要是跟开仓方向反着走"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "也要避开大的整数关口 止损尽量放在3%以内 因为短线的目标本来就不高 一扛单就是因小失大 行情要是跟开仓方向反着走"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

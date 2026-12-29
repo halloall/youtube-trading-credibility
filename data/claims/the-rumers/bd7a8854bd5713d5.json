@@ -36,10 +36,30 @@
       "100%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "We want to take between 50% to 100% of that is our target."
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.4,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

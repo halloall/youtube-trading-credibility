@@ -1,0 +1,75 @@
+{
+  "claim_id": "5c1c49f94cb0afc9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "onVKGGkvt6k",
+  "source_url": "https://www.youtube.com/watch?v=onVKGGkvt6k",
+  "published_at": null,
+  "title": "被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "这人很牛 节目收视率也直接爆了 三个小时的长节目播放量超过了两百三十万次 在韩国散户眼里 这绝对算是个传奇级别的人物 我已经挖到了他的交易策略 叫新高法 好用极了 话不多说直接开始 他做短线 主要挑最热 买卖最多的股票 新高法的逻辑 是等它冲上去以后回落一下 再进场 一只股票创了新高 说明上面已经没有被套住 等着回本就卖的人 所以短期很容易接着涨 但新高大多是一根大阳线拉上去的 当天追进去 就是买在最高处 而且很多股票盘中创了新高 收盘又跌了回去 追进去的人当天就被套住了 所以他要等它收一根阴线 回落一下再买 这一招 就是他追阳线亏了无数次以后",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "新高法的逻辑 是等它冲上去以后回落一下 再进场 一只股票创了新高 说明上面已经没有被套住 等着回本就卖的人",
+  "exit_rule": "新高法的逻辑 是等它冲上去以后回落一下 再进场 一只股票创了新高 说明上面已经没有被套住 等着回本就卖的人",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这人很牛 节目收视率也直接爆了 三个小时的长节目播放量超过了两百三十万次 在韩国散户眼里 这绝对算是个传奇级别的人物 收盘又跌了回去 追进去的人当天就被套住了 所以他要等它收一根阴线 回落一下再买 这一招 就是他追阳线亏了无数次以后",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2300000,
+    "period": null,
+    "raw": [
+      "两百三十万次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1488
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "这人很牛 节目收视率也直接爆了 三个小时的长节目播放量超过了两百三十万次 在韩国散户眼里 这绝对算是个传奇级别的人物"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "新高法的逻辑 是等它冲上去以后回落一下 再进场 一只股票创了新高 说明上面已经没有被套住 等着回本就卖的人"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

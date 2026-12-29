@@ -1,0 +1,87 @@
+{
+  "claim_id": "0a4464e9944d8477",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "aTMFouI9mF4",
+  "source_url": "https://www.youtube.com/watch?v=aTMFouI9mF4",
+  "published_at": null,
+  "title": "The \" ONE CANDLE \" Scalping Strategy I Will Use For Life",
+  "language": "en",
+  "quoted_text": "I will give it about 50% right here, and that's where I will make my entry. And then the stop would be above the high of those candles. And then of course on the other one moving in the other direction here coming after a red I would enter about 50% right here. This would be my long entry stop between the low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I will give it about 50% right here, and that's where I will make my entry. And then of course on the other one moving in the other direction here coming after a red I would enter about 50% right here.",
+  "exit_rule": "And usually when it comes to target, this is not an exiting video, but let's just go with the standard 2:1 or in a lo",
+  "stop_rule": "The stop loss would be at the high of the day if the very next candle would be red. The stop loss would be placed above the high, right?",
+  "target_rule": "And usually when it comes to target, this is not an exiting video, but let's just go with the standard 2:1 or in a lo",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9625,
+    11936
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And then the stop would be above the high of those candles."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss would be at the high of the day if the very next candle would be red."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And usually when it comes to target, this is not an exiting video, but let's just go with the standard 2:1 or in a lo"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

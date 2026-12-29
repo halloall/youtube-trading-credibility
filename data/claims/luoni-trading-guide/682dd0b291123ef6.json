@@ -33,10 +33,55 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后"
+      },
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "M 头的目标到这儿也是 M 2 的目标到这然后我们还是去看多明白了所以现阶段的话如果你有这的空单继续持仓如果你认为这个是"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 0.85,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

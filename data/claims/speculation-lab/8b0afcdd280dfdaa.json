@@ -1,0 +1,90 @@
+{
+  "claim_id": "8b0afcdd280dfdaa",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "lEraW1ntbag",
+  "source_url": "https://www.youtube.com/watch?v=lEraW1ntbag",
+  "published_at": null,
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
+  "language": "zh-Hans",
+  "quoted_text": "支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位 就可以买 他把这叫多重优势进场点 只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的 止损放在最后那段整理的最低点下面 回踩买的 就放在那几样支撑的下面 都不能正好放在支撑线上 要留一点空间 不然价格稍微跌穿一下就被扫出去了 止损最好在三到五个点 七八个点就是极限了 仓位是倒着算 先定这一笔最多亏账户的多少 他平时一笔只亏账户的千分之三左右 比如十万美元的账户 一笔最多亏三百五十美元",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位 就可以买 他把这叫多重优势进场点",
+  "exit_rule": "或者赚到风险的好几倍就卖 比如止损是五个点 赚到两成到两成五就可以卖 可以全卖也可以只卖一部分",
+  "stop_rule": "只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的 止损放在最后那段整理的最低点下面 回踩买的 就放在那几样支撑的下面 都不能正好放在支撑线上",
+  "target_rule": null,
+  "risk_rule": "只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的 要留一点空间 不然价格稍微跌穿一下就被扫出去了 止损最好在三到五个点 七八个点就是极限了 仓位是倒着算",
+  "filters": [
+    "breakout",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    407,
+    2654
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位 就可以买 他把这叫多重优势进场点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "或者赚到风险的好几倍就卖 比如止损是五个点 赚到两成到两成五就可以卖 可以全卖也可以只卖一部分"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

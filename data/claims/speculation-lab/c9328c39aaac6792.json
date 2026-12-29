@@ -1,0 +1,93 @@
+{
+  "claim_id": "c9328c39aaac6792",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "不用追究为什么扛跌 暴跌的时候有人买他才会扛跌 才会不容易跌 能在暴跌中有大资金买入的币种 之后上涨的概率就会高很多 另一种 是近期那些热门板块的龙头币种 牛市资金轮动到的币种上涨速度快 动折就是10%以上的快速涨幅 让我们最快获得利润并降低杠杆 第三步是入场选择 选定闭种之后 有三种入场方式比较好用 第一种是突破加仓 震荡行情一定不能做 要找到长时间震荡的区间 等放量突破后再开舱 第二种是在牛市趋势中 价格快速暴跌10%以上的时候种 暴跌通常拉回去的概率很高 可以找位置尝试开浮云",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "牛市",
+  "entry_rule": "不用追究为什么扛跌 暴跌的时候有人买他才会扛跌 才会不容易跌 能在暴跌中有大资金买入的币种 动折就是10%以上的快速涨幅 让我们最快获得利润并降低杠杆 第三步是入场选择 选定闭种之后",
+  "exit_rule": "很容易会出现大幅回落 这个阶段获利平仓的人会比较多 但是如果能成功挺到65",
+  "stop_rule": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候 以第三个波风的高点价格作为止损 底背离坐多时 是以第三个波骨的低点价格 作为止损 同时非常重要的是",
+  "target_rule": "000美金 甚至最终目标156",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "动折就是10%以上的快速涨幅 让我们最快获得利润并降低杠杆 第三步是入场选择 选定闭种之后 第二种是在牛市趋势中 价格快速暴跌10%以上的时候种 暴跌通常拉回去的概率很高 可以找位置尝试开浮云",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5098,
+    7341
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe",
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "有三种入场方式比较好用 第一种是突破加仓 震荡行情一定不能做 要找到长时间震荡的区间 等放量突破后再开舱"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "points",
+      "text": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

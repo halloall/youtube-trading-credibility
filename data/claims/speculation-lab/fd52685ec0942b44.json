@@ -1,0 +1,83 @@
+{
+  "claim_id": "fd52685ec0942b44",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "G-szvExXIHs",
+  "source_url": "https://www.youtube.com/watch?v=G-szvExXIHs",
+  "published_at": null,
+  "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
+  "language": "zh-Hans",
+  "quoted_text": "公允价是开盘前横了一个小时的那一段 画在两万九千三百二十八点二五 九点四十五分以后 价格冲到两万九千四百一十多 又被打了下来 留下一根很长的上影线 他没等标准的信号 九点五十分就先空了两手 成交在两万九千三百九十二点七五 止损六十二点 这一笔他想赚三千二百一十美元 两手合约 算下来要跌八十点 止盈就放在两万九千三百一十二点五 这时候离公允价有六十四点 正好是目标的八成 三分钟后 他在另一个账户又空了两手 九点五十五分价格跌到两万九千二百八十九 两笔都止盈 一共赚了四千七百多美元 后来价格跌过了头 他两次做多 想往公允价做回去 全都止损",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "两笔都止盈 一共赚了四千七百多美元 后来价格跌过了头 他两次做多 想往公允价做回去 全都止损",
+  "exit_rule": "止损六十二点 这一笔他想赚三千二百一十美元 两手合约 算下来要跌八十点 止盈就放在两万九千三百一十二点五 这时候离公允价有六十四点 正好是目标的八成 三分钟后 他在另一个账户又空了两手 九点五十五分价格跌到两万九千二百八十九",
+  "stop_rule": "止损六十二点 这一笔他想赚三千二百一十美元 两手合约 算下来要跌八十点 止盈就放在两万九千三百一十二点五 两笔都止盈 一共赚了四千七百多美元 后来价格跌过了头 他两次做多 想往公允价做回去 全都止损",
+  "target_rule": "止损六十二点 这一笔他想赚三千二百一十美元 两手合约 算下来要跌八十点 止盈就放在两万九千三百一十二点五 这时候离公允价有六十四点 正好是目标的八成 三分钟后 他在另一个账户又空了两手 九点五十五分价格跌到两万九千二百八十九",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "止损六十二点 这一笔他想赚三千二百一十美元 两手合约 算下来要跌八十点 止盈就放在两万九千三百一十二点五 两笔都止盈 一共赚了四千七百多美元 后来价格跌过了头 他两次做多 想往公允价做回去 全都止损",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1871,
+    3484
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "公允价是开盘前横了一个小时的那一段 画在两万九千三百二十八点二五 九点四十五分以后 价格冲到两万九千四百一十多"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "两笔都止盈 一共赚了四千七百多美元 后来价格跌过了头 他两次做多 想往公允价做回去 全都止损"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这时候离公允价有六十四点 正好是目标的八成 三分钟后 他在另一个账户又空了两手 九点五十五分价格跌到两万九千二百八十九"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

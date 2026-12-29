@@ -1,0 +1,66 @@
+{
+  "claim_id": "52c6bcd48081bd72",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pQH097AFVaM",
+  "source_url": "https://www.youtube.com/watch?v=pQH097AFVaM",
+  "published_at": null,
+  "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+  "language": "en",
+  "quoted_text": "So, here's what I did back then. I would open up the chart, and I would immediately start predicting direction. I would think this looks extremely bullish, higher highs, higher lows, very nice and strong momentum to the upside, and I would be extremely excited to buy that breakout. So, I would put a buy order right here at the top and a stop loss underneath, just like that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I would think this looks extremely bullish, higher highs, higher lows, very nice and strong momentum to the upside, and I would be extremely excited to buy that breakout. So, I would put a buy order right here at the top and a stop loss underneath, just like that.",
+  "exit_rule": null,
+  "stop_rule": "So, I would put a buy order right here at the top and a stop loss underneath, just like that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2209,
+    4585
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I would think this looks extremely bullish, higher highs, higher lows, very nice and strong momentum to the upside, and I would be extremely excited to buy that breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

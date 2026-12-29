@@ -35,10 +35,29 @@
       "三十次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "都被止损打了出来 到二零二五年 9 月 9 日才做成 这一笔赚了二十七个 R 左右 他说这样一笔"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
-  "confidence": 0.7,
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.65,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

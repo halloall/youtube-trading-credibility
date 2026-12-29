@@ -32,10 +32,21 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
-  "confidence": 0.4,
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

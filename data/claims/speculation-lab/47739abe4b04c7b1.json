@@ -1,0 +1,107 @@
+{
+  "claim_id": "47739abe4b04c7b1",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "0HmddXBIZU0",
+  "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+  "published_at": null,
+  "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "龙头大涨一段以后的大回调叫大分歧 价格会来回震荡 走成一个箱体 箱体里面没有确定性就不做 要等价格第二次冲到箱顶没有过去 再回踩下来 只要一踩稳 就是进场的位置 不用等它突破箱顶 标准是 回踩要回到箱体下面的三分之一 而且没有跌破前低 这里的拐点有可能找错 被止损也没关系 错一次两次三次 它总有一次会起来 在这个位置后面做 性价比都是很高的 三个位置进场的信号都一样 就是到5分钟线上找拐点 拐点就是价格跌不下去 不再创新低的位置 最常见的是第二次探底没有跌破前一个低点 看到价格踩稳 开始拐头往上走 就用市价进 标准是 在5分钟线上",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": "再回踩下来 只要一踩稳 就是进场的位置 不用等它突破箱顶 标准是 回踩要回到箱体下面的三分之一 性价比都是很高的 三个位置进场的信号都一样 就是到5分钟线上找拐点 拐点就是价格跌不下去 不再创新低的位置",
+  "exit_rule": null,
+  "stop_rule": "而且没有跌破前低 这里的拐点有可能找错 被止损也没关系 错一次两次三次 它总有一次会起来 在这个位置后面做",
+  "target_rule": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关 上方空间不够的单子不做 离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "龙头大涨一段以后的大回调叫大分歧 价格会来回震荡 走成一个箱体 箱体里面没有确定性就不做 要等价格第二次冲到箱顶没有过去 而且没有跌破前低 这里的拐点有可能找错 被止损也没关系 错一次两次三次 它总有一次会起来 在这个位置后面做",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "二次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1562,
+    2830
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "再回踩下来 只要一踩稳 就是进场的位置 不用等它突破箱顶 标准是 回踩要回到箱体下面的三分之一"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "再回踩下来 只要一踩稳 就是进场的位置 不用等它突破箱顶 标准是 回踩要回到箱体下面的三分之一"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "最常见的是第二次探底没有跌破前一个低点 看到价格踩稳 开始拐头往上走 就用市价进 标准是 在5分钟线上"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "而且没有跌破前低 这里的拐点有可能找错 被止损也没关系 错一次两次三次 它总有一次会起来 在这个位置后面做"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

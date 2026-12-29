@@ -1,0 +1,71 @@
+{
+  "claim_id": "7414758f6764e9a5",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lANSXWlbINE",
+  "source_url": "https://www.youtube.com/watch?v=lANSXWlbINE",
+  "published_at": null,
+  "title": "The Day Trading Strategy I Use for SNIPER ENTRIES",
+  "language": "en",
+  "quoted_text": "So, if we're looking to buy, this is the area we want to be watching. The highs, on the other hand, is where most sellers step in. they are defending that resistance, taking profits and looking to sell their positions. So instead of buying the breakouts or flags into this area, we're now going to sell at that zone. Let's replay that right here and see what actually happens.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, if we're looking to buy, this is the area we want to be watching. So instead of buying the breakouts or flags into this area, we're now going to sell at that zone.",
+  "exit_rule": "they are defending that resistance, taking profits and looking to sell their positions. So instead of buying the breakouts or flags into this area, we're now going to sell at that zone.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6165,
+    8541
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "they are defending that resistance, taking profits and looking to sell their positions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

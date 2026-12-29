@@ -1,0 +1,114 @@
+{
+  "claim_id": "838a3f34c4da7379",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "0HmddXBIZU0",
+  "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+  "published_at": null,
+  "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "第三步是看位置 5月17日见高零点零五六五以后 PEOPLE回调了四天 这是它拉起来以后的第一次小分歧 5月20日和21日 价格两次踩到零点零四二都没有跌破 不再创新低 拐点就出来了 5月21日晚上10点 PEOPLE放量冲过回调里的小平台 他直接进场 5倍杠杆 成交在零点零四七上下 他的解释是 以太坊已经起来了 市场热了 这时候就可以激进一点 不能再等它涨到前高才去打突破 5月23日上午 价格冲过了3月的前高零点零七 到零点零七二又砸回零点零六三 他在零点零六五上下减掉了一半 当晚10点",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "PEOPLE放量冲过回调里的小平台 他直接进场 5倍杠杆 成交在零点零四七上下 他的解释是",
+  "exit_rule": "价格冲过了3月的前高零点零七 到零点零七二又砸回零点零六三 他在零点零六五上下减掉了一半 当晚10点",
+  "stop_rule": "三条都满足 等针尖企稳 出了拐点就接 不要一路往下接 止损不能放在虚的位置 要放在实体支撑区再往下一点 按新手标准 1点半在三万六千二百三进 止损放三万五千二 距离百分之二点八五 10除以二点八五是3.5倍",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "第三步是看位置 5月17日见高零点零五六五以后 PEOPLE回调了四天 这是它拉起来以后的第一次小分歧 5月20日和21日 价格两次踩到零点零四二都没有跌破 不再创新低 拐点就出来了 5月21日晚上10点",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 5.0,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "5倍",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2111,
+    4358
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第三步是看位置 5月17日见高零点零五六五以后 PEOPLE回调了四天 这是它拉起来以后的第一次小分歧"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "5月20日和21日 价格两次踩到零点零四二都没有跌破 不再创新低 拐点就出来了 5月21日晚上10点"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "PEOPLE放量冲过回调里的小平台 他直接进场 5倍杠杆 成交在零点零四七上下 他的解释是"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "以太坊已经起来了 市场热了 这时候就可以激进一点 不能再等它涨到前高才去打突破 5月23日上午"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "三条都满足 等针尖企稳 出了拐点就接 不要一路往下接 止损不能放在虚的位置 要放在实体支撑区再往下一点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "价格冲过了3月的前高零点零七 到零点零七二又砸回零点零六三 他在零点零六五上下减掉了一半 当晚10点"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

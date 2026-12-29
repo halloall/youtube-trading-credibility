@@ -32,10 +32,29 @@
       "1%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "If I tell you with a base of around 2 and 1/2 million people listening to me, even if just 1% of you act on what I say in terms of what I think the market's going to do, where my stop loss would be public, you're all going to try to do the same thing, even though I tell you not to do that."
+    },
+    "target_rule": null
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

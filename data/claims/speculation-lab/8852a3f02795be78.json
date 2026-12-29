@@ -35,10 +35,30 @@
       "15 次交易"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 73.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "其中 11 次成功止盈 胜率超过 73%"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
-  "confidence": 0.65,
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.6,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

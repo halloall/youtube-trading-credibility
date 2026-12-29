@@ -34,10 +34,30 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Premium is at this or higher in the opening range gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, exit/stop/target rule.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

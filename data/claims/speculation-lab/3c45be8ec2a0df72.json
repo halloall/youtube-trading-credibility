@@ -39,10 +39,29 @@
       "百分之五"
     ]
   },
-  "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 0.9,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "在打到止损之前 碰上一天收盘比买价高 太容易了 代价是赚的时候赚得少 亏的时候亏得多 赚钱的单子平均赚百分之二"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.6,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "pending"
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
 }

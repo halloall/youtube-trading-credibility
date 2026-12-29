@@ -34,10 +34,38 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "000 但是这堆订单最后一键全平亏了 但是方向没错 如果当时仓位放小一点就 不会那么快触及止损"
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "最后盈利的幅度还会很可观 止损止盈可以是涨40%止损 跌50%止盈 也就是盈亏比要在1:1以上"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

@@ -1,0 +1,122 @@
+{
+  "claim_id": "8b47d510ec6f989b",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "lEraW1ntbag",
+  "source_url": "https://www.youtube.com/watch?v=lEraW1ntbag",
+  "published_at": null,
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
+  "language": "zh-Hans",
+  "quoted_text": "不到四个月 最高涨到一百二十一块三 赚了百分之四十还多 第二笔是他比赛那年做的超微电脑 用的是回踩买 之前它两次涨到三百零六美元附近都掉了下来 1 月初才放量冲过去 他没有追 而是等它回踩到三百零六附近 前面两次的高点 二十日均线 再加上一条被突破的下降趋势线 三样支撑叠在一起 他就在这里买进 当天收盘后 公司提前公布业绩 比原来的预期好很多 第二天股价涨了百分之三十六 后来股价涨到上方的阻力位 他在六百三十美元附近全部卖掉 这一笔赚了百分之一百零六 用的就是趁强卖 他爱人那年在同一个组拿了第二",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "前面两次的高点 二十日均线 再加上一条被突破的下降趋势线 三样支撑叠在一起 他就在这里买进",
+  "exit_rule": "一种叫趁强卖 涨到前面的阻力位 也就是以前涨到这里就掉头的价位 或者赚到风险的好几倍就卖 比如止损是五个点",
+  "stop_rule": "了 止损最好在三到五个点 七八个点就是极限了 仓位是倒着算 先定这一笔最多亏账户的多少 他平时一笔只亏账户的千分之三左右 比如十万美元的账户 一笔最多亏三百五十美元 一百美元买进 九十五美元止损 一股亏五美元 就买七十股",
+  "target_rule": null,
+  "risk_rule": "他在六百三十美元附近全部卖掉 这一笔赚了百分之一百零六 用的就是趁强卖 他爱人那年在同一个组拿了第二",
+  "filters": [
+    "moving_average",
+    "breakout",
+    "pullback",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "不到四个月 最高涨到一百二十一块三 赚了百分之四十还多 第二笔是他比赛那年做的超微电脑 用的是回踩买 之前它两次涨到三百零六美元附近都掉了下来 1 月初才放量冲过去 他没有追 而是等它回踩到三百零六附近",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 40.0,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "百分之四十",
+      "百分之三十六",
+      "百分之一百零六",
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1572,
+    2942
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "stop",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "之前它两次涨到三百零六美元附近都掉了下来 1 月初才放量冲过去 他没有追 而是等它回踩到三百零六附近"
+      },
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "前面两次的高点 二十日均线 再加上一条被突破的下降趋势线 三样支撑叠在一起 他就在这里买进"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "前面两次的高点 二十日均线 再加上一条被突破的下降趋势线 三样支撑叠在一起 他就在这里买进"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "当天收盘后 公司提前公布业绩 比原来的预期好很多 第二天股价涨了百分之三十六 后来股价涨到上方的阻力位"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5.0,
+      "unit": "points",
+      "text": "了 止损最好在三到五个点 七八个点就是极限了 仓位是倒着算 先定这一笔最多亏账户的多少 他平时一笔只亏账户的千分之三左右"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "一种叫趁强卖 涨到前面的阻力位 也就是以前涨到这里就掉头的价位 或者赚到风险的好几倍就卖 比如止损是五个点"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 1.0,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

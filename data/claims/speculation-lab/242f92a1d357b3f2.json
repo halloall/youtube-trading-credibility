@@ -38,10 +38,47 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "趁第一波涨势先卖掉三分之一到一半 同时把止损挪到买入价 剩下的用均线跟 涨得快的看十日线 慢的看二十日线"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 1.0,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

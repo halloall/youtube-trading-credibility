@@ -1,0 +1,98 @@
+{
+  "claim_id": "e98e001fd9836580",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3Fxp9ZWWD3A",
+  "source_url": "https://www.youtube.com/watch?v=3Fxp9ZWWD3A",
+  "published_at": "2026-12-12T04:12:43Z",
+  "title": "11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！",
+  "language": "zh-Hans",
+  "quoted_text": "改了好几处 先是加了一条 外包线的实体要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价 第二天一开盘就空 说实体这一条是 Larry 书里的 其实书里没有 做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个 ATR ATR 就是过去十四天里 每天最高价和最低价平均差多少 做空就反过来 止损放在外包线最高价上面 再多留一个 ATR 回测用的日线 一天是从北京时间早上八点算起的 所以每天八点日线一收完 有信号就马上下单 出场学的是 Larry",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "改了好几处 先是加了一条 外包线的实体要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个 ATR ATR 就是过去十四天里",
+  "exit_rule": "有赚就走 开盘既然就是前一天的收盘 那就改成看收盘 哪天收盘比买的价高 日线一收完就卖掉 不等大行情 买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月",
+  "stop_rule": "做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个 ATR ATR 就是过去十四天里 每天最高价和最低价平均差多少 做空就反过来 止损放在外包线最高价上面 再多留一个 ATR 回测用的日线",
+  "target_rule": "默认设置跟测的时候不一样 默认的止盈要等涨回外包线的最高价 止损也只多留了很小一段 不改设置直接加到图表上 胜率只有两成多 算下来是亏钱的 想跟那期的数对上 要在设置里把止盈模式选成 FPO 缓冲倍速改成一",
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "改了好几处 先是加了一条 外包线的实体要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 每天最高价和最低价平均差多少 做空就反过来 止损放在外包线最高价上面 再多留一个 ATR 回测用的日线",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    762,
+    2011
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个 ATR ATR 就是过去十四天里"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "每天最高价和最低价平均差多少 做空就反过来 止损放在外包线最高价上面 再多留一个 ATR 回测用的日线"
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个 ATR ATR 就是过去十四天里"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "默认设置跟测的时候不一样 默认的止盈要等涨回外包线的最高价 止损也只多留了很小一段 不改设置直接加到图表上"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

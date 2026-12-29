@@ -1,0 +1,77 @@
+{
+  "claim_id": "43014da1afe184de",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "day10LMTapg",
+  "source_url": "https://www.youtube.com/watch?v=day10LMTapg",
+  "published_at": null,
+  "title": "在日本凶宅里做交易的明星，35万的账户做日内交易赚6个亿，日本最神秘的交易员梅木！！",
+  "language": "zh-Hans",
+  "quoted_text": "九点到十点半成交特别活跃 所以才好赚 再往后做 大部分都亏在了十点半以后和下午 因为那时候成交量少 盯着涨幅榜的人也走了 手里有股票的想卖的人反而多 同样的策略就不好用 所以现在十点半以前能做的就做 过了十点半基本他就不再交易 卖要看当初为什么买 按价格走势买的 买进去就是觉得它会从这儿往上走 跌回买价下面 就可以马上砍 走得跟想的不一样 也卖 觉得跌不破的位置跌破了 又回不来 也卖 有别的理由买的 比如大户反复拉过好几次 觉得过几天还可能再拉 就可以先不砍 最怕的是拿着亏损单去等",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "过了十点半基本他就不再交易 卖要看当初为什么买 按价格走势买的 买进去就是觉得它会从这儿往上走",
+  "exit_rule": "前一天宣布开始卖 GPU 服务器 九点零三分开在一千零八十三 他赚了四万就先卖了 九点二十六分",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    398,
+    2641
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "跌回买价下面 就可以马上砍 走得跟想的不一样 也卖 觉得跌不破的位置跌破了 又回不来 也卖"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "前一天宣布开始卖 GPU 服务器 九点零三分开在一千零八十三 他赚了四万就先卖了 九点二十六分"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

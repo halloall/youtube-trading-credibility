@@ -1,0 +1,102 @@
+{
+  "claim_id": "7b7b177c3f18b70c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "只能去开会员 这个综合体把三十多个常用指标装进了一个里面 加上去只占一个名额 里面却能同时开十几个 用法是先选一个领先指标出信号 再勾几个确认指标 三根 K 线之内 确认指标也都跟上了 图上才标做多或做空 等不齐这次就作废 比如做 Vegas 的趋势 可以拿半趋势指标当领先 再用一百六十九均线和另一个动量指标当确认 它只管什么时候进 止损还得自己放 照前面 ATR 那个分档来就行 确认指标也别挑算法差不多的 像 MACD 和 RSI 都只用收盘价算 十次里有七次都是一个方向 叠在一起等于数了两遍 这十个指标",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "用法是先选一个领先指标出信号 再勾几个确认指标 三根 K 线之内 确认指标也都跟上了 图上才标做多或做空",
+  "exit_rule": null,
+  "stop_rule": "它只管什么时候进 止损还得自己放 照前面 ATR 那个分档来就行 确认指标也别挑算法差不多的",
+  "target_rule": "笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块 做空止损在两万零二百 目标是下面一万九千二的订单块",
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "atr",
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "等不齐这次就作废 比如做 Vegas 的趋势 可以拿半趋势指标当领先 再用一百六十九均线和另一个动量指标当确认 像 MACD 和 RSI 都只用收盘价算 十次里有七次都是一个方向 叠在一起等于数了两遍 这十个指标",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 10,
+    "period": null,
+    "raw": [
+      "十次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3569,
+    4917
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "像 MACD 和 RSI 都只用收盘价算 十次里有七次都是一个方向 叠在一起等于数了两遍 这十个指标"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "像 MACD 和 RSI 都只用收盘价算 十次里有七次都是一个方向 叠在一起等于数了两遍 这十个指标"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "等不齐这次就作废 比如做 Vegas 的趋势 可以拿半趋势指标当领先 再用一百六十九均线和另一个动量指标当确认"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "order_block",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块 做空止损在两万零二百 目标是下面一万九千二的订单块"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

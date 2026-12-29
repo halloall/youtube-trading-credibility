@@ -1,0 +1,110 @@
+{
+  "claim_id": "64e0f0162fb14438",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "第二个是整理期 最好能持续两周到两个月 整理区的价格 通常会形成更高的低点 并且价格区间逐渐收窄 越标准越好 这表示卖方的抛压正在减弱 买方的力量在逐渐增加 如果整理区间的形态 在日线或周线图上形成了高锦旗型 扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入",
+  "exit_rule": null,
+  "stop_rule": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 但是止损的宽度 不能超过平均日波动幅度ADL 或平均真实波幅ATR的值 也就是说 如果一只股票的ADR是5%",
+  "target_rule": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1868
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现"
+      },
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

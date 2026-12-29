@@ -1,0 +1,75 @@
+{
+  "claim_id": "cf95e3ac6b153408",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "day10LMTapg",
+  "source_url": "https://www.youtube.com/watch?v=day10LMTapg",
+  "published_at": null,
+  "title": "在日本凶宅里做交易的明星，35万的账户做日内交易赚6个亿，日本最神秘的交易员梅木！！",
+  "language": "zh-Hans",
+  "quoted_text": "他又马上买回来 这只赚了四十一万 另外他还买了两万股一只来回暴涨暴跌的票 一百零三日元 拿着过夜 当天收在九十 他复盘说 专门为这天准备的九只里 有三只都摸到了涨停 票没选错 可同一时间只能做一两只 九点那一下挑错了 要是一开盘就在第二只和第三只上好好买进 他估计能赚六七十万 好了 娱乐节目没有任何投资建议 检查一下是否点击了订阅按钮 祝你早安午安晚安 拜拜",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "九点那一下挑错了 要是一开盘就在第二只和第三只上好好买进 他估计能赚六七十万 好了 娱乐节目没有任何投资建议",
+  "exit_rule": "第三只 前一天宣布开始卖 GPU 服务器 九点零三分开在一千零八十三 他赚了四万就先卖了 九点二十六分",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1550,
+    2730
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "九点那一下挑错了 要是一开盘就在第二只和第三只上好好买进 他估计能赚六七十万 好了 娱乐节目没有任何投资建议"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "第三只 前一天宣布开始卖 GPU 服务器 九点零三分开在一千零八十三 他赚了四万就先卖了 九点二十六分"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

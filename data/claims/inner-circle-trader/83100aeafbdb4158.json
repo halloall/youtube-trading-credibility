@@ -1,0 +1,66 @@
+{
+  "claim_id": "83100aeafbdb4158",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "MD1Ts09dkYs",
+  "source_url": "https://www.youtube.com/watch?v=MD1Ts09dkYs",
+  "published_at": null,
+  "title": "NQ Trade Review & Deep Dive Into Price Delivery",
+  "language": "en",
+  "quoted_text": "You're a cowboy, you trade forex. So now, because I was aiming for this, this entry doesn't fit the criteria for me to be buying at or below equilibrium of the range I'm trading in from where I'm entering and where I think the uh the move is complete for me or terminus initially was my terminus was here.",
+  "asset_class": "fx",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So now, because I was aiming for this, this entry doesn't fit the criteria for me to be buying at or below equilibrium of the range I'm trading in from where I'm entering and where I think the uh the move is complete for me or terminus initially was my terminus was here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25125,
+    27430
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So now, because I was aiming for this, this entry doesn't fit the criteria for me to be buying at or below equilibrium of the range I'm trading in from where I'm entering and where I think the uh the move is complete for me or terminus initially was my terminus was here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

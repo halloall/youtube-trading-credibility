@@ -1,0 +1,98 @@
+{
+  "claim_id": "8f3bdf422b8b8dae",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "NeHq9a51py8",
+  "source_url": "https://www.youtube.com/watch?v=NeHq9a51py8",
+  "published_at": null,
+  "title": "小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！",
+  "language": "zh-Hans",
+  "quoted_text": "仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破 埃克森美孚涨得比整个板块还快 一个月 它就从一百二十六涨到了一百五十七 2 月中它回调了三天 跌回九日均线附近 但还是在二十日均线上面 这就是他要的浅回调 2 月 17 日盘中价格开始反弹 他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分 再看一做空的例子 7 月中 标普五百涨不动了 纳指也在走弱 他判断接下来几周会往下走 7 月",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "再看一做空的例子 7 月中 标普五百涨不动了 纳指也在走弱 他判断接下来几周会往下走 7 月",
+  "exit_rule": "他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破",
+  "filters": [
+    "moving_average",
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "翻了一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1312,
+    2989
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破"
+      },
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "跌回九日均线附近 但还是在二十日均线上面 这就是他要的浅回调 2 月 17 日盘中价格开始反弹"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "他和搭档就买了看涨期权 价格是一块六 第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -34,10 +34,38 @@
       "10%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "反而突破了你的绝对防守线 就说明泡沫还在继续 就必须无条件硬性止损出局 不留一点幻想 由于波动幅度较大"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10%"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.65,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

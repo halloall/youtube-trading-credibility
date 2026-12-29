@@ -1,0 +1,74 @@
+{
+  "claim_id": "98460c14cfe17771",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "vCpIqynkpzI",
+  "source_url": "https://www.youtube.com/watch?v=vCpIqynkpzI",
+  "published_at": null,
+  "title": "This One Strategy Nails MEGA MOVES (12 Years Backtested)",
+  "language": "en",
+  "quoted_text": "Look, I'm going to be honest with you. The first time I started trading, I completely skipped that step. I would open up the chart and I would see low quality, low time frame candlesticks and I would think this looks like a decent breakout and I would enter a trade here and I would buy at that zone and put a stop-loss underneath. But typically here is what would happen next. Boom.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I would open up the chart and I would see low quality, low time frame candlesticks and I would think this looks like a decent breakout and I would enter a trade here and I would buy at that zone and put a stop-loss underneath.",
+  "exit_rule": null,
+  "stop_rule": "I would open up the chart and I would see low quality, low time frame candlesticks and I would think this looks like a decent breakout and I would enter a trade here and I would buy at that zone and put a stop-loss underneath.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2450,
+    4833
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I would open up the chart and I would see low quality, low time frame candlesticks and I would think this looks like a decent breakout and I would enter a trade here and I would buy at that zone and put a stop-loss underneath."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I would open up the chart and I would see low quality, low time frame candlesticks and I would think this looks like a decent breakout and I would enter a trade here and I would buy at that zone and put a stop-loss underneath."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

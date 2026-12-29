@@ -1,0 +1,82 @@
+{
+  "claim_id": "5e6dcb9ab9e45324",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "有多头信号就可以去尝试 止损幅度大的就需要缩小仓位 赌的就是创新低的次数有限 上方的空间够大 这种突破方法 可能经常会被打损 但是只要抓住一次机会 就能弥补损失 接着说心态 心态最重要 但心态主要取决于仓位管理的好坏 浪浪的胜率只有42%左右 但是盈利曲线能做到没有大回撤 主要归功于他分仓做得好 即使连续亏损也没事 容错率非常高 分仓的意思是 比如我们能拿出3万美元做合约 把它分成三份 每份是1万美元 每次只用其中的一份去开仓 如果亏钱了 比如亏了1",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "每份是1万美元 每次只用其中的一份去开仓 如果亏钱了 比如亏了1",
+  "exit_rule": null,
+  "stop_rule": "如果在这种高点位置做突破 有效止损幅度就会 太大",
+  "target_rule": null,
+  "risk_rule": "有多头信号就可以去尝试 止损幅度大的就需要缩小仓位 赌的就是创新低的次数有限 上方的空间够大 但心态主要取决于仓位管理的好坏 浪浪的胜率只有42%左右 但是盈利曲线能做到没有大回撤 主要归功于他分仓做得好",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "有多头信号就可以去尝试 止损幅度大的就需要缩小仓位 赌的就是创新低的次数有限 上方的空间够大 这种突破方法 可能经常会被打损 但是只要抓住一次机会 就能弥补损失 接着说心态 心态最重要",
+  "claimed_numbers": {
+    "win_rate_pct": 42.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "42%",
+      "一次机会"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    551,
+    2778
+  ],
+  "context_fill_parts": [
+    "asset",
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "这种突破方法 可能经常会被打损 但是只要抓住一次机会 就能弥补损失 接着说心态 心态最重要"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果在这种高点位置做突破 有效止损幅度就会 太大"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

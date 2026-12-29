@@ -38,10 +38,79 @@
       "八倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "价格回到这里 经常会有反应 先看结构 上涨的时候前一个高点被突破 图上会标 BOS 代表趋势还在"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "要是前一个低点被跌破 会标 CHoCH 趋势就可能要变了 再看位置 上涨的时候只在波段的下半段"
+      },
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "也就是平衡区下面找做多的位置 上半段不追高 进场看订单块 价格往上突破一个订单块 回踩的时候做多"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "也就是平衡区下面找做多的位置 上半段不追高 进场看订单块 价格往上突破一个订单块 回踩的时候做多"
+      },
+      {
+        "block": "price_action",
+        "indicator": "order_block",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "做空止损在两万零二百 目标是下面一万九千二的订单块 一天多以后就到了 盈亏比八倍多 那期还配了枢轴点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 1.0,
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

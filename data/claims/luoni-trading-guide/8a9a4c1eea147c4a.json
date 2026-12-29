@@ -34,10 +34,30 @@
     "period": null,
     "raw": []
   },
-  "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 0.75,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.6,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "pending"
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
 }

@@ -1,0 +1,81 @@
+{
+  "claim_id": "9be03d847f2ef0c1",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "SNSNzsFt9Ec",
+  "source_url": "https://www.youtube.com/watch?v=SNSNzsFt9Ec",
+  "published_at": null,
+  "title": "这人厉害，韩媒说AOA是韩国顶级的炒币高手！！一个人赚了2.4 亿美元，拿走3537个比特币，把账户翻了40000多倍，实盘收益排行榜榜二，而且公开了140多万条成交记录！！",
+  "language": "zh-Hans",
+  "quoted_text": "晚上七点半 价格跌到三万五千八 比均价低了一成多 按规矩百分之五就该认错 但他开始扛单 八点四十八分市场崩了 几分钟砸到三万三 这才开始砍 往下砸的时候先砍了一半 最低砸到两万八千一百五十七 剩下的等反弹到三万二到三万四之间砍完 以太坊也全卖了 前后四十分钟 砍完马上反手做空 这一天亏了两百八十一个比特币 差不多一千万美元 是他这四年里亏得最多的一天 前面说过 两倍杠杆亏百分之五 就是亏掉账户的一成 他扛到一成多之后才开始砍 这个账户一天就亏了四成还多 不过还好 这只占他当时全部资产的一成多 多亏当时他没有把资金放到一个交易所",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "以太坊也全卖了 前后四十分钟 砍完马上反手做空 这一天亏了两百八十一个比特币 差不多一千万美元",
+  "exit_rule": "便宜了就买 贵了就卖 再看一个没守规矩亏钱砍仓的 二零二一年 5 月 19 日 比特币从四万三往下跌",
+  "stop_rule": null,
+  "target_rule": "比预想的更快到了目标 也要马上走 拿不准还要不要拿 就先平一半仓位 波段单赚到总资金的百分之五",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "晚上七点半 价格跌到三万五千八 比均价低了一成多 按规矩百分之五就该认错 但他开始扛单 八点四十八分市场崩了 以太坊也全卖了 前后四十分钟 砍完马上反手做空 这一天亏了两百八十一个比特币 差不多一千万美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之五",
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1811,
+    3173
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "晚上七点半 价格跌到三万五千八 比均价低了一成多 按规矩百分之五就该认错 但他开始扛单 八点四十八分市场崩了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": 0.5,
+      "text": "比预想的更快到了目标 也要马上走 拿不准还要不要拿 就先平一半仓位 波段单赚到总资金的百分之五"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

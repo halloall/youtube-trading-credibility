@@ -1,0 +1,69 @@
+{
+  "claim_id": "775cf8c922c415c2",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMURCHLnZVE",
+  "source_url": "https://www.youtube.com/watch?v=hMURCHLnZVE",
+  "published_at": null,
+  "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+  "language": "en",
+  "quoted_text": "So now based on the information that I gave you, we are oversold and we're right at support. What would you do here? Buy or sell? If you thought buy, you're exactly right. This is the exact area where the price started to bounce of that zone.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy or sell? If you thought buy, you're exactly right.",
+  "exit_rule": "Buy or sell?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7209,
+    9451
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So now based on the information that I gave you, we are oversold and we're right at support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

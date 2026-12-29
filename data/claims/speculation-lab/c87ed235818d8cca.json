@@ -35,10 +35,38 @@
       "2%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "那就抱着亏完的打算 把止损放在爆仓价前面1%到2% 有这种心态 才拿得住几倍的浮盈 止损最怕犹犹豫豫"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "最差也会剩个零头 止盈要等有了浮盈再考虑 中线不能赚一点就走 我的标准是以太至少赚150点"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
-  "confidence": 0.7,
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.75,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

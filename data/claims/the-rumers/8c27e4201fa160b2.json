@@ -1,0 +1,71 @@
+{
+  "claim_id": "8c27e4201fa160b2",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lUr32iqWHz8",
+  "source_url": "https://www.youtube.com/watch?v=lUr32iqWHz8",
+  "published_at": null,
+  "title": "My Simple 3-Step Swing Strategy",
+  "language": "en",
+  "quoted_text": "worst the so-called sucker move this means retail Traders are getting sucked in to buy breakouts and buy into resistance we are not going to do that anymore we are going to be looking instead to short sell around this areas because we're aligned with the big picture once we have this 3 to5 green candlestick I want to see one red Candlestick first and typically that",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "worst the so-called sucker move this means retail Traders are getting sucked in to buy breakouts and buy into resistance",
+  "exit_rule": "we are not going to do that anymore we are going to be looking instead to short sell around this areas because we're aligned",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11203,
+    13570
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "worst the so-called sucker move this means retail Traders are getting sucked in to buy breakouts and buy into resistance"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

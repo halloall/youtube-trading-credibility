@@ -42,10 +42,30 @@
       "一次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "再减掉百分之二 六倍多的杠杆 以太坊跌百分之十四就会被强平 开十倍 是跌百分之八 滚仓哥一开始并不顺"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
   "confidence": 0.5,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

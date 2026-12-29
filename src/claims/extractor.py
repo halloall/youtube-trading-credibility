@@ -14,10 +14,11 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from .complete_rules import analyze_rule_sentences
 from .schema import validate_claim
 
 EXTRACTOR = "rule_based"
-EXTRACTOR_VERSION = "rules-v1"
+EXTRACTOR_VERSION = "rules-v2"
 MAX_QUOTE_CHARS = 400
 
 # ---------------------------------------------------------------------------
@@ -700,20 +701,34 @@ def _is_candidate_sentence(sentence: str) -> bool:
     return False
 
 
-def _classify_rule_fields(sentences: list[str]) -> dict[str, Any]:
-    # Stop is checked before exit so "止损" does not get swallowed as exit.
+def _classify_rule_fields(sentences: list[str], analysis: dict[str, Any] | None = None) -> dict[str, Any]:
+    # Keep the original loose rule fields so candidate identity and counts stay
+    # stable; the stricter complete-rule detector drives testability and
+    # rules_normalised.
     entry = _first_matching(sentences, ENTRY_RE)
     stop = _first_matching(sentences, STOP_RE)
     target = _first_matching(sentences, TARGET_RE)
     exit_rule = _first_matching(sentences, EXIT_RE)
     risk = _first_matching(sentences, RISK_RE)
-    return {
+    fields = {
         "entry_rule": entry,
         "exit_rule": exit_rule,
         "stop_rule": stop,
         "target_rule": target,
         "risk_rule": risk,
     }
+    if analysis:
+        # Only overwrite parts that came from the widened context (or that the
+        # strict detector found explicitly while the loose field was empty).
+        if not fields["stop_rule"] and analysis.get("has_stop"):
+            fields["stop_rule"] = analysis.get("stop_rule")
+        if not fields["target_rule"] and analysis.get("has_target"):
+            fields["target_rule"] = analysis.get("target_rule")
+        if not fields["exit_rule"] and analysis.get("has_exit"):
+            fields["exit_rule"] = analysis.get("exit_rule")
+        if not fields["entry_rule"] and analysis.get("has_entry"):
+            fields["entry_rule"] = analysis.get("entry_rule")
+    return fields
 
 
 def _normalise_signature_text(value: str | None) -> str:
@@ -748,52 +763,46 @@ def make_claim_id(channel_key: str, claim: dict[str, Any]) -> str:
 def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
     has_asset = bool(claim.get("assets"))
     has_tf = bool(claim.get("timeframe"))
-    has_entry = bool(claim.get("entry_rule"))
-    has_exit = bool(claim.get("exit_rule"))
-    has_stop = bool(claim.get("stop_rule"))
-    has_target = bool(claim.get("target_rule"))
+    normalised = claim.get("rules_normalised") or {}
+    has_entry = bool(normalised.get("entry_blocks"))
+    has_stop = bool(normalised.get("stop_rule"))
+    has_target_or_exit = bool(normalised.get("target_rule"))
     has_risk = bool(claim.get("risk_rule"))
     has_filters = bool(claim.get("filters"))
     has_numbers = claimed_numbers_present(claim.get("claimed_numbers") or {})
     has_direction = claim.get("direction") in ("long", "short", "both")
 
     score = 0.10
-    score += 0.20 if has_asset else 0.0
+    score += 0.15 if has_asset else 0.0
     score += 0.15 if has_tf else 0.0
     score += 0.15 if has_entry else 0.0
-    score += 0.05 if has_exit else 0.0
-    score += 0.10 if has_stop else 0.0
-    score += 0.05 if has_target else 0.0
+    score += 0.15 if has_stop else 0.0
+    score += 0.15 if has_target_or_exit else 0.0
     score += 0.05 if has_risk else 0.0
     score += 0.05 if has_filters else 0.0
-    score += 0.10 if has_numbers else 0.0
-    score += 0.05 if has_direction else 0.0
+    score += 0.05 if has_numbers else 0.0
+    # Keep confidence in familiar range; direction is reflected in rules.
+    if has_direction:
+        score += 0.0
 
     missing: list[str] = []
+    has_asset_or_tf = has_asset or has_tf
     if not has_asset and not has_tf:
         score = min(score, 0.20)
         testability = "not_testable"
         reason = "No asset and no timeframe named; cannot map the rule to market data."
-    elif not has_asset or not has_tf:
-        score = min(score, 0.55)
-        if not has_asset:
-            missing.append("asset")
-        if not has_tf:
-            missing.append("timeframe")
-        if not has_entry:
-            missing.append("entry_rule")
-        if not (has_exit or has_stop or has_target):
-            missing.append("exit/stop/target rule")
-        testability = "partly_testable"
-        reason = "Missing: " + ", ".join(missing) + "."
-    elif has_entry and (has_exit or has_stop or has_target):
+    elif has_entry and has_stop and has_target_or_exit and has_asset_or_tf:
         testability = "testable"
-        reason = "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule."
+        reason = "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset."
     else:
         if not has_entry:
-            missing.append("entry_rule")
-        if not (has_exit or has_stop or has_target):
-            missing.append("exit/stop/target rule")
+            missing.append("entry condition")
+        if not has_stop:
+            missing.append("stop/invalidation")
+        if not has_target_or_exit:
+            missing.append("target/exit")
+        if not has_asset_or_tf:
+            missing.append("timeframe or asset")
         testability = "partly_testable"
         reason = "Missing: " + ", ".join(missing) + "."
 
@@ -805,19 +814,183 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
 # Main entry point
 # ---------------------------------------------------------------------------
 
+def _direction_from_entry(entry_rule: str | None, fallback: str | None) -> str | None:
+    text = entry_rule or ""
+    long_hit = bool(
+        re.search(r"(?<![\w-])buy|go\s+long|买入|买进|做多|多头|long\s+entry", text, re.I)
+    )
+    short_hit = bool(
+        re.search(r"go\s+short|sell\s+short|short\s+entry|做空|卖空|开空|空头|做空头", text, re.I)
+    )
+    if long_hit and short_hit:
+        return "both"
+    if long_hit:
+        return "long"
+    if short_hit:
+        return "short"
+    return fallback if fallback in ("long", "short", "both") else None
+
+
+def _find_quote_span(source_text: str, quoted_text: str) -> tuple[int, int] | None:
+    """Locate the exact quote in the source text (exact then normalised fallback)."""
+    idx = source_text.find(quoted_text)
+    if idx != -1:
+        return idx, idx + len(quoted_text)
+
+    def stream(value: str) -> tuple[str, list[int]]:
+        chars: list[str] = []
+        positions: list[int] = []
+        for i, ch in enumerate(value):
+            if ch.isalnum() or "\u4e00" <= ch <= "\u9fff":
+                chars.append(ch.lower())
+                positions.append(i)
+        return "".join(chars), positions
+
+    q_stream, _ = stream(quoted_text)
+    if not q_stream:
+        return None
+    s_stream, positions = stream(source_text)
+    pos = s_stream.find(q_stream)
+    if pos == -1:
+        return None
+    return positions[pos], positions[pos + len(q_stream) - 1] + 1
+
+
+def _merge_from_context(
+    context_text: str,
+    analysis: dict[str, Any],
+    assets: list[str],
+    asset_class: str | None,
+    timeframe: str | None,
+) -> tuple[list[str], str | None, str | None, list[str]]:
+    """Fill only missing parts from a widened context slice; never overwrite."""
+    filled: list[str] = []
+    if not context_text.strip():
+        return assets, asset_class, timeframe, filled
+    context_sentences = split_sentences(context_text)
+    ctx = analyze_rule_sentences(context_sentences)
+    if not analysis.get("has_entry") and ctx.get("has_entry"):
+        analysis["has_entry"] = True
+        analysis["has_condition"] = True
+        analysis["entry_blocks"] = ctx.get("entry_blocks")
+        if not analysis.get("entry_rule"):
+            analysis["entry_rule"] = ctx.get("entry_rule")
+        filled.append("entry_condition")
+    elif (
+        not analysis.get("has_entry")
+        and analysis.get("has_entry_action")
+        and ctx.get("has_condition")
+        and ctx.get("condition_blocks")
+    ):
+        analysis["has_entry"] = True
+        analysis["has_condition"] = True
+        analysis["entry_blocks"] = ctx.get("condition_blocks")
+        filled.append("entry_condition")
+    if not analysis.get("has_stop") and ctx.get("has_stop"):
+        analysis["has_stop"] = True
+        analysis["stop_rule"] = ctx.get("stop_rule")
+        analysis["stop_normalised"] = ctx.get("stop_normalised")
+        filled.append("stop")
+    if not analysis.get("has_target_or_exit") and ctx.get("has_target_or_exit"):
+        if ctx.get("has_target"):
+            analysis["has_target"] = True
+            analysis["target_rule"] = ctx.get("target_rule")
+            filled.append("target")
+        if ctx.get("has_exit"):
+            analysis["has_exit"] = True
+            analysis["exit_rule"] = ctx.get("exit_rule")
+            filled.append("exit")
+        if not analysis.get("has_target_or_exit"):
+            filled.append("target_or_exit")
+        analysis["has_target_or_exit"] = True
+        analysis["target_normalised"] = ctx.get("target_normalised")
+    ctx_assets, ctx_class = detect_assets(context_text)
+    if not assets and ctx_assets:
+        assets = ctx_assets
+        asset_class = asset_class or ctx_class
+        filled.append("asset")
+    if timeframe is None:
+        ctx_tf = detect_timeframe(context_text)
+        if ctx_tf:
+            timeframe = ctx_tf
+            filled.append("timeframe")
+    return assets, asset_class, timeframe, filled
+
+
 def _claim_from_window(
     *,
     meta: dict[str, Any],
     quoted_text: str,
     window_sentences: list[str],
+    source_text: str | None = None,
 ) -> dict[str, Any]:
     assets, asset_class = detect_assets(quoted_text)
     timeframe = detect_timeframe(quoted_text)
     direction = detect_direction(quoted_text)
     regime = detect_regime(quoted_text)
     filters = detect_filters(quoted_text)
-    fields = _classify_rule_fields(window_sentences)
+    analysis = analyze_rule_sentences(window_sentences)
     numbers = extract_claimed_numbers(quoted_text)
+
+    filled_from_context = False
+    context_fill_range: list[int] | None = None
+    filled_parts: list[str] = []
+
+    def missing_parts() -> bool:
+        return (
+            not analysis.get("has_entry")
+            or not analysis.get("has_stop")
+            or not analysis.get("has_target_or_exit")
+            or not assets
+            or timeframe is None
+        )
+
+    if source_text is not None and analysis.get("has_entry") and missing_parts():
+        span = _find_quote_span(source_text, quoted_text)
+        if span is not None:
+            quote_start, quote_end = span
+            after_start, after_end = quote_end, min(len(source_text), quote_end + 1000)
+            before_start, before_end = max(0, quote_start - 1000), quote_start
+            after_used = False
+            before_used = False
+            if after_end > after_start:
+                after_used = True
+                assets, asset_class, timeframe, added = _merge_from_context(
+                    source_text[after_start:after_end], analysis, assets, asset_class, timeframe
+                )
+                filled_parts.extend(p for p in added if p not in filled_parts)
+            if missing_parts() and before_end > before_start:
+                before_used = True
+                assets, asset_class, timeframe, added = _merge_from_context(
+                    source_text[before_start:before_end], analysis, assets, asset_class, timeframe
+                )
+                filled_parts.extend(p for p in added if p not in filled_parts)
+            if filled_parts:
+                filled_from_context = True
+                context_fill_range = [
+                    before_start if before_used else quote_start,
+                    after_end if after_used else quote_end,
+                ]
+
+    fields = _classify_rule_fields(window_sentences, analysis)
+    for part in filled_parts:
+        if part == "stop" and analysis.get("stop_rule"):
+            fields["stop_rule"] = analysis.get("stop_rule")
+        elif part == "target" and analysis.get("target_rule"):
+            fields["target_rule"] = analysis.get("target_rule")
+        elif part == "exit" and analysis.get("exit_rule"):
+            fields["exit_rule"] = analysis.get("exit_rule")
+        elif part == "entry_condition" and analysis.get("entry_rule"):
+            fields["entry_rule"] = analysis.get("entry_rule")
+    rule_direction = _direction_from_entry(analysis.get("entry_rule"), direction)
+    rules_normalised: dict[str, Any] = {
+        "asset": assets[0] if assets else None,
+        "timeframe": timeframe,
+        "direction": rule_direction,
+        "entry_blocks": analysis.get("entry_blocks") if analysis.get("has_entry") else None,
+        "stop_rule": analysis.get("stop_normalised") if analysis.get("has_stop") else None,
+        "target_rule": analysis.get("target_normalised") if analysis.get("has_target_or_exit") else None,
+    }
 
     claimed_result: str | None = None
     if claimed_numbers_present(numbers) or (numbers.get("raw") and RESULT_KEYWORDS_RE.search(quoted_text)):
@@ -854,6 +1027,10 @@ def _claim_from_window(
         "costs_mentioned": bool(COSTS_RE.search(quoted_text)),
         "claimed_result": claimed_result,
         "claimed_numbers": numbers,
+        "filled_from_context": filled_from_context,
+        "context_fill_range": context_fill_range,
+        "context_fill_parts": filled_parts,
+        "rules_normalised": rules_normalised,
         "testability": "partly_testable",
         "testability_reason": "",
         "confidence": 0.0,
@@ -896,6 +1073,7 @@ def extract_claims(
             meta=meta,
             quoted_text=quoted_text,
             window_sentences=selected_sentences,
+            source_text=text,
         )
         if claim["confidence"] < float(min_confidence):
             continue

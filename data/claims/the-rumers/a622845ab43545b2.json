@@ -32,10 +32,30 @@
       "80%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 80.0,
+      "unit": "percent",
+      "fraction": 1.0,
+      "text": "What if I was to tell you that with 80% accuracy, at least, I can show you an entry model that can get you down here for your entry and then what you're going to do is you're going to sell into all the liquidity when the rest of the people decide to chase it."
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

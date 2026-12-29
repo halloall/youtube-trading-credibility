@@ -1,0 +1,91 @@
+{
+  "claim_id": "d7e05a3aa9c9c370",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "8xEw0IlH5O8",
+  "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
+  "published_at": null,
+  "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+  "language": "zh-Hans",
+  "quoted_text": "这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做 但他每年亏得最大的单子都出在做空上 所以不建议别人做 三种策略的逻辑是一样的 就是在动得最快的股票上 找止损能放得很近的位置进场 错了亏一点 做多的单子对了就拿上几周到几个月 所以他的胜率很低 二零一九年是百分之二十五 第二年大约百分之三十五 这次讲策略之前先讲仓位 他总是把仓位放在第一位 大多数单子 他一笔只亏账户的百分之零点二五到百分之一 很少超过百分之一 账户还在几百万美元以下的时候",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做 但他每年亏得最大的单子都出在做空上 所以不建议别人做 三种策略的逻辑是一样的 就是在动得最快的股票上",
+  "exit_rule": "比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天 趁第一波涨势先卖掉三分之一到一半 同时把止损挪到买入价 剩下的用均线跟 涨得快的看十日线 慢的看二十日线",
+  "stop_rule": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元 不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR",
+  "target_rule": null,
+  "risk_rule": "二零一九年是百分之二十五 第二年大约百分之三十五 这次讲策略之前先讲仓位 他总是把仓位放在第一位 大多数单子 他一笔只亏账户的百分之零点二五到百分之一 很少超过百分之一 账户还在几百万美元以下的时候",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "但他每年亏得最大的单子都出在做空上 所以不建议别人做 三种策略的逻辑是一样的 就是在动得最快的股票上 找止损能放得很近的位置进场 错了亏一点 做多的单子对了就拿上几周到几个月 所以他的胜率很低",
+  "claimed_numbers": {
+    "win_rate_pct": 25.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之二十五",
+      "百分之三十五",
+      "百分之零",
+      "百分之一"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1495
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

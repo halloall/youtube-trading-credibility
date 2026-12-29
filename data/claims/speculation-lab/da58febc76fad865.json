@@ -1,0 +1,118 @@
+{
+  "claim_id": "da58febc76fad865",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "IC-ysmoTeYM",
+  "source_url": "https://www.youtube.com/watch?v=IC-ysmoTeYM",
+  "published_at": null,
+  "title": "炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现 当价格出现新高 但是RSI和成交量却越来越小 就表示市场超买后 动力也开始减弱 持续买入的资金开始减少 这种背离状态出现后 价格出现反转的概率就比较高 当K线的收盘价跌破趋势线 或者第二根均线的时候 就是平仓或者入场空单的信号 这里均线的参数是七、二十、五十、一百、二百日均线 各位不能开多指标的 可以在TradingView的指标搜索栏搜半神MACD的全称 指标内有5条均线合成一个的均线指标",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "动力也开始减弱 持续买入的资金开始减少 这种背离状态出现后 价格出现反转的概率就比较高 当K线的收盘价跌破趋势线 或者第二根均线的时候 就是平仓或者入场空单的信号 这里均线的参数是七、二十、五十、一百、二百日均线",
+  "exit_rule": "或者第二根均线的时候 就是平仓或者入场空单的信号 这里均线的参数是七、二十、五十、一百、二百日均线",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "divergence",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1631,
+    3045
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "当价格出现新高 但是RSI和成交量却越来越小 就表示市场超买后"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "动力也开始减弱 持续买入的资金开始减少 这种背离状态出现后 价格出现反转的概率就比较高 当K线的收盘价跌破趋势线"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "动力也开始减弱 持续买入的资金开始减少 这种背离状态出现后 价格出现反转的概率就比较高 当K线的收盘价跌破趋势线"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "各位不能开多指标的 可以在TradingView的指标搜索栏搜半神MACD的全称 指标内有5条均线合成一个的均线指标"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "或者第二根均线的时候 就是平仓或者入场空单的信号 这里均线的参数是七、二十、五十、一百、二百日均线"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

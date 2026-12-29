@@ -1,0 +1,133 @@
+{
+  "claim_id": "36444a90ee9339fe",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "这种暴跌通常拉回去的概率很高 可以找位置尝试开浮盈滚仓 第三种是从最低点反弹至少20% 经过长期盘整后 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三 背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9 MACD顶背离的定义就是 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓",
+  "exit_rule": null,
+  "stop_rule": "是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是",
+  "target_rule": "000美金 甚至达到最终目标156",
+  "risk_rule": "使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三",
+  "filters": [
+    "divergence",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这种暴跌通常拉回去的概率很高 可以找位置尝试开浮盈滚仓 第三种是从最低点反弹至少20% 经过长期盘整后 使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 100,
+    "period": null,
+    "raw": [
+      "20%",
+      "100次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10891,
+    13057
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD顶背离的定义就是 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD顶背离的定义就是 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "points",
+      "text": "是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至达到最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 1.0,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

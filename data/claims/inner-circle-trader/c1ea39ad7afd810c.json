@@ -1,0 +1,74 @@
+{
+  "claim_id": "c1ea39ad7afd810c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "djabvhihIM8",
+  "source_url": "https://www.youtube.com/watch?v=djabvhihIM8",
+  "published_at": null,
+  "title": "How New Students Should Start Part 2",
+  "language": "en",
+  "quoted_text": "To the tune of about 500 handles. All right. Well, they keep wanting to sell it off. Lower lower quadrant down here on the daily buy side and sell side inefficiency. If we're going to go higher to take out that buy side, ideally it would do it here after taking these right here cuz breakout artists they're they're trying to sell short here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Lower lower quadrant down here on the daily buy side and sell side inefficiency. If we're going to go higher to take out that buy side, ideally it would do it here after taking these right here cuz breakout artists they're they're trying to sell short here.",
+  "exit_rule": "Well, they keep wanting to sell it off. Lower lower quadrant down here on the daily buy side and sell side inefficiency.",
+  "stop_rule": "Hypothetically we're long with the stop below the low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    271,
+    2613
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If we're going to go higher to take out that buy side, ideally it would do it here after taking these right here cuz breakout artists they're they're trying to sell short here."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Hypothetically we're long with the stop below the low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

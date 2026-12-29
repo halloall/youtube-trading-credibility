@@ -1,0 +1,95 @@
+{
+  "claim_id": "a3ee8890d213ea10",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "4-brwHHZ2zc",
+  "source_url": "https://www.youtube.com/watch?v=4-brwHHZ2zc",
+  "published_at": null,
+  "title": "几百美金做到1950万美金的强人Ross Cameron，他的MACD策略真是暴利，200多万人关注的超级短线交易员，小资金想做大还得看他！！#rosscameron #日内交易 #美股",
+  "language": "zh-Hans",
+  "quoted_text": "很容易错过大行情 比如可以看前高 看整数关口 看关键阻力位 但真正决定是否出厂的 盘中的k线质量和动能状态 如果价格继续往上冲 成交量继续放大 k线看着就很强 那就继续拿 如果冲高以后 开始出现很长的上引线 或者出现一根或几根质量很差 见顶味道很重的k线 就最好先止盈 看到后面那根上影线很长的k线 就是一个很典型的出场信号 这套策略的逻辑不难 先找当天最强的股票 再看相对成交量和流通盘 确认他真的有情绪 有资金有趋势 然后等MACD翻正 价格回踩入场时把止损和盈亏比 算清楚走势强就继续拿k线转弱",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "有资金有趋势 然后等MACD翻正 价格回踩入场时把止损和盈亏比 算清楚走势强就继续拿k线转弱",
+  "exit_rule": "或者出现一根或几根质量很差 见顶味道很重的k线 就最好先止盈 看到后面那根上影线很长的k线 就是一个很典型的出场信号 这套策略的逻辑不难 先找当天最强的股票 再看相对成交量和流通盘 确认他真的有情绪",
+  "stop_rule": "有资金有趋势 然后等MACD翻正 价格回踩入场时把止损和盈亏比 算清楚走势强就继续拿k线转弱",
+  "target_rule": "如果做1万股 这个数字先算出来 然后再看盈利空间够不够大 如果目标位置连2:1都达不到 这笔交易的质量就很一般",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    453,
+    1962
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "有资金有趋势 然后等MACD翻正 价格回踩入场时把止损和盈亏比 算清楚走势强就继续拿k线转弱"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "有资金有趋势 然后等MACD翻正 价格回踩入场时把止损和盈亏比 算清楚走势强就继续拿k线转弱"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "有资金有趋势 然后等MACD翻正 价格回踩入场时把止损和盈亏比 算清楚走势强就继续拿k线转弱"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "如果做1万股 这个数字先算出来 然后再看盈利空间够不够大 如果目标位置连2:1都达不到 这笔交易的质量就很一般"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

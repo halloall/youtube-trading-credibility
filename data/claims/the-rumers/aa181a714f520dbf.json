@@ -1,0 +1,68 @@
+{
+  "claim_id": "aa181a714f520dbf",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lUr32iqWHz8",
+  "source_url": "https://www.youtube.com/watch?v=lUr32iqWHz8",
+  "published_at": null,
+  "title": "My Simple 3-Step Swing Strategy",
+  "language": "en",
+  "quoted_text": "our execution Candlestick I'm going to enter the trade as soon as the price starts going below the low of that John Wick red candle right here as soon as that happens I'm entering short I'm not waiting for that second red Candlestick to close and my stop loss is placed right above now I'm going to show you that life on the chart so that you know exactly how that",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "our execution Candlestick I'm going to enter the trade as soon as the price starts going below the low of that John Wick red candle right here as soon as that happens I'm entering short I'm not waiting for that second red Candlestick to close",
+  "exit_rule": null,
+  "stop_rule": "and my stop loss is placed right above now I'm going to show you that life on the chart so that you know exactly how that",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11939,
+    14303
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "our execution Candlestick I'm going to enter the trade as soon as the price starts going below the low of that John Wick"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

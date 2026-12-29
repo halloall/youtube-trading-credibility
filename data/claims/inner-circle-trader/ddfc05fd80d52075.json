@@ -1,0 +1,69 @@
+{
+  "claim_id": "ddfc05fd80d52075",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rbNhlJSXDaA",
+  "source_url": "https://www.youtube.com/watch?v=rbNhlJSXDaA",
+  "published_at": null,
+  "title": "Enigma FVG Projections & Protractions & Review \\ June 27, 2026",
+  "language": "en",
+  "quoted_text": "And I said, we'll see if it wants to come back down in here. Use this as an inversion for your V gap right there. And then take another run up at this minor buy side. And then halfway point is consequent between this level and an old high which is over here. See that?",
+  "asset_class": "fx",
+  "assets": [
+    "DXY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And then take another run up at this minor buy side.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    589,
+    2857
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "DXY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And then halfway point is consequent between this level and an old high which is over here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

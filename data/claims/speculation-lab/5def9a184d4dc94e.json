@@ -1,0 +1,108 @@
+{
+  "claim_id": "5def9a184d4dc94e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "热门板块的龙头币种 牛市资金轮动到的币种 上涨速度快 动辄就是10%以上的快速涨幅 能让我们最快获得利润并降低杠杆 第三步是入场选择 选定币种之后 有三种入场方式比较好用 第一种是突破开仓 震荡行情 一定不能做 要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候 这种暴跌通常拉回去的概率很高 可以找位置尝试开浮盈滚仓 第三种是从最低点反弹至少20% 经过长期盘整后 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": "neutral",
+  "regime": "牛市",
+  "entry_rule": "第三步是入场选择 选定币种之后 有三种入场方式比较好用 第一种是突破开仓 震荡行情 一定不能做 要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候",
+  "exit_rule": null,
+  "stop_rule": "是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是",
+  "target_rule": "000美金 甚至达到最终目标156",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "热门板块的龙头币种 牛市资金轮动到的币种 上涨速度快 动辄就是10%以上的快速涨幅 能让我们最快获得利润并降低杠杆 要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10737,
+    12989
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "第三步是入场选择 选定币种之后 有三种入场方式比较好用 第一种是突破开仓 震荡行情 一定不能做"
+      },
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "points",
+      "text": "是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至达到最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "dfd796b6ce19b0a2",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "反过来讲 如果B点比A点低 那大概率就是个下跌中继 后面就可能还会继续下跌 第三种是可以结合下跌的 斜率和成交量观察筑底形态 一般来讲 不管是上涨还是下跌的趋势行情 交易量缩小就意味着 多头或者空头的衰竭 下跌的斜率放缓 就是下跌势能在逐渐放缓 成交量逐渐减少 就说明卖出的资金也在减少 这也是一种筑底形态 第三要点是开单加仓 开单分两种情况 一种是不太确定的时候观察行情 然后在一个比较小的区间分批开 这就不涉及加仓的问题 另一种是在确定性高 的时候一次性开满 如果行情符合预期就一直拿着 加仓一般只有在比较大级别",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "第三要点是开单加仓 开单分两种情况 一种是不太确定的时候观察行情 然后在一个比较小的区间分批开 这就不涉及加仓的问题 另一种是在确定性高 的时候一次性开满 如果行情符合预期就一直拿着 加仓一般只有在比较大级别",
+  "exit_rule": "下跌的斜率放缓 就是下跌势能在逐渐放缓 成交量逐渐减少 就说明卖出的资金也在减少 这也是一种筑底形态",
+  "stop_rule": null,
+  "target_rule": "500万美金 相当于一个亿人民币 王健林现在想赚一个小 目标可能都没这么快 仓位重",
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这就不涉及加仓的问题 另一种是在确定性高 的时候一次性开满 如果行情符合预期就一直拿着 加仓一般只有在比较大级别",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4898,
+    7156
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "斜率和成交量观察筑底形态 一般来讲 不管是上涨还是下跌的趋势行情 交易量缩小就意味着 多头或者空头的衰竭"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "500万美金 相当于一个亿人民币 王健林现在想赚一个小 目标可能都没这么快 仓位重"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

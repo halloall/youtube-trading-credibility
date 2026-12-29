@@ -1,0 +1,69 @@
+{
+  "claim_id": "4af719aacfa5e8fe",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "EDfEpVj-8Is",
+  "source_url": "https://www.youtube.com/watch?v=EDfEpVj-8Is",
+  "published_at": null,
+  "title": "This SIMPLE Trading Strategy Paid for My Mercedes (Beginner Friendly)",
+  "language": "en",
+  "quoted_text": "And again, this was right here a previous resistance zone. Therefore, I was expecting more sellers to start stepping in around this zone. And remember what we discussed, we want to sell at the upper part of our box and buy at the lower part of the box. And because we went straight up, I was looking for a short entry. So, in our example, we had our criteria filled.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And remember what we discussed, we want to sell at the upper part of our box and buy at the lower part of the box. And because we went straight up, I was looking for a short entry.",
+  "exit_rule": "And remember what we discussed, we want to sell at the upper part of our box and buy at the lower part of the box.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8041,
+    10407
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And again, this was right here a previous resistance zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

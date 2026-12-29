@@ -1,0 +1,121 @@
+{
+  "claim_id": "6867bbfaf500b2e1",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "创下了低于第一波下跌的低点 价格创了低点 但是这时候的93指标却没有创新低 就形成了底背离 形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在 形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成 背离信号的关键k线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指营可以选择固定比例 指营盈亏笔至少要在1:1以上 第二种超级信号 是骑行形态的四重轮 动用到了指数移动平均线EMA",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在 背离信号的关键k线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场",
+  "exit_rule": "反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则",
+  "stop_rule": "形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7925,
+    10177
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "创下了低于第一波下跌的低点 价格创了低点 但是这时候的93指标却没有创新低 就形成了底背离"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "背离信号的关键k线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

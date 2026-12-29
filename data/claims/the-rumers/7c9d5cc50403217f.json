@@ -1,0 +1,82 @@
+{
+  "claim_id": "7c9d5cc50403217f",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lUr32iqWHz8",
+  "source_url": "https://www.youtube.com/watch?v=lUr32iqWHz8",
+  "published_at": null,
+  "title": "My Simple 3-Step Swing Strategy",
+  "language": "en",
+  "quoted_text": "go ahead and short it instead and so in this case I would wait for the market to retest this Zone and look for a pattern for and as soon as I see that I would think this looks like a nice breakout retest setup let me go ahead and short that so I would enter right here under this Candlestick and I would put my stop loss above that Candlestick so here's what would",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I would enter right here under this Candlestick and I would put my stop loss above that Candlestick so here's what would",
+  "exit_rule": null,
+  "stop_rule": "as soon as it crosses the high I will enter right here and I would put my stop loss right underneath and would try to catch",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3041,
+    5405
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "for and as soon as I see that I would think this looks like a nice breakout retest setup let me go ahead and short that so"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "for and as soon as I see that I would think this looks like a nice breakout retest setup let me go ahead and short that so"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "as soon as it crosses the high I will enter right here and I would put my stop loss right underneath and would try to catch"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

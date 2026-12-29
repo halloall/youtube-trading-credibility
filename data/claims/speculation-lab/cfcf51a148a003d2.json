@@ -1,0 +1,120 @@
+{
+  "claim_id": "cfcf51a148a003d2",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "欧阳说每个市场都有它独特的形态 比特币这个市场最有用最简单 的策略就是在真突破的时候 做多 在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次 从而获得稳定的收益 真突破做多的首要任务是识别趋势 顺应趋势 能有效增加真突破的概率 接着是识别盘整区间 盘整的时间越长 突破的位置越在整理形态的末端 就越对真突破有加成 最后是突破要放量 这三个条件满足 是真突破的概率就比较大 这是比特币的日线图表 价格经过长时间的整理后 在旗形末端放量突破 随后就开启了史诗级的大牛市",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "欧阳说每个市场都有它独特的形态 比特币这个市场最有用最简单 的策略就是在真突破的时候 做多 从而获得稳定的收益 真突破做多的首要任务是识别趋势 顺应趋势 能有效增加真突破的概率 接着是识别盘整区间",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "所有的交易都是趋势交易 只不过趋势的级别不一样 级别的大小直接影响了 开单和止盈止损位置的设置",
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3297,
+    5558
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "欧阳说每个市场都有它独特的形态 比特币这个市场最有用最简单 的策略就是在真突破的时候 做多"
+      },
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
+      },
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "从而获得稳定的收益 真突破做多的首要任务是识别趋势 顺应趋势 能有效增加真突破的概率 接着是识别盘整区间"
+      },
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "盘整的时间越长 突破的位置越在整理形态的末端 就越对真突破有加成 最后是突破要放量 这三个条件满足"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "是真突破的概率就比较大 这是比特币的日线图表 价格经过长时间的整理后 在旗形末端放量突破 随后就开启了史诗级的大牛市"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "所有的交易都是趋势交易 只不过趋势的级别不一样 级别的大小直接影响了 开单和止盈止损位置的设置"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "876c5be355ad8a9e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "G-szvExXIHs",
+  "source_url": "https://www.youtube.com/watch?v=G-szvExXIHs",
+  "published_at": null,
+  "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
+  "language": "zh-Hans",
+  "quoted_text": "价格在公允价上面两百多点 所以这天就只找做空的机会 后面有一根阴线比前一根长 可收盘没跌破前一根的最低点 不算位移 K 线 不做 八点三十五分 一根阴线收在两万九千八百六十三 跌破了前面的小低点 这是结构突破 就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点 九点半开盘 第一根 K 线是阴线 从开到收走了四十多点 顺势是往下 往公允价回去也是往下 他说这种单最强 这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "价格在公允价上面两百多点 所以这天就只找做空的机会 后面有一根阴线比前一根长 可收盘没跌破前一根的最低点 就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点",
+  "exit_rule": "就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点 这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停",
+  "stop_rule": "就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点 这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停",
+  "target_rule": "就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点 这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停",
+  "risk_rule": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1441,
+    3484
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "价格在公允价上面两百多点 所以这天就只找做空的机会 后面有一根阴线比前一根长 可收盘没跌破前一根的最低点"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "不算位移 K 线 不做 八点三十五分 一根阴线收在两万九千八百六十三 跌破了前面的小低点 这是结构突破"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": 169.0,
+      "unit": "points",
+      "text": "就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

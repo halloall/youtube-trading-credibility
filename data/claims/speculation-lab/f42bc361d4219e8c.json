@@ -1,0 +1,102 @@
+{
+  "claim_id": "f42bc361d4219e8c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "当时的 ATR 是两千三百多 落在一到两个之间 止损就该放在最低点下面两个 七万五千三 比自带那条线宽了三成多 止损宽了 同样只亏账户的百分之一 仓位就得少四分之一还多 所以照着半神MACD做 还是用它自带那条线比较好 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势",
+  "exit_rule": null,
+  "stop_rule": "当时的 ATR 是两千三百多 落在一到两个之间 止损就该放在最低点下面两个 七万五千三 比自带那条线宽了三成多 止损宽了 同样只亏账户的百分之一 仓位就得少四分之一还多 所以照着半神MACD做 还是用它自带那条线比较好",
+  "target_rule": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候 先出一半 剩下的照上面的规矩拿着 后面几个指标的止盈 也都这么做 还有就是 均线缠在一起 方向看不清的时候少做",
+  "risk_rule": "止损宽了 同样只亏账户的百分之一 仓位就得少四分之一还多 所以照着半神MACD做 还是用它自带那条线比较好",
+  "filters": [
+    "macd",
+    "atr",
+    "moving_average",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "止损宽了 同样只亏账户的百分之一 仓位就得少四分之一还多 所以照着半神MACD做 还是用它自带那条线比较好 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之一"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1084,
+    2352
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行"
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "当时的 ATR 是两千三百多 落在一到两个之间 止损就该放在最低点下面两个 七万五千三 比自带那条线宽了三成多"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

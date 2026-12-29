@@ -33,10 +33,38 @@
       "61 %"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61."
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
+  "testability_reason": "Missing: entry condition.",
   "confidence": 0.55,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

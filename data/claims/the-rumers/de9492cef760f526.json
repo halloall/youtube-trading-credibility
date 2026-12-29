@@ -1,0 +1,85 @@
+{
+  "claim_id": "de9492cef760f526",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "D92Jy1D75gY",
+  "source_url": "https://www.youtube.com/watch?v=D92Jy1D75gY",
+  "published_at": null,
+  "title": "How To Make Money Day Trading With Basic Math",
+  "language": "en",
+  "quoted_text": "pattern for example let me get rid of some of these lines here that's kind of what the flag patterns theory is underneath of the surface when you peel it back is that you're buying the base for example of that flag that may have coincided with some other context like like support or back tested it was a breakout retest again there's other contexts that we'll discuss",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "of the surface when you peel it back is that you're buying the base for example of that flag that may have coincided with",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "that's your target so it's setting the expectations and I'm buying it but I'm looking for $3 on another measured move this",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9139,
+    11507
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "some other context like like support or back tested it was a breakout retest again there's other contexts that we'll discuss"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "some other context like like support or back tested it was a breakout retest again there's other contexts that we'll discuss"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "that's your target so it's setting the expectations and I'm buying it but I'm looking for $3 on another measured move this"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

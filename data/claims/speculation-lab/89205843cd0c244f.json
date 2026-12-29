@@ -3,12 +3,12 @@
   "channel": "投机实验室",
   "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
   "source_type": "video",
-  "source_id": "T1CawPmNG-0",
-  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
   "published_at": null,
-  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
   "language": "zh-Hans",
-  "quoted_text": "因为一小时级别的效用 只有15到50个小时 也就是一到两天 这么短线的交易时间不确定性很大 当然如果你本身就是短线交易员 也可以尝试 指标形态的背离 就意味着相应的价格势能在减弱 顶背离就是上涨势能的减弱 底背离就意味着下跌势能的减弱 所以 当出现连续两次势能减弱的时候 就意味着价格趋势可能要逆转 有人有疑问说为什么是三段背离 而不是4段或者5段 首先更多段的背离出现的概率太小 即使是日线级别的三段背离 平均下来一年也就出现一两次 其次是完整的三段上涨或下跌 相应的中间会有两次调整 一共就组成了一段完整的无浪驱动",
+  "quoted_text": "因为一小时级别的 效用只有15—50个小时 也就是一到两天 这么短的交易时间 不确定性很大 指标形态的背离就意味着 相应的价格势能在减弱 顶背离就是上涨势能的减弱 底背离就意味着下跌势能的减弱 所以 当出现连续两次势能减弱的时候 就意味着价格趋势可能要逆转 有人有疑问说 为什么是三段背离 而 不是4段或者5段 首先更多段的背离出现的概率太小 即使是日线级别的3段背离 平均下来一年也就出现一两次 其次是完整的3段上涨或下跌 相应的中间会有两次调整 一共就组成了一段完整的5浪驱动 这种完成整个上涨",
   "asset_class": null,
   "assets": [],
   "timeframe": "1h",
@@ -24,7 +24,7 @@
     "trend"
   ],
   "costs_mentioned": false,
-  "claimed_result": "底背离就意味着下跌势能的减弱 所以 当出现连续两次势能减弱的时候 就意味着价格趋势可能要逆转 平均下来一年也就出现一两次 其次是完整的三段上涨或下跌 相应的中间会有两次调整 一共就组成了一段完整的无浪驱动",
+  "claimed_result": "所以 当出现连续两次势能减弱的时候 就意味着价格趋势可能要逆转 有人有疑问说 为什么是三段背离 而 不是4段或者5段 首先更多段的背离出现的概率太小 即使是日线级别的3段背离 平均下来一年也就出现一两次",
   "claimed_numbers": {
     "win_rate_pct": null,
     "return_pct": null,
@@ -35,10 +35,21 @@
       "两次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry_rule, exit/stop/target rule.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.35,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

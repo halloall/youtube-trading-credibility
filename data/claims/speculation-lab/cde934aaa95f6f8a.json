@@ -1,0 +1,86 @@
+{
+  "claim_id": "cde934aaa95f6f8a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "G-szvExXIHs",
+  "source_url": "https://www.youtube.com/watch?v=G-szvExXIHs",
+  "published_at": null,
+  "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
+  "language": "zh-Hans",
+  "quoted_text": "是照着自营交易公司的账户规则算出来的 比如五万美元的考核账户 赚到三千美元算过 亏掉两千美元就失败 正好是一比一点五 他自己也说 要是用自己的钱做 就只往回做 只用结构突破进场 主要做数据公布后的回归 这几种单子他最有把握 止盈止损也要看盘面来定 不用固定点数 不过这套方法 网上也有人不认 有人回测了多笔位移 K 线的单子 算下来没有太大优势 还有人自称是他的学员 说照着做两笔亏损就爆一个账户 群里很多人都亏了钱 他自己三月份也说过 这套方法只在自营账户上管用 拿自己的钱做 大概只能打平 好了 娱乐节目没有任何投资建议",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "正好是一比一点五 他自己也说 要是用自己的钱做 就只往回做 只用结构突破进场 主要做数据公布后的回归",
+  "exit_rule": "这几种单子他最有把握 止盈止损也要看盘面来定 不用固定点数 不过这套方法 网上也有人不认 有人回测了多笔位移",
+  "stop_rule": "就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价 就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点",
+  "target_rule": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停 五分钟就砸回了数据前的价格 九点三十五分最低到两万九千六百八十五 两笔都止盈了 他说碰上这种情况",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2196,
+    3484
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "正好是一比一点五 他自己也说 要是用自己的钱做 就只往回做 只用结构突破进场 主要做数据公布后的回归"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

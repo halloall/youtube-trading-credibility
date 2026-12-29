@@ -1,0 +1,66 @@
+{
+  "claim_id": "c8dd8a3024c31712",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "4SJlJdIANCo",
+  "source_url": "https://www.youtube.com/watch?v=4SJlJdIANCo",
+  "published_at": null,
+  "title": "ICT Algorithmic Time & Price Grids",
+  "language": "en",
+  "quoted_text": "Now, I'll zoom out in a minute, but for now I just want you to understand the logic. We trap traders buying above here trying to catch a continuation. Where do you think their stop loss is going to be placed? Right below these relatively equal lows. Where the books tell you it's support.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We trap traders buying above here trying to catch a continuation.",
+  "exit_rule": null,
+  "stop_rule": "Where do you think their stop loss is going to be placed?",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3622,
+    5910
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Where the books tell you it's support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

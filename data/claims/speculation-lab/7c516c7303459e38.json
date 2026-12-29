@@ -37,10 +37,63 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可 MACD 和 RSI 的第二个低点都比第一个高 两样都是底背离 所以这笔交易他下了两手"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可 MACD 和 RSI 的第二个低点都比第一个高 两样都是底背离 所以这笔交易他下了两手"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可 MACD 和 RSI 的第二个低点都比第一个高 两样都是底背离 所以这笔交易他下了两手"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": 400.0,
+      "unit": "price",
+      "text": "他说止损放得很近 两手一共只冒了四百美元左右的风险 目标看整段跌势 从两万六千零四十五点五拉到最低点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "他说止损放得很近 两手一共只冒了四百美元左右的风险 目标看整段跌势 从两万六千零四十五点五拉到最低点"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 0.95,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

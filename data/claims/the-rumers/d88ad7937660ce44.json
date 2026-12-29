@@ -1,0 +1,68 @@
+{
+  "claim_id": "d88ad7937660ce44",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "l0j1irTKIUw",
+  "source_url": "https://www.youtube.com/watch?v=l0j1irTKIUw",
+  "published_at": null,
+  "title": "The ONLY INDICATOR I Use Everyday",
+  "language": "en",
+  "quoted_text": "So, let's say for example, this line I'm drawing right here on the screen represents the 9 EMA. If the price of the asset that you are trading is at or above the 9 EMA, you want to buy that asset. You want to continue to buy that asset. You want to remain bought in that asset until the price of that asset crosses back through the 9 EMA. And then, and only then, do you sell it.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price of the asset that you are trading is at or above the 9 EMA, you want to buy that asset. You want to continue to buy that asset.",
+  "exit_rule": "And then, and only then, do you sell it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5976,
+    8355
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 9.0,
+        "value": null,
+        "text": "If the price of the asset that you are trading is at or above the 9 EMA, you want to buy that asset."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,105 @@
+{
+  "claim_id": "ca89839ad3700962",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "先确定大级别趋势和阶段 比如日线或者小时线 然后判断上方的盈利空间够不够大 也就是距离价格最容易 停止上涨并反转的位置 幅度有多大 最后切换到小级别图表 找顺势的企稳拐点 以盈利118万美元的PEOPLE为例 明显它在经历了 一段时间的下跌和震荡后 一根涨幅17%的大阳线 快速突破了震荡区间 行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后出现分歧结构 这里容易设置止损 这个分歧结构就是阶段二 浪浪就是在5月20日在阶段二 的分歧结构位置开始入场 我们可以看到上方的 关键阻力位置有0.07附近",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "趋势",
+  "entry_rule": "浪浪就是在5月20日在阶段二 的分歧结构位置开始入场 我们可以看到上方的 关键阻力位置有0.07附近",
+  "exit_rule": null,
+  "stop_rule": "如果在这种高点位置做突破 有效止损幅度就会 太大",
+  "target_rule": "行情启动就是阶段一 趋势行情启动之后 主升浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "先确定大级别趋势和阶段 比如日线或者小时线 然后判断上方的盈利空间够不够大 也就是距离价格最容易 停止上涨并反转的位置 幅度有多大 最后切换到小级别图表 找顺势的企稳拐点 以盈利118万美元的PEOPLE为例",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 17.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "17%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2187
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "先确定大级别趋势和阶段 比如日线或者小时线 然后判断上方的盈利空间够不够大 也就是距离价格最容易"
+      },
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "明显它在经历了 一段时间的下跌和震荡后 一根涨幅17%的大阳线 快速突破了震荡区间 行情开始启动"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "浪浪就是在5月20日在阶段二 的分歧结构位置开始入场 我们可以看到上方的 关键阻力位置有0.07附近"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果在这种高点位置做突破 有效止损幅度就会 太大"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "行情启动就是阶段一 趋势行情启动之后 主升浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

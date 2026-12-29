@@ -1,0 +1,93 @@
+{
+  "claim_id": "15a0e1be6d4ee4e7",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "pIc7mHp7kUk",
+  "source_url": "https://www.youtube.com/watch?v=pIc7mHp7kUk",
+  "published_at": "2026-12-25T03:50:53Z",
+  "title": "12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？",
+  "language": "zh-Hans",
+  "quoted_text": "的一个水平支撑阻力转换 非常标准的回彩你在这个地方也是可以拉出菲波那契回调线把它发现净准测试 61. 8 % 小周期你就遵循这些逻辑去进场就好了然后呢昨天还有一部分人可能会去等这个动作啊等测试然后再发力这个地方 现在没有给到啊直接上去那你也可以认为小视图直接在这加速对吧然后呢价格测试前高之后啊影线尖尖啊其实已经 算是小小的向上破了一下啊破了一下立马掉下来啊这一段基本上是拉了有四千个点 4 000 个点",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "8 % 小周期你就遵循这些逻辑去进场就好了然后呢昨天还有一部分人可能会去等这个动作啊等测试然后再发力这个地方",
+  "exit_rule": null,
+  "stop_rule": "个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉",
+  "target_rule": "多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "8 %"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    72,
+    1273
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "算是小小的向上破了一下啊破了一下立马掉下来啊这一段基本上是拉了有四千个点 4 000 个点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

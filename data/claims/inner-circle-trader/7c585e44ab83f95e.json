@@ -1,0 +1,74 @@
+{
+  "claim_id": "7c585e44ab83f95e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "xnbtp_j81lI",
+  "source_url": "https://www.youtube.com/watch?v=xnbtp_j81lI",
+  "published_at": "2026-09-09T19:24:52Z",
+  "title": "How New Students Should Start Part 5 \\ Back Testing Properly",
+  "language": "en",
+  "quoted_text": "Because it's outside the scope of this buy side imbalance sell side inefficiency. You got to include that volume imbalance that's there. The two buy means here. This open is slightly higher than that candlestick's close. So, this candlestick is the last one we spent time outside of it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Because it's outside the scope of this buy side imbalance sell side inefficiency. The two buy means here.",
+  "exit_rule": "Because it's outside the scope of this buy side imbalance sell side inefficiency.",
+  "stop_rule": "You're realistic and you're being practical if you say if it goes to the low of this plus one tick and your stop is over here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    36356,
+    38642
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "This open is slightly higher than that candlestick's close."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You're realistic and you're being practical if you say if it goes to the low of this plus one tick and your stop is over here."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

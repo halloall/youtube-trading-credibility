@@ -1,0 +1,74 @@
+{
+  "claim_id": "adb89b74dde7ac7e",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMfu2V9zeHU",
+  "source_url": "https://www.youtube.com/watch?v=hMfu2V9zeHU",
+  "published_at": null,
+  "title": "How to trade the \" Box Theory \" in less than 20 minutes",
+  "language": "en",
+  "quoted_text": "And then I'm going to move the chart over here where we can see and kind of open it up nice and big for everyone. So, let's say based off the information we've collected in this video, the simple stuff. You sell at the top, you buy at the bottom, stay the hell out of the middle. Where is the price of the NASDAQ trading right now? It's at the top.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You sell at the top, you buy at the bottom, stay the hell out of the middle.",
+  "exit_rule": "You sell at the top, you buy at the bottom, stay the hell out of the middle.",
+  "stop_rule": "So, what I'm going to do here for an example is I'm just going to hit the sell button, and I'm going to take a stop loss and place it slightly above the high of day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5419,
+    7767
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And then I'm going to move the chart over here where we can see and kind of open it up nice and big for everyone."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, what I'm going to do here for an example is I'm just going to hit the sell button, and I'm going to take a stop loss and place it slightly above the high of day."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

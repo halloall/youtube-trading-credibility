@@ -1,0 +1,75 @@
+{
+  "claim_id": "f962a60e3ce6abb7",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "8xEw0IlH5O8",
+  "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
+  "published_at": null,
+  "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+  "language": "zh-Hans",
+  "quoted_text": "有 Spotify 的创始人 H&M 的继承人 我的世界 的作者 职业写的是交易员的 就他一个 我研究过那么多交易员 靠交易做到这个程度的 他是第二个 他不卖课 也不带单 方法全在博客和直播里免费公开 这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做 但他每年亏得最大的单子都出在做空上 所以不建议别人做 三种策略的逻辑是一样的 就是在动得最快的股票上 找止损能放得很近的位置进场 错了亏一点 做多的单子对了就拿上几周到几个月 所以他的胜率很低",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做 但他每年亏得最大的单子都出在做空上 所以不建议别人做 三种策略的逻辑是一样的 就是在动得最快的股票上",
+  "exit_rule": null,
+  "stop_rule": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元 不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1395
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

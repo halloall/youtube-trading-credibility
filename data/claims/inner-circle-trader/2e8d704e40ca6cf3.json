@@ -1,0 +1,66 @@
+{
+  "claim_id": "2e8d704e40ca6cf3",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "IF7dEkgWoO0",
+  "source_url": "https://www.youtube.com/watch?v=IF7dEkgWoO0",
+  "published_at": null,
+  "title": "Post CPI NQ Futures Commentary \\ Monday Analysis Delivered - 07/15/2026",
+  "language": "en",
+  "quoted_text": "This is first instance of fair value gap from Tuesday and it's the suspension block. See right there. And we had buy side taken there. We had several attempts to go higher in here placing all this right above the first instance of fair value gap. And I went short, you watched that execution.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And we had buy side taken there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    195,
+    2487
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "We had several attempts to go higher in here placing all this right above the first instance of fair value gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

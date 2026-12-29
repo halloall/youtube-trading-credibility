@@ -1,0 +1,90 @@
+{
+  "claim_id": "02c1ddd6e24fcb3e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "8xEw0IlH5O8",
+  "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
+  "published_at": null,
+  "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+  "language": "zh-Hans",
+  "quoted_text": "进场有三种 一是跌破开盘区间低点 也就是开盘后第一根一分钟或者五分钟 K 线的最低点 二是开盘直接往上冲的 等第一根五分钟阴线出来再空 三是第一次下跌以后 反弹到当天的均价线 站不上去再空 均价线就是 VWAP 当天的成交量加权均价 这是他唯一在用的日内指标 止损放在当天最高点 用反弹这种进法的 价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓 不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "进场有三种 一是跌破开盘区间低点 也就是开盘后第一根一分钟或者五分钟 K 线的最低点 二是开盘直接往上冲的",
+  "exit_rule": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓",
+  "stop_rule": "VWAP 当天的成交量加权均价 这是他唯一在用的日内指标 止损放在当天最高点 用反弹这种进法的 不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍",
+  "target_rule": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓",
+  "risk_rule": null,
+  "filters": [
+    "vwap",
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "等第一根五分钟阴线出来再空 三是第一次下跌以后 反弹到当天的均价线 站不上去再空 均价线就是 不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 50.0,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "五十倍",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2788,
+    3994
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "进场有三种 一是跌破开盘区间低点 也就是开盘后第一根一分钟或者五分钟 K 线的最低点 二是开盘直接往上冲的"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "VWAP 当天的成交量加权均价 这是他唯一在用的日内指标 止损放在当天最高点 用反弹这种进法的"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

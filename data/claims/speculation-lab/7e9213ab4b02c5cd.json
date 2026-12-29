@@ -36,10 +36,47 @@
       "一次"
     ]
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": 25.0,
+      "unit": "points",
+      "text": "做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损要放得更大才能进的 这笔就不做 止盈先按两倍盈亏比放 再挪到最近的一个流动性池 过程中要是有一小时图的缺口"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "needs_human"
+  "extractor_version": "rules-v2",
+  "review": "pending"
 }

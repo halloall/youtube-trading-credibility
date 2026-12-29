@@ -1,0 +1,87 @@
+{
+  "claim_id": "ee46626cc2f1939b",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "n6wpT4nRlP0",
+  "source_url": "https://www.youtube.com/watch?v=n6wpT4nRlP0",
+  "published_at": "2026-12-19T06:37:27Z",
+  "title": "韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！",
+  "language": "zh-Hans",
+  "quoted_text": "很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这儿买 十次有七八次接着就是急跌 所以光戒掉这一条 就算成功了一半 哪怕是跟着的股票 碰到这一下也先把手按住 等它冲过去 再回落一下才买 热门股要是当天急跌 也不在往下砸的时候接 等它跌不动 开始往上弹再买 弹一下就走 买进去以后 顾不上看赚了多少 只盯着下一秒还有没有买单跟上来 买单一跟不上 看着涨不动了 就马上卖 卖完要是买单又跟上来 一秒之内再买回来 要是跌下来 也是一秒之内砍掉 支撑阻力这些他都不信 下面有支撑也不扛 因为盯着那儿的人太多",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这儿买 十次有七八次接着就是急跌 所以光戒掉这一条 也不在往下砸的时候接 等它跌不动 开始往上弹再买 弹一下就走 买进去以后 顾不上看赚了多少",
+  "exit_rule": null,
+  "stop_rule": "怎么了 止损幅度到 3.5% 了 按规矩 这天就该收工了 但下午他又回来接着做 第二天就更没守住",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这儿买 十次有七八次接着就是急跌 所以光戒掉这一条 也不在往下砸的时候接 等它跌不动 开始往上弹再买 弹一下就走 买进去以后 顾不上看赚了多少",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 10,
+    "period": null,
+    "raw": [
+      "十次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    380,
+    2630
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这儿买 十次有七八次接着就是急跌 所以光戒掉这一条"
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "一秒之内再买回来 要是跌下来 也是一秒之内砍掉 支撑阻力这些他都不信 下面有支撑也不扛 因为盯着那儿的人太多"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.5,
+      "unit": "percent",
+      "text": "怎么了 止损幅度到 3.5% 了 按规矩 这天就该收工了 但下午他又回来接着做 第二天就更没守住"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

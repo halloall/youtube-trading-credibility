@@ -1,0 +1,115 @@
+{
+  "claim_id": "c3032ba381a1b763",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "lEraW1ntbag",
+  "source_url": "https://www.youtube.com/watch?v=lEraW1ntbag",
+  "published_at": null,
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
+  "language": "zh-Hans",
+  "quoted_text": "等到最恐慌的时候 再找最抗跌的股票 看两笔他自己的单子 第一笔是药明生物 就是一个很标准的 VCP 突破 它从前一年 6 月开始整理 第一次就从九十八块五跌到四十四块五 回调了五成多 回调这么深 按规矩底部就是要横得久 它横了一年多 之后先回调了两成五 后面三次越来越浅 一成二 不到一成 最后一次只有六个点 这三次的高点都在八十五附近 这就是突破点 10 月 28 日 股价放量冲过八十五 他就在八十五进场 止损放在最后一次回调的低点下面 七十九块五 最多亏六个半点",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "股价放量冲过八十五 他就在八十五进场 止损放在最后一次回调的低点下面 七十九块五 最多亏六个半点",
+  "exit_rule": "一种叫趁强卖 涨到前面的阻力位 也就是以前涨到这里就掉头的价位 或者赚到风险的好几倍就卖 比如止损是五个点",
+  "stop_rule": "股价放量冲过八十五 他就在八十五进场 止损放在最后一次回调的低点下面 七十九块五 最多亏六个半点",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "VCP 突破 它从前一年 6 月开始整理 第一次就从九十八块五跌到四十四块五 回调了五成多 回调这么深 按规矩底部就是要横得久 它横了一年多 之后先回调了两成五 后面三次越来越浅 一成二",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1283,
+    2942
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "VCP 突破 它从前一年 6 月开始整理 第一次就从九十八块五跌到四十四块五 回调了五成多"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "VCP 突破 它从前一年 6 月开始整理 第一次就从九十八块五跌到四十四块五 回调了五成多"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "不到一成 最后一次只有六个点 这三次的高点都在八十五附近 这就是突破点 10 月 28 日"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "股价放量冲过八十五 他就在八十五进场 止损放在最后一次回调的低点下面 七十九块五 最多亏六个半点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "股价放量冲过八十五 他就在八十五进场 止损放在最后一次回调的低点下面 七十九块五 最多亏六个半点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "一种叫趁强卖 涨到前面的阻力位 也就是以前涨到这里就掉头的价位 或者赚到风险的好几倍就卖 比如止损是五个点"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

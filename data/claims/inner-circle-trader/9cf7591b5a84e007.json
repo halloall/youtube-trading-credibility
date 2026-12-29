@@ -1,0 +1,66 @@
+{
+  "claim_id": "9cf7591b5a84e007",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "9YS41OoxbX4",
+  "source_url": "https://www.youtube.com/watch?v=9YS41OoxbX4",
+  "published_at": "2026-10-19T21:45:29Z",
+  "title": "Market Review On NQ December Price Delivery",
+  "language": "en",
+  "quoted_text": "Now, look what's going on here. See the bodies? That's how you know when the buying pressure is really buying pressure. You like that? So, the are staying at or above the midpoint of this bullish fair value gap.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That's how you know when the buying pressure is really buying pressure.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6673,
+    8884
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, the are staying at or above the midpoint of this bullish fair value gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

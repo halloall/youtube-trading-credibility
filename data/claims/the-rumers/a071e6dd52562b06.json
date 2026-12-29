@@ -1,0 +1,73 @@
+{
+  "claim_id": "a071e6dd52562b06",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "avCqX8ephOU",
+  "source_url": "https://www.youtube.com/watch?v=avCqX8ephOU",
+  "published_at": null,
+  "title": "How to Stop Taking DUMB Trades in Choppy Markets (Live Trading)",
+  "language": "en",
+  "quoted_text": "Now, here's the thing. If you wait for confirmation, sometimes if this 15-minute bar is big and wide in range, you will not have a great risk-reward setup. So, what I do sometimes is just waiting for this first green candle to close and enter. And to be honest with you, right now I feel like I really want to enter this trade. I feel like I'm going to miss this out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So, what I do sometimes is just waiting for this first green candle to close and enter. And to be honest with you, right now I feel like I really want to enter this trade.",
+  "exit_rule": null,
+  "stop_rule": "As soon as the next candle takes the high of that first green candle, this is my entry and my stop loss is going to be slightly underneath.",
+  "target_rule": null,
+  "risk_rule": "If you wait for confirmation, sometimes if this 15-minute bar is big and wide in range, you will not have a great risk-reward setup.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9268,
+    11635
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you wait for confirmation, sometimes if this 15-minute bar is big and wide in range, you will not have a great risk-reward setup."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "As soon as the next candle takes the high of that first green candle, this is my entry and my stop loss is going to be slightly underneath."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

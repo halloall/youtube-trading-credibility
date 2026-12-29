@@ -1,0 +1,64 @@
+{
+  "claim_id": "5d80461c08204afa",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "EoQDQVblmMY",
+  "source_url": "https://www.youtube.com/watch?v=EoQDQVblmMY",
+  "published_at": null,
+  "title": "The One \" Box Theory\" Strategy That Works Everyday ( Stupid Simple And Proven)",
+  "language": "en",
+  "quoted_text": "Again, no matter where we are in the world, whatever market we're trading, this is what we're going to do with the information that we've collected from the box. If whenever you begin your trading day or the market opens that you're trading, if prices are close to, at or above that box, do not buy at that moment in time. Don't buy yet.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If whenever you begin your trading day or the market opens that you're trading, if prices are close to, at or above that box, do not buy at that moment in time. Don't buy yet.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2059,
+    4396
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If whenever you begin your trading day or the market opens that you're trading, if prices are close to, at or above that box, do not buy at that moment in time."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "8a1d038cb4917079",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pcYO-yzAtrQ",
+  "source_url": "https://www.youtube.com/watch?v=pcYO-yzAtrQ",
+  "published_at": null,
+  "title": "The OPEN CANDLE REVERSAL Strategy I Use Every Morning",
+  "language": "en",
+  "quoted_text": "It wouldn't shock me at all if you kind of pulled down in here, based and remount. Cuz much like I said there earlier in the videos, is that when they break out, they often kind of pull real hard, then go after the break. I still wouldn't want to buy the breakout up 400 points, but it's not like it couldn't happen. So, anyway, that is the trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I still wouldn't want to buy the breakout up 400 points, but it's not like it couldn't happen.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My concern here is Well, first of all, we hit the first target and I decided let's just go ahead and take all of this because my concern is when you get this much of a rapid drop, the tendency is this thing wants to snap back.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25555,
+    27902
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Cuz much like I said there earlier in the videos, is that when they break out, they often kind of pull real hard, then go after the break."
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I still wouldn't want to buy the breakout up 400 points, but it's not like it couldn't happen."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "My concern here is Well, first of all, we hit the first target and I decided let's just go ahead and take all of this because my concern is when you get this much of a rapid drop, the tendency is this thing wants to snap back."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

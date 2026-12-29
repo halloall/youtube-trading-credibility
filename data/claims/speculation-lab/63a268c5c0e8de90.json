@@ -1,0 +1,91 @@
+{
+  "claim_id": "63a268c5c0e8de90",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "8xEw0IlH5O8",
+  "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
+  "published_at": null,
+  "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+  "language": "zh-Hans",
+  "quoted_text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓 不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍 做空一般是五到十倍 我们看这个例子 是二零二零年 12 月的 Luminar 一家刚上市的激光雷达公司 11 月 18 日 这只股票才十美元出头 十三个交易日以后涨到了四十七点八 涨了百分之三百六十九 最后是连涨四天 12 月 8 日开盘又跳空高开百分之十四 冲到这个最高点就掉头往下 股价第一次下跌以后反弹到均价线",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "做空一般是五到十倍 我们看这个例子 是二零二零年 12 月的 Luminar 一家刚上市的激光雷达公司",
+  "exit_rule": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓",
+  "stop_rule": "不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍",
+  "target_rule": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍 做空一般是五到十倍 我们看这个例子 是二零二零年 12 月的 Luminar 一家刚上市的激光雷达公司",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 369.0,
+    "multiple": 50.0,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "百分之三百六十九",
+      "百分之十四",
+      "五十倍",
+      "十倍",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2937,
+    3994
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "e66b12409658ac3c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "cUUIyhTKUsg",
+  "source_url": "https://www.youtube.com/watch?v=cUUIyhTKUsg",
+  "published_at": null,
+  "title": "22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk",
+  "language": "zh-Hans",
+  "quoted_text": "做空的空间就比较大 接着切换到十五分钟图表寻找入场机会 当股票开盘后 价格直接跳空高开 向上打进了关键区 又触碰到了AVWAP线 然后一根大阴线又反包 这就说明这里的阻力非常明显 我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点 幅度同样控制在3%的波幅之内 与做多不同 Martin做空的持仓时间都不长 通常只有两三天 他会在股价下跌的过程中主动分批止盈 尤其是加速下跌的时候 因为做空的利润空间非常有限 而且很容易出现报复性反弹",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "做空的空间就比较大 接着切换到十五分钟图表寻找入场机会 当股票开盘后 我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点",
+  "exit_rule": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损 跌破就离场 Martin八成以上的交易都是做多交易 但这个交易逻辑也适用于做空 看一个空单的例子",
+  "stop_rule": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点",
+  "target_rule": "他会在股价下跌的过程中主动分批止盈 尤其是加速下跌的时候 因为做空的利润空间非常有限 而且很容易出现报复性反弹",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "幅度同样控制在3%的波幅之内 与做多不同 Martin做空的持仓时间都不长 通常只有两三天 他会在股价下跌的过程中主动分批止盈 尤其是加速下跌的时候 因为做空的利润空间非常有限 而且很容易出现报复性反弹",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    616,
+    2019
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

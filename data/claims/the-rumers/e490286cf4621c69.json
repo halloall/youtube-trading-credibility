@@ -1,0 +1,75 @@
+{
+  "claim_id": "e490286cf4621c69",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "P1CjljAkTVg",
+  "source_url": "https://www.youtube.com/watch?v=P1CjljAkTVg",
+  "published_at": null,
+  "title": "I Became A Profitable Trader Using This Simple 3-Step Candle Strategy",
+  "language": "en",
+  "quoted_text": "even knowing it let me show you what I mean typically I would look for some kind of a pattern formation like in this case I would see a double bottom nice breakout and Trend so I would go with the trend and I will wait for a flag formation and breakout and normally I would enter right here and put my stop loss here so I would wait for a confirmation just to make",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "breakout and normally I would enter right here and put my stop loss here so I would wait for a confirmation just to make",
+  "exit_rule": null,
+  "stop_rule": "breakout and normally I would enter right here and put my stop loss here so I would wait for a confirmation just to make",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1474,
+    3838
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I would see a double bottom nice breakout and Trend so I would go with the trend and I will wait for a flag formation and"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "breakout and normally I would enter right here and put my stop loss here so I would wait for a confirmation just to make"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

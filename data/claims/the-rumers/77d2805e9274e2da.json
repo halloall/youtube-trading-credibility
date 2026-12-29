@@ -1,0 +1,77 @@
+{
+  "claim_id": "77d2805e9274e2da",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "l0j1irTKIUw",
+  "source_url": "https://www.youtube.com/watch?v=l0j1irTKIUw",
+  "published_at": null,
+  "title": "The ONLY INDICATOR I Use Everyday",
+  "language": "en",
+  "quoted_text": "You can see that if you just not fast enough, which is understandable when you first start out trading, the 9 EMA can cover for a lot of your mistakes. That's why so many people use it. Now, let me show you what it looks like on the other side if you're doing a buy side trade, the buy cross method. So, let's take a look at what a buy cross sell would look like.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, let me show you what it looks like on the other side if you're doing a buy side trade, the buy cross method. So, let's take a look at what a buy cross sell would look like.",
+  "exit_rule": "So, let's take a look at what a buy cross sell would look like.",
+  "stop_rule": "Now, in this case the stop loss would move to the low of the day, but I just want you to watch the candles first and foremost.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12005,
+    14368
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You can see that if you just not fast enough, which is understandable when you first start out trading, the 9 EMA can cover for a lot of your mistakes."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now, in this case the stop loss would move to the low of the day, but I just want you to watch the candles first and foremost."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

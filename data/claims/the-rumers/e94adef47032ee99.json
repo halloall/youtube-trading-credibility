@@ -1,0 +1,78 @@
+{
+  "claim_id": "e94adef47032ee99",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "qUsl3aj7yes",
+  "source_url": "https://www.youtube.com/watch?v=qUsl3aj7yes",
+  "published_at": null,
+  "title": "5 DAYS. 5 WINS. 1 Trading Strategy (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "So this is what I personally use. And right now, we're again at a pivotal point. We're at the 24,900 area which we've already marked and this was the breakout area from overnight. As we zoom out, you see this was the low from here. So there are most likely a bunch of orders, buy or sell orders, especially, you know, most likely sell orders here.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So there are most likely a bunch of orders, buy or sell orders, especially, you know, most likely sell orders here.",
+  "exit_rule": "So there are most likely a bunch of orders, buy or sell orders, especially, you know, most likely sell orders here.",
+  "stop_rule": "This means each time the candlestick on the 1 hour closes, I am moving the stop-loss below the low of each candlestick.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14096,
+    16443
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe",
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "We're at the 24,900 area which we've already marked and this was the breakout area from overnight."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This means each time the candlestick on the 1 hour closes, I am moving the stop-loss below the low of each candlestick."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

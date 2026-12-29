@@ -37,10 +37,38 @@
       "10次"
     ]
   },
-  "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 0.85,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "000美元的比特币 符合入场信号的就可以开仓 单次开仓的个数不要超过3个 每天的开仓次数不要超过10次"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.8,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "pending"
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
 }

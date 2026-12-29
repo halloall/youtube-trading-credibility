@@ -37,10 +37,38 @@
       "2.5倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "所以我的止盈止损尽量提前挂单 挂单的手续费比吃单低 欧易的普通用户吃单是挂单的2.5倍 快爆仓的时候我会自己先平掉"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "所以我的止盈止损尽量提前挂单 挂单的手续费比吃单低 欧易的普通用户吃单是挂单的2.5倍 快爆仓的时候我会自己先平掉"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
+  "testability_reason": "Missing: entry condition.",
   "confidence": 0.85,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

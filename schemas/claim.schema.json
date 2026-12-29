@@ -30,6 +30,10 @@
     "costs_mentioned",
     "claimed_result",
     "claimed_numbers",
+    "filled_from_context",
+    "context_fill_range",
+    "context_fill_parts",
+    "rules_normalised",
     "testability",
     "testability_reason",
     "confidence",
@@ -136,6 +140,90 @@
         "raw": {
           "type": "array",
           "items": {"type": "string"}
+        }
+      }
+    },
+    "filled_from_context": {
+      "type": "boolean"
+    },
+    "context_fill_range": {
+      "type": ["array", "null"],
+      "items": {"type": "integer", "minimum": 0},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "context_fill_parts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["entry_condition", "stop", "target", "exit", "target_or_exit", "asset", "timeframe"]
+      },
+      "uniqueItems": true
+    },
+    "rules_normalised": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset", "timeframe", "direction", "entry_blocks", "stop_rule", "target_rule"],
+      "properties": {
+        "asset": {"type": ["string", "null"]},
+        "timeframe": {
+          "type": ["string", "null"],
+          "enum": ["1m", "5m", "15m", "1h", "4h", "daily", "weekly", null]
+        },
+        "direction": {
+          "type": ["string", "null"],
+          "enum": ["long", "short", "both", "neutral", null]
+        },
+        "entry_blocks": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["block", "indicator", "operator", "period", "value", "text"],
+            "properties": {
+              "block": {
+                "type": "string",
+                "enum": ["indicator_condition", "crossover", "divergence", "breakout", "pullback", "price_action", "generic"]
+              },
+              "indicator": {"type": ["string", "null"]},
+              "operator": {"type": ["string", "null"]},
+              "period": {"type": ["number", "null"]},
+              "value": {"type": ["number", "null"]},
+              "text": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "stop_rule": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["block", "indicator", "operator", "period", "value", "unit", "text"],
+          "properties": {
+            "block": {"type": "string", "enum": ["percentage", "atr", "indicator", "price_level"]},
+            "indicator": {"type": ["string", "null"]},
+            "operator": {"type": ["string", "null"], "enum": ["above", "below", null]},
+            "period": {"type": ["number", "null"]},
+            "value": {"type": ["number", "null"]},
+            "unit": {"type": ["string", "null"], "enum": ["price", "percent", "atr", "points", null]},
+            "text": {"type": "string", "minLength": 1}
+          }
+        },
+        "target_rule": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["block", "indicator", "operator", "period", "value", "unit", "fraction", "text"],
+          "properties": {
+            "block": {
+              "type": "string",
+              "enum": ["r_multiple", "percentage", "price_level", "indicator", "exit_condition"]
+            },
+            "indicator": {"type": ["string", "null"]},
+            "operator": {"type": ["string", "null"], "enum": ["above", "below", null]},
+            "period": {"type": ["number", "null"]},
+            "value": {"type": ["number", "null"]},
+            "unit": {"type": ["string", "null"], "enum": ["price", "percent", "r", "points", null]},
+            "fraction": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "text": {"type": "string", "minLength": 1}
+          }
         }
       }
     },

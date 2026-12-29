@@ -1,0 +1,106 @@
+{
+  "claim_id": "0a87a59dfa79cecb",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走 两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大 照规矩马上走 只亏了止损幅度的两成 要是不看量去死等六百七十六 整个止损就全吃满了 很多人在震荡里来回止损 问题就出在没趋势的时候 也在做趋势单 第四个 ADX 就是看现在到底有没有趋势 它不管涨跌 数值越高单边走得越猛 发明它的人说二十五以上就算有趋势 我们的门槛定在五十 只做最猛的那一段",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大",
+  "exit_rule": null,
+  "stop_rule": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大 照规矩马上走 只亏了止损幅度的两成 要是不看量去死等六百七十六 整个止损就全吃满了 很多人在震荡里来回止损",
+  "target_rule": "也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大 照规矩马上走 只亏了止损幅度的两成 要是不看量去死等六百七十六 整个止损就全吃满了 很多人在震荡里来回止损",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1778,
+    3028
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ADX",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "问题就出在没趋势的时候 也在做趋势单 第四个 ADX 就是看现在到底有没有趋势 它不管涨跌"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

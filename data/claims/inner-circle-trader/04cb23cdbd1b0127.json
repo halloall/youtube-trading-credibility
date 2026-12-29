@@ -1,0 +1,66 @@
+{
+  "claim_id": "04cb23cdbd1b0127",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "4SJlJdIANCo",
+  "source_url": "https://www.youtube.com/watch?v=4SJlJdIANCo",
+  "published_at": null,
+  "title": "ICT Algorithmic Time & Price Grids",
+  "language": "en",
+  "quoted_text": "Sells off, sells off, accumulates, runs through. Now this becomes it reverts back to first utilization. Buy side imbalance, sell side inefficiency in a bullish market, it'll support it. Rallies up. Why are you whispering, bro?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy side imbalance, sell side inefficiency in a bullish market, it'll support it.",
+  "exit_rule": "Buy side imbalance, sell side inefficiency in a bullish market, it'll support it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    43366,
+    45592
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buy side imbalance, sell side inefficiency in a bullish market, it'll support it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

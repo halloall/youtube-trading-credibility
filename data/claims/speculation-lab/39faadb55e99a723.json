@@ -1,0 +1,101 @@
+{
+  "claim_id": "39faadb55e99a723",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "LdxTmGDplm4",
+  "source_url": "https://www.youtube.com/watch?v=LdxTmGDplm4",
+  "published_at": null,
+  "title": "排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！",
+  "language": "zh-Hans",
+  "quoted_text": "当天最低两万九千零九十六 最高两万九千三百一十 中间在两万九千二百左右 跌到这下面才算是便宜位置 第三步 下面是伦敦时段的一排低点 在两万九千一百八十五左右 第四步 八点半一根大阴线砸下来 把这排低点下面的止损扫掉 最低到两万九千一百三十三 亚洲时段的低点没扫到 下面又多出一对差不多一样低的低点 价格很有可能回头再扫一次 她把这笔交易定成 C 档 不能加仓 第五步",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "不能加仓 第五步",
+  "exit_rule": null,
+  "stop_rule": "八点半一根大阴线砸下来 把这排低点下面的止损扫掉 最低到两万九千一百三十三 亚洲时段的低点没扫到",
+  "target_rule": "她说这根阴线要是守不住 价格多半也会去扫最低点 放近一点就少亏一点 止盈分两处",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "下面又多出一对差不多一样低的低点 价格很有可能回头再扫一次 她把这笔交易定成 C 档",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1547,
+    3224
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "当天最低两万九千零九十六 最高两万九千三百一十 中间在两万九千二百左右 跌到这下面才算是便宜位置 第三步"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "下面是伦敦时段的一排低点 在两万九千一百八十五左右 第四步"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "下面又多出一对差不多一样低的低点 价格很有可能回头再扫一次 她把这笔交易定成 C 档"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": 8.0,
+      "unit": "points",
+      "text": "八点半一根大阴线砸下来 把这排低点下面的止损扫掉 最低到两万九千一百三十三 亚洲时段的低点没扫到"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "她说这根阴线要是守不住 价格多半也会去扫最低点 放近一点就少亏一点 止盈分两处"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

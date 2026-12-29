@@ -34,10 +34,55 @@
       "两次"
     ]
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "对应北京时间下午两点二十三分 她用市价单做空四手 成交在两万八千五百八十九 止损按规矩放在刚才的最高点上面"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "将近五十一个点 赚了四千零六十五美元 她走了以后价格又跌了八十多个点 可到了四点多 又涨回了她的进场价上面"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "points",
+      "text": "对应北京时间下午两点二十三分 她用市价单做空四手 成交在两万八千五百八十九 止损按规矩放在刚才的最高点上面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标是下面那一串小低点 价格往下走了以后 她把止损挪了两次 第二次挪到保本 十分钟以后价格跌到两万八千五百三十八附近"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "needs_human"
+  "extractor_version": "rules-v2",
+  "review": "pending"
 }

@@ -1,0 +1,83 @@
+{
+  "claim_id": "8e244c0bec725486",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "d8du4fMvOQU",
+  "source_url": "https://www.youtube.com/watch?v=d8du4fMvOQU",
+  "published_at": null,
+  "title": "Turning Loss Into Gain - Market Alchemy",
+  "language": "en",
+  "quoted_text": "Because this 8:30 high is where the economic calendar was implemented to send price lower to build in a bearish narrative. So, I'm fading that here. So, this is minor buy side because it's below the low that will be targeted. Let us have a way and I know some of you guys like to watch Okay, and that's forgot to put the minor. minor buy side top left And then the line will be blue.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, this is minor buy side because it's below the low that will be targeted. minor buy side top left And then the line will be blue.",
+  "exit_rule": null,
+  "stop_rule": "Again, my stop loss is below this candlestick's low.",
+  "target_rule": "And we're going to target 8:30s.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    185,
+    2568
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, this is minor buy side because it's below the low that will be targeted."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Again, my stop loss is below this candlestick's low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And we're going to target 8:30s."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

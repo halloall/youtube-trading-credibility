@@ -1,0 +1,107 @@
+{
+  "claim_id": "6bcc23ad2e3b959c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "8xEw0IlH5O8",
+  "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
+  "published_at": null,
+  "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+  "language": "zh-Hans",
+  "quoted_text": "他会放的大一些 大概是百分之零点五到一点五 一只股票一般买账户的一成到两成 隔夜最多三成 十万美元以下的小账户 每只最多买账户的四分之一 同时最多拿四只 不用杠杆 按这几条规则 股数可以倒着算 比如十万美元的账户 一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元 正好是账户的两成 算出来的仓位要是超过了上限 就按上限买 他的第一种策略是突破 大牛股大多是一段一段往上走的 先涨一波 回调 横一阵 再涨下一波 突破买的就是横完以后重新启动的那一下 他至少每周用选股软件把全市场扫一遍",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元",
+  "exit_rule": "比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天 趁第一波涨势先卖掉三分之一到一半 同时把止损挪到买入价 剩下的用均线跟 涨得快的看十日线 慢的看二十日线",
+  "stop_rule": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元",
+  "target_rule": null,
+  "risk_rule": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元 正好是账户的两成 算出来的仓位要是超过了上限 就按上限买 他的第一种策略是突破 大牛股大多是一段一段往上走的",
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "他会放的大一些 大概是百分之零点五到一点五 一只股票一般买账户的一成到两成 隔夜最多三成 十万美元以下的小账户 一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之零",
+      "百分之一"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    496,
+    1762
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "正好是账户的两成 算出来的仓位要是超过了上限 就按上限买 他的第一种策略是突破 大牛股大多是一段一段往上走的"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "先涨一波 回调 横一阵 再涨下一波 突破买的就是横完以后重新启动的那一下 他至少每周用选股软件把全市场扫一遍"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "先涨一波 回调 横一阵 再涨下一波 突破买的就是横完以后重新启动的那一下 他至少每周用选股软件把全市场扫一遍"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "一笔最多亏百分之一 就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "201ef3057431dc24",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "hxdAOfcp6gE",
+  "source_url": "https://www.youtube.com/watch?v=hxdAOfcp6gE",
+  "published_at": null,
+  "title": "Futures Commentary & Motivational Lecture \\ June 24, 2026",
+  "language": "en",
+  "quoted_text": "So, this was the only candlestick that was showing. I said that we could likely pull back down into this inversion fair value gap and then run up, take the small buy side, and then reach for 101.977. So, if you go over here, that's the high I told you that I'd like to see a trade to.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL",
+    "DXY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I said that we could likely pull back down into this inversion fair value gap and then run up, take the small buy side, and then reach for 101.977.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    644,
+    2928
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I said that we could likely pull back down into this inversion fair value gap and then run up, take the small buy side, and then reach for 101.977."
+      },
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, if you go over here, that's the high I told you that I'd like to see a trade to."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

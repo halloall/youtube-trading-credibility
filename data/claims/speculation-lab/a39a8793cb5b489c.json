@@ -1,0 +1,87 @@
+{
+  "claim_id": "a39a8793cb5b489c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "找顺势的起稳拐点 以盈利118万美元的批破为例 明显他在经历 了一段时间的下跌和震荡后 一根17%的大阳线 快速突破了震荡区间 行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后 出现分歧结构里容易设置止损 分歧结构 这里就是阶段2 浪浪就是在5月20日 在阶段2的分歧结构位置开始入场 我们可以看到 上方的关键阻力位置有0.07附近 再向上是0.085 顺势作多的盈利空间非常大 这里的大小分歧如何提前判断 在小级别图表 到了关键阻力位置 就容易出现小分歧 在日线级别很关键或者很高的位置 并且前面已经经历了几段上涨",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": "分歧结构 这里就是阶段2 浪浪就是在5月20日 在阶段2的分歧结构位置开始入场 我们可以看到",
+  "exit_rule": null,
+  "stop_rule": "快速突破了震荡区间 行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后 出现分歧结构里容易设置止损",
+  "target_rule": "报比的合理性 防止盈亏比失衡 在走势爆发5天左右的时候 如如果价格突破了一些关键位置 就可以把1/3的仓位指营 启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "找顺势的起稳拐点 以盈利118万美元的批破为例 明显他在经历 了一段时间的下跌和震荡后 一根17%的大阳线 上方的关键阻力位置有0.07附近 再向上是0.085 顺势作多的盈利空间非常大 这里的大小分歧如何提前判断",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 17.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "17%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1256,
+    3521
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "上方的关键阻力位置有0.07附近 再向上是0.085 顺势作多的盈利空间非常大 这里的大小分歧如何提前判断"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "快速突破了震荡区间 行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后 出现分歧结构里容易设置止损"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "报比的合理性 防止盈亏比失衡 在走势爆发5天左右的时候 如如果价格突破了一些关键位置 就可以把1/3的仓位指营"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

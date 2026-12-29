@@ -38,10 +38,38 @@
       "20倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "趋势不会说反转就反转 止损以后的反手也可以考虑 成功率比止盈以后高得多 我11月14号晚上的那单以太就是追空"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "趋势不会说反转就反转 止损以后的反手也可以考虑 成功率比止盈以后高得多 我11月14号晚上的那单以太就是追空"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
+  "testability_reason": "Missing: entry condition.",
   "confidence": 0.8,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

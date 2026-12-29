@@ -1,0 +1,70 @@
+{
+  "claim_id": "16fde1c5ad4b3092",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "TksyFwpNQ1g",
+  "source_url": "https://www.youtube.com/watch?v=TksyFwpNQ1g",
+  "published_at": null,
+  "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "It's because this is where smart money puts their orders. So when the RSI is oversold and it's dropping into a support area, this is where big institutional traders are placing their buy orders and this is where retail traders are placing their stop- losses. So all of that acts as a pocket of liquidity and this is where the price most likely reverses and it works the same way in reverse.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So when the RSI is oversold and it's dropping into a support area, this is where big institutional traders are placing their buy orders and this is where retail traders are placing their stop- losses.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4874,
+    7264
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So when the RSI is oversold and it's dropping into a support area, this is where big institutional traders are placing their buy orders and this is where retail traders are placing their stop- losses."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

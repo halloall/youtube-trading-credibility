@@ -1,0 +1,138 @@
+{
+  "claim_id": "9de8c230f77bfd60",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "80Opy64nU8E",
+  "source_url": "https://www.youtube.com/watch?v=80Opy64nU8E",
+  "published_at": null,
+  "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
+  "language": "zh-Hans",
+  "quoted_text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点 拉到新的那个高点 新高那头是零 往下是二十三点六 三十八点二 五十 六十一点八 价格掉头往下 跌破二十三点六那条线一跳 就进场做空 一跳就是价格能动的最小一格 纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳 进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点 拉到新的那个高点 新高那头是零 往下是二十三点六 三十八点二",
+  "exit_rule": null,
+  "stop_rule": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳",
+  "target_rule": "进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 这样一笔单子就要拉两个斐波那契 小的定进场和止损 大的定目标 目标分两档 第一档是大的这根上的三十八点二",
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "divergence",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    924,
+    2175
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做空就从背离那两个高点中间的最低点 拉到新的那个高点 新高那头是零 往下是二十三点六 三十八点二"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "五十 六十一点八 价格掉头往下 跌破二十三点六那条线一跳 就进场做空 一跳就是价格能动的最小一格"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

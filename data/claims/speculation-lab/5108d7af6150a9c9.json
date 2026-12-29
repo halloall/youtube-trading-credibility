@@ -37,10 +37,29 @@
       "两次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 854.0,
+      "unit": "points",
+      "text": "价格一过去他就买 这笔他一开始拿了三千多股 当天最低是八百五十四点一 按他的规则止损就在这里"
+    },
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry_rule.",
-  "confidence": 0.75,
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.7,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

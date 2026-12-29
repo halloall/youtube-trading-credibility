@@ -1,0 +1,89 @@
+{
+  "claim_id": "553e07db42ba7fb1",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PdK0L0h8Dek",
+  "source_url": "https://www.youtube.com/watch?v=PdK0L0h8Dek",
+  "published_at": null,
+  "title": "马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "就没有空档 这种位做了多半会失败 有了空档 价格再回来就是第一次碰 他说过自己最喜欢的 就是这种还没被碰过的新鲜位置 关键位常常不止一个 具体挑哪个 他说要留到以后的课里再讲 第三步是等确认 价格回到关键位 不能直接挂单等着 因为价格碰到这个位置 经常还会再冲过去一段 直接挂单 止损就得放得很宽 所以要切到十五分钟以下的小周期 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点",
+  "exit_rule": null,
+  "stop_rule": "因为价格碰到这个位置 经常还会再冲过去一段 直接挂单 止损就得放得很宽 所以要切到十五分钟以下的小周期 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破",
+  "target_rule": "手数就越小 因为不是每一笔单子都能走到预想的止盈位 所以不能死等 这一份赚了一半 也就是两百五十美元 正好是止损的两倍半 就先止盈一部分 剩下的让它接着跑 等这一份翻了倍 就把钱并回大账户 再拿新的一份出来做",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就没有空档 这种位做了多半会失败 有了空档 价格再回来就是第一次碰 他说过自己最喜欢的 就是这种还没被碰过的新鲜位置",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1303,
+    2566
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "手数就越小 因为不是每一笔单子都能走到预想的止盈位 所以不能死等 这一份赚了一半 也就是两百五十美元"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

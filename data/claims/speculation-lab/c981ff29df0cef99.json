@@ -1,0 +1,95 @@
+{
+  "claim_id": "c981ff29df0cef99",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Y7Xb8LjXacI",
+  "source_url": "https://www.youtube.com/watch?v=Y7Xb8LjXacI",
+  "published_at": null,
+  "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
+  "language": "zh-Hans",
+  "quoted_text": "二零二五年他复盘的那些大单子 第一批多半是涨了十五个 R 以上才卖的 二是涨了两三天以后 等日线九 EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 EMA 就全卖 但美股收盘是香港的凌晨四五点 他等不到 所以改成提前挂一张止损单 挂在九 EMA 下面一点 一般是前面某根 K 线的最低点 九 EMA 往上走 这张单子也跟着往上挪 四是股价比日线九 EMA 高出百分之十五到二十 他会再卖一些 大涨以后突然放出巨量",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九",
+  "exit_rule": "股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头 股价收到了九 EMA 下面 第二天盘中一掉头 他在十五块四毛一全部卖掉 这一批是十九个 R",
+  "stop_rule": "EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 EMA 就全卖 但美股收盘是香港的凌晨四五点 他等不到 所以改成提前挂一张止损单 挂在九 EMA",
+  "target_rule": null,
+  "risk_rule": "EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 EMA 高出百分之十五到二十 他会再卖一些 大涨以后突然放出巨量",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "百分之十五",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2099,
+    4338
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "下面一点 一般是前面某根 K 线的最低点 九 EMA 往上走 这张单子也跟着往上挪 四是股价比日线九"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

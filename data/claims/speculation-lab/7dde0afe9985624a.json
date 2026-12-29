@@ -37,10 +37,47 @@
       "做了九十次"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "order_block",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "做空止损在两万零二百 目标是下面一万九千二的订单块 一天多以后就到了 盈亏比八倍多 那期还配了枢轴点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 1.0,
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

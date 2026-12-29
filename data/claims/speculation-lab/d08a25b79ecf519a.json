@@ -1,0 +1,103 @@
+{
+  "claim_id": "d08a25b79ecf519a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "4-brwHHZ2zc",
+  "source_url": "https://www.youtube.com/watch?v=4-brwHHZ2zc",
+  "published_at": null,
+  "title": "几百美金做到1950万美金的强人Ross Cameron，他的MACD策略真是暴利，200多万人关注的超级短线交易员，小资金想做大还得看他！！#rosscameron #日内交易 #美股",
+  "language": "zh-Hans",
+  "quoted_text": "它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方 只要位置被跌破 就说明这次回踩或突破 大概率不是整理 而是转弱或清洗流动性 单子继续拿就没有意义 短线交易最怕的就是买错了不肯走 把一笔原本很小的亏损扛成了大亏 止盈最好是跟着走势灵活 止盈指死盯着固定目标 很容易错过大行情 比如可以看前高 看整数关口 看关键阻力位 但真正决定是否出厂的 盘中的k线质量和动能状态 如果价格继续往上冲 成交量继续放大 k线看着就很强 那就继续拿 如果冲高以后 开始出现很长的上引线",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方",
+  "exit_rule": "短线交易最怕的就是买错了不肯走 把一笔原本很小的亏损扛成了大亏 止盈最好是跟着走势灵活 止盈指死盯着固定目标",
+  "stop_rule": "它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方",
+  "target_rule": "如果目标位置连2:1都达不到 这笔交易的质量就很一般 盈亏比足够大才值得做 算盈亏比的习惯很重要",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    294,
+    1962
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方"
+      },
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "只要位置被跌破 就说明这次回踩或突破 大概率不是整理 而是转弱或清洗流动性 单子继续拿就没有意义"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "只要位置被跌破 就说明这次回踩或突破 大概率不是整理 而是转弱或清洗流动性 单子继续拿就没有意义"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "如果目标位置连2:1都达不到 这笔交易的质量就很一般 盈亏比足够大才值得做 算盈亏比的习惯很重要"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

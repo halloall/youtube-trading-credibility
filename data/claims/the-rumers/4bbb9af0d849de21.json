@@ -32,10 +32,29 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "above",
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "text": "So, for example, the entry would have been right about there, and you could could placed the stop loss just right above the 9 EMA instead of that high of the day as to where I would have put it."
+    },
+    "target_rule": null
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

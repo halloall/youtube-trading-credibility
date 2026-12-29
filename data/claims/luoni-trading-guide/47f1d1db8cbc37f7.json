@@ -1,0 +1,89 @@
+{
+  "claim_id": "47f1d1db8cbc37f7",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "71ZqpbXvN9E",
+  "source_url": "https://www.youtube.com/watch?v=71ZqpbXvN9E",
+  "published_at": "2026-12-28T04:14:52Z",
+  "title": "12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？",
+  "language": "zh-Hans",
+  "quoted_text": "内交易有一个值得关注的点就是我们从这儿啊重新画一个曲线就是我们从这儿啊重新画一个趋势线这段这一段然后 前期的这个高点这儿啊其实你可以拉过来不难发现这个位置很有可能在近明两天测试到一旦测试到是一个非常好的 做多的机会然后有人说这个地方能不能看作一个 M 头啊如果你看一个 M 头的话基本上这里先往这个头拉一根垂线往下翻一倍也是到这个位置也是 M 头的目标到这儿也是 M 2 的目标到这然后我们还是去看多明白了所以现阶段的话如果你有这的空单继续持仓如果你认为这个是 M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "做多的机会然后有人说这个地方能不能看作一个 M 头啊如果你看一个 M 头的话基本上这里先往这个头拉一根垂线往下翻一倍也是到这个位置也是 M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后",
+  "exit_rule": "M 头的目标到这儿也是 M 2 的目标到这然后我们还是去看多明白了所以现阶段的话如果你有这的空单继续持仓如果你认为这个是 M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后",
+  "stop_rule": "M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后",
+  "target_rule": "M 头的目标到这儿也是 M 2 的目标到这然后我们还是去看多明白了所以现阶段的话如果你有这的空单继续持仓如果你认为这个是 M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "做多的机会然后有人说这个地方能不能看作一个 M 头啊如果你看一个 M 头的话基本上这里先往这个头拉一根垂线往下翻一倍也是到这个位置也是",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "翻一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    386,
+    1669
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "M 头的目标到这儿也是 M 2 的目标到这然后我们还是去看多明白了所以现阶段的话如果你有这的空单继续持仓如果你认为这个是"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

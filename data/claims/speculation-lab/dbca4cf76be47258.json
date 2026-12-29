@@ -1,0 +1,88 @@
+{
+  "claim_id": "dbca4cf76be47258",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "它算的是最近十四根 K 线 平均每根上下晃了多少 只看波动 不管涨跌 比如四小时的 ATR 是两千美元 你的止损只放五百 被扫出去是早晚的事 我们自己的做法是 先量收盘进场的那根 K 线有多长 不到一个 ATR 止损就放在它最低点下面一个 一到两个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个 还拿刚才那笔三背离来说 确认那根从最低到最高有四千三百多 当时的 ATR 是两千三百多 落在一到两个之间 止损就该放在最低点下面两个 七万五千三 比自带那条线宽了三成多",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "是两千美元 你的止损只放五百 被扫出去是早晚的事 我们自己的做法是 先量收盘进场的那根 K",
+  "exit_rule": null,
+  "stop_rule": "是两千美元 你的止损只放五百 被扫出去是早晚的事 我们自己的做法是 先量收盘进场的那根 K 线有多长 不到一个 ATR 止损就放在它最低点下面一个 一到两个之间就放两个 超过两个 这根的波动就远超过平时",
+  "target_rule": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候 先出一半 剩下的照上面的规矩拿着 后面几个指标的止盈 也都这么做 还有就是 均线缠在一起 方向看不清的时候少做",
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    887,
+    2139
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "它算的是最近十四根 K 线 平均每根上下晃了多少 只看波动 不管涨跌 比如四小时的 ATR"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": 2000.0,
+      "unit": "price",
+      "text": "是两千美元 你的止损只放五百 被扫出去是早晚的事 我们自己的做法是 先量收盘进场的那根 K"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

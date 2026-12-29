@@ -1,0 +1,64 @@
+{
+  "claim_id": "63dd3b4a0ab3cac9",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lj0JR96bwlM",
+  "source_url": "https://www.youtube.com/watch?v=lj0JR96bwlM",
+  "published_at": null,
+  "title": "If I Wanted To Make $100,000 Trading In 2026, I’d Do This",
+  "language": "en",
+  "quoted_text": "First, we do what? we try to establish a trend bias, a daily trend bias via the daily chart down here. So, it's clearly, it only takes us a couple seconds to realize that Nvidia is in fact trading above the 50-day moving average. And by now, guys, you should know exactly what does that mean. It means most likely dips will be bought because it is under accumulation or quote unquote bullish.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It means most likely dips will be bought because it is under accumulation or quote unquote bullish.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, it's clearly, it only takes us a couple seconds to realize that Nvidia is in fact trading above the 50-day moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

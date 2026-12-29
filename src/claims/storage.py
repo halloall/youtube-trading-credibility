@@ -168,6 +168,101 @@ def write_review_markdown(
     return {"path": str(path), "count": len(needs)}
 
 
+def testable_by_channel_markdown_path(data_dir: str | Path) -> Path:
+    return claims_root(data_dir) / "testable_by_channel.md"
+
+
+def _one_line_rule(row: dict[str, Any]) -> str:
+    normalised = row.get("rules_normalised") or {}
+    parts: list[str] = []
+    blocks = normalised.get("entry_blocks") or []
+    if blocks:
+        texts = [str(b.get("text") or "").strip() for b in blocks if b.get("text")]
+        if texts:
+            parts.append("entry: " + " ".join(texts[:2]))
+    elif row.get("entry_rule"):
+        parts.append("entry: " + str(row.get("entry_rule")))
+    stop = normalised.get("stop_rule")
+    if stop and stop.get("text"):
+        parts.append("stop: " + str(stop.get("text")))
+    elif row.get("stop_rule"):
+        parts.append("stop: " + str(row.get("stop_rule")))
+    target = normalised.get("target_rule")
+    if target and target.get("text"):
+        parts.append("target/exit: " + str(target.get("text")))
+    else:
+        if row.get("target_rule"):
+            parts.append("target: " + str(row.get("target_rule")))
+        if row.get("exit_rule"):
+            parts.append("exit: " + str(row.get("exit_rule")))
+    line = " | ".join(parts) if parts else str(row.get("testability_reason") or "")
+    line = " ".join(line.split())
+    line = line.replace("|", "/")
+    if len(line) > 320:
+        line = line[:317].rstrip() + "..."
+    return line or "-"
+
+
+def write_testable_by_channel(
+    data_dir: str | Path,
+    rows: list[dict[str, Any]],
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Regenerate data/claims/testable_by_channel.md for all testable claims."""
+    testable = [r for r in rows if str(r.get("testability") or "") == "testable"]
+    by_channel: dict[str, list[dict[str, Any]]] = {}
+    channels: dict[str, tuple[str, str]] = {}
+    for row in rows:
+        slug = str(row.get("channel_slug") or "unknown")
+        channels.setdefault(
+            slug,
+            (str(row.get("channel") or slug), str(row.get("channel_id") or "")),
+        )
+        if str(row.get("testability") or "") == "testable":
+            by_channel.setdefault(slug, []).append(row)
+    for slug in by_channel:
+        by_channel[slug].sort(
+            key=lambda r: (
+                str(r.get("published_at") or ""),
+                str(r.get("claim_id") or ""),
+            )
+        )
+    lines: list[str] = [
+        "# Testable claims by channel",
+        "",
+        f"Generated: {generated_at or ''}",
+        f"Total testable claims: {len(testable)}",
+        "",
+    ]
+    for slug in sorted(channels):
+        channel_rows = by_channel.get(slug, [])
+        channel_name, channel_id = channels[slug]
+        lines.append(f"## {channel_name} ({slug}, {channel_id}) - {len(channel_rows)} testable")
+        lines.append("")
+        if not channel_rows:
+            lines.append("No testable claims.")
+            lines.append("")
+            continue
+        lines.append("| claim_id | asset | timeframe | one-line rule |")
+        lines.append("| --- | --- | --- | --- |")
+        for row in channel_rows:
+            normalised = row.get("rules_normalised") or {}
+            asset = normalised.get("asset") or ", ".join(str(a) for a in (row.get("assets") or [])) or "-"
+            timeframe = normalised.get("timeframe") or row.get("timeframe") or "-"
+            rule = _one_line_rule(row)
+            lines.append(
+                f"| {row.get('claim_id') or ''} | {str(asset).replace('|', '/')} | "
+                f"{str(timeframe).replace('|', '/')} | {rule} |"
+            )
+        lines.append("")
+    if not channels:
+        lines.append("No testable claims yet.")
+        lines.append("")
+    path = testable_by_channel_markdown_path(data_dir)
+    atomic_write_text(path, "\n".join(lines).rstrip() + "\n")
+    return {"path": str(path), "count": len(testable)}
+
+
 def list_claim_files(data_dir: str | Path) -> list[Path]:
     root = claims_root(data_dir)
     if not root.exists():
@@ -178,6 +273,12 @@ def list_claim_files(data_dir: str | Path) -> list[Path]:
             continue
         files.append(path)
     return files
+
+
+def _extractor_version() -> str:
+    from .extractor import EXTRACTOR_VERSION
+
+    return EXTRACTOR_VERSION
 
 
 def build_manifest(
@@ -242,7 +343,7 @@ def build_manifest(
     return {
         "updated_at": (last_run or {}).get("at") or processed.get("updated_at"),
         "extractor": "rule_based",
-        "extractor_version": "rules-v1",
+        "extractor_version": _extractor_version(),
         "totals": totals,
         "by_channel": dict(sorted(by_channel.items())),
         "by_testability": by_testability,

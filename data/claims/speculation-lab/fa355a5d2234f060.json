@@ -1,0 +1,98 @@
+{
+  "claim_id": "fa355a5d2234f060",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "但绝大多数人都做不到 进入策略的第一步 是要先搞懂这张滚仓收益表格 假如从比特币突破5万美金开始 我们就用1 000U的保证金 开仓了50倍的永续多单 到目前为止已经赚了超过31 000U 并且仓位还在以安全的低 倍杠杆冲击255 900U的收益 初始本金是1",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "000U的保证金 开仓了50倍的永续多单 到目前为止已经赚了超过31",
+  "exit_rule": null,
+  "stop_rule": "爆仓即止损 当价格上涨2% 到了51 000U 同时可以选择设置止损 在入场价位置保护本金安全 价格上涨5.4%后",
+  "target_rule": "000美金 甚至达到最终目标156",
+  "risk_rule": "000U 并且仓位还在以安全的低 倍杠杆冲击255",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "但绝大多数人都做不到 进入策略的第一步 是要先搞懂这张滚仓收益表格 假如从比特币突破5万美金开始 000U的保证金 开仓了50倍的永续多单 到目前为止已经赚了超过31",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 50.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9566,
+    11696
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "但绝大多数人都做不到 进入策略的第一步 是要先搞懂这张滚仓收益表格 假如从比特币突破5万美金开始"
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "000U的保证金 开仓了50倍的永续多单 到目前为止已经赚了超过31"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "爆仓即止损 当价格上涨2% 到了51"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至达到最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 1.0,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "If I Wanted To Make $100,000 Trading In 2026, I’d Do This",
   "language": "en",
-  "quoted_text": "And that's exactly what Amazon has done. Now, again, the exact same charts with the exact same opening looking absolutely identical, but without the context of that 50-day moving average and understanding that dips will be bought in most cases, and bulls are in control of assets that are trading above the 50-day moving average.",
+  "quoted_text": "The chances are Amazon is the one that will go higher, and in most cases, that's exactly what will happen. On the flip side, Apple being below that 50-day moving average is currently being distributed.",
   "asset_class": "equity",
   "assets": [
     "AMZN"
@@ -34,10 +34,21 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule, exit/stop/target rule.",
-  "confidence": 0.35,
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

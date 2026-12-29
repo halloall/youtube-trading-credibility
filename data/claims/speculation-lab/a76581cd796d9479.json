@@ -1,0 +1,101 @@
+{
+  "claim_id": "a76581cd796d9479",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "满足做空条件的k线 上方是红色三角形 并在下一根k线的开盘架入场进入 空投的规则相反 要求是在日线图表中 当前k线的最高点要高于 前一根k线的最高点 最低点 也要低于前一根k线的最低点 这样形成一种外包形态 同时外包k线的收盘价 要高于前一根k线的最高价 满足这些条件 我们就可以在下一日k线 开盘的时候入场做空 关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近 也就是多单的止损 设置在前一根k线的最低价 空单止损设在前一根k线的最高价 为了避免价格出现假突破",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "满足做空条件的k线 上方是红色三角形 并在下一根k线的开盘架入场进入 空投的规则相反 要求是在日线图表中 同时外包k线的收盘价 要高于前一根k线的最高价 满足这些条件 我们就可以在下一日k线 开盘的时候入场做空",
+  "exit_rule": "转天的开盘价如果处于盈利状态 就可以直接获利了结 如果没有盈利也没有止损 就继续持有直到止损",
+  "stop_rule": "关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近 也就是多单的止损 设置在前一根k线的最低价 空单止损设在前一根k线的最高价 为了避免价格出现假突破",
+  "target_rule": "到止损价的距离 是风险然后根据设定的盈亏笔 去确定盈利目标 比如盈亏笔设定成2 如果止损距离是50 那指营目标就是100 第三种是转天开盘指营的FPO法 这种方式不设置固定的指营 指示规定 如果开仓后",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9463,
+    11722
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "满足做空条件的k线 上方是红色三角形 并在下一根k线的开盘架入场进入 空投的规则相反 要求是在日线图表中"
+      },
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "当前k线的最高点要高于 前一根k线的最高点 最低点 也要低于前一根k线的最低点 这样形成一种外包形态"
+      },
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "同时外包k线的收盘价 要高于前一根k线的最高价 满足这些条件 我们就可以在下一日k线 开盘的时候入场做空"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "到止损价的距离 是风险然后根据设定的盈亏笔 去确定盈利目标 比如盈亏笔设定成2 如果止损距离是50"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,96 @@
+{
+  "claim_id": "e91e612ad047880e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Y7Xb8LjXacI",
+  "source_url": "https://www.youtube.com/watch?v=Y7Xb8LjXacI",
+  "published_at": null,
+  "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
+  "language": "zh-Hans",
+  "quoted_text": "他才买 他发现先跌破开盘区间低点、再涨回来的 成功率更高 开盘区间特别窄 或者成交量特别大的时候 他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点 或者它前一根的最低点 宽度上 他定的上限是这只股票 ADR 的一半 而且最多百分之五 实际上他收得更紧 止损超过百分之三的单子 他一般就不做了 等下一个买点 买进以后马上把止损单挂上 价格一跌到就自动卖出",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点 止损超过百分之三的单子 他一般就不做了 等下一个买点 买进以后马上把止损单挂上 价格一跌到就自动卖出",
+  "exit_rule": "他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R",
+  "stop_rule": "他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之五",
+      "百分之三"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1536,
+    3785
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "他才买 他发现先跌破开盘区间低点、再涨回来的 成功率更高 开盘区间特别窄 或者成交量特别大的时候"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "止损超过百分之三的单子 他一般就不做了 等下一个买点 买进以后马上把止损单挂上 价格一跌到就自动卖出"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

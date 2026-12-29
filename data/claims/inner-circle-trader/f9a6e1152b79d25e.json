@@ -1,0 +1,68 @@
+{
+  "claim_id": "f9a6e1152b79d25e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "N3qz13Hl-gg",
+  "source_url": "https://www.youtube.com/watch?v=N3qz13Hl-gg",
+  "published_at": null,
+  "title": "Analysis Delivering On NQ",
+  "language": "en",
+  "quoted_text": "Everything's here from yesterday except for these two lines. I just added that and this. Okay, so we have buy sign balance, sell sign, and efficiency. I'd like to see it wilt below this low and then treat this as an inversion for everybody gap. It can wick up in the upper half.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Okay, so we have buy sign balance, sell sign, and efficiency.",
+  "exit_rule": "Okay, so we have buy sign balance, sell sign, and efficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1415
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I'd like to see it wilt below this low and then treat this as an inversion for everybody gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

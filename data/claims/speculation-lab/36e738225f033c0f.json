@@ -35,10 +35,30 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.45,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

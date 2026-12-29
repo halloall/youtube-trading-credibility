@@ -1,0 +1,64 @@
+{
+  "claim_id": "80623127fb03412d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "HFWqQelvrJw",
+  "source_url": "https://www.youtube.com/watch?v=HFWqQelvrJw",
+  "published_at": null,
+  "title": "ICT Price Action Chronicles - MOC Crushing The Buying & Selling Pressure Myth",
+  "language": "en",
+  "quoted_text": "Where is it jagged? Here. So, take out the high, go to buy side, and then because we've been going up all day long, it's going to come off the high of the day and then settle lower than the high. That's the anticipation. So, we're going to be looking for a rally up above these highs.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, take out the high, go to buy side, and then because we've been going up all day long, it's going to come off the high of the day and then settle lower than the high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11805,
+    14089
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, take out the high, go to buy side, and then because we've been going up all day long, it's going to come off the high of the day and then settle lower than the high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

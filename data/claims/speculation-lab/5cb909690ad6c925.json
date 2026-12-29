@@ -1,0 +1,84 @@
+{
+  "claim_id": "5cb909690ad6c925",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "首先是要设定外包线的基本条件 也就是当前k 线的最高价要高于前一根 k线的最高价 同时 最低价也要低于前一根的最低价 这样的形态 就被定义为外包线凹塞的棒 在买入信号的判定中 除了必须满足外包线的条件 还要要求当前k线的收盘价 低于前一根k线的最低价 但卖出条件中 是要求当前k线的收盘价 高于前一根k线的最高价 莱瑞在书中提到 有效的外包线实体要 明显的大于前一根k线 所以我们在脚本中加入一个叫 min Rasho 也就是最小实体柱倍数的过滤条件 默认外包线的实体柱长度 至少是前一根k线的两倍 才算作有效形态 为了避免 信号在k线还没有收盘的时候",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "这样的形态 就被定义为外包线凹塞的棒 在买入信号的判定中 除了必须满足外包线的条件 还要要求当前k线的收盘价",
+  "exit_rule": "低于前一根k线的最低价 但卖出条件中 是要求当前k线的收盘价 高于前一根k线的最高价 莱瑞在书中提到",
+  "stop_rule": "关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近 也就是多单的止损 设置在前一根k线的最低价 空单止损设在前一根k线的最高价 为了避免价格出现假突破",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "有效的外包线实体要 明显的大于前一根k线 所以我们在脚本中加入一个叫 min Rasho 也就是最小实体柱倍数的过滤条件 默认外包线的实体柱长度 至少是前一根k线的两倍 才算作有效形态 为了避免 信号在k线还没有收盘的时候",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9089,
+    11365
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "首先是要设定外包线的基本条件 也就是当前k 线的最高价要高于前一根 k线的最高价 同时 最低价也要低于前一根的最低价"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "低于前一根k线的最低价 但卖出条件中 是要求当前k线的收盘价 高于前一根k线的最高价 莱瑞在书中提到"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

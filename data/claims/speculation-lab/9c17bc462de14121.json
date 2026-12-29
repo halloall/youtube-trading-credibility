@@ -1,0 +1,87 @@
+{
+  "claim_id": "9c17bc462de14121",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "0.705 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注 区间里的三个位置 一是引发结构突破的那个订单块 优先级最高 二是被反向打破、 往往会被回测的突破 块 三是位移强、缺口大 的公允价值缺口FVG 这是大资金在推动价格的表现 是强信号的加分项 这三个位置后面统称为POI",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注",
+  "exit_rule": "50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注",
+  "stop_rule": "注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 最好同时 同时有一个小级别的FVG出现 这时候我们就可以在 新的POI位置入场 止损要放在被扫的高点或低点之外",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注 区间里的三个位置 一是引发结构突破的那个订单块 优先级最高 二是被反向打破、 往往会被回测的突破",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7892,
+    10052
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "区间里的三个位置 一是引发结构突破的那个订单块 优先级最高 二是被反向打破、 往往会被回测的突破"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 最好同时"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

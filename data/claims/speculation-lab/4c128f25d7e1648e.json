@@ -34,10 +34,47 @@
       "5倍"
     ]
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "跌破就离场 Martin八成以上的交易都是做多交易 但这个交易逻辑也适用于做空 看一个空单的例子"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "needs_human"
+  "extractor_version": "rules-v2",
+  "review": "pending"
 }

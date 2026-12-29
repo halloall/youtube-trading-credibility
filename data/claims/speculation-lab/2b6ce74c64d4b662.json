@@ -1,0 +1,78 @@
+{
+  "claim_id": "2b6ce74c64d4b662",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Tn9dtSbkcNY",
+  "source_url": "https://www.youtube.com/watch?v=Tn9dtSbkcNY",
+  "published_at": "2026-12-06T05:59:47Z",
+  "title": "120多万人围观的日本宝妈Choruko，把3万美元做到了300多万美元！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！",
+  "language": "zh-Hans",
+  "quoted_text": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本 价格弹到这里 等着解套卖出的人就多了 到了这里卖不卖 要看大盘 大盘弱就先卖 大盘强就接着拿 前面那笔基恩士 两天后就涨了百分之四点多 可离二十五日均线还差一点 没碰到就掉头了 她当时就说 拿着的时候要是出了坏消息 股价也跟着跌 就马上全部卖掉 反过来 要是有好消息 价格一路冲到三倍的上轨 说明涨得太急了 就先卖掉一部分 大家越乐观 就卖得越多 真想留也只留一百股 最好能拿到恐惧贪婪指数过八十",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本",
+  "exit_rule": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本 价格弹到这里 等着解套卖出的人就多了 到了这里卖不卖 要看大盘 大盘弱就先卖 大盘强就接着拿",
+  "stop_rule": null,
+  "target_rule": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本",
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "前面那笔基恩士 两天后就涨了百分之四点多 可离二十五日均线还差一点 没碰到就掉头了 她当时就说 拿着的时候要是出了坏消息 股价也跟着跌 就马上全部卖掉 反过来 要是有好消息 价格一路冲到三倍的上轨",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 4.0,
+    "multiple": 3.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之四",
+      "三倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    685,
+    2937
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "1f206bf9f480a263",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "SNSNzsFt9Ec",
+  "source_url": "https://www.youtube.com/watch?v=SNSNzsFt9Ec",
+  "published_at": null,
+  "title": "这人厉害，韩媒说AOA是韩国顶级的炒币高手！！一个人赚了2.4 亿美元，拿走3537个比特币，把账户翻了40000多倍，实盘收益排行榜榜二，而且公开了140多万条成交记录！！",
+  "language": "zh-Hans",
+  "quoted_text": "之后就在箱体里 涨百分之五到十就卖 跌下来再买 来回做 他说这一段一直是这么做的 先定一个箱体 便宜了就买 贵了就卖 再看一个没守规矩亏钱砍仓的 二零二一年 5 月 19 日 比特币从四万三往下跌 他在四万上下分批做多 拿了三千多万美元的多单 还带着一大笔以太坊多单 加起来是这个账户的两倍左右 晚上七点半 价格跌到三万五千八 比均价低了一成多 按规矩百分之五就该认错 但他开始扛单 八点四十八分市场崩了 几分钟砸到三万三 这才开始砍 往下砸的时候先砍了一半 最低砸到两万八千一百五十七 剩下的等反弹到三万二到三万四之间砍完",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "他在四万上下分批做多 拿了三千多万美元的多单 还带着一大笔以太坊多单 加起来是这个账户的两倍左右",
+  "exit_rule": "便宜了就买 贵了就卖 再看一个没守规矩亏钱砍仓的 二零二一年 5 月 19 日 比特币从四万三往下跌",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "之后就在箱体里 涨百分之五到十就卖 跌下来再买 来回做 他说这一段一直是这么做的 先定一个箱体 便宜了就买 贵了就卖 再看一个没守规矩亏钱砍仓的 二零二一年 5 月 19 日 比特币从四万三往下跌",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之五",
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1663,
+    3173
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "晚上七点半 价格跌到三万五千八 比均价低了一成多 按规矩百分之五就该认错 但他开始扛单 八点四十八分市场崩了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "便宜了就买 贵了就卖 再看一个没守规矩亏钱砍仓的 二零二一年 5 月 19 日 比特币从四万三往下跌"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

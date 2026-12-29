@@ -1,0 +1,114 @@
+{
+  "claim_id": "ce4a8e2b24fb74be",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "_sMLV6bSS6s",
+  "source_url": "https://www.youtube.com/watch?v=_sMLV6bSS6s",
+  "published_at": null,
+  "title": "这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易",
+  "language": "zh-Hans",
+  "quoted_text": "就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效 但是有个基本原则 就是所有的突破 都要当成真突破去做 不要去猜这是真突还是假突 市场可能一年就一两波 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损 但要知道无论做任何事 想要得到首先就要考虑付出 如果总是想规避假突破 就会付出踏空的代价 那趋势行情来的时候 可能不是在踏空就是在扛单 解决的办法 就是 最好能选震荡时间久的形态去做 市场走势 在小的架差区间里停留的越久",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效",
+  "exit_rule": null,
+  "stop_rule": "大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损",
+  "target_rule": "情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈 所以认为大概率会回调或见顶 另一个是被动止盈 被动止盈是右侧交易 就是等行情跌出趋势再去止盈",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    632,
+    1901
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "但是有个基本原则 就是所有的突破 都要当成真突破去做 不要去猜这是真突还是假突 市场可能一年就一两波"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "但要知道无论做任何事 想要得到首先就要考虑付出 如果总是想规避假突破 就会付出踏空的代价 那趋势行情来的时候"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

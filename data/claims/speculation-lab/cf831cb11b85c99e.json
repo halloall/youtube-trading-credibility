@@ -32,10 +32,38 @@
     "period": null,
     "raw": []
   },
-  "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 0.8,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "15分钟的K线他都看过不下十遍 好了 看温度 选龙头 三个位置 止损止盈和分仓 加一套接针策略已经全部泄露给各位"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "15分钟的K线他都看过不下十遍 好了 看温度 选龙头 三个位置 止损止盈和分仓 加一套接针策略已经全部泄露给各位"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.7,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "pending"
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
 }

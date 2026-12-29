@@ -1,0 +1,90 @@
+{
+  "claim_id": "85c26af7e7c0f982",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "fklnLclljFQ",
+  "source_url": "https://www.youtube.com/watch?v=fklnLclljFQ",
+  "published_at": null,
+  "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
+  "language": "zh-Hans",
+  "quoted_text": "从最近的波段低点拉到波段高点 零点七零五零点七八六零点八八六 这三条线之间就是进场区 这个区必须在价值区的外面 而且最好是之前价格很快冲过去后 成交量很少的地方 价格要是跌破零点八八六 这笔交易就不做了 下降结构就反过来 在溢价区找做空的位置 第三步是等确认 价格到了进场区 也不能直接买要看订单流 他看的是足迹图 每根k线里每个价位上主动买了多少主动卖了多少 都能看到主动买减去主动卖就是Delta 它开两种五分钟的足迹k线 一种显示成交量分布 一种显示Delta分布 做多要等三个信号 第一是价格跌进了进场区",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "从最近的波段低点拉到波段高点 零点七零五零点七八六零点八八六 这三条线之间就是进场区 这个区必须在价值区的外面 下降结构就反过来 在溢价区找做空的位置 第三步是等确认 价格到了进场区 也不能直接买要看订单流",
+  "exit_rule": "就在最低点下面 五分钟后价格涨到三万零四十 他在三万零一十的附近出场 赚了一百点左右 大约两倍盈亏比",
+  "stop_rule": "三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面 进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓",
+  "target_rule": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 比如五万美元的账户 最多只能亏两千 赚到三千就止盈 这就正好是一点五倍 还有两条过滤规则一是成交量",
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    732,
+    1988
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "而且最好是之前价格很快冲过去后 成交量很少的地方 价格要是跌破零点八八六 这笔交易就不做了"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

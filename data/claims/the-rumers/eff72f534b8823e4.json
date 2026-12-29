@@ -1,0 +1,67 @@
+{
+  "claim_id": "eff72f534b8823e4",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lj0JR96bwlM",
+  "source_url": "https://www.youtube.com/watch?v=lj0JR96bwlM",
+  "published_at": null,
+  "title": "If I Wanted To Make $100,000 Trading In 2026, I’d Do This",
+  "language": "en",
+  "quoted_text": "It means most likely dips will be bought because it is under accumulation or quote unquote bullish. So, we are looking for those opportunities to purchase or buy some dips. Now, if I look at this intraday five-minute chart, you will see from the opening range, from the very opening portions of the market, this sold off immediately when the bell rang, hence the opening range.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "So, we are looking for those opportunities to purchase or buy some dips.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14544,
+    16921
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if I look at this intraday five-minute chart, you will see from the opening range, from the very opening portions of the market, this sold off immediately when the bell rang, hence the opening range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

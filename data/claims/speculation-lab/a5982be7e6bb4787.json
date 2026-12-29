@@ -1,0 +1,75 @@
+{
+  "claim_id": "a5982be7e6bb4787",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3wZP5Bnyxxs",
+  "source_url": "https://www.youtube.com/watch?v=3wZP5Bnyxxs",
+  "published_at": null,
+  "title": "币安被盗63亿美元前后的24小时，20分钟全面重现！！各方势力的手段你见都没见过。",
+  "language": "zh-Hans",
+  "quoted_text": "BNB 到今天还锁在黑客地址里 按现在的价格七亿多美元 同一年年底 又出了 3Commas 的事 很多人把币安的 API 密钥交给了交易机器人平台 3Commas 结果这些账户接连被人下单 手法跟 VIA 差不多 卖掉你的主流币 高价买进黑客早就囤好的冷门币 3Commas 一开始咬定是用户被钓鱼 直到黑客把数据公开 它才认了 后来它说 泄露的币安和 KuCoin 密钥 至少有十万把 币安这边 CZ 一开始拒绝赔 说没法排除是用户自己偷了自己的密钥 后来又抢在 3Commas 承认之前",
+  "asset_class": "crypto",
+  "assets": [
+    "BNB"
+  ],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "手法跟 VIA 差不多 卖掉你的主流币 高价买进黑客早就囤好的冷门币 3Commas 一开始咬定是用户被钓鱼",
+  "exit_rule": "手法跟 VIA 差不多 卖掉你的主流币 高价买进黑客早就囤好的冷门币 3Commas 一开始咬定是用户被钓鱼",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6303,
+    8548
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BNB",
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "BNB 到今天还锁在黑客地址里 按现在的价格七亿多美元 同一年年底 又出了 3Commas"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "手法跟 VIA 差不多 卖掉你的主流币 高价买进黑客早就囤好的冷门币 3Commas 一开始咬定是用户被钓鱼"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

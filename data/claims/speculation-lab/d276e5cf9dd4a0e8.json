@@ -37,10 +37,30 @@
       "二十五倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "这时候本来应该减仓 把杠杆降下来 但他是又加了一万七千多个以太 到八月十八号 杠杆已经到了二十五倍"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.5,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

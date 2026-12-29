@@ -1,0 +1,64 @@
+{
+  "claim_id": "e25b799be7dd345d",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "S9TOMd5h7uY",
+  "source_url": "https://www.youtube.com/watch?v=S9TOMd5h7uY",
+  "published_at": null,
+  "title": "The ONLY 2 TIME FRAMES That Work in Any Market",
+  "language": "en",
+  "quoted_text": "We want to be buying at the lower line, which represents the previous swing low around this zone, and we want to be selling at the upper line, which represents the previous swing high around this area. If you're short selling, you want to be short selling around the upper line, which is again our previous swing high, and you want to cover your position around the previous low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "We want to be buying at the lower line, which represents the previous swing low around this zone, and we want to be selling at the upper line, which represents the previous swing high around this area.",
+  "exit_rule": "We want to be buying at the lower line, which represents the previous swing low around this zone, and we want to be selling at the upper line, which represents the previous swing high around this area. If you're short selling, you want to be short selling around the upper line, which is again our previous swing high, and you want to cover your position around the previous low.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3032,
+    5411
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you're short selling, you want to be short selling around the upper line, which is again our previous swing high, and you want to cover your position around the previous low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

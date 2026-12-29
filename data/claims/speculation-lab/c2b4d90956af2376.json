@@ -1,0 +1,115 @@
+{
+  "claim_id": "c2b4d90956af2376",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "一段涨得不多的趋势里最多进两次 拿日线看 二零二零年九月 比特币回踩到一万附近的隧道 照规则是一半在一比一出掉 剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多 大的那一段都拿住了 再看二零二五年四小时的两笔 七月初价格回到隧道 十万五千九进场 下一根就跌破了隧道 但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走 两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多 大的那一段都拿住了 再看二零二五年四小时的两笔 七月初价格回到隧道 十万五千九进场 下一根就跌破了隧道",
+  "exit_rule": null,
+  "stop_rule": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大",
+  "target_rule": "也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "一段涨得不多的趋势里最多进两次 拿日线看 二零二零年九月 比特币回踩到一万附近的隧道 照规则是一半在一比一出掉 剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 4.0,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "四倍",
+      "一倍",
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1613,
+    2881
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "大的那一段都拿住了 再看二零二五年四小时的两笔 七月初价格回到隧道 十万五千九进场 下一根就跌破了隧道"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

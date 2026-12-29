@@ -35,10 +35,38 @@
       "30%"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "福盈加仓可以用一比一比一 错了就止损 试舱的止损金额不能超过总金额的2% 这要根据自己的风险承受力去定"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 30.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出"
+    }
+  },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
   "confidence": 0.2,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

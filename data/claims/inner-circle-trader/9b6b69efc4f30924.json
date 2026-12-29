@@ -1,0 +1,68 @@
+{
+  "claim_id": "9b6b69efc4f30924",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "dYQSUCSbYn8",
+  "source_url": "https://www.youtube.com/watch?v=dYQSUCSbYn8",
+  "published_at": null,
+  "title": "ICT Chain Of Custody Of Price",
+  "language": "en",
+  "quoted_text": "We try to run out outside of it again, quickly snatched right back inside, hit the daily volume imbalance high, lower quadrant, starts to displace sell side, and then finally selling down here after hitting consequent encroachment of the daily buy side imbalance sell side inefficiency in the form of that suspension block.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "starts to displace sell side, and then finally selling down here after hitting consequent encroachment of the daily buy side",
+  "exit_rule": "starts to displace sell side, and then finally selling down here after hitting consequent encroachment of the daily buy side imbalance sell side inefficiency in the form of that suspension block.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18383,
+    20706
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We try to run out outside of it again, quickly snatched right back inside, hit the daily volume imbalance high, lower quadrant,"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

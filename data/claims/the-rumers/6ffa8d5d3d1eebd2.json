@@ -1,0 +1,77 @@
+{
+  "claim_id": "6ffa8d5d3d1eebd2",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "S9TOMd5h7uY",
+  "source_url": "https://www.youtube.com/watch?v=S9TOMd5h7uY",
+  "published_at": null,
+  "title": "The ONLY 2 TIME FRAMES That Work in Any Market",
+  "language": "en",
+  "quoted_text": "You can also mark this small breakout area right here, which represents also another important liquidity zone. Based on the information that I gave you, what would you do here? Buy or sell? If you said buy, you're exactly right. As you can see, the price slightly broke below this area and immediately reversed to the upside, and it is going straight towards our upper zone.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy or sell? If you said buy, you're exactly right.",
+  "exit_rule": "Buy or sell?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5045,
+    7419
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "You can also mark this small breakout area right here, which represents also another important liquidity zone."
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "As you can see, the price slightly broke below this area and immediately reversed to the upside, and it is going straight towards our upper zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

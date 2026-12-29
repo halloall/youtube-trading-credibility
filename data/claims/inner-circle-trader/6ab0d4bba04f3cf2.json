@@ -1,0 +1,66 @@
+{
+  "claim_id": "6ab0d4bba04f3cf2",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "9YS41OoxbX4",
+  "source_url": "https://www.youtube.com/watch?v=9YS41OoxbX4",
+  "published_at": "2026-10-19T21:45:29Z",
+  "title": "Market Review On NQ December Price Delivery",
+  "language": "en",
+  "quoted_text": "Okay, so the folks that like to believe in buying and selling pressure, uh my interpretation of reading price action algorithmically will tell you what that buying and selling pressure proverbially would be. Okay, if you want to look at it that way, that's fine. So, the market re-uh reaches lower than this short-term low here, so we have sell side being taken. It trades down to 25%. See that?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Okay, so the folks that like to believe in buying and selling pressure, uh my interpretation of reading price action algorithmically will tell you what that buying and selling pressure proverbially would be.",
+  "exit_rule": "Okay, so the folks that like to believe in buying and selling pressure, uh my interpretation of reading price action algorithmically will tell you what that buying and selling pressure proverbially would be. So, the market re-uh reaches lower than this short-term low here, so we have sell side being taken.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It trades down to 25%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5875,
+    8270
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, the market re-uh reaches lower than this short-term low here, so we have sell side being taken."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

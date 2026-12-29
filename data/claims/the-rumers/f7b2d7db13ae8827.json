@@ -1,0 +1,87 @@
+{
+  "claim_id": "f7b2d7db13ae8827",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "6WfTIyJ-YzQ",
+  "source_url": "https://www.youtube.com/watch?v=6WfTIyJ-YzQ",
+  "published_at": null,
+  "title": "If I Could Only Trade ONE Strategy… This Would Be It",
+  "language": "en",
+  "quoted_text": "So, what I would do in this case is I would buy that. Now, this is going to be a replay buy, so it won't be 100% accurate on the entry, but the entry would be right here at about 694. The stop loss goes below the low of the day, right? Keeping our losses small. And the target price is either 50% to 100% of the range.",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "So, what I would do in this case is I would buy that. Now, this is going to be a replay buy, so it won't be 100% accurate on the entry, but the entry would be right here at about 694.",
+  "exit_rule": "And the target price is either 50% to 100% of the range.",
+  "stop_rule": "The stop loss goes below the low of the day, right?",
+  "target_rule": "And the target price is either 50% to 100% of the range.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12536,
+    14854
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, this is going to be a replay buy, so it won't be 100% accurate on the entry, but the entry would be right here at about 694."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss goes below the low of the day, right?"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "And the target price is either 50% to 100% of the range."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

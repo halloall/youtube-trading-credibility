@@ -1,0 +1,66 @@
+{
+  "claim_id": "9599532e8beed115",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2bke4YH6ZuE",
+  "source_url": "https://www.youtube.com/watch?v=2bke4YH6ZuE",
+  "published_at": null,
+  "title": "Post US Holiday Monday Followup",
+  "language": "en",
+  "quoted_text": "So that minor sell side is still a factor for me. Okay. How we if we are going to trade down there, we've done enough by taking out minor buy side here. We went up and then failed in the afternoon. If we if we roll over and take out that low and accelerate and get below here and we do it on a sustained run, not just go below it a little bit and then go back up.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "How we if we are going to trade down there, we've done enough by taking out minor buy side here.",
+  "exit_rule": "So that minor sell side is still a factor for me.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13213,
+    15576
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If we if we roll over and take out that low and accelerate and get below here and we do it on a sustained run, not just go below it a little bit and then go back up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

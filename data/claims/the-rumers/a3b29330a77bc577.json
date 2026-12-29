@@ -1,0 +1,64 @@
+{
+  "claim_id": "a3b29330a77bc577",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pQH097AFVaM",
+  "source_url": "https://www.youtube.com/watch?v=pQH097AFVaM",
+  "published_at": null,
+  "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+  "language": "en",
+  "quoted_text": "And especially in a volatile market like that, this is not uncommon. But the next question is, what do we do now? Is our trading day over or do we have another possibility to re-enter? Now, just because I got stopped out doesn't mean that the day is over. We broke below the box and we broke below that low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Is our trading day over or do we have another possibility to re-enter?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13053,
+    15360
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "We broke below the box and we broke below that low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

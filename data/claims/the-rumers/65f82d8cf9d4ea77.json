@@ -1,0 +1,66 @@
+{
+  "claim_id": "65f82d8cf9d4ea77",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "vCpIqynkpzI",
+  "source_url": "https://www.youtube.com/watch?v=vCpIqynkpzI",
+  "published_at": null,
+  "title": "This One Strategy Nails MEGA MOVES (12 Years Backtested)",
+  "language": "en",
+  "quoted_text": "You see how the momentum starts fading. The size of these recent candlesticks right here is much much smaller compared to the size of these candlesticks. This means there are no more big buyers that are buying around this zone and pushing the price higher. Also, I want you to pay attention at the RSI. This instrument has been overbought since miday.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This means there are no more big buyers that are buying around this zone and pushing the price higher.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4260,
+    6611
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Also, I want you to pay attention at the RSI."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

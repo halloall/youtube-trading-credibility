@@ -1,0 +1,94 @@
+{
+  "claim_id": "3bb59648672595d4",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Pi7nKrHlMCg",
+  "source_url": "https://www.youtube.com/watch?v=Pi7nKrHlMCg",
+  "published_at": null,
+  "title": "网红交易员 Lance 交易赚了1亿美金，他泄露了赚钱最快的“极端失控策略”，《市场奇才》的作者验证了他的实盘数据，并把他写书里！！#短线交易 #美股 #加密货币 #交易策略",
+  "language": "zh-Hans",
+  "quoted_text": "最明显的一个特征 就是量会突然放大 量一大说明不是零星几个人在交易 是很多人同时在一个方向上买卖 里面经常不是恐慌就是强平 极端走势再叠加异常大的量 很多时候就说明这波走势 已经走到了后段 因为投降式的行情最容易反转 成交量反应的就是这个信号 风险大小和收益空间 要在入场的同时就确定好 我们先说入场 入场信号有3种 第一种是最常见的信号 就是价格突破前一根k线的高点后 如果价格前面一直在下跌 而且整个下跌过程 一直在压着 前一根k线的高点往下走 在前一根k线的高点被突破的时候 就说明动能已经发生改变",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "因为投降式的行情最容易反转 成交量反应的就是这个信号 风险大小和收益空间 要在入场的同时就确定好 我们先说入场 入场信号有3种 第一种是最常见的信号 就是价格突破前一根k线的高点后 如果价格前面一直在下跌",
+  "exit_rule": null,
+  "stop_rule": "交易逻辑失效的位置 如果是做多 可以放在反转k线或最低点下方 也可以放在反转结构被破坏的位置 价格超过布灵带后 就沿着前一根k线的低点 慢慢把止损往上推 只要结构还在就一直拿 做空的话",
+  "target_rule": "所以我们的第一目标 先放在均线附近 不能一上来就想着价格必须反包 甚至迎来大的单边行情 进场之后如果是做多",
+  "risk_rule": "因为投降式的行情最容易反转 成交量反应的就是这个信号 风险大小和收益空间 要在入场的同时就确定好",
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1634
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "我们先说入场 入场信号有3种 第一种是最常见的信号 就是价格突破前一根k线的高点后 如果价格前面一直在下跌"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "而且整个下跌过程 一直在压着 前一根k线的高点往下走 在前一根k线的高点被突破的时候 就说明动能已经发生改变"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "交易逻辑失效的位置 如果是做多 可以放在反转k线或最低点下方 也可以放在反转结构被破坏的位置"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "所以我们的第一目标 先放在均线附近 不能一上来就想着价格必须反包 甚至迎来大的单边行情 进场之后如果是做多"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

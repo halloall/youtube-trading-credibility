@@ -1,0 +1,74 @@
+{
+  "claim_id": "25777c4f89cc1098",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "XBOGd67BJks",
+  "source_url": "https://www.youtube.com/watch?v=XBOGd67BJks",
+  "published_at": null,
+  "title": "If You Only Have $50, Do This Every Morning (The 3R Rule)",
+  "language": "en",
+  "quoted_text": "And if we decide to go long on an asset below the 50-day moving average, that's a contrarian trade. So, we want to be smaller with our size, focus on short-term scalps only. Strategies that work best in this are breakdown selling and top-side reversals. Now, let's move on to the next part, liquidity zones.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And if we decide to go long on an asset below the 50-day moving average, that's a contrarian trade.",
+  "exit_rule": "Strategies that work best in this are breakdown selling and top-side reversals.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9243,
+    11550
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And if we decide to go long on an asset below the 50-day moving average, that's a contrarian trade."
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "Strategies that work best in this are breakdown selling and top-side reversals."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,103 @@
+{
+  "claim_id": "d5bd66e125fa8865",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "onVKGGkvt6k",
+  "source_url": "https://www.youtube.com/watch?v=onVKGGkvt6k",
+  "published_at": null,
+  "title": "被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "到了六月初 一根放量的大阳线冲上来 成交额远远超过五百亿韩元 收盘离压力线只差一点 第二天收了一根阴线 不过看到机构 外资都在卖 所以不买 再下一天又是一根阴线 收在二十二万七千五 还在五日线和一百二十日线上面 这天还有机构在买 三个条件都对上 就可以在收盘前买进 第二天开盘没往下走 一根大阳线直接冲过了压力线 之后股价贴着五日线一路往上走 到买进后第八个交易日 才收盘跌破五日线 收在二十七万四千 这天就可以卖 这一笔赚了两成多 拿着的这几天 也没出现过五倍的成交量 他做日内 也就是当天买当天卖 就有一些变化",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这天还有机构在买 三个条件都对上 就可以在收盘前买进 第二天开盘没往下走 一根大阳线直接冲过了压力线 之后股价贴着五日线一路往上走 到买进后第八个交易日 才收盘跌破五日线 收在二十七万四千 这天就可以卖",
+  "exit_rule": "开盘两万三千 比前一天低一点 他看买盘进来了 就在开盘价附近买进 当天最高涨到两万四千四 他连前一天留下的一部分一起全部卖掉",
+  "stop_rule": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这一笔赚了两成多 拿着的这几天 也没出现过五倍的成交量 他做日内 也就是当天买当天卖 就有一些变化",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 5.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "五倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1096,
+    2940
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "到了六月初 一根放量的大阳线冲上来 成交额远远超过五百亿韩元 收盘离压力线只差一点 第二天收了一根阴线"
+      },
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "不过看到机构 外资都在卖 所以不买 再下一天又是一根阴线 收在二十二万七千五 还在五日线和一百二十日线上面"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "之后股价贴着五日线一路往上走 到买进后第八个交易日 才收盘跌破五日线 收在二十七万四千 这天就可以卖"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "开盘两万三千 比前一天低一点 他看买盘进来了 就在开盘价附近买进 当天最高涨到两万四千四 他连前一天留下的一部分一起全部卖掉"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,114 @@
+{
+  "claim_id": "0c966a63de8eba1e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "lEraW1ntbag",
+  "source_url": "https://www.youtube.com/watch?v=lEraW1ntbag",
+  "published_at": null,
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
+  "language": "zh-Hans",
+  "quoted_text": "就不追了 后来他更多是等回踩再买 也就是突破以后 等它跌回来一点再买 VCP 突破以后 差不多一半会回踩到突破点附近 所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着 支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位 就可以买 他把这叫多重优势进场点 只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的 止损放在最后那段整理的最低点下面 回踩买的 就放在那几样支撑的下面 都不能正好放在支撑线上",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位 就可以买 他把这叫多重优势进场点",
+  "exit_rule": "或者赚到风险的好几倍就卖 比如止损是五个点 赚到两成到两成五就可以卖 可以全卖也可以只卖一部分",
+  "stop_rule": "只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的 止损放在最后那段整理的最低点下面 回踩买的 就放在那几样支撑的下面 都不能正好放在支撑线上",
+  "target_rule": null,
+  "risk_rule": "只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的",
+  "filters": [
+    "moving_average",
+    "breakout",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着 只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    302,
+    2549
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "就不追了 后来他更多是等回踩再买 也就是突破以后 等它跌回来一点再买 VCP 突破以后 差不多一半会回踩到突破点附近"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就不追了 后来他更多是等回踩再买 也就是突破以后 等它跌回来一点再买 VCP 突破以后 差不多一半会回踩到突破点附近"
+      },
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "只看到突破就买 胜率可能只有两成 用这种买法 一般能做到四到五成 第四步是定止损和仓位 突破买的"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "或者赚到风险的好几倍就卖 比如止损是五个点 赚到两成到两成五就可以卖 可以全卖也可以只卖一部分"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

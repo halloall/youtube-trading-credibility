@@ -35,10 +35,55 @@
       "六倍"
     ]
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "九点十五分 一分钟图上连着几根阳线拉上来 最后一根的实体 收在了最近那个下跌缺口的上面 她用市价单做多两手"
+      },
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "各一手 第一处两万九千二百二 是上面一个大缺口的下沿 第二处两万九千二百六十三 就在午夜开盘价下面"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "成交在两万九千一百七十二 止损放在起涨前那根阴线实体的下面 三十四个半点 比最低点还高四个多点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "她说这根阴线要是守不住 价格多半也会去扫最低点 放近一点就少亏一点 止盈分两处"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "needs_human"
+  "extractor_version": "rules-v2",
+  "review": "pending"
 }

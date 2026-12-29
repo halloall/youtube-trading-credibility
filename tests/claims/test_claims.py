@@ -27,6 +27,10 @@ POSITIVE_FIXTURES = [
     "en_video.json",
     "telegram_luoni.json",
     "article_blog.json",
+    "zh_complete_rules.json",
+    "en_complete_rules.json",
+    "zh_partial_rules.json",
+    "en_partial_rules.json",
 ]
 NEGATIVE_FIXTURE = "negative_news.json"
 
@@ -396,6 +400,249 @@ def test_telegram_and_article_fixtures():
     assert any("atr" in c["filters"] for c in article_claims)
     assert any("ema" in c["filters"] for c in article_claims)
     assert any(c["testability"] == "testable" for c in article_claims)
+
+
+def test_chinese_and_english_complete_rules_are_testable_and_normalised():
+    zh = extract_fixture("zh_complete_rules.json")[0]
+    assert zh["testability"] == "testable"
+    assert zh["filled_from_context"] is False
+    assert zh["context_fill_range"] is None
+    rn = zh["rules_normalised"]
+    assert rn["asset"] == "BTC"
+    assert rn["timeframe"] == "4h"
+    assert rn["direction"] == "long"
+    entry_blocks = rn["entry_blocks"] or []
+    assert entry_blocks
+    assert any(b["indicator"] == "MA" and b["period"] == 200.0 for b in entry_blocks)
+    assert any(b["indicator"] == "ADX" and b["value"] == 50.0 for b in entry_blocks)
+    assert any(b["block"] == "indicator_condition" for b in entry_blocks)
+    assert rn["stop_rule"]["block"] == "price_level"
+    assert rn["stop_rule"]["operator"] == "below"
+    assert rn["stop_rule"]["indicator"] == "low"
+    assert rn["target_rule"]["block"] == "r_multiple"
+    assert rn["target_rule"]["value"] == 2.0
+    assert rn["target_rule"]["unit"] == "r"
+    assert rn["target_rule"]["fraction"] == 0.5
+
+    en = extract_fixture("en_complete_rules.json")[0]
+    assert en["testability"] == "testable"
+    assert en["filled_from_context"] is False
+    rn_en = en["rules_normalised"]
+    assert rn_en["asset"] == "SPY"
+    assert rn_en["timeframe"] == "15m"
+    assert rn_en["direction"] == "long"
+    blocks_en = rn_en["entry_blocks"] or []
+    assert any(b["indicator"] == "EMA" and b["period"] == 200.0 for b in blocks_en)
+    assert any(b["indicator"] == "ADX" and b["operator"] == "above" and b["value"] == 50.0 for b in blocks_en)
+    assert rn_en["stop_rule"]["operator"] == "below"
+    assert rn_en["target_rule"]["block"] == "r_multiple"
+    assert rn_en["target_rule"]["fraction"] == 0.5
+    schema = load_schema()
+    assert validate_claim(zh, schema) == []
+    assert validate_claim(en, schema) == []
+
+
+def test_partial_rules_fill_from_context_and_keep_quote_exact():
+    cases = [
+        ("zh_partial_rules.json", "买入", "止损放在前低下方", "2R"),
+        ("en_partial_rules.json", "Buy SPY", "stop loss", "2R"),
+    ]
+    for name, entry_needle, stop_needle, target_needle in cases:
+        data = load_fixture(name)
+        claims = extract_fixture(name)
+        claim = next(
+            c for c in claims
+            if c["testability"] == "testable" and entry_needle in c["quoted_text"]
+        )
+        assert claim["filled_from_context"] is True, name
+        assert "stop" in claim["context_fill_parts"], name
+        assert any(p in claim["context_fill_parts"] for p in ("target", "target_or_exit", "exit")), name
+        assert isinstance(claim["context_fill_range"], list), name
+        assert len(claim["context_fill_range"]) == 2, name
+        start, end = claim["context_fill_range"]
+        assert 0 <= start < end <= len(data["text"]), name
+        sentences = split_sentences(data["text"])
+        entry_index = next(i for i, s in enumerate(sentences) if entry_needle in s)
+        assert claim["quoted_text"] == claim_window(sentences, entry_index), name
+        assert stop_needle not in claim["quoted_text"], name
+        assert target_needle not in claim["quoted_text"], name
+        rn = claim["rules_normalised"]
+        assert rn["stop_rule"] and rn["stop_rule"]["operator"] == "below", name
+        assert rn["target_rule"] and rn["target_rule"]["block"] == "r_multiple", name
+        assert validate_claim(claim) == [], name
+
+
+def test_widening_before_quote_fills_only_missing_parts():
+    text = (
+        "Place a stop loss below the prior low. "
+        "Sell half at 2R and target the prior high. "
+        "First filler sentence about market background. "
+        "Second filler sentence about session volume. "
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA and ADX is above 50. "
+        "Filler after one about trading psychology. "
+        "Filler after two about trading costs."
+    )
+    claims = extract_claims(
+        text,
+        {
+            "channel": "Test",
+            "channel_id": "UC_TEST",
+            "source_type": "video",
+            "source_id": "WIDEN_BEFORE",
+            "source_url": "",
+            "published_at": None,
+            "title": "Widen before",
+            "language": "en",
+        },
+    )
+    claim = next(c for c in claims if "Buy SPY" in c["quoted_text"])
+    assert claim["testability"] == "testable"
+    assert claim["filled_from_context"] is True
+    assert "stop" in claim["context_fill_parts"]
+    assert "target" in claim["context_fill_parts"]
+    assert "stop loss" not in claim["quoted_text"]
+    assert "2R" not in claim["quoted_text"]
+    sentences = split_sentences(text)
+    entry_index = next(i for i, s in enumerate(sentences) if "Buy SPY" in s)
+    assert claim["quoted_text"] == claim_window(sentences, entry_index)
+    assert claim["context_fill_range"][0] < text.find("First filler")
+    assert claim["rules_normalised"]["stop_rule"]["operator"] == "below"
+    assert claim["rules_normalised"]["target_rule"]["block"] == "r_multiple"
+    assert validate_claim(claim) == []
+
+
+def test_fill_only_never_guess_or_overwrite():
+    text = (
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA. "
+        "Place a stop loss below the prior low. "
+        "Filler one about market background. "
+        "Filler two about volume. "
+        "Filler three about risk. "
+        "Place a stop loss below the 50 EMA. "
+        "There is no target in this text."
+    )
+    claims = extract_claims(
+        text,
+        {
+            "channel": "Test",
+            "channel_id": "UC_TEST",
+            "source_type": "video",
+            "source_id": "FILL_ONLY",
+            "source_url": "",
+            "published_at": None,
+            "title": "Fill only",
+            "language": "en",
+        },
+    )
+    claim = next(c for c in claims if "Buy SPY" in c["quoted_text"])
+    assert claim["testability"] == "partly_testable"
+    assert claim["filled_from_context"] is False
+    assert claim["context_fill_range"] is None
+    assert claim["context_fill_parts"] == []
+    rn = claim["rules_normalised"]
+    assert rn["target_rule"] is None
+    assert "prior low" in rn["stop_rule"]["text"].lower()
+    assert "50 ema" not in rn["stop_rule"]["text"].lower()
+    assert validate_claim(claim) == []
+
+
+def test_rules_normalised_schema_validation():
+    schema = load_schema()
+    claim = extract_fixture("en_complete_rules.json")[0]
+    assert validate_claim(claim, schema) == []
+
+    bad = json.loads(json.dumps(claim))
+    del bad["rules_normalised"]["target_rule"]
+    assert any("target_rule" in e for e in validate_claim(bad, schema))
+
+    bad = json.loads(json.dumps(claim))
+    bad["rules_normalised"]["stop_rule"]["block"] = "guess"
+    assert any("stop_rule.block" in e for e in validate_claim(bad, schema))
+
+    bad = json.loads(json.dumps(claim))
+    bad["rules_normalised"]["target_rule"]["fraction"] = 2.0
+    assert any("fraction" in e for e in validate_claim(bad, schema))
+
+    bad = json.loads(json.dumps(claim))
+    bad["rules_normalised"]["timeframe"] = "2h"
+    assert any("timeframe" in e for e in validate_claim(bad, schema))
+
+    bad = json.loads(json.dumps(claim))
+    bad["rules_normalised"]["extra"] = 1
+    assert any("extra" in e for e in validate_claim(bad, schema))
+
+
+def test_second_run_idempotent_with_context_fill(tmp_path: Path):
+    data = tmp_path / "data"
+    channel_dir = data / "youtube" / "transcripts" / "UC_TEST_PARTIAL"
+    channel_dir.mkdir(parents=True)
+    fixture = load_fixture("en_partial_rules.json")
+    row = {
+        "video_id": fixture["source_id"],
+        "channel_id": fixture["channel_id"],
+        "channel_name": fixture["channel"],
+        "title": fixture["title"],
+        "published_at": fixture["published_at"],
+        "url": fixture["source_url"],
+        "language": fixture["language"],
+        "text": fixture["text"],
+    }
+    (channel_dir / "2026-12.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+    sources_file = data / "youtube" / "sources.yaml"
+    sources_file.write_text("channels: []\n", encoding="utf-8")
+
+    first = run_extract(
+        source="youtube",
+        data_dir=data,
+        sources_file=sources_file,
+        config_path=None,
+        now="2026-12-29T00:00:00Z",
+    )
+    assert first["manifest"]["extractor_version"] == "rules-v2"
+    rows_first = load_index(data)
+    assert any(r["filled_from_context"] for r in rows_first)
+    claim_files_first = {
+        p.relative_to(data / "claims"): p.read_text(encoding="utf-8")
+        for p in sorted((data / "claims").glob("*/*.json"))
+    }
+    manifest = json.loads((data / "claims" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["testable_by_channel"]["count"] >= 1
+    md = (data / "claims" / "testable_by_channel.md").read_text(encoding="utf-8")
+    assert "| claim_id | asset | timeframe | one-line rule |" in md
+    assert any(r["claim_id"] in md for r in rows_first if r["testability"] == "testable")
+
+    second = run_extract(
+        source="youtube",
+        data_dir=data,
+        sources_file=sources_file,
+        config_path=None,
+        now="2026-12-29T00:10:00Z",
+    )
+    assert second["counters"]["sources_skipped"] == 1
+    assert second["counters"]["claims_created"] == 0
+    assert load_index(data) == rows_first
+    claim_files_second = {
+        p.relative_to(data / "claims"): p.read_text(encoding="utf-8")
+        for p in sorted((data / "claims").glob("*/*.json"))
+    }
+    assert claim_files_second == claim_files_first
+
+    forced = run_extract(
+        source="youtube",
+        data_dir=data,
+        sources_file=sources_file,
+        config_path=None,
+        force=True,
+        now="2026-12-29T00:20:00Z",
+    )
+    assert forced["counters"]["claims_created"] == first["counters"]["claims_created"]
+    assert forced["counters"]["claims_duplicates"] == 0
+    assert load_index(data) == rows_first
+    claim_files_forced = {
+        p.relative_to(data / "claims"): p.read_text(encoding="utf-8")
+        for p in sorted((data / "claims").glob("*/*.json"))
+    }
+    assert claim_files_forced == claim_files_first
 
 
 def test_claim_without_asset_and_timeframe_is_not_testable():

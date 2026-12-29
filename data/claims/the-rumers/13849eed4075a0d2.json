@@ -1,0 +1,66 @@
+{
+  "claim_id": "13849eed4075a0d2",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "8vufTzGZqiI",
+  "source_url": "https://www.youtube.com/watch?v=8vufTzGZqiI",
+  "published_at": null,
+  "title": "The One Day Trading Strategy I Make A Living From ( 20 Years Backtested )",
+  "language": "en",
+  "quoted_text": "So, what does this mean to you and how does the opening range reversal take advantage of it? Well, it's very simple. Dips tend to get bought on strong assets. That's the point. Rallies tend to get sold on weak assets.",
+  "asset_class": "equity",
+  "assets": [
+    "ARM"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Dips tend to get bought on strong assets.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5378,
+    7595
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "ARM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, what does this mean to you and how does the opening range reversal take advantage of it?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

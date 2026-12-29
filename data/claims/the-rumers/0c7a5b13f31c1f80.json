@@ -1,0 +1,69 @@
+{
+  "claim_id": "0c7a5b13f31c1f80",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "P1CjljAkTVg",
+  "source_url": "https://www.youtube.com/watch?v=P1CjljAkTVg",
+  "published_at": null,
+  "title": "I Became A Profitable Trader Using This Simple 3-Step Candle Strategy",
+  "language": "en",
+  "quoted_text": "or any other asset as well so step number two is identifying the sucker move why is it called the sucker move because it sucks people in it stops them out and this is where we want to enter so because we're here in an uptrend we're going to be looking for Longs but we don't want to buy the breakout we want to be looking for three to five red candles in a row and",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "sucks people in it stops them out and this is where we want to enter so because we're here in an uptrend we're going to be looking for Longs but we don't want to buy the breakout we want to be looking for three to five red candles in a row and",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7490,
+    9854
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "looking for Longs but we don't want to buy the breakout we want to be looking for three to five red candles in a row and"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

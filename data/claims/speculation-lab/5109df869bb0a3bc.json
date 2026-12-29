@@ -1,0 +1,93 @@
+{
+  "claim_id": "5109df869bb0a3bc",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "在小级别图表 到了关键阻力位置 就容易出现小分歧 在日线级别很关键或者很高的位置 并且前面已经经历了几段上涨 就容易出现大分期 预期是大分期后 短期就尽量不要参与 等收敛到末端再去尝试 震荡时间越长越好 收敛幅度越小越好 最后是在小级别的15分钟图表 去找起稳拐点 做突破做突破是做突破的结构 而不是做突破点位 当行情突破的意向出现时 就可以尝试做多 如果是在这种高点点位做突破 有效止损幅度就会太大 容易出现大亏 按照浪浪起稳拐点的定义 中高回落的第一波调整不能动 反弹后也不能动 等再次反弹后在下跌起稳",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "当行情突破的意向出现时 就可以尝试做多 如果是在这种高点点位做突破 有效止损幅度就会太大 容易出现大亏",
+  "exit_rule": null,
+  "stop_rule": "当行情突破的意向出现时 就可以尝试做多 如果是在这种高点点位做突破 有效止损幅度就会太大 容易出现大亏",
+  "target_rule": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入末期下跌 再到进入震荡 这里就是阶段6",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1467,
+    3720
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "收敛幅度越小越好 最后是在小级别的15分钟图表 去找起稳拐点 做突破做突破是做突破的结构 而不是做突破点位"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "当行情突破的意向出现时 就可以尝试做多 如果是在这种高点点位做突破 有效止损幅度就会太大 容易出现大亏"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "当行情突破的意向出现时 就可以尝试做多 如果是在这种高点点位做突破 有效止损幅度就会太大 容易出现大亏"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

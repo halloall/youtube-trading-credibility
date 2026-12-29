@@ -30,10 +30,47 @@
     "period": null,
     "raw": []
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "confidence": 0.55,
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": 169.0,
+      "unit": "points",
+      "text": "就可以做空 这时候离公允价还有一百六十九点 他把止盈定在一百七十五点 正好落在公允价附近 止损二十五点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
-  "review": "needs_human"
+  "extractor_version": "rules-v2",
+  "review": "pending"
 }

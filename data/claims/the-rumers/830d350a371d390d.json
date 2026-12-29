@@ -1,0 +1,67 @@
+{
+  "claim_id": "830d350a371d390d",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMfFmEYOJVM",
+  "source_url": "https://www.youtube.com/watch?v=hMfFmEYOJVM",
+  "published_at": null,
+  "title": "How To Day Trade Using Only $20 Of Risk (Full Tutorial)",
+  "language": "en",
+  "quoted_text": "The next candle takes out the high of that wick. That becomes the entry. As soon as you get the one candle over another with the test, that becomes your entry. Now, this is a playback, so the entry is going to be a little bit late, but let's just go ahead and buy one here. the stop loss goes underneath the big buyer.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That becomes the entry. As soon as you get the one candle over another with the test, that becomes your entry.",
+  "exit_rule": null,
+  "stop_rule": "the stop loss goes underneath the big buyer.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16188,
+    18506
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "As soon as you get the one candle over another with the test, that becomes your entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

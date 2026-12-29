@@ -1,0 +1,87 @@
+{
+  "claim_id": "674a89d5618846e7",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PdK0L0h8Dek",
+  "source_url": "https://www.youtube.com/watch?v=PdK0L0h8Dek",
+  "published_at": null,
+  "title": "马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点 按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本 接着拿 后来金价翻了一倍还多 波动大了很多 他就改成每一笔看着图来放止损 不再用固定的点数 再说仓位 他刚开始那种打法 在马来西亚叫翻账户 就是拿小账户冒大风险 短时间翻上好几倍 他自己也说这样很不健康 胜率不够高根本撑不住 账户做到五万美元左右 压力越来越大 每笔的风险就降到了一成 再后来他换了一种办法",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点",
+  "exit_rule": "按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本",
+  "stop_rule": "就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点 按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本",
+  "target_rule": "手数就越小 因为不是每一笔单子都能走到预想的止盈位 所以不能死等 这一份赚了一半 也就是两百五十美元 正好是止损的两倍半 就先止盈一部分 剩下的让它接着跑 等这一份翻了倍 就把钱并回大账户 再拿新的一份出来做",
+  "risk_rule": "再说仓位 他刚开始那种打法 在马来西亚叫翻账户 就是拿小账户冒大风险 短时间翻上好几倍 他自己也说这样很不健康 胜率不够高根本撑不住 账户做到五万美元左右 压力越来越大 每笔的风险就降到了一成 再后来他换了一种办法",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本 接着拿 后来金价翻了一倍还多 波动大了很多 他就改成每一笔看着图来放止损 不再用固定的点数",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "翻了一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1515,
+    2778
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "手数就越小 因为不是每一笔单子都能走到预想的止盈位 所以不能死等 这一份赚了一半 也就是两百五十美元"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

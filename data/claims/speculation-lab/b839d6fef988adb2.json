@@ -36,10 +36,71 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "RSI",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
-  "confidence": 0.8,
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

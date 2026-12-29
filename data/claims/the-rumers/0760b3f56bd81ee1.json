@@ -1,0 +1,72 @@
+{
+  "claim_id": "0760b3f56bd81ee1",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "mpvo887tPzg",
+  "source_url": "https://www.youtube.com/watch?v=mpvo887tPzg",
+  "published_at": null,
+  "title": "I Always Wait For THIS Before Entering Trades (Pitchfork Candles)",
+  "language": "en",
+  "quoted_text": "have a wig on the bottom then we're looking for one green Candlestick with a wig on the bottom and most importantly it has to close green once the price starts to go above the of this Candlestick this is my entry on the third Candlestick so I'm not waiting for that second green Candlestick to close I'm entering as soon as the price goes above the high of the first",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "to close green once the price starts to go above the of this Candlestick this is my entry on the third Candlestick so I'm not waiting for that second green Candlestick to close I'm entering as soon as the price goes above the high of the first",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10235,
+    12601
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "to close green once the price starts to go above the of this Candlestick this is my entry on the third Candlestick so I'm"
+      },
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "not waiting for that second green Candlestick to close I'm entering as soon as the price goes above the high of the first"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,64 @@
+{
+  "claim_id": "54be894fdf6b472b",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "zspMXJVbfAY",
+  "source_url": "https://www.youtube.com/watch?v=zspMXJVbfAY",
+  "published_at": null,
+  "title": "How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)",
+  "language": "en",
+  "quoted_text": "I left the lines up and just for a quick refresher, the upper lines is the range high, the swing high, the lower lines range low, swing low. What is the rules, my friends? We only sell up here, we only buy down here. And what do we do? What do we do in all of this mess?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "We only sell up here, we only buy down here.",
+  "exit_rule": "We only sell up here, we only buy down here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8592,
+    10862
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I left the lines up and just for a quick refresher, the upper lines is the range high, the swing high, the lower lines range low, swing low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

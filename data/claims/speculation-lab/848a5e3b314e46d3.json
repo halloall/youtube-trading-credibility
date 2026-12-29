@@ -38,10 +38,30 @@
       "翻一倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "所以只能减仓 不能再加 之前讲过的浮云滚仓也是这个思路 每翻一倍 就把杠杆往下降一档 之后我会再做一期内容"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.45,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

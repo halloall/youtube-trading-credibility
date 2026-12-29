@@ -1,0 +1,76 @@
+{
+  "claim_id": "a0b4fd8e60dcc458",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "k2QLuxMIZio",
+  "source_url": "https://www.youtube.com/watch?v=k2QLuxMIZio",
+  "published_at": null,
+  "title": "Teaching Calub Complex Opening Range Delivery \\ June 22, 2026",
+  "language": "en",
+  "quoted_text": "Watch this area here. This last gap right there. In my opinion, there's no real reason for them to come back below this inversion fair value gap. Or below this area here. Okay, so this is an old 1-hour buy side imbalance sell side inefficiency.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Okay, so this is an old 1-hour buy side imbalance sell side inefficiency.",
+  "exit_rule": "Okay, so this is an old 1-hour buy side imbalance sell side inefficiency.",
+  "stop_rule": null,
+  "target_rule": "All right, see that's what I'm saying that this is now much much and now in a way I'm kind of happy that when I dragged the take profit up here um it ended up my full closure right right there.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4356,
+    6600
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "In my opinion, there's no real reason for them to come back below this inversion fair value gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "All right, see that's what I'm saying that this is now much much and now in a way I'm kind of happy that when I dragged the take profit up here um it ended up my full closure right right there."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

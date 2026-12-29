@@ -1,0 +1,78 @@
+{
+  "claim_id": "57da20e85f0d0953",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3CIXqdKrEaE",
+  "source_url": "https://www.youtube.com/watch?v=3CIXqdKrEaE",
+  "published_at": null,
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！！这可是一年赚了554万美元，总盈利超过1500万美元的顶级交易员，太难得了这！！！",
+  "language": "zh-Hans",
+  "quoted_text": "到现在总盈利已经超过了1500万 他二零一三年十八岁入行 做了十三年多的交易 随着资金量的增加 他越来越追求盈利的稳定性 现在一个月他下单的时间不超过十天 而且每天开盘后一个多小时就收工 他最拿手的一套打法 叫早盘顶部反转 就是开盘先等价格往上冲 冲不动了就做空 这套打法知道的人很少 他也只讲过两次 二零二三年在自己频道讲过 二零二五年上其他节目又从头讲过一遍 很简单好用的一套策略 接下来我就把它全部告诉给各位 他交易的逻辑是 价格要往上涨 后面就得一直有人抢着买 要是价格还在涨",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "ES"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "他最拿手的一套打法 叫早盘顶部反转 就是开盘先等价格往上冲 冲不动了就做空 这套打法知道的人很少",
+  "exit_rule": null,
+  "stop_rule": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "到现在总盈利已经超过了1500万 他二零一三年十八岁入行 做了十三年多的交易 随着资金量的增加 他越来越追求盈利的稳定性 现在一个月他下单的时间不超过十天 而且每天开盘后一个多小时就收工",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1398
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "他越来越追求盈利的稳定性 现在一个月他下单的时间不超过十天 而且每天开盘后一个多小时就收工"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "points",
+      "text": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

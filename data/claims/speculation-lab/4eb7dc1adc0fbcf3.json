@@ -1,0 +1,119 @@
+{
+  "claim_id": "4eb7dc1adc0fbcf3",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "努力就是成交量 结果就是价格走了多远 正常来说 量越大 价格应该走得越远 要是量很大 价格却走不动 就是有人在这里挡着 趋势可能要变了 越靠近关键的支撑阻力 这个预警越可靠 我们把这个指标上下两条横线设在正负三十 做多要等 MACD 和价格出现底背离 前面的大波谷是后面小波谷的两三倍 差太多也不算 而且背离的过程中 这个指标在负三十下面 主线往上穿过信号线 就在穿过的那根收盘进场 止损放在成交量支撑阻力指标标出来的支撑下面 一比一先出一半 剩下的拿到它标出来的阻力 比如二零二六年十一月二十五号 比特币一小时上 这个指标在负三十下面金叉了三次",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "做多要等 MACD 和价格出现底背离 前面的大波谷是后面小波谷的两三倍 差太多也不算 而且背离的过程中 这个指标在负三十下面 主线往上穿过信号线 就在穿过的那根收盘进场 止损放在成交量支撑阻力指标标出来的支撑下面",
+  "exit_rule": null,
+  "stop_rule": "这个指标在负三十下面 主线往上穿过信号线 就在穿过的那根收盘进场 止损放在成交量支撑阻力指标标出来的支撑下面",
+  "target_rule": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块 做空止损在两万零二百 目标是下面一万九千二的订单块 一天多以后就到了 盈亏比八倍多 那期还配了枢轴点",
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence",
+    "golden_cross",
+    "volume",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "努力就是成交量 结果就是价格走了多远 正常来说 量越大 价格应该走得越远 要是量很大 价格却走不动 做多要等 MACD 和价格出现底背离 前面的大波谷是后面小波谷的两三倍 差太多也不算 而且背离的过程中",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "两三倍",
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3189,
+    4917
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做多要等 MACD 和价格出现底背离 前面的大波谷是后面小波谷的两三倍 差太多也不算 而且背离的过程中"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做多要等 MACD 和价格出现底背离 前面的大波谷是后面小波谷的两三倍 差太多也不算 而且背离的过程中"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "这个指标在负三十下面 主线往上穿过信号线 就在穿过的那根收盘进场 止损放在成交量支撑阻力指标标出来的支撑下面"
+      },
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "一比一先出一半 剩下的拿到它标出来的阻力 比如二零二六年十一月二十五号 比特币一小时上 这个指标在负三十下面金叉了三次"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这个指标在负三十下面 主线往上穿过信号线 就在穿过的那根收盘进场 止损放在成交量支撑阻力指标标出来的支撑下面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

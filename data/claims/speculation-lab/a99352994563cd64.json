@@ -1,0 +1,92 @@
+{
+  "claim_id": "a99352994563cd64",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "EucLjn0Wdnw",
+  "source_url": "https://www.youtube.com/watch?v=EucLjn0Wdnw",
+  "published_at": null,
+  "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
+  "language": "zh-Hans",
+  "quoted_text": "突破失败 又回到区间里面 从冲出去的那个点到回来的这一段 画成交量分布 找低成交量节点 价格回到节点 看到往区间中间方向的大单 就进场 止损放在大单后面 要是后面就是明显的高点或低点 止损别放在它外面 放在它里面一两跳 纳指一跳是零点二五点 因为高低点外面挂着大量止损单 价格一碰就会加速 滑点很大 目标是区间的 POC 不要放到区间的另一头 Fabio说一套交易里 策略只占三分之一 心态和风控还各占三分之一 平时每笔只冒账户的百分之零点二五 比赛里是百分之零点五 比赛收益过了一倍才会加到百分之一 一天的开头风险最小",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "看到往区间中间方向的大单 就进场 止损放在大单后面 要是后面就是明显的高点或低点 止损别放在它外面",
+  "exit_rule": "目标是区间的 POC 不要放到区间的另一头 Fabio说一套交易里 策略只占三分之一 心态和风控还各占三分之一",
+  "stop_rule": "看到往区间中间方向的大单 就进场 止损放在大单后面 要是后面就是明显的高点或低点 止损别放在它外面 放在它里面一两跳 纳指一跳是零点二五点 因为高低点外面挂着大量止损单 价格一碰就会加速 滑点很大",
+  "target_rule": "建仓后不到十分钟止盈就成交 这一笔赚了一万零三百六十八美元 差不多是风险的五倍 好了",
+  "risk_rule": "平时每笔只冒账户的百分之零点二五 比赛里是百分之零点五 比赛收益过了一倍才会加到百分之一 一天的开头风险最小",
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "平时每笔只冒账户的百分之零点二五 比赛里是百分之零点五 比赛收益过了一倍才会加到百分之一 一天的开头风险最小",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之零",
+      "百分之一",
+      "一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2308,
+    3420
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "突破失败 又回到区间里面 从冲出去的那个点到回来的这一段 画成交量分布 找低成交量节点 价格回到节点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "看到往区间中间方向的大单 就进场 止损放在大单后面 要是后面就是明显的高点或低点 止损别放在它外面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "建仓后不到十分钟止盈就成交 这一笔赚了一万零三百六十八美元 差不多是风险的五倍 好了"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 1.0,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

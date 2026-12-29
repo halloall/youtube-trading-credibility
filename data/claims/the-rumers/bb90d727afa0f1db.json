@@ -1,0 +1,66 @@
+{
+  "claim_id": "bb90d727afa0f1db",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "S9TOMd5h7uY",
+  "source_url": "https://www.youtube.com/watch?v=S9TOMd5h7uY",
+  "published_at": null,
+  "title": "The ONLY 2 TIME FRAMES That Work in Any Market",
+  "language": "en",
+  "quoted_text": "So, that right here is the 5-minute chart and as we can see, the price is trying to reject this area. So, before I enter the trade, I want to see one red candlestick closing red on the 5-minute chart and the price going below the low of that red candlestick. This is my entry confirmation and this is going to show me that there are more sellers stepping in.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, before I enter the trade, I want to see one red candlestick closing red on the 5-minute chart and the price going below the low of that red candlestick. This is my entry confirmation and this is going to show me that there are more sellers stepping in.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13283,
+    15641
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, before I enter the trade, I want to see one red candlestick closing red on the 5-minute chart and the price going below the low of that red candlestick."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

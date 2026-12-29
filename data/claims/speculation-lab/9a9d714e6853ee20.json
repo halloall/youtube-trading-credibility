@@ -1,0 +1,81 @@
+{
+  "claim_id": "9a9d714e6853ee20",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "这个趋势模板 可以粗筛掉90%以上的杂质 剩下的标的 我们就认为已经处于 强势的推进走势中 接着 我们就可以去了解他们的基本面 等待催化剂的出现 比如全新产品的推出 重要的监管批准 公司或行业的积极变化 重大合同的 签订突破性与颠覆性的技术 新的解决方案等等 这些都是经常 可能推动股价上涨的关键因素 可以把一些标地 与过去类似的超强事故 在基本面和技术面上做一做对比 这样可以对后面的走势 有一个大概的预期 到最后只需要关注最有潜力的几个 等待合适的入场机会 这是我们的第二步 等价格出现特定的波动收缩模式",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "到最后只需要关注最有潜力的几个 等待合适的入场机会 这是我们的第二步 等价格出现特定的波动收缩模式",
+  "exit_rule": null,
+  "stop_rule": "也就是重新形成一个底 所以我们设置止损 最好不要设置在最后一个底的附近 可以设置在突破k线的最低价位置",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "90%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2885,
+    5139
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "重大合同的 签订突破性与颠覆性的技术 新的解决方案等等 这些都是经常 可能推动股价上涨的关键因素"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "也就是重新形成一个底 所以我们设置止损 最好不要设置在最后一个底的附近 可以设置在突破k线的最低价位置"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

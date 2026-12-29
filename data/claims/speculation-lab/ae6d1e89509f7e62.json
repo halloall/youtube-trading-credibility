@@ -1,0 +1,92 @@
+{
+  "claim_id": "ae6d1e89509f7e62",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "fklnLclljFQ",
+  "source_url": "https://www.youtube.com/watch?v=fklnLclljFQ",
+  "published_at": null,
+  "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
+  "language": "zh-Hans",
+  "quoted_text": "第一步是判断趋势 看两样东西一是大级别的结构 用一小时图和四小时图 看每天的价值区是一天比一天高或一天比一天低还是横着走 价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶 一天比一天低就反过来只找做空的机会 二是伽马敞口也就是Gex 这是根据期权持仓估算出来的做市商对冲方向 正伽马的时候做市商涨了卖跌了买 波动会被压小突破就容易失败 负伽马的时候做 做市商涨了买跌了卖波动会被放大 行情走的就会非常快 所以正负伽马看的是波动大小 跟涨跌方向没关系 另外要标出三个价位看涨期权墙",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶 一天比一天低就反过来只找做空的机会 二是伽马敞口也就是Gex 这是根据期权持仓估算出来的做市商对冲方向",
+  "exit_rule": null,
+  "stop_rule": "三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面 进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓",
+  "target_rule": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 比如五万美元的账户 最多只能亏两千 赚到三千就止盈 这就正好是一点五倍 还有两条过滤规则一是成交量",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之七十"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    301,
+    1572
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "正伽马的时候做市商涨了卖跌了买 波动会被压小突破就容易失败 负伽马的时候做 做市商涨了买跌了卖波动会被放大"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

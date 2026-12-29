@@ -1,0 +1,71 @@
+{
+  "claim_id": "72c37f77c2b023f6",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "XBOGd67BJks",
+  "source_url": "https://www.youtube.com/watch?v=XBOGd67BJks",
+  "published_at": null,
+  "title": "If You Only Have $50, Do This Every Morning (The 3R Rule)",
+  "language": "en",
+  "quoted_text": "Why do we need the 50-day moving average? What does it tell us? If the price of the asset we are trading is above the 50-day simple moving average, it normally means that buyers are in control of that chart. So what we should do as traders are the following. 80 to 90% of the trades that we're thinking about making for that day should be to the buy side or the long side.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "80 to 90% of the trades that we're thinking about making for that day should be to the buy side or the long side.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "So what we should do as traders are the following. 80 to 90% of the trades that we're thinking about making for that day should be to the buy side or the long side.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "90%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7493,
+    9865
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If the price of the asset we are trading is above the 50-day simple moving average, it normally means that buyers are in control of that chart."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

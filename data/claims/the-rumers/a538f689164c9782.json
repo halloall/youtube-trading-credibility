@@ -1,0 +1,69 @@
+{
+  "claim_id": "a538f689164c9782",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xtN0U-j_4Jc",
+  "source_url": "https://www.youtube.com/watch?v=xtN0U-j_4Jc",
+  "published_at": null,
+  "title": "The One Line Indicator That Flat Out Delivers",
+  "language": "en",
+  "quoted_text": "Now, based off of what we've been discussing up to this point in the video, we're going to do what? We're going to buy it, remain buying it, continue to stay bought in it until that price crosses back through that 9 EMA, then and only then are we going to sell it. So, let's go ahead and move this forward.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We're going to buy it, remain buying it, continue to stay bought in it until that price crosses back through that 9 EMA, then and only then are we going to sell it.",
+  "exit_rule": "We're going to buy it, remain buying it, continue to stay bought in it until that price crosses back through that 9 EMA, then and only then are we going to sell it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8955,
+    11261
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We're going to buy it, remain buying it, continue to stay bought in it until that price crosses back through that 9 EMA, then and only then are we going to sell it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

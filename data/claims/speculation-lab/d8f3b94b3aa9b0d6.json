@@ -1,0 +1,108 @@
+{
+  "claim_id": "d8f3b94b3aa9b0d6",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "EucLjn0Wdnw",
+  "source_url": "https://www.youtube.com/watch?v=EucLjn0Wdnw",
+  "published_at": null,
+  "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
+  "language": "zh-Hans",
+  "quoted_text": "突破了不追 等价格回踩 往上突破的 价格回到价值区上沿和 POC 之间 这一带就是买方回补的地方 在这里看到卖方大单打进来、价格却跌不下去 就做多 他说的大单 是一次成交三十手以上的纳指期货市价单 伦敦盘降到二十手 这要用订单流软件看 软件会把它们画成气泡 绿的是主动买 红的是主动卖 没有订单流软件 他说只看价格也能做 只是没那么准 他直播里用的办法 是等一根一分钟",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "就做多 他说的大单 是一次成交三十手以上的纳指期货市价单 伦敦盘降到二十手 这要用订单流软件看",
+  "exit_rule": "POC 到了就全部平掉 很多时候价格都会在那里掉头 前面已经没有横盘过的区域 价格在创新高",
+  "stop_rule": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五 价格冲过区间顶 又回踩进这个框 他在框里标了一笔多单 进场两万六千零三十四 止损放在框下面两万六千零二十",
+  "target_rule": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五 冒十四点 目标两万六千零六十二点五 正好一比二 回踩最低离止损只差一点二五点 之后价格涨过了目标",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就做多 他说的大单 是一次成交三十手以上的纳指期货市价单 伦敦盘降到二十手 这要用订单流软件看",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    514,
+    1698
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "突破了不追"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "等价格回踩 往上突破的 价格回到价值区上沿和 POC 之间 这一带就是买方回补的地方 在这里看到卖方大单打进来、价格却跌不下去"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "等价格回踩 往上突破的 价格回到价值区上沿和 POC 之间 这一带就是买方回补的地方 在这里看到卖方大单打进来、价格却跌不下去"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "points",
+      "text": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放得很紧 K 线收盘跌回价值区下沿下面 这笔就作废 止损放在这里 目标一般拿一比二到一比二点五"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

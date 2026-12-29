@@ -1,0 +1,627 @@
+"""Stricter complete-rule detection and rule normalisation (Phase 3 coverage pass).
+
+A claim is testable only when the same window (or its widened context) has
+explicit content for all four parts:
+
+1. entry condition (action plus a concrete condition/level/indicator),
+2. invalidation or stop (stop keyword plus a concrete level/comparison/indicator),
+3. target or exit (target/exit keyword plus a concrete level/number/condition),
+4. a timeframe or an asset.
+
+All patterns cover English and Chinese numbers, comparisons and indicator names.
+Missing parts stay None; nothing is guessed.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+_NUM = r"(?:\d+(?:\.\d+)?|[零〇一二三四五六七八九十百千万两]+)"
+NUMBER_RE = re.compile(rf"(?<![\w])(?:\d+(?:\.\d+)?|百分之\s*{_NUM}|{_NUM}\s*(?:倍|成|个点|点|美元|块|元))")
+
+# ---------------------------------------------------------------------------
+# Vocabulary (English + Chinese)
+# ---------------------------------------------------------------------------
+
+_EN = r"(?<![A-Za-z0-9])"
+_EN_END = r"(?![A-Za-z0-9])"
+
+INDICATOR_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("MACD", re.compile(rf"{_EN}MACD{_EN_END}", re.I)),
+    ("STOCH_RSI", re.compile(rf"{_EN}Stoch(?:astic)?\s*RSI{_EN_END}|随机\s*RSI", re.I)),
+    ("RSI", re.compile(rf"{_EN}RSI{_EN_END}", re.I)),
+    ("ADX", re.compile(rf"{_EN}ADX{_EN_END}", re.I)),
+    ("ATR", re.compile(rf"{_EN}ATR{_EN_END}", re.I)),
+    ("EMA", re.compile(rf"{_EN}EMA{_EN_END}", re.I)),
+    ("SMA", re.compile(rf"{_EN}SMA{_EN_END}", re.I)),
+    ("MA", re.compile(rf"{_EN}MA{_EN_END}|均线|移动平均线", re.I)),
+    ("KDJ", re.compile(rf"{_EN}KDJ{_EN_END}", re.I)),
+    ("VWAP", re.compile(rf"{_EN}VWAP{_EN_END}|成交量加权均价|均价线", re.I)),
+    ("BOLLINGER", re.compile(rf"{_EN}bollinger(?:\s+bands?)?{_EN_END}|布林", re.I)),
+    ("VOLUME", re.compile(rf"{_EN}volume{_EN_END}|成交量|放量|缩量|量能", re.I)),
+    ("FIBONACCI", re.compile(rf"{_EN}fibonacci(?:\s+retracement)?{_EN_END}|{_EN}fib{_EN_END}|斐波那契", re.I)),
+    ("OPENING_RANGE", re.compile(rf"{_EN}opening\s+range{_EN_END}|开盘区间|开盘后第一根", re.I)),
+    ("DIVERGENCE", re.compile(rf"{_EN}divergence{_EN_END}|背离", re.I)),
+    ("BREAKOUT", re.compile(
+        rf"{_EN}(?:breakout|breakdown|breaks?\s+(?:above|below|out)|broken){_EN_END}|突破|跌破|站上|站下", re.I
+    )),
+    ("CROSS", re.compile(
+        rf"{_EN}(?:golden\s+cross|death\s+cross|cross(?:es)?\s+(?:above|below|over|under)){_EN_END}|"
+        r"金叉|死叉|上穿|下穿|交叉",
+        re.I,
+    )),
+    ("SUPPORT_RESISTANCE", re.compile(
+        rf"{_EN}(?:support|resistance|prior\s+high|prior\s+low|previous\s+high|previous\s+low|"
+        rf"key\s+level|range\s+high|range\s+low){_EN_END}|支撑|阻力|前高|前低|关键位|区间上沿|区间下沿",
+        re.I,
+    )),
+]
+
+INDICATOR_RE = re.compile("|".join(f"(?:{p.pattern})" for _, p in INDICATOR_PATTERNS), re.I)
+
+PRICE_TERM_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("low", re.compile(r"\b(?:low|day\s+low|session\s+low|bar\s+low|prior\s+low|previous\s+low)\b|最低点|最低价|低点|前低|下沿", re.I)),
+    ("high", re.compile(r"\b(?:high|day\s+high|session\s+high|bar\s+high|prior\s+high|previous\s+high)\b|最高点|最高价|高点|前高|上沿", re.I)),
+    ("close", re.compile(r"\bclose(?:s|d|ing)?\b|收盘|收在", re.I)),
+    ("open", re.compile(r"\bopen(?:s|ing)?\b|开盘", re.I)),
+    ("entry", re.compile(r"\bentry\b|买入价|进场价|开仓价", re.I)),
+    ("range", re.compile(r"\brange\b|区间", re.I)),
+    ("level", re.compile(r"\blevel\b|位置|价位", re.I)),
+    ("value_area", re.compile(r"价值区|value\s+area|公允价|fair\s+value|POC", re.I)),
+    ("order_block", re.compile(r"订单块|order\s*block|\bOB\b", re.I)),
+    ("price", re.compile(r"\bprice\b|价格|股价|币价|价位", re.I)),
+]
+
+PRICE_TERM_RE = re.compile("|".join(f"(?:{p.pattern})" for _, p in PRICE_TERM_PATTERNS), re.I)
+
+COMPARISON_ABOVE_RE = re.compile(
+    r"\b(?:above|over|greater\s+than|higher\s+than|breaks?\s+above|closes?\s+above|"
+    r"cross(?:es)?\s+(?:above|over)|>)\b|高于|超过|站上|上穿|上破|上方|上面|之上|突破|越过",
+    re.I,
+)
+COMPARISON_BELOW_RE = re.compile(
+    r"\b(?:below|under|less\s+than|lower\s+than|breaks?\s+below|closes?\s+below|"
+    r"cross(?:es)?\s+below|<)\b|低于|跌破|下穿|下破|下方|下面|之下|失守",
+    re.I,
+)
+COMPARISON_RE = re.compile(f"(?:{COMPARISON_ABOVE_RE.pattern})|(?:{COMPARISON_BELOW_RE.pattern})", re.I)
+TRIGGER_RE = re.compile(
+    r"\b(?:when|if|after|once|whenever|on|upon|confirm(?:s|ed|ation)?|pullback|pull\s+back|"
+    r"retest|bounce|test(?:s|ed)?|touch(?:es|ed)?|reach(?:es|ed)?|approach(?:es|ed)?)\b|"
+    r"当|如果|一旦|在|回踩|回抽|回调|反弹|确认|收在|收盘|形成|出现|接近|触及|达到|涨到|跌到|守住|失守|等到",
+    re.I,
+)
+
+ENTRY_ACTION_RE = re.compile(
+    r"(?<![\w-])(?:buy|buying|bought)(?![\w-])(?!\s+stops?\b)|"
+    r"\b(?:enter|entering|go\s+long|go\s+short|"
+    r"open(?:s|ed)?\s+(?:a\s+)?(?:long|short|position)|long\s+entry|short\s+entry|"
+    r"buy\s+signal|sell\s+signal)\b|"
+    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|买入点|进场做多|进场做空|做多头|做空头",
+    re.I,
+)
+
+STOP_KEYWORD_RE = re.compile(
+    r"\b(?:stop[\s-]?loss|stop[\s-]?out|stop\s+(?:at|below|above|is|placed|goes)|initial\s+stop|"
+    r"protective\s+stop|trailing\s+stop|invalidat(?:ed|ion|es)|invalid)\b|"
+    r"止损|止损位|保护止损|移动止损|保本|作废|失效",
+    re.I,
+)
+
+TARGET_KEYWORD_RE = re.compile(
+    r"\b(?:take[\s-]?profit|profit\s+target|price\s+target|target(?:s|ed)?)\b|"
+    r"止盈|目标位|目标价|目标",
+    re.I,
+)
+
+EXIT_ACTION_RE = re.compile(
+    r"\b(?:exit|exiting|exited|close(?:s|d)?\s+(?:the\s+)?(?:position|trade)|"
+    r"sell(?:ing)?\s+(?:half|all|part|some|the\s+(?:position|rest)|into|"
+    r"at\s+(?:the\s+)?(?:target|resistance|support|high|low|price|\d)|\d+\s*%|"
+    r"when|if|once|after)|trail(?:ing)?\s+stop\s+(?:to|up|below|above)|move\s+(?:the\s+)?stop)\b|"
+    r"卖出|出场|离场|平仓|减仓|清仓|获利了结|卖掉|卖掉|先卖|减掉|平掉|了结|就走|就卖|便走|就离场",
+    re.I,
+)
+
+# Explicit content for stop sentences: a level, number, indicator or comparison.
+STOP_LEVEL_RE = re.compile(
+    rf"(?:{NUMBER_RE.pattern})|(?:\d)|(?:%|％)|(?:\bATR\b)|(?:\bEMA\b)|(?:\bSMA\b)|(?:\bMA\b)|"
+    r"均线|均价线|VWAP|前高|前低|高点|低点|最高|最低|收盘|开盘|\bclose\b|\bhigh\b|\blow\b|"
+    r"support|resistance|支撑|阻力|斐波那契|fibonacci|开盘区间|opening\s+range|"
+    r"价值区|公允价|订单块|order\s*block|entry|进场价|买入价|开仓价|入场价|"
+    r"跌破|站上|收在|突破|回踩|打掉|扫掉|保本",
+    re.I,
+)
+
+# Explicit content for target/exit sentences.
+TARGET_LEVEL_RE = re.compile(
+    rf"(?:{NUMBER_RE.pattern})|(?:\d)|(?:%|％)|(?:\bR\b)|(?:倍)|"
+    r"\b(?:half|all|partial|trend|support|resistance|EMA|SMA|VWAP|"
+    r"(?:at\s+the\s+close|on\s+the\s+close|closes?\s+(?:above|below))|"
+    r"(?:prior|previous|swing|day|session|weekly|monthly|range)\s+(?:high|low))\b|"
+    r"一半|半|收盘|收在|前高|前低|新高|新低|最高|最低|高点|低点|均线|均价线|支撑|阻力|斐波那契|"
+    r"开盘|趋势|跌破|站上|守住|失守",
+    re.I,
+)
+
+CONDITION_CONTENT_RE = re.compile(
+    rf"(?:{INDICATOR_RE.pattern})|(?:{PRICE_TERM_RE.pattern})|(?:{NUMBER_RE.pattern})|(?:\d)",
+    re.I,
+)
+
+# ---------------------------------------------------------------------------
+# Number and operator helpers
+# ---------------------------------------------------------------------------
+
+
+def _parse_num(token: str | None) -> float | None:
+    if not token:
+        return None
+    from .extractor import parse_number_token
+
+    value = parse_number_token(token)
+    if value is None:
+        return None
+    return float(value)
+
+
+def _nearby_operator(sentence: str, start: int, end: int) -> str | None:
+    # Prefer an operator directly after the indicator (e.g. "ADX is above 50"),
+    # otherwise take the nearest one before it (e.g. "breaks above the 200 EMA").
+    suffix = sentence[end:min(len(sentence), end + 30)]
+    suffix_checks: list[tuple[str, str]] = [
+        (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:cross(?:es)?\s+(?:above|over)|上穿|金叉)", "cross_above"),
+        (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:cross(?:es)?\s+below|下穿|死叉)", "cross_below"),
+        (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:above|over|greater\s+than|higher\s+than)\b", "above"),
+        (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:below|under|less\s+than|lower\s+than)\b", "below"),
+        (r"^\s*(?:高于|超过|站上|上方|上穿|上破)", "above"),
+        (r"^\s*(?:低于|跌破|下方|下穿|下破)", "below"),
+    ]
+    for pat, label in suffix_checks:
+        if re.search(pat, suffix, re.I):
+            return label
+    prefix = sentence[max(0, start - 40):start]
+    prefix_checks: list[tuple[str, str]] = [
+        (r"\bcross(?:es)?\s+(?:above|over)\b|上穿|金叉", "cross_above"),
+        (r"\bcross(?:es)?\s+below\b|下穿|死叉", "cross_below"),
+        (r"\bbreaks?\s+above\b|突破", "breaks_above"),
+        (r"\bbreaks?\s+below\b|跌破", "breaks_below"),
+        (r"\b(?:above|over|greater\s+than|higher\s+than)\b|高于|超过|站上|上方", "above"),
+        (r"\b(?:below|under|less\s+than|lower\s+than)\b|低于|下方", "below"),
+    ]
+    best: tuple[int, str] | None = None
+    for pat, label in prefix_checks:
+        for m in re.finditer(pat, prefix, re.I):
+            if best is None or m.end() > best[0]:
+                best = (m.end(), label)
+    return best[1] if best else None
+
+
+def _nearby_period(sentence: str, start: int, end: int, name: str) -> float | None:
+    # Only accept a period attached to this indicator occurrence, not another
+    # indicator in the same sentence (e.g. "200均线并且ADX" must not give ADX
+    # period 200).
+    prefix = sentence[max(0, start - 14):start]
+    m = re.search(r"(\d+)\s*(?:日|天|周期|根)?\s*$", prefix)
+    if m:
+        return _parse_num(m.group(1))
+    suffix = sentence[end:min(len(sentence), end + 12)]
+    m = re.search(r"^\s*\(?\s*(\d+)", suffix)
+    if m:
+        return _parse_num(m.group(1))
+    return None
+
+
+def _nearby_value(sentence: str, start: int, end: int) -> float | None:
+    suffix = sentence[end:min(len(sentence), end + 24)]
+    m = re.match(
+        rf"\s*(?:is\s+|stays?\s+|remains?\s+)?"
+        rf"(?:above|over|greater\s+than|higher\s+than|below|under|less\s+than|lower\s+than|"
+        rf">|<|高于|低于|超过|站上|跌破)\s*({_NUM})",
+        suffix,
+        re.I,
+    )
+    if m:
+        return _parse_num(m.group(1))
+    return None
+
+
+def _nearest_indicator(sentence: str) -> tuple[str | None, float | None]:
+    best: tuple[int, str] | None = None
+    for name, pat in INDICATOR_PATTERNS:
+        if name in ("DIVERGENCE", "BREAKOUT", "CROSS", "SUPPORT_RESISTANCE", "VOLUME", "OPENING_RANGE", "FIBONACCI"):
+            continue
+        m = pat.search(sentence)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    if not best:
+        return None, None
+    pos, name = best
+    pat = next(p for n, p in INDICATOR_PATTERNS if n == name)
+    match = pat.search(sentence, pos)
+    period = _nearby_period(sentence, match.start(), match.end(), name) if match else None
+    return name, period
+
+
+def _nearest_price_term(sentence: str) -> str | None:
+    best: tuple[int, str] | None = None
+    for name, pat in PRICE_TERM_PATTERNS:
+        m = pat.search(sentence)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else None
+
+
+# ---------------------------------------------------------------------------
+# Part detectors
+# ---------------------------------------------------------------------------
+
+
+def _entry_eligible(sentence: str) -> bool:
+    """A stop/target/exit sentence must not create entry-condition blocks."""
+    if ENTRY_ACTION_RE.search(sentence):
+        return True
+    if (
+        STOP_KEYWORD_RE.search(sentence)
+        or TARGET_KEYWORD_RE.search(sentence)
+        or EXIT_ACTION_RE.search(sentence)
+    ):
+        return False
+    return True
+
+
+def _has_condition_content(sentence: str) -> bool:
+    if INDICATOR_RE.search(sentence):
+        return True
+    if COMPARISON_RE.search(sentence) and (NUMBER_RE.search(sentence) or PRICE_TERM_RE.search(sentence)):
+        return True
+    if TRIGGER_RE.search(sentence) and PRICE_TERM_RE.search(sentence) and (
+        NUMBER_RE.search(sentence) or COMPARISON_RE.search(sentence)
+    ):
+        return True
+    return False
+
+
+def _entry_condition_sentences(sentences: list[str]) -> list[str]:
+    return [s for s in sentences if _has_condition_content(s)]
+
+
+def _stop_sentences(sentences: list[str]) -> list[str]:
+    out: list[str] = []
+    for s in sentences:
+        if STOP_KEYWORD_RE.search(s) and STOP_LEVEL_RE.search(s):
+            out.append(s)
+    return out
+
+
+def _target_sentences(sentences: list[str]) -> list[str]:
+    out: list[str] = []
+    for s in sentences:
+        if TARGET_KEYWORD_RE.search(s) and TARGET_LEVEL_RE.search(s):
+            out.append(s)
+    return out
+
+
+def _exit_sentences(sentences: list[str]) -> list[str]:
+    out: list[str] = []
+    for s in sentences:
+        if EXIT_ACTION_RE.search(s) and TARGET_LEVEL_RE.search(s):
+            out.append(s)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Normalisation
+# ---------------------------------------------------------------------------
+
+
+def _normalise_entry_blocks(sentences: list[str], has_entry: bool) -> list[dict[str, Any]] | None:
+    if not has_entry:
+        return None
+    blocks: list[dict[str, Any]] = []
+    seen: set[tuple[Any, ...]] = set()
+
+    def add(block: dict[str, Any]) -> None:
+        key = (block.get("block"), block.get("indicator"), block.get("operator"), block.get("period"), block.get("value"), block.get("text"))
+        if key not in seen and len(blocks) < 8:
+            seen.add(key)
+            blocks.append(block)
+
+    def base(block: str, indicator: Any = None, operator: Any = None, period: Any = None, value: Any = None, text: str = "") -> dict[str, Any]:
+        return {
+            "block": block,
+            "indicator": indicator,
+            "operator": operator,
+            "period": period,
+            "value": value,
+            "text": " ".join(text.split())[:500],
+        }
+
+    for sentence in sentences:
+        if not _entry_eligible(sentence) or not _has_condition_content(sentence):
+            continue
+        s = " ".join(sentence.split())
+        # Divergence blocks (MACD/RSI + divergence).
+        if re.search(r"背离|divergence", s, re.I):
+            ind_name, period = _nearest_indicator(s)
+            if ind_name is None and re.search(r"(?<![A-Za-z0-9])MACD(?![A-Za-z0-9])", s, re.I):
+                ind_name = "MACD"
+            add(base("divergence", ind_name, _nearby_operator(s, 0, len(s)), period, None, s))
+        # Breakout / breakdown blocks.
+        if re.search(r"\b(?:breakout|breakdown|breaks?\s+(?:above|below|out))\b|突破|跌破|站上|站下", s, re.I):
+            op = "breaks_below" if re.search(r"breakdown|breaks?\s+below|跌破|站下", s, re.I) else "breaks_above"
+            ind_name, period = _nearest_indicator(s)
+            if ind_name is None:
+                ind_name = _nearest_price_term(s)
+            add(base("breakout", ind_name, op, period, None, s))
+        # Pullback / retest blocks.
+        if re.search(r"\b(?:pullback|pull\s+back|retest|bounce|tests?|touches?|reaches?|approaches?)\b|回踩|回抽|回调", s, re.I):
+            ind_name, period = _nearest_indicator(s)
+            op = _nearby_operator(s, 0, len(s))
+            add(base("pullback", ind_name, op, period, None, s))
+        # Indicator comparisons and crosses.
+        for name, pat in INDICATOR_PATTERNS:
+            if name in ("DIVERGENCE", "BREAKOUT", "CROSS", "VOLUME", "OPENING_RANGE", "FIBONACCI"):
+                continue
+            for m in pat.finditer(s):
+                op = _nearby_operator(s, m.start(), m.end())
+                if op is None and name in ("SUPPORT_RESISTANCE", "MA", "EMA", "SMA", "VWAP"):
+                    op = _nearby_operator(s, max(0, m.start() - 20), m.end() + 20)
+                if op is None and name not in ("MACD", "RSI", "ADX", "ATR"):
+                    continue
+                period = _nearby_period(s, m.start(), m.end(), name)
+                value = _nearby_value(s, m.start(), m.end())
+                if name == "CROSS" or op in ("cross_above", "cross_below"):
+                    block = "crossover"
+                else:
+                    block = "indicator_condition"
+                if name == "SUPPORT_RESISTANCE":
+                    block = "price_action"
+                add(base(block, name, op, period, value, s))
+        # Cross pattern separate from indicator names (e.g. golden cross).
+        if re.search(r"金叉|死叉|golden\s+cross|death\s+cross|cross(?:es)?\s+(?:above|below|over|under)", s, re.I):
+            op = "cross_below" if re.search(r"死叉|death\s+cross|cross(?:es)?\s+below", s, re.I) else "cross_above"
+            ind_name, period = _nearest_indicator(s)
+            add(base("crossover", ind_name, op, period, None, s))
+        # Price-action fallback for comparisons around levels.
+        if not any(b["text"] == s for b in blocks) and COMPARISON_RE.search(s):
+            op = "above" if COMPARISON_ABOVE_RE.search(s) else "below"
+            term = _nearest_price_term(s)
+            add(base("price_action", term, op, None, _nearby_value(s, 0, len(s)), s))
+
+    if not blocks:
+        # Explicit condition exists in the window; keep a generic block with the
+        # condition sentence rather than guessing an indicator.
+        cond_sentence = next((s for s in sentences if _has_condition_content(s)), sentences[0] if sentences else "")
+        if cond_sentence:
+            add(base("generic", None, None, None, None, " ".join(cond_sentence.split())))
+    return blocks or None
+
+
+def _normalise_stop(sentences: list[str], stop_sentences: list[str]) -> dict[str, Any] | None:
+    if not stop_sentences:
+        return None
+    sentence = " ".join(stop_sentences[0].split())
+    op = None
+    if COMPARISON_BELOW_RE.search(sentence):
+        op = "below"
+    elif COMPARISON_ABOVE_RE.search(sentence):
+        op = "above"
+    # Percentage stop.
+    m = re.search(rf"(\d+(?:\.\d+)?)\s*[%％]|百分之\s*({_NUM})", sentence)
+    if m:
+        val = _parse_num(m.group(1) or m.group(2))
+        return {
+            "block": "percentage",
+            "indicator": None,
+            "operator": op,
+            "period": None,
+            "value": val,
+            "unit": "percent",
+            "text": sentence[:500],
+        }
+    # ATR stop.
+    if re.search(r"\bATR\b", sentence, re.I):
+        mult = None
+        mm = re.search(rf"(one|1|一个|两|2|{_NUM})\s*(?:x|倍|个)?\s*ATR|ATR\s*(?:x|倍|\*)?\s*({_NUM})", sentence, re.I)
+        if mm:
+            token = mm.group(1) or mm.group(2)
+            if token and token.lower() == "one":
+                mult = 1.0
+            else:
+                mult = _parse_num(token)
+        period = None
+        pm = re.search(r"ATR\s*\(?\s*(\d+)", sentence, re.I)
+        if pm:
+            period = _parse_num(pm.group(1))
+        return {
+            "block": "atr",
+            "indicator": "ATR",
+            "operator": op,
+            "period": period,
+            "value": mult,
+            "unit": "atr",
+            "text": sentence[:500],
+        }
+    # Indicator stop (moving average, VWAP, etc.).
+    ind_name, period = _nearest_indicator(sentence)
+    if ind_name is not None and ind_name not in ("MACD", "RSI", "ADX", "STOCH_RSI", "KDJ", "BOLLINGER"):
+        return {
+            "block": "indicator",
+            "indicator": ind_name,
+            "operator": op,
+            "period": period,
+            "value": None,
+            "unit": "price",
+            "text": sentence[:500],
+        }
+    # Points / dollars / price level.
+    pm = re.search(rf"({_NUM})\s*(点|个点|美元|块钱|元|points?|usd|dollars?)", sentence, re.I)
+    if pm:
+        unit_raw = pm.group(2).lower()
+        unit = "points" if ("点" in unit_raw or "point" in unit_raw) else "price"
+        return {
+            "block": "price_level",
+            "indicator": _nearest_price_term(sentence),
+            "operator": op,
+            "period": None,
+            "value": _parse_num(pm.group(1)),
+            "unit": unit,
+            "text": sentence[:500],
+        }
+    return {
+        "block": "price_level",
+        "indicator": _nearest_price_term(sentence),
+        "operator": op,
+        "period": None,
+        "value": None,
+        "unit": "price",
+        "text": sentence[:500],
+    }
+
+
+def _normalise_target(
+    target_sentences: list[str],
+    exit_sentences: list[str],
+) -> dict[str, Any] | None:
+    if not target_sentences and not exit_sentences:
+        return None
+    is_exit_only = not target_sentences and bool(exit_sentences)
+    sentence = " ".join((target_sentences or exit_sentences)[0].split())
+    op = None
+    if COMPARISON_BELOW_RE.search(sentence):
+        op = "below"
+    elif COMPARISON_ABOVE_RE.search(sentence):
+        op = "above"
+
+    # Fractional exit (sell half / sell one third / all).
+    fraction: float | None = None
+    if re.search(r"\bhalf\b|一半|半仓|卖一半|出一半|减半", sentence, re.I):
+        fraction = 0.5
+    elif re.search(r"\ball\b|全部|全平|清仓|全卖", sentence, re.I):
+        fraction = 1.0
+
+    # R multiple: 2R, 1.5R, 1:2, 1比2, 1.1倍止损.
+    m = re.search(rf"({_NUM})\s*R\b", sentence, re.I)
+    if m:
+        val = _parse_num(m.group(1))
+        return {
+            "block": "r_multiple",
+            "indicator": None,
+            "operator": op,
+            "period": None,
+            "value": val,
+            "unit": "r",
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
+    m = re.search(rf"1\s*[:：比]\s*({_NUM})", sentence)
+    if m:
+        val = _parse_num(m.group(1))
+        return {
+            "block": "r_multiple",
+            "indicator": None,
+            "operator": op,
+            "period": None,
+            "value": val,
+            "unit": "r",
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
+    m = re.search(rf"({_NUM})\s*倍\s*(?:止损|风险|幅度)", sentence)
+    if m:
+        val = _parse_num(m.group(1))
+        return {
+            "block": "r_multiple",
+            "indicator": None,
+            "operator": op,
+            "period": None,
+            "value": val,
+            "unit": "r",
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
+    # Percentage target.
+    m = re.search(rf"(\d+(?:\.\d+)?)\s*[%％]|百分之\s*({_NUM})", sentence)
+    if m:
+        val = _parse_num(m.group(1) or m.group(2))
+        return {
+            "block": "percentage",
+            "indicator": None,
+            "operator": op,
+            "period": None,
+            "value": val,
+            "unit": "percent",
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
+    # Price level / indicator target.
+    ind_name, period = _nearest_indicator(sentence)
+    term = _nearest_price_term(sentence)
+    if is_exit_only:
+        return {
+            "block": "exit_condition",
+            "indicator": ind_name or term,
+            "operator": op,
+            "period": period,
+            "value": None,
+            "unit": "price" if (ind_name or term) else None,
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
+    if ind_name is not None:
+        return {
+            "block": "indicator",
+            "indicator": ind_name,
+            "operator": op,
+            "period": period,
+            "value": None,
+            "unit": "price",
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
+    return {
+        "block": "price_level",
+        "indicator": term,
+        "operator": op,
+        "period": None,
+        "value": None,
+        "unit": "price",
+        "fraction": fraction,
+        "text": sentence[:500],
+    }
+
+
+def analyze_rule_sentences(sentences: list[str]) -> dict[str, Any]:
+    """Detect the three rule parts and normalise them; no guessing."""
+    entry_sentences = [s for s in sentences if ENTRY_ACTION_RE.search(s)]
+    condition_present = any(
+        _has_condition_content(s) for s in sentences if _entry_eligible(s)
+    )
+    has_entry = bool(entry_sentences) and condition_present
+    entry_rule = " ".join(" ".join(s.split()) for s in entry_sentences[:2]) if entry_sentences else None
+    st_sentences = _stop_sentences(sentences)
+    tg_sentences = _target_sentences(sentences)
+    ex_sentences = _exit_sentences(sentences)
+    stop_rule = " ".join(" ".join(s.split()) for s in st_sentences[:2]) if st_sentences else None
+    target_rule = " ".join(" ".join(s.split()) for s in tg_sentences[:2]) if tg_sentences else None
+    exit_rule = " ".join(" ".join(s.split()) for s in ex_sentences[:2]) if ex_sentences else None
+    condition_blocks = _normalise_entry_blocks(sentences, condition_present)
+    return {
+        "has_entry": has_entry,
+        "has_entry_action": bool(entry_sentences),
+        "has_condition": condition_present,
+        "has_stop": bool(st_sentences),
+        "has_target": bool(tg_sentences),
+        "has_exit": bool(ex_sentences),
+        "has_target_or_exit": bool(tg_sentences or ex_sentences),
+        "entry_rule": entry_rule,
+        "stop_rule": stop_rule,
+        "target_rule": target_rule,
+        "exit_rule": exit_rule,
+        "condition_blocks": condition_blocks,
+        "entry_blocks": condition_blocks if has_entry else None,
+        "stop_normalised": _normalise_stop(sentences, st_sentences),
+        "target_normalised": _normalise_target(tg_sentences, ex_sentences),
+    }

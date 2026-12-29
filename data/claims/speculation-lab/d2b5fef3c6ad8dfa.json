@@ -1,0 +1,85 @@
+{
+  "claim_id": "d2b5fef3c6ad8dfa",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "G-szvExXIHs",
+  "source_url": "https://www.youtube.com/watch?v=G-szvExXIHs",
+  "published_at": null,
+  "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
+  "language": "zh-Hans",
+  "quoted_text": "美东下午两点 晚上六点期货重新开盘 晚上八点亚洲开盘 都按新的时段重新来一遍 同一个时段里 往回做的单子连亏三次 他就收手 连亏三次 说明价格一直在往一个方向走 公允价多半已经挪到别的地方了 到了下一个时段 就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价 最坏也就不赚不亏 九点四十五 十点还有数据或者有人讲话的 也别拿着单子过去 看一个例子 二零二六年 7 月 14 日 美国公布 CPI 八点二十九分那根 K 线收在两万九千六百九十四 这是数据公布前的价格",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "到了下一个时段 就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价",
+  "exit_rule": null,
+  "stop_rule": "到了下一个时段 就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价",
+  "target_rule": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停 五分钟就砸回了数据前的价格 九点三十五分最低到两万九千六百八十五 两笔都止盈了 他说碰上这种情况",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "往回做的单子连亏三次 他就收手 连亏三次 说明价格一直在往一个方向走 公允价多半已经挪到别的地方了 最坏也就不赚不亏 九点四十五 十点还有数据或者有人讲话的 也别拿着单子过去 看一个例子 二零二六年",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1139,
+    3391
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "7 月 14 日 美国公布 CPI 八点二十九分那根 K 线收在两万九千六百九十四 这是数据公布前的价格"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "到了下一个时段 就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "这根 K 线超过了二十五点 就按规则只做一半手数 止损五十点 止盈七十六点 结果价格根本没在开盘价停"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "bd9f26c547f83029",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lANSXWlbINE",
+  "source_url": "https://www.youtube.com/watch?v=lANSXWlbINE",
+  "published_at": null,
+  "title": "The Day Trading Strategy I Use for SNIPER ENTRIES",
+  "language": "en",
+  "quoted_text": "They see that zone like line in the sand. That's why they're ready to protect this zone and start putting buy orders around this area. So, if we're looking to buy, this is the area we want to be watching. The highs, on the other hand, is where most sellers step in. they are defending that resistance, taking profits and looking to sell their positions.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "That's why they're ready to protect this zone and start putting buy orders around this area. So, if we're looking to buy, this is the area we want to be watching.",
+  "exit_rule": "they are defending that resistance, taking profits and looking to sell their positions.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6030,
+    8383
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "they are defending that resistance, taking profits and looking to sell their positions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

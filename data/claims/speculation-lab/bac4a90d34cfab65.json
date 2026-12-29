@@ -1,0 +1,71 @@
+{
+  "claim_id": "bac4a90d34cfab65",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3CIXqdKrEaE",
+  "source_url": "https://www.youtube.com/watch?v=3CIXqdKrEaE",
+  "published_at": null,
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！！这可是一年赚了554万美元，总盈利超过1500万美元的顶级交易员，太难得了这！！！",
+  "language": "zh-Hans",
+  "quoted_text": "价格连着几根大阴线一下就砸下去 就先平掉一大半 跌得这么急 后面多半要横一阵 等价格横住 下面开始有人买 就全部平掉 不去猜最低点在哪 走了以后 价格要是又慢慢涨回那块供给区 还可以再空一次 每一笔冒多大的险 他自己是按美元算的 平常一笔三到五万美元 新手他建议每笔最多亏账户的百分之一 刚开始只亏百分之零点五 比如一千美元的账户 一笔最多亏五到十美元 新手这时候要的不是赚钱 是错很多次以后还能活在市场里 能买多少 就用这笔钱除以买入价到止损的距离 比如一笔只能亏十美元 买入价离止损一美元 就只能买十股",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "能买多少 就用这笔钱除以买入价到止损的距离 比如一笔只能亏十美元 买入价离止损一美元 就只能买十股",
+  "exit_rule": "价格连着几根大阴线一下就砸下去 就先平掉一大半 跌得这么急 后面多半要横一阵 等价格横住 下面开始有人买 就全部平掉 不去猜最低点在哪 走了以后 价格要是又慢慢涨回那块供给区 还可以再空一次 每一笔冒多大的险",
+  "stop_rule": "能买多少 就用这笔钱除以买入价到止损的距离 比如一笔只能亏十美元 买入价离止损一美元 就只能买十股",
+  "target_rule": null,
+  "risk_rule": "他自己是按美元算的 平常一笔三到五万美元 新手他建议每笔最多亏账户的百分之一 刚开始只亏百分之零点五",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "就全部平掉 不去猜最低点在哪 走了以后 价格要是又慢慢涨回那块供给区 还可以再空一次 每一笔冒多大的险 他自己是按美元算的 平常一笔三到五万美元 新手他建议每笔最多亏账户的百分之一 刚开始只亏百分之零点五",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "百分之一",
+      "百分之零",
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "price",
+      "text": "能买多少 就用这笔钱除以买入价到止损的距离 比如一笔只能亏十美元 买入价离止损一美元 就只能买十股"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "价格连着几根大阴线一下就砸下去 就先平掉一大半 跌得这么急 后面多半要横一阵 等价格横住 下面开始有人买"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

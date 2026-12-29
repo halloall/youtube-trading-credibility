@@ -1,0 +1,150 @@
+{
+  "claim_id": "44180427e6edbc57",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "滚仓 第三种是从最低点反弹至少20%以上 经过长期盘整后 放量突破4小时 或日线VGAS通道的时候 可以入场 这通常是一段新趋势的开始 第六位是半幕下的最新版的 MACD三背离策略 非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9MACD 顶背离的定义就是 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短 也就是出现了连续两次的 MACD柱形图顶背离 底背离 就是价格依次出现了3个低点 同时MACD柱形图红柱 又依次出现了两次缩短",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "可以入场 这通常是一段新趋势的开始 第六位是半幕下的最新版的 MACD三背离策略 非常简单好用",
+  "exit_rule": "很容易会出现大幅回落 这个阶段获利平仓的人会比较多 但是如果能成功挺到65",
+  "stop_rule": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候 以第三个波风的高点价格作为止损 底背离坐多时 是以第三个波骨的低点价格 作为止损 同时非常重要的是",
+  "target_rule": "000美金 甚至最终目标156",
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "滚仓 第三种是从最低点反弹至少20%以上 经过长期盘整后 放量突破4小时 或日线VGAS通道的时候 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短 也就是出现了连续两次的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "20%",
+      "两次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5342,
+    7586
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "滚仓 第三种是从最低点反弹至少20%以上 经过长期盘整后 放量突破4小时 或日线VGAS通道的时候"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可以入场 这通常是一段新趋势的开始 第六位是半幕下的最新版的 MACD三背离策略 非常简单好用"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可以入场 这通常是一段新趋势的开始 第六位是半幕下的最新版的 MACD三背离策略 非常简单好用"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9MACD 顶背离的定义就是"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9MACD 顶背离的定义就是"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短 也就是出现了连续两次的"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD柱形图顶背离 底背离 就是价格依次出现了3个低点 同时MACD柱形图红柱 又依次出现了两次缩短"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD柱形图顶背离 底背离 就是价格依次出现了3个低点 同时MACD柱形图红柱 又依次出现了两次缩短"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "points",
+      "text": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

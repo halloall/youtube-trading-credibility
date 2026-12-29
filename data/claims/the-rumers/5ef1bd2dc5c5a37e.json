@@ -1,0 +1,64 @@
+{
+  "claim_id": "5ef1bd2dc5c5a37e",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "GeHohxHjhkc",
+  "source_url": "https://www.youtube.com/watch?v=GeHohxHjhkc",
+  "published_at": null,
+  "title": "The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)",
+  "language": "en",
+  "quoted_text": "And so the next thing that I observed was that we have here higher lows and weeks on the bottom of these five minute candlesticks. And this means that buyers are stepping in trying to buy the dip here. As soon as the price started going above the high of this green candlestick right here, I entered a long position.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And this means that buyers are stepping in trying to buy the dip here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15337,
+    17653
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "As soon as the price started going above the high of this green candlestick right here, I entered a long position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

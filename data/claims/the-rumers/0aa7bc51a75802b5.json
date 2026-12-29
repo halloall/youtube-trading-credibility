@@ -1,0 +1,67 @@
+{
+  "claim_id": "0aa7bc51a75802b5",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "b9a8qAGgvmA",
+  "source_url": "https://www.youtube.com/watch?v=b9a8qAGgvmA",
+  "published_at": null,
+  "title": "Trading Isn’t Hard, It’s Basic Math (Start Winning With This 3-Step Formula)",
+  "language": "en",
+  "quoted_text": "Now that might be different than the previous day's high and low buyer and seller, but this is the opening range high and low buyer and seller. What you need to know about that for right now is when we enter our trades, what we want to do is make sure that our entries are as close to those lines as possible and we want to stay out of the middle of the chart.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "What you need to know about that for right now is when we enter our trades, what we want to do is make sure that our entries are as close to those lines as possible and we want to stay out of the middle of the chart.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9280,
+    11640
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now that might be different than the previous day's high and low buyer and seller, but this is the opening range high and low buyer and seller."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

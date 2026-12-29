@@ -1,0 +1,88 @@
+{
+  "claim_id": "91d5c71291823fd9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3Fxp9ZWWD3A",
+  "source_url": "https://www.youtube.com/watch?v=3Fxp9ZWWD3A",
+  "published_at": "2026-12-12T04:12:43Z",
+  "title": "11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！",
+  "language": "zh-Hans",
+  "quoted_text": "在《短线交易的 长期秘密》这本书里讲过 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线 很多书都把它当成卖出信号 但他发现 大家看着坏的 K 线 短线反而常常会涨 所以他反着做 等第二天低开 也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘 也就是买进以后 哪天开盘是赚的就走 他拿标普期货测了十六年 一百零九笔 胜率百分之八十五 我们把它用到比特币上 改了好几处 先是加了一条 外包线的实体要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "也就是买进以后 哪天开盘是赚的就走 他拿标普期货测了十六年 一百零九笔 胜率百分之八十五 我们把它用到比特币上 改了好几处 先是加了一条 外包线的实体要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空",
+  "exit_rule": "很多书都把它当成卖出信号 但他发现 大家看着坏的 K 线 短线反而常常会涨 所以他反着做 等第二天低开 也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘",
+  "stop_rule": "也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘 也就是买进以后 哪天开盘是赚的就走 他拿标普期货测了十六年 一百零九笔 胜率百分之八十五 我们把它用到比特币上",
+  "claimed_numbers": {
+    "win_rate_pct": 85.0,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "胜率百分之八十五",
+      "百分之八十五",
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    560,
+    1812
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "在《短线交易的 长期秘密》这本书里讲过 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "6ca631f9c0cbebce",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lj0JR96bwlM",
+  "source_url": "https://www.youtube.com/watch?v=lj0JR96bwlM",
+  "published_at": null,
+  "title": "If I Wanted To Make $100,000 Trading In 2026, I’d Do This",
+  "language": "en",
+  "quoted_text": "Now, this moves us on to step two of that story, opening range reversal. The reversal part comes in this. If assets trading above the 50-day moving average are quote unquote under accumulation, that means the institutions want to buy these assets, which means the only way they can buy these assets above the 50-day moving average is they must first get what? An opening range selloff.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "If assets trading above the 50-day moving average are quote unquote under accumulation, that means the institutions want to buy these assets, which means the only way they can buy these assets above the 50-day moving average is they must first get what?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12357,
+    14742
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If assets trading above the 50-day moving average are quote unquote under accumulation, that means the institutions want to buy these assets, which means the only way they can buy these assets above the 50-day moving average is they must first get what?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

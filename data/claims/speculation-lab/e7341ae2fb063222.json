@@ -34,10 +34,47 @@
       "两倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "再看空单七月二十八日 纳指已经连着跌了好几天 价值区一天比一天低 开盘前价格在零伽马线两万八千一百四十下面是负伽马"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "他复盘时说自己止损跟的太紧不早了 之后没几分钟价格就冲过了三万零一百 当天最高涨到三万零二百七十多"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "就在最低点下面 五分钟后价格涨到三万零四十 他在三万零一十的附近出场 赚了一百点左右 大约两倍盈亏比"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 0.9,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

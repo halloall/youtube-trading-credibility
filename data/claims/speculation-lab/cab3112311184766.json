@@ -1,0 +1,100 @@
+{
+  "claim_id": "cab3112311184766",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Y7Xb8LjXacI",
+  "source_url": "https://www.youtube.com/watch?v=Y7Xb8LjXacI",
+  "published_at": null,
+  "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
+  "language": "zh-Hans",
+  "quoted_text": "这只股票又涨了四成 第二笔是突破 二零二四年 11 月的 SOFI 它先从七块涨到十一块上下 横了一个多星期 最后三天贴着九 EMA 回落 最高点一天比一天低 最后一天是十一块一毛三 11 月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱 距离百分之一点九七 这时候整理区的最高点十一块五还在头顶 他没有等 三天后涨到十二块五毛二 他卖了八分之一 这一批是六个 R 剩下的一直拿着 12 月 9 日",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "IWM"
+  ],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱",
+  "exit_rule": "股价收到了九 EMA 下面 第二天盘中一掉头 他在十五块四毛一全部卖掉 这一批是十九个 R R 9 月 29 日趁着上涨把剩下的全部卖掉 二十七个 R 卖完以后",
+  "stop_rule": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱",
+  "target_rule": null,
+  "risk_rule": "距离百分之一点九七 这时候整理区的最高点十一块五还在头顶 他没有等 三天后涨到十二块五毛二",
+  "filters": [
+    "ema",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之一"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3863,
+    5091
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "这只股票又涨了四成 第二笔是突破 二零二四年 11 月的 SOFI 它先从七块涨到十一块上下"
+      },
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "股价收到了九 EMA 下面 第二天盘中一掉头 他在十五块四毛一全部卖掉 这一批是十九个 R"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,106 @@
+{
+  "claim_id": "64e642305da939d7",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "也同样可以设置自动标记 只需要调整指标设置里的 noise stresshold这栏的数值即可 不同的品种数值会有所差异 可以根据右边坐标自行调节 这个功能的意思就是 小于这个值的不同颜色柱体 变化就会被忽略 设置是0的时候 就是之前的连续背离状态 非常灵活 接着说入场时机 单断顶背离 是在第三次价格高点出现后 并且确认律助缩短的那天早上8点 周日限的时候入场 三段底背离相反 是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "变化就会被忽略 设置是0的时候 就是之前的连续背离状态 非常灵活 接着说入场时机 单断顶背离 是在第三次价格高点出现后 并且确认律助缩短的那天早上8点 周日限的时候入场 三段底背离相反",
+  "exit_rule": null,
+  "stop_rule": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候",
+  "target_rule": "000美金 甚至最终目标156",
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "是在第三次价格高点出现后 并且确认律助缩短的那天早上8点 周日限的时候入场 三段底背离相反 是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5697,
+    7934
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "变化就会被忽略 设置是0的时候 就是之前的连续背离状态 非常灵活 接着说入场时机 单断顶背离"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "是在第三次价格高点出现后 并且确认律助缩短的那天早上8点 周日限的时候入场 三段底背离相反"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "points",
+      "text": "是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "000美金 甚至最终目标156"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

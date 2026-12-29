@@ -1,0 +1,84 @@
+{
+  "claim_id": "6d2d37c2099ab0f1",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "1yrYWtxD6EA",
+  "source_url": "https://www.youtube.com/watch?v=1yrYWtxD6EA",
+  "published_at": null,
+  "title": "The Only Trading Indicator I’ve Used For 20 Years",
+  "language": "en",
+  "quoted_text": "your risk is extremely low between your entry and your stop. And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area. Now, at at the current moment, it's going to look like the risk versus reward is a little skewed because when I enter these on the playback, it's giving me a fill price at 669.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "your risk is extremely low between your entry and your stop. Now, at at the current moment, it's going to look like the risk versus reward is a little skewed because when I enter these on the playback, it's giving me a fill price at 669.",
+  "exit_rule": "And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area.",
+  "stop_rule": "The stop loss goes above the high of the day.",
+  "target_rule": "And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area.",
+  "risk_rule": "your risk is extremely low between your entry and your stop. Now, at at the current moment, it's going to look like the risk versus reward is a little skewed because when I enter these on the playback, it's giving me a fill price at 669.",
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13578,
+    15920
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss goes above the high of the day."
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

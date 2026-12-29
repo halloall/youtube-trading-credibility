@@ -1,0 +1,64 @@
+{
+  "claim_id": "2df161f430dc9104",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "EDfEpVj-8Is",
+  "source_url": "https://www.youtube.com/watch?v=EDfEpVj-8Is",
+  "published_at": null,
+  "title": "This SIMPLE Trading Strategy Paid for My Mercedes (Beginner Friendly)",
+  "language": "en",
+  "quoted_text": "Once we open up the chart, we're looking at the previous high and the previous low. And again, we want to box in these zones just like that. And remember our rule, we want to buy at the lower part of the box and sell at the upper part of the box. So now I'm going to replay just to see what happens around these zones.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And remember our rule, we want to buy at the lower part of the box and sell at the upper part of the box.",
+  "exit_rule": "And remember our rule, we want to buy at the lower part of the box and sell at the upper part of the box.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4968,
+    7286
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once we open up the chart, we're looking at the previous high and the previous low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

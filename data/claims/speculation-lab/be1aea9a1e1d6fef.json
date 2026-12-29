@@ -32,10 +32,63 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "再看空单七月二十八日 纳指已经连着跌了好几天 价值区一天比一天低 开盘前价格在零伽马线两万八千一百四十下面是负伽马"
+      },
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八 两笔加起来赚了一百五十点左右"
+    }
+  },
   "testability": "testable",
-  "testability_reason": "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule.",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
   "confidence": 0.85,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "pending"
 }

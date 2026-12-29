@@ -1,0 +1,100 @@
+{
+  "claim_id": "0b3d06731f8c45b4",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "cUUIyhTKUsg",
+  "source_url": "https://www.youtube.com/watch?v=cUUIyhTKUsg",
+  "published_at": null,
+  "title": "22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk",
+  "language": "zh-Hans",
+  "quoted_text": "二一 和AVWAP的距离开始收窄 我们就可以画出它们之间的区域作为关键区 然后切换到周线图 可以看到股价已经跌破了EMA九和EMA二一 并且EMA九已经表现出明显的下行走势 说明大级别的空头动能也已经占据主动 做空的空间就比较大 接着切换到十五分钟图表寻找入场机会 当股票开盘后 价格直接跳空高开 向上打进了关键区 又触碰到了AVWAP线 然后一根大阴线又反包 这就说明这里的阻力非常明显 我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "做空的空间就比较大 接着切换到十五分钟图表寻找入场机会 当股票开盘后 我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点",
+  "exit_rule": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损 跌破就离场 Martin八成以上的交易都是做多交易 但这个交易逻辑也适用于做空 看一个空单的例子",
+  "stop_rule": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    511,
+    2019
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "可以看到股价已经跌破了EMA九和EMA二一 并且EMA九已经表现出明显的下行走势 说明大级别的空头动能也已经占据主动"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "可以看到股价已经跌破了EMA九和EMA二一 并且EMA九已经表现出明显的下行走势 说明大级别的空头动能也已经占据主动"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

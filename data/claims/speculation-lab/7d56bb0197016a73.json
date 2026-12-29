@@ -1,0 +1,89 @@
+{
+  "claim_id": "7d56bb0197016a73",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "fklnLclljFQ",
+  "source_url": "https://www.youtube.com/watch?v=fklnLclljFQ",
+  "published_at": null,
+  "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
+  "language": "zh-Hans",
+  "quoted_text": "胜率能到百分之六十以上 他说自己最长连赢过三十一天 他交易的逻辑是等一方发力失败再进场 比如空头在低位大幅的卖出 价格却跌不下去 这些空头就被套住了 空头止损要买回来的时候 价格就会被推上去 他把交易分成四步 趋势位置确认执行 前两步都是在开盘前做完 他看盘用小时图和十五分钟图看方向 五分钟图找进场 第一步是判断趋势 看两样东西一是大级别的结构 用一小时图和四小时图 看每天的价值区是一天比一天高或一天比一天低还是横着走 价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "胜率能到百分之六十以上 他说自己最长连赢过三十一天 他交易的逻辑是等一方发力失败再进场 比如空头在低位大幅的卖出 趋势位置确认执行 前两步都是在开盘前做完 他看盘用小时图和十五分钟图看方向 五分钟图找进场",
+  "exit_rule": "胜率能到百分之六十以上 他说自己最长连赢过三十一天 他交易的逻辑是等一方发力失败再进场 比如空头在低位大幅的卖出",
+  "stop_rule": "三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面 进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓",
+  "target_rule": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推",
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "胜率能到百分之六十以上 他说自己最长连赢过三十一天 他交易的逻辑是等一方发力失败再进场 比如空头在低位大幅的卖出 价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶",
+  "claimed_numbers": {
+    "win_rate_pct": 60.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之六十",
+      "百分之七十"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1418
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

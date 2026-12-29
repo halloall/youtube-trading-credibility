@@ -1,0 +1,76 @@
+{
+  "claim_id": "71f8676238d1efa0",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "nDlm1wypn68",
+  "source_url": "https://www.youtube.com/watch?v=nDlm1wypn68",
+  "published_at": null,
+  "title": "This Simple Strategy Made Me My First $100k",
+  "language": "en",
+  "quoted_text": "And what we should be thinking here for all of us when it comes to this strategy is 80% of every idea that comes out of your mind should be a buyside or long trade. So, we want to buy assets and continue to buy assets that are trading above the 50-day moving average. If the asset you're trading happens to be below that 50-day moving average, we're going to inverse that relationship.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, we want to buy assets and continue to buy assets that are trading above the 50-day moving average.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "And what we should be thinking here for all of us when it comes to this strategy is 80% of every idea that comes out of your mind should be a buyside or long trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3338,
+    5723
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, we want to buy assets and continue to buy assets that are trading above the 50-day moving average."
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If the asset you're trading happens to be below that 50-day moving average, we're going to inverse that relationship."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

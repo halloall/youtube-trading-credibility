@@ -32,10 +32,30 @@
     "period": null,
     "raw": []
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And then we'll break it down on the on a 1-minute chart, but just be aware that this high and this high is significantly lower than the opening price while yet not having traded to our daily objective, which is the relative equal lows on Nasdaq's daily chart."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: exit/stop/target rule.",
-  "confidence": 0.6,
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

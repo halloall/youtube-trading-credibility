@@ -1,0 +1,90 @@
+{
+  "claim_id": "81e97ee9558dd2bd",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "XGprSA41GNA",
+  "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+  "published_at": "2026-12-08T04:09:25Z",
+  "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+  "language": "zh-Hans",
+  "quoted_text": "在 TradingView 上有三万八千人点赞 它拿这根 K 线上几个指标的数值 去历史里找最像的几根 看它们后来是涨是跌 投票决定这根标买还是标卖 以前那期的用法是 出了买入信号 这根又是阳线 收在两百均线上面 就在收盘进场 止损放在前十根的最低点 要等收盘 是因为盘中信号会变 收盘以后才定下来 那一期说英伟达胜率七成六 这次我们照同样的设置 用作者原版的指标重新测了一遍 英伟达上还不错 十八笔胜率百分之七十二 比特币一小时就差多了 二十一笔只有四成三 是亏的 而且它默认只给最近两千根",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "看它们后来是涨是跌 投票决定这根标买还是标卖 以前那期的用法是 出了买入信号 这根又是阳线 收在两百均线上面 就在收盘进场 止损放在前十根的最低点 要等收盘 是因为盘中信号会变 收盘以后才定下来",
+  "exit_rule": null,
+  "stop_rule": "收在两百均线上面 就在收盘进场 止损放在前十根的最低点 要等收盘 是因为盘中信号会变 收盘以后才定下来",
+  "target_rule": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块 做空止损在两万零二百 目标是下面一万九千二的订单块 一天多以后就到了 盈亏比八倍多 那期还配了枢轴点",
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "看它们后来是涨是跌 投票决定这根标买还是标卖 以前那期的用法是 出了买入信号 这根又是阳线 那一期说英伟达胜率七成六 这次我们照同样的设置 用作者原版的指标重新测了一遍 英伟达上还不错",
+  "claimed_numbers": {
+    "win_rate_pct": 7.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "胜率七",
+      "百分之七十二"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2939,
+    4185
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "收在两百均线上面 就在收盘进场 止损放在前十根的最低点 要等收盘 是因为盘中信号会变 收盘以后才定下来"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "收在两百均线上面 就在收盘进场 止损放在前十根的最低点 要等收盘 是因为盘中信号会变 收盘以后才定下来"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止损放在它下沿 目标看上面一个订单块 我们那期举的是一笔空单 二零二二年九月 比特币十五分钟图上跌破两万零一百的订单块"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

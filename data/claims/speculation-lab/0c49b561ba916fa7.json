@@ -37,10 +37,30 @@
       "8倍"
     ]
   },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "没有超过开单时的杠杆 21号中午 大饼砸到5万6附近 我开始分批平仓 最后200个大饼平均平在55400多"
+    }
+  },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry_rule.",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
   "confidence": 0.5,
   "extractor": "rule_based",
-  "extractor_version": "rules-v1",
+  "extractor_version": "rules-v2",
   "review": "needs_human"
 }

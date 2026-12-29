@@ -1,0 +1,68 @@
+{
+  "claim_id": "a60ae0aeb91ee672",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "BD7kqmgdBU8",
+  "source_url": "https://www.youtube.com/watch?v=BD7kqmgdBU8",
+  "published_at": null,
+  "title": "Part 2 High Precision Secrets To Intraday Price Action",
+  "language": "en",
+  "quoted_text": "Okay? There's people out there that will say, \"This is the a fair value gap. Once it breaks out of here, if it comes back down into that fair value gap, that's where I'm really interested to go long.\" Now, that's not me. I'm interested that for another reason. It's become a bearish inversion fair value gap.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Once it breaks out of here, if it comes back down into that fair value gap, that's where I'm really interested to go long.\" Now, that's not me.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15972,
+    18280
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "value_area",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Once it breaks out of here, if it comes back down into that fair value gap, that's where I'm really interested to go long.\" Now, that's not me."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
