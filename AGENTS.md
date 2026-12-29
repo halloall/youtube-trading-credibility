@@ -9,7 +9,7 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 ## Data conventions
 
 - Files are Apache Parquet with zstd compression at level 17 (EXCEPTION: GitHub-stored small samples may use zstd level 3 to keep repo size small; full datasets use 17).
-- Files over 100 MB go to GitHub Releases, not plain git. Small datasets live in the repo; large public datasets are read from HuggingFace (public access, no key needed).
+- Files over 100 MB go to GitHub Releases, not plain git. Files up to 100 MB are committed as-is (currently the full data is in git: 141.2 MB total, largest file 21.3 MB). Large public datasets can also be read from HuggingFace (public access, no key needed).
 - Timestamps are UTC (timezone-aware). For daily equity bars, date is the trading date (YYYY-MM-DD, stored as date32).
 - OHLCV schema: `date` or `timestamp` (UTC), `open`, `high`, `low`, `close`, `volume`, plus `ticker` when not partitioned by ticker.
   - Daily columns: `date, open, high, low, close, adj_close, volume, ticker`.
@@ -20,7 +20,7 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 - Never mix intervals. Never guess or fill missing bars silently; record gaps in a manifest.
 - Daily rows where Yahoo reports open/close slightly outside high/low are repaired by widening high/low to contain open/close (open/close unchanged) and the count is recorded in the manifest notes.
 - Keep secrets out of the repo. API keys live in environment variables or private files outside git.
-- Full datasets live in `data/daily/` and `data/intraday/` and are gitignored. Only `data/sample/`, `data/manifest.json` and `data/universe.json` are tracked.
+- Full datasets live in `data/daily/` and `data/intraday/` and are tracked in git as Parquet with zstd level 17 (527 files, 141.2 MB). `data/sample/`, `data/manifest.json`, `data/universe.json` and `data/README.md` are tracked too. `data/_state/`, `data/_cache/` and `data/full/` are ignored scratch.
 
 ## Data sources
 
@@ -42,7 +42,7 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 ## Working rules
 
 - Keep MEMORY.md updated at the end of every task with what changed.
-- Small samples in git only; large files in GitHub Releases or HuggingFace, never plain git.
+- Data files up to 100 MB live in git; a single file over 100 MB goes to GitHub Releases, never plain git. Run `scripts/pull_data.sh` for a data-only sparse checkout.
 - Every data pull must be reproducible with a script and record row counts and date ranges in a manifest (`data/manifest.json`).
 - Network calls use `marketdb.retry.with_retries` and record partial failures in the manifest, never hide them.
 - Update the manifest (`scan_daily` / `scan_intraday`) after any data write, and run `scripts/validate.py --samples` and `make deep-validate`.
@@ -57,4 +57,5 @@ make refresh    # incremental refresh + samples + validate
 make validate   # validation only
 make deep-validate # deep quality checks per dataset/symbol (offline; report docs/data-quality.md)
 make test       # pytest, no network
+scripts/pull_data.sh ytc-data   # sparse clone with only data/
 ```

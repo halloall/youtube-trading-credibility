@@ -16,12 +16,13 @@ Full plan: [PLAN.md](PLAN.md). Current state: [MEMORY.md](MEMORY.md). Data schem
 ## Repo layout
 
 ```
-data/daily/        Full daily Parquet (gitignored, local only): data/daily/ticker=XXX/part.parquet
-data/intraday/     Full intraday Parquet (gitignored, local only): data/intraday/interval=XX/symbol=XXX/part.parquet
+data/daily/        Full daily Parquet (521 tickers, 106.6 MB, zstd 17): data/daily/ticker=XXX/part.parquet
+data/intraday/     Full intraday Parquet (34.6 MB, zstd 17): data/intraday/interval=XX/symbol=XXX/part.parquet
 data/sample/       Tiny tracked samples (zstd level 3): daily AAPL + MSFT for 1 year (2 parts each), 5m SPY for 2 days
 data/manifest.json Tracked manifest: source, pull time, rows, date range, symbols, gaps, compression
 data/universe.json Tracked constituents list (S&P 500 + Nasdaq 100 + SPY, QQQ, BTC-USD) with source and date
-scripts/           Build, refresh, sample, validation and universe scripts
+data/README.md     Data inventory: total size, file count, rows, date ranges, sparse-checkout recipe
+scripts/           Build, refresh, sample, validation, universe and pull_data scripts
 src/marketdb/      Library code (storage, sources, validation, manifest)
 tests/             Pytest tests for storage and validation (no network)
 docs/              Data schema and notes
@@ -33,18 +34,15 @@ Market database v1 is built. See [MEMORY.md](MEMORY.md) for row counts, date ran
 
 ## Full data download
 
-The full dataset is attached to GitHub Release [`data-v1`](https://github.com/halloall/youtube-trading-credibility/releases/tag/data-v1) ("Market data v1 (2026-12-28)"). Files stay out of git. Sizes, SHA-256 sums, row counts and date ranges are in [data/releases.json](data/releases.json).
+The full dataset lives in git under `data/daily/` and `data/intraday/`: 527 Parquet files, 141.2 MB, zstd level 17, unchanged files. Sizes, row counts and date ranges are in [data/README.md](data/README.md). A GitHub Release is used only for any single file that grows above 100 MB; today the largest file is 21.3 MB.
 
-| Asset | Contents |
-| --- | --- |
-| `daily-part-001.tar.zst` .. `daily-part-003.tar.zst` | Daily Parquet for 521 tickers (each part works alone, 21-31 MB) |
-| `intraday-5m.tar.zst` | 5m SPY, QQQ, BTC-USD |
-| `intraday-1m.tar.zst` | 1m SPY, QQQ, BTC-USD |
+Pull only the data with a sparse checkout:
 
 ```sh
-gh release download data-v1 --repo halloall/youtube-trading-credibility
-sha256sum daily-part-001.tar.zst     # compare with data/releases.json
-tar --zstd -xf daily-part-001.tar.zst   # run at the repo root; paths start with data/
+git clone --filter=blob:none --sparse https://github.com/halloall/youtube-trading-credibility.git ytc-data
+cd ytc-data
+git sparse-checkout set data
+# same thing: scripts/pull_data.sh ytc-data
 ```
 
 See [docs/data.md](docs/data.md#full-data-download) for details.
@@ -77,8 +75,8 @@ Scripts can also be run directly:
 .venv/bin/python scripts/crosscheck_yahoo.py       # online: compare daily sample + 5m SPY/QQQ against fresh Yahoo
 ```
 
-Data sizes (2026-12-28): daily 105 MB, intraday 31 MB, tracked sample 24 KB, manifest 17 KB.
+Data sizes (2026-12-28): daily 106.6 MB, intraday 34.6 MB, total 141.2 MB in git; tracked sample 24 KB, manifest 16 KB.
 
-Full data stays local and is not committed. A HuggingFace mirror can be added later.
+Full data is tracked in git under `data/daily/` and `data/intraday/`. Use the sparse checkout above to fetch only `data/`. A HuggingFace mirror can be added later.
 
 Not financial advice. All labels are based on public data and stay factual.

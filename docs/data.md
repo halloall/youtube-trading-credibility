@@ -2,7 +2,7 @@
 
 ## Datasets (2026-12-28)
 
-All timestamps are UTC and timezone-aware. Full data is local only (gitignored). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 527 files, 141.2 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
@@ -63,21 +63,16 @@ All timestamps are UTC and timezone-aware. Full data is local only (gitignored).
 
 ## Full data download
 
-The full datasets are attached to GitHub Release tag `data-v1` ("Market data v1 (2026-12-28)"):
-https://github.com/halloall/youtube-trading-credibility/releases/tag/data-v1
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 527 files, 141.2 MB, largest file 21.3 MB (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
-Files stay out of git. `data/releases.json` holds asset names, sizes, SHA-256 sums, row counts and date ranges per dataset, and the download commands.
+A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 
-| Asset | Contents |
-| --- | --- |
-| `daily-part-001.tar.zst`, `daily-part-002.tar.zst`, `daily-part-003.tar.zst` | Daily Parquet for 521 tickers, split into 3 parts of about 21-31 MB; each part extracts on its own. |
-| `intraday-5m.tar.zst` | 5m SPY, QQQ, BTC-USD (`data/intraday/interval=5m/...`). |
-| `intraday-1m.tar.zst` | 1m SPY, QQQ, BTC-USD (`data/intraday/interval=1m/...`). |
+Pull only `data/` with a sparse, blob-filtered clone:
 
 ```sh
-gh release download data-v1 --repo halloall/youtube-trading-credibility
-# or one asset:
-curl -L -O https://github.com/halloall/youtube-trading-credibility/releases/download/data-v1/daily-part-001.tar.zst
-sha256sum daily-part-001.tar.zst   # compare with data/releases.json
-tar --zstd -xf daily-part-001.tar.zst   # run at the repo root; paths start with data/
+git clone --filter=blob:none --sparse https://github.com/halloall/youtube-trading-credibility.git ytc-data
+cd ytc-data
+git sparse-checkout set data
 ```
+
+`scripts/pull_data.sh ytc-data` runs the same commands. The sparse clone downloads only the `data/` blobs (plus small root files); source and the other folders stay out of the working tree. Run `git pull` inside the clone to update.
