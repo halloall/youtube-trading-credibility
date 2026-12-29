@@ -17,6 +17,7 @@ jobs:
           git apply --whitespace=nowarn --exclude=MEMORY.md /tmp/fb.patch
           git rm -q -r .freebuff
           git rm -q .github/workflows/freebuff-apply.yml
+          git add -A
           git config user.name Buffy
           git config user.email cloud@freebuff.local
           git commit -q -m "Add savenow audio download fallback and free proxy pool for whisper"
