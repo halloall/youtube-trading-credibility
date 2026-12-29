@@ -1,0 +1,66 @@
+{
+  "claim_id": "b64937736b307153",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "d97f19d6f191ef74",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/generate-income-with-covered-calls-puts",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Generate Income with Covered Calls & Puts",
+  "language": "en",
+  "quoted_text": "To secure the put, you need $4,500 in cash (100 shares x $45). Stock price stays above $45: The put expires worthless, and you keep the premium. You can write another put next month. Stock price falls below $45: The put is likely exercised, and you buy the shares at $45. Your effective purchase price is $43 per share (strike price minus the premium). Benefits of Cash-Secured Puts",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Stock price falls below $45: The put is likely exercised, and you buy the shares at $45.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1611,
+    3996
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Stock price falls below $45: The put is likely exercised, and you buy the shares at $45."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

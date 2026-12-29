@@ -1,0 +1,64 @@
+{
+  "claim_id": "df0283e3b5f94ae0",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "db3e8aad15b43fc0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-research-papers",
+  "published_at": "2026-05-18T07:00:00Z",
+  "title": "8 Trading Strategies Research Papers Worth Reading",
+  "language": "en",
+  "quoted_text": "A useful next step is to write down precisely what you would hold under each rule, how you would earn a return on cash, and when a close-based signal would become an order. Compare the strategy with buy and hold and show how much time each spends exposed to the market. That helps explain whether a drawdown difference comes from the timing rule or simply from trading less.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Compare the strategy with buy and hold and show how much time each spends exposed to the market.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2829,
+    5203
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "A useful next step is to write down precisely what you would hold under each rule, how you would earn a return on cash, and when a close-based signal would become an order."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

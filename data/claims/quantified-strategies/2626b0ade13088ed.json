@@ -1,0 +1,52 @@
+{
+  "claim_id": "2626b0ade13088ed",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "763c028db88ce30a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies",
+  "published_at": "2026-11-21T10:27:56Z",
+  "title": "Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?",
+  "language": "en",
+  "quoted_text": "It gives us a benchmark for the revisit rate, rather than a portfolio of independent trades. Trading rules for the first midpoint retest We chose a next-open entry so the test never needs to guess whether a limit order filled the instant SPY touched the midpoint. The test answers what happened to a trader who observed the retest and then acted.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We chose a next-open entry so the test never needs to guess whether a limit order filled the instant SPY touched the midpoint.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

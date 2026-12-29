@@ -1,0 +1,16 @@
+{
+  "item_id": "d911d2fe16a72ed9",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Addition of the Oanda OHLCV and market data streaming to quantpylib",
+  "published_at": "2024-03-25T15:28:11Z",
+  "url": "https://www.research.hangukquant.com/p/addition-of-the-oanda-ohlcv-and-market",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1596,
+  "text": "In the last post, we added the notes on line profiling to the market notes.\n\nLine Profiling and Bytecode Inspection for Python Applications\n\nSince then, there are a few updates. First, I would like to add that I created a YouTube account:\n\nThe QT101 lectures are now uploaded there. I am not sure how active of a public profile I intend to keep on there, but I might add a few video recordings and short quant notes/give previews to other quant lectures, so do subscribe. I would be very happy if you were to share the channel or just like the videos.\n\nAdditionally, I have implemented the Oanda REST API wrapper into the datapoller for the quantpylib Github repo. The details to join the repo is here, and is meant for annual/lifetime subscriptions:\n\nHangukQuant Community Github Repo\n\nThe pull request is here:\n\nYou can see that the development is rather quick…just 10 days ago, the datapoller did not exist, and now…we are looking at a fair amount of functionalities with Oanda, yfinance, eodhd, binance and phemex. We will continue to add more. Over the next few days, we are going to clean up the logic, and add a semaphore for throughput maximization on requests, so that the datapoller works at maximum throughput. We will also try to add documentation so that you can start to use the features.\n\nYou can already see the huge improvement from the previous data master logic by how easy it is to interact with the poller APIs. Here is a cute example:\n\nWe will of course add documentation and sample scripts to demonstrate the full power of the data poller as we roll out the code and tests."
+}

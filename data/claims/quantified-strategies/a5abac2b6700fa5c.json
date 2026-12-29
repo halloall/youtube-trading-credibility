@@ -1,0 +1,86 @@
+{
+  "claim_id": "a5abac2b6700fa5c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "Read down each column. For a trade you can follow on a daily chart, start with the rolling low in number 2. For a portfolio you review monthly, turn to number 10. Buying short-term weakness 1. Five-day RSI pullback RSI, the Relative Strength Index, measures recent gains and losses on a scale from zero to 100.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Buying short-term weakness",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1796
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Five-day RSI pullback"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Five-day RSI pullback"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI, the Relative Strength Index, measures recent gains and losses on a scale from zero to 100."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

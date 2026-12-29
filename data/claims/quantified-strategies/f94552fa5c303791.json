@@ -1,0 +1,56 @@
+{
+  "claim_id": "f94552fa5c303791",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "Deep pullback above the 200-day average When SPY is above its 200-day average, a sharp selloff can create a pullback within a longer uptrend. That’s the situation this setup looks for. The historical test held a position only about 5% of the time. That makes it worth comparing the average trade with the rate at which the strategy actually finds opportunities. Swing strategy 1 and equity curve 4.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The historical test held a position only about 5% of the time. That makes it worth comparing the average trade with the rate at which the strategy actually finds opportunities.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

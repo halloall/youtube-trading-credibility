@@ -1,0 +1,55 @@
+{
+  "claim_id": "ecc7ea5e5ad1c773",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "Five-position Nasdaq RSI portfolio. 6. Weekly S&P 500 reversal A share can sell off through Wednesday and recover by Friday’s close. On a daily chart that looks like a dip and a rebound. On a weekly chart the dip might barely register. This study uses weekly prices to look for reversals in individual S&P 500 stocks.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A share can sell off through Wednesday and recover by Friday’s close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

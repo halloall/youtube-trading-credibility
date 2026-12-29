@@ -1,0 +1,54 @@
+{
+  "claim_id": "04e629a1ee22af75",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "85ea46d3ce995c87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/mean-reversion-trading-strategies",
+  "published_at": "2026-02-10T14:01:00Z",
+  "title": "80 Mean Reversion Trading Strategies",
+  "language": "en",
+  "quoted_text": "This currency study uses SPY and the VIX for context. Align their timestamps with the GBP/USD entry so the test only uses equity information available at the trading decision. 73. XLP range divergence. Study consumer staples relative to their recent extremes. The consumer staples ETF gives the study a narrower universe than SPY.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Align their timestamps with the GBP/USD entry so the test only uses equity information available at the trading decision.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "58ab545adf0dfe81",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7da8de6cec6ff3ab",
+  "source_url": "https://quantifiedstrategies.substack.com/p/how-to-trade-stocks-in-play",
+  "published_at": "2026-02-03T13:04:40Z",
+  "title": "How To Trade Stocks In Play (Strategy And Rules)",
+  "language": "en",
+  "quoted_text": "The 5-minute ORB captures the strongest intraday trends and delivers superior returns versus 15, 30, or 60-minute ranges. Here five minutes defines the opening range. In the scalping studies we reviewed, the holding period itself can be as short as one minute. That said, you need to backtest yourself.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "1m",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "In the scalping studies we reviewed, the holding period itself can be as short as one minute.",
+  "exit_rule": "• Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "stop_rule": "• Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1285,
+    2814
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Here five minutes defines the opening range."
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "• Use an ATR-based stop loss and exit all positions by the end of the day."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "• Use an ATR-based stop loss and exit all positions by the end of the day."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

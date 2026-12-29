@@ -1,0 +1,58 @@
+{
+  "claim_id": "6b00951ba4a84817",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "77d563d684b51394",
+  "source_url": "https://quantifiedstrategies.substack.com/p/intermarket-trading-strategies",
+  "published_at": "2026-06-10T13:36:00Z",
+  "title": "20 Intermarket Trading Strategies",
+  "language": "en",
+  "quoted_text": "A positive gold return and a negative Treasury return leave the dual-confirmation model in cash. A short-horizon S&P 500 trade asks a different question from a long-term bond regime. A yield change observed today defines an entry opportunity, then the stock position has its own exit. Express a yield move in percentage points or basis points. A move from 4.00% to 4.10% is ten basis points.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "TLT",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A yield change observed today defines an entry opportunity, then the stock position has its own exit.",
+  "exit_rule": "A yield change observed today defines an entry opportunity, then the stock position has its own exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "A positive gold return and a negative Treasury return leave the dual-confirmation model in cash. A short-horizon S&P 500 trade asks a different question from a long-term bond regime.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 500,
+    "period": null,
+    "raw": [
+      "4.00%",
+      "4.10%",
+      "500 trade"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

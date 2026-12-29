@@ -1,0 +1,68 @@
+{
+  "claim_id": "bb71ec214db8ae95",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "53. TRIN breadth signal TRIN links advancing and declining shares with their trading volume. That gives you a way to measure selling or buying pressure across the market before taking a position in SPY. Confirm how the data vendor scales TRIN before comparing thresholds with the original study. TRIN breadth signal study 54.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "That gives you a way to measure selling or buying pressure across the market before taking a position in SPY.",
+  "exit_rule": "That gives you a way to measure selling or buying pressure across the market before taking a position in SPY.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20850,
+    23176
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "TRIN links advancing and declining shares with their trading volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "f6bfdbe3102792cd",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7fcb97ce43872666",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trend-following-trading-strategies",
+  "published_at": "2026-01-15T11:20:00Z",
+  "title": "39 Trend Following Trading Strategies and the Signals Behind Them",
+  "language": "en",
+  "quoted_text": "GLD intraday long breakout study. 33. QQQ morning momentum This QQQ setup looks for buying pressure after the open to carry into the rest of the session. It uses only price information available that morning. QQQ morning momentum study. 34.",
+  "asset_class": "etf",
+  "assets": [
+    "GLD",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This QQQ setup looks for buying pressure after the open to carry into the rest of the session.",
+  "exit_rule": "Our backtest covers 28 years. The paper covered in this study restricts trading decisions to the hour or half-hour.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9560,
+    11802
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "GLD intraday long breakout study."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Our backtest covers 28 years."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

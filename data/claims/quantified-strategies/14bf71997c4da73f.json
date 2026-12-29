@@ -1,0 +1,68 @@
+{
+  "claim_id": "14bf71997c4da73f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c9a3257f5f35e817",
+  "source_url": "https://quantifiedstrategies.substack.com/p/price-action-trading-strategies",
+  "published_at": "2026-01-01T09:40:00Z",
+  "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
+  "language": "en",
+  "quoted_text": "59. Unfilled opening gap A gap remains open if the market fails to return to its reference level. Whether it stayed unfilled all day is known only at the close, even if the opening gap was visible immediately. Unfilled opening gap study. 60. QQQ morning gap failure short",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "QQQ morning gap failure short",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14670,
+    16943
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A gap remains open if the market fails to return to its reference level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

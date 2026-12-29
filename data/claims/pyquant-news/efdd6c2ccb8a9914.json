@@ -1,0 +1,70 @@
+{
+  "claim_id": "efdd6c2ccb8a9914",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ea8eca2e706eb98e",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/pairs-trading-guide-s-p-500-stocks",
+  "published_at": "2026-03-30T03:49:10Z",
+  "title": "PyQuant News: Pairs Trading Guide for S&P 500 Stocks",
+  "language": "en",
+  "quoted_text": "Analyze Divergence: Monitor the price spread between the two stocks. Significant deviations from the historical mean spread signal potential trading opportunities. Initiate the Trade: When a divergence is identified, go long on the undervalued stock and short on the overvalued stock. Monitor and Exit: Watch the trade closely and adjust positions if needed.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "AAPL",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Initiate the Trade: When a divergence is identified, go long on the undervalued stock and short on the overvalued stock.",
+  "exit_rule": "Monitor and Exit: Watch the trade closely and adjust positions if needed.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    261,
+    2620
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Initiate the Trade: When a divergence is identified, go long on the undervalued stock and short on the overvalued stock."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

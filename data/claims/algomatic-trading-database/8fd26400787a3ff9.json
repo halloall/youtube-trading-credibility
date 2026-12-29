@@ -1,0 +1,53 @@
+{
+  "claim_id": "8fd26400787a3ff9",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f0436c0503620721",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-6-multi-commodity-trend",
+  "published_at": "2026-03-01T08:01:28Z",
+  "title": "Portfolio #6: Multi-Commodity Trend Portfolio",
+  "language": "en",
+  "quoted_text": "A Diversified Approach to Commodity Trading Most traders diversify by buying more stocks. But diversification inside the same asset class doesn’t reduce risk, it multiplies it. Real diversification happens across markets that don’t care about each other. This portfolio brings together five commodity markets: Silver, Gold, Cocoa, Orange Juice, and Crude Oil.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Most traders diversify by buying more stocks.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "But diversification inside the same asset class doesn’t reduce risk, it multiplies it.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

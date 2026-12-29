@@ -1,0 +1,53 @@
+{
+  "claim_id": "3ca17870f58d8d4b",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "fc22a5763e15d846",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/portfolio-visualizer-python-correlation-analysis-paper-trading",
+  "published_at": "2026-04-08T18:12:21Z",
+  "title": "PyQuant News: Portfolio visualizer in Python with correlation analysis and paper trading",
+  "language": "en",
+  "quoted_text": "Build Your Own Portfolio Visualizer in Python Web-based tools like portfoliovisualizer.com are useful for a quick look. You can enter a few ticker symbols (short codes like SPY or AAPL) and see historical returns without writing any code. You have less control over the calculations, though, and it's harder to use your own data or connect the results to the rest of your trading code.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "You can enter a few ticker symbols (short codes like SPY or AAPL) and see historical returns without writing any code.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

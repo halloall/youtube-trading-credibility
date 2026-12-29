@@ -1,0 +1,57 @@
+{
+  "claim_id": "921bc87e19d6de29",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d9fefab6145557b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+  "published_at": "2026-09-30T07:18:18Z",
+  "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+  "language": "en",
+  "quoted_text": "CAGR 3.57% Max drawdown 19.1% It also handled trading costs much better than the shorter intraday timeframes. And when we increased the RSI lookback, its profit factor improved considerably. There is one technical issue with 240-minute SPY bars. A normal US stock-market session contains 390 minutes. That does not divide evenly into 240-minute periods.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Max drawdown 19.1%",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "CAGR 3.57% Max drawdown 19.1%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 19.1,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.57%",
+      "19.1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

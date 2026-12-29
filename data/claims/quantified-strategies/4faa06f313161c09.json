@@ -1,0 +1,57 @@
+{
+  "claim_id": "4faa06f313161c09",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5f15070649eb2904",
+  "source_url": "https://quantifiedstrategies.substack.com/p/crypto-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "12 Crypto Trading Strategies for Bitcoin and Beyond",
+  "language": "en",
+  "quoted_text": "Bitcoin turn-of-month backtest. 9. Month-end with a trend filter We reran the calendar test and only accepted a month-end entry if Bitcoin had already gained over the prior lookback. That cut the sample from 109 trades to 58 and raised the average trade to 5.1%. There were fewer opportunities for capital to compound.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We reran the calendar test and only accepted a month-end entry if Bitcoin had already gained over the prior lookback.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "That cut the sample from 109 trades to 58 and raised the average trade to 5.1%.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Bitcoin turn-of-month backtest. That cut the sample from 109 trades to 58 and raised the average trade to 5.1%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 109,
+    "period": null,
+    "raw": [
+      "5.1%",
+      "109 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

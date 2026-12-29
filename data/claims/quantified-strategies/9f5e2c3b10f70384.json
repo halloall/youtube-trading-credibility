@@ -1,0 +1,64 @@
+{
+  "claim_id": "9f5e2c3b10f70384",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a677c460141b34e5",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-instagram",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Trading Strategies on Instagram: How to Read Charts and Carousels",
+  "language": "en",
+  "quoted_text": "Finally, find a sentence that describes the rule. A line or shaded zone identifies part of a chart, but the trade may depend on waiting for a close, trading at the next open, or skipping certain days. If those conditions are missing, enter them as assumptions in your research notes. Keep them separate from what the post actually said. Want the trading rules and backtests behind more of our charts?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If those conditions are missing, enter them as assumptions in your research notes.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1153,
+    3553
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A line or shaded zone identifies part of a chart, but the trade may depend on waiting for a close, trading at the next open, or skipping certain days."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

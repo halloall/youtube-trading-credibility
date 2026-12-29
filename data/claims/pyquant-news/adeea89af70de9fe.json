@@ -1,0 +1,67 @@
+{
+  "claim_id": "adeea89af70de9fe",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "e0454ebf20931fba",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/building-and-backtesting-trading-strategies-with-python",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Building and Backtesting Trading Strategies with Python",
+  "language": "en",
+  "quoted_text": "import numpy as np # Initialize the 'Signal' column with zeros data['Signal'] = 0 # Generate signals: 1 for buy, 0 for sell data['Signal'][50:] = np.where(data['SMA_50'][50:] > data['SMA_200'][50:], 1, 0) # Calculate the positions: difference in signals data['Position'] = data['Signal'].diff()",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "# Generate signals: 1 for buy, 0 for sell",
+  "exit_rule": "# Generate signals: 1 for buy, 0 for sell",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2546,
+    4841
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "data['Signal'][50:] = np.where(data['SMA_50'][50:] > data['SMA_200'][50:], 1, 0)"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

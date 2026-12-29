@@ -1,0 +1,59 @@
+{
+  "claim_id": "e0313784d164301f",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "b2b9ad56c2879d5e",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/pros-and-cons-of-trading-weekly-options",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Pros and Cons of Trading Weekly Options",
+  "language": "en",
+  "quoted_text": "Traders must act quickly to avoid losses due to time decay, making timely decision-making essential. Limited Time for Recovery The short expiration period of weekly options means there is limited time for a trade to recover if it initially moves against the trader. This can result in the entire premium being lost if the market doesn't move in the anticipated direction within the week. Complexity",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The short expiration period of weekly options means there is limited time for a trade to recover if it initially moves against the trader.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The short expiration period of weekly options means there is limited time for a trade to recover if it initially moves against the trader."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

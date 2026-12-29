@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from scripts.forward.fetch_video_dates import parse_publish_date
 from scripts.forward.score_calls import main as forward_main
 from scripts.site.build_site import render_forward_section
 from forward.aliases import load_asset_aliases
@@ -530,3 +531,70 @@ def test_scoring_edge_cases_missing_price_unknown_ticker_date_before_first_bar(
     assert outcomes["out_by_reason"]["no_price_on_date"] == 1
     assert outcomes["out_by_reason"]["no_asset"] == 0
     assert outcomes["out_by_reason"]["no_date"] == 0
+
+
+def test_video_dates_file_supplies_missing_catalog_upload_date(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("watchdate", "Watch Date Channel", "long", ["AAA"], None, source_id="vid-watch"),
+    ]
+    catalog = [{"video_id": "vid-watch", "published_at": None, "title": "no catalog date"}]
+    _write_inputs(root, claims, catalog)
+    forward_dir = root / "data" / "forward"
+    forward_dir.mkdir(parents=True, exist_ok=True)
+    (forward_dir / "video_dates.json").write_text(
+        json.dumps(
+            {
+                "vid-watch": {
+                    "date": "2026-01-02",
+                    "published_at": "2026-01-02T00:00:00Z",
+                    "source": "YouTube watch page publishDate",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    calls, summary = score_from_root(root)
+    assert len(calls) == 1
+    call = calls[0]
+    assert call["date_source"] == "video"
+    assert call["call_date"] == "2026-01-02"
+    assert call["horizons"]["1w"]["status"] == "scored"
+    assert call["horizons"]["1w"]["raw_return"] == pytest.approx(0.10)
+    assert summary["date_source_split"]["video"] == 1
+    assert summary["date_source_split"]["none"] == 0
+
+
+def test_parse_watch_page_publish_date():
+    html = (
+        '<script>var x={"publishDate":{"simpleText":"Jul 17, 2026"}};</script>'
+    )
+    assert parse_publish_date(html) == "2026-07-17"
+    assert parse_publish_date('{"publishDate":"2025-03-07T12:00:00Z"}') == "2025-03-07"
+    assert parse_publish_date("<html><body>no date here</body></html>") is None
+
+
+def test_claim_ticker_gains_a_price_when_daily_series_is_added(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("doge1", "Crypto Caller", "long", ["DOGE"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+
+    calls, summary = score_from_root(root)
+    assert calls == []
+    assert summary["excluded"]["by_reason"]["unknown_ticker"] == 1
+    assert any(row["claim_id"] == "doge1" for row in summary["excluded"]["claims"])
+
+    # Add the daily series the alias now points to (DOGE -> DOGE-USD).
+    _write_daily(root, "DOGE-USD", [90, 100, 101, 102, 103, 104], [91, 102, 104, 106, 108, 110])
+    calls, summary = score_from_root(root)
+    assert len(calls) == 1
+    call = calls[0]
+    assert call["call_id"] == "doge1:DOGE-USD"
+    assert call["asset"] == "DOGE-USD"
+    assert call["benchmark"] == "BTC-USD"
+    assert call["horizons"]["1w"]["status"] == "scored"
+    assert call["horizons"]["1w"]["raw_return"] == pytest.approx(0.10)
+    assert summary["excluded"]["by_reason"]["unknown_ticker"] == 0

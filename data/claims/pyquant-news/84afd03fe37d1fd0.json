@@ -1,0 +1,62 @@
+{
+  "claim_id": "84afd03fe37d1fd0",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "db9829c69071c883",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/guide-to-quantitative-trading-strategies-and-backtesting",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Guide to Quantitative Trading Strategies and Backtesting",
+  "language": "en",
+  "quoted_text": "Momentum Trading: Momentum traders capitalize on the continuation of existing trends. For instance, if a stock has been rising steadily on high volume, a momentum trader might buy the stock in anticipation that the trend will continue. Statistical Arbitrage: This involves exploiting price differentials between related securities.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For instance, if a stock has been rising steadily on high volume, a momentum trader might buy the stock in anticipation that the trend will continue.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For instance, if a stock has been rising steadily on high volume, a momentum trader might buy the stock in anticipation that the trend will continue."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

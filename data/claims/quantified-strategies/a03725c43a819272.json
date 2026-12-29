@@ -1,0 +1,56 @@
+{
+  "claim_id": "a03725c43a819272",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "77d563d684b51394",
+  "source_url": "https://quantifiedstrategies.substack.com/p/intermarket-trading-strategies",
+  "published_at": "2026-06-10T13:36:00Z",
+  "title": "20 Intermarket Trading Strategies",
+  "language": "en",
+  "quoted_text": "Spot VIX is a calculated index. Buying a futures contract or a volatility fund introduces pricing and holding costs that the spot chart cannot show. The S&P 500 position is the trade here. The VIX supplies evidence about the price of expected volatility in index options. Our linked test reported 328 trades, a 75% win rate and a 0.5% average gain per trade.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying a futures contract or a volatility fund introduces pricing and holding costs that the spot chart cannot show.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The S&P 500 position is the trade here. Our linked test reported 328 trades, a 75% win rate and a 0.5% average gain per trade.",
+  "claimed_numbers": {
+    "win_rate_pct": 75.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 328,
+    "period": null,
+    "raw": [
+      "75%",
+      "0.5%",
+      "328 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

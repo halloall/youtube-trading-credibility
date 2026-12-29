@@ -1,0 +1,101 @@
+{
+  "claim_id": "992699b95352972a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a952af9f48533d09",
+  "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+  "published_at": "2026-03-05T14:06:00Z",
+  "title": "146 ETF Trading Strategies (Settings And Rules)",
+  "language": "en",
+  "quoted_text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified.",
+  "exit_rule": "A higher close can trigger an exit even if the position is still losing money.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 215,
+    "period": null,
+    "raw": [
+      "0.06%",
+      "215 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1353,
+    3693
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A higher close can trigger an exit even if the position is still losing money."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,59 @@
+{
+  "claim_id": "b9973fbf96e70ee8",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "07200cb14d76e85b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/trading-options-around-earnings-announcements",
+  "published_at": "2026-04-01T02:15:52Z",
+  "title": "PyQuant News: Trading Options Around Earnings Announcements",
+  "language": "en",
+  "quoted_text": "For example, if a stock is at $100, a trader might sell a $105 call and a $95 put while buying a $110 call and a $90 put. Profit Potential: This strategy profits from minimal price movement, with the maximum gain occurring if the stock price remains between the two short strikes at expiration.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "For example, if a stock is at $100, a trader might sell a $105 call and a $95 put while buying a $110 call and a $90 put.",
+  "exit_rule": "For example, if a stock is at $100, a trader might sell a $105 call and a $95 put while buying a $110 call and a $90 put.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Profit Potential: This strategy profits from minimal price movement, with the maximum gain occurring if the stock price remains between the two short strikes at expiration."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

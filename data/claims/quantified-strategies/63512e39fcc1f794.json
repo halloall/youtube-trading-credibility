@@ -1,0 +1,80 @@
+{
+  "claim_id": "63512e39fcc1f794",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "38. Coca-Cola/Pepsi ratio RSI reversal A low relative reading in Coca-Cola versus Pepsi supplies a pairs setup. With equal dollar positions, Coca-Cola can fall and the trade can still gain if the short Pepsi position falls further. Coca-Cola/Pepsi ratio RSI reversal study. 39. Gold/silver ratio RSI applied to GLD",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "GLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "With equal dollar positions, Coca-Cola can fall and the trade can still gain if the short Pepsi position falls further.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Coca-Cola/Pepsi ratio RSI reversal"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Coca-Cola/Pepsi ratio RSI reversal study."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Gold/silver ratio RSI applied to GLD"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

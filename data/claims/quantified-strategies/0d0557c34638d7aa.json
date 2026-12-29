@@ -1,0 +1,75 @@
+{
+  "claim_id": "0d0557c34638d7aa",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "b1e34fdfc519166b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/option-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "6 Option Trading Strategies",
+  "language": "en",
+  "quoted_text": "If your objective is protection, try the rolling put against a smaller equity allocation. A stock-and-cash comparison costs little to construct and sets a meaningful hurdle for buying insurance every month. For a shorter-term signal, the earnings straddle has a clear entry window and an obvious test of whether it survives costs.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A stock-and-cash comparison costs little to construct and sets a meaningful hurdle for buying insurance every month. For a shorter-term signal, the earnings straddle has a clear entry window and an obvious test of whether it survives costs.",
+  "exit_rule": "ng three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8249,
+    9991
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For a shorter-term signal, the earnings straddle has a clear entry window and an obvious test of whether it survives costs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.34,
+      "unit": "percent",
+      "fraction": null,
+      "text": "ng three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

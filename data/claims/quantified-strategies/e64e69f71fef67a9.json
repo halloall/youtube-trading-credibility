@@ -1,0 +1,78 @@
+{
+  "claim_id": "e64e69f71fef67a9",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9850c2a32cf60885",
+  "source_url": "https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies",
+  "published_at": "2026-02-19T12:54:27Z",
+  "title": "Five Algorithmic Trading Strategies for the Stock Market",
+  "language": "en",
+  "quoted_text": "Combining All Five Strategies Finally, we tested all five algorithmic trading strategies for the stock market together as a portfolio. We trade all strategies simultaneously, allocating 100% of equity to a single position and ignoring new buy signals if a trade is already open. Since all strategies share the same sell signal, there are no conflicts when exiting.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We trade all strategies simultaneously, allocating 100% of equity to a single position and ignoring new buy signals if a trade is already open. Since all strategies share the same sell signal, there are no conflicts when exiting.",
+  "exit_rule": "Since all strategies share the same sell signal, there are no conflicts when exiting.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "We trade all strategies simultaneously, allocating 100% of equity to a single position and ignoring new buy signals if a trade is already open.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2575,
+    4939
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We trade all strategies simultaneously, allocating 100% of equity to a single position and ignoring new buy signals if a trade is already open."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "Since all strategies share the same sell signal, there are no conflicts when exiting."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "12670ee89573832a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a952af9f48533d09",
+  "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+  "published_at": "2026-03-05T14:06:00Z",
+  "title": "146 ETF Trading Strategies (Settings And Rules)",
+  "language": "en",
+  "quoted_text": "A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money. ETF rotation and multi-asset allocation Rotation asks which fund to hold at a scheduled review.",
+  "asset_class": "etf",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "After entry, wait for a daily close above the preceding close and sell at the next open.",
+  "exit_rule": "After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "A reading below 10 signals a purchase at the following open. A higher close can trigger an exit even if the position is still losing money.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 10,
+    "period": null,
+    "raw": [
+      "10 signals"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A higher close can trigger an exit even if the position is still losing money."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,57 @@
+{
+  "claim_id": "355e8be889c1de14",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "48d48fb56d827794",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-market-seasonality-strategies",
+  "published_at": "2026-06-11T15:20:00Z",
+  "title": "36 Stock Market Seasonality Strategies for Holidays and Beyond",
+  "language": "en",
+  "quoted_text": "36. Seasonally filtered SPY rebound A calendar window determines when a dip in the S&P 500 ETF is eligible. Price weakness supplies the actual entry. The combined strategy recorded 288 trades averaging 0.9%, with a 16% maximum drawdown and 11% time in the market. Seasonally filtered SPY rebound study. Historical results, not a forecast.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Price weakness supplies the actual entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The combined strategy recorded 288 trades averaging 0.9%, with a 16% maximum drawdown and 11% time in the market.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The combined strategy recorded 288 trades averaging 0.9%, with a 16% maximum drawdown and 11% time in the market.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": null,
+    "trade_count": 288,
+    "period": null,
+    "raw": [
+      "0.9%",
+      "16%",
+      "11%",
+      "288 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

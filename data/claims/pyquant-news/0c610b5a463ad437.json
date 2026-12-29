@@ -1,0 +1,53 @@
+{
+  "claim_id": "0c610b5a463ad437",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a3ac14011d5841ea",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/understanding-market-impact-in-active-trading-a-comprehensive-guide",
+  "published_at": "2026-04-01T02:15:52Z",
+  "title": "PyQuant News: Understanding Market Impact in Active Trading: A Comprehensive Guide",
+  "language": "en",
+  "quoted_text": "Real-World Examples Consider the Flash Crash of 2010, where a mutual fund’s algorithmic trading strategy executed a large sell order, contributing to a severe market drop. Similarly, Tesla’s inclusion in the S&P 500 in December 2020 led to significant price increases due to anticipated large buy orders from index funds.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Similarly, Tesla’s inclusion in the S&P 500 in December 2020 led to significant price increases due to anticipated large buy orders from index funds.",
+  "exit_rule": "Consider the Flash Crash of 2010, where a mutual fund’s algorithmic trading strategy executed a large sell order, contributing to a severe market drop.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

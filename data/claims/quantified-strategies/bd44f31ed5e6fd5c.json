@@ -1,0 +1,63 @@
+{
+  "claim_id": "bd44f31ed5e6fd5c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "today’s eventual daily close is not. GLD intraday short with daily moving-average filters study. 33. Weekly stock breakouts with market-average entry and trailing-stop filters Weekly stock breakouts are conditioned on a broad-market average and use trailing risk controls. A weekly signal can skip an entire midweek excursion above a breakout level.",
+  "asset_class": "etf",
+  "assets": [
+    "GLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Weekly stock breakouts with market-average entry and trailing-stop filters",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Weekly stock breakouts are conditioned on a broad-market average and use trailing risk controls.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A weekly signal can skip an entire midweek excursion above a breakout level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

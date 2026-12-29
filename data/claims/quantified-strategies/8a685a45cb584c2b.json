@@ -1,0 +1,54 @@
+{
+  "claim_id": "8a685a45cb584c2b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "Bitcoin upper-band breakout with middle-average exit study. 30. Bitcoin lower-band short with middle-average exit The downside version shorts a lower-band break and covers on a recovery toward the middle line. Its historical equity curve was poor. Turning the long trade upside down did not reproduce its gains. Bitcoin lower-band short with middle-average exit study.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Bitcoin upper-band breakout with middle-average exit study. Bitcoin lower-band short with middle-average exit",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

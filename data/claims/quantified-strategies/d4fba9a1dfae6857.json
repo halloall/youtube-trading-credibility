@@ -1,0 +1,69 @@
+{
+  "claim_id": "d4fba9a1dfae6857",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6638bddf6852aca2",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+  "language": "en",
+  "quoted_text": "Compare the result with buy and hold over the same period. Can the same strategy work for day trading and swing trading? You can test the same idea on different timeframes. A breakout of the first hour and a breakout of a multiweek high are different tests. Each needs its own execution assumptions, costs, and evaluation period. What makes a trading strategy worth further testing?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Compare the result with buy and hold over the same period.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A breakout of the first hour and a breakout of a multiweek high are different tests."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A breakout of the first hour and a breakout of a multiweek high are different tests."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

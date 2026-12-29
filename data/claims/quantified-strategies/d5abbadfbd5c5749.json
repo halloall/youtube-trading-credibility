@@ -1,0 +1,57 @@
+{
+  "claim_id": "d5abbadfbd5c5749",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "763c028db88ce30a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies",
+  "published_at": "2026-11-21T10:27:56Z",
+  "title": "Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?",
+  "language": "en",
+  "quoted_text": "Across 19,653 trades, the average gross return was essentially flat. After our assumed costs, the strategy lost 0.0684% per trade. The most interesting result came from a second test: SPY revisited comparable levels almost as often when there was no fair value gap at all. Quantified Strategies research using five-minute SPY prices. What is a fair value gap?",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Across 19,653 trades, the average gross return was essentially flat. After our assumed costs, the strategy lost 0.0684% per trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 653,
+    "period": null,
+    "raw": [
+      "0.0684%",
+      "653 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

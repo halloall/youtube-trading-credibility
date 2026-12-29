@@ -1,0 +1,70 @@
+{
+  "claim_id": "0ce7e66e1a4ed33b",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "118030c247ac2a88",
+  "source_url": "https://algoadvantage.substack.com/p/episode-045-cesar-alvarez-a-novel",
+  "published_at": "2025-06-13T04:20:45Z",
+  "title": "Episode 041 - Cesar Alvarez - A Novel Way to Combine Trend, Reversion, ETFs, Volatility & More!",
+  "language": "en",
+  "quoted_text": "Set Return and Drawdown Expectations: Cesar sets realistic goals—for example, aiming for high-teens returns with manageable drawdowns in short strategies. Define the Trading Style: Short-term holds, momentum, or breakout—each style dictates its own rules and parameters. This targeted approach prevents the trap of endless parameter tweaking and over-fitting.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "TLT",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Set Return and Drawdown Expectations: Cesar sets realistic goals—for example, aiming for high-teens returns with manageable drawdowns in short strategies.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1801,
+    4161
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Define the Trading Style: Short-term holds, momentum, or breakout—each style dictates its own rules and parameters."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

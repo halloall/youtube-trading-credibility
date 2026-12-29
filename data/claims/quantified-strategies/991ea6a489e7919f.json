@@ -1,0 +1,64 @@
+{
+  "claim_id": "991ea6a489e7919f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "479b05a4e719d1b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level",
+  "published_at": "2026-10-19T08:18:41Z",
+  "title": "What Is the Best RSI Oversold Level? We Tested 1 Through 50",
+  "language": "en",
+  "quoted_text": "SPY daily data RSI with a 2-day lookback RSI thresholds from 1 through 50 SPY above its 200-day moving average Entry at the next session’s open Exit after a short-term rebound No overlapping positions",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Entry at the next session’s open",
+  "exit_rule": "Exit after a short-term rebound",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Exit after a short-term rebound"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

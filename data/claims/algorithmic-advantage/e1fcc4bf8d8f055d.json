@@ -1,0 +1,62 @@
+{
+  "claim_id": "e1fcc4bf8d8f055d",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "2d80569f5f7c47d3",
+  "source_url": "https://algoadvantage.substack.com/p/introduction-to-position-sizing-for",
+  "published_at": "2026-03-08T08:13:28Z",
+  "title": "Introduction to Position Sizing for Quantitative Traders",
+  "language": "en",
+  "quoted_text": "With a 2.5 % risk per trade, 20 losses reduce the account by about 40%. If you can handle that psychologically and financially, that risk level is acceptable if not, size down. Enter Real Life – Markets are Full of Noise Secondary risks (the stuff that kills real traders, not textbook traders) Martingale math assumes a toy world. Trading is not a toy world.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter Real Life – Markets are Full of Noise",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "With a 2.5 % risk per trade, 20 losses reduce the account by about 40%. If you can handle that psychologically and financially, that risk level is acceptable",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "With a 2.5 % risk per trade, 20 losses reduce the account by about 40%. Secondary risks (the stuff that kills real traders, not textbook traders)",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2.5 %",
+      "40%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you can handle that psychologically and financially, that risk level is acceptable"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

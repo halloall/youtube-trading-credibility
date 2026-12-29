@@ -1,0 +1,70 @@
+{
+  "claim_id": "a0a8563af7febf4e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "Compare how often it triggers in each environment. Keltner Channel pullback study 21. Williams %R pullback Williams %R compares the close with the high-to-low range over a recent lookback. The published study highlights a N-day version, making it sensitive to very recent weakness. If you already use short RSI, compare the signals on the same dates to understand what Williams %R adds.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "If you already use short RSI, compare the signals on the same dates to understand what Williams %R adds.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8944,
+    11331
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you already use short RSI, compare the signals on the same dates to understand what Williams %R adds."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

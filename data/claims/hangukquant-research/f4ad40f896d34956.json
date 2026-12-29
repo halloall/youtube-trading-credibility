@@ -1,0 +1,52 @@
+{
+  "claim_id": "f4ad40f896d34956",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "c3c14a7c551add05",
+  "source_url": "https://www.research.hangukquant.com/p/formulaic-alpha-trade-demo",
+  "published_at": "2024-05-28T13:36:08Z",
+  "title": "Formulaic Alpha Trade Demo",
+  "language": "en",
+  "quoted_text": "then we run the backtest on say, the bollinger score momentum: Last but not least we obtain held positions from the gateway, and compute the contracts difference between target and held - then we use the gateway to submit orders: And just by changing the formulaic string - you can just about run about any trading strategy encoded formulaically",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Last but not least we obtain held positions from the gateway, and compute the contracts difference between target and held - then we use the gateway to submit orders:",
+  "stop_rule": null,
+  "target_rule": "Last but not least we obtain held positions from the gateway, and compute the contracts difference between target and held - then we use the gateway to submit orders:",
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

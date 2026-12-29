@@ -1,0 +1,66 @@
+{
+  "claim_id": "aa90baf25414d433",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a42eee7c569ac061",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/3-ways-quants-detect-market-regimes-for-an-edge",
+  "published_at": "2024-05-11T00:00:00Z",
+  "title": "PyQuant News: 3 ways quants detect market regimes for an edge",
+  "language": "en",
+  "quoted_text": "In this section, the article shows a simple investment strategy based on predicted hidden states. It generates a long signal when the market is expected to remain in a normal state and a short signal during crash or high volatility states.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It generates a long signal when the market is expected to remain in a normal state and a short signal during crash or high volatility states.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2784,
+    4191
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It generates a long signal when the market is expected to remain in a normal state and a short signal during crash or high volatility states."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

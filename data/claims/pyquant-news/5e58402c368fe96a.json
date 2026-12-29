@@ -1,0 +1,53 @@
+{
+  "claim_id": "5e58402c368fe96a",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "c627917e5da7eacb",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/alpaca-pricing-plans-compared-python-data-examples-limits",
+  "published_at": "2026-09-09T08:02:57Z",
+  "title": "PyQuant News: Alpaca pricing plans compared with Python data examples and limits",
+  "language": "en",
+  "quoted_text": "Next, pull daily price bars for Apple over the last 30 days. This returns a pandas DataFrame with columns for open, high, low, close, volume, trade count, and VWAP (volume-weighted average price, which is the average price weighted by how many shares traded at each price level throughout the day). Each row is one trading day.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,58 @@
+{
+  "claim_id": "52c614a8c6a1e776",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "SPX seasonal RSI/ROC study. 35. NZD/CAD price and RSI The NZD/CAD study takes a long position in the New Zealand dollar when price and RSI conditions coincide. Its 45 trades won 51% of the time and the maximum drawdown was 11%. NZD/CAD price and RSI study. 36.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Its 45 trades won 51% of the time and the maximum drawdown was 11%.",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Its 45 trades won 51% of the time and the maximum drawdown was 11%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": null,
+    "trade_count": 45,
+    "period": null,
+    "raw": [
+      "51%",
+      "11%",
+      "45 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "b6ac41d2d1ef2599",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: Use OpenAI prompts for stock news sentiment",
+  "published_at": "2023-10-14T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/use-openai-prompts-for-stock-news-sentiment",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2495,
+  "text": "Use OpenAI prompts for stock news sentiment\n\nIn today's newsletter, you'll use the OpenBB SDK to download news for a topic. Then, you'll use OpenAI and build a prompt to predict the sentiment of a news headline. You'll bring it all together with LangChain.\n\nThe result is a pandas DataFrame with a column of news headlines and a column with the predicted sentiment.\n\nLet's go!\n\nGenerative Pre-trained Transformers (GPT) have significantly advanced the field of sentiment analysis by providing more nuanced and context-aware interpretations of text.\n\nTheir ability to capture long-range dependencies and understand context allows for a more accurate assessment of sentiment, reducing the likelihood of misclassification that is often seen in simpler models like Naive Bayes or Support Vector Machines.\n\nThe fine-tuning capabilities of these models enable domain-specific adaptations (like BloombergGPT or TimeGPT) which makes them useful for various applications in sentiment analysis.\n\nIn just a few lines of code, we can use the OpenAI GPT-4 model to predict the sentiment of a news headline.\n\nLet's get started!\n\nImports and set up\n\nYou'll need an OpenAI API key to run this code. Once you have it, create a .env file in your working directly. Add the following line:\n\nLet's import the OpenBB SDK for news and LangChain for building the app. Afterward, we instantiate an OpenAI GPT-4 LLM.\n\nPredict the sentiment\n\nWe use a straightforward prompt which outputs positive, negative, or neutral depending on the LLM's interpretation of the sentiment.\n\nAfter creating the prompt, we create a LangChain chain using the OpenAI LLM and the prompt.\n\nThe LLMChain integrates a PromptTemplate, a Model, and Guardrails. It processes user input through formatting, submits it to the model for a response, and subsequently validates and corrects the model's output as needed.\n\nNext, we'll download news headlines using the OpenBB SDK and apply the chain's run method to each one.\n\nThis code creates a pandas DataFrame. We apply the chain.run method to the Description column and set the predicted sentiment in the Sentiment column.\n\nPrinting the output gives us a DataFrame with the predicted sentiment.\n\nnextSteps\n\nIf you're unfamiliar with prompt engineering, it's the art of getting LLMs to return predictive, accurate results. As a next step, spend some time tweaking the prompt to improve it's performance and predictability. For example, do you agree that MSFT's $69B purchase of Activision is neutral?"
+}

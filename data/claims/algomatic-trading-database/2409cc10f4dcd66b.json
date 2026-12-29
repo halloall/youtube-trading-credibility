@@ -1,0 +1,55 @@
+{
+  "claim_id": "2409cc10f4dcd66b",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "64390861d10c3887",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-7-the-ultimate-gold-portfolio",
+  "published_at": "2026-04-19T07:02:52Z",
+  "title": "Portfolio #7: The Ultimate Gold Portfolio + Anniversary Sale",
+  "language": "en",
+  "quoted_text": "That’s why I personally believe that trading gold with structured, mostly long-biased systems is one of the most robust ways to gain exposure. You capture the upside without being forced to sit through every drawdown. In this article, we will be building a Gold-focused multi-strategy portfolio combining trend-following, breakout logic and mean-reversion across timeframes. Included Strategies",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

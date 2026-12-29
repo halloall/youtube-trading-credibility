@@ -1,0 +1,16 @@
+{
+  "item_id": "087a6ec2cb09ebf6",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "QT203 official release + important notes/announcements for Hangukquant.",
+  "published_at": "2024-07-02T16:16:03Z",
+  "url": "https://www.research.hangukquant.com/p/qt203-official-release-important",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:39:40Z",
+  "char_count": 2206,
+  "text": "Development of Robust Python Packages for Quantitative Trading (official release) https://hangukquant.thinkific.com/courses/qt203\n\nhere are the lecture outlines:\n\nin terms of the code - it is a reduced, but in-depth tour and explanation of the design choices in quantpylib.datapoller.\n\nOver the last three months - we have addressed many different areas of quant dev - I just wanted to use this post to sum up and give a recap - often, giving too much information is same as none at all - you get overwhelmed and ignore the whole thing.\n\nHere are the critical things you need to know\n\nwe have a logging stack in quantpylib, and you should be able to create dashboards to track system logs - it is a whole series\n\nSetting up Telegram Alerts from the Grafana Dashboard (last article of the logger series)\n\nwe have a post on how to trade your strategy live - using quantpylib - a very simple template to encode tons of strategies and trade it on your timeframes\n\nFormulaic Alpha Trade Demo\n\nthis of course was facilitated by the exchange gateway\n\nQuantpylib's Exchange Gateway\n\nIf you want some ideas on trading - the classic one that most go to is momentum. Here is the case study, again, using quantpylib:\n\nDual Momentum in Cryptocurrencies?\n\nThis - we studied using our new module for regression - which also uses the same interface in your formulaic parser:\n\nQuantpylib GeneticRegression for Quant Trading Analysis\n\nWhich was made possible by our crypto extensions to the original alpha class:\n\nAnnouncing Crypto and Other Backtesting Logic ; Quantpylib\n\nAlot, and I mean alot of things have been added over the last few months - and I hope that a great handful of you find these useful! Very thankful all of you who have also helped in making those features come to live.\n\nMy sense is that some of the information is quite scattered, so I will consider consolidating them in the market notes, which we have not touched in awhile:\n\nNotes on Computer Organization and Python Programming\n\nor…we could just keep programming and add on new libraries…decisions decisions.\n\nMore lecture series are coming too. Let me know if you have any feedback for the substack/thinkific through discord/twitter dms.\n\n~cheers"
+}

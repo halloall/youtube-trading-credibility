@@ -1,0 +1,54 @@
+{
+  "claim_id": "6a3c6584d6030d8a",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "c995cfd603e16e16",
+  "source_url": "https://algomatictrading.substack.com/p/why-volatility-adjusted-sizing-matters",
+  "published_at": "2026-02-08T08:30:52Z",
+  "title": "Why Volatility Adjusted Sizing Matters More Than You Think",
+  "language": "en",
+  "quoted_text": "Let’s break down what’s happening: The Core Formula What this does: Takes your desired risk per trade (0.5% in my case) Multiplies it by your account size ($2000) Divides by the current 5-day Average True Range Why ATR?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Takes your desired risk per trade (0.5% in my case)",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Takes your desired risk per trade (0.5% in my case)",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

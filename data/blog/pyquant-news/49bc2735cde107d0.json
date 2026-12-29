@@ -1,0 +1,16 @@
+{
+  "item_id": "49bc2735cde107d0",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How To 45x Python Performance With C",
+  "published_at": "2022-07-19T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/how-to-45x-python-performance-with-c",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2311,
+  "text": "How To 45x Python Performance With C\n\nIn today’s newsletter, I’m going to show you how to pick the right strategy for the right market regime with the Hurst Exponent.\n\nIf you apply a trend-following strategy to a mean-reverting market, you’ll get chopped up with false signals. If you apply a mean-reversion strategy to a trending market, you’ll keep fighting the trend and losing.\n\nThis simple mismatch has destroyed more trading accounts than bad risk management.\n\nMost people try to fix this with more indicators. That’s wrong. Before you decide how to trade, you need to know what kind of market you’re in.\n\nThat’s exactly what the Hurst Exponent measures.\n\nHow to pick the right strategy with the Hurst Exponent\n\nThe Hurst Exponent (H) tells you whether a time series is:\n\nTrending (H > 0.5) – strong moves that tend to continue.\n\nMean-reverting (H < 0.5) – prices that snap back toward an average.\n\nRandom walk (H = 0.5) – no exploitable pattern.\n\nDeveloped by hydrologist Harold Hurst to model Nile River flooding, it’s now a core tool for quantitative finance. It works well because it doesn’t assume a normal distribution - it’s suited for fat-tailed financial returns.\n\nHere’s how to use it step by step.\n\nStep 1: Get Data\n\nWe’ll start with AAPL daily returns using yfinance.\n\nStep 2: Compute the Hurst Exponent\n\nWe use the rescaled range (R/S) method — the same approach Hurst originally developed. This method splits the time series into chunks of increasing size, calculates the range of cumulative deviations scaled by the standard deviation, and fits a power law. The exponent is H.\n\nStep 3: Interpret Results\n\nThe output for AAPL is around H = 0.42, suggesting slight mean-reversion:\n\nStep 4: Choose Your Strategy\n\nBased on the Hurst Exponent:\n\nH > 0.5 → Use trend-following strategies (momentum, breakouts)\n\nH < 0.5 → Use mean-reversion strategies (Bollinger Bands, RSI reversals)\n\nH ≈ 0.5 → Don’t trade. It’s a coin flip.\n\nFor AAPL with H = 0.42, a mean-reversion approach makes more sense than trying to ride trends.\n\nNext Steps\n\nAs a next step, you can compute the rolling Hurst Exponent using a 252-day window. This reveals how the market regime shifts over time and can signal when to switch strategies. Try running it on your favorite ETF or index to see which regime dominates right now."
+}

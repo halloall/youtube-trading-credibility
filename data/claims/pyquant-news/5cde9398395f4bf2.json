@@ -1,0 +1,66 @@
+{
+  "claim_id": "5cde9398395f4bf2",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "6c6c85bd5c405ee2",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/automate-alpaca-trading-python-api",
+  "published_at": "2026-08-31T08:05:01Z",
+  "title": "PyQuant News: How to automate Alpaca trading with Python and the API",
+  "language": "en",
+  "quoted_text": "You can fetch data, place orders, and check your positions. Next, write trading rules around these pieces. For example, your script might buy when a stock's recent average price rises above a chosen level, or it might adjust your holdings on a set schedule. Before you use real money, test your rules on historical data and run them in paper trading for a while.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For example, your script might buy when a stock's recent average price rises above a chosen level, or it might adjust your holdings on a set schedule.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7241,
+    8859
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "For example, your script might buy when a stock's recent average price rises above a chosen level, or it might adjust your holdings on a set schedule."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

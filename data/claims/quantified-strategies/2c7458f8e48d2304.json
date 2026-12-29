@@ -1,0 +1,77 @@
+{
+  "claim_id": "2c7458f8e48d2304",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "e914e13cb2034a5f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners",
+  "published_at": "2026-03-19T10:04:17Z",
+  "title": "5 Swing Trading Strategies for Beginners",
+  "language": "en",
+  "quoted_text": "It’s a “failed” breakout. The market tried to go higher and got rejected. Why buy that? Because in a long-term bull market, these intraday rejections are often just temporary noise. From 1993 to today, a $100,000 investment in this would have grown to about $300,000.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "bull market",
+  "entry_rule": "Why buy that?",
+  "exit_rule": "Since all five strategies use the same exit rule, there are no conflicts when it comes to selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5735,
+    8003
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "It’s a “failed” breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "Since all five strategies use the same exit rule, there are no conflicts when it comes to selling."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

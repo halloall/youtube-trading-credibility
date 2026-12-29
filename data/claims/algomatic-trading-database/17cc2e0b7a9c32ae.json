@@ -1,0 +1,59 @@
+{
+  "claim_id": "17cc2e0b7a9c32ae",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f0436c0503620721",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-6-multi-commodity-trend",
+  "published_at": "2026-03-01T08:01:28Z",
+  "title": "Portfolio #6: Multi-Commodity Trend Portfolio",
+  "language": "en",
+  "quoted_text": "CAGR: 3.0% Most traders hold Gold as a safe haven, not as a trend vehicle. That's a missed opportunity. Gold produces extended directional moves that a systematic breakout strategy is well positioned to capture. Profit: €16,214 Trades: 65 Win Rate: 40%",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "CAGR: 3.0% Most traders hold Gold as a safe haven, not as a trend vehicle.",
+  "claimed_numbers": {
+    "win_rate_pct": 40.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "Win Rate: 40%",
+      "3.0%",
+      "40%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,55 @@
+{
+  "claim_id": "986d226be88af904",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8c1aadc187478a77",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pullback-trading-strategies",
+  "published_at": "2025-11-04T10:03:00Z",
+  "title": "57 Pullback Trading Strategies for Buying Weakness",
+  "language": "en",
+  "quoted_text": "A reading that looks ordinary on a fixed scale can be unusually weak for a market that has spent weeks trending higher. SPY normalized RSI study. 28. SPY RSI and a price-based exit RSI identifies weakness at entry. A subsequent move relative to an earlier high supplies the exit. Using price for the exit avoids assuming that RSI must retrace to a particular reading.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "RSI identifies weakness at entry.",
+  "exit_rule": "SPY RSI and a price-based exit A subsequent move relative to an earlier high supplies the exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,67 @@
+{
+  "claim_id": "315c9eb485b221e1",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7f9fbdbcb6ca450f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pairs-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "10 Pairs Trading Strategies for Stocks, ETFs and Futures",
+  "language": "en",
+  "quoted_text": "Divide Coca-Cola’s share price by Pepsi’s. When that ratio falls, Coca-Cola has underperformed Pepsi over the interval, even if both stocks rose. Our KO/PEP study uses relative weakness to look for a rebound, buying Coca-Cola and shorting Pepsi when the setup qualifies. The two beverage businesses offer an economic reason to investigate a relationship.",
+  "asset_class": "equity",
+  "assets": [
+    "KO",
+    "PEP"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Our KO/PEP study uses relative weakness to look for a rebound, buying Coca-Cola and shorting Pepsi when the setup qualifies.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    667,
+    3021
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "KO",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Our KO/PEP study uses relative weakness to look for a rebound, buying Coca-Cola and shorting Pepsi when the setup qualifies."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

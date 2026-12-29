@@ -1,0 +1,61 @@
+{
+  "claim_id": "d19903021e93e9a7",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "13. Oversold three-day RSI with a timed exit The three-day RSI trade holds for a fixed period after an oversold signal. A strong rebound can end before the scheduled exit, while a slow one can arrive after it. Oversold three-day RSI with a timed exit study. 14. RSI-based averaging-down setup with a prior-high exit",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Oversold three-day RSI with a timed exit A strong rebound can end before the scheduled exit, while a slow one can arrive after it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "A strong rebound can end before the scheduled exit, while a slow one can arrive after it."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

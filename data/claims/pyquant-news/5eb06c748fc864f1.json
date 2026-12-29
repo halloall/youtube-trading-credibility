@@ -1,0 +1,68 @@
+{
+  "claim_id": "5eb06c748fc864f1",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "e872c99862ca4f8b",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/10-profitable-trading-ideas-for-an-advantage",
+  "published_at": "2024-04-27T00:00:00Z",
+  "title": "PyQuant News: 10 profitable trading ideas for an advantage",
+  "language": "en",
+  "quoted_text": "Inefficiency #4: Cyclical strategies Non-seasonal cycles are caused by an internal feedback loop from historic prices. When traders target a price they often buy or sell the asset when the price gets “too far” from that target price hoping it will revert back. Or they close winning or losing positions when a trend begins to fade. These effects cause a large number of traders to do the same thing.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When traders target a price they often buy or sell the asset when the price gets “too far” from that target price hoping it will revert back.",
+  "exit_rule": "When traders target a price they often buy or sell the asset when the price gets “too far” from that target price hoping it will revert back.",
+  "stop_rule": null,
+  "target_rule": "When traders target a price they often buy or sell the asset when the price gets “too far” from that target price hoping it will revert back.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3074,
+    5473
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When traders target a price they often buy or sell the asset when the price gets “too far” from that target price hoping it will revert back."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

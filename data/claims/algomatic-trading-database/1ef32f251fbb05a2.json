@@ -1,0 +1,62 @@
+{
+  "claim_id": "1ef32f251fbb05a2",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "d6fcfb8ae31ea659",
+  "source_url": "https://algomatictrading.substack.com/p/10-volatility-filters-every-serious",
+  "published_at": "2025-07-29T13:02:23Z",
+  "title": "10 Volatility Filters Every Serious Trader Needs",
+  "language": "en",
+  "quoted_text": "Volatility Indicator: The width of the channel directly reflects the level of volatility wider channels indicate higher volatility. Breakout Identification: Primarily used for breakout strategies, where exiting the channel suggests a new trend. Application: Particularly useful for identifying volatility trends within trending markets, signaling when a market is expanding its range. 5 .",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "trending",
+  "entry_rule": null,
+  "exit_rule": "Breakout Identification: Primarily used for breakout strategies, where exiting the channel suggests a new trend.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Breakout Identification: Primarily used for breakout strategies, where exiting the channel suggests a new trend."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

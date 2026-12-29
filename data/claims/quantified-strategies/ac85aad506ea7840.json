@@ -1,0 +1,71 @@
+{
+  "claim_id": "ac85aad506ea7840",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "Imagine an ETF closes weakly on Friday and qualifies for a long trade. On Monday it opens 1% higher. A backtest buying at Friday’s close has already earned the weekend move. A trader buying at Monday’s open pays the higher price. If your typical gain is measured in tenths of a percent, that distinction is worth checking before you change the RSI threshold.",
+  "asset_class": "etf",
+  "assets": [
+    "GOLD",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A backtest buying at Friday’s close has already earned the weekend move. A trader buying at Monday’s open pays the higher price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "On Monday it opens 1% higher.",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Imagine an ETF closes weakly on Friday and qualifies for a long trade. On Monday it opens 1% higher.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1967
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If your typical gain is measured in tenths of a percent, that distinction is worth checking before you change the RSI threshold."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

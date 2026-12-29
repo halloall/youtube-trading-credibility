@@ -1,0 +1,62 @@
+{
+  "claim_id": "e336ec133d44f427",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6b92aa3b0c0bbded",
+  "source_url": "https://quantifiedstrategies.substack.com/p/100-free-trading-strategies",
+  "published_at": "2026-11-10T18:06:00Z",
+  "title": "100 Free Trading Strategies (Backtested)",
+  "language": "en",
+  "quoted_text": "He has written several books and produced many trading systems. Below, we have backtested a few of his systems: Pullback Trading Strategies A pullback strategy is a trading approach where you wait for a temporary decline in price before entering a trade in the direction of the larger trend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A pullback strategy is a trading approach where you wait for a temporary decline in price before entering a trade in the direction of the larger trend.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A pullback strategy is a trading approach where you wait for a temporary decline in price before entering a trade in the direction of the larger trend."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

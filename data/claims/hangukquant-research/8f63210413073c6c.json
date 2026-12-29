@@ -1,0 +1,61 @@
+{
+  "claim_id": "8f63210413073c6c",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "ae6bcf62fbfd1b51",
+  "source_url": "https://www.research.hangukquant.com/p/hft-benchmarking-done-wrong-part",
+  "published_at": "2026-01-26T13:26:32Z",
+  "title": "hft benchmarking; done wrong. part I",
+  "language": "en",
+  "quoted_text": "WaitStrategy: controls how consumers wait. EventProcessor / EventHandler: consumer loop + callback. This diagram and a short code snippet below should be enough to explain its usage in low latency inter-thread synchronization patterns. Code snippet for a simple Google Benchmark: Spin up a consumer thread to read events published to the ringbuffer.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This diagram and a short code snippet below should be enough to explain its usage in low latency inter-thread synchronization patterns.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "This diagram and a short code snippet below should be enough to explain its usage in low latency inter-thread synchronization patterns."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

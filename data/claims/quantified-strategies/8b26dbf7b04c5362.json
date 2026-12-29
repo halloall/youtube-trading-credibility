@@ -1,0 +1,62 @@
+{
+  "claim_id": "8b26dbf7b04c5362",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "937b50357786a51b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/can-simple-changes-improve-the-turtle",
+  "published_at": "2026-11-10T08:38:50Z",
+  "title": "Can Simple Changes Improve the Turtle Trading Strategy? (21% Annual Returns)",
+  "language": "en",
+  "quoted_text": "Can simple changes improve the Turtle trading strategy? A new paper modified the original Turtle breakout strategy and produced better historical results than the original rules. Buying strength above the 200-day moving average and controlling position size did most of the work. Want more strategies?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying strength above the 200-day moving average and controlling position size did most of the work.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Buying strength above the 200-day moving average and controlling position size did most of the work.",
+  "filters": [
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "Buying strength above the 200-day moving average and controlling position size did most of the work."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

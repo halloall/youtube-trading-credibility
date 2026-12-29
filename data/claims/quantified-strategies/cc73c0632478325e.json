@@ -1,0 +1,85 @@
+{
+  "claim_id": "cc73c0632478325e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "Its 45 trades won 51% of the time and the maximum drawdown was 11%. NZD/CAD price and RSI study. 36. AUD/NZD short with RSI and price context AUD/NZD uses recent RSI weakness within a longer price context to sell Australian dollars against New Zealand dollars. From 2004, the test recorded 63 trades averaging 0.45%. AUD/NZD short with RSI and price context study.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "GOLD",
+    "GLD",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "AUD/NZD short with RSI and price context AUD/NZD short with RSI and price context study.",
+  "exit_rule": "AUD/NZD uses recent RSI weakness within a longer price context to sell Australian dollars against New Zealand dollars.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Its 45 trades won 51% of the time and the maximum drawdown was 11%.",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Its 45 trades won 51% of the time and the maximum drawdown was 11%. From 2004, the test recorded 63 trades averaging 0.45%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": null,
+    "trade_count": 45,
+    "period": null,
+    "raw": [
+      "51%",
+      "11%",
+      "0.45%",
+      "45 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9757,
+    12122
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "AUD/NZD short with RSI and price context"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "AUD/NZD short with RSI and price context study."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

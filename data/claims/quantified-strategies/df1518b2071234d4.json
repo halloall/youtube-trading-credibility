@@ -1,0 +1,76 @@
+{
+  "claim_id": "df1518b2071234d4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "e914e13cb2034a5f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners",
+  "published_at": "2026-03-19T10:04:17Z",
+  "title": "5 Swing Trading Strategies for Beginners",
+  "language": "en",
+  "quoted_text": "Basically, the market has to be down two days in a row ending on a Monday. If that happens, you go long at the Monday close. You exit when the close is higher than yesterday’s high. It’s a pure play on short-term panic. People get scared over the weekend, they sell on Monday, and then the professional buyers step back in on Tuesday.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If that happens, you go long at the Monday close.",
+  "exit_rule": "You exit when the close is higher than yesterday’s high. People get scared over the weekend, they sell on Monday, and then the professional buyers step back in on Tuesday.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2037,
+    4372
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If that happens, you go long at the Monday close."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You exit when the close is higher than yesterday’s high."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

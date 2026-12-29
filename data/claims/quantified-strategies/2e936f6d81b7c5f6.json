@@ -1,0 +1,69 @@
+{
+  "claim_id": "2e936f6d81b7c5f6",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a952af9f48533d09",
+  "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+  "published_at": "2026-03-05T14:06:00Z",
+  "title": "146 ETF Trading Strategies (Settings And Rules)",
+  "language": "en",
+  "quoted_text": "Check whether the average result is dominated by a few unusually strong trending markets. ETF day trading, opening gaps and overnight returns Define the clock before comparing these entries. Buying at yesterday’s close, buying at today’s open and buying after the first hour give exposure to three different price moves. 89. SPY unfilled gap. An opening gap is visible at the bell.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "Buying at yesterday’s close, buying at today’s open and buying after the first hour give exposure to three different price moves.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20506,
+    22889
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buying at yesterday’s close, buying at today’s open and buying after the first hour give exposure to three different price moves."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

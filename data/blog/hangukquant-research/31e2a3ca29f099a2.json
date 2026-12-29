@@ -1,0 +1,16 @@
+{
+  "item_id": "31e2a3ca29f099a2",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Quantpylib Logging Stack",
+  "published_at": "2024-06-07T18:00:55Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylib-logging-stack",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1199,
+  "text": "Based on the latest commit:\n\nhttps://github.com/hangukquant/quantpylib/commit/9c939c0dbaefc1e15b4087684b54ae6525d42462\n\nand more, quantpylib now features the module quantpylib.logger - package featuring custom formatters and handlers - right now, it contains a custom json formatter and a buffered file handler for logging.\n\nI also added docker config files so that any module using quantpylib can do log ingestion and do log analysis on the grafana stack, using grafana,loki and promtail services. The logger itself is separate from the grafana-stack, and is an isolated service.\n\nOf course, this might sound abstract - first - we will round up the functionalities, documentations will follow, and so will examples - and maybe even tutorials/lectures.\n\nWith this logging library, one should be able to run trading apps and systems of high complexity with real-time monitoring, one of the key components in deploying trading systems.\n\nThis has tremendous implications for the utility of quantpylib, and continues to shape it into a powerful resource for Python quants.\n\nCheers~\n\nThe quantpylib repo is meant for annual subscribers of HangukQuant - get access here:\n\nHangukQuant Community Github Repo"
+}

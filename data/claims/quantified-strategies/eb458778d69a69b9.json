@@ -1,0 +1,63 @@
+{
+  "claim_id": "eb458778d69a69b9",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "48d48fb56d827794",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-market-seasonality-strategies",
+  "published_at": "2026-06-11T15:20:00Z",
+  "title": "36 Stock Market Seasonality Strategies for Holidays and Beyond",
+  "language": "en",
+  "quoted_text": "Suppose a rule buys SPY at the last close of the month and sells at the first close of the next month. January 31, 2026 was a Saturday. The entry would have been Friday, January 30, at the close, and the exit Monday, February 2, at the close. That is one close-to-close return, including the weekend gap. Buying on Monday morning would measure a different trade.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The entry would have been Friday, January 30, at the close, and the exit Monday, February 2, at the close. Buying on Monday morning would measure a different trade.",
+  "exit_rule": "The entry would have been Friday, January 30, at the close, and the exit Monday, February 2, at the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The entry would have been Friday, January 30, at the close, and the exit Monday, February 2, at the close."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

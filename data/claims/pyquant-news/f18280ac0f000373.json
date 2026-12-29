@@ -1,0 +1,67 @@
+{
+  "claim_id": "f18280ac0f000373",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "3cee9465137e4bb0",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/backtest-a-custom-momentum-strategy-with-zipline",
+  "published_at": "2023-05-13T00:00:00Z",
+  "title": "PyQuant News: Backtest a custom momentum strategy with Zipline",
+  "language": "en",
+  "quoted_text": "The initialize function attaches the pipeline and schedules a rebalancing function to run at the start of each week, right when the market opens. The rebalance function gets the pipeline output, filters the assets we want to go long, and calculates the assets we need to divest. Then execute the trades for both long and divest positions using the exec_trades function.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The rebalance function gets the pipeline output, filters the assets we want to go long, and calculates the assets we need to divest.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1956,
+    3877
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The initialize function attaches the pipeline and schedules a rebalancing function to run at the start of each week, right when the market opens."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "e0c6438a2d34767d",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "b1e34fdfc519166b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/option-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "6 Option Trading Strategies",
+  "language": "en",
+  "quoted_text": "Gao, Xing and Zhang examined short-term, at-the-money stock straddles from 1996 through 2013. Buying three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample. The researchers weighted the legs to reduce initial sensitivity to a small move in the stock.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Buying three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample.",
+  "exit_rule": "Buying three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Buying three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.34%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.34,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Buying three trading days before the announcement and holding through the announcement date produced a 3.34% average return on the straddle in their sample."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

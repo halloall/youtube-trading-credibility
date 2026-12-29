@@ -1,0 +1,77 @@
+{
+  "claim_id": "69995e3a5f9e4241",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "4eff64a6bd8eb2be",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels",
+  "published_at": "2025-03-15T00:00:00Z",
+  "title": "PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels",
+  "language": "en",
+  "quoted_text": "Next, we define our trading strategy based on support and resistance levels. We create a copy of our data and add a 'position' column. We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support. We then forward-fill our positions to maintain them until the next signal.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.",
+  "exit_rule": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    952,
+    3266
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": 1.0,
+        "value": null,
+        "text": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "15bd8e1514196cba",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "1757b5ebae59324d",
+  "source_url": "https://quantifiedstrategies.substack.com/p/gap-trading-strategies",
+  "published_at": "2026-11-22T10:31:31Z",
+  "title": "7 Gap Trading Strategies: When Should You Fade or Follow the Gap?",
+  "language": "en",
+  "quoted_text": "You need intraday data to establish which one came first. For a fade, ask how often the target was reached before the stop and before the planned exit time. For a continuation trade, ask how much further price moved after entry. A gap that stays open all day can still leave a breakout buyer with a loss if the strongest move happened before the buy signal. 1.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY",
+    "NQ",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For a continuation trade, ask how much further price moved after entry. A gap that stays open all day can still leave a breakout buyer with a loss if the strongest move happened before the buy signal.",
+  "exit_rule": "A hypothetical trader who shorted at $502 and covered at a $504 stop has already lost $2 per share before costs.",
+  "stop_rule": null,
+  "target_rule": "For a fade, ask how often the target was reached before the stop and before the planned exit time.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1119,
+    3480
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A gap that stays open all day can still leave a breakout buyer with a loss if the strongest move happened before the buy signal."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "A hypothetical trader who shorted at $502 and covered at a $504 stop has already lost $2 per share before costs."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

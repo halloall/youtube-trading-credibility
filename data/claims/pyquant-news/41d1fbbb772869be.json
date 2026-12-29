@@ -1,0 +1,59 @@
+{
+  "claim_id": "41d1fbbb772869be",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "af68b873b1f4ab61",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/what-quantitative-developer-actually-builds-python-every-week",
+  "published_at": "2026-08-29T08:04:20Z",
+  "title": "PyQuant News: What a quantitative developer actually builds with Python every week",
+  "language": "en",
+  "quoted_text": "If a data feed sends a negative stock price (it happens), your code needs to catch that before it reaches a trading model. Research tools. Researchers test trading ideas by checking how a buy or sell rule would have behaved on past price data. The quantitative developer builds the tools that make those experiments possible.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Researchers test trading ideas by checking how a buy or sell rule would have behaved on past price data.",
+  "exit_rule": "Researchers test trading ideas by checking how a buy or sell rule would have behaved on past price data.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Researchers test trading ideas by checking how a buy or sell rule would have behaved on past price data."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,63 @@
+{
+  "claim_id": "50556403ae3943b1",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7fcb97ce43872666",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trend-following-trading-strategies",
+  "published_at": "2026-01-15T11:20:00Z",
+  "title": "39 Trend Following Trading Strategies and the Signals Behind Them",
+  "language": "en",
+  "quoted_text": "SPY afternoon continuation study. 31. Half-hour SPY trend signals The paper covered in this study restricts trading decisions to the hour or half-hour. That schedule keeps a brief price spike between observations from automatically triggering a trade. Half-hour SPY trend signals study. 32.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The paper covered in this study restricts trading decisions to the hour or half-hour.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 0.5,
+      "text": "The paper covered in this study restricts trading decisions to the hour or half-hour."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

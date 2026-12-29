@@ -1,0 +1,61 @@
+{
+  "claim_id": "8dac45947bb71192",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "54906bf20717604f",
+  "source_url": "https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in",
+  "published_at": "2025-12-03T02:50:14Z",
+  "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
+  "language": "en",
+  "quoted_text": "Build models that exploit simple, robust conditional tendencies avoid heavy parameter optimization and “curve-fit rescue missions”. He explicitly criticizes the “classic rookie” approach: decide to build an RSI-2 system, optimize entry/exit thresholds, then bolt on filters to remove historical losers. Instead he prefers: “Learn how the market has performed under situations that are repeatable",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He explicitly criticizes the “classic rookie” approach: decide to build an RSI-2 system, optimize entry/exit thresholds, then bolt on filters to remove historical losers.",
+  "exit_rule": "He explicitly criticizes the “classic rookie” approach: decide to build an RSI-2 system, optimize entry/exit thresholds, then bolt on filters to remove historical losers.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "He explicitly criticizes the “classic rookie” approach: decide to build an RSI-2 system, optimize entry/exit thresholds, then bolt on filters to remove historical losers."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

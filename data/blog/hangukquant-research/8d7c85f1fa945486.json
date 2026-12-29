@@ -1,0 +1,16 @@
+{
+  "item_id": "8d7c85f1fa945486",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Quantpylib GeneticRegression for Quant Trading Analysis",
+  "published_at": "2024-04-30T18:59:59Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylib-geneticregression-for",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:24:48Z",
+  "char_count": 1321,
+  "text": "A few days ago, we announced the quantpylib Python library’s feature introduction to incorporate backtesting for crypto assets. We demonstrated how you can test ideas such as trend following under vol targeting frameworks, using just a few lines of code.\n\nWe are going to be introducing EVEN more exciting features into quantpylib over the next few days. Part of the PR has been made, and sits under quantpylib.simulator.models.\n\nThe feature is a regression tool, an abstraction written on top of Gene’s mathematical evaluator-parser and the popular statsmodels library to put in your hands a lightning-fast analytical tool for building regression models relating to market data.\n\nWe have already made this available to you in the backtesting-side, but backtesting is just one of the many tools in the quantitative research process. It is only natural that we exploit this power to for other steps in the research process such as regression analysis.\n\nAll you would have to do, to say, analyse a regression of forward-one day log returns against time-series momentum and cross-section momentum would be to specify…\n\nforward_1(logret_1()) ~ tszscre_25(close) + csrank(logret_25())\n\nAnd then voila the library will take care of all of the data manipulation and regression using statsmodels under the hood!\n\nSounds exciting?"
+}

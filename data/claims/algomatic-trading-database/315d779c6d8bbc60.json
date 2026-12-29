@@ -1,0 +1,63 @@
+{
+  "claim_id": "315d779c6d8bbc60",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "dfc08f1f88fb7fb1",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-building-series-part-3",
+  "published_at": "2026-07-12T07:01:56Z",
+  "title": "Portfolio Building Series Part 3: Measuring Portfolio Performance (What Actually Matters)",
+  "language": "en",
+  "quoted_text": "In Part 1, I set the goal for the Darwinex Zero futures portfolio: survive any single strategy’s failure, keep portfolio max drawdown below 50% of the sum of individual strategy drawdowns and hit a MAR ratio worth defending. In Part 2, I covered the filter that decides what belongs in the portfolio: drawdown correlation, not instrument count. This part is about the scoreboard.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "In Part 2, I covered the filter that decides what belongs in the portfolio: drawdown correlation, not instrument count.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "In Part 1, I set the goal for the Darwinex Zero futures portfolio: survive any single strategy’s failure, keep portfolio max drawdown below 50% of the sum of individual strategy drawdowns and hit a MAR ratio worth defending. In Part 2, I covered the filter that decides what belongs in the portfolio: drawdown correlation, not instrument count.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "In Part 2, I covered the filter that decides what belongs in the portfolio: drawdown correlation, not instrument count."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

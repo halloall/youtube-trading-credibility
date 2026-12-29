@@ -148,8 +148,9 @@ def test_substack_rss_falls_back_to_allowed_sitemap_once() -> None:
         fetchable=True,
     )
     fetcher = FakeFetcher()
-    items = _listing(source, fetcher, channel)
+    items, listing_sources = _listing(source, fetcher, channel)
     assert [i["url"] for i in items] == ["https://example.substack.com/p/one"]
+    assert listing_sources == ["sitemap"]
     assert fetcher.calls == [
         "https://example.substack.com/feed",
         "https://example.substack.com/sitemap.xml",

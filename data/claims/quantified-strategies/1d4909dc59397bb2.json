@@ -1,0 +1,101 @@
+{
+  "claim_id": "1d4909dc59397bb2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a9f1acac795c2e87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "published_at": "2026-11-12T20:56:00Z",
+  "title": "4 QQQ trading strategies (Backtested with Settings)",
+  "language": "en",
+  "quoted_text": "The exponential moving average (EMA) adds a trend filter. The rolling volume-weighted average price (VWAP) sets a minimum discount against a recent price benchmark. At the daily close, check all three conditions: • RSI(3) is below 22. • The 100-day EMA is higher than it was five trading sessions ago. • QQQ closes at least 1% below its 10-day rolling VWAP. Buy at the next session’s open.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy at the next session’s open.",
+  "exit_rule": "Starting the session after entry, sell at the close when RSI(3) is above 55.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "• QQQ closes at least 1% below its 10-day rolling VWAP.",
+  "filters": [
+    "rsi",
+    "ema",
+    "vwap",
+    "moving_average",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    467,
+    2858
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 3.0,
+        "value": null,
+        "text": "• RSI(3) is below 22."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 100.0,
+        "value": null,
+        "text": "• The 100-day EMA is higher than it was five trading sessions ago."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "VWAP",
+        "operator": "below",
+        "period": 10.0,
+        "value": null,
+        "text": "• QQQ closes at least 1% below its 10-day rolling VWAP."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "above",
+      "period": 3.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Starting the session after entry, sell at the close when RSI(3) is above 55."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

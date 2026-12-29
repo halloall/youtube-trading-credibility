@@ -1,0 +1,55 @@
+{
+  "claim_id": "ed37da5e523d9372",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "7dbce5482eba7d83",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-3-dual-edge-diversification",
+  "published_at": "2025-11-06T08:01:30Z",
+  "title": "Portfolio #3: Dual-Edge Diversification",
+  "language": "en",
+  "quoted_text": "When equities revert, the Envelope system steps in. Both trade independently, each using ATR-based dynamic sizing to normalize risk across volatility regimes. Included Systems: Donchian Channel Breakout (Daily) — London Wheat & Soybeans Captures strong commodity trends with minimal trade frequency. MA Envelope Mean Reversion (Daily) — S&P 500 Futures",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Both trade independently, each using ATR-based dynamic sizing to normalize risk across volatility regimes.",
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

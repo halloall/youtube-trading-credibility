@@ -1,0 +1,66 @@
+{
+  "claim_id": "53b61dbcf153d6c9",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "b9528e69336f797d",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/a-simple-stat-arb-strategy-you-can-trade-now",
+  "published_at": "2025-11-01T00:00:00Z",
+  "title": "PyQuant News: A simple stat arb strategy you can trade now",
+  "language": "en",
+  "quoted_text": "The spread oscillates around its rolling mean and frequently crosses the ±1 Z-score thresholds, indicating repeated mean-reversion opportunities. A trader would buy ABGB and short FSLR when the Z-score falls below −1, expecting the spread to rise back toward zero, and reverse the position (short ABGB, long FSLR) when the Z-score exceeds +1.",
+  "asset_class": "equity",
+  "assets": [
+    "FSLR"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A trader would buy ABGB and short FSLR when the Z-score falls below −1, expecting the spread to rise back toward zero, and reverse the position (short ABGB, long FSLR) when the Z-score exceeds +1.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3021,
+    4979
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "FSLR",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "A trader would buy ABGB and short FSLR when the Z-score falls below −1, expecting the spread to rise back toward zero, and reverse the position (short ABGB, long FSLR) when the Z-score exceeds +1."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

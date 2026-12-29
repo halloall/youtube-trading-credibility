@@ -1,0 +1,80 @@
+{
+  "claim_id": "7979c71b320594d5",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "ba12dcc1da4acaf4",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-30-50-strategy-for-beginners",
+  "published_at": "2026-04-27T09:32:56Z",
+  "title": "RSI 30 50 Strategy for Beginners",
+  "language": "en",
+  "quoted_text": "I used a 5-day value (lookback period) of the RSI. Why This Strategy Works Instead of fighting the trend, you’ll: Buying dips in an uptrend The RSI 30–50 helps you time those entries better. RSI 30 50 Strategy for Beginners Backtest Let’s backtest the strategy on the S&P 500:",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying dips in an uptrend",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I used a 5-day value (lookback period) of the RSI."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 30.0,
+        "value": null,
+        "text": "The RSI 30–50 helps you time those entries better."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 30.0,
+        "value": null,
+        "text": "RSI 30 50 Strategy for Beginners Backtest"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

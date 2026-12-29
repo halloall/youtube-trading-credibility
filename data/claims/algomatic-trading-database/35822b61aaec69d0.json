@@ -1,0 +1,52 @@
+{
+  "claim_id": "35822b61aaec69d0",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "8c2d681247d4b270",
+  "source_url": "https://algomatictrading.substack.com/p/strategy-5-simple-momentum-strategy",
+  "published_at": "2025-06-19T10:30:57Z",
+  "title": "Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)",
+  "language": "en",
+  "quoted_text": "Why It Works Capturing Momentum Short-term strength in Nasdaq often persists a 10-day window is long enough to dodge noise, short enough to respond quickly. Low Parameter Count = Low Curve-Fit Risk One look-back period and one exit rule leave little room for accidental overfitting. Backtest Setup",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "One look-back period and one exit rule leave little room for accidental overfitting.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Low Parameter Count = Low Curve-Fit Risk",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,59 @@
+{
+  "claim_id": "0a562d06b75a7605",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "0a651efb4ebe2d1e",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/build-dollar-neutral-portfolio-avoid-market-volatility",
+  "published_at": "2025-04-05T00:00:00Z",
+  "title": "PyQuant News: Build a dollar neutral portfolio and avoid market volatility",
+  "language": "en",
+  "quoted_text": "Selling assets to move into cash might trigger taxable capital gains. A great way to manage volatility is building a dollar-neutral portfolio. This involves holding both long and short positions in equal amounts offsetting market exposure. By doing this, portfolio performance largely depends on relative price movements rather than overall market direction.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This involves holding both long and short positions in equal amounts offsetting market exposure.",
+  "exit_rule": "Selling assets to move into cash might trigger taxable capital gains.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "By doing this, portfolio performance largely depends on relative price movements rather than overall market direction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

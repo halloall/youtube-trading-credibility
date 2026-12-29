@@ -1,0 +1,68 @@
+{
+  "claim_id": "2e6e022aad6a520f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8c1aadc187478a77",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pullback-trading-strategies",
+  "published_at": "2025-11-04T10:03:00Z",
+  "title": "57 Pullback Trading Strategies for Buying Weakness",
+  "language": "en",
+  "quoted_text": "Connors two-period RSI A very short RSI emphasizes the last few price changes. It can reach an extreme after a brief decline inside a longer advance. That sensitivity makes next-session entry prices important to the result. Connors two-period RSI study. 23. Connors R3",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "That sensitivity makes next-session entry prices important to the result.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6411,
+    8681
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A very short RSI emphasizes the last few price changes."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,59 @@
+{
+  "claim_id": "35a327ff1c6d305b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "Triple RSI stock study. 5. Nasdaq RSI portfolio with five slots This separate Nasdaq RSI test allowed at most five open positions. It recorded 1,321 trades averaging 1.1%, with 16% market exposure and a 17% maximum drawdown. The five-position limit matters when reproducing it. A spreadsheet that takes every signal regardless of cash or available slots tests a different portfolio.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "It recorded 1,321 trades averaging 1.1%, with 16% market exposure and a 17% maximum drawdown.",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "It recorded 1,321 trades averaging 1.1%, with 16% market exposure and a 17% maximum drawdown.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 321,
+    "period": null,
+    "raw": [
+      "1.1%",
+      "16%",
+      "17%",
+      "321 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

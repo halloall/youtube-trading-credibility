@@ -1,0 +1,80 @@
+{
+  "claim_id": "bd2d4416a4c10e56",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "1757b5ebae59324d",
+  "source_url": "https://quantifiedstrategies.substack.com/p/gap-trading-strategies",
+  "published_at": "2026-11-22T10:31:31Z",
+  "title": "7 Gap Trading Strategies: When Should You Fade or Follow the Gap?",
+  "language": "en",
+  "quoted_text": "If an ETF closes at $500 and opens at $502, it gaps up 0.40%. A return to $500 fills the opening gap. A move to $501 fills half of it. A trader buying at $502 can lose money even on a day the ETF finishes above yesterday’s close. How often does SPY fill an opening gap before the close? For a day trader, “eventually” is the wrong deadline.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A trader buying at $502 can lose money even on a day the ETF finishes above yesterday’s close.",
+  "exit_rule": "These seven gap trading strategies cover S&P 500 and Nasdaq-100 futures and the SPY and QQQ ETFs.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "If an ETF closes at $500 and opens at $502, it gaps up 0.40%. A return to $500 fills the opening gap.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.4,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.40%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1809
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A trader buying at $502 can lose money even on a day the ETF finishes above yesterday’s close."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "These seven gap trading strategies cover S&P 500 and Nasdaq-100 futures and the SPY and QQQ ETFs."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

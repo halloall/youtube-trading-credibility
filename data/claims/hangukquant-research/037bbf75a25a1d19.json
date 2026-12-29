@@ -1,0 +1,61 @@
+{
+  "claim_id": "037bbf75a25a1d19",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "2d5364a4a6dcc851",
+  "source_url": "https://www.research.hangukquant.com/p/crypto-arbitrage-1-week-setup",
+  "published_at": "2024-04-10T17:34:22Z",
+  "title": "Crypto Funding Arbitrage Execution Walkthrough",
+  "language": "en",
+  "quoted_text": "This is kind of painful, and obviously, preferably automated. Also, if you need to get things on in size, you would repeat the same price and order-book analysis, except perhaps with a VWAP price on the taker side instead as to whether you should enter into the trade. We then start to reduce our books with the same exact trade, in opposite logic when the return is no longer there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Also, if you need to get things on in size, you would repeat the same price and order-book analysis, except perhaps with a VWAP price on the taker side instead as to whether you should enter into the trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Also, if you need to get things on in size, you would repeat the same price and order-book analysis, except perhaps with a VWAP price on the taker side instead as to whether you should enter into the trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

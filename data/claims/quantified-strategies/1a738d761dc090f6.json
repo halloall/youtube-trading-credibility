@@ -1,0 +1,74 @@
+{
+  "claim_id": "1a738d761dc090f6",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "SPY price crossing a 20-day EMA study. 9. Buy an SMA cross downward and exit after a fixed holding period The downward cross starts a fixed holding period. Once the clock starts, the exit date can arrive even if price remains below the moving average.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy an SMA cross downward and exit after a fixed holding period",
+  "exit_rule": "Buy an SMA cross downward and exit after a fixed holding period Once the clock starts, the exit date can arrive even if price remains below the moving average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Buy an SMA cross downward and exit after a fixed holding period"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Buy an SMA cross downward and exit after a fixed holding period"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

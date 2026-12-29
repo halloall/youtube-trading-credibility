@@ -1,0 +1,54 @@
+{
+  "claim_id": "0f25fed90e8f1896",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d9fefab6145557b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+  "published_at": "2026-09-30T07:18:18Z",
+  "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+  "language": "en",
+  "quoted_text": "We originally considered a 480-minute timeframe, but removed it because a regular SPY trading session contains only 390 minutes. For the baseline test, we used RSI(2) with the same mean-reversion logic on every timeframe. The important point is that we changed the timeframe, not the strategy.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

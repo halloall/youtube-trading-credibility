@@ -1,0 +1,63 @@
+{
+  "claim_id": "f191c2c3445b0fa9",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "c627917e5da7eacb",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/alpaca-pricing-plans-compared-python-data-examples-limits",
+  "published_at": "2026-09-09T08:02:57Z",
+  "title": "PyQuant News: Alpaca pricing plans compared with Python data examples and limits",
+  "language": "en",
+  "quoted_text": "The paid tier removes the main limits on request volume, symbol count, and exchange coverage. API calls become unlimited, so you can pull data for thousands of symbols without getting throttled. Websocket streaming covers unlimited symbols instead of 30. Your data also comes from all US exchanges, not just IEX. \"Unlimited\" in this context still assumes normal use.",
+  "asset_class": "equity",
+  "assets": [
+    "IEX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Websocket streaming covers unlimited symbols instead of 30.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "IEX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Websocket streaming covers unlimited symbols instead of 30."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

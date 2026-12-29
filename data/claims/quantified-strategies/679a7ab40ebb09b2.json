@@ -1,0 +1,55 @@
+{
+  "claim_id": "679a7ab40ebb09b2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a952af9f48533d09",
+  "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+  "published_at": "2026-03-05T14:06:00Z",
+  "title": "146 ETF Trading Strategies (Settings And Rules)",
+  "language": "en",
+  "quoted_text": "This short study asks about the remaining downside once the morning has supplied evidence of failure. 101. QQQ morning gap momentum. A strong open followed by additional buying creates a different setup from a gap that merely holds. Only the move after the confirmed signal is available to the strategy. 102. QQQ afternoon trend day.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A strong open followed by additional buying creates a different setup from a gap that merely holds.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

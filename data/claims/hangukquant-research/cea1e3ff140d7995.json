@@ -1,0 +1,67 @@
+{
+  "claim_id": "cea1e3ff140d7995",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "2d5364a4a6dcc851",
+  "source_url": "https://www.research.hangukquant.com/p/crypto-arbitrage-1-week-setup",
+  "published_at": "2024-04-10T17:34:22Z",
+  "title": "Crypto Funding Arbitrage Execution Walkthrough",
+  "language": "en",
+  "quoted_text": "We construct new L/S pairs for each perp. The exchange column shows whether it is L/S HYP/BIN or L/S BIN/HYP. We can treat this pair as a new contract, which means we want to go long the most negative FR pair, so we get paid funding. Our alpha source is the ema_diff:",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We can treat this pair as a new contract, which means we want to go long the most negative FR pair, so we get paid funding.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5077,
+    7344
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Our alpha source is the ema_diff:"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

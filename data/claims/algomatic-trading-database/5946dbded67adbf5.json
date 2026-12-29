@@ -1,0 +1,64 @@
+{
+  "claim_id": "5946dbded67adbf5",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "22c100525d322e5f",
+  "source_url": "https://algomatictrading.substack.com/p/avoid-backtesting-mistakes-and-build",
+  "published_at": "2026-01-04T08:30:38Z",
+  "title": "Avoid Backtesting Mistakes and Build Systems That Actually Work in Live Markets",
+  "language": "en",
+  "quoted_text": "That’s it. Just a clean breakout logic tested across 35 years of Nasdaq and Gold data. Here’s why it’s a great case study: ✅ Representative Data: Backtested through 1990–2025, covering dot-com, 2008, and 2020 crashes. ✅ Costs Included: Slippage and spreads accounted for. ✅ No Overfitting: Works with broad lookback ranges. ✅ Out-of-Sample Resilience: Performs consistently in the last 15 years.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "✅ Representative Data: Backtested through 1990–2025, covering dot-com, 2008, and 2020 crashes.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "✅ Representative Data: Backtested through 1990–2025, covering dot-com, 2008, and 2020 crashes."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

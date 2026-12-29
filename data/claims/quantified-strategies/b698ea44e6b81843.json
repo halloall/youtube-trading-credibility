@@ -1,0 +1,80 @@
+{
+  "claim_id": "b698ea44e6b81843",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "Connors Double Seven with long-term trend filter Double Seven first requires an uptrend, then waits for a low closing price. The slow average opens the door to buying it need not itself cross on the entry day. Connors Double Seven with long-term trend filter study. 21. Connors %B pullback with long-term trend filter",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The slow average opens the door to buying it need not itself cross on the entry day.",
+  "exit_rule": "Buy below a short SMA and exit on a recovery above it",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6146,
+    8466
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "it need not itself cross on the entry day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Buy below a short SMA and exit on a recovery above it"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

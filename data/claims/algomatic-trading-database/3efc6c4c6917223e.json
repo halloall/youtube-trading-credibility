@@ -1,0 +1,52 @@
+{
+  "claim_id": "3efc6c4c6917223e",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "130621b7f62f4227",
+  "source_url": "https://algomatictrading.substack.com/p/11-key-trend-filters-to-improve-your",
+  "published_at": "2025-06-04T11:02:52Z",
+  "title": "11 Key Trend Filters to Improve Your Algorithmic Trading",
+  "language": "en",
+  "quoted_text": "It's often used for trailing stops in trend-following algos. Points below the price suggest an uptrend, while points above the price suggest a downtrend. It is commonly used to set trailing stop-loss levels that automatically adjust as the trend progresses. 7. Directional Index (DI) and Average Directional Index (ADX)",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It is commonly used to set trailing stop-loss levels that automatically adjust as the trend progresses.",
+  "stop_rule": "It is commonly used to set trailing stop-loss levels that automatically adjust as the trend progresses.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

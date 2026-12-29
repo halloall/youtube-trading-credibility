@@ -1,0 +1,52 @@
+{
+  "claim_id": "586ec0a58f1ead30",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a952af9f48533d09",
+  "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+  "published_at": "2026-03-05T14:06:00Z",
+  "title": "146 ETF Trading Strategies (Settings And Rules)",
+  "language": "en",
+  "quoted_text": "96. GLD intraday short. This study looks for a downward move during the trading day. A short position also requires realistic borrowing and execution assumptions when turning a backtest into a trade. 97. GLD intraday long. The companion long study asks a different question from the short.",
+  "asset_class": "etf",
+  "assets": [
+    "GLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

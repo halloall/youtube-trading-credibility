@@ -2,11 +2,11 @@
 
 ## Datasets (2026-12-29)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 536 files, 142.8 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 538 files, 142.9 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD` (523 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py`) | 4,468,469 | 1962-01-02 .. 2026-12-28 | zstd 17 | 106 MB |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + 6 added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD` (532 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds) | 4,522,612 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.3 MB |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) | 4,604 | 2026-10-02 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 112 KB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) | 9,213 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 224 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
@@ -24,6 +24,21 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 | USO | `data/daily/ticker=USO/part.parquet` | Yahoo Finance via yfinance, full history (existing public daily source) | 5,212 | 2006-04-10 .. 2026-12-28 | zstd 17 | Date32 schema, no OHLC violations, no duplicate dates, no missing SPY trading days inside its own range; real start date kept. |
 
 `scripts/build_daily.py --tickers GLD,USO` wrote both files and refreshed `data/manifest.json` (`daily_us_stocks`: 523 symbols, 4,468,469 rows, `partial: false`, `failed_symbols: []`). `scripts/validate.py --samples` passed with 523 daily files and 0 problems. `GLD` is the stored proxy for `GOLD` claims (see `_resolve_market` in `scripts/backtest/make_specs.py`); `USO` is used directly.
+
+### Added daily series for forward-return tickers (2026-12-29)
+
+`python3 scripts/build_daily.py --tickers TSM,TLT,DXY,DOGE-USD,SOL-USD,BNB-USD` wrote six files through the existing yfinance pipeline (Parquet zstd 17, Date32 schema). Total added: 0.858 MB. All six passed: no OHLC violations, no duplicate dates, `ticker` column matches the folder name.
+
+| Ticker | Path | Source | Rows | Date range | Size | Note |
+| --- | --- | --- | ---: | --- | ---: | --- |
+| TSM | `data/daily/ticker=TSM/part.parquet` | Yahoo Finance via yfinance | 7,349 | 1997-10-09 .. 2026-12-28 | 0.198 MB | Equity; all SPY sessions present in its range. |
+| TLT | `data/daily/ticker=TLT/part.parquet` | Yahoo Finance via yfinance | 6,143 | 2002-07-30 .. 2026-12-28 | 0.145 MB | Equity ETF; all SPY sessions present in its range. |
+| DXY | `data/daily/ticker=DXY/part.parquet` | Yahoo Finance via yfinance, fetch symbol `DX-Y.NYB` | 14,216 | 1971-01-04 .. 2026-12-29 | 0.231 MB | Yahoo has no plain `DXY` quote; `DX-Y.NYB` is the ICE US Dollar Index. Stored under `DXY`. 2 missing SPY trading days (2016-10-10, 2016-11-11) recorded in manifest gaps. |
+| DOGE-USD | `data/daily/ticker=DOGE-USD/part.parquet` | Yahoo Finance via yfinance | 3,338 | 2017-11-09 .. 2026-12-29 | 0.102 MB | Crypto, 24/7. |
+| SOL-USD | `data/daily/ticker=SOL-USD/part.parquet` | Yahoo Finance via yfinance | 2,455 | 2020-04-10 .. 2026-12-29 | 0.078 MB | Crypto, 24/7. |
+| BNB-USD | `data/daily/ticker=BNB-USD/part.parquet` | Yahoo Finance via yfinance | 3,338 | 2017-11-09 .. 2026-12-29 | 0.105 MB | Crypto, 24/7. |
+
+Manifest after the run: `daily_us_stocks` 532 symbols, 4,522,612 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. `scripts/build_daily.py` now maps `DXY` to fetch symbol `DX-Y.NYB` and stores it as `ticker=DXY`; no series was skipped. `config/asset_aliases.yaml` adds explicit names for `DOGE-USD`, `SOL-USD` and `BNB-USD` so the 15 unknown-ticker claims can resolve to a stored daily series.
 
 ## Schemas
 
@@ -45,7 +60,8 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 
 | Data | Source | History | Notes |
 | --- | --- | --- | --- |
-| US stock/ETF daily OHLCV (includes SPY, QQQ, GLD, USO) | yfinance | 20+ years (GLD from 2004-11-18, USO from 2006-04-10) | reliable but unofficial |
+| US stock/ETF daily OHLCV (includes SPY, QQQ, GLD, USO, TSM, TLT, DXY) | yfinance | 20+ years (GLD from 2004-11-18, USO from 2006-04-10, TSM from 1997-10-09, TLT from 2002-07-30, DXY from 1971-01-04 via DX-Y.NYB) | reliable but unofficial; DXY uses the ICE dollar index series |
+| Crypto daily OHLCV (BTC-USD, ETH-USD, DOGE-USD, SOL-USD, BNB-USD) | yfinance | varies (DOGE-USD and BNB-USD from 2017-11-09, SOL-USD from 2020-04-10) | 24/7; reliable but unofficial |
 | SPY/QQQ 5m | yfinance | ~60 days | short; weekly refresh needed to build history |
 | SPY/QQQ 1m | yfinance | ~8 days | same as halloall/download snapshots |
 | Intraday 1m stocks/futures/indices | HF syncster-data/historical-market-data | varies | public, no key |
@@ -72,7 +88,7 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 536 files, 142.8 MB, largest file 21.3 MB (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 538 files, 142.9 MB, largest file 21.3 MB (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

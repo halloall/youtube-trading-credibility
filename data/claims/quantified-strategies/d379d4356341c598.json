@@ -1,0 +1,70 @@
+{
+  "claim_id": "d379d4356341c598",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d7d9942fea2e14ea",
+  "source_url": "https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight",
+  "published_at": "2026-03-11T10:40:13Z",
+  "title": "A Quantitative Look at the Gold Overnight Strategy",
+  "language": "en",
+  "quoted_text": "average gain per trade: about 0.11% However, because GDX has a relatively low price and trading costs matter, the edge is likely too small to trade profitably. If we flip the test and hold only during the day (buy the open, sell the close), the results are negative. The average daily loss is around 0.06%.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "GLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If we flip the test and hold only during the day (buy the open, sell the close), the results are negative.",
+  "exit_rule": "If we flip the test and hold only during the day (buy the open, sell the close), the results are negative.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "average gain per trade: about 0.11%",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "average gain per trade: about 0.11% However, because GDX has a relatively low price and trading costs matter, the edge is likely too small to trade profitably.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.06,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.11%",
+      "0.06%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    603,
+    2909
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we flip the test and hold only during the day (buy the open, sell the close), the results are negative."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "6402cb3dff051450",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6638bddf6852aca2",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+  "language": "en",
+  "quoted_text": "Moving averages give you a consistent way to decide whether price is still above or below a longer-term reference point. S&P 500 backtest. Using monthly closes, enter long when the index crosses above its 10-month moving average. Exit when the monthly close is below the average. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Using monthly closes, enter long when the index crosses above its 10-month moving average. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+  "exit_rule": "Exit when the monthly close is below the average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "S&P 500 backtest. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.56,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.56%",
+      "7.16%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1159,
+    3543
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": 10.0,
+        "value": null,
+        "text": "Using monthly closes, enter long when the index crosses above its 10-month moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exit when the monthly close is below the average."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

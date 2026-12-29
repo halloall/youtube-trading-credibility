@@ -1,0 +1,54 @@
+{
+  "claim_id": "9f8307774b0be0c7",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "34c2acdc97cb16cb",
+  "source_url": "https://quantifiedstrategies.substack.com/p/a-trend-following-strategy-18-annually",
+  "published_at": "2026-01-30T13:13:26Z",
+  "title": "A Trend Following Strategy (18% Annually Since 1926)",
+  "language": "en",
+  "quoted_text": "The approach is strictly long-only and shifts capital into Treasury bills when no clear uptrend exists. Risk is controlled through volatility targeting. Each industry is sized so it contributes equally to overall portfolio risk, with position weights inversely related to recent 14-day volatility. To remain practical, total portfolio exposure is capped at 200 %.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Risk is controlled through volatility targeting. Each industry is sized so it contributes equally to overall portfolio risk, with position weights inversely related to recent 14-day volatility.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "200 %"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,52 @@
+{
+  "claim_id": "565b2534d331e0f9",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "fe18ccde356eba94",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/what-quant-trader-build-one-python",
+  "published_at": "2026-08-22T13:42:11Z",
+  "title": "PyQuant News: What a quant trader does and how to build one in Python",
+  "language": "en",
+  "quoted_text": "What This Example Leaves Out The most important omission is trading costs. Every time you buy or sell, you pay a commission and you lose a bit to the bid-ask spread (the gap between the price buyers are offering and the price sellers are asking). Even small costs per trade can erase a strategy's profits over hundreds of trades. The example also tests only one asset over one time period.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Every time you buy or sell, you pay a commission and you lose a bit to the bid-ask spread (the gap between the price buyers are offering and the price sellers are asking).",
+  "exit_rule": "Every time you buy or sell, you pay a commission and you lose a bit to the bid-ask spread (the gap between the price buyers are offering and the price sellers are asking).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

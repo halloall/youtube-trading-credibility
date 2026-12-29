@@ -1,0 +1,63 @@
+{
+  "claim_id": "f1d426cfd44d71b8",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "763c028db88ce30a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies",
+  "published_at": "2026-11-21T10:27:56Z",
+  "title": "Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?",
+  "language": "en",
+  "quoted_text": "Quantified Strategies research using five-minute SPY prices. What is a fair value gap? Fair value trading strategies can refer to buying an asset below an estimate of what it is worth. Here we study a different meaning of fair value: a three-candle price pattern. You can identify it without estimating the value of any company in the S&P 500.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Fair value trading strategies can refer to buying an asset below an estimate of what it is worth.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Fair value trading strategies can refer to buying an asset below an estimate of what it is worth."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

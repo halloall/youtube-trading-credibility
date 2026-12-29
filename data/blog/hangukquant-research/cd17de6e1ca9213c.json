@@ -1,0 +1,16 @@
+{
+  "item_id": "cd17de6e1ca9213c",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Hyperliquid Quantpylib - Async Support and Extension of the Official Python SDK",
+  "published_at": "2024-04-16T17:36:09Z",
+  "url": "https://www.research.hangukquant.com/p/hyperliquid-quantpylib-async-support",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1686,
+  "text": "We have added the hyperliquid wrapper to quantpylib.wrappers.whyperliquid:\n\nhttps://github.com/hangukquant/quantpylib/commit/68772885e6a55cef5f92c0327a78dc5f532d4a36\n\nWe will do up the official documentation, add code examples and release the official documentation to\n\nin the coming days.\n\nThis augments their\n\nhttps://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/master/hyperliquid/websocket_manager.py\n\nwith additional features - but none of their original behavior/endpoints is taken away.\n\nWe added support for\n\nAsynchronous post requests to the server\n\nAsynchronous exchange l1 orders\n\nAsynchronous exchange l1 order cancels\n\nPerp data polling and standardization\n\nBookManager to keep track of the current positions\n\nThe official hyperliquid API currently supports threading for websocket streaming. For complete I/O bound tasks, this is not as resource efficient as an coroutine-based implementation (because coroutine-implementations are single-threaded).\n\nWe therefore added the AsyncWebsocket Manager, which uses a much simpler architecture. No message channels and routing of websocket messages are required, and no using of callbacks. It automatically handles the connection setup, ping-pong for TCP connection, so you can seamlessly poll data into your crypto bot.\n\nOf course, we will demonstrate the power of these in our coming official documentation. I am also looking to improve the documentation, logging of the general module, but the meat of the logic is there.\n\nCheers~!\n\nQuantpylib is the official quant repo library meant for subscribers of the HangukQuant Newsletter. If you are a subscriber, without access, do reach out to me by email with Github ID."
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "5fc7f54138e60794",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "b9d568962a41dbca",
+  "source_url": "https://algomatictrading.substack.com/p/12-essential-entries-for-mean-reversion",
+  "published_at": "2025-05-13T20:51:29Z",
+  "title": "12 Essential Entries for Mean-Reversion Strategies",
+  "language": "en",
+  "quoted_text": "You could enter when the ATR is below a specified threshold, such as 1.5 times the 14-day ATR. Explanation: ATR (Average True Range) measures the average price range over a period. Low ATR suggests volatility is compressed, often preceding a breakout or mean-reversion move. This condition indicates that volatility is compressed, often leading to a breakout or mean-reversion move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": "You could enter when the ATR is below a specified threshold, such as 1.5 times the 14-day ATR.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "You could enter when the ATR is below a specified threshold, such as 1.5 times the 14-day ATR."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": 14.0,
+        "value": null,
+        "text": "You could enter when the ATR is below a specified threshold, such as 1.5 times the 14-day ATR."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

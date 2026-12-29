@@ -1,0 +1,16 @@
+{
+  "item_id": "ad29d8f97b06204b",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Quantpylib's Exchange Gateway",
+  "published_at": "2024-05-16T17:31:52Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylibs-exchange-gateway",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:39:40Z",
+  "char_count": 2398,
+  "text": "You might be thinking,\n\nUpdates to Quantpylib; Hyperliquid's Asynchronous Websocket Client\n\nHangukQuant has not posted any updates to quantpylib for 5 days. Is he SLEEPING? Is he DEAD? Is he BING CHILLIN? Is he watching MSI?\n\nNo. I mean he is watching MSI, but no for the other stuff. He has traded in some dark circles for a very nice module on the quantpylib repo in the name of\n\nquantpylib.gateway\n\nThis brings order management features to quantpylib. For now it features account, position and order/trade management, and will of course evolve to include even more comprehensive endpoints.\n\nWith the addition of this module, this should make the trading of say, any alpha that can be string-encoded such as a trend following strategy ridiculously easy. Like, 10-20 lines of code easy.\n\nThe code is up in the repo, but the official documentation is not yet up. We will do that in a couple of days or so and release it to you all. I will demo some stuff. This is the repo access, for yearly subscribers:\n\nHangukQuant Community Github Repo\n\nSome questions on the repo:\n\nIs it stable? Can the gateway be trusted? No\n\nHow unstable is it? I trade my crypto PA using quantpylib. It is my self interest to log, debug, improve and fix any issues in any part of quantpylib. Some of my bots have been now deployed for weeks on AWS without downtime or issues.\n\nWe are looking for contributors on more data/broker/gateway wrappers, testing, documentation etc. What quantpylib should now feature is my idea of the core trading toolkit, but I hope to also extend it with auxiliary modules such as a realtime logging system, database connectors and what not.\n\nTo encourage contribution, I am going to start giving bounties to people who increase the quality of the project as a whole. I’ll be fairly generous to people who show effort. Unpaid > monthly, monthly > yearly, yearly > lifetime bounties and so on. It will be case-by-case for now, with more weightage on feature importance. E.g. well designed packages > endpoints, bugs in code > bugs in documentation. bugs in order gateway > bugs in utility files. You get what I mean.\n\nDue to the quantity of people requesting for access with ideas for contributions vs actual contributions, I am also going to screen much more tightly on the repo access for requests to join for unpaid subscribers. I will ease up again, based on the prevailing context.\n\nCheers~"
+}

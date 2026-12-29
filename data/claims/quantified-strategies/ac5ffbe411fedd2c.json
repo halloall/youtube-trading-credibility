@@ -1,0 +1,61 @@
+{
+  "claim_id": "ac5ffbe411fedd2c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "763c028db88ce30a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies",
+  "published_at": "2026-11-21T10:27:56Z",
+  "title": "Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?",
+  "language": "en",
+  "quoted_text": "Exit at the close of the sixth bar, counting the entry bar as bar one. Use a time exit with no stop or target. Ignore additional formations through the exit or expiry bar. Of 26,939 accepted setups, 19,653 triggered a trade and 7,286 expired. We assumed $0.03 per share in round-trip slippage plus 0.025% commission on each side.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Exit at the close of the sixth bar, counting the entry bar as bar one.",
+  "exit_rule": "Exit at the close of the sixth bar, counting the entry bar as bar one.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "Of 26,939 accepted setups, 19,653 triggered a trade and 7,286 expired. We assumed $0.03 per share in round-trip slippage plus 0.025% commission on each side.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.025%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exit at the close of the sixth bar, counting the entry bar as bar one."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

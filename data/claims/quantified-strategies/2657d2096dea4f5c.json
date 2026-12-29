@@ -1,0 +1,77 @@
+{
+  "claim_id": "2657d2096dea4f5c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5333c5af9b0d5f26",
+  "source_url": "https://quantifiedstrategies.substack.com/p/10-best-trading-instagram-accounts",
+  "published_at": "2026-08-19T13:16:00Z",
+  "title": "10 Best Trading Instagram Accounts to Follow",
+  "language": "en",
+  "quoted_text": "A chart that says “buy the pullback” leaves two traders free to buy on different days. TrendSpider is useful if you want to pin down what the chart means. Its Strategy Tester walkthrough shows how to specify the entry, exit, timeframe and trading costs. Try writing a pullback as a daily close below a moving average, followed by a close back above it. Decide when the order can first execute.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A chart that says “buy the pullback” leaves two traders free to buy on different days. Its Strategy Tester walkthrough shows how to specify the entry, exit, timeframe and trading costs.",
+  "exit_rule": "Its Strategy Tester walkthrough shows how to specify the entry, exit, timeframe and trading costs.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1937,
+    4330
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Try writing a pullback as a daily close below a moving average, followed by a close back above it."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Try writing a pullback as a daily close below a moving average, followed by a close back above it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,52 @@
+{
+  "claim_id": "449e39d818cb2088",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "97c9d6cc61977fd6",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/exploit-the-month-end-flow-effect-for-a-502-return",
+  "published_at": "2024-02-10T00:00:00Z",
+  "title": "PyQuant News: How to exploit the month-end flow effect for a 502% return",
+  "language": "en",
+  "quoted_text": "Next we’ll generate the trading signals based on the day of the month. We expect there to be positive returns, on average, toward the end of the month. We expect this because we think fund managers are buying TLT toward to the end of the month. Similarly, we expect to see negative returns, on average, toward the beginning of the month.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We expect this because we think fund managers are buying TLT toward to the end of the month.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import urllib.parse
 from pathlib import Path
 
@@ -14,7 +15,7 @@ from .extract import (
     parse_telegram_preview,
 )
 from .http import FetchError, PoliteFetcher
-from .sources import BlogChannel, BlogSource, load_sources, select_channels
+from .sources import BlogChannel, BlogSource, load_sources, load_extra_sources, select_channels
 from .storage import BLOG_FIELDS, index_ids, item_id_for_url, save_item
 from youtube.util import atomic_write_json, utcnow_iso
 
@@ -50,7 +51,23 @@ def _sort_items(items: list[dict]) -> list[dict]:
     return [item for _, item in indexed]
 
 
-def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> list[dict]:
+def _substack_sitemap_items(fetcher, base_url: str) -> list[dict]:
+    """Older Substack posts from the public /sitemap.xml, if robots allows it."""
+    allowed = getattr(fetcher, "allowed", None)
+    if not callable(allowed):
+        return []
+    parts = urllib.parse.urlsplit(base_url)
+    sitemap_url = f"{parts.scheme}://{parts.netloc}/sitemap.xml"
+    try:
+        if not allowed(sitemap_url):
+            return []
+        listing = fetcher.fetch(sitemap_url)
+    except FetchError:
+        return []
+    return parse_sitemap(listing, sitemap_url, r"/p/[^/]+$")
+
+
+def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> tuple[list[dict], list[str]]:
     try:
         listing_html = fetcher.fetch(source.base_url)
     except FetchError:
@@ -65,17 +82,32 @@ def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> list[dict]:
         if not fetcher.allowed(sitemap_url):
             raise
         listing_html = fetcher.fetch(sitemap_url)
-        return parse_sitemap(listing_html, sitemap_url, r"/p/[^/]+$")
+        return parse_sitemap(listing_html, sitemap_url, r"/p/[^/]+$"), ["sitemap"]
     if source.type == "rss":
-        return parse_feed(listing_html, source.base_url)
+        items = parse_feed(listing_html, source.base_url)
+        listing_sources = ["rss_feed"]
+        extra = _substack_sitemap_items(fetcher, source.base_url)
+        if extra:
+            seen = {item["url"].rstrip("/") for item in items}
+            merged = False
+            for item in extra:
+                url_key = item["url"].rstrip("/")
+                if url_key in seen:
+                    continue
+                seen.add(url_key)
+                items.append(item)
+                merged = True
+            if merged:
+                listing_sources.append("sitemap")
+        return items, listing_sources
     if source.type == "sitemap":
-        return parse_sitemap(listing_html, source.base_url, source.link_pattern)
+        return parse_sitemap(listing_html, source.base_url, source.link_pattern), ["sitemap"]
     if source.type == "html_index":
-        return parse_html_index(listing_html, source.base_url, source.link_pattern)
+        return parse_html_index(listing_html, source.base_url, source.link_pattern), ["html_index"]
     if source.type == "telegram":
         channel_handle = urllib.parse.urlsplit(source.base_url).path.rstrip("/").split("/")[-1]
-        return parse_telegram_preview(listing_html, channel_handle)
-    return []
+        return parse_telegram_preview(listing_html, channel_handle), ["telegram"]
+    return [], []
 
 
 def _row(
@@ -118,8 +150,17 @@ def fetch_source(
     fetched_at: str,
 ) -> dict:
     """Fetch one source; returns stats {stored, existing, errors, items}."""
-    stats = {"type": source.type, "base_url": source.base_url, "stored": 0, "existing": 0, "errors": 0, "skipped_paid": 0}
-    items = _sort_items(_listing(source, fetcher, channel))
+    items, listing_sources = _listing(source, fetcher, channel)
+    stats = {
+        "type": source.type,
+        "base_url": source.base_url,
+        "listing_sources": listing_sources,
+        "stored": 0,
+        "existing": 0,
+        "errors": 0,
+        "skipped_paid": 0,
+    }
+    items = _sort_items(items)
     processed = 0
     for item in items:
         if max_items > 0 and processed >= max_items:
@@ -189,7 +230,9 @@ def run_fetch(
     if fetcher is None:
         fetcher = PoliteFetcher(data_dir / "blog" / "_cache")
     channels = select_channels(
-        load_sources(sources_file), channel_spec, include_candidates=include_candidates
+        load_extra_sources(load_sources(sources_file)),
+        channel_spec,
+        include_candidates=include_candidates,
     )
     known_ids = index_ids(data_dir)
     skipped: list[dict] = []
@@ -254,6 +297,48 @@ def run_fetch(
             totals["sources_fetched"] += 1
         per_channel[channel.slug] = entry
 
+    manifest_path = data_dir / "blog" / "manifest.json"
+    is_all = not channel_spec or str(channel_spec).strip().casefold() in ("", "all")
+    if not is_all and manifest_path.is_file():
+        try:
+            previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
+        if isinstance(previous, dict):
+            prev_channels = previous.get("channels")
+            if isinstance(prev_channels, dict):
+                merged_channels = dict(prev_channels)
+                merged_channels.update(per_channel)
+                per_channel = merged_channels
+            prev_skipped = previous.get("skipped")
+            if isinstance(prev_skipped, list):
+                selected_ids = {ch.channel_id for ch in channels}
+                merged_skipped = [
+                    row
+                    for row in prev_skipped
+                    if not isinstance(row, dict) or row.get("channel_id") not in selected_ids
+                ]
+                merged_skipped.extend(skipped)
+                skipped = merged_skipped
+            totals = {
+                "stored": 0,
+                "existing": 0,
+                "errors": 0,
+                "skipped_paid": 0,
+                "sources_fetched": 0,
+                "sources_skipped": 0,
+            }
+            for channel_entry in per_channel.values():
+                for source_entry in channel_entry.get("sources") or []:
+                    if "skipped" in source_entry:
+                        totals["sources_skipped"] += 1
+                        continue
+                    totals["sources_fetched"] += 1
+                    totals["stored"] += int(source_entry.get("stored", 0))
+                    totals["existing"] += int(source_entry.get("existing", 0))
+                    totals["errors"] += int(source_entry.get("errors", 0))
+                    totals["skipped_paid"] += int(source_entry.get("skipped_paid", 0))
+
     summary = {
         "updated_at": fetched_at,
         "totals": totals,
@@ -267,5 +352,5 @@ def run_fetch(
         },
     }
     atomic_write_json(data_dir / "blog" / "skipped.json", {"updated_at": fetched_at, "skipped": skipped})
-    atomic_write_json(data_dir / "blog" / "manifest.json", summary)
+    atomic_write_json(manifest_path, summary)
     return summary

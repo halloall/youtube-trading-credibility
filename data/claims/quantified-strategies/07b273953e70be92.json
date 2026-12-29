@@ -1,0 +1,68 @@
+{
+  "claim_id": "07b273953e70be92",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "77d563d684b51394",
+  "source_url": "https://quantifiedstrategies.substack.com/p/intermarket-trading-strategies",
+  "published_at": "2026-06-10T13:36:00Z",
+  "title": "20 Intermarket Trading Strategies",
+  "language": "en",
+  "quoted_text": "Our study used that breakout to trade SPY and counted 252 positions. Spot VIX is a calculated index. Buying a futures contract or a volatility fund introduces pricing and holding costs that the spot chart cannot show. The S&P 500 position is the trade here. The VIX supplies evidence about the price of expected volatility in index options.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying a futures contract or a volatility fund introduces pricing and holding costs that the spot chart cannot show.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1944,
+    4284
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Our study used that breakout to trade SPY and counted 252 positions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

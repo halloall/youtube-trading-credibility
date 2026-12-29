@@ -1,0 +1,83 @@
+{
+  "claim_id": "cbc040232b8f111b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "257d27ad6c8b6be0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-7-best-algo-trading-strategies",
+  "published_at": "2026-03-12T11:32:35Z",
+  "title": "The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies",
+  "language": "en",
+  "quoted_text": "Short-term traders often use the Relative Strength Index (RSI). A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually. However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride. This variation reduces the maximum loss to 23% and significantly improves the recovery factor. 6.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "GOLD",
+    "TLT",
+    "GLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually.",
+  "exit_rule": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually. However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Short-term traders often use the Relative Strength Index (RSI). A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 23.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "9%",
+      "23%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1897,
+    4274
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 2.0,
+        "value": null,
+        "text": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

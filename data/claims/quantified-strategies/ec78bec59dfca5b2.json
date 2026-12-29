@@ -1,0 +1,55 @@
+{
+  "claim_id": "ec78bec59dfca5b2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "Thirteen- and 48-period EMA crossover A 13-period exponential moving average reacts to new prices more quickly than a 48-period one. The crossover trades the shift between those two speeds. Thirteen hourly observations cover a very different horizon from thirteen daily closes. Thirteen- and 48-period EMA crossover study. 6. Bitcoin nine-period EMA setup",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

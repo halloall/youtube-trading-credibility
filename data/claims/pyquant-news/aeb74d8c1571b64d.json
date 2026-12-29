@@ -1,0 +1,64 @@
+{
+  "claim_id": "aeb74d8c1571b64d",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "34cfded8a282ebda",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/what-trading-software-developers-build-start-python",
+  "published_at": "2026-08-30T08:02:58Z",
+  "title": "PyQuant News: What trading software developers build and how to start in Python",
+  "language": "en",
+  "quoted_text": "In a real system, you'd calculate returns based on the actual price you'd get when placing the order. The code compares the strategy's cumulative return against simply buying and holding the stock. It also calculates the maximum drawdown (the largest percentage drop from a peak) and counts how many times the strategy entered a new position.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The code compares the strategy's cumulative return against simply buying and holding the stock.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3530,
+    5872
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "In a real system, you'd calculate returns based on the actual price you'd get when placing the order."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

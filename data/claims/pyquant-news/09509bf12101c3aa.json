@@ -1,0 +1,66 @@
+{
+  "claim_id": "09509bf12101c3aa",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "19e5407c4de4fdcf",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/options-trading-calls-puts-and-strategies",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Options Trading: Calls, Puts, and Strategies",
+  "language": "en",
+  "quoted_text": "Options offer leverage, allowing you to control a large position with a relatively small amount of capital. While leverage can amplify gains, it can also magnify losses. Example: If you buy a call option for $5, controlling 100 shares, and the stock price rises significantly, your percentage gains can be substantial. However, if the stock price falls, you can lose the entire premium paid.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Example: If you buy a call option for $5, controlling 100 shares, and the stock price rises significantly, your percentage gains can be substantial.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5699,
+    8090
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Example: If you buy a call option for $5, controlling 100 shares, and the stock price rises significantly, your percentage gains can be substantial."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

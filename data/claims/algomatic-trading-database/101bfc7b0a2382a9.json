@@ -1,0 +1,53 @@
+{
+  "claim_id": "101bfc7b0a2382a9",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6dcce23542f812e3",
+  "source_url": "https://algomatictrading.substack.com/p/how-correlation-between-strategies",
+  "published_at": "2026-04-12T08:59:22Z",
+  "title": "How Correlation Between Strategies Affects Your Portfolio Risk",
+  "language": "en",
+  "quoted_text": "The most effective ways to genuinely reduce correlation: trade different strategy types (mean-reversion vs trend-following vs breakout), trade different markets (equities vs commodities vs fixed income), trade different timeframes (intraday vs daily vs weekly), and mix long-biased and short-biased logic.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

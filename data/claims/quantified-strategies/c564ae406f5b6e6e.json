@@ -1,0 +1,53 @@
+{
+  "claim_id": "c564ae406f5b6e6e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6638bddf6852aca2",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+  "language": "en",
+  "quoted_text": "9. Pairs trading Pairs trading studies how two instruments move relative to each other. A trader can hold one long and one short to focus on the difference between their returns. Both positions can still lose money at the same time, and borrowing or execution costs can change the result. Our archive tested a long SPY, short TLT setup after large moves in opposite directions.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,58 @@
+{
+  "claim_id": "f177c4a2ac529d76",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5f15070649eb2904",
+  "source_url": "https://quantifiedstrategies.substack.com/p/crypto-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "12 Crypto Trading Strategies for Bitcoin and Beyond",
+  "language": "en",
+  "quoted_text": "The idea is to catch a trend near its beginning. The reported daily BTC/USD test starting in 2015 had just 35 trades. A few strong advances can dominate a sample that small. Bitcoin breakout with a trend-strength filter. Trading momentum and filtering sideways markets 5. MACD histogram trend",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The reported daily BTC/USD test starting in 2015 had just 35 trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 35,
+    "period": null,
+    "raw": [
+      "35 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

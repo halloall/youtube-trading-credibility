@@ -1,0 +1,61 @@
+{
+  "claim_id": "d78a0f0e3f9ccd68",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "2d5364a4a6dcc851",
+  "source_url": "https://www.research.hangukquant.com/p/crypto-arbitrage-1-week-setup",
+  "published_at": "2024-04-10T17:34:22Z",
+  "title": "Crypto Funding Arbitrage Execution Walkthrough",
+  "language": "en",
+  "quoted_text": "To begin with, let’s assume a PERP/PERP arbitrage, so both will have associated funding rates. Clearly you want to LONG/SHORT the cross-exchange with LOW/HIGH funding rate, so that you are paid more on your short than you pay on the long, so that you can collect funding payments. You only want to hold this position until it converges, or flips.",
+  "asset_class": "equity",
+  "assets": [
+    "LOW"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Clearly you want to LONG/SHORT the cross-exchange with LOW/HIGH funding rate, so that you are paid more on your short than you pay on the long, so that you can collect funding payments.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "LOW",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Clearly you want to LONG/SHORT the cross-exchange with LOW/HIGH funding rate, so that you are paid more on your short than you pay on the long, so that you can collect funding payments."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

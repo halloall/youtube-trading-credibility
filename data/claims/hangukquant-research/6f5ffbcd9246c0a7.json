@@ -1,0 +1,59 @@
+{
+  "claim_id": "6f5ffbcd9246c0a7",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "2d5364a4a6dcc851",
+  "source_url": "https://www.research.hangukquant.com/p/crypto-arbitrage-1-week-setup",
+  "published_at": "2024-04-10T17:34:22Z",
+  "title": "Crypto Funding Arbitrage Execution Walkthrough",
+  "language": "en",
+  "quoted_text": "and I watch it like a hawk, while hovering my hand over the 1000 long market order on binance. The moment hyperliquid fills, I make my market order. (Hyperliquid short): (Binance long): We actually got 0.00096 dollars per ONDO, for 96 cents in profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "(Hyperliquid short):",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "and I watch it like a hawk, while hovering my hand over the 1000 long market order on binance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

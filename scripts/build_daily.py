@@ -17,6 +17,9 @@ from marketdb.summarize import constituents_entry, scan_daily  # noqa: E402
 from marketdb.universe import load_or_fetch_universe  # noqa: E402
 
 DAILY_SOURCE = "Yahoo Finance via yfinance (yf.download, interval=1d, auto_adjust=False; Yahoo Adj Close)"
+# Yahoo has no plain DXY quote. DX-Y.NYB is the ICE US Dollar Index series;
+# it is stored under ticker=DXY so claims that name the dollar index can map.
+FETCH_SYMBOL_MAP = {"DXY": "DX-Y.NYB"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -32,7 +35,22 @@ def main(argv: list[str] | None = None) -> int:
     pull_time = now_utc()
     print(f"[daily] fetching {len(tickers)} tickers, full history")
 
-    frames, failed, notes = fetch_daily_yahoo(tickers, period="max")
+    fetch_tickers = [FETCH_SYMBOL_MAP.get(t, t) for t in tickers]
+    fetched_frames, failed_fetched, notes = fetch_daily_yahoo(fetch_tickers, period="max")
+    frames: dict[str, object] = {}
+    failed: list[str] = []
+    for ticker in tickers:
+        fetched = FETCH_SYMBOL_MAP.get(ticker, ticker)
+        df = fetched_frames.get(fetched)
+        if df is None:
+            failed.append(ticker)
+            continue
+        if fetched != ticker:
+            df = df.copy()
+            df["ticker"] = ticker
+            df.attrs.update(fetched_frames[fetched].attrs)
+        frames[ticker] = df
+    _ = failed_fetched
 
     out_root = repo_root / "data" / "daily"
     repaired = 0

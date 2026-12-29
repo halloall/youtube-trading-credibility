@@ -1,0 +1,52 @@
+{
+  "claim_id": "a16f2dae35fe7840",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d9fefab6145557b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+  "published_at": "2026-09-30T07:18:18Z",
+  "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+  "language": "en",
+  "quoted_text": "Its profit factor increased as the RSI lookback became longer: 1.33 → 1.69 → 2.10 That deserves separate research. What If RSI(2) < 10 Was Just a Lucky Parameter? This is one of the easiest ways to fool yourself with backtests. Find a parameter that works unusually well and declare victory. So we changed the Daily RSI(2) entry threshold.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So we changed the Daily RSI(2) entry threshold.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

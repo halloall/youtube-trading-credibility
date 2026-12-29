@@ -1,0 +1,67 @@
+{
+  "claim_id": "62b0c87ea0854575",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "85ea46d3ce995c87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/mean-reversion-trading-strategies",
+  "published_at": "2026-02-10T14:01:00Z",
+  "title": "80 Mean Reversion Trading Strategies",
+  "language": "en",
+  "quoted_text": "QQQ late reversal short. Examine opening strength that fades later in the session. An opening move can look convincing early and unravel later. Once the short signal appears, only the remaining part of that decline counts toward the trade. 57. SPY last-hour price extremes. Ask when the session high or low occurs.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "QQQ late reversal short. Once the short signal appears, only the remaining part of that decline counts toward the trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15384,
+    17698
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once the short signal appears, only the remaining part of that decline counts toward the trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "b6ec801639c4fa10",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "093d1034ccd746eb",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/build-python-trading-algorithms-quantconnect-backtesting",
+  "published_at": "2026-04-08T18:12:21Z",
+  "title": "PyQuant News: How to build Python trading algorithms with QuantConnect backtesting",
+  "language": "en",
+  "quoted_text": "self.Liquidate() This runs the Rebalance method 30 minutes before market close every trading day. Scheduled events keep time-based rules in one place, so you don't need to check the clock inside every OnData call. Where QuantConnect Falls Short Debugging is harder than local development. When you run Python locally, you can set breakpoints and step through code line by line.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Where QuantConnect Falls Short",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9756,
+    12135
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This runs the Rebalance method 30 minutes before market close every trading day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

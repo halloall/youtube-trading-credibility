@@ -1,0 +1,61 @@
+{
+  "claim_id": "3516ce457464df88",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6db27042d10066c0",
+  "source_url": "https://algomatictrading.substack.com/p/escape-discretionary-trading-automate",
+  "published_at": "2025-05-01T10:55:09Z",
+  "title": "Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins",
+  "language": "en",
+  "quoted_text": "We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand Don't blindly trade this strategy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We're using two simple exit conditions: Sell after three bullish days in a row, OR",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Sell after 10 trading days"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

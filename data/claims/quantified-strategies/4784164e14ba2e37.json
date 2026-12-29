@@ -1,0 +1,70 @@
+{
+  "claim_id": "4784164e14ba2e37",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9e5afb6e1abd8cf8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/iwm-trading-strategies",
+  "published_at": "2026-08-19T20:22:00Z",
+  "title": "3 IWM Trading Strategies for the Russell 2000 ETF",
+  "language": "en",
+  "quoted_text": "The public study gives the performance summary, while the full specification contains the signal and exit. An arbitrary short entry after a down day would give you little basis for comparison with these figures. How the short trades compared The published backtest reported 167 trades, a 0.60% average gain and a 65% win rate.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "An arbitrary short entry after a down day would give you little basis for comparison with these figures.",
+  "exit_rule": "The public study gives the performance summary, while the full specification contains the signal and exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "How the short trades compared The published backtest reported 167 trades, a 0.60% average gain and a 65% win rate.",
+  "claimed_numbers": {
+    "win_rate_pct": 65.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 167,
+    "period": null,
+    "raw": [
+      "0.60%",
+      "65%",
+      "167 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6571,
+    8898
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "An arbitrary short entry after a down day would give you little basis for comparison with these figures."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

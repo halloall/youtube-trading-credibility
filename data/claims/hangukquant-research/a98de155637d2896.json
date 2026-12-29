@@ -1,0 +1,52 @@
+{
+  "claim_id": "a98de155637d2896",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "2d5364a4a6dcc851",
+  "source_url": "https://www.research.hangukquant.com/p/crypto-arbitrage-1-week-setup",
+  "published_at": "2024-04-10T17:34:22Z",
+  "title": "Crypto Funding Arbitrage Execution Walkthrough",
+  "language": "en",
+  "quoted_text": "have decided that the spread is converging soon / past the point of attractiveness, so as to make it no longer worth holding, we may set a threshold, which is a combination of current price and convergence. A reasonable approach would be to take the Bollinger band of the price basis, which we can take as a proxy for both the price and funding arbitrage as exit rule.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A reasonable approach would be to take the Bollinger band of the price basis, which we can take as a proxy for both the price and funding arbitrage as exit rule.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

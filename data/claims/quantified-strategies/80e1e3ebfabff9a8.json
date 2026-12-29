@@ -1,0 +1,65 @@
+{
+  "claim_id": "80e1e3ebfabff9a8",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "763c028db88ce30a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies",
+  "published_at": "2026-11-21T10:27:56Z",
+  "title": "Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?",
+  "language": "en",
+  "quoted_text": "SPY returned to the midpoint of 73.11% of its five-minute fair value gaps within an hour. That sounds promising if you like to buy pullbacks. But suppose you waited for the midpoint, bought at the next open, and held for 30 minutes. Would the bounce have paid you? We tested that idea in both directions from July 1998 through November 2026.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That sounds promising if you like to buy pullbacks.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "SPY returned to the midpoint of 73.11% of its five-minute fair value gaps within an hour.",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "SPY returned to the midpoint of 73.11% of its five-minute fair value gaps within an hour.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "73.11%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Would the bounce have paid you?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,53 @@
+{
+  "claim_id": "b08bc56ec1684597",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "5ab679d2fc0fc482",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/how-to-trade-the-most-popular-options-strategies",
+  "published_at": "2024-08-10T00:00:00Z",
+  "title": "PyQuant News: How to trade the most popular options strategies",
+  "language": "en",
+  "quoted_text": "Entry: If the 20-period simple moving average (SMA) is greater than the 50-period SMA and the ADX value is greater than 20, then we will generate a signal as 1. If the 20-period SMA is less than the 50-period SMA and the ADX value is greater than 20, then we will generate a signal as -1. Exit: We will exit the trade if the take-profit or stop-loss levels are hit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry:",
+  "exit_rule": "Exit: We will exit the trade if the take-profit or stop-loss levels are hit.",
+  "stop_rule": "We will exit the trade if the take-profit or stop-loss levels are hit.",
+  "target_rule": "We will exit the trade if the take-profit or stop-loss levels are hit.",
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

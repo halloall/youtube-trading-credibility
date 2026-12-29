@@ -1,0 +1,65 @@
+{
+  "claim_id": "491faf5223112685",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "77d563d684b51394",
+  "source_url": "https://quantifiedstrategies.substack.com/p/intermarket-trading-strategies",
+  "published_at": "2026-06-10T13:36:00Z",
+  "title": "20 Intermarket Trading Strategies",
+  "language": "en",
+  "quoted_text": "Adding VIX introduces a second reason to change exposure. The archive counted 19 trades. Put the individual entry and exit dates next to an unfiltered trend rule and inspect which trades disappeared. With so few switches, one avoided decline or one missed recovery can dominate the apparent advantage of the filter. MOVE measures implied volatility in the US Treasury market.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Put the individual entry and exit dates next to an unfiltered trend rule and inspect which trades disappeared.",
+  "exit_rule": "Put the individual entry and exit dates next to an unfiltered trend rule and inspect which trades disappeared.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The archive counted 19 trades. Put the individual entry and exit dates next to an unfiltered trend rule and inspect which trades disappeared.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 19,
+    "period": null,
+    "raw": [
+      "19 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Put the individual entry and exit dates next to an unfiltered trend rule and inspect which trades disappeared."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

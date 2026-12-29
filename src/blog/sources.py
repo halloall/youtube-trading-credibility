@@ -97,6 +97,68 @@ def load_sources(path: str | Path | None = None) -> list[BlogChannel]:
     return channels
 
 
+EXTRA_SOURCES_FILE = Path("config/blog_extra_sources.yaml")
+
+
+def load_extra_sources(
+    channels: list[BlogChannel],
+    path: str | Path | None = EXTRA_SOURCES_FILE,
+) -> list[BlogChannel]:
+    """Merge extra free source entries from config/blog_extra_sources.yaml."""
+    file_path = Path(path) if path else None
+    if file_path is None or not file_path.is_file():
+        return channels
+    try:
+        raw = yaml.safe_load(file_path.read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        return channels
+    entries = raw.get("channels", []) if isinstance(raw, dict) else []
+    extras: dict[str, list[BlogSource]] = {}
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        channel_id = str(item.get("channel_id") or "").strip()
+        if not channel_id:
+            continue
+        for src in item.get("sources") or []:
+            if not isinstance(src, dict):
+                continue
+            extras.setdefault(channel_id, []).append(
+                BlogSource(
+                    type=str(src.get("type") or "none").strip().lower(),
+                    base_url=str(src.get("base_url") or "").strip(),
+                    free=str(src.get("free") or "none").strip().lower(),
+                    match=str(src.get("match") or "none").strip().lower(),
+                    fetchable=bool(src.get("fetchable", False)),
+                    link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
+                    note=str(src.get("note") or "").strip(),
+                )
+            )
+    if not extras:
+        return channels
+    merged: list[BlogChannel] = []
+    for channel in channels:
+        added = extras.get(channel.channel_id) or []
+        if not added:
+            merged.append(channel)
+            continue
+        existing_keys = {(s.type, s.base_url, s.link_pattern) for s in channel.sources}
+        new_sources = tuple(
+            s for s in added if (s.type, s.base_url, s.link_pattern) not in existing_keys
+        )
+        merged.append(
+            BlogChannel(
+                name=channel.name,
+                channel_id=channel.channel_id,
+                slug=channel.slug,
+                lang=channel.lang,
+                tracked=channel.tracked,
+                sources=channel.sources + new_sources,
+            )
+        )
+    return merged
+
+
 def _matches(channel: BlogChannel, token: str) -> bool:
     tok = token.strip().casefold().lstrip("@")
     if not tok:

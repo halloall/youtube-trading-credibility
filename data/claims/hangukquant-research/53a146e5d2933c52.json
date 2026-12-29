@@ -1,0 +1,54 @@
+{
+  "claim_id": "53a146e5d2933c52",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "d9ee4e70923d4563",
+  "source_url": "https://www.research.hangukquant.com/p/notes-on-quant-infrastructures",
+  "published_at": "2024-11-29T17:32:29Z",
+  "title": "Notes on Quant Infrastructures",
+  "language": "en",
+  "quoted_text": "For example - if it is trend following on monthly data, you can use a pen and piece of paper. If it is fx carry on short rate differentials, you probably need a computer program. If it is market making in EURUSD - you need sophisticated algorithms with latency, queue and estimations for adverse selection.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

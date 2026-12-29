@@ -1,0 +1,64 @@
+{
+  "claim_id": "7fe0bf5d966a457e",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "64d1bbbc5284de69",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/backtest-moving-average-strategy-backtrader-python",
+  "published_at": "2026-09-07T08:03:17Z",
+  "title": "PyQuant News: How to backtest a moving average strategy with Backtrader Python",
+  "language": "en",
+  "quoted_text": "If you've wondered whether a rule like \"buy when the short-term average crosses above the long-term average\" actually makes money, backtrader lets you answer that question with code instead of guesswork. This step-by-step backtrader walkthrough covers the foundations.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If you've wondered whether a rule like \"buy when the short-term average crosses above the long-term average\" actually makes money, backtrader lets you answer that question with code instead of guesswork.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1464
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "If you've wondered whether a rule like \"buy when the short-term average crosses above the long-term average\" actually makes money, backtrader lets you answer that question with code instead of guesswork."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

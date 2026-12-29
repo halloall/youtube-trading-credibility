@@ -17,16 +17,23 @@ red/black/gray band on its own.** The bands come from the rule backtests only.
   - `claim`: the date stated in the claim itself (`published_at`).
   - `video`: the upload date of the claim's source video id from the channel
     catalog (`data/youtube/catalog.jsonl` or `catalog.json`; the
-    `published_at`/`upload_date` field).
+    `published_at`/`upload_date` field). If a catalog row has no upload date,
+    the real publish date from the video's public YouTube watch page
+    (`publishDate`) is used, stored in `data/forward/video_dates.json` and read
+    by `src/forward/scorer.py`.
   - `post`: the post date of the claim's blog or Telegram post id from the blog
-    index or post files.
+    index or post files (the feed/RSS `pubDate`, sitemap `lastmod`, or article
+    page metadata date).
   - `none`: no date source exists. The claim stays excluded and is not scored.
 - The call date is the UTC date of that source date. The source video id or post
   id is already stored on the claim (`source_id`, or `video_id`/`post_id`).
 - The catalog had some video rows with no `published_at`. Their upload dates
-  were filled from the video's public YouTube watch page and recorded in
+  were filled from the video's public YouTube watch page with
+  `scripts/forward/fetch_video_dates.py` and recorded in
   `data/forward/video_dates.json`. No date is guessed from titles or
-  descriptions.
+  descriptions. On 2026-12-29 all 371 no-date claims (64 video ids, plus 5 more
+  video ids after the wider alias map) got a real watch-page date; `no_date` is
+  0 and every dated directional claim stays in scoring.
 - A call on an old video is scored from the video's date, so a 2023 claim is
   measured in 2023, not today.
 - A claim with more than one stored asset becomes one call per asset, with
@@ -66,6 +73,14 @@ is `src/forward/aliases.py`.
 - Daily series `DIA`, `IWM` and `ETH-USD` were added through
   `scripts/build_daily.py` (yfinance pipeline, Parquet zstd 17) so the Dow,
   Russell 2000 and Ethereum rules have a stored ticker.
+- Daily series `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD` and `BNB-USD` were
+  added on 2026-12-29 through the same script. `DXY` uses Yahoo symbol
+  `DX-Y.NYB` (ICE US Dollar Index) stored under `ticker=DXY`; Yahoo has no
+  plain `DXY` quote. Explicit aliases map `DOGE`, `SOL` and `BNB` (plus names
+  in English and Chinese) to the stored `-USD` series. All 15 unknown-ticker
+  claims from the previous run now get a price. One new unknown ticker
+  (`EURUSD`, HangukQuant Research) stays excluded with the unknown-ticker
+  reason.
 
 ## Deduplication for scoring
 
@@ -150,6 +165,9 @@ is `src/forward/aliases.py`.
 
 ## Outputs
 
+- `data/forward/video_dates.json`: watch-page publish dates for catalog video
+  rows that had no upload date (filled by
+  `scripts/forward/fetch_video_dates.py`).
 - `data/forward/calls.json`: every eligible deduplicated call with call date,
   `date_source` (`claim`, `video` or `post`), entry date and price, asset source
   and detail, `repeat_count`, each horizon's numbers and status.

@@ -1,0 +1,61 @@
+{
+  "claim_id": "26fb9048847f3c9d",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8c1aadc187478a77",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pullback-trading-strategies",
+  "published_at": "2025-11-04T10:03:00Z",
+  "title": "57 Pullback Trading Strategies for Buying Weakness",
+  "language": "en",
+  "quoted_text": "SPY DeMarker reversal study. Weak closes, bands and volume 30. Stochastic pullback in an uptrend A moving average establishes the direction of SPY’s trend. The stochastic oscillator locates the close within its recent range and times the dip. Across 195 trades, the study reported a 0.6% average gain and a 14% maximum drawdown.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Across 195 trades, the study reported a 0.6% average gain and a 14% maximum drawdown.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 14.0,
+    "multiple": null,
+    "trade_count": 195,
+    "period": null,
+    "raw": [
+      "0.6%",
+      "14%",
+      "195 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

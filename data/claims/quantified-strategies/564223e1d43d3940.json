@@ -1,0 +1,54 @@
+{
+  "claim_id": "564223e1d43d3940",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "3c854dacc0c4dc06",
+  "source_url": "https://quantifiedstrategies.substack.com/p/volatility-trading-strategies",
+  "published_at": "2026-04-15T13:14:00Z",
+  "title": "29 Volatility Trading Strategies Using the VIX and Price Ranges",
+  "language": "en",
+  "quoted_text": "QQQ trend filter with VIX study. 14. Williams VIX Fix This price-based indicator estimates signs of selling pressure using the underlying market’s own prices. It can be calculated where a liquid options-based volatility index is unavailable. It is a proxy and can disagree with the actual VIX. Williams VIX Fix study.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This price-based indicator estimates signs of selling pressure using the underlying market’s own prices.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

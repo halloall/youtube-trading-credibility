@@ -1,0 +1,69 @@
+{
+  "claim_id": "4bbdb6fafce5d74e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7fcb97ce43872666",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trend-following-trading-strategies",
+  "published_at": "2026-01-15T11:20:00Z",
+  "title": "39 Trend Following Trading Strategies and the Signals Behind Them",
+  "language": "en",
+  "quoted_text": "A Donchian channel marks the extremes of a recent price range. A move beyond the range signals that a trend may be starting. Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004. Trades averaged 4.9%, 51% won, and the largest peak-to-trough decline was 18%. Monthly Donchian breakout study.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Trades averaged 4.9%, 51% won, and the largest peak-to-trough decline was 18%.",
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004. Trades averaged 4.9%, 51% won, and the largest peak-to-trough decline was 18%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 78,
+    "period": null,
+    "raw": [
+      "4.9%",
+      "51%",
+      "18%",
+      "78 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

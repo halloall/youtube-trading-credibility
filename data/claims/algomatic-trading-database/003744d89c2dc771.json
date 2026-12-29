@@ -1,0 +1,61 @@
+{
+  "claim_id": "003744d89c2dc771",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "0f4c104885899643",
+  "source_url": "https://algomatictrading.substack.com/p/the-mar-ratio-is-the-only-metric",
+  "published_at": "2025-08-10T10:00:27Z",
+  "title": "The MAR Ratio is the Only Metric That Matters for Your Trading Success",
+  "language": "en",
+  "quoted_text": "My benchmark for a well-diversified, actively managed portfolio: 1.0+ MAR Ratio (Minimum Target): This should be the goal for any serious trading portfolio. Consistently achieving a MAR Ratio above 1.0 means you are generating more in annual returns than your worst historical drawdown, indicating superior risk management and capital preservation.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "1.0+ MAR Ratio (Minimum Target): This should be the goal for any serious trading portfolio.",
+  "stop_rule": null,
+  "target_rule": "1.0+ MAR Ratio (Minimum Target): This should be the goal for any serious trading portfolio.",
+  "risk_rule": "Consistently achieving a MAR Ratio above 1.0 means you are generating more in annual returns than your worst historical drawdown, indicating superior risk management and capital preservation.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "1.0+ MAR Ratio (Minimum Target): This should be the goal for any serious trading portfolio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

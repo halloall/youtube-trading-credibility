@@ -1,0 +1,72 @@
+{
+  "claim_id": "8c7e647682137f19",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "1757b5ebae59324d",
+  "source_url": "https://quantifiedstrategies.substack.com/p/gap-trading-strategies",
+  "published_at": "2026-11-22T10:31:31Z",
+  "title": "7 Gap Trading Strategies: When Should You Fade or Follow the Gap?",
+  "language": "en",
+  "quoted_text": "The published test bought at the session open and held for 60 minutes. It did not require a full gap fill to show a profit. From September 2016 through September 2026 the study recorded about 157 trades, around 64% winners and a profit factor above 2 before costs. Because entry is at the opening print, slippage is worth testing separately. 3. SPY unfilled gap",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Because entry is at the opening print, slippage is worth testing separately.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "It did not require a full gap fill to show a profit. From September 2016 through September 2026 the study recorded about 157 trades, around 64% winners and a profit factor above 2 before costs.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 157,
+    "period": null,
+    "raw": [
+      "64%",
+      "157 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2164,
+    4527
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The published test bought at the session open and held for 60 minutes."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

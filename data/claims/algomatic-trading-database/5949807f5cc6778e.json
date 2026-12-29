@@ -1,0 +1,55 @@
+{
+  "claim_id": "5949807f5cc6778e",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6dcce23542f812e3",
+  "source_url": "https://algomatictrading.substack.com/p/how-correlation-between-strategies",
+  "published_at": "2026-04-12T08:59:22Z",
+  "title": "How Correlation Between Strategies Affects Your Portfolio Risk",
+  "language": "en",
+  "quoted_text": "A Simple Example: The Same Strategy Twice Imagine you run a mean-reversion strategy on the S&P 500. It goes through a rough time in a trending market, say a sustained uptrend where every pullback just keeps going. That’s a normal rough patch for that type of strategy. Now imagine you add a second strategy, also mean-reversion, also on a major equity index.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

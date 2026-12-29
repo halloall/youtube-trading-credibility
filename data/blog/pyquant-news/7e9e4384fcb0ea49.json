@@ -1,0 +1,16 @@
+{
+  "item_id": "7e9e4384fcb0ea49",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How to make amazing dashboards to easily power alpha analysis",
+  "published_at": "2023-08-19T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/make-amazing-dashboards-easily-power-alpha",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2605,
+  "text": "How to make amazing dashboards to easily power alpha analysis\n\nPrincipal component analysis (PCA) is used widely in data science. It’s a way to reduce the number of dimensions in a data set.\n\nIt's also used in quant finance to find alpha.\n\nIn a stock portfolio, a dimension might be a column of returns for one of the stocks.\n\nOnce you get the model built, you could spend your time tweaking the code.\n\nOr, you can do it in an interactive dashboard to power your alpha analysis!\n\nToday, we’ll build a Plotly Dash app that displays information about a factor analysis.\n\nLet’s go!\n\nPCA isolates the statistical return drivers of a portfolio. These drivers are called “alpha factors” (or just factors) because they create returns that are not explained by a benchmark.\n\nQuants use factors in trading strategies.\n\nFirst, they isolate the components. Then they buy the stocks with the largest exposure to a factor and sell the stocks with the smallest exposure to a factor.\n\nToday, we’ll create a Plotly Dash app that accepts a list of ticker symbols, identifies the principal components of their returns, and generates plots to visualize the top factors.\n\nImports and set up\n\nAll the code we’ll write should be in a Python file called app.py. Make sure you install Dash, Dash Bootstrap Components, and Plotly.\n\nLet’s get the imports out of the way.\n\nBuild the app components\n\nInitialize the app and construct the components of the user interface.\n\nStart with the text field to enter the list of ticker symbols, the dropdown to select the number of components, the date picker to select the range of data, and the submit button to run the app.\n\nCombine the form elements and placeholders for visualizations to form the app layout.\n\nDash lets you build columns and rows in a typical grid layout using Python classes. These are then styled with the Bootstrap style library.\n\nBuild the callback\n\nThis code implements a callback function, update_graphs, which ties our user inputs to the visualization outputs.\n\nEvery time the user presses the submit button, this function fetches the data, performs the PCA, and updates the visualizations.\n\nYou define a callback by using the callback decorator provided by Dash.\n\nThis decorator specifies which component properties to watch (Input) and which to update (Output). In our app, clicking the submit button triggers the callback function.\n\nThe callback parses the user inputs, downloads data, completes PCA, and generates the visualizations.\n\nWhen you’re ready, to to the command line and run python app.py. Then open your browser to the URL that prints on the screen."
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "a08a95096e3b6f29",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Paradex and Bybit examples",
+  "published_at": "2024-11-22T17:51:37Z",
+  "url": "https://www.research.hangukquant.com/p/paradex-and-bybit-examples",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 999,
+  "text": "Last week, we released the Paradex wrapper:\n\nParadex released. 2 day notice for discount\n\nThe example scripts for using our paradex and bybit wrappers have been published - do note that these are gateway compatible, and you can test out the market-maker scripts on it too!\n\nWe have put in a lot of effort into the wrapper suites - currently I run a global cross-exchange arbitrage across ~5 exchanges using quantpylib as the infra, and just about 500~lines of driver code! The endpoints are implemented to be seamless - and we take care of all of the legwork such as schema normalization, request pagination and so on. For instance - in Bybit, you will receive order retrievals in pages, and positions by settlement assets -we string all of these together so you don’t have to worry about exchange idiosyncrasies).\n\nquantpylib is our community github repo intended for learning and trading:\n\nHangukQuant Community Github Repo\n\nIn fact, the WooX wrapper is ready to be used and announced in due time."
+}

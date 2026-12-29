@@ -1,0 +1,56 @@
+{
+  "claim_id": "b626639a38285e51",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "565b0b224b1732a5",
+  "source_url": "https://algomatictrading.substack.com/p/inside-the-algomatic-strategy-library-ddf",
+  "published_at": "2026-05-10T16:25:06Z",
+  "title": "Inside the Algomatic Strategy Library - (May 2026 Update)",
+  "language": "en",
+  "quoted_text": "Equity Indices | Mean Reversion | Released July 2025 #7 Stochastic Extremes on Gold Gold | Mean Reversion | Released August 2025 #8 Donchian Channel Breakout Nasdaq100/Commodities | Trend Following | Released September 2025 #9 5-Day Mean Reversion Nasdaq100/SP500 | Mean Reversion | Released September 2025",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

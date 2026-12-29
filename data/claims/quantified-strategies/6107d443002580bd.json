@@ -1,0 +1,73 @@
+{
+  "claim_id": "6107d443002580bd",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "1757b5ebae59324d",
+  "source_url": "https://quantifiedstrategies.substack.com/p/gap-trading-strategies",
+  "published_at": "2026-11-22T10:31:31Z",
+  "title": "7 Gap Trading Strategies: When Should You Fade or Follow the Gap?",
+  "language": "en",
+  "quoted_text": "Do you buy the strength or sell the gap? Our QQQ research includes both trades. They ask different questions about what happens after the opening bell. These seven gap trading strategies cover S&P 500 and Nasdaq-100 futures and the SPY and QQQ ETFs. Each section links to the study containing its entry and exit rules. What counts as a gap?",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Do you buy the strength or sell the gap? Each section links to the study containing its entry and exit rules.",
+  "exit_rule": "Do you buy the strength or sell the gap? Each section links to the study containing its entry and exit rules.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They ask different questions about what happens after the opening bell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "These seven gap trading strategies cover S&P 500 and Nasdaq-100 futures and the SPY and QQQ ETFs."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

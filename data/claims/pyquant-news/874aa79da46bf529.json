@@ -1,0 +1,52 @@
+{
+  "claim_id": "874aa79da46bf529",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "6c0ce0b1882342ec",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/how-improve-profits-portfolio-hedge",
+  "published_at": "2024-11-02T00:00:00Z",
+  "title": "PyQuant News: How to improve profits with a portfolio hedge",
+  "language": "en",
+  "quoted_text": "This involves subtracting the product of beta and benchmark returns from the portfolio returns, effectively reducing market exposure. This is like saying “we’re short beta shares of QQQ and long the portfolio.” We perform another regression analysis on the hedged returns against the benchmark to evaluate the hedging effectiveness.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

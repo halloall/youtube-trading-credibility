@@ -413,3 +413,54 @@ channels:
     assert summary["totals"]["sources_skipped"] == 1
     assert summary["skipped"][0]["type"] == "patreon"
     assert summary["skipped"][0]["reason"] == "paid / members only"
+
+
+def test_feed_pubdate_is_stored_when_article_page_has_no_date(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: Feed Date Channel
+    channel_id: web-feeddate
+    slug: feed-date
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://example.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+""",
+        encoding="utf-8",
+    )
+    feed_xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Dated by feed</title><link>https://example.com/p/dated-by-feed</link><pubDate>Mon, 28 Dec 2026 10:16:22 GMT</pubDate></item>
+</channel></rss>"""
+    article_html = (
+        "<html><body><article><h1>Dated by feed</h1>"
+        "<p>Buy SPY when the 20-day moving average crosses above the 50-day moving average "
+        "and sell after ten trading days with a stop below the prior low. "
+        "This paragraph is long enough to pass the article text check.</p>"
+        "</article></body></html>"
+    )
+    fake = FakeFetcher(
+        {
+            "https://example.com/feed": feed_xml,
+            "https://example.com/p/dated-by-feed": article_html,
+        }
+    )
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=5,
+        fetcher=fake,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 1
+    items = load_all_items(data_dir)
+    assert len(items) == 1
+    assert items[0]["published_at"] == "2026-12-28T10:16:22Z"
+    assert items[0]["url"] == "https://example.com/p/dated-by-feed"

@@ -1,0 +1,16 @@
+{
+  "item_id": "95c33833589bf6a8",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Exciting Additions to Quantpylib",
+  "published_at": "2024-05-06T16:37:35Z",
+  "url": "https://www.research.hangukquant.com/p/exciting-additions-to-quantpylib",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1670,
+  "text": "In our last post, we used our GeneticRegression library released to take a look at crypto trend following returns, with code:\n\nDual Momentum in Cryptocurrencies?\n\nAnd yet again, we have more features. We added to the list of genetic primitives the functions:\n\ntanh\n\nsigmoid\n\ndot products\n\nweighted mean\n\nvolume weighted moving averages\n\nvolume weighted variance, standard deviation\n\nFor those of you who do not know what the volume statistics do, read my previous post on dual momentum. For those of you who do not know tanh and sigmoid functions, they are vanishing gradient functions that work well as predictor transforms when the input variable is subject to large tails. They should be useful for generating your signal outputs. If you want an example, here is a paper by Bouchaud fitting trend signals to a hyperbolic tangent:\n\nThe updated list of primitives: https://hangukquant.github.io/simulator/gene/#list-of-primitives\n\nThe quantpylib repo can be accessed by commenting your Github ID here:\n\nHangukQuant Community Github Repo\n\nI have also cleaned up the repo’s deprecated code, and cleaned up the various dependency files into a single requirements.txt. You can simple run the bash script ./install.sh and you should be good to go, to run all examples. Works for me on AWS Linux, Mac and Windows envs.\n\nNot yet in the official documentation, but an exciting development is that the cotyledons of an order gateway can actually be seen in the repo. I am writing out the code now as we speak.\n\nThe integration between data pipeline, alpha research, alpha backtesting and alpha execution should be an absolutely beautiful process, once the gateway is rolled out."
+}

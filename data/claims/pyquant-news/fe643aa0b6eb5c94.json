@@ -1,0 +1,91 @@
+{
+  "claim_id": "fe643aa0b6eb5c94",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a68e0092e1c66d4b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/technical-analysis-tools-for-options-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Technical Analysis Tools for Options Trading",
+  "language": "en",
+  "quoted_text": "Histogram: Represents the difference between the MACD line and the signal line. When the MACD line crosses above the signal line, it generates a bullish signal, suggesting it may be a good time to buy call options. Conversely, when the MACD line crosses below the signal line, it generates a bearish signal, suggesting it may be a good time to buy put options. 5. Fibonacci Retracement",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When the MACD line crosses above the signal line, it generates a bullish signal, suggesting it may be a good time to buy call options. Conversely, when the MACD line crosses below the signal line, it generates a bearish signal, suggesting it may be a good time to buy put options.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3239,
+    5626
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When the MACD line crosses above the signal line, it generates a bullish signal, suggesting it may be a good time to buy call options."
+      },
+      {
+        "block": "crossover",
+        "indicator": "MACD",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "When the MACD line crosses above the signal line, it generates a bullish signal, suggesting it may be a good time to buy call options."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Conversely, when the MACD line crosses below the signal line, it generates a bearish signal, suggesting it may be a good time to buy put options."
+      },
+      {
+        "block": "crossover",
+        "indicator": "MACD",
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "Conversely, when the MACD line crosses below the signal line, it generates a bearish signal, suggesting it may be a good time to buy put options."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

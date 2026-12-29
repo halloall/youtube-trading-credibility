@@ -1,0 +1,61 @@
+{
+  "claim_id": "a247efb55b30c877",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "d54e35334456b6ec",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/alpaca-trading-fees-explained-estimated-python",
+  "published_at": "2026-09-08T08:03:35Z",
+  "title": "PyQuant News: Alpaca trading fees explained and estimated with Python",
+  "language": "en",
+  "quoted_text": "Data subscription fees Alpaca offers free real-time price data through its basic plan, sourced from IEX. This data covers a subset of the market, not all exchanges. If you want price quotes collected from all major US exchanges in one feed, you'll need a paid subscription. The cost depends on your plan tier and whether you qualify as a professional or non-professional subscriber.",
+  "asset_class": "equity",
+  "assets": [
+    "IEX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This data covers a subset of the market, not all exchanges.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "IEX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "This data covers a subset of the market, not all exchanges."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,16 @@
+# Extra free written sources for existing channels.
+# Merged into data/youtube/sources.yaml by the blog runner when present.
+# Use this file when a site has more free public sections that the seed
+# registry does not list yet. Same fields as data/youtube/sources.yaml.
+version: 1
+updated: "2026-12-29"
+channels:
+  - channel_id: web-pyquantnews
+    sources:
+      - type: sitemap
+        base_url: https://www.pyquantnews.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/free-python-resources/[^/]+$'
+        note: "Free Python resources and trading tutorials section (234 posts); public sitemap, article pages are free."

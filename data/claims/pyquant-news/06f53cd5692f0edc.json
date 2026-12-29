@@ -1,0 +1,64 @@
+{
+  "claim_id": "06f53cd5692f0edc",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "9db76aed31fb1934",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/backtest-a-mean-reversion-strategy-quick-and-easy",
+  "published_at": "2025-06-14T00:00:00Z",
+  "title": "PyQuant News: Backtest a mean reversion strategy (quick and easy)",
+  "language": "en",
+  "quoted_text": "We define functions to handle trading logic and portfolio rebalancing. These functions form the core of our trading algorithm. We gather factor data before trading starts, rebalance our portfolio at the end of each month, and execute trades to achieve our target allocations. The algorithm aims to go long on stocks with low mean reversion scores and short those with high scores. Run our backtest",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The algorithm aims to go long on stocks with low mean reversion scores and short those with high scores.",
+  "exit_rule": "We gather factor data before trading starts, rebalance our portfolio at the end of each month, and execute trades to achieve our target allocations.",
+  "stop_rule": null,
+  "target_rule": "We gather factor data before trading starts, rebalance our portfolio at the end of each month, and execute trades to achieve our target allocations.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2051,
+    3936
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We gather factor data before trading starts, rebalance our portfolio at the end of each month, and execute trades to achieve our target allocations."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

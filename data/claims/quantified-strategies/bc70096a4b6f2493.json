@@ -1,0 +1,70 @@
+{
+  "claim_id": "bc70096a4b6f2493",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9850c2a32cf60885",
+  "source_url": "https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies",
+  "published_at": "2026-02-19T12:54:27Z",
+  "title": "Five Algorithmic Trading Strategies for the Stock Market",
+  "language": "en",
+  "quoted_text": "We use the DeMarker indicator to time buy signals. The DeMarker is an oscillator ranging between 0 and 100, signaling overbought and oversold conditions. Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high. Backtesting on the S&P 500 shows a steadily upward-sloping equity curve.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We use the DeMarker indicator to time buy signals. Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high.",
+  "exit_rule": "Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

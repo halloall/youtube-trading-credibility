@@ -1,0 +1,16 @@
+{
+  "item_id": "3f71c4b0bfff1fde",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: Create beautiful stock price charts (in 1 line of code)",
+  "published_at": "2024-05-04T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/create-beautiful-stock-price-charts-1-line-of-code",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2531,
+  "text": "Create beautiful stock price charts (in 1 line of code)\n\nVisualizing data is the first step to analyzing it effectively. It’s the first step in spotting trends, patterns, and anomalies that could inform your trading decisions.\n\nYet, most individuals attempt to build stock price charts themselves using libraries like Matplotlib, which, while powerful, can be painful.\n\nMatplotlib has a steep learning curve and a time-consuming setup for specialized financial charts.\n\nThere’s a better way.\n\nAfter reading today’s newsletter, you’ll be able to skip the complex coding part and jump straight back to what matters: analyzing the market.\n\nLet’s go!\n\nmplfinance is designed for financial data visualization. It makes creating detailed candlestick, OHLC, and other financial charts easy.\n\nIt was originally part of the matplotlib library. It has since been spun off as an independent project.\n\nmplfinance abstracts away the complexity of Matplotlib. Despite its simplicity, we still benefit from Matplotlib’s power.\n\nmplfinance is for market data analysts who need to quickly visualize market data but don’t want to waste time with Matplotlib.\n\nLet’s see some examples of how it works.\n\nWe’ll import yFinance to quickly download market prices.\n\nThe default chart type is a simple OHLC plot.\n\nThe result is a simple OHLC chart.\n\nCreate beautiful stock price charts. Visualizing data is the first step to analyzing it effectively. Do it with mplfinance.\n\nBy adding the type argument, we can define the plot type.\n\nThe result is a candle chart.\n\nSome people like simple line charts.\n\nThe result is a line chart.\n\nOther people like more complex charts like Renko charts.\n\nThe result is a Renko chart.\n\nWe can also include moving averages to the plot. Use a single number for a single moving average. Use a tuple of numbers for several.\n\nThe result is an OHLC chart with a 15 period moving average.\n\nLet’s include three moving averages.\n\nThe result is a candle chart with 7, 15, and 21 day moving averages.\n\nWe can also include volume.\n\nThe result is a candle chart with multiple moving averages plotted with volume.\n\nWe can include non-trading days as well.\n\nThe result is the same as above including non-trading days (note the gaps in the volume bars).\n\nmplfinance handles intraday charting too.\n\nThe result is a 1-minute chart showing the last 100 minutes of prices.\n\nYour next steps\n\nmplfinance has many chart types, including animations. Next time you’re analyzing asset price data, consider using mplfinance to speed up your analysis."
+}

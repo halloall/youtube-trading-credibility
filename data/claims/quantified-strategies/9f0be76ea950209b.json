@@ -1,0 +1,63 @@
+{
+  "claim_id": "9f0be76ea950209b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "f774bf31d055c039",
+  "source_url": "https://quantifiedstrategies.substack.com/p/quantified-strategies-on-linkedin",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Quantified Strategies on LinkedIn: Backtested Trading Strategies",
+  "language": "en",
+  "quoted_text": "Trading ideas you can turn into rules Does the S&P 500 tend to rebound after several down days? Do overnight returns behave differently from regular-session returns? Does a moving-average filter change how a pullback strategy behaves? Each question gets more useful when you can define it precisely. “Enter at the next open after three consecutive lower closes” gives you a condition you can test.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "“Enter at the next open after three consecutive lower closes” gives you a condition you can test.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "“Enter at the next open after three consecutive lower closes” gives you a condition you can test."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

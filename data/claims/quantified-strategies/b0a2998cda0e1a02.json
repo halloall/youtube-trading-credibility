@@ -1,0 +1,66 @@
+{
+  "claim_id": "b0a2998cda0e1a02",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5333c5af9b0d5f26",
+  "source_url": "https://quantifiedstrategies.substack.com/p/10-best-trading-instagram-accounts",
+  "published_at": "2026-08-19T13:16:00Z",
+  "title": "10 Best Trading Instagram Accounts to Follow",
+  "language": "en",
+  "quoted_text": "@quantifiedstrategies Is a dip a good time to buy? Our Instagram post on buying dips in QQQ tests that idea on a fund that tracks the Nasdaq-100. We started with one indicator that flags sharp pullbacks (RSI), then added two checks: which way the market was trending and where the price stood relative to the average price weighted by trading volume.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "trending",
+  "entry_rule": "Is a dip a good time to buy? Our Instagram post on buying dips in QQQ tests that idea on a fund that tracks the Nasdaq-100.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We started with one indicator that flags sharp pullbacks (RSI), then added two checks: which way the market was trending and where the price stood relative to the average price weighted by trading volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

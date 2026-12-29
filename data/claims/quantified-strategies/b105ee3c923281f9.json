@@ -1,0 +1,61 @@
+{
+  "claim_id": "b105ee3c923281f9",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8c1aadc187478a77",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pullback-trading-strategies",
+  "published_at": "2025-11-04T10:03:00Z",
+  "title": "57 Pullback Trading Strategies for Buying Weakness",
+  "language": "en",
+  "quoted_text": "Seven describes the lookback, so a trader can hold the position longer than a week. SPY can keep falling after the entry. The rule gives the trader a way to recognize a rebound, but the price at that exit can still be below the purchase price. A backtest that buys at the closing price also assumes a fill at a price known for certain only once the session ends.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "SPY can keep falling after the entry.",
+  "exit_rule": "The rule gives the trader a way to recognize a rebound, but the price at that exit can still be below the purchase price.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The rule gives the trader a way to recognize a rebound, but the price at that exit can still be below the purchase price."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,55 @@
+{
+  "claim_id": "edd27dfe1fd18b2e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a889e3b8215ad203",
+  "source_url": "https://quantifiedstrategies.substack.com/p/leveraged-etf-trading-strategies",
+  "published_at": "2026-08-03T14:00:00Z",
+  "title": "5 Leveraged ETF Trading Strategies",
+  "language": "en",
+  "quoted_text": "Now replace the cash with another equity strategy. The second position has its own exposure and can move at the same time. Adding the two dollar allocations alone will not reveal how much the account may gain or lose on a Nasdaq sell-off. In the annual TQQQ/BTAL example, a 33% TQQQ allocation starts with roughly 99% of account capital in daily Nasdaq-equivalent exposure through that one sleeve.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Adding the two dollar allocations alone will not reveal how much the account may gain or lose on a Nasdaq sell-off.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "In the annual TQQQ/BTAL example, a 33% TQQQ allocation starts with roughly 99% of account capital in daily Nasdaq-equivalent exposure through that one sleeve.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "33%",
+      "99%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "ead9cc93091e3995",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7fcb97ce43872666",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trend-following-trading-strategies",
+  "published_at": "2026-01-15T11:20:00Z",
+  "title": "39 Trend Following Trading Strategies and the Signals Behind Them",
+  "language": "en",
+  "quoted_text": "A more volatile market must travel farther from its moving average to clear the upper band. In our S&P 500 test beginning in 1960, 58 trades produced a 5.7% compound annual return excluding dividends. Exposure was 64% and maximum drawdown reached 30%. Bollinger Band breakout study. 4. Stocks near a 52-week high This setup looks for stocks trading near their highest price of the past year.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "In our S&P 500 test beginning in 1960, 58 trades produced a 5.7% compound annual return excluding dividends. Exposure was 64% and maximum drawdown reached 30%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 58,
+    "period": null,
+    "raw": [
+      "5.7%",
+      "64%",
+      "30%",
+      "58 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

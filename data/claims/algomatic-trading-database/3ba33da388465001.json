@@ -1,0 +1,61 @@
+{
+  "claim_id": "3ba33da388465001",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "0f4c104885899643",
+  "source_url": "https://algomatictrading.substack.com/p/the-mar-ratio-is-the-only-metric",
+  "published_at": "2025-08-10T10:00:27Z",
+  "title": "The MAR Ratio is the Only Metric That Matters for Your Trading Success",
+  "language": "en",
+  "quoted_text": "they might be over-optimized. It's crucial to remember that a strategy with a lower MAR Ratio (like 0.3) might still be valuable if it offers diversification benefits to your overall portfolio or targets a specific market inefficiency not covered by other robust strategies. For a Portfolio of Strategies: Aim for Excellence",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It's crucial to remember that a strategy with a lower MAR Ratio (like 0.3) might still be valuable if it offers diversification benefits to your overall portfolio or targets a specific market inefficiency not covered by other robust strategies.",
+  "stop_rule": null,
+  "target_rule": "It's crucial to remember that a strategy with a lower MAR Ratio (like 0.3) might still be valuable if it offers diversification benefits to your overall portfolio or targets a specific market inefficiency not covered by other robust strategies.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It's crucial to remember that a strategy with a lower MAR Ratio (like 0.3) might still be valuable if it offers diversification benefits to your overall portfolio or targets a specific market inefficiency not covered by other robust strategies."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

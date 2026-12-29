@@ -1,0 +1,71 @@
+{
+  "claim_id": "e7671a2b12344c9c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "The stochastic oscillator shows where SPY closes within its recent high-to-low range. A weak reading in a rising market can flag a dip after a stretch of stronger prices. The published test had a 14% maximum drawdown. Compare it with the RSI setups to see whether the two indicators find different pullbacks or mostly buy on the same days. Swing strategy 2 and equity curve 5.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Compare it with the RSI setups to see whether the two indicators find different pullbacks or mostly buy on the same days.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The published test had a 14% maximum drawdown.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "14%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2640,
+    5017
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Compare it with the RSI setups to see whether the two indicators find different pullbacks or mostly buy on the same days."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

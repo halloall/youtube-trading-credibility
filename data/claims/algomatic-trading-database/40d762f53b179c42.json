@@ -1,0 +1,54 @@
+{
+  "claim_id": "40d762f53b179c42",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "ef63c8f1ad95ea69",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-4-three-markets-four-behaviors",
+  "published_at": "2025-12-07T07:30:43Z",
+  "title": "Portfolio #4: Three Markets, Four Behaviors",
+  "language": "en",
+  "quoted_text": "When GOLD chops, DAX mean reversion shows strength. When nothing trends, Turnaround Tuesday keeps generating low-frequency, high-quality signals. When volatility spikes, ATR-based sizing naturally contracts exposure. The result is controlled drawdowns and fewer long stagnant periods, which makes the portfolio psychologically executable in real life. Key Takeaways",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "32ea42e6fad44ef3",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "4eff64a6bd8eb2be",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels",
+  "published_at": "2025-03-15T00:00:00Z",
+  "title": "PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels",
+  "language": "en",
+  "quoted_text": "This visualization helps us understand how well our strategy performs compared to passive investing in the S&P 500. The result is a chart that looks like this. You can see that when the strategy takes a position in January 2025, the results diverge from the buy and hold strategy. This results in a Sharpe ratio of 1.03, not quite beating the SPY’s Sharpe ratio of 1.25 over the same period.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You can see that when the strategy takes a position in January 2025, the results diverge from the buy and hold strategy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1685,
+    3411
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "This results in a Sharpe ratio of 1.03, not quite beating the SPY’s Sharpe ratio of 1.25 over the same period."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

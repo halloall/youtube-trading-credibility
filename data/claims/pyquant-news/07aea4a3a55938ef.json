@@ -1,0 +1,64 @@
+{
+  "claim_id": "07aea4a3a55938ef",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a1b1f55efe8af021",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/1-mistake-beginner-options-traders-make-cost-money",
+  "published_at": "2023-04-01T00:00:00Z",
+  "title": "PyQuant News: The 1 mistake beginner options traders make that cost them money",
+  "language": "en",
+  "quoted_text": "An American option is a type of financial contract. It gives the owner the right to buy or sell an underlying asset at a specified price on or before a specified date. Unlike European options, which can only be exercised on the expiration date, American options can be exercised at any time before or on the expiration date.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It gives the owner the right to buy or sell an underlying asset at a specified price on or before a specified date.",
+  "exit_rule": "It gives the owner the right to buy or sell an underlying asset at a specified price on or before a specified date.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2209
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It gives the owner the right to buy or sell an underlying asset at a specified price on or before a specified date."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,54 @@
+{
+  "claim_id": "7c6eee8ca2f46ca4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5f15070649eb2904",
+  "source_url": "https://quantifiedstrategies.substack.com/p/crypto-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "12 Crypto Trading Strategies for Bitcoin and Beyond",
+  "language": "en",
+  "quoted_text": "Another is holding Bitcoin for Monday alone. Those are different trades: a weekly buyer stays exposed after Monday, while a one-day trader needs an exit and pays for a round trip. The source reports weekday returns, so it should not be read as a net backtest of repeatedly entering and exiting. Bitcoin returns by weekday. Breakouts across a basket of cryptocurrencies",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The source reports weekday returns, so it should not be read as a net backtest of repeatedly entering and exiting.",
+  "exit_rule": "Those are different trades: a weekly buyer stays exposed after Monday, while a one-day trader needs an exit and pays for a round trip. The source reports weekday returns, so it should not be read as a net backtest of repeatedly entering and exiting.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

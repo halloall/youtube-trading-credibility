@@ -1,0 +1,55 @@
+{
+  "claim_id": "5b80e800bb4ed364",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "3c854dacc0c4dc06",
+  "source_url": "https://quantifiedstrategies.substack.com/p/volatility-trading-strategies",
+  "published_at": "2026-04-15T13:14:00Z",
+  "title": "29 Volatility Trading Strategies Using the VIX and Price Ranges",
+  "language": "en",
+  "quoted_text": "17. ES intraday gap An opening gap in E-mini S&P 500 futures can be measured against recent trading ranges. This gives a gap context and ties the test to a specific session boundary. A futures contract also trades outside US equity hours, so the definition of the open matters. ES intraday gap study. 18.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

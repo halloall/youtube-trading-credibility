@@ -1,0 +1,16 @@
+{
+  "item_id": "e075b9cc1e3ea06e",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "quantpylib.standards orderbook and trades",
+  "published_at": "2024-07-16T16:12:49Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylibstandards-orderbook-and",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1137,
+  "text": "Preview:\n\nWhile we are working on the momentum series, I am going to kick off a new mini series in parallel to talk some of the new features in quantpylib. One of that is the orderbook and trades model. For instance, with the orderbook, we can now compute instantaneous volatility estimates with the l2-book stream using the gateway executor. Furthermore, passing this orderbook into a trade-model, and streaming trade data, we can estimate parameters such as trading intensities for the poisson processing modelling trade arrivals.\n\nThese parameters are direct inputs into the principal equations for determining optimal bid-ask spreads, such as in the Avellaneda and Stoikov papers.\n\nEven though I am fairly (I mean, very) new to market making, my feel from this, also beginner post, is that you guys loved it when I went through my thought process of drafting up a funding arbitrage bot:\n\nCrypto Arbitrage (1 Week Setup)\n\nSo we will discuss the AnS paper, and I will talk about my thoughts on it, as a monkey, and some of my implementations in practice.\n\nCheers~\n\nGithub repo for annual subscribers:\n\nHangukQuant Community Github Repo"
+}

@@ -1,0 +1,52 @@
+{
+  "claim_id": "649e60981acec1f4",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "c3c14a7c551add05",
+  "source_url": "https://www.research.hangukquant.com/p/formulaic-alpha-trade-demo",
+  "published_at": "2024-05-28T13:36:08Z",
+  "title": "Formulaic Alpha Trade Demo",
+  "language": "en",
+  "quoted_text": "Now let’s write the main method - we retrieve our capital, get the contracts available. and get OHLCV: As usual, we set up our genetic alpha, write the fee parameters, inertia, volatility target and so on then we run the backtest on say, the bollinger score momentum:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "As usual, we set up our genetic alpha, write the fee parameters, inertia, volatility target and so on",
+  "stop_rule": null,
+  "target_rule": "As usual, we set up our genetic alpha, write the fee parameters, inertia, volatility target and so on",
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

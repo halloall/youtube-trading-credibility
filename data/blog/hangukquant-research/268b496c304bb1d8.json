@@ -1,0 +1,16 @@
+{
+  "item_id": "268b496c304bb1d8",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "quantpylib.hft.trades/features/stats",
+  "published_at": "2024-07-28T16:12:47Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylibhfttradesfeaturesstats",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 2198,
+  "text": "Few days (well, yesterday) ago, our documentation on the limit-order-book was live:\n\nquantpylib.hft.lob documentation live; and more\n\nNow the internal trade buffer and statistics library is up. We will definitely add more functionalities to this in the weeks to come. We have a nice example, and we will demonstrate how the different components work in this post, through the example of measuring order book liquidity; a similar example is implemented in the Hummingbot trading intensity estimator, but our code uses slightly different logic.\n\nTo compute orderbook liquidity - we fit an exponential decay model for the hit and -lifted amounts against the distance to mid price. This figure is directly related to the Poisson intensity that is often taken as a model for trade arrivals.\n\nLet's stream both the l2-book data and the trades occuring:\n\nAfter twenty minutes, we get some two thousand data points and four hundred trades. Let's fit the exponential function using quantpylib.hft.stats.intensity, and make some plots:\n\nObviously, the sample size is rather small, but we will carry on for the sake of demonstration. Here is the decay function:\n\nValues such as kappa are often used as measures of orderbook liquidity. Higher values of kappa indicate strong decay, hence greater trading near the mid-price. Lower values indicate weak decay - market order sizes often wipe out a few levels in the orderbook and have strong price impact. See Hummingbot implementation of computing trade intensity. In stoikov-avellaneda market making formula, kappa appears as term in optimal spread; see Hummingbot avellaneda_market_making.pyx:\n\nOptimal spread has an additive factor of log(1 + c/kappa), where smaller values of kappa encourages wider maker orders (although I am pretty sure this should be dollar-normalized first).\n\nAnyhow, this shows how the trades, lob and statistics module in the quantpylib.hft can be used together. In practice I would not bother fitting the kappa estimator (at least not live anyway, I might fit it on historical data to get a feel for the base spread) due to the sample size required to get a non-noisy estimate, which would be too slow for updating my quotes.\n\nCheers~"
+}

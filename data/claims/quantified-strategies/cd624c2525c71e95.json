@@ -1,0 +1,64 @@
+{
+  "claim_id": "cd624c2525c71e95",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "85ea46d3ce995c87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/mean-reversion-trading-strategies",
+  "published_at": "2026-02-10T14:01:00Z",
+  "title": "80 Mean Reversion Trading Strategies",
+  "language": "en",
+  "quoted_text": "NQ first-hour rebound. A lower open interrupts recent Nasdaq futures strength. The NQ study isolates a rebound during the first hour after a lower open. Its clock-based exit means that even a partial recovery can count as a winning trade. 51. SPY unfilled gap. Study gaps that survive the entire trading session.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Its clock-based exit means that even a partial recovery can count as a winning trade.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Its clock-based exit means that even a partial recovery can count as a winning trade."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

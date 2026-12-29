@@ -1,0 +1,66 @@
+{
+  "claim_id": "b7feada122094ebe",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "1277b110301d73c3",
+  "source_url": "https://algoadvantage.substack.com/p/049-david-bush-build-a-high-performance",
+  "published_at": "2026-03-26T04:37:10Z",
+  "title": "049 - David Bush - Build a High-Performance Quant Crypto Portfolio",
+  "language": "en",
+  "quoted_text": "Short-term mean reversion short strategies can help reduce the open exposure created by momentum long systems when markets become overheated. Meanwhile, mean reversion long strategies can help offset the drag from momentum short models in a market that tends to snap back upward. In other words, the styles can hedge one another if combined intelligently.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Short-term mean reversion short strategies can help reduce the open exposure created by momentum long systems when markets become overheated. Meanwhile, mean reversion long strategies can help offset the drag from momentum short models in a market that tends to snap back upward.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5703,
+    8058
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Short-term mean reversion short strategies can help reduce the open exposure created by momentum long systems when markets become overheated."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

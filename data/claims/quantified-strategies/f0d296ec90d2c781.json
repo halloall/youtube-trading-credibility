@@ -1,0 +1,76 @@
+{
+  "claim_id": "f0d296ec90d2c781",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5f15070649eb2904",
+  "source_url": "https://quantifiedstrategies.substack.com/p/crypto-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "12 Crypto Trading Strategies for Bitcoin and Beyond",
+  "language": "en",
+  "quoted_text": "Where does a Bitcoin trading day end? Suppose a price level is $70,000. Bitcoin reaches $70,500 at 23:50 UTC, then falls to $69,900 ten minutes later. A trader with a buy order above the level could already be in. A trader waiting for the midnight UTC close would still be out. Now move the chart’s daily cutoff by a few hours and even the closing signal can change.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A trader with a buy order above the level could already be in.",
+  "exit_rule": "These 12 crypto trading strategies cover Bitcoin breakouts, calendar trades and two versions of a trend system tested across ten coins.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2062
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A trader with a buy order above the level could already be in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "These 12 crypto trading strategies cover Bitcoin breakouts, calendar trades and two versions of a trend system tested across ten coins."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,59 @@
+{
+  "claim_id": "f7e9249773a6b05e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "b1e34fdfc519166b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/option-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "6 Option Trading Strategies",
+  "language": "en",
+  "quoted_text": "Before expiration, the options also have time value, so those break-even levels apply only at the end. Can I get the direction right and still lose money? Yes. If you buy a $100 call for $3 and the stock closes at $102 at expiration, the call is worth $2. The stock rose, but you lose $1 per share. Your break-even at expiration was $103.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If you buy a $100 call for $3 and the stock closes at $102 at expiration, the call is worth $2.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before expiration, the options also have time value, so those break-even levels apply only at the end."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

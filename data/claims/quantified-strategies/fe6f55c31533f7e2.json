@@ -1,0 +1,69 @@
+{
+  "claim_id": "fe6f55c31533f7e2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "85ea46d3ce995c87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/mean-reversion-trading-strategies",
+  "published_at": "2026-02-10T14:01:00Z",
+  "title": "80 Mean Reversion Trading Strategies",
+  "language": "en",
+  "quoted_text": "7. Connors’ two-period RSI. Use a fast oscillator that reacts sharply to short declines. Two sessions give the indicator very little memory. That makes it useful for studying brief setbacks, though a single strong day can also erase the oversold reading quickly.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Use a fast oscillator that reacts sharply to short declines.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2186,
+    4448
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Connors’ two-period RSI."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

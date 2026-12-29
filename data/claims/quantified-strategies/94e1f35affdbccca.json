@@ -1,0 +1,70 @@
+{
+  "claim_id": "94e1f35affdbccca",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "Triple RSI pullback The original Triple RSI setup traded SPY infrequently. Applying its conditions to individual Nasdaq-100 stocks gave the rule more chances to trigger. It also introduced a portfolio decision: if ten technology stocks qualify after the same market decline, buying ten names can still leave you with one large bet on a rebound. Triple RSI stock study. 5.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It also introduced a portfolio decision: if ten technology stocks qualify after the same market decline, buying ten names can still leave you with one large bet on a rebound.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1064,
+    3436
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Triple RSI pullback"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

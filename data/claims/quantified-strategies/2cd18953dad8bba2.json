@@ -1,0 +1,79 @@
+{
+  "claim_id": "2cd18953dad8bba2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "34fb74cebb52aeaa",
+  "source_url": "https://quantifiedstrategies.substack.com/p/scalping-trading-strategies",
+  "published_at": "2026-08-19T16:54:00Z",
+  "title": "4 Scalping Trading Strategies: What the Research Shows",
+  "language": "en",
+  "quoted_text": "The intended trade lasts one to three minutes. This is the most discretionary of the four ideas. Two readers can agree that RSI was 58 and still disagree about whether the options activity showed enough buying. The paper includes chart examples, but it leaves room for judgment on the signal and the stop.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Two readers can agree that RSI was 58 and still disagree about whether the options activity showed enough buying.",
+  "exit_rule": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2451,
+    4756
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Two readers can agree that RSI was 58 and still disagree about whether the options activity showed enough buying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "VWAP",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

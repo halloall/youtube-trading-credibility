@@ -1,0 +1,67 @@
+{
+  "claim_id": "441c8727e93950fc",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "81a27ac32957b81c",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/strategic-stock-options-for-upward-trends",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Strategic Stock Options for Upward Trends",
+  "language": "en",
+  "quoted_text": "If ABC’s stock price reaches $120 or higher at expiration, the investor's profit is capped at $15 per share ($20 from the price difference minus the $5 net premium). If the stock price remains below $100, the maximum loss is the $5 premium paid. Cost Efficiency: Lower initial investment compared to buying a single call option. Defined Risk/Reward: Both potential gains and losses are capped.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Cost Efficiency: Lower initial investment compared to buying a single call option.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Defined Risk/Reward: Both potential gains and losses are capped.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If ABC’s stock price reaches $120 or higher at expiration, the investor's profit is capped at $15 per share ($20 from the price difference minus the $5 net premium)."
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If the stock price remains below $100, the maximum loss is the $5 premium paid."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

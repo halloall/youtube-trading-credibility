@@ -1,0 +1,94 @@
+{
+  "claim_id": "d4d1792fbf7e2726",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "937b50357786a51b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/can-simple-changes-improve-the-turtle",
+  "published_at": "2026-11-10T08:38:50Z",
+  "title": "Can Simple Changes Improve the Turtle Trading Strategy? (21% Annual Returns)",
+  "language": "en",
+  "quoted_text": "The paper modified these rules, but it builds on system 2: First, trade long only. Do not sell short. Apply a trend filter. Allow a new long entry only when the previous session’s close is above its 200-day simple moving average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Allow a new long entry only when the previous session’s close is above its 200-day simple moving average.",
+  "exit_rule": "Move the stop to breakeven after a gain of 1R. Sell half the position after a favorable move of four N.",
+  "stop_rule": "Place the initial stop two Ns below the entry price.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    842,
+    3072
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "Allow a new long entry only when the previous session’s close is above its 200-day simple moving average."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "Allow a new long entry only when the previous session’s close is above its 200-day simple moving average."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Place the initial stop two Ns below the entry price."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Move the stop to breakeven after a gain of 1R."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

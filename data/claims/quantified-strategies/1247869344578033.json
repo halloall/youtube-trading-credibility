@@ -1,0 +1,86 @@
+{
+  "claim_id": "1247869344578033",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d03c6279f08a6192",
+  "source_url": "https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following",
+  "published_at": "2026-02-23T09:30:28Z",
+  "title": "Systematic Intraday Trend-Following Strategy",
+  "language": "en",
+  "quoted_text": "Overnight Gap Adjustments: Boundaries are adjusted to account for overnight price gaps, which often reflect sudden shifts in supply and demand. Entry Signals: A long position is taken when the price breaks above the Upper Boundary, signaling strong buying pressure. A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Entry Signals: A long position is taken when the price breaks above the Upper Boundary, signaling strong buying pressure.",
+  "exit_rule": "A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity.",
+  "stop_rule": "Stop Loss: The Volume Weighted Average Price (VWAP) serves as a protective stop.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1481,
+    3857
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "entry",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Entry Signals: A long position is taken when the price breaks above the Upper Boundary, signaling strong buying pressure."
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop Loss: The Volume Weighted Average Price (VWAP) serves as a protective stop."
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

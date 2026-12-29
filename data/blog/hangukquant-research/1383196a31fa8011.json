@@ -1,0 +1,16 @@
+{
+  "item_id": "1383196a31fa8011",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Targeting Risk; Volatility and Leverage Management -28 Pages (With Code)",
+  "published_at": "2022-08-30T09:27:30Z",
+  "url": "https://www.research.hangukquant.com/p/targeting-risk-volatility-and-leverage",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:39:40Z",
+  "char_count": 2055,
+  "text": "In this paper - we talk volatility targeting and leverage targeting. We provide code implementation in Python. We compare variants and include interesting discussions.\n\nA Preview:\n\nHangukQuant’s Newsletter is a reader-supported publication. To receive new posts and support my work, consider becoming a free or paid subscriber.\n\nThe Report (28 Pages) (for ALL):\n\nNotes for Paid Readers:\n\nWe originally had another discussion in mind when writing the pieces of code demonstrated here - we intended to discuss the implementation of a robust, efficient testing engine. However, as we typed up the code, we realised there were some interesting points of discussion, and after making some interesting observations created a (interim) report. While we did not explicitly discuss the Alpha class in detail, we intend to dive deeper into this testing engine in the weeks/months to come. In particular, we believe that this is the minimum requirement any systematic approach needs to address - the computation of edge, the relative allocations of edge and the overall allocations of edge.\n\nHowever, we can do much better. We want to decrease the latency between the birth of an hypothesis and evaluation of its merits by increasing the robustness of our quant tools. We intend to discuss in great detail (for paid readers) how to make this fundamentally ‘solid’ vanilla implementation into a high performance quant tool that we can use to test any trading ideas within minutes and go from programmer to quant.\n\nWe include discussions in code profiling, under the hood optimizations, data buses, Cython-ic and JIT compilers to achieve C-like perfomances in our Python application. We also want to include things like FX converters to allow us to trade multi-FX products. Join us as a paid reader to get access.\n\nAs we mentioned, this year, another of HangukQuant’s objective is to go beyond alpha discussions to talk about creating your own quantitative systems and tools to take you to the next level in your quantitative journey. Look forward to seeing you there."
+}

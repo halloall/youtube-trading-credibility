@@ -1,0 +1,55 @@
+{
+  "claim_id": "d6cbcd67cb099a53",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "85ea46d3ce995c87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/mean-reversion-trading-strategies",
+  "published_at": "2026-02-10T14:01:00Z",
+  "title": "80 Mean Reversion Trading Strategies",
+  "language": "en",
+  "quoted_text": "That makes the study useful for readers who want to research reversals without making a daily decision. 45. SPY Fibonacci reversal. Study a pullback measured against a prior price move. A retracement depends on the swing used as its starting point. Define how those swing points become known before testing, or a tidy historical chart can make entries look easier than they were. 46.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

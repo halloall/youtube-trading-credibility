@@ -1,0 +1,52 @@
+{
+  "claim_id": "3acb24ce37a83374",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "c995cfd603e16e16",
+  "source_url": "https://algomatictrading.substack.com/p/why-volatility-adjusted-sizing-matters",
+  "published_at": "2026-02-08T08:30:52Z",
+  "title": "Why Volatility Adjusted Sizing Matters More Than You Think",
+  "language": "en",
+  "quoted_text": "The metrics look stable. But that smoothness is an artifact of historical averaging not a reflection of the actual risk you’d experience in real-time. Consider two scenarios with the same strategy, same entry/exit logic, trading the same market: Scenario A: March 2020 (COVID crash) ATR (5-day): $45",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Consider two scenarios with the same strategy, same entry/exit logic, trading the same market:",
+  "exit_rule": "Consider two scenarios with the same strategy, same entry/exit logic, trading the same market:",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "But that smoothness is an artifact of historical averaging not a reflection of the actual risk you’d experience in real-time.",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

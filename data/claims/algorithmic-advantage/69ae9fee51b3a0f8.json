@@ -1,0 +1,57 @@
+{
+  "claim_id": "69ae9fee51b3a0f8",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "55d39e39681895ec",
+  "source_url": "https://algoadvantage.substack.com/p/diversification-for-trend-following",
+  "published_at": "2024-07-14T09:25:03Z",
+  "title": "Diversification for Trend Following Models",
+  "language": "en",
+  "quoted_text": "the Donchian Breakout System (DON) moving average crossover system (MAT) regression line breakout system (REG) Darvis Box breakout system (BOX) the Bollinger Band Retracement Entry into Trend system and the Bollinger Band Breakout system (BBB).",
+  "asset_class": "equity",
+  "assets": [
+    "REG"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "the Bollinger Band Retracement Entry into Trend system",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "bollinger",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "REG",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

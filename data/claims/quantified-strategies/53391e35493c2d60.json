@@ -1,0 +1,78 @@
+{
+  "claim_id": "53391e35493c2d60",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "e914e13cb2034a5f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners",
+  "published_at": "2026-03-19T10:04:17Z",
+  "title": "5 Swing Trading Strategies for Beginners",
+  "language": "en",
+  "quoted_text": "But, you only buy if the IBS indicator is below 0.15. Remember, IBS is (Close - Low) / (High - Low). An IBS of 0.15 means that even though the market hit a new 10-day high at some point during the day, it closed in the bottom 15% of its daily range. It’s a “failed” breakout. The market tried to go higher and got rejected. Why buy that?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "But, you only buy if the IBS indicator is below 0.15. Why buy that?",
+  "exit_rule": "Since all five strategies use the same exit rule, there are no conflicts when it comes",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5485,
+    7822
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "But, you only buy if the IBS indicator is below 0.15."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "Since all five strategies use the same exit rule, there are no conflicts when it comes"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

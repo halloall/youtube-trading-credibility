@@ -1,0 +1,77 @@
+{
+  "claim_id": "c6dd2378ce5e5807",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "78551d95fd83bca7",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/backtest-powerful-intraday-trading-strategies",
+  "published_at": "2024-03-02T00:00:00Z",
+  "title": "PyQuant News: Backtest powerful intraday trading strategies",
+  "language": "en",
+  "quoted_text": "Build a unified portfolio Next, we'll set up a portfolio that goes long whenever the fast SMA crosses above the slow SMA and go short when the opposite occurs, across each timeframe. Since hourly signals occur more frequently than daily signals, we'll allocate less capital to more frequent signals.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Next, we'll set up a portfolio that goes long whenever the fast SMA crosses above the slow SMA and go short when the opposite occurs, across each timeframe.",
+  "exit_rule": null,
+  "stop_rule": "Additionally, we'll implement a 20% trailing stop loss (TSL).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1002,
+    3302
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Next, we'll set up a portfolio that goes long whenever the fast SMA crosses above the slow SMA and go short when the opposite occurs, across each timeframe."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 20.0,
+      "unit": "percent",
+      "text": "Additionally, we'll implement a 20% trailing stop loss (TSL)."
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

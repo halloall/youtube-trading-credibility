@@ -1,0 +1,68 @@
+{
+  "claim_id": "07c40718c2e25639",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "5. New high followed by weakness A fresh high tells you SPY has shown strength. This setup waits for a weak finish afterward, giving the trader a chance to buy a dip after that strength. The original study reported about 0.4% per trade on average. If you reproduce it, compare the signal close and the next open, since a small difference in entry price can matter at that scale.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This setup waits for a weak finish afterward, giving the trader a chance to buy a dip after that strength. If you reproduce it, compare the signal close and the next open, since a small difference in entry price can matter at that scale.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This setup waits for a weak finish afterward, giving the trader a chance to buy a dip after that strength. The original study reported about 0.4% per trade on average.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.4%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3016,
+    5395
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you reproduce it, compare the signal close and the next open, since a small difference in entry price can matter at that scale."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,64 @@
+{
+  "claim_id": "1b22982f37492d5f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c9a3257f5f35e817",
+  "source_url": "https://quantifiedstrategies.substack.com/p/price-action-trading-strategies",
+  "published_at": "2026-01-01T09:40:00Z",
+  "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
+  "language": "en",
+  "quoted_text": "The intraday confirmation helps distinguish a persistent recovery from a brief opening bounce. QQQ strong trend day after a down session study. 63. QQQ late gap reversal short A short later in a gap session uses evidence unavailable in the morning. What the market held or gave back during the day is part of the signal. QQQ late gap reversal short study.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "QQQ late gap reversal short A short later in a gap session uses evidence unavailable in the morning.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The intraday confirmation helps distinguish a persistent recovery from a brief opening bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

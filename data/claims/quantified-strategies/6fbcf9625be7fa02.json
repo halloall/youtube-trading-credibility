@@ -1,0 +1,66 @@
+{
+  "claim_id": "6fbcf9625be7fa02",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7fcb97ce43872666",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trend-following-trading-strategies",
+  "published_at": "2026-01-15T11:20:00Z",
+  "title": "39 Trend Following Trading Strategies and the Signals Behind Them",
+  "language": "en",
+  "quoted_text": "Portfolio, intraday and hybrid studies follow. Breakouts and new highs 1. Monthly Donchian breakout A Donchian channel marks the extremes of a recent price range. A move beyond the range signals that a trend may be starting. Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 78,
+    "period": null,
+    "raw": [
+      "78 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

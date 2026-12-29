@@ -1,0 +1,16 @@
+{
+  "item_id": "89fae9b4589ae2e8",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "quantpylib - oms + feeder",
+  "published_at": "2024-09-01T13:20:45Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylib-oms-feeder",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1093,
+  "text": "To all of those who have participated -\n\nit's a birthday giveaway.\n\nI have already emailed the winners of the giveaway. Thank you for supporting me.\n\nIf you did not manage to win, but need special financial assistance in accessing my content - please do email me separately and I am ears to listen.\n\nIn other words, I am working on new modules within quantpylib - this time taking on abit of a tall task. As per title, we are trying to build out the oms and data feeders.\n\nThe quantpylib gateway acts as a connector between the exchange, and this allows us to submit orders, get positions and all. But IMO - there should be another layer of abstraction that ties together multi-exchange functionality as part of trading infra -\n\nSo I am going to spend a good amount of trying to build out a workable infra, and then iteratively make it into hopefully, a powerful infra used in backward, forward testing as well as live trading setups.\n\nThis is my initial, simple API design interface:\n\nand\n\nand you can just check my github branch to see my developing it live. Looking forward to updating you!"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "abcc8704c031fec1",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "64390861d10c3887",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-7-the-ultimate-gold-portfolio",
+  "published_at": "2026-04-19T07:02:52Z",
+  "title": "Portfolio #7: The Ultimate Gold Portfolio + Anniversary Sale",
+  "language": "en",
+  "quoted_text": "A classic breakout system capturing momentum expansions. Works best during strong directional phases when price pushes beyond recent highs. Strategy #7: Gold Stochastic Extremes (2H) A short-term mean-reversion system trading both long and short. Exploits overbought/oversold conditions and benefits from intraday volatility. Strategy #1: MACD Hook (Daily) A momentum-based pullback system.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A short-term mean-reversion system trading both long and short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A classic breakout system capturing momentum expansions."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": 1.0,
+        "value": null,
+        "text": "Strategy #1: MACD Hook (Daily)"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

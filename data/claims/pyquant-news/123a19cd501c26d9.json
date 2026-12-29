@@ -1,0 +1,59 @@
+{
+  "claim_id": "123a19cd501c26d9",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "0a651efb4ebe2d1e",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/build-dollar-neutral-portfolio-avoid-market-volatility",
+  "published_at": "2025-04-05T00:00:00Z",
+  "title": "PyQuant News: Build a dollar neutral portfolio and avoid market volatility",
+  "language": "en",
+  "quoted_text": "In today's newsletter, you will learn how to build a dollar-neutral portfolio using Riskfolio in just a few lines of Python. Let's get started! Dollar neutral portfolios balance investments with equal dollar amounts in long and short positions. They reduce risk and enhance returns by focusing on price disparities, not market direction.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Dollar neutral portfolios balance investments with equal dollar amounts in long and short positions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "They reduce risk and enhance returns by focusing on price disparities, not market direction.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They reduce risk and enhance returns by focusing on price disparities, not market direction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

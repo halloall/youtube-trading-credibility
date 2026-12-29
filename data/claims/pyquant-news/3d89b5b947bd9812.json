@@ -1,0 +1,61 @@
+{
+  "claim_id": "3d89b5b947bd9812",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "7e5aa712ede43277",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/comprehensive-guide-to-using-backtrader",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Comprehensive Guide to Using Backtrader",
+  "language": "en",
+  "quoted_text": "Creating a Trading Strategy To illustrate the process, let's consider a moving average crossover strategy—a classic technique used by traders. This strategy involves buying when a short-term moving average crosses above a long-term moving average and selling when the opposite occurs. Steps to Create and Run a Strategy Install Backtrader: Start by installing the Backtrader library.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This strategy involves buying when a short-term moving average crosses above a long-term moving average and selling when the opposite occurs.",
+  "exit_rule": "This strategy involves buying when a short-term moving average crosses above a long-term moving average and selling when the opposite occurs.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "This strategy involves buying when a short-term moving average crosses above a long-term moving average and selling when the opposite occurs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

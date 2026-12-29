@@ -1,0 +1,63 @@
+{
+  "claim_id": "da25c7b5cda802b8",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "b2b015bc648aeaf7",
+  "source_url": "https://algoadvantage.substack.com/p/037-kevin-davey-ii-selecting-optimal",
+  "published_at": "2025-04-24T01:41:29Z",
+  "title": "037 - Kevin Davey II - Selecting Optimal Strategies for Peak Performance",
+  "language": "en",
+  "quoted_text": "• Proprietary funds: the best of the best typically average 10–20% annual returns with matching drawdowns they regard a 1:1 return-to-drawdown ratio as prudent. • Kevin’s personal target: 50% annual return with a maximum 25% drawdown, acknowledging that some years meet both criteria while others fall short. That's a pretty high expected draw down from my perspective.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "• Kevin’s personal target: 50% annual return with a maximum 25% drawdown, acknowledging that some years meet both criteria while others fall short.",
+  "stop_rule": null,
+  "target_rule": "• Kevin’s personal target: 50% annual return with a maximum 25% drawdown, acknowledging that some years meet both criteria while others fall short.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "• Proprietary funds: the best of the best typically average 10–20% annual returns with matching drawdowns they regard a 1:1 return-to-drawdown ratio as prudent.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "50%",
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "• Kevin’s personal target: 50% annual return with a maximum 25% drawdown, acknowledging that some years meet both criteria while others fall short."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

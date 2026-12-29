@@ -1,0 +1,71 @@
+{
+  "claim_id": "030b4bbd558caa7a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6638bddf6852aca2",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+  "language": "en",
+  "quoted_text": "A trader watching the same breach could test a continuation trade instead. The outcome depends on what price does after the move. 6. Pullback trading A pullback is a temporary move against a broader trend. Pullback traders look for a chance to enter the direction of the broader move after that pause or setback. The hard part is telling a short dip from the start of a reversal.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "ES"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Pullback traders look for a chance to enter the direction of the broader move after that pause or setback.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4502,
+    6882
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The outcome depends on what price does after the move."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

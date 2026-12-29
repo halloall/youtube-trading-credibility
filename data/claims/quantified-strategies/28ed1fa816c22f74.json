@@ -1,0 +1,55 @@
+{
+  "claim_id": "28ed1fa816c22f74",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "1. Five-day RSI pullback RSI, the Relative Strength Index, measures recent gains and losses on a scale from zero to 100. We used five days of price changes to look for Nasdaq stocks that had sold off. Once in, we held for four days on average. The main test leaves out the 2000–2003 bear market the original study shows those years separately.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "bear market",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

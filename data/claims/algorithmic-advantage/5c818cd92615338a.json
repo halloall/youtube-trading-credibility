@@ -1,0 +1,60 @@
+{
+  "claim_id": "5c818cd92615338a",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "2d80569f5f7c47d3",
+  "source_url": "https://algoadvantage.substack.com/p/introduction-to-position-sizing-for",
+  "published_at": "2026-03-08T08:13:28Z",
+  "title": "Introduction to Position Sizing for Quantitative Traders",
+  "language": "en",
+  "quoted_text": "Fixed percentage risk (Fixed fractional) Risk a constant percentage of account equity on each trade size = (account × risk %) ÷ (stop-loss distance). Typical example is to risk 1-2% of your account on each and every trade. Can be implemented on stocks or futures.",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "size = (account × risk %) ÷ (stop-loss distance).",
+  "target_rule": null,
+  "risk_rule": "Fixed percentage risk (Fixed fractional) Risk a constant percentage of account equity on each trade",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Risk a constant percentage of account equity on each trade Typical example is to risk 1-2% of your account on each and every trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "size = (account × risk %) ÷ (stop-loss distance)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "fe598d1d4ce0be1c",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "d5f224bc128e08f0",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-building-series-part-1",
+  "published_at": "2026-06-28T07:01:01Z",
+  "title": "Portfolio Building Series Part 1: Why One Strategy Is Never Enough",
+  "language": "en",
+  "quoted_text": "If it does, diversification is doing real work. Produce a long-term MAR ratio (annualised return ÷ max drawdown) that justifies live capital allocation. For me, this means a target of 1.0+ MAR for the portfolio. This isn’t just a performance target, it’s a design constraint.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "For me, this means a target of 1.0+ MAR for the portfolio. This isn’t just a performance target, it’s a design constraint.",
+  "stop_rule": null,
+  "target_rule": "For me, this means a target of 1.0+ MAR for the portfolio. This isn’t just a performance target, it’s a design constraint.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For me, this means a target of 1.0+ MAR for the portfolio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

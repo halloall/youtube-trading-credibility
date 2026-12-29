@@ -1,0 +1,56 @@
+{
+  "claim_id": "040cce43db125b68",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "0040c142c27f5e4a",
+  "source_url": "https://algomatictrading.substack.com/p/my-systematic-trading-journey-so",
+  "published_at": "2026-03-22T08:00:59Z",
+  "title": "My Systematic Trading Journey So Far (2023-2026)",
+  "language": "en",
+  "quoted_text": "Strategy #14: The 3 Down Daily Pullback Strategy Strategy #9: The 5-Day Mean-Reversion System for Nasdaq & SP500 Strategy #8: The Easiest Trend System You’ll Ever Trade (Donchian Channel Breakout) Strategy #6: My take on Larry Connors 2RSI System (Updated with code) Disclaimer: I am not a financial advisor and I don’t recommend you to trade my strategies.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

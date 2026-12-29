@@ -1,0 +1,61 @@
+{
+  "claim_id": "9bf4a938b24d844c",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ed5a05fba2144364",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data",
+  "language": "en",
+  "quoted_text": "Price Data: Historical prices of cryptocurrencies, such as open, high, low, and close values (OHLC). Volume Data: The number of cryptocurrency units traded within a specific period. Order Book Data: Information about buy and sell orders on exchanges, including bid and ask prices. Blockchain Data: Data from the blockchain itself, such as transaction volume, wallet addresses, and block times.",
+  "asset_class": "crypto",
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Order Book Data: Information about buy and sell orders on exchanges, including bid and ask prices.",
+  "exit_rule": "Order Book Data: Information about buy and sell orders on exchanges, including bid and ask prices.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Volume Data: The number of cryptocurrency units traded within a specific period."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,52 @@
+{
+  "claim_id": "aece28dd1dc7a73a",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "4bff34ae34da2113",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/harnessing-sentiment-analysis-in-financial-markets",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Harnessing Sentiment Analysis in Financial Markets",
+  "language": "en",
+  "quoted_text": "VADER (Valence Aware Dictionary and sEntiment Reasoner): A sentiment analysis tool specifically designed for social media text. It uses a lexicon-based approach to classify sentiment and is known for its accuracy in analyzing short, informal texts. Google Cloud Natural Language API: Google’s NLP API provides pre-trained machine learning models for sentiment analysis.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

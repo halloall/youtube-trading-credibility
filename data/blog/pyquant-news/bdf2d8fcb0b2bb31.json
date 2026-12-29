@@ -1,0 +1,16 @@
+{
+  "item_id": "bdf2d8fcb0b2bb31",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How to use HDF5 for advanced, ultra fast market data storage",
+  "published_at": "2023-09-02T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/hdf5-advanced-ultra-fast-market-data-storage",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2669,
+  "text": "How to use HDF5 for advanced, ultra fast market data storage\n\nIf there’s one thing algorithmic traders cannot get enough of, it’s data.\n\nUnpopular opinion:\n\nData science is 90% data and 10% science.\n\nAnd 100% impossible without Python.— PyQuant News 🐍 (@pyquantnews) August 31, 2023\n\nUnpopular opinion:\n\nData science is 90% data and 10% science.\n\nAnd 100% impossible without Python.— PyQuant News 🐍 (@pyquantnews)\n\nThe data that fuels our strategies is more than just numbers—it’s the lifeblood of our decision-making processes.\n\nAnd having data available locally—or at least within your control—is a big part of that.\n\nIn today’s newsletter, we’ll use the ultra-fast HDF5 file format to store data for research and analysis.\n\nLet’s go!\n\nHierarchical Data Format (HDF) is a set of file formats (HDF4, HDF5) designed to store and organize large amounts of data in a hierarchical format.\n\nIt was originally developed at the U.S. National Center for Supercomputing Applications.\n\nHDF version 5 (HDF5), is an open source file format that supports large, complex, heterogeneous data.\n\nHDF5 uses a “file directory” like structure that allows you to organize data within the file in many different structured ways, as you might do with files on your computer.\n\nWe’ll use HDF5 to store market data on stocks, options, and futures.\n\nImports and set up\n\nStart by importing pandas and the OpenBB SDK. Then set up some variables we’ll use later.\n\nThen we’ll use the OpenBB SDK to download data for historic SPY prices, SPY options, and E-mini S&P 500 futures.\n\nUse pandas to store ETF and options data in HDF5\n\nWith this data stored in pandas DataFrames, we open the assets.h5 file using the pandas HDFStore method.\n\nThe Python with statement creates a context that allows you to run a group of statements under the control of a context manager.\n\nHere, we open the assets.h5 file as a pandas HDFStore.\n\nHDFStore has a method called put which allows us to easily store the data in the DataFrame in the HDF5 file.\n\nGetting data out is simple:\n\nUse pandas to store futures data in HDF5\n\nWe can use the OpenBB SDK to retrieve historical futures data for individual futures contracts.\n\nHere, we use the context manager to open the HDF5 file using pandas. Once open, we iterate through a list of futures expirations, downloading the data, and storing in a DataFrame. Once stored, we save the data into the HDF5 file.\n\nWe can retrieve it the same was as for SPY.\n\nNext steps\n\nThere’s two next steps you can take.\n\nFirst, check out my other newsletter issue that describes how to build an automated script to store data locally. Next, adapt the script to begin storing data in HDF5 format."
+}

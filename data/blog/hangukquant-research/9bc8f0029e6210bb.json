@@ -1,0 +1,16 @@
+{
+  "item_id": "9bc8f0029e6210bb",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Hyperliquid SDK Release",
+  "published_at": "2024-04-20T15:51:24Z",
+  "url": "https://www.research.hangukquant.com/p/hyperliquid-sdk-release",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1396,
+  "text": "As heralded, we were writing an asynchronous websocket implementation:\n\nHyperliquid Quantpylib - Async Support and Extension of the Official Python SDK\n\nthat is more lightweight and efficient compared to the threaded implementation in the official hyperliquid-python-sdk: https://github.com/hyperliquid-dex/hyperliquid-python-sdk/\n\nAnyhow, we are glad to release the documentation here:\n\nThe repo is intended for subscribers of HangukQuant only - if you are a member but have not yet joined the repo, do shoot me your Github ID.\n\nHangukQuant Community Github Repo\n\nThe endpoints have been implemented on a need-to basis by users of the repo, so do open Issues in the Github repo for endpoint implementation requests. Yes, I am integrating this wrapper into my custom order gateway for a modified quant setup to this:\n\nCrypto Arbitrage (1 Week Setup)\n\nI have deployed my bot and am trading live, fully systematic - since I last wrote that post. The alpha logic is slightly adjusted relative to what I discussed in that post, but I am in fact using this wrapper in my execution code - so I put my money where my mouth is, if you were wondering.\n\nI am not necessarily going to implement more endpoints, unless I need it or if requested, so don’t worry about just shooting a comment!\n\nI will consider talking more about my setup in the coming days - or - improve on the repo functionalities.\n\nCheers~"
+}

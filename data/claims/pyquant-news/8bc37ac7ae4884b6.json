@@ -1,0 +1,79 @@
+{
+  "claim_id": "8bc37ac7ae4884b6",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "7f74b2e916b723b3",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits",
+  "published_at": "2025-08-23T00:00:00Z",
+  "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+  "language": "en",
+  "quoted_text": "This cell fills in our trading signal templates: opening long and short trades at the planned times. This cell fills in our templates for when we will close out long and short trades. This cell organizes all trading signals into a clear table, making further analysis more straightforward.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This cell fills in our trading signal templates: opening long and short trades at the planned times. This cell fills in our templates for when we will close out long and short trades.",
+  "exit_rule": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2552,
+    4842
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This cell fills in our templates for when we will close out long and short trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

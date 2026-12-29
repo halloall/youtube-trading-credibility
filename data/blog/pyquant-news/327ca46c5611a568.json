@@ -1,0 +1,16 @@
+{
+  "item_id": "327ca46c5611a568",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: Forecast future price trends (with projections)",
+  "published_at": "2023-11-11T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/forecast-future-price-trends-with-projections",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 1913,
+  "text": "Forecast future price trends (with projections)\n\nIn a previous newsletter, we used VectorBT PRO (VBT) to detect price patterns. VBT can also forecast these price segments into the future!\n\nHaving a high-confidence estimate of where the price of an asset may move in the future can help with risk management and real-time analysis.\n\nAre you ready to learn how?\n\nLet’s go!\n\nImports and set up\n\nGiven the self-contained design of VBT, a single import is enough for the analysis.\n\nLet’s define a set of variables for our analysis and grab data from Yahoo Finance.\n\nFind and plot projections\n\nLet’s write a function that analyzes the most recent price trend and employs it as a pattern to identify similar price movements in historical data\n\nThis pattern recognition function will focus exclusively on segments of price history having a comparable percentage change from their respective starting points.\n\nWe identified 14 price segments that closely resemble the latest price trend.\n\nThe function that extracts the price data immediately after each segment and plots these as extensions of the price trend. The result is a series of price projections.\n\nAs we can see, similar price movements have historically branched into many paths.\n\nFor a statistically robust forecast, we display the confidence bands around the projections, with 60% of these projections falling between the upper and lower bands\n\nGenerate an animated GIF\n\nLastly, we will generate an animated GIF that iterates through a specified range of bars, applying the procedure to each bar within that range.\n\nThe result is an illustrated depiction of the real time price forecasts.\n\nNext steps\n\nThere are two action items you can follow to take advantage of this powerful forecasting feature. First, is use it to set limit orders and stop losses during live trading.\n\nThe second is to generate a backtest using these price predictions in your strategy."
+}

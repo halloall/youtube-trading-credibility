@@ -1,0 +1,68 @@
+{
+  "claim_id": "ce0885ba2c5dd0c4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7f9fbdbcb6ca450f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pairs-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "10 Pairs Trading Strategies for Stocks, ETFs and Futures",
+  "language": "en",
+  "quoted_text": "A takeover offer for just one company is an obvious example. Before taking a small historical gain at face value, price all four orders: buying and selling the long position, then selling and buying back the short. Allow for the bid–ask spread on each fill, the cost of borrowing the shorted shares and any dividends owed to their lender.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Before taking a small historical gain at face value, price all four orders: buying and selling the long position, then selling and buying back the short.",
+  "exit_rule": "Before taking a small historical gain at face value, price all four orders: buying and selling the long position, then selling and buying back the short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before taking a small historical gain at face value, price all four orders: buying and selling the long position, then selling and buying back the short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Before taking a small historical gain at face value, price all four orders: buying and selling the long position, then selling and buying back the short."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

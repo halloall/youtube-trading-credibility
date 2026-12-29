@@ -1,0 +1,61 @@
+{
+  "claim_id": "09171e6a6b6e83a6",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "af59cfed3fd96d9c",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/how-to-quickly-analyze-risk-adjusted-returns",
+  "published_at": "2024-09-21T00:00:00Z",
+  "title": "PyQuant News: How to quickly analyze risk adjusted returns",
+  "language": "en",
+  "quoted_text": "The Sortino ratio measures the risk-adjusted return, focusing only on downside risk. We first determine the excess returns over a risk-free rate and then compute the downside deviation. We set the risk-free rate at 1% and assume a target return of 0. The excess return is calculated by subtracting the daily risk-free rate from the portfolio returns.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We set the risk-free rate at 1% and assume a target return of 0.",
+  "stop_rule": null,
+  "target_rule": "We set the risk-free rate at 1% and assume a target return of 0.",
+  "risk_rule": "The Sortino ratio measures the risk-adjusted return, focusing only on downside risk. We first determine the excess returns over a risk-free rate and then compute the downside deviation.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The Sortino ratio measures the risk-adjusted return, focusing only on downside risk. We first determine the excess returns over a risk-free rate and then compute the downside deviation.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "We set the risk-free rate at 1% and assume a target return of 0."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

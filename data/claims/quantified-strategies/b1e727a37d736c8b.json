@@ -1,0 +1,61 @@
+{
+  "claim_id": "b1e727a37d736c8b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a33cdf72c917593a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-facebook",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Trading Strategies on Facebook: From Group Post to Backtest",
+  "language": "en",
+  "quoted_text": "The process in this guide works with public examples and with discussions you can legitimately access. Use comments to uncover the real trading rules Two people can agree that a trade was a breakout and still have different entry rules. One may buy when price first crosses a level. Another may wait until the session closes above it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Two people can agree that a trade was a breakout and still have different entry rules. One may buy when price first crosses a level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Two people can agree that a trade was a breakout and still have different entry rules."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

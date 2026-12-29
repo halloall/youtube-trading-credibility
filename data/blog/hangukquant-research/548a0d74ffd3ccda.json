@@ -1,0 +1,16 @@
+{
+  "item_id": "548a0d74ffd3ccda",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Large Improvements to the Github Repo",
+  "published_at": "2024-02-13T19:17:07Z",
+  "url": "https://www.research.hangukquant.com/p/large-improvements-to-the-github",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 2614,
+  "text": "Since the last post -\n\nGithub Repo Updates, Requests for Contribution\n\nwe have made big improvements to the Github repo. There are primarily three new PRs, here, here and here.\n\nFor paid readers who have NOT yet joined the repo, you are really, really missing out if you do not at least review the code and try to understand how the project is evolving/works. I have been spending a lot of time trying to get this to take off, which is why the market notes and formulaic alphas have taken a backseat - to my detriment - I have readers who left saying that I post less, so on and so forth.\n\nThis is because I whole heartedly believe that the repo is the BEST possible way for our readers to spike their learning experience, and become skilled devs. Most people want to know trading ideas, strategies and stuff like that - less people want to hone their PROCESS.\n\nSince the project is rather fresh, it is very reasonable for a beginner-mid tier programmer to understand the project in its entirety, unlike established scientific libraries out there. Even I have trouble understanding those libraries. And we are evolving quickly, so you get a chance to contribute to the direction of the project, while learning about quant dev/finance as well as devops.\n\nEmail me or comment inside the referenced post below to join *for paid readers. Unpaid readers should read the last post on how they may be waitlisted.\n\nHangukQuant Community Github Repo\n\nImprovements\n\nPrimarily, in terms of the project structure, the biggest change is the introduction of decently extensive unit and integration testing. The testing process also highlighted and brought to surface some bugs, as well as areas for optimization.\n\nFor those interested in testing, here is a simple book you can read.\n\nWhich leads to another big change for the library users - other than some bug fixes, we have also run some computational optimizations, so the library should work faster. Formulaic computations like csrank(xxx) have been improved and SHOULD run much more quickly now. We have yet to run the benchmarks, but I strongly suspect it.\n\nI have also added intersect_idx_op as one of the index manipulators, so now you can specify different kinds of formulas. For instance, you can write\n\ndiv(plus(open,close),const_2)\n\nbut you can also write\n\ndiv_un(plus_un(open,close),const_2)\n\ndiv_ix(plus_ix(open,close),const_2)\n\nwhich computes based on the union and intersection of the child arguments respectively. It is backwards-compatible, in that it defaults to union, so you don’t have to change your formulas (for existing users of the library).\n\nCheers.~"
+}

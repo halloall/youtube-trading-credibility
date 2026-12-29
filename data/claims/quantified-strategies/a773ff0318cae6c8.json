@@ -1,0 +1,63 @@
+{
+  "claim_id": "a773ff0318cae6c8",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c9a3257f5f35e817",
+  "source_url": "https://quantifiedstrategies.substack.com/p/price-action-trading-strategies",
+  "published_at": "2026-01-01T09:40:00Z",
+  "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
+  "language": "en",
+  "quoted_text": "80. GLD short after a strong session with price-range and trend filters A strong GLD session becomes a candidate for an intraday short after range and trend checks. The strength that identifies the setup occurs before the short earns a return. GLD short after a strong session with price-range and trend filters study. 81. GLD intraday long setup based on the preceding session",
+  "asset_class": "etf",
+  "assets": [
+    "GLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "GLD short after a strong session with price-range and trend filters A strong GLD session becomes a candidate for an intraday short after range and trend checks.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "GLD short after a strong session with price-range and trend filters"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

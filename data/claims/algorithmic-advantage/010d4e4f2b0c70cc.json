@@ -1,0 +1,68 @@
+{
+  "claim_id": "010d4e4f2b0c70cc",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "54906bf20717604f",
+  "source_url": "https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in",
+  "published_at": "2025-12-03T02:50:14Z",
+  "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
+  "language": "en",
+  "quoted_text": "Aggregator gating – he only deploys long MR when short-term market studies are bullish, and vice versa for shorts. He also runs short stock MR (“Icarus”) that fades high-flyers extremely stretched to the upside, which tends to perform when long MR is struggling. Together with Catapult, this creates a pair of complementary MR engines.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Aggregator gating – he only deploys long MR when short-term market studies are bullish, and vice versa for shorts. He also runs short stock MR (“Icarus”) that fades high-flyers extremely stretched to the upside, which tends to perform when long MR is struggling.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7213,
+    9548
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "He also runs short stock MR (“Icarus”) that fades high-flyers extremely stretched to the upside, which tends to perform when long MR is struggling."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

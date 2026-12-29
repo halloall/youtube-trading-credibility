@@ -1,0 +1,65 @@
+{
+  "claim_id": "2837145f34eb6814",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "274b7750a75a656e",
+  "source_url": "https://algomatictrading.substack.com/p/start-here-what-algomatic-trading",
+  "published_at": "2026-05-20T07:31:27Z",
+  "title": "Start Here: what Algomatic Trading actually is (and what paid members get)",
+  "language": "en",
+  "quoted_text": "And access to the growing strategy database with every system I’ve published, not just the latest one. The database now contains 18+ complete strategies across Nasdaq 100, S&P 500, Gold, DAX and commodities, covering mean reversion, trend following and intraday systems.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The database now contains 18+ complete strategies across Nasdaq 100, S&P 500, Gold, DAX and commodities, covering mean reversion, trend following and intraday systems.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The database now contains 18+ complete strategies across Nasdaq 100, S&P 500, Gold, DAX and commodities, covering mean reversion, trend following and intraday systems."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

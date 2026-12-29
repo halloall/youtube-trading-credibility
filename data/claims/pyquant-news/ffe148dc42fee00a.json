@@ -1,0 +1,59 @@
+{
+  "claim_id": "ffe148dc42fee00a",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "83a003b8a4221c6a",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/part-2-why-smart-traders-use-volatility-structure-to-maximize-profits",
+  "published_at": "2025-05-24T00:00:00Z",
+  "title": "PyQuant News: Part 2: Why smart traders use volatility structure to maximize profits",
+  "language": "en",
+  "quoted_text": "The unevenness or \"unsmooth\" nature of the curve results from low liquidity, wide bid-ask spreads, or market mispricing in less actively traded, weekly-expiring options. Given this structure, one might consider implementing calendar spreads—selling high implied volatility short-term options and buying relatively cheaper long-term options to capitalize on volatility convergence. Your next steps",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Given this structure, one might consider implementing calendar spreads—selling high implied volatility short-term options and buying relatively cheaper long-term options to capitalize on volatility convergence.",
+  "exit_rule": "Given this structure, one might consider implementing calendar spreads—selling high implied volatility short-term options and buying relatively cheaper long-term options to capitalize on volatility convergence.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Given this structure, one might consider implementing calendar spreads—selling high implied volatility short-term options and buying relatively cheaper long-term options to capitalize on volatility convergence."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

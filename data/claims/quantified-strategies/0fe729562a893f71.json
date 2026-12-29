@@ -1,0 +1,58 @@
+{
+  "claim_id": "0fe729562a893f71",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "e7b674a760a00c50",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-eighth-wonder-of-trading-compounding",
+  "published_at": "2026-05-27T08:06:50Z",
+  "title": "The Eighth Wonder of Trading: Compounding Returns",
+  "language": "en",
+  "quoted_text": "Compounding Strategy We run the good old 200-day moving average crossover system for the S&P 500 from 1960 to today. When we use a simple moving average, the CAGR is 6.86%: If we switch to an exponential average (EMA), the average increases to 7.17% per year:",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.86%",
+      "7.17%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

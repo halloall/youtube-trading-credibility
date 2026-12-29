@@ -1,0 +1,53 @@
+{
+  "claim_id": "650f18c20549acf5",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "130621b7f62f4227",
+  "source_url": "https://algomatictrading.substack.com/p/11-key-trend-filters-to-improve-your",
+  "published_at": "2025-06-04T11:02:52Z",
+  "title": "11 Key Trend Filters to Improve Your Algorithmic Trading",
+  "language": "en",
+  "quoted_text": "For backtesting simplicity (a key principle I have at Algomatic), using a few, well-chosen MAs is often best. Usage: Consider the price above a moving average as bullish, and below as bearish. This is a simple, effective filter for trend-following systems. If a moving average slopes upwards, it indicates a bullish trend",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

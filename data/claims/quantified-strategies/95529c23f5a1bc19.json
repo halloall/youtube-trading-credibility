@@ -1,0 +1,81 @@
+{
+  "claim_id": "95529c23f5a1bc19",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "Buy an SMA cross upward and exit after a fixed holding period The upward cross starts the same type of timed observation. This tests post-cross continuation over a defined interval rather than holding until a future bearish crossover. Buy an SMA cross upward and exit after a fixed holding period study. 11. Gold price versus daily EMA crossover",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy an SMA cross upward and exit after a fixed holding period Buy an SMA cross upward and exit after a fixed holding period study.",
+  "exit_rule": "Buy an SMA cross upward and exit after a fixed holding period Buy an SMA cross upward and exit after a fixed holding period study.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Buy an SMA cross upward and exit after a fixed holding period"
+      },
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Buy an SMA cross upward and exit after a fixed holding period study."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Buy an SMA cross upward and exit after a fixed holding period"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

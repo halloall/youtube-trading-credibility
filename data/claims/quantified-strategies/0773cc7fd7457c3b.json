@@ -1,0 +1,63 @@
+{
+  "claim_id": "0773cc7fd7457c3b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "82f615f8fe521949",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-threads",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Trading Strategies on Threads: Turn a Conversation Into a Test",
+  "language": "en",
+  "quoted_text": "A phrase such as “SPY gap down reversal” gives you a better starting point than “winning trade.” Open the whole conversation when a post seems relevant. Short posts often rely on shared vocabulary. A reply may reveal that “down at the open” means down relative to yesterday’s close, or that the author uses only the first half hour. Those qualifications can change the research question.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Short posts often rely on shared vocabulary.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Open the whole conversation when a post seems relevant."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

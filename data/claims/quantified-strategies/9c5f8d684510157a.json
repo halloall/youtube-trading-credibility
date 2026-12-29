@@ -1,0 +1,78 @@
+{
+  "claim_id": "9c5f8d684510157a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "93b035820c580f80",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-ultimo-effect-in-stocks",
+  "published_at": "2026-05-05T09:28:18Z",
+  "title": "The Ultimo Effect In Stocks",
+  "language": "en",
+  "quoted_text": "Risk-adjusted return: 20% (CAGR divided by time spent in the market (0.33)) Max drawdown: -27% Trading Rules We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading day of the next month.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading day of the next month.",
+  "exit_rule": "We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading day of the next month.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Risk-adjusted return: 20% (CAGR divided by time spent in the market (0.33))",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Risk-adjusted return: 20% (CAGR divided by time spent in the market (0.33)) Max drawdown: -27%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "27%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    276,
+    1546
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading day of the next month."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading day of the next month."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "7ce6cef053cc8c94",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Setting up Telegram Alerts from the Grafana Dashboard (last article of the logger series)",
+  "published_at": "2024-06-25T18:15:31Z",
+  "url": "https://www.research.hangukquant.com/p/setting-up-telegram-alerts-from-the",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 2497,
+  "text": "We set up Grafana dashboard as our UI to the log ingestion stack for our Python applications:\n\nConfiguring the Grafana dashboard from ingested logs\n\nbut no matter how beautiful your dashboard may be - I suspect you are not going to sit in front of it and marvel at it.\n\nAfter all - the purpose of the log stack is to quickly diagnose and fix system issues. We want to set up alerts. Using these alerts, we want to be quickly aware of issues…then move to the dashboard, analyze our logs - and zoom into the problem areas.\n\nNow, let’s continue from the previous post and set up telegram alerts. I am going to assume you know how to Google, and by extension - know how to talk to telegram botfather to set up a telegram bot and retrieve your chat id.\n\nThere are 3 things concerned with grafana alerts - we will make this one crisp and quick. Alert rules, notification policies and contact points. Minimally, we just need alert rules and contact points - we will stick to the minimum.\n\nThe first is your alert rules - which rules trigger alert/notifications? Then there is your contact points. Given the set of alerts that are triggered - where are we sending these alerts?\n\nGo to Grafana > contact point and go ahead and plop your API tokens and chat id in there,\n\nnow let us go to alert rules. Make it fire when there is at least one error in the last five minutes. To do that - we sum errors over 5min interval:\n\nOur query already gives us an aggregated value, so we can get rid of query B, and use the threshold (query C) as our query B. Set the threshold to zero. Now it looks something like this:\n\nwe see that it is `firing` - because there have been errors in the last five minutes. You can of course set some threshold greater than zero for some error tolerance.\n\nI create some sample group and folder -\n\nset the evaluation and pending intervals to both 5 minutes. Under the contact point - I select the telegram one.\n\nFor 5. onwards - setting labels and what not, I complete ignore it. Who even knows what that is about? Lol. It is about formatting and making your telegram message nice and informative. I am going to ignore that - I just use telegram as an alert system to notify me - and when I know there are errors, I just spin up my dashboard.\n\nI save and exit. Then I go for a cuppa coffee.\n\nOn the way to the coffee shop - roughly 10 minutes later - you should receive a notification on telegram to sit your ass back down on the desk and fix some issues.\n\nWelcome to the bug free life."
+}

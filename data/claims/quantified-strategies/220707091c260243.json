@@ -1,0 +1,63 @@
+{
+  "claim_id": "220707091c260243",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6638bddf6852aca2",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+  "language": "en",
+  "quoted_text": "The same S&P 500 selloff can trigger opposite trades. A mean-reversion trader looks for a rebound. A trend follower may exit because the broader move has weakened. Each needs rules that can be tested before money is at risk. This guide compares 10 types of trading strategies by what triggers a trade and when the idea can fail.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A trend follower may exit because the broader move has weakened.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Each needs rules that can be tested before money is at risk.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "A trend follower may exit because the broader move has weakened."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

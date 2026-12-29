@@ -1,0 +1,55 @@
+{
+  "claim_id": "22a824347a45a823",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "85ea46d3ce995c87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/mean-reversion-trading-strategies",
+  "published_at": "2026-02-10T14:01:00Z",
+  "title": "80 Mean Reversion Trading Strategies",
+  "language": "en",
+  "quoted_text": "Pairs trading. Measure the spread between two related instruments. Imagine one stock falls 4% while a related stock falls 1%. A spread trade studies whether that relative gap narrows, even if both stocks continue falling. 78. Bear-market exposure filter. Ask whether excluding falling markets improves a rebound strategy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Imagine one stock falls 4% while a related stock falls 1%.",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "Imagine one stock falls 4% while a related stock falls 1%. A spread trade studies whether that relative gap narrows, even if both stocks continue falling.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4%",
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "4793bd420505cb74",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2cf64d9dec285cf1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-reddit",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Trading Strategies on Reddit: 5 Communities Worth Reading",
+  "language": "en",
+  "quoted_text": "Look for posts where the author explains when the setup would be invalidated, how long they expect to hold, and how they handle earnings or overnight gaps. If someone says they buy a dip in an uptrend, translate both terms into rules. You might define an uptrend as the close above a moving average and a dip as a sequence of lower closes.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If someone says they buy a dip in an uptrend, translate both terms into rules.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You might define an uptrend as the close above a moving average and a dip as a sequence of lower closes."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "You might define an uptrend as the close above a moving average and a dip as a sequence of lower closes."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

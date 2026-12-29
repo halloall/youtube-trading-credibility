@@ -1,0 +1,66 @@
+{
+  "claim_id": "96a2b7584b7fe4f2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6b92aa3b0c0bbded",
+  "source_url": "https://quantifiedstrategies.substack.com/p/100-free-trading-strategies",
+  "published_at": "2026-11-10T18:06:00Z",
+  "title": "100 Free Trading Strategies (Backtested)",
+  "language": "en",
+  "quoted_text": "You can do better by looking at the following strategies: Gold Trading Strategies Gold trading strategies focus on buying and selling gold and gold-related instruments to profit from price movements. Gold strategies are often used for diversification, hedging, or capturing short- and long-term opportunities in precious metals markets. Gold trading strategies tend to break down.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Gold trading strategies focus on buying and selling gold and gold-related instruments to profit from price movements.",
+  "exit_rule": "Gold trading strategies focus on buying and selling gold and gold-related instruments to profit from price movements.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15800,
+    18182
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Gold trading strategies focus on buying and selling gold and gold-related instruments to profit from price movements."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

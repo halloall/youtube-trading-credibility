@@ -1,0 +1,80 @@
+{
+  "claim_id": "31aa630c58c9ce2c",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f6a6412324c34b78",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-8-the-turnaround-tuesday",
+  "published_at": "2026-05-17T07:01:17Z",
+  "title": "Portfolio #8: The Turnaround Tuesday Portfolio",
+  "language": "en",
+  "quoted_text": "Direction: Long only Core Edge: Intraweek momentum reversals This system enters on Monday when price is trading below its moving average, a filter that ensures you’re buying into weakness, not chasing strength. It holds to Wednesday with a stop that is a percentage-based loss limit.",
+  "asset_class": "equity",
+  "assets": [
+    "DOW",
+    "IWM",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This system enters on Monday when price is trading below its moving average, a filter that ensures you’re buying into weakness, not chasing strength.",
+  "exit_rule": null,
+  "stop_rule": "The stop is set at 2× ATR below entry, giving trades room to breathe while capping downside.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1221,
+    3504
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "stop",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "DOW",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "This system enters on Monday when price is trading below its moving average, a filter that ensures you’re buying into weakness, not chasing strength."
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "The stop is set at 2× ATR below entry, giving trades room to breathe while capping downside."
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

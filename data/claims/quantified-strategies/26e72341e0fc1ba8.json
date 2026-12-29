@@ -1,0 +1,69 @@
+{
+  "claim_id": "26e72341e0fc1ba8",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "A stock closes at its lowest price in a chosen window. What happens if you buy that weakness? Our S&P 500 stock test recorded 3,194 trades averaging 0.65%. Some of those signals came from different stocks selling off together. Ten purchases on the same bad afternoon tell you less about the next selloff than ten purchases months apart. Rolling-low test on S&P 500 stocks. 3.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "What happens if you buy that weakness?",
+  "exit_rule": "Some of those signals came from different stocks selling off together.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Our S&P 500 stock test recorded 3,194 trades averaging 0.65%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 194,
+    "period": null,
+    "raw": [
+      "0.65%",
+      "194 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    231,
+    2606
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Rolling-low test on S&P 500 stocks."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

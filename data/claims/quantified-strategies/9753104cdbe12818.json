@@ -1,0 +1,54 @@
+{
+  "claim_id": "9753104cdbe12818",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "34fb74cebb52aeaa",
+  "source_url": "https://quantifiedstrategies.substack.com/p/scalping-trading-strategies",
+  "published_at": "2026-08-19T16:54:00Z",
+  "title": "4 Scalping Trading Strategies: What the Research Shows",
+  "language": "en",
+  "quoted_text": "Gold scalping with RSI and Parabolic SAR Selvia Apriani, Haikal Rahman and Dedy Husrizal Syah studied gold priced in US dollars. They combined the Relative Strength Index (RSI), which measures the balance of recent gains and losses, with Parabolic SAR, a trailing price level that changes sides when price reverses. They ran the automated system on both five-minute and fifteen-minute charts.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

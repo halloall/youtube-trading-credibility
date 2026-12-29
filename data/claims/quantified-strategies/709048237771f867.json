@@ -1,0 +1,95 @@
+{
+  "claim_id": "709048237771f867",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7da8de6cec6ff3ab",
+  "source_url": "https://quantifiedstrategies.substack.com/p/how-to-trade-stocks-in-play",
+  "published_at": "2026-02-03T13:04:40Z",
+  "title": "How To Trade Stocks In Play (Strategy And Rules)",
+  "language": "en",
+  "quoted_text": "The Trading System — Opening Range Breakout (ORB) At its heart, the strategy uses a classic Opening Range Breakout (ORB) system: • Define the high/low of the first 5-minute bar. • Go long if the price breaks above the high when the initial range is bullish short if it breaks below the low when bearish. • Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "1m",
+  "direction": "both",
+  "regime": "Range",
+  "entry_rule": "• Go long if the price breaks above the high when the initial range is bullish",
+  "exit_rule": "• Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "stop_rule": "• Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1013,
+    2392
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "1m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "• Go long if the price breaks above the high when the initial range is bullish"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "short if it breaks below the low when bearish."
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "• Use an ATR-based stop loss and exit all positions by the end of the day."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "• Use an ATR-based stop loss and exit all positions by the end of the day."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

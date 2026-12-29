@@ -1,0 +1,61 @@
+{
+  "claim_id": "87f5e8983370e9ec",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "479b05a4e719d1b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level",
+  "published_at": "2026-10-19T08:18:41Z",
+  "title": "What Is the Best RSI Oversold Level? We Tested 1 Through 50",
+  "language": "en",
+  "quoted_text": "The strongest five-day return occurred after RSI readings between 5 and 10. Again, this points toward the same general area. But Could This Just Be an Optimized Exit? This is an important objection. Perhaps RSI 9 looks unusually good because it happens to fit our particular exit rule.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "But Could This Just Be an Optimized Exit? Perhaps RSI 9 looks unusually good because it happens to fit our particular exit rule.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Perhaps RSI 9 looks unusually good because it happens to fit our particular exit rule."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

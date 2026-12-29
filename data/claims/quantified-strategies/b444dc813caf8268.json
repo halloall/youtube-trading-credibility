@@ -1,0 +1,69 @@
+{
+  "claim_id": "b444dc813caf8268",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d9fefab6145557b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+  "published_at": "2026-09-30T07:18:18Z",
+  "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+  "language": "en",
+  "quoted_text": "Perhaps the most useful conclusion is not that one particular timeframe is universally “best.” It is that timeframe can completely change the character of the same indicator. At very short intervals, RSI can generate thousands of signals, but the edge per trade may be tiny. Our review of scalping strategies after trading costs puts that one-minute result alongside evidence from other markets.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "At very short intervals, RSI can generate thousands of signals, but the edge per trade may be tiny.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8723,
+    11120
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "At very short intervals, RSI can generate thousands of signals, but the edge per trade may be tiny."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

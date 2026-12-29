@@ -1,0 +1,56 @@
+{
+  "claim_id": "777acc5f0e82943c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "77d563d684b51394",
+  "source_url": "https://quantifiedstrategies.substack.com/p/intermarket-trading-strategies",
+  "published_at": "2026-06-10T13:36:00Z",
+  "title": "20 Intermarket Trading Strategies",
+  "language": "en",
+  "quoted_text": "Intermarket trading strategies use information from one market to decide what to hold in another. To see the difference, consider a month when gold gains 6% and Treasury bonds lose 2%. A trader following gold’s own momentum might buy it. A trader requiring bonds to confirm would stay in cash. They read the same gold chart and place different orders.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A trader following gold’s own momentum might buy it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "To see the difference, consider a month when gold gains 6% and Treasury bonds lose 2%. A trader following gold’s own momentum might buy it.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6%",
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

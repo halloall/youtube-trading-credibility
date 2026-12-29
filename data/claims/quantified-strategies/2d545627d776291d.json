@@ -1,0 +1,61 @@
+{
+  "claim_id": "2d545627d776291d",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c9a3257f5f35e817",
+  "source_url": "https://quantifiedstrategies.substack.com/p/price-action-trading-strategies",
+  "published_at": "2026-01-01T09:40:00Z",
+  "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
+  "language": "en",
+  "quoted_text": "28. Seven-day closing low above a trend filter, with a higher-close exit The long average admits stocks in an uptrend. A seven-session closing low then provides a dip entry, while a higher close supplies a shorter exit than Double Seven’s rolling-high rule. Seven-day closing low above a trend filter, with a higher-close exit study. Candles and reversal patterns 29.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A seven-session closing low then provides a dip entry, while a higher close supplies a shorter exit than Double Seven’s rolling-high rule.",
+  "exit_rule": "Seven-day closing low above a trend filter, with a higher-close exit A seven-session closing low then provides a dip entry, while a higher close supplies a shorter exit than Double Seven’s rolling-high rule.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Seven-day closing low above a trend filter, with a higher-close exit"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "533c47deb63b06d2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8c1aadc187478a77",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pullback-trading-strategies",
+  "published_at": "2025-11-04T10:03:00Z",
+  "title": "57 Pullback Trading Strategies for Buying Weakness",
+  "language": "en",
+  "quoted_text": "The backtest recorded 153 trades with an average gain of 0.5%. The study discusses two exits and does not identify which produced that figure. An exit at the next open captures the overnight move, while holding until the close adds another session of market exposure. FXI weak-close pullback study (setup 4). 57. Hourly WTI retracement",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "An exit at the next open captures the overnight move, while holding until the close adds another session of market exposure.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The backtest recorded 153 trades with an average gain of 0.5%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.5,
+    "multiple": null,
+    "trade_count": 153,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "153 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "An exit at the next open captures the overnight move, while holding until the close adds another session of market exposure."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

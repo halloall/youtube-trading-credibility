@@ -1,0 +1,70 @@
+{
+  "claim_id": "56b268e6c99888e7",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "54906bf20717604f",
+  "source_url": "https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in",
+  "published_at": "2025-12-03T02:50:14Z",
+  "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
+  "language": "en",
+  "quoted_text": "Zweig Breadth Thrust, McClellan Oscillator, advance-decline lines, tick / TRIN, etc. His Trip 70 breadth thrust looks at surges where a high proportion of stocks close above their 10-day moving average (70%+), a variant of classical thrust definitions. These thrusts act as context filters: e.g., after powerful breadth thrusts out of oversold conditions, short setups in equities are de-emphasised.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "These thrusts act as context filters: e.g., after powerful breadth thrusts out of oversold conditions, short setups in equities are de-emphasised.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "70%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4327,
+    6727
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 10.0,
+        "value": null,
+        "text": "His Trip 70 breadth thrust looks at surges where a high proportion of stocks close above their 10-day moving average (70%+), a variant of classical thrust definitions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

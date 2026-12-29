@@ -1,0 +1,52 @@
+{
+  "claim_id": "38621cded443a8b8",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "c995cfd603e16e16",
+  "source_url": "https://algomatictrading.substack.com/p/why-volatility-adjusted-sizing-matters",
+  "published_at": "2026-02-08T08:30:52Z",
+  "title": "Why Volatility Adjusted Sizing Matters More Than You Think",
+  "language": "en",
+  "quoted_text": "ATR (Average True Range) measures recent volatility, how much the market has actually been moving. It’s the perfect proxy for “how much could this trade move against me.” When ATR is high (volatile markets), you trade smaller positions. When ATR is low (calm markets), you trade larger positions. The result: Your actual dollar risk per trade stays consistent, regardless of market conditions.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The result: Your actual dollar risk per trade stays consistent, regardless of market conditions.",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

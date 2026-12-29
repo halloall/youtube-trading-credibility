@@ -1,0 +1,63 @@
+{
+  "claim_id": "25b7918603d9abec",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "64390861d10c3887",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-7-the-ultimate-gold-portfolio",
+  "published_at": "2026-04-19T07:02:52Z",
+  "title": "Portfolio #7: The Ultimate Gold Portfolio + Anniversary Sale",
+  "language": "en",
+  "quoted_text": "Strategy #7: A Mean-Reversion Gold System Using Stochastic Extremes Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins Upcoming Strategy: Internal Bar Strength - buying short-term dips Disclaimer: I am not a financial advisor and I don’t recommend you to trade my strategies. This article is for informational and educational purposes only.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Upcoming Strategy: Internal Bar Strength - buying short-term dips",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

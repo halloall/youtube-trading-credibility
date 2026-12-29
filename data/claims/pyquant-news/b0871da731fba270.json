@@ -1,0 +1,85 @@
+{
+  "claim_id": "b0871da731fba270",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "58ca97c432a4182c",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/implementing-python-technical-indicators-for-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Implementing Python Technical Indicators for Trading",
+  "language": "en",
+  "quoted_text": "plt.legend() plt.show() MACD Strategy Buy when the MACD line crosses above the signal line (bullish signal) and sell when it crosses below (bearish signal): data['Signal_MACD'] = 0 data['Signal_MACD'][9:] = np.where(data['MACD'][9:] > data['Signal'][9:], 1, 0) data['Position_MACD'] = data['Signal_MACD'].diff()",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy when the MACD line crosses above the signal line (bullish signal) and sell when it crosses below (bearish signal):",
+  "exit_rule": "Buy when the RSI crosses above 30 (indicating an oversold condition has potentially ended) and sell when it crosses below 70 (indicating an overbought condition has potentially ended):",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5661,
+    7973
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buy when the MACD line crosses above the signal line (bullish signal) and sell when it crosses below (bearish signal):"
+      },
+      {
+        "block": "crossover",
+        "indicator": "MACD",
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "Buy when the MACD line crosses above the signal line (bullish signal) and sell when it crosses below (bearish signal):"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Buy when the RSI crosses above 30 (indicating an oversold condition has potentially ended) and sell when it crosses below 70 (indicating an overbought condition has potentially ended):"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

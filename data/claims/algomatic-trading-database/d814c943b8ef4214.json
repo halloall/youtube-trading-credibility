@@ -1,0 +1,61 @@
+{
+  "claim_id": "d814c943b8ef4214",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "4414323efcb73bb3",
+  "source_url": "https://algomatictrading.substack.com/p/when-does-a-trading-strategy-actually",
+  "published_at": "2026-03-06T08:01:44Z",
+  "title": "When Does a Trading Strategy Actually Break?",
+  "language": "en",
+  "quoted_text": "Your strategies will perform differently than they have, so you will for example have a new max drawdown but this doesn’t mean it is broken. Variance is not degradation. This is where most retail traders fall short. If a trend-following strategy underperforms during a choppy, directionless regime, that’s completely normal. That’s the regime doing what it does.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "chop",
+  "entry_rule": "This is where most retail traders fall short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Your strategies will perform differently than they have, so you will for example have a new max drawdown but this doesn’t mean it is broken."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

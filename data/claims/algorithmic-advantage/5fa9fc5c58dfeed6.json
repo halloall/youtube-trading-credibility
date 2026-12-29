@@ -1,0 +1,67 @@
+{
+  "claim_id": "5fa9fc5c58dfeed6",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "cf2ce7badf93511d",
+  "source_url": "https://algoadvantage.substack.com/p/the-hidden-dangers-beneath",
+  "published_at": "2024-10-12T04:50:29Z",
+  "title": "The Hidden Dangers Beneath",
+  "language": "en",
+  "quoted_text": "Moreover, markets are influenced by a variety of factors, including institutional orders, economic events, and geopolitical shifts. These elements can make traditional support and resistance levels less reliable, particularly when new participants enter the market and cause price shifts that invalidate previously identified levels. The Issue of Adjusted Data",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "These elements can make traditional support and resistance levels less reliable, particularly when new participants enter the market and cause price shifts that invalidate previously identified levels.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1253,
+    3614
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "These elements can make traditional support and resistance levels less reliable, particularly when new participants enter the market and cause price shifts that invalidate previously identified levels."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "4de622d17ac54ca8",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "01e73a69b714104b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/python-for-trading-key-technical-indicators",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Python for Trading: Key Technical Indicators",
+  "language": "en",
+  "quoted_text": "Combining these indicators, we can develop a simple trading strategy. For example, a buy signal can be generated when the price is above the 20-day SMA and the RSI is below 30, indicating an oversold condition. Conversely, a sell signal can be generated when the price is below the 20-day SMA and the RSI is above 70, indicating an overbought condition.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For example, a buy signal can be generated when the price is above the 20-day SMA and the RSI is below 30, indicating an oversold condition. Conversely, a sell signal can be generated when the price is below the 20-day SMA and the RSI is above 70, indicating an overbought condition.",
+  "exit_rule": "Conversely, a sell signal can be generated when the price is below the 20-day SMA and the RSI is above 70, indicating an overbought condition.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": "below",
+        "period": 20.0,
+        "value": 30.0,
+        "text": "For example, a buy signal can be generated when the price is above the 20-day SMA and the RSI is below 30, indicating an oversold condition."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 20.0,
+        "value": null,
+        "text": "For example, a buy signal can be generated when the price is above the 20-day SMA and the RSI is below 30, indicating an oversold condition."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": "above",
+        "period": 20.0,
+        "value": 70.0,
+        "text": "Conversely, a sell signal can be generated when the price is below the 20-day SMA and the RSI is above 70, indicating an overbought condition."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "below",
+        "period": 20.0,
+        "value": null,
+        "text": "Conversely, a sell signal can be generated when the price is below the 20-day SMA and the RSI is above 70, indicating an overbought condition."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

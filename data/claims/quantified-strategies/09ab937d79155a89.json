@@ -1,0 +1,54 @@
+{
+  "claim_id": "09ab937d79155a89",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a889e3b8215ad203",
+  "source_url": "https://quantifiedstrategies.substack.com/p/leveraged-etf-trading-strategies",
+  "published_at": "2026-08-03T14:00:00Z",
+  "title": "5 Leveraged ETF Trading Strategies",
+  "language": "en",
+  "quoted_text": "Our study reported a 55% maximum strategy drawdown. Again, this is similar to buy and hold. This strategy exploits the presumed low correlation between broad equity indexes (SSO) and long-term treasury bonds (TLT) to mitigate extreme drawdowns while retaining substantial leverage.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Again, this is similar to buy and hold.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Our study reported a 55% maximum strategy drawdown. This strategy exploits the presumed low correlation between broad equity indexes (SSO) and long-term treasury bonds (TLT) to mitigate extreme drawdowns while retaining substantial leverage.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "55%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

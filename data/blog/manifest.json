@@ -1,14 +1,33 @@
 {
-  "updated_at": "2026-12-29T08:28:14Z",
+  "updated_at": "2026-12-29T09:47:42Z",
   "totals": {
     "stored": 0,
-    "existing": 61,
+    "existing": 794,
     "errors": 0,
-    "skipped_paid": 15,
-    "sources_fetched": 9,
+    "skipped_paid": 266,
+    "sources_fetched": 10,
     "sources_skipped": 17
   },
   "channels": {
+    "hangukquant-research": {
+      "name": "HangukQuant Research",
+      "channel_id": "web-hangukquant",
+      "slug": "hangukquant-research",
+      "sources": [
+        {
+          "type": "rss",
+          "base_url": "https://hangukquant.substack.com/feed",
+          "listing_sources": [
+            "rss_feed",
+            "sitemap"
+          ],
+          "stored": 0,
+          "existing": 153,
+          "errors": 0,
+          "skipped_paid": 159
+        }
+      ]
+    },
     "xtrader-maojie": {
       "name": "XTrader猫姐美股",
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -46,6 +65,9 @@
         {
           "type": "rss",
           "base_url": "https://www.brookstradingcourse.com/feed/",
+          "listing_sources": [
+            "rss_feed"
+          ],
           "stored": 0,
           "existing": 10,
           "errors": 0,
@@ -66,6 +88,9 @@
         {
           "type": "telegram",
           "base_url": "https://t.me/s/LNJYZN",
+          "listing_sources": [
+            "telegram"
+          ],
           "stored": 0,
           "existing": 5,
           "errors": 0,
@@ -132,8 +157,11 @@
         {
           "type": "html_index",
           "base_url": "https://www.tradesmax.com/",
+          "listing_sources": [
+            "html_index"
+          ],
           "stored": 0,
-          "existing": 10,
+          "existing": 26,
           "errors": 0,
           "skipped_paid": 0
         },
@@ -198,10 +226,14 @@
         {
           "type": "rss",
           "base_url": "https://quantifiedstrategies.substack.com/feed",
+          "listing_sources": [
+            "rss_feed",
+            "sitemap"
+          ],
           "stored": 0,
-          "existing": 3,
+          "existing": 48,
           "errors": 0,
-          "skipped_paid": 7
+          "skipped_paid": 84
         },
         {
           "type": "html_index",
@@ -210,24 +242,20 @@
         }
       ]
     },
-    "pyquant-news": {
-      "name": "PyQuant News",
-      "channel_id": "web-pyquantnews",
-      "slug": "pyquant-news",
+    "algorithmic-advantage": {
+      "name": "The Algorithmic Advantage",
+      "channel_id": "web-algoadvantage",
+      "slug": "algorithmic-advantage",
       "sources": [
         {
-          "type": "sitemap",
-          "base_url": "https://www.pyquantnews.com/sitemap.xml",
+          "type": "rss",
+          "base_url": "https://algoadvantage.substack.com/feed",
+          "listing_sources": [
+            "rss_feed",
+            "sitemap"
+          ],
           "stored": 0,
-          "existing": 10,
-          "errors": 0,
-          "skipped_paid": 0
-        },
-        {
-          "type": "html_index",
-          "base_url": "https://github.com/orgs/pyquantnews/repositories",
-          "stored": 0,
-          "existing": 1,
+          "existing": 80,
           "errors": 0,
           "skipped_paid": 0
         }
@@ -241,40 +269,54 @@
         {
           "type": "rss",
           "base_url": "https://algomatictrading.substack.com/feed",
+          "listing_sources": [
+            "rss_feed",
+            "sitemap"
+          ],
           "stored": 0,
-          "existing": 8,
+          "existing": 64,
           "errors": 0,
-          "skipped_paid": 2
+          "skipped_paid": 23
         }
       ]
     },
-    "algorithmic-advantage": {
-      "name": "The Algorithmic Advantage",
-      "channel_id": "web-algoadvantage",
-      "slug": "algorithmic-advantage",
+    "pyquant-news": {
+      "name": "PyQuant News",
+      "channel_id": "web-pyquantnews",
+      "slug": "pyquant-news",
       "sources": [
         {
-          "type": "rss",
-          "base_url": "https://algoadvantage.substack.com/feed",
+          "type": "sitemap",
+          "base_url": "https://www.pyquantnews.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
           "stored": 0,
-          "existing": 10,
+          "existing": 173,
           "errors": 0,
           "skipped_paid": 0
-        }
-      ]
-    },
-    "hangukquant-research": {
-      "name": "HangukQuant Research",
-      "channel_id": "web-hangukquant",
-      "slug": "hangukquant-research",
-      "sources": [
+        },
         {
-          "type": "rss",
-          "base_url": "https://hangukquant.substack.com/feed",
+          "type": "html_index",
+          "base_url": "https://github.com/orgs/pyquantnews/repositories",
+          "listing_sources": [
+            "html_index"
+          ],
           "stored": 0,
-          "existing": 4,
+          "existing": 1,
           "errors": 0,
-          "skipped_paid": 6
+          "skipped_paid": 0
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://www.pyquantnews.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 0,
+          "existing": 234,
+          "errors": 0,
+          "skipped_paid": 0
         }
       ]
     }
@@ -452,9 +494,9 @@
     }
   ],
   "last_run": {
-    "at": "2026-12-29T08:28:14Z",
-    "channel": "all",
-    "max_items": 10,
+    "at": "2026-12-29T09:47:42Z",
+    "channel": "hangukquant-research",
+    "max_items": 400,
     "include_candidates": false
   }
 }

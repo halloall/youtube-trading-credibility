@@ -1,0 +1,16 @@
+{
+  "item_id": "a96b977b597fe859",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "spot-trading in hyperliquid",
+  "published_at": "2024-08-01T17:33:53Z",
+  "url": "https://www.research.hangukquant.com/p/spot-trading-in-hyperliquid",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 733,
+  "text": "Since our last update on the hyperliquid exchange wrappers, we have made massive improvements. In particular, not only have we improved the endpoints supported, we have made it much simpler to trade spot tokens in hpl, unlike the plebeian official counterpart.\n\nHere is the documentation\n\nSome snapshots that highlight the changes:\n\nand getting contract specs as canonical tickers:\n\nWe have similar updates getting positions, orders, as well as response data:\n\nI am pretty confident that our hyperliquid wrapper is much simpler, better and more performant than the official SDK. For example, in the official SDK it is not possible to submit tp-sl orders, but our endpoints make it super easy to submit grouped orders:\n\nHappy trading~"
+}

@@ -1,0 +1,64 @@
+{
+  "claim_id": "167273dd4dce1558",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "28e4936f5a05cb54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq",
+  "published_at": "2026-10-01T07:19:05Z",
+  "title": "We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best",
+  "language": "en",
+  "quoted_text": "Conclusion We started with a very simple question: Which Nasdaq-100 stock historically worked best with Williams %R? Using Williams %R(2), an entry below -90, and the same exit logic across every stock, the answer in our test was: Apple. Among stocks with at least 100 completed trades, AAPL produced: 165 trades",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Using Williams %R(2), an entry below -90, and the same exit logic across every stock, the answer in our test was:",
+  "exit_rule": "Using Williams %R(2), an entry below -90, and the same exit logic across every stock, the answer in our test was:",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Among stocks with at least 100 completed trades, AAPL produced: 165 trades",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 165,
+    "period": null,
+    "raw": [
+      "165 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Using Williams %R(2), an entry below -90, and the same exit logic across every stock, the answer in our test was:"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

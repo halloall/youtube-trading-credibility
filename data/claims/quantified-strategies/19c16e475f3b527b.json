@@ -1,0 +1,71 @@
+{
+  "claim_id": "19c16e475f3b527b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a33cdf72c917593a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-facebook",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Trading Strategies on Facebook: From Group Post to Backtest",
+  "language": "en",
+  "quoted_text": "A worked example using an ETF pullback Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend. You could define the uptrend as a close above a specified moving average and the pullback as two consecutive lower closes. Observe those conditions after the close, enter at the next session’s open, and define the exit in advance.",
+  "asset_class": "etf",
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend. Observe those conditions after the close, enter at the next session’s open, and define the exit in advance.",
+  "exit_rule": "Observe those conditions after the close, enter at the next session’s open, and define the exit in advance.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Observe those conditions after the close, enter at the next session’s open, and define the exit in advance."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

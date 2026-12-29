@@ -1,0 +1,54 @@
+{
+  "claim_id": "12ec938eaf395a37",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d9fefab6145557b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+  "published_at": "2026-09-30T07:18:18Z",
+  "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+  "language": "en",
+  "quoted_text": "Instead of testing RSI on only a daily chart, we rebuilt SPY into nine different timeframes, from 1-minute bars all the way to monthly bars, and ran the same basic RSI strategy on every one. We then tried to break the result: We changed RSI lengths. We changed entry thresholds. We divided the history into different market periods. We added trading costs.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We changed entry thresholds.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "439717ed7835d66d",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "f7c2ea13feb62e72",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/use-alpaca-broker-api-python-alpacapy",
+  "published_at": "2026-09-10T08:03:38Z",
+  "title": "PyQuant News: How to use the Alpaca broker API with Python and alpaca-py",
+  "language": "en",
+  "quoted_text": "If you request more than one symbol, the DataFrame will have a multi-level index, which means the symbol becomes the first index level, so keep that in mind when you expand beyond this single-stock example. Place an order MarketOrderRequest creates a buy order for 1 share of AAPL at the current market price. A market order does not guarantee a specific price.",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "MarketOrderRequest creates a buy order for 1 share of AAPL at the current market price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3555,
+    5917
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you request more than one symbol, the DataFrame will have a multi-level index, which means the symbol becomes the first index level, so keep that in mind when you expand beyond this single-stock example."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

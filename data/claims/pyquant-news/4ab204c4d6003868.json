@@ -1,0 +1,52 @@
+{
+  "claim_id": "4ab204c4d6003868",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "91194b36b0279496",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/alpaca-stock-trading-python-setup-strategy",
+  "published_at": "2026-08-25T08:03:16Z",
+  "title": "PyQuant News: Alpaca stock trading with Python from setup to strategy",
+  "language": "en",
+  "quoted_text": "That crossover suggests recent prices are rising faster than the longer trend. The script compares the two most recent completed trading days. If the short average was below the long average yesterday but is above it today, that counts as a buy signal (a rule that tells the script when to act). The reverse counts as a sell signal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the short average was below the long average yesterday but is above it today, that counts as a buy signal (a rule that tells the script when to act). The reverse counts as a sell signal.",
+  "exit_rule": "The reverse counts as a sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

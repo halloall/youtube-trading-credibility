@@ -1,0 +1,55 @@
+{
+  "claim_id": "321a11fd556e3c30",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "565b0b224b1732a5",
+  "source_url": "https://algomatictrading.substack.com/p/inside-the-algomatic-strategy-library-ddf",
+  "published_at": "2026-05-10T16:25:06Z",
+  "title": "Inside the Algomatic Strategy Library - (May 2026 Update)",
+  "language": "en",
+  "quoted_text": "DAX40 | Mean Reversion | Released December 2025 #13 Turnaround Tuesday Strategy Equity Indices | Mean Reversion | Released January 2026 #14 The 3 Day Pullback Strategy Nasdaq100 | Trend Pullback | Released February 2026 #15 Bear Market Rally Short System Equity Indices | Mean Reversion | Released February 2026",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "Bear Market",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "b4b2f1c32b2b464b",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "6a6b255c44653d02",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/building-basic-trading-algorithms-with-python",
+  "published_at": "2026-04-19T03:44:07Z",
+  "title": "PyQuant News: Building Basic Trading Algorithms with Python",
+  "language": "en",
+  "quoted_text": "Developing a Simple Moving Average (SMA) Trading Algorithm One of the simplest trading strategies is based on the Simple Moving Average (SMA). The SMA is calculated by averaging a set of prices over a specific period. It's commonly used to identify trends and potential buy/sell signals. Step-by-Step Implementation Import Libraries: import pandas as pd # Importing Pandas for data manipulation",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It's commonly used to identify trends and potential buy/sell signals.",
+  "exit_rule": "Generate Buy/Sell Signals: We'll create a straightforward strategy: buy when the short-term SMA crosses above the long-term SMA, and sell when it crosses below.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1574,
+    3972
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The SMA is calculated by averaging a set of prices over a specific period."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Generate Buy/Sell Signals: We'll create a straightforward strategy: buy when the short-term SMA crosses above the long-term SMA, and sell when it crosses below."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "51d137361f3eb634",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "d6fcfb8ae31ea659",
+  "source_url": "https://algomatictrading.substack.com/p/10-volatility-filters-every-serious",
+  "published_at": "2025-07-29T13:02:23Z",
+  "title": "10 Volatility Filters Every Serious Trader Needs",
+  "language": "en",
+  "quoted_text": "Volatility & Trend Confirmation: Wider channels indicate higher volatility, while narrower channels suggest lower volatility. Trend Following: Price often respects the channels in trending markets, offering clear entry and exit points. Mean Reversion: Prices pushing outside the channels can indicate overextension, potentially leading to mean reversion.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "Trend Following: Price often respects the channels in trending markets, offering clear entry and exit points.",
+  "exit_rule": "Trend Following: Price often respects the channels in trending markets, offering clear entry and exit points.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Trend Following: Price often respects the channels in trending markets, offering clear entry and exit points."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

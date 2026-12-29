@@ -1,0 +1,64 @@
+{
+  "claim_id": "440798944f1854c8",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "14ffadb7ac5b724e",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-substack",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies on Substack: The Quantified Strategies Guide",
+  "language": "en",
+  "quoted_text": "Look at the equity curve for long flat stretches and drawdowns that a single annual return can hide. If you plan to combine strategies, check when each one struggles. For example, two strategies that buy dips in US equity ETFs can draw down together even when their entry rules differ. Compare the combined results over the same dates before assuming that another strategy adds diversification.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For example, two strategies that buy dips in US equity ETFs can draw down together even when their entry rules differ.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4300,
+    6694
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For example, two strategies that buy dips in US equity ETFs can draw down together even when their entry rules differ."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,54 @@
+{
+  "claim_id": "3f0f75562b97fc50",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "8cd2d77446ebc0bc",
+  "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
+  "published_at": "2025-05-28T10:30:53Z",
+  "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+  "language": "en",
+  "quoted_text": "Average Time in the Market: 2 days, 16 hours CAGR (20 000 $ starting capital): 3.26% Earlier this month I published a list of some example exits for mean-reversion strategies so why not try one to see how the strategy looks like with another exit. Here is the equity curve with the new exit: Also, I want to try this strategy on some NQ futures to see how it performs.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Earlier this month I published a list of some example exits for mean-reversion strategies so why not try one to see how the strategy looks like with another exit. Here is the equity curve with the new exit:",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.26%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

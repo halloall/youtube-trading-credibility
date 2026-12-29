@@ -1,0 +1,67 @@
+{
+  "claim_id": "c1ceb296ad0ec64c",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "e3e22de47fd85faf",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/trading-the-monthly-window-dressing-effect-the-tlt-spy-long-short-swap-explained",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained",
+  "language": "en",
+  "quoted_text": "When professionals rebalance at month-end, both can experience unusual flows. Here’s why that matters. In the last two or three sessions of each month, managers buy high-performers and liquidate laggards, making their portfolios look sharp in reports. At the same time, some shift to Treasurys like TLT for risk control. You often see SPY stall or dip late in the month while TLT catches a bid.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "In the last two or three sessions of each month, managers buy high-performers and liquidate laggards, making their portfolios look sharp in reports.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "At the same time, some shift to Treasurys like TLT for risk control.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    272,
+    2666
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When professionals rebalance at month-end, both can experience unusual flows."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

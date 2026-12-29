@@ -1,0 +1,66 @@
+{
+  "claim_id": "869dc38fb8872c7f",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ea119c6f0b071003",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/basic-trading-algorithms-in-python",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Basic Trading Algorithms in Python",
+  "language": "en",
+  "quoted_text": "Define the Strategy # Calculate longer-term SMA stock_data['SMA_50'] = stock_data['Adj Close'].rolling(window=50).mean() # Create buy/sell signals stock_data['Signal'] = 0 stock_data['Signal'][20:] = np.where(stock_data['SMA_20'][20:] > stock_data['SMA_50'][20:], 1, 0) stock_data['Position'] = stock_data['Signal'].diff()",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "# Create buy/sell signals",
+  "exit_rule": "# Create buy/sell signals",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2607,
+    4929
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "# Calculate longer-term SMA"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,54 @@
+{
+  "claim_id": "34d58769dcaad463",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "3c854dacc0c4dc06",
+  "source_url": "https://quantifiedstrategies.substack.com/p/volatility-trading-strategies",
+  "published_at": "2026-04-15T13:14:00Z",
+  "title": "29 Volatility Trading Strategies Using the VIX and Price Ranges",
+  "language": "en",
+  "quoted_text": "This XLP example looks at how the defensive equity sector behaves relative to recent highs and lows. The study uses that divergence in a mean-reversion setting. Its returns belong to a sector ETF, with sector-specific risk. Consumer staples range divergence study. 27. Utilities and long Treasuries The setup combines XLU versus TLT relative strength with a bond-volatility filter.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Its returns belong to a sector ETF, with sector-specific risk.",
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

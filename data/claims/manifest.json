@@ -1,48 +1,48 @@
 {
-  "updated_at": "2026-12-29T08:28:04Z",
+  "updated_at": "2026-12-29T09:47:53Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 5759,
+    "claims": 8140,
     "channels": 9,
-    "sources_processed": 379,
-    "sources_with_claims": 333,
-    "testable": 474,
-    "partly_testable": 1619,
-    "not_testable": 3666,
-    "pending": 474,
-    "needs_human": 5285
+    "sources_processed": 1070,
+    "sources_with_claims": 735,
+    "testable": 571,
+    "partly_testable": 2659,
+    "not_testable": 4910,
+    "pending": 571,
+    "needs_human": 7569
   },
   "by_channel": {
     "algomatic-trading-database": {
       "channel": "Algomatic Trading Database",
       "channel_id": "web-algomatictrading",
-      "total": 131,
-      "testable": 1,
-      "partly_testable": 13,
-      "not_testable": 117,
-      "pending": 1,
-      "needs_human": 130
+      "total": 382,
+      "testable": 16,
+      "partly_testable": 119,
+      "not_testable": 247,
+      "pending": 16,
+      "needs_human": 366
     },
     "algorithmic-advantage": {
       "channel": "The Algorithmic Advantage",
       "channel_id": "web-algoadvantage",
-      "total": 128,
-      "testable": 0,
-      "partly_testable": 46,
-      "not_testable": 82,
-      "pending": 0,
-      "needs_human": 128
+      "total": 310,
+      "testable": 2,
+      "partly_testable": 76,
+      "not_testable": 232,
+      "pending": 2,
+      "needs_human": 308
     },
     "hangukquant-research": {
       "channel": "HangukQuant Research",
       "channel_id": "web-hangukquant",
-      "total": 5,
+      "total": 71,
       "testable": 0,
-      "partly_testable": 0,
-      "not_testable": 5,
+      "partly_testable": 14,
+      "not_testable": 57,
       "pending": 0,
-      "needs_human": 5
+      "needs_human": 71
     },
     "inner-circle-trader": {
       "channel": "The Inner Circle Trader",
@@ -67,22 +67,22 @@
     "pyquant-news": {
       "channel": "PyQuant News",
       "channel_id": "web-pyquantnews",
-      "total": 53,
-      "testable": 0,
-      "partly_testable": 21,
-      "not_testable": 32,
-      "pending": 0,
-      "needs_human": 53
+      "total": 931,
+      "testable": 12,
+      "partly_testable": 318,
+      "not_testable": 601,
+      "pending": 12,
+      "needs_human": 919
     },
     "quantified-strategies": {
       "channel": "Quantified Strategies",
       "channel_id": "web-quantifiedstrategies",
-      "total": 64,
-      "testable": 24,
-      "partly_testable": 27,
-      "not_testable": 13,
-      "pending": 24,
-      "needs_human": 40
+      "total": 1068,
+      "testable": 92,
+      "partly_testable": 620,
+      "not_testable": 356,
+      "pending": 92,
+      "needs_human": 976
     },
     "speculation-lab": {
       "channel": "投机实验室",
@@ -106,65 +106,65 @@
     }
   },
   "by_testability": {
-    "testable": 474,
-    "partly_testable": 1619,
-    "not_testable": 3666
+    "testable": 571,
+    "partly_testable": 2659,
+    "not_testable": 4910
   },
   "by_source_type": {
-    "blog": 381,
+    "blog": 2762,
     "telegram": 3,
     "video": 5375
   },
   "by_asset_class": {
-    "crypto": 510,
-    "equity": 208,
-    "etf": 292,
-    "futures": 384,
-    "fx": 25,
-    "unknown": 4340
+    "crypto": 576,
+    "equity": 375,
+    "etf": 913,
+    "futures": 519,
+    "fx": 35,
+    "unknown": 5722
   },
   "by_timeframe": {
     "15m": 106,
-    "1h": 198,
-    "1m": 88,
+    "1h": 212,
+    "1m": 95,
     "4h": 173,
     "5m": 107,
-    "daily": 897,
-    "unknown": 4127,
-    "weekly": 63
+    "daily": 1394,
+    "unknown": 5950,
+    "weekly": 103
   },
   "by_review": {
-    "pending": 474,
+    "pending": 571,
     "accepted": 0,
     "rejected": 0,
-    "needs_human": 5285
+    "needs_human": 7569
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-29T08:28:04Z",
-    "source": "all",
+    "at": "2026-12-29T09:47:53Z",
+    "source": "blog",
     "channel": "all",
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 812,
-    "sources_excluded": 433,
-    "sources_skipped": 362,
+    "sources_seen": 824,
+    "sources_excluded": 36,
+    "sources_skipped": 756,
     "sources_quality_skipped": 0,
-    "sources_processed": 17,
-    "sources_with_claims": 17,
-    "claims_created": 234,
-    "claims_duplicates": 5,
+    "sources_processed": 32,
+    "sources_with_claims": 28,
+    "claims_created": 182,
+    "claims_duplicates": 9,
     "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 5285
+    "count": 7569
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
-    "count": 474
+    "count": 571
   }
 }

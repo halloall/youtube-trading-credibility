@@ -1,0 +1,58 @@
+{
+  "claim_id": "e390ddcd4e9a3d7b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "2. Month-end S&P 500 price versus its long moving average Faber’s month-end rule checks the close against a ten-month average. The published price-only test from 1960 reported 6.56% compound annual growth versus 7.16% for buy-and-hold. The largest drawdown was 26%, during the 1987 crash. Month-end S&P 500 price versus its long moving average study.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The published price-only test from 1960 reported 6.56% compound annual growth versus 7.16% for buy-and-hold.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The published price-only test from 1960 reported 6.56% compound annual growth versus 7.16% for buy-and-hold. The largest drawdown was 26%, during the 1987 crash.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 26.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.56%",
+      "7.16%",
+      "26%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

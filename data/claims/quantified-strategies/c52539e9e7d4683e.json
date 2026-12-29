@@ -1,0 +1,55 @@
+{
+  "claim_id": "c52539e9e7d4683e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "479b05a4e719d1b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level",
+  "published_at": "2026-10-19T08:18:41Z",
+  "title": "What Is the Best RSI Oversold Level? We Tested 1 Through 50",
+  "language": "en",
+  "quoted_text": "The deeper SPY became oversold, the stronger its short-term mean-reversion tendency generally became. That can also be seen without using the strategy rules at all. We simply grouped RSI readings and measured SPY’s subsequent returns while SPY was above its 200-day moving average. The strongest five-day return occurred after RSI readings between 5 and 10.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

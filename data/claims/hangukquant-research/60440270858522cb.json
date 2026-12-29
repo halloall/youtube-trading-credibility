@@ -1,0 +1,53 @@
+{
+  "claim_id": "60440270858522cb",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "2d5364a4a6dcc851",
+  "source_url": "https://www.research.hangukquant.com/p/crypto-arbitrage-1-week-setup",
+  "published_at": "2024-04-10T17:34:22Z",
+  "title": "Crypto Funding Arbitrage Execution Walkthrough",
+  "language": "en",
+  "quoted_text": "To see where we want to issue our limit, if we make-take on binance-hyperliquid, we pay (0.01+0.05=0.06%), as opposed to if we make-take on hyperliquid-binance (0.02+0.035=0.055%). Our breakeven profit for entry is 0.055% * 0.75696 = 0.000416328, which means if we get a better price by 0.0004-ish, we have entered into our positive-funding-zero-delta position for free or reward.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Our breakeven profit for entry is 0.055% * 0.75696 = 0.000416328, which means if we get a better price by 0.0004-ish, we have entered into our positive-funding-zero-delta position for free or reward.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "To see where we want to issue our limit, if we make-take on binance-hyperliquid, we pay (0.01+0.05=0.06%), as opposed to if we make-take on hyperliquid-binance (0.02+0.035=0.055%). Our breakeven profit for entry is 0.055% * 0.75696 = 0.000416328, which means if we get a better price by 0.0004-ish, we have entered into our positive-funding-zero-delta position for free or reward.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.06%",
+      "0.055%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.1,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

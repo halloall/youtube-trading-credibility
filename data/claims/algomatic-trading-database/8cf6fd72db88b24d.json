@@ -1,0 +1,61 @@
+{
+  "claim_id": "8cf6fd72db88b24d",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "7dbce5482eba7d83",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-3-dual-edge-diversification",
+  "published_at": "2025-11-06T08:01:30Z",
+  "title": "Portfolio #3: Dual-Edge Diversification",
+  "language": "en",
+  "quoted_text": "Average DD Duration: 166 days CAGR: 11.5 % Component Systems Donchian Breakout (Wheat + Soybeans) → CAGR 4–5 %, Win Rate ~45 %, Max DD around –1 500 €. MA Envelope Mean Reversion (SP500 Futures) → CAGR 7.4 %, Win Rate 73 %, Max DD –1 392 €. Interpretation: Each strategy alone compounds steadily but modestly.",
+  "asset_class": "equity",
+  "assets": [
+    "DD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "CAGR: 11.5 % Donchian Breakout (Wheat + Soybeans) → CAGR 4–5 %, Win Rate ~45 %, Max DD around –1 500 €.",
+  "claimed_numbers": {
+    "win_rate_pct": 73.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "Win Rate 73 %",
+      "11.5 %",
+      "5 %",
+      "45 %",
+      "7.4 %",
+      "73 %"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "DD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

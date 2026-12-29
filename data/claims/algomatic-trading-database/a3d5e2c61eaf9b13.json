@@ -1,0 +1,52 @@
+{
+  "claim_id": "a3d5e2c61eaf9b13",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "b9d568962a41dbca",
+  "source_url": "https://algomatictrading.substack.com/p/12-essential-entries-for-mean-reversion",
+  "published_at": "2025-05-13T20:51:29Z",
+  "title": "12 Essential Entries for Mean-Reversion Strategies",
+  "language": "en",
+  "quoted_text": "Explanation: RSI measures the magnitude of recent price changes to evaluate overbought or oversold conditions. A 2-day RSI is very sensitive to short-term price fluctuations, making it ideal for spotting quick reversals. This entry helps capture potential upward movements as the market corrects itself. A RSI 2 under 10 occurs frequently but can be a good level to start building confluences.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This entry helps capture potential upward movements as the market corrects itself.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

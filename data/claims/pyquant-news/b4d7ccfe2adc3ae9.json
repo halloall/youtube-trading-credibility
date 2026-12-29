@@ -1,0 +1,66 @@
+{
+  "claim_id": "b4d7ccfe2adc3ae9",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "7f872a54e50ad8ef",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/introduction-to-stocks-bonds-options-and-futures",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Introduction to Stocks, Bonds, Options, and Futures",
+  "language": "en",
+  "quoted_text": "Options: Flexibility and Speculation Options trading involves contracts giving the holder the right, but not the obligation, to buy or sell an underlying asset at a predetermined price before a specified date. For instance, if you hold a call option on a stock with a strike price of $50, you can buy the stock for $50 even if its market price rises to $70.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Options trading involves contracts giving the holder the right, but not the obligation, to buy or sell an underlying asset at a predetermined price before a specified date. For instance, if you hold a call option on a stock with a strike price of $50, you can buy the stock for $50 even if its market price rises to $70.",
+  "exit_rule": "Options trading involves contracts giving the holder the right, but not the obligation, to buy or sell an underlying asset at a predetermined price before a specified date.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1652,
+    4009
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Options trading involves contracts giving the holder the right, but not the obligation, to buy or sell an underlying asset at a predetermined price before a specified date."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

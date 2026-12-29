@@ -1,0 +1,63 @@
+{
+  "claim_id": "60a0f38bd0117da5",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "130621b7f62f4227",
+  "source_url": "https://algomatictrading.substack.com/p/11-key-trend-filters-to-improve-your",
+  "published_at": "2025-06-04T11:02:52Z",
+  "title": "11 Key Trend Filters to Improve Your Algorithmic Trading",
+  "language": "en",
+  "quoted_text": "It provides a more accurate reflection of an instruments true average price, particularly relevant for intraday algos. When the price is above the VWAP, it suggests bullish momentum below VWAP suggests bearish sentiment. VWAP can also act as a dynamic support or resistance level in your automated entry/exit logic. 3.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "VWAP can also act as a dynamic support or resistance level in your automated entry/exit logic.",
+  "exit_rule": "VWAP can also act as a dynamic support or resistance level in your automated entry/exit logic.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "VWAP",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "VWAP can also act as a dynamic support or resistance level in your automated entry/exit logic."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

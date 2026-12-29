@@ -1,0 +1,59 @@
+{
+  "claim_id": "7d188e99a21c16d3",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "The two-period SPY RSI test from 1993 to the 2023 write-up averaged 0.57% per trade. The reported maximum drawdown was 23%. 2. Connors R3 pullback Connors R3 looks for a progression of weakening RSI readings within an established market trend. Connors R3 pullback study. 3.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The two-period SPY RSI test from 1993 to the 2023 write-up averaged 0.57% per trade. The reported maximum drawdown was 23%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 23.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.57%",
+      "23%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

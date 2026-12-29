@@ -1,0 +1,64 @@
+{
+  "claim_id": "061cdc4b5cd11821",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a68e0092e1c66d4b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/technical-analysis-tools-for-options-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Technical Analysis Tools for Options Trading",
+  "language": "en",
+  "quoted_text": "Integrating Technical Analysis into Options Trading Strategies 1. The Straddle A straddle involves buying both a call and a put option with the same strike price and expiration date. This strategy is often used when a trader expects significant volatility but is uncertain about the direction of the price movement. Technical analysis can pinpoint optimal times to implement a straddle strategy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A straddle involves buying both a call and a put option with the same strike price and expiration date.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4179,
+    6576
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This strategy is often used when a trader expects significant volatility but is uncertain about the direction of the price movement."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

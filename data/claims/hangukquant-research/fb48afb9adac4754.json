@@ -1,0 +1,52 @@
+{
+  "claim_id": "fb48afb9adac4754",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "79763589cd015bd4",
+  "source_url": "https://www.research.hangukquant.com/p/sketching-the-option-backtester-v2",
+  "published_at": "2024-01-03T12:16:13Z",
+  "title": "Sketching the Option Backtester v2 (with Code downloadable for ALL readers)",
+  "language": "en",
+  "quoted_text": "In the last post, we wrote code to test for the pnl of a system that continuously rebalances and shorts the atm straddle on index options. Sketching the Option Backtester (with Code downloadable for ALL readers) We just made a few notes - the code is rather inflexible in that the logic is tied to the database.",
+  "asset_class": "equity",
+  "assets": [
+    "ALL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "ALL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

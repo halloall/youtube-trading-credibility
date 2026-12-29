@@ -1,0 +1,61 @@
+{
+  "claim_id": "f05e0f4a313c8950",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "73ae895da2b584f6",
+  "source_url": "https://algomatictrading.substack.com/p/13-essential-exits-for-mean-reversion",
+  "published_at": "2025-04-29T18:58:17Z",
+  "title": "13 Essential Exits for Mean-Reversion Strategies",
+  "language": "en",
+  "quoted_text": "12. ATR Price Target The Average True Range (ATR) can be used to set a price target by adding a multiple of 1.5 times the ATR to the entry price. Exiting at this target ensures that you capture profits while considering the asset’s volatility and maintaining a favorable risk/reward ratio. 13.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": "The Average True Range (ATR) can be used to set a price target by adding a multiple of 1.5 times the ATR to the entry price.",
+  "exit_rule": "ATR Price Target The Average True Range (ATR) can be used to set a price target by adding a multiple of 1.5 times the ATR to the entry price.",
+  "stop_rule": null,
+  "target_rule": "ATR Price Target The Average True Range (ATR) can be used to set a price target by adding a multiple of 1.5 times the ATR to the entry price.",
+  "risk_rule": "Exiting at this target ensures that you capture profits while considering the asset’s volatility and maintaining a favorable risk/reward ratio.",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The Average True Range (ATR) can be used to set a price target by adding a multiple of 1.5 times the ATR to the entry price."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

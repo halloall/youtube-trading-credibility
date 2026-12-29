@@ -1,0 +1,70 @@
+{
+  "claim_id": "8bdc67e1869396bc",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "dfbfbb4ba1737f6d",
+  "source_url": "https://algomatictrading.substack.com/p/this-simple-2-etf-strategy-has-outperformed",
+  "published_at": "2025-05-07T17:03:45Z",
+  "title": "Strategy #2: This Simple 2-ETF Strategy Has Outperformed the Nasdaq for 13 Years",
+  "language": "en",
+  "quoted_text": "Even with hundreds of low‑fee ETFs on the market the typical buy‑and‑hold portfolio crawls in at 8–10 % CAGR and endures pretty deep drawdowns, probably deeper than most people expect and can handle. Deep crashes: QQQ sank –35 % in 2022 before clawing back. Emotional panic: 10–20 % drops in days trigger bottom‑selling. The Strategy: One Annual Rebalance Allocation",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Even with hundreds of low‑fee ETFs on the market the typical buy‑and‑hold portfolio crawls in at 8–10 % CAGR and endures pretty deep drawdowns, probably deeper than most people expect and can handle.",
+  "exit_rule": "Emotional panic: 10–20 % drops in days trigger bottom‑selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "Even with hundreds of low‑fee ETFs on the market the typical buy‑and‑hold portfolio crawls in at 8–10 % CAGR and endures pretty deep drawdowns, probably deeper than most people expect and can handle. Deep crashes: QQQ sank –35 % in 2022 before clawing back.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10 %",
+      "35 %",
+      "20 %"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2129
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Even with hundreds of low‑fee ETFs on the market the typical buy‑and‑hold portfolio crawls in at 8–10 % CAGR and endures pretty deep drawdowns, probably deeper than most people expect and can handle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

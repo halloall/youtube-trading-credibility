@@ -1,0 +1,62 @@
+{
+  "claim_id": "6c3cf1384ff2810f",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "73ae895da2b584f6",
+  "source_url": "https://algomatictrading.substack.com/p/13-essential-exits-for-mean-reversion",
+  "published_at": "2025-04-29T18:58:17Z",
+  "title": "13 Essential Exits for Mean-Reversion Strategies",
+  "language": "en",
+  "quoted_text": "1. Close is Highest Five-Day Close When the closing price reaches the highest close in the past five days, it can indicate a short-term peak. Exiting at this point helps capture profits before a potential pullback. 2. Close Crosses Over MA5 Selling when the closing price crosses above the 5-day moving average (MA5) indicates that the price has moved back to its short-term average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Exiting at this point helps capture profits before a potential pullback. Selling when the closing price crosses above the 5-day moving average (MA5) indicates that the price has moved back to its short-term average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "above",
+      "period": 5.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Selling when the closing price crosses above the 5-day moving average (MA5) indicates that the price has moved back to its short-term average."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

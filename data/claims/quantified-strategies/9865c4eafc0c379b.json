@@ -1,0 +1,63 @@
+{
+  "claim_id": "9865c4eafc0c379b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "479b05a4e719d1b1",
+  "source_url": "https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level",
+  "published_at": "2026-10-19T08:18:41Z",
+  "title": "What Is the Best RSI Oversold Level? We Tested 1 Through 50",
+  "language": "en",
+  "quoted_text": "No overlapping positions Everything remained the same except the RSI threshold. That means RSI below 1 was one backtest. RSI below 2 was another. Then 3, 4, 5, and so on until RSI below 50. In total, we examined 50 different definitions of “oversold.” The SPY data covers February 1993 through September 2026.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The SPY data covers February 1993 through September 2026.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The SPY data covers February 1993 through September 2026."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

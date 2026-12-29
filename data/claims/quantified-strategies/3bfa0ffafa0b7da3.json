@@ -1,0 +1,61 @@
+{
+  "claim_id": "3bfa0ffafa0b7da3",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9850c2a32cf60885",
+  "source_url": "https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies",
+  "published_at": "2026-02-19T12:54:27Z",
+  "title": "Five Algorithmic Trading Strategies for the Stock Market",
+  "language": "en",
+  "quoted_text": "That’s all - just two simple rules. As before, we exit when the close exceeds yesterday’s high. Starting with 100,000 in 1993, this strategy would have grown to 1.8 million today, even though it has been invested only 17% of the time.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "As before, we exit when the close exceeds yesterday’s high.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "17%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "As before, we exit when the close exceeds yesterday’s high."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

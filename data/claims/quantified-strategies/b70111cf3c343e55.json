@@ -1,0 +1,91 @@
+{
+  "claim_id": "b70111cf3c343e55",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "24. Buy below a short SMA and exit on a recovery above it Buy weakness below a short simple average and exit as the price recovers above it. A moving exit changes each day even if the instrument returns to its original entry price. Buy below a short SMA and exit on a recovery above it study. 25. QQQ RSI pullback with EMA slope as its sole additional filter",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy below a short SMA and exit on a recovery above it Buy weakness below a short simple average and exit as the price recovers above it.",
+  "exit_rule": "Buy below a short SMA and exit on a recovery above it Buy weakness below a short simple average and exit as the price recovers above it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "ema",
+    "sma",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Buy below a short SMA and exit on a recovery above it"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Buy weakness below a short simple average and exit as the price recovers above it."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Buy below a short SMA and exit on a recovery above it study."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Buy below a short SMA and exit on a recovery above it"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "4c58158bed495341",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How to power trading portfolio risk analysis with downside deviation",
+  "published_at": "2023-07-29T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/trading-portfolio-risk-analysis-downside-deviation",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 1966,
+  "text": "How to power trading portfolio risk analysis with downside deviation\n\nIn today's newsletter, we're taking a close look at portfolio risk, a key concept for any trader.\n\nYou'll learn how to build a simple metric called downside deviation to measure risk.\n\nLet's dive in!\n\nPortfolio risk is the potential for financial loss and uncertainty about its extent. Downside deviation is a common measure of financial risk that measures the volatility of negative returns.\n\nThis measure gives a more accurate picture of the type of risk traders care about:\n\nThe risk of losing money.\n\nSince volatility to the upside is not usually a concern, downside risk is used by traders to gauge the risks that lead to portfolio drawdown—a key worry.\n\nLet's get started!\n\nImports and set up\n\nFirst import NumPy for the math and the OpenBB SDK for the data.\n\nCompute downside deviation\n\nThe calculation for downside deviation is straightforward.\n\nInstead of using pandas methods (returns is a pandas Series), you’ll see how to use NumPy to concisely make the calculation.\n\nThe function first creates an empty array the same size as the returns input (less one to remove the NaNs).\n\nThen we use the clip method to grab all the returns between negative infinity and 0.\n\nFrom there, we square the returns, take the mean value, apply the square root, then annualize by multiplying by the square root of 252.\n\nWhen comparing the downside deviation to the standard deviation of returns, it will be different. In the case of this example (at the time of writing) it’s 33% lower!\n\nThat’s because AAPL has been rallying over the time period. If you repeat the analysis for a trading portfolio or asset that has not been on a steady incline, your results will be different.\n\nNext steps\n\nThere’s one action step for today.\n\nRepeat this analysis for other stocks you’re interested in or a portfolio of stocks. If you’re running a trading strategy, you can repeat the analysis for the strategy returns."
+}

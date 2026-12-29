@@ -1,0 +1,59 @@
+{
+  "claim_id": "7f2f4865bbdb392c",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "19e5407c4de4fdcf",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/options-trading-calls-puts-and-strategies",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Options Trading: Calls, Puts, and Strategies",
+  "language": "en",
+  "quoted_text": "The time value of options diminishes as the expiration date approaches, a phenomenon known as time decay. This can erode the value of your options if the underlying asset's price remains stable. Example: If you buy a call option with a premium of $5 and the stock price remains unchanged, the option's premium may decrease over time, resulting in a loss. Volatility",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Example: If you buy a call option with a premium of $5 and the stock price remains unchanged, the option's premium may decrease over time, resulting in a loss.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Example: If you buy a call option with a premium of $5 and the stock price remains unchanged, the option's premium may decrease over time, resulting in a loss."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

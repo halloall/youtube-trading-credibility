@@ -1,0 +1,16 @@
+{
+  "item_id": "042f590ab093968d",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Announcing quantpylib.throttler",
+  "published_at": "2024-03-28T19:46:40Z",
+  "url": "https://www.research.hangukquant.com/p/announcing-quantpylibthrottler",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1755,
+  "text": "Since we officially released our quant collaborative Github repo last month:\n\nAnnouncing quantpylib and its Official Documentation\n\nWe have been working hard to bring you new and inspiring features you can integrate into your own quant dev projects. Recently, we were working on the data pollers:\n\nAddition of the Oanda OHLCV and market data streaming to quantpylib\n\nTo truly be able to build a robust framework as well as throttle external APIs efficiently, we previously discussed the credit_semaphore. We are proud to announce the v2.0 of that semaphore, and will be maintaining it as part of the quantpylib official library.\n\nAnnouncing…\n\nquantpylib.throttler\n\nThis module provides both synchronous and asynchronous support for rate-limiting access to function calls via a credit-based semaphore synchronization tool.\n\nA simple but common use would be to maximise throughput of API requests to an external server that places rate-limits on the number of API requests per minute/hour with request credits charged against a resource pool.\n\nThis is made available by the RateSemaphore and AsyncRateSemaphore classes - and can be seen as an extension of the synchronization primitives threading.Semaphore and asyncio.locks.Semaphore in the Python standard library respectively.\n\nWe also added new features such as greedy entry and greedy exit toggles to the asynchronous semaphore.\n\nThe official documentation, examples and more can be found here:\n\nAccess to this repo is for annual/lifetime members and can accessed here:\n\nHangukQuant Community Github Repo\n\nMonthly/free subscribers can email me for case-by-case consideration.\n\nWe will be using the throttler library to enhance the data poller, and migrate the data poller to the quantpylib module soon."
+}

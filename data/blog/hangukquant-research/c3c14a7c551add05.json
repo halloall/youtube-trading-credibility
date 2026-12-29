@@ -1,0 +1,16 @@
+{
+  "item_id": "c3c14a7c551add05",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Formulaic Alpha Trade Demo",
+  "published_at": "2024-05-28T13:36:08Z",
+  "url": "https://www.research.hangukquant.com/p/formulaic-alpha-trade-demo",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:24:48Z",
+  "char_count": 1102,
+  "text": "Hi! I’m still on travel - and won’t return to my desk till next week, but I just wanted to give a short demo on how you can use the different components of quantpylib to run, say, a formulaic alpha on live.\n\nAs promised, it will be incredibly easy. We make some imports, set up our keys:\n\nNow let’s write the main method - we retrieve our capital, get the contracts available. and get OHLCV:\n\nAs usual, we set up our genetic alpha, write the fee parameters, inertia, volatility target and so on…then we run the backtest on say, the bollinger score momentum:\n\nLast but not least we obtain held positions from the gateway, and compute the contracts difference between target and held - then we use the gateway to submit orders:\n\nAnd just by changing the formulaic string - you can just about run about any trading strategy encoded formulaically….\n\nSay you want to run this every day, on a new candle, we can schedule it on cron:\n\nThis runs it at 00:00:01 UTC every day. Get access to quantpylib here:\n\nHangukQuant Community Github Repo\n\nWill be back next week to superboost quantpylib again…so get ready!"
+}

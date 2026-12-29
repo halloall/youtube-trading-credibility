@@ -1,0 +1,66 @@
+{
+  "claim_id": "f37da55ea336bd2c",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "23cbd98afda5a0a4",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/advanced-strategies-to-manage-risk-in-options-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Advanced Strategies to Manage Risk in Options Trading",
+  "language": "en",
+  "quoted_text": "Volatility Analysis Volatility, the degree of variation in an asset's price over time, is a critical factor in options pricing. Understanding and analyzing volatility can help traders make informed decisions about when to enter or exit trades. Tools for Volatility Analysis",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Understanding and analyzing volatility can help traders make informed decisions about when to enter or exit trades.",
+  "exit_rule": "Understanding and analyzing volatility can help traders make informed decisions about when to enter or exit trades.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2669,
+    4944
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Volatility, the degree of variation in an asset's price over time, is a critical factor in options pricing."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

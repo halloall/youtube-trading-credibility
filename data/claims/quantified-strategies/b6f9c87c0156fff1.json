@@ -1,0 +1,53 @@
+{
+  "claim_id": "b6f9c87c0156fff1",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6b92aa3b0c0bbded",
+  "source_url": "https://quantifiedstrategies.substack.com/p/100-free-trading-strategies",
+  "published_at": "2026-11-10T18:06:00Z",
+  "title": "100 Free Trading Strategies (Backtested)",
+  "language": "en",
+  "quoted_text": "Traders often use tools like moving averages to define the trend: when the price is above the moving average, it indicates an uptrend, while a price below the moving average suggests a downtrend. The 200-day moving average is a widely used trend filter and is reportedly used by investors such as Paul Tudor Jones.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

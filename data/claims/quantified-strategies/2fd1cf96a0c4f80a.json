@@ -1,0 +1,84 @@
+{
+  "claim_id": "2fd1cf96a0c4f80a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6638bddf6852aca2",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+  "language": "en",
+  "quoted_text": "The bands sit 1.5 standard deviations above and below a 100-day moving average. Enter long when the daily close finishes above the upper band. Exit when it crosses below the lower band. In the archived test starting in 1960, the strategy made 58 trades and returned 5.7% annualized excluding dividends, with 64% market exposure and a 30% maximum drawdown.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Enter long when the daily close finishes above the upper band.",
+  "exit_rule": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "In the archived test starting in 1960, the strategy made 58 trades and returned 5.7% annualized excluding dividends, with 64% market exposure and a 30% maximum drawdown.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.7,
+    "multiple": null,
+    "trade_count": 58,
+    "period": null,
+    "raw": [
+      "5.7%",
+      "64%",
+      "30%",
+      "58 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2961,
+    5316
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Enter long when the daily close finishes above the upper band."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

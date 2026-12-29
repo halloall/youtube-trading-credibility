@@ -1,0 +1,68 @@
+{
+  "claim_id": "930afb32a1e0d7f1",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d7d9942fea2e14ea",
+  "source_url": "https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight",
+  "published_at": "2026-03-11T10:40:13Z",
+  "title": "A Quantitative Look at the Gold Overnight Strategy",
+  "language": "en",
+  "quoted_text": "In other words, almost all the gains come from the close-to-open session. If we instead hold only intraday (buy the open and sell the close), the performance is essentially flat, even though GLD has risen more than 976% over the test period. This mirrors what researchers and traders have observed in equities: the overnight session often contains most of the market’s return.",
+  "asset_class": "etf",
+  "assets": [
+    "GLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If we instead hold only intraday (buy the open and sell the close), the performance is essentially flat, even though GLD has risen more than 976% over the test period.",
+  "exit_rule": "If we instead hold only intraday (buy the open and sell the close), the performance is essentially flat, even though GLD has risen more than 976% over the test period.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If we instead hold only intraday (buy the open and sell the close), the performance is essentially flat, even though GLD has risen more than 976% over the test period. This mirrors what researchers and traders have observed in equities: the overnight session often contains most of the market’s return.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "976%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1262,
+    3639
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we instead hold only intraday (buy the open and sell the close), the performance is essentially flat, even though GLD has risen more than 976% over the test period."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

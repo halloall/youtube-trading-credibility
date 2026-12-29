@@ -1,0 +1,79 @@
+{
+  "claim_id": "8779212a84a2c555",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "257d27ad6c8b6be0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-7-best-algo-trading-strategies",
+  "published_at": "2026-03-12T11:32:35Z",
+  "title": "The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies",
+  "language": "en",
+  "quoted_text": "Paid subscribers get access to hundreds of strategy ideas, backtests, and research articles — all in one archive. The strategy is remarkably simple: buy when the S&P 500 is above the average and exit when it falls below. Since 1960, this approach has returned 6.6% annually with a maximum drawdown of only 28%, significantly lower than the 56% drawdown seen in a buy-and-hold strategy.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The strategy is remarkably simple: buy when the S&P 500 is above the average and exit when it falls below. Since 1960, this approach has returned 6.6% annually with a maximum drawdown of only 28%, significantly lower than the 56% drawdown seen in a buy-and-hold strategy.",
+  "exit_rule": "The strategy is remarkably simple: buy when the S&P 500 is above the average and exit when it falls below.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Paid subscribers get access to hundreds of strategy ideas, backtests, and research articles — all in one archive. Since 1960, this approach has returned 6.6% annually with a maximum drawdown of only 28%, significantly lower than the 56% drawdown seen in a buy-and-hold strategy.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.6,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.6%",
+      "28%",
+      "56%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2042
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The strategy is remarkably simple: buy when the S&P 500 is above the average and exit when it falls below."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The strategy is remarkably simple: buy when the S&P 500 is above the average and exit when it falls below."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

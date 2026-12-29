@@ -1,0 +1,61 @@
+{
+  "claim_id": "c6f6f4b336df22ac",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "7ab43744d203b8ff",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/how-to-use-principal-component-analysis-for-statistical-factor-modeling-in-quantitative-investing",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: How to Use Principal Component Analysis for Statistical Factor Modeling in Quantitative Investing",
+  "language": "en",
+  "quoted_text": "5. Select the Right Number of Factors Check the explained variance eigenvalues. Keep only enough factors to cover a practical share (often 70–90%) of variance. Anything more tends to be noise. If adding factors does not meaningfully lift explained variance, stop. 6.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Keep only enough factors to cover a practical share (often 70–90%) of variance.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "90%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 90.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Keep only enough factors to cover a practical share (often 70–90%) of variance."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

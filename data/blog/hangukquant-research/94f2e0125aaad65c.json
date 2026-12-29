@@ -1,0 +1,16 @@
+{
+  "item_id": "94f2e0125aaad65c",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Updates to Quantpylib; Hyperliquid's Asynchronous Websocket Client",
+  "published_at": "2024-05-12T15:39:41Z",
+  "url": "https://www.research.hangukquant.com/p/updates-to-quantpylib-hyperliquids",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 972,
+  "text": "As mentioned in the previous posts:\n\nExciting Additions to Quantpylib\n\nwe are starting to develop what is essentially the exchange gateway - I believe this is one of the missing pieces to make quantpylib truly a one-stop shop quant library for researching, developing and deploying your trading systems.\n\nBefore we roll out the gateway, I had to rewrite the entire asynchronous websocket client for hyperliquid, since it was not flexible enough to generalize. What we have now is a much better architecture, multiplexed socket for market data streaming.\n\nSome of the modifications made is to rewrite the architecture as a reconnecting socket on the client side.\n\nThis is the relevant merged PR:\n\nI have yet to write official documentation, but once that is rolled out…quantpylib will finally house all functionalities from data-polling, data-models, data-simulation and an order management system.\n\nDocumentation:\n\nAccess our quantpylib:\n\nHangukQuant Community Github Repo"
+}

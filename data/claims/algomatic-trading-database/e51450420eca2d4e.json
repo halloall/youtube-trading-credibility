@@ -1,0 +1,62 @@
+{
+  "claim_id": "e51450420eca2d4e",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "a78b08989258746e",
+  "source_url": "https://algomatictrading.substack.com/p/good-strategies-usually-feel-wrong",
+  "published_at": "2026-06-07T07:01:14Z",
+  "title": "Good Strategies Usually Feel Wrong",
+  "language": "en",
+  "quoted_text": "Buying strength feels wrong because it looks expensive. We naturally prefer bargains. Yet some of the largest market moves in history started after prices had already made new highs. The Donchian Channel Breakout is a simple example of this logic in practice. Trend following works because it aligns itself with persistence rather than prediction. But in real time, it feels wrong.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying strength feels wrong because it looks expensive.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "The Donchian Channel Breakout is a simple example of this logic in practice."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

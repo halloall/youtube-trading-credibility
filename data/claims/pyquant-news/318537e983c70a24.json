@@ -1,0 +1,73 @@
+{
+  "claim_id": "318537e983c70a24",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ed5a05fba2144364",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data",
+  "language": "en",
+  "quoted_text": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below. Backtesting this strategy on Bitcoin data from 2015 to 2020 shows a cumulative return of 150%, with a Sharpe ratio of 1.2.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
+  "exit_rule": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. Backtesting this strategy on Bitcoin data from 2015 to 2020 shows a cumulative return of 150%, with a Sharpe ratio of 1.2.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 150.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "150%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
+      },
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

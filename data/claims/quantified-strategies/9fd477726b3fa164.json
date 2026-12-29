@@ -1,0 +1,78 @@
+{
+  "claim_id": "9fd477726b3fa164",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a9f1acac795c2e87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "published_at": "2026-11-12T20:56:00Z",
+  "title": "4 QQQ trading strategies (Backtested with Settings)",
+  "language": "en",
+  "quoted_text": "The other required QQQ to close at a meaningful discount to its recent volume-weighted average price. The result is an example of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules, exit rules, indicator settings and equity curves. The first two buy weakness on daily bars. The third looks for an intraday rebound.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The result is an example of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules, exit rules, indicator settings and equity curves.",
+  "exit_rule": "Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1730
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The other required QQQ to close at a meaningful discount to its recent volume-weighted average price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "5e4f11c7bcf7390a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "257d27ad6c8b6be0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-7-best-algo-trading-strategies",
+  "published_at": "2026-03-12T11:32:35Z",
+  "title": "The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies",
+  "language": "en",
+  "quoted_text": "This seasonal strategy exploits a specific weekly pattern: when the market closes lower on a Monday than Friday’s low, it often “turns around” on Tuesday. By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today. It has a max drawdown of just 20% while being invested only 11% of the time.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today.",
+  "exit_rule": "By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "It has a max drawdown of just 20% while being invested only 11% of the time.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It has a max drawdown of just 20% while being invested only 11% of the time.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "11%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2739,
+    4331
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This seasonal strategy exploits a specific weekly pattern: when the market closes lower on a Monday than Friday’s low, it often “turns around” on Tuesday."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

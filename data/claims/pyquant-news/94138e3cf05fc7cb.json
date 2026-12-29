@@ -1,0 +1,66 @@
+{
+  "claim_id": "94138e3cf05fc7cb",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "32e1ab6b84d9000d",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/code-for-a-trading-strategy-with-a-0-75-sharpe",
+  "published_at": "2023-10-07T00:00:00Z",
+  "title": "PyQuant News: Code for a trading strategy with a 0.75 Sharpe",
+  "language": "en",
+  "quoted_text": "Let's say you're trading a Future with contracts that expire every month. The contract ending today costs $100, the next one costs $99, and the one after that costs $98. If you buy the $99 contract and the main spot price stays the same, you can expect the contract to be worth $100 when it expires. This would give you a carry, or extra earning, of $1.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If you buy the $99 contract and the main spot price stays the same, you can expect the contract to be worth $100 when it expires.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    524,
+    2877
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you buy the $99 contract and the main spot price stays the same, you can expect the contract to be worth $100 when it expires."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

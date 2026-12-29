@@ -1,0 +1,53 @@
+{
+  "claim_id": "1416c9aba0761269",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "7f74b2e916b723b3",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits",
+  "published_at": "2025-08-23T00:00:00Z",
+  "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+  "language": "en",
+  "quoted_text": "The TLT/SPY long-short swap is a systematic ETF strategy that exploits predictable month-end portfolio rebalancing flows between equities and Treasury bonds. It’s built around going long TLT, short SPY at the end of each month and unwinding at the start of the new month to capture mean reversion from institutional “window dressing.”",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

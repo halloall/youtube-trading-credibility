@@ -1,0 +1,64 @@
+{
+  "claim_id": "e383199227d1b100",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "f85aa53a2d6c805d",
+  "source_url": "https://algoadvantage.substack.com/p/021-dave-aspell-of-mt-lucas-an-institutional",
+  "published_at": "2024-07-25T06:50:15Z",
+  "title": "021 - Dave Aspell of Mt Lucas - An Institutional Perspective on the Simplicity of Trend Following",
+  "language": "en",
+  "quoted_text": "Their approach is built around a robust and simple trend-following model, epitomized by the MLM Index. Developed in 1988, this model trades 22 futures markets across currencies, bonds, and commodities. The principle is straightforward: if a market is above its one-year moving average, they go long if below, they go short.",
+  "asset_class": "equity",
+  "assets": [
+    "MLM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The principle is straightforward: if a market is above its one-year moving average, they go long if below, they go short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MLM",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The principle is straightforward: if a market is above its one-year moving average, they go long"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

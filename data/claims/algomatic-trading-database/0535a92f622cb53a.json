@@ -1,0 +1,53 @@
+{
+  "claim_id": "0535a92f622cb53a",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "b9d568962a41dbca",
+  "source_url": "https://algomatictrading.substack.com/p/12-essential-entries-for-mean-reversion",
+  "published_at": "2025-05-13T20:51:29Z",
+  "title": "12 Essential Entries for Mean-Reversion Strategies",
+  "language": "en",
+  "quoted_text": "This condition often precedes a reversal to the mean. Low Hits Lower Bollinger Band Entry: When the low price hits or falls below the lower Bollinger Band, indicating the asset is trading at the lower end of its volatility range. Explanation: Bollinger Bands measure volatility around a moving average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Entry: When the low price hits or falls below the lower Bollinger Band, indicating the asset is trading at the lower end of its volatility range.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

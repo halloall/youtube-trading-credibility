@@ -1,0 +1,61 @@
+{
+  "claim_id": "c66ba5093277b337",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "54906bf20717604f",
+  "source_url": "https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in",
+  "published_at": "2025-12-03T02:50:14Z",
+  "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
+  "language": "en",
+  "quoted_text": "Or use the SPX to time the VIX?” shows that using SPX action to time VIX trades can be more effective than the reverse, and forms the basis for sample VIX-timing strategies.(quantifiableedges.com) Simple rule of thumb from that work: When SPX is strongly oversold, probability of a rebound is high → favourable time to short VIX. When SPX is strongly overbought, short-VIX edge diminishes",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "When SPX is strongly oversold, probability of a rebound is high → favourable time to short VIX.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When SPX is strongly oversold, probability of a rebound is high → favourable time to short VIX."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

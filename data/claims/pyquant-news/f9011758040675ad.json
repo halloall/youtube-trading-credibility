@@ -1,0 +1,61 @@
+{
+  "claim_id": "f9011758040675ad",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "efe5e473815380bc",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/demystifying-options-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Demystifying Options Trading",
+  "language": "en",
+  "quoted_text": "If the stock price rises to $60, you can exercise your option to buy the stock at $50, making a profit. Put Options Conversely, a put option allows the holder to sell an underlying asset at the strike price before or on the expiration date. Investors often buy put options when they anticipate a decline in the asset's price. You own a put option for Company XYZ with a strike price of $50.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the stock price rises to $60, you can exercise your option to buy the stock at $50, making a profit. Investors often buy put options when they anticipate a decline in the asset's price.",
+  "exit_rule": "Conversely, a put option allows the holder to sell an underlying asset at the strike price before or on the expiration date.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the stock price rises to $60, you can exercise your option to buy the stock at $50, making a profit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

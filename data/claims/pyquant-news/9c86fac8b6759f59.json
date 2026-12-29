@@ -1,0 +1,59 @@
+{
+  "claim_id": "9c86fac8b6759f59",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a1b1f55efe8af021",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/1-mistake-beginner-options-traders-make-cost-money",
+  "published_at": "2023-04-01T00:00:00Z",
+  "title": "PyQuant News: The 1 mistake beginner options traders make that cost them money",
+  "language": "en",
+  "quoted_text": "Endless possibilities, huge potential, and certainty the market would go my way. And it did! In a really big way. Only I put the trade on in the wrong direction (I sold a straddle when I should've bought one). Ouch. After getting over the shock of seeing $9,800 vaporized in one trading day from my mistake, I decided to seriously learn about trading.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Only I put the trade on in the wrong direction (I sold a straddle when I should've bought one).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "After getting over the shock of seeing $9,800 vaporized in one trading day from my mistake, I decided to seriously learn about trading."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

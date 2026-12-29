@@ -1,0 +1,61 @@
+{
+  "claim_id": "b227f4951778bc66",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a0a423390f53612e",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-10-best-candlestick-patterns",
+  "published_at": "2026-03-05T14:14:38Z",
+  "title": "The 10 Best Candlestick Patterns - Ranked by Data",
+  "language": "en",
+  "quoted_text": "To evaluate candlestick patterns objectively, we converted each pattern into precise trading rules. Every pattern was tested on the S&P 500, representing the broad U.S. stock market. Whenever a pattern appeared, it triggered a buy signal. We then measured how the market performed over the following 1 to 20 trading days. This produced twenty performance results for every candlestick pattern.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Whenever a pattern appeared, it triggered a buy signal.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "We then measured how the market performed over the following 1 to 20 trading days."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

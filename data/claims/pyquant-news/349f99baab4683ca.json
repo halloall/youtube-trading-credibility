@@ -1,0 +1,66 @@
+{
+  "claim_id": "349f99baab4683ca",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a42eee7c569ac061",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/3-ways-quants-detect-market-regimes-for-an-edge",
+  "published_at": "2024-05-11T00:00:00Z",
+  "title": "PyQuant News: 3 ways quants detect market regimes for an edge",
+  "language": "en",
+  "quoted_text": "It generates a long signal when the market is expected to remain in a normal state and a short signal during crash or high volatility states. The results show that the HMM-based strategy outperformed the Buy and Hold strategy, especially during market downturns like the financial crisis and the COVID crash.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The results show that the HMM-based strategy outperformed the Buy and Hold strategy, especially during market downturns like the financial crisis and the COVID crash.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2882,
+    4191
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It generates a long signal when the market is expected to remain in a normal state and a short signal during crash or high volatility states."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

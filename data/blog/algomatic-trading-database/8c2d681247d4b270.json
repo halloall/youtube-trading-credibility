@@ -1,0 +1,16 @@
+{
+  "item_id": "8c2d681247d4b270",
+  "channel_id": "web-algomatictrading",
+  "channel_name": "Algomatic Trading Database",
+  "channel_slug": "algomatic-trading-database",
+  "title": "Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)",
+  "published_at": "2025-06-19T10:30:57Z",
+  "url": "https://algomatictrading.substack.com/p/strategy-5-simple-momentum-strategy",
+  "source_type": "rss",
+  "source_url": "https://algomatictrading.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:23:26Z",
+  "char_count": 2445,
+  "text": "Discover how a shockingly simple 10-day momentum performs on the Nasdaq 100\n\nIs the market’s complexity holding you back?\n\nAre you searching for a way to capture Nasdaq upside without living through its worst crashes?\n\nWhat if the answer were as simple as looking back just ten trading days?\n\nIn this post, I will share a momentum-based strategy that uses a single 10-day look-back to decide when to hop in and an equally simple rule for hopping out.\n\nI’ll explain exactly how the 10-day momentum signal works and share a full, ready-to-run strategy code so you can test it yourself.\n\nThe Problem…\n\nMost traders assume “sophisticated market” means “sophisticated system.”\nThat often leads to:\n\nOver-fitting – strategies that memorize past noise and implode live.\n\nAnalysis paralysis – dozens of indicators, zero clarity.\n\nIgnoring drawdowns – focusing on shiny CAGR while forgetting a 50 % loss needs a 100 % gain just to break even.\n\nThe Nasdaq 100 (or its ETF proxy, QQQ) illustrates the dilemma: spectacular upside but with deep crashes.\n\nStrategy Overview\n\nThis approach lives on two lines of code:\n\nEntry: Go long when 10-day Momentum crosses above 0.\n\nExit: Close the position when today’s close exceeds the high X days ago.\n\nWhat is the momentum indicator?\n\nIt’s very simple, it’s already integrated in ProRealTime but this is how it works:\n\nThat’s it, no moving averages, no filters, no overfitting.\n\nThere are a lot of room for improvements here so feel free to build on this strategy.\n\nWhy It Works\n\nCapturing Momentum\nShort-term strength in Nasdaq often persists; a 10-day window is long enough to dodge noise, short enough to respond quickly.\n\nLow Parameter Count = Low Curve-Fit Risk\nOne look-back period and one exit rule leave little room for accidental overfitting.\n\nBacktest Setup\n\nInstrument: Nasdaq 100 CFD (IG)\n\nTime Frame: Daily\n\nData Window: 3 Jan 2005 – 19 Jun 2025\n\nCapital: $20 000\n\nSpread: 2 pts\n\nPlatform: ProRealTime 12 (CET)\n\nSize: Dynamic Position Sizing (Volatility Based)\n\nHere are the results:\n\nCAGR: 6.67 %\n\nMax Drawdown: –21.7 %\n\nMAR Ratio: ≈ 0.3\n\nTotal Trades: 240\n\n(Exact figures vary slightly with data source, but the edge is consistent.)\n\nProRealTime Code\n\nHere's the ProRealTime code with added ATR based dynamic sizing:\n\nDisclaimer: I am not a financial advisor. This article is for informational and educational purposes only. Trading involves risk, and you can lose money. Always do your own research."
+}

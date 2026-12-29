@@ -1,0 +1,80 @@
+{
+  "claim_id": "d0c796de10f026cb",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "565b0b224b1732a5",
+  "source_url": "https://algomatictrading.substack.com/p/inside-the-algomatic-strategy-library-ddf",
+  "published_at": "2026-05-10T16:25:06Z",
+  "title": "Inside the Algomatic Strategy Library - (May 2026 Update)",
+  "language": "en",
+  "quoted_text": "Nasdaq100 | Trend Pullback | Released February 2026 #15 Bear Market Rally Short System Equity Indices | Mean Reversion | Released February 2026 #16 Simple Divergence Oil Strategy US Crude | Mean Reversion | Released March 2026 #17 Gold Trend Breakout Strategy Gold | Trend Following | Released April 2026",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "Bear Market",
+  "entry_rule": "#15 Bear Market Rally Short System",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1409,
+    3716
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "#16 Simple Divergence Oil Strategy"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "#17 Gold Trend Breakout Strategy"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

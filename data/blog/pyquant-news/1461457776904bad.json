@@ -1,0 +1,16 @@
+{
+  "item_id": "1461457776904bad",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: Easily power algo trading with the popular pyalgotrading",
+  "published_at": "2023-10-28T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/easily-power-algo-trading-popular-pyalgotrading",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2356,
+  "text": "Easily power algo trading with the popular pyalgotrading\n\nIn today’s guest post by AlgoBulls, we introduce pyalgotrading which is a Python package that helps create execute trading strategies.\n\nCreating trading strategies with pyalgotrading is easy. The highlight of this process is that it can be done on any platform including web app, Jupyter notebooks or command line.\n\nToday, we’ll get started with a simple example to demonstrate how pyalgotrading works.\n\nLet’s go!\n\nAlgoBulls is an algorithmic trading platform that makes it easy to backtest and execute strategies.\n\nTo set up a workspace for running pyalgotrading package on jupyter notebook, you can follow the steps in the documentation. Once set up is completed and you have launched the notebook, you’re ready!\n\nImports and set up\n\nFirst, we need to import pyalgotrading and establish a connection. Instructions to get your access token, are here. After you connect, you can list all your saved strategies.\n\nFor every strategy, you will get a unique ID for the strategy. The ID will be used in other functions for the parameter called “strategy_code” or “strategy”.\n\nUpload a strategy\n\nIf you have a strategy, you can upload it to your AlgoBulls account. Let’s use the EMA crossover strategy as an example. Save the code as a .py file, import it into the Notebook, and save into your account.\n\nExecute the backtest\n\nExecute the backtest by setting the parameters for the strategy and calling backtest.\n\nOnce the strategy backtest starts, you’ll be notified with output from pyalgotrading.\n\nOutput the strategy analysis\n\nOnce your strategy’s execution is finished, you can check its results and performance. For that purpose, you can retrieve the performance report as a DataFrame to perform further analytics.\n\nYou can easily compute industry-standard metrics like Sharpe and Sortino ratios using the above simple function call. It generates these metrics in a tabular format.\n\nVizualizations, in the form of charts, offer insights into your strategy’s performance. Each chart provides a unique perspective on your trading strategy’s behaviour.\n\nThis outputs a QuantStats report depicting the strategy performance.\n\nNext steps\n\nAs a next step, review the comprehensive AlgoBulls documentation and create your own strategy. You can use the same boilerplate code from this example to backtest it."
+}

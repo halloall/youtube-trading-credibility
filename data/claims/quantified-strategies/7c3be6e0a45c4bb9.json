@@ -1,0 +1,72 @@
+{
+  "claim_id": "7c3be6e0a45c4bb9",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "SPY trading strategies at a glance RSI pullback with a previous-high exit · 388 trades · 77% winners · 0.80% average trade · 23% maximum drawdown Three down closes and a one-session hold · 714 trades · 62% winners · 0.26% average trade · 17% maximum drawdown",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "RSI pullback with a previous-high exit · 388 trades · 77% winners · 0.80% average trade · 23% maximum drawdown",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "RSI pullback with a previous-high exit · 388 trades · 77% winners · 0.80% average trade · 23% maximum drawdown Three down closes and a one-session hold · 714 trades · 62% winners · 0.26% average trade · 17% maximum drawdown",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 388,
+    "period": null,
+    "raw": [
+      "77%",
+      "0.80%",
+      "23%",
+      "62%",
+      "0.26%",
+      "17%",
+      "388 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 77.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "RSI pullback with a previous-high exit · 388 trades · 77% winners · 0.80% average trade · 23% maximum drawdown"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

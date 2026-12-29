@@ -1,0 +1,16 @@
+{
+  "item_id": "1070ea837523b419",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "quantpylib.hft.feed",
+  "published_at": "2024-09-09T18:07:44Z",
+  "url": "https://www.research.hangukquant.com/p/quantpylibhftfeed",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1192,
+  "text": "Well there is some discount going on (left a few days) so do get on board if ya don’t have a quantpylib access yet:\n\n7500 reader+ Milestone (special offers)\n\nany oh the how, I have improved the binance and hyperliquid wrappers, and also created the market data feed, docs and examples!\n\nLet me show you exactly how simple it is to use, and how flexible it is.\n\nyada yada create your gateway object with keys, pass into feed:\n\nAdd any number of handlers you want, at any point in the subscription. The feed will just start broadcasting the messages to the registered handlers:\n\nMessage is constructed from order-book delta updates - it is a local order book state. We can also control the depth of the streams, speed of update and how much data buffer we keep. In fact, using the feed ID, you can get our Order Book class which gives useful features:\n\nWe can get the time-series of bids, most recent mid-price, bba, vamp indicators and what not from this object.\n\nSame with trade feed, add any number of handlers, use the feed ID to get trades object and get order flow stats etc:\n\nQuantpylib is Hangukquant’s student/trader Github Python library:\n\nHangukQuant Community Github Repo\n\nCheerios!"
+}

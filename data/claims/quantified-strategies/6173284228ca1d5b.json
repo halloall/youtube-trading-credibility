@@ -1,0 +1,57 @@
+{
+  "claim_id": "6173284228ca1d5b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "bc824ea26cecdabe",
+  "source_url": "https://quantifiedstrategies.substack.com/p/survivorship-free-momentum-and-trend",
+  "published_at": "2026-05-29T08:23:57Z",
+  "title": "Survivorship Free Momentum And Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "Buy the 10 stocks with the highest 6-month rate of change. Rebalance monthly. Allocate 10% to each position. Buy at the next open. The backtest ran from 1993 to 2020 and was tested on both the S&P 100 and the Nasdaq 100. The initial results looked excellent. On the S&P 100, the strategy showed a compound annual growth rate of 26%, compared with only 9.6% for SPY (the ETF that tracks the S&P 500).",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy the 10 stocks with the highest 6-month rate of change. Buy at the next open.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Allocate 10% to each position. The backtest ran from 1993 to 2020 and was tested on both the S&P 100 and the Nasdaq 100.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "26%",
+      "9.6%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

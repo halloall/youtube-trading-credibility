@@ -1,0 +1,52 @@
+{
+  "claim_id": "f3c16e9efdebd42d",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "54906bf20717604f",
+  "source_url": "https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in",
+  "published_at": "2025-12-03T02:50:14Z",
+  "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
+  "language": "en",
+  "quoted_text": "4.2 ETF mean-reversion basket Universe: ~40 liquid ETFs (broad indices, sectors, major-country ETFs). Signal: Take long/short positions in ETFs whose Z-score vs 20-day mean exceeds threshold overlay mild trend filter to avoid shorting in roaring bull markets or buying in entrenched bear trends. Exposure control:",
+  "asset_class": "etf",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "bull market",
+  "entry_rule": "overlay mild trend filter to avoid shorting in roaring bull markets or buying in entrenched bear trends.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

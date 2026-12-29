@@ -1,0 +1,63 @@
+{
+  "claim_id": "9bae54a32381dcf6",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "cf2ce7badf93511d",
+  "source_url": "https://algoadvantage.substack.com/p/the-hidden-dangers-beneath",
+  "published_at": "2024-10-12T04:50:29Z",
+  "title": "The Hidden Dangers Beneath",
+  "language": "en",
+  "quoted_text": "In reality, the opposite is often true. As a price tests a level repeatedly, the orders that previously held the level get absorbed, weakening its strength. Without fresh buying or selling pressure, the likelihood of a breakout increases. This erosion of strength is why relying on over-tested support or resistance levels can lead to failed trades. A More Comprehensive Approach",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Without fresh buying or selling pressure, the likelihood of a breakout increases.",
+  "exit_rule": "Without fresh buying or selling pressure, the likelihood of a breakout increases.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Without fresh buying or selling pressure, the likelihood of a breakout increases."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,64 @@
+{
+  "claim_id": "3a55c34ea1a8259d",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ef0043243febf028",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/build-margin-calculator-python-examples",
+  "published_at": "2026-04-19T03:44:07Z",
+  "title": "PyQuant News: How to build a margin calculator in Python with examples",
+  "language": "en",
+  "quoted_text": "A margin call happens when your equity, as a percentage of the current position value, drops to the maintenance margin rate. Written out, that looks like this. If you bought shares at purchase_price with an initial margin rate, then the amount borrowed is shares * purchase_price * (1 - initial_margin_rate). At some future price P, your equity is shares * P - amount_borrowed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If you bought shares at purchase_price with an initial margin rate, then the amount borrowed is shares * purchase_price * (1 - initial_margin_rate).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1507,
+    3884
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A margin call happens when your equity, as a percentage of the current position value, drops to the maintenance margin rate."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

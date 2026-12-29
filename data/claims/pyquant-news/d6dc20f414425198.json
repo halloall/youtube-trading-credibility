@@ -1,0 +1,61 @@
+{
+  "claim_id": "d6dc20f414425198",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "1aadd1a4bb1fdac0",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/using-python-for-trading-signals",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Using Python for Trading Signals",
+  "language": "en",
+  "quoted_text": "Moving Average Crossover Strategy A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a sell signal. This strategy can be implemented using Python for more precise trading signals.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a sell signal.",
+  "exit_rule": "A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a sell signal."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

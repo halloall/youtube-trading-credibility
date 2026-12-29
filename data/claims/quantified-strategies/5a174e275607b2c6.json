@@ -1,0 +1,65 @@
+{
+  "claim_id": "5a174e275607b2c6",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2f7fe32239611a54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/the-ibs-indicator-the-powerful-indicator",
+  "published_at": "2026-03-14T12:50:53Z",
+  "title": "The IBS Indicator: The Powerful Indicator You Have Never Heard of",
+  "language": "en",
+  "quoted_text": "Conversely, closing near the high (high IBS) is considered bearish for the short term. Backtested results for simple IBS strategies have been impressive over the last 30 years: QQQ (Nasdaq 100): A simple strategy buying at an IBS below 0.1 and selling above 0.9 yielded an average gain per trade of 0.9% with a 70% win ratio. Annual returns were 14%! This is the equity curve:",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "QQQ (Nasdaq 100): A simple strategy buying at an IBS below 0.1 and selling above 0.9 yielded an average gain per trade of 0.9% with a 70% win ratio.",
+  "exit_rule": "QQQ (Nasdaq 100): A simple strategy buying at an IBS below 0.1 and selling above 0.9 yielded an average gain per trade of 0.9% with a 70% win ratio.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Conversely, closing near the high (high IBS) is considered bearish for the short term. Backtested results for simple IBS strategies have been impressive over the last 30 years:",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 14.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.9%",
+      "70%",
+      "14%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "QQQ (Nasdaq 100): A simple strategy buying at an IBS below 0.1 and selling above 0.9 yielded an average gain per trade of 0.9% with a 70% win ratio."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

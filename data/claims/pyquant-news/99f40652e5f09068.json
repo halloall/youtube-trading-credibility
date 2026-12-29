@@ -1,0 +1,86 @@
+{
+  "claim_id": "99f40652e5f09068",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "56e0a5f0022f6cb3",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide",
+  "published_at": "2026-04-04T12:12:52Z",
+  "title": "PyQuant News: Mastering Trading with Backtrader: A Guide",
+  "language": "en",
+  "quoted_text": "__init__: Initializes indicators and variables. next: Defines the logic for each trading day. Example: Simple Moving Average Crossover Strategy The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below. class SMACross(bt.Strategy): params = ( ('short_period', 50),",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below.",
+  "exit_rule": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1261,
+    3620
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below."
+      },
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "7f9fb3605a29533b",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "quantpylib.logger",
+  "published_at": "2024-06-10T19:25:51Z",
+  "url": "https://www.research.hangukquant.com/p/quantpyliblogger",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 946,
+  "text": "As mentioned in the last post:\n\nQuantpylib Logging Stack\n\nquantpylib now features a logger:\n\nThe official documentation is now up. Like the base logging library, it is written to be thread-safe, and is an abstraction on top of the logging standard library. It features custom json formatters and file writers, as well as buffer-features to reduce file writes in latency sensitive scripts.\n\nThe JSON formatting is setup specifically for log analysis purposes downstream - such as a log aggregation and analysis.\n\nIN the posts to follow, we will\n\ndemonstrate the use of the logging library and different formatters with quantpylib modules\n\nshow the setup of docker services to do log-ingestion\n\ndemonstrate the setting up of log analysis on grafana dashboards to analyze the ingested logs to monitor quant trade system health.\n\nThe quantpylib repo is meant for annual subscribers of HangukQuant - get access here:\n\nHangukQuant Community Github Repo"
+}

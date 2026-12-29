@@ -1,0 +1,59 @@
+{
+  "claim_id": "831ab7526d9027ed",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "5ab679d2fc0fc482",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/how-to-trade-the-most-popular-options-strategies",
+  "published_at": "2024-08-10T00:00:00Z",
+  "title": "PyQuant News: How to trade the most popular options strategies",
+  "language": "en",
+  "quoted_text": "The primary objective of a bear put spread is to benefit from a moderate downward price movement in the underlying asset while reducing the upfront cost and risk associated with establishing a bearish position. This strategy is useful when you expect the asset's price to decline but want to control the cost and limit potential losses compared to solely buying a single put option.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This strategy is useful when you expect the asset's price to decline but want to control the cost and limit potential losses compared to solely buying a single put option.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The primary objective of a bear put spread is to benefit from a moderate downward price movement in the underlying asset while reducing the upfront cost and risk associated with establishing a bearish position.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This strategy is useful when you expect the asset's price to decline but want to control the cost and limit potential losses compared to solely buying a single put option."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

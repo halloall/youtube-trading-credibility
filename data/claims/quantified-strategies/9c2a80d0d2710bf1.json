@@ -1,0 +1,59 @@
+{
+  "claim_id": "9c2a80d0d2710bf1",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a33cdf72c917593a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-facebook",
+  "published_at": "2026-05-18T08:00:00Z",
+  "title": "Trading Strategies on Facebook: From Group Post to Backtest",
+  "language": "en",
+  "quoted_text": "Another may wait until the session closes above it. Ask which price qualified, which session was used, and when a trade could actually be filled. Repeat the rules back in a short sentence so the author can correct your interpretation. A useful comment might say that the trader ignores signals during earnings week or closes a position before a major announcement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Repeat the rules back in a short sentence so the author can correct your interpretation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Another may wait until the session closes above it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

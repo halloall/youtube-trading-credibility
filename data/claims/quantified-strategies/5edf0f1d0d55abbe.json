@@ -1,0 +1,66 @@
+{
+  "claim_id": "5edf0f1d0d55abbe",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "48d48fb56d827794",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-market-seasonality-strategies",
+  "published_at": "2026-06-11T15:20:00Z",
+  "title": "36 Stock Market Seasonality Strategies for Holidays and Beyond",
+  "language": "en",
+  "quoted_text": "This test can overlap the September weakness study, so profits from the two observations should not be counted as independent evidence. September expiration week study. 32. QQQ third-Friday short The Nasdaq-100 ETF example studies an intraday short on a recurring Friday. A positive return earned by holding QQQ overnight would not answer whether a short entered after the open worked.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "QQQ third-Friday short The Nasdaq-100 ETF example studies an intraday short on a recurring Friday.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9155,
+    11541
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A positive return earned by holding QQQ overnight would not answer whether a short entered after the open worked."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

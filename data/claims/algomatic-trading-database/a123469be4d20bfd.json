@@ -1,0 +1,53 @@
+{
+  "claim_id": "a123469be4d20bfd",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6dcce23542f812e3",
+  "source_url": "https://algomatictrading.substack.com/p/how-correlation-between-strategies",
+  "published_at": "2026-04-12T08:59:22Z",
+  "title": "How Correlation Between Strategies Affects Your Portfolio Risk",
+  "language": "en",
+  "quoted_text": "VIX below 15), high volatility periods (e.g. VIX above 25), trending markets (e.g. price consistently above a 200-day moving average), and choppy/range-bound markets. If your strategies show low correlation across all of these regimes, you have genuine diversification.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "trending",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

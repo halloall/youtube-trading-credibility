@@ -1,0 +1,59 @@
+{
+  "claim_id": "2d62a5ec4f2e75c2",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f6a6412324c34b78",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-8-the-turnaround-tuesday",
+  "published_at": "2026-05-17T07:01:17Z",
+  "title": "Portfolio #8: The Turnaround Tuesday Portfolio",
+  "language": "en",
+  "quoted_text": "This means neither system over-bets during high-volatility regimes. Risk stays proportional to market conditions, not fixed to a single number. Portfolio Performance (2006–2025) Based on combined backtested results across both systems and all instruments, using 2% risk per trade (with added ATR sizing) and a €20,000 base portfolio. CAGR: 8.3% MAR Ratio (CAGR / Max DD): 0.9 Max Drawdown: -9.2%",
+  "asset_class": "equity",
+  "assets": [
+    "MAR",
+    "DD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Risk stays proportional to market conditions, not fixed to a single number. Based on combined backtested results across both systems and all instruments, using 2% risk per trade (with added ATR sizing) and a €20,000 base portfolio.",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Based on combined backtested results across both systems and all instruments, using 2% risk per trade (with added ATR sizing) and a €20,000 base portfolio. CAGR: 8.3%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 9.2,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "8.3%",
+      "9.2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

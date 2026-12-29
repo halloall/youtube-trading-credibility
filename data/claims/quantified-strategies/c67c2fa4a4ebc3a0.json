@@ -1,0 +1,87 @@
+{
+  "claim_id": "c67c2fa4a4ebc3a0",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "34fb74cebb52aeaa",
+  "source_url": "https://quantifiedstrategies.substack.com/p/scalping-trading-strategies",
+  "published_at": "2026-08-19T16:54:00Z",
+  "title": "4 Scalping Trading Strategies: What the Research Shows",
+  "language": "en",
+  "quoted_text": "Vemuganti Ravi Kumar and colleagues describe a trader watching Nifty futures alongside the options market. For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts. The intended trade lasts one to three minutes.",
+  "asset_class": "futures",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts.",
+  "exit_rule": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "vwap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2119,
+    4497
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "VWAP",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "VWAP",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For a bullish setup, the futures price is above its volume-weighted average price (VWAP), RSI is between 45 and 70, volume is building, and the options data suggest buyers are adding positions or sellers are covering shorts."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

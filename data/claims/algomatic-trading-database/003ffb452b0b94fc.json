@@ -1,0 +1,52 @@
+{
+  "claim_id": "003ffb452b0b94fc",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "130621b7f62f4227",
+  "source_url": "https://algomatictrading.substack.com/p/11-key-trend-filters-to-improve-your",
+  "published_at": "2025-06-04T11:02:52Z",
+  "title": "11 Key Trend Filters to Improve Your Algorithmic Trading",
+  "language": "en",
+  "quoted_text": "Identifying the direction and strength of a trend is crucial for both mean-reversion and trend-following strategies. My first algo blew up in under two weeks. The error wasn’t the entry logic, it was my complete lack of a trend filter. (Well, it might have also been extremely overfit)",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The error wasn’t the entry logic, it was my complete lack of a trend filter.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

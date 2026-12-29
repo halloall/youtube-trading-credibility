@@ -1,0 +1,55 @@
+{
+  "claim_id": "5fca0e80fef98168",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "ef63c8f1ad95ea69",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-4-three-markets-four-behaviors",
+  "published_at": "2025-12-07T07:30:43Z",
+  "title": "Portfolio #4: Three Markets, Four Behaviors",
+  "language": "en",
+  "quoted_text": "Turnaround Tuesday — NASDAQ100 Weekly reversal exploiting sentiment patterns. DAX Mean Reversion — DAX A clean, volatility-scaled pullback strategy. Premium includes full code for each system except the LC2RSI which can be accessed on my website. Thank you for your support! Disclaimer: I am not a financial advisor and I don’t recommend you to trade my strategies.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

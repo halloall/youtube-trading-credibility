@@ -1,0 +1,68 @@
+{
+  "claim_id": "bfc7247180c6e05a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "48d48fb56d827794",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-market-seasonality-strategies",
+  "published_at": "2026-06-11T15:20:00Z",
+  "title": "36 Stock Market Seasonality Strategies for Holidays and Beyond",
+  "language": "en",
+  "quoted_text": "Seasonal RSI and rate of change study. 21. Year-end equity rally The Santa Claus rally concerns a short window near the turn of the year. Buying for the whole of December changes what is being measured. Use trading sessions consistently across exchange holidays. Year-end equity rally study.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Buying for the whole of December changes what is being measured.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6338,
+    8630
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Seasonal RSI and rate of change study."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

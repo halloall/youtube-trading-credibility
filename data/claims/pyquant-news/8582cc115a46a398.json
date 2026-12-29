@@ -1,0 +1,59 @@
+{
+  "claim_id": "8582cc115a46a398",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "19e5407c4de4fdcf",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/options-trading-calls-puts-and-strategies",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Options Trading: Calls, Puts, and Strategies",
+  "language": "en",
+  "quoted_text": "The time value of an option, which is a component of the option's premium, decreases as the expiration date approaches. This phenomenon is known as time decay. Example: If you buy a call option with an expiration date of December 31st, you must exercise your option by that date. If you fail to do so, the option will expire worthless, and you will lose the premium you paid. Premium Costs",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Example: If you buy a call option with an expiration date of December 31st, you must exercise your option by that date.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The time value of an option, which is a component of the option's premium, decreases as the expiration date approaches."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

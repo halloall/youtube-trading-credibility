@@ -1,0 +1,67 @@
+{
+  "claim_id": "b12afd22ad8b9f44",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "f7c2ea13feb62e72",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/use-alpaca-broker-api-python-alpacapy",
+  "published_at": "2026-09-10T08:03:38Z",
+  "title": "PyQuant News: How to use the Alpaca broker API with Python and alpaca-py",
+  "language": "en",
+  "quoted_text": "TimeInForce.DAY means the order expires at market close if it hasn't filled. Another common option is GTC (good till canceled), which keeps the order active until you cancel it. If you want to buy a fraction of a share, Alpaca supports that for many stocks. Use the notional parameter instead of qty to specify a dollar amount.",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If you want to buy a fraction of a share, Alpaca supports that for many stocks.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4054,
+    6381
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "TimeInForce.DAY means the order expires at market close if it hasn't filled."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

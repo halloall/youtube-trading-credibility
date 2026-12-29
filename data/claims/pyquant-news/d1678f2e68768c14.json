@@ -1,0 +1,59 @@
+{
+  "claim_id": "d1678f2e68768c14",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "9e3e0ecb7f311992",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/python-for-machine-learning-in-finance",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Python for Machine Learning in Finance",
+  "language": "en",
+  "quoted_text": "print(f'RMSE: {rmse}') Implementing a Trading Strategy Once the model is trained and evaluated, it can be used to inform trading strategies. For instance, if the model predicts a significant increase in a stock's price, an investor might decide to buy the stock. Conversely, if a decrease is predicted, it might be time to sell. # Predict on the whole dataset",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For instance, if the model predicts a significant increase in a stock's price, an investor might decide to buy the stock.",
+  "exit_rule": "Conversely, if a decrease is predicted, it might be time to sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For instance, if the model predicts a significant increase in a stock's price, an investor might decide to buy the stock."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

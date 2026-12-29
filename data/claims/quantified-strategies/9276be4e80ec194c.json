@@ -1,0 +1,66 @@
+{
+  "claim_id": "9276be4e80ec194c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9e5afb6e1abd8cf8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/iwm-trading-strategies",
+  "published_at": "2026-08-19T20:22:00Z",
+  "title": "3 IWM Trading Strategies for the Russell 2000 ETF",
+  "language": "en",
+  "quoted_text": "If qualifying nights earn more, ask how much of the difference survives plausible changes in fills. For a short swing strategy, we’d also look at what the rest of the portfolio did on the exact days the shorts were open. Low exposure alone tells you very little about whether those trades helped during your worst week.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "For a short swing strategy, we’d also look at what the rest of the portfolio did on the exact days the shorts were open.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9568,
+    11887
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For a short swing strategy, we’d also look at what the rest of the portfolio did on the exact days the shorts were open."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

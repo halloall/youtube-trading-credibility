@@ -1,0 +1,16 @@
+{
+  "item_id": "144ce02ae87f5fb6",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Managing Your Quantitative Tick Data Lake with Quantpylib",
+  "published_at": "2026-07-08T18:13:40Z",
+  "url": "https://www.research.hangukquant.com/p/manage-your-quantitative-tick-data",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:24:48Z",
+  "char_count": 1234,
+  "text": "In the last post, we discussed what institutional data capture needs to preserve and how to design a clean architecture for maintaining your own data lake for quantitative research.\n\nThis is available in quantpylib, our quant repo for annual, paid subscribers:\n\nHangukQuant quantpylib Github Repo\n\nWe have redesigned critical core architecture and subsystems that will enable powerful workflows for traders using quantpylib in their trading infrastructure. Examples include performant and institutional-grade data replay, event journaling, telemetry systems and quantitative analytics.\n\nWe are proud to announce that managing your data lake has been now made a ~100~ lines of code powered by quantpylib, into raw binary flat files.\n\nWe have also shipped and documented a bunch of improvements to our backend, including cpp implementations for native orderbooks states. Once we launch versioning, we will deprecate old APIs.\n\nSee our data archival example here:\n\nSee our feed model and QBN encoding notes:\n\nOur new, performant native orderbook implementation is documented here:\nhttps://quantpylib.hangukquant.com/hft/orderbook/\n\nWe continue our aim of providing institutional grade trading infrastructure available to serious traders."
+}

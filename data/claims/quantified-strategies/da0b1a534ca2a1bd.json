@@ -1,0 +1,52 @@
+{
+  "claim_id": "da0b1a534ca2a1bd",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c54a62e1f58bc483",
+  "source_url": "https://quantifiedstrategies.substack.com/p/weekly-rsi-vs-daily-rsi-which-works",
+  "published_at": "2026-06-10T10:15:04Z",
+  "title": "Weekly RSI vs. Daily RSI: Which Works Better for Trading Strategies?",
+  "language": "en",
+  "quoted_text": "To find out what is best, weekly RSI vs daily RSI, we do the following backtest and optimization: The lookback period is from 2 to 7 days – RSI(n-days) – with one-day intervals. The entry-level is when the RSI (n-days) crosses below the entry-level. The entry is set at a minimum of 10 and a maximum of 35 with 5 as intervals. The exit level is when the RSI (n-days) crosses above the exit level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The entry-level is when the RSI (n-days) crosses below the entry-level. The entry is set at a minimum of 10 and a maximum of 35 with 5 as intervals.",
+  "exit_rule": "The exit level is when the RSI (n-days) crosses above the exit level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

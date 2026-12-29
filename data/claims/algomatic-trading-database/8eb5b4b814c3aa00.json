@@ -1,0 +1,54 @@
+{
+  "claim_id": "8eb5b4b814c3aa00",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "7dbce5482eba7d83",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-3-dual-edge-diversification",
+  "published_at": "2025-11-06T08:01:30Z",
+  "title": "Portfolio #3: Dual-Edge Diversification",
+  "language": "en",
+  "quoted_text": "The key isn’t to predict them, it’s to combine complementary edges so something in your portfolio always works. This month’s portfolio does exactly that: My Donchian Breakout strategy applied to London Wheat and Soybeans Futures, paired with a Mean Reversion Envelope (upcoming strategy) on the S&P 500 Futures. Together they capture both trends and counter-trends within one simple portfolio.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

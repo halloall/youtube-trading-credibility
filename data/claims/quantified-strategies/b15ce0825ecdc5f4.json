@@ -1,0 +1,61 @@
+{
+  "claim_id": "b15ce0825ecdc5f4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "652a819947f02395",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests",
+  "published_at": "2025-10-15T12:57:00Z",
+  "title": "42 RSI Trading Strategies for Pullbacks and Momentum",
+  "language": "en",
+  "quoted_text": "Classic Connors two-period RSI study. 10. Five-day RSI 30/50 swing trade The five-day 30/50 rule uses a lower RSI region for entry and a recovery toward the middle of the scale for exit. A rally that brings RSI up can close the trade even if price remains below the entry. Five-day RSI 30/50 swing trade study. 11.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The five-day 30/50 rule uses a lower RSI region for entry and a recovery toward the middle of the scale for exit. A rally that brings RSI up can close the trade even if price remains below the entry.",
+  "exit_rule": "The five-day 30/50 rule uses a lower RSI region for entry and a recovery toward the middle of the scale for exit. A rally that brings RSI up can close the trade even if price remains below the entry.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The five-day 30/50 rule uses a lower RSI region for entry and a recovery toward the middle of the scale for exit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

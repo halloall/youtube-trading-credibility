@@ -1,0 +1,16 @@
+{
+  "item_id": "008ff6d41d3f376b",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How to use capture ratios to improve investment performance",
+  "published_at": "2023-08-12T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/capture-ratios-to-improve-investment-performance",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:27:17Z",
+  "char_count": 2719,
+  "text": "How to use capture ratios to improve investment performance\n\nIn today's newsletter, we'll cover the up-market capture ratio, a framework for evaluating investment performance in rising markets.\n\nEven though the ratio is used by professional money managers, you can use it to better gauge your own investment performance.\n\nLet's dive in!\n\nThe up-market capture ratio is a way to evaluate how well an investment performs when the market is rising. It compares the performance against a benchmark during bull markets.\n\nThe ratio is calculated by dividing the investment’s returns by the returns of the benchmark during a bull market.\n\nThe higher the up-market capture ratio, the better the performance during positive market conditions.\n\nIf you’re a systematic trader, you can use the ratio to determine if your strategy performs well during bull markets or whether it may be better suited to other market regimes.\n\nHere's how you can use it like the professionals with Python.\n\nImports and set up\n\nStart with the imports and prepare the data. All we need today is the OpenBB SDK for market data.\n\nAfter we import the OpenBB SDK and download data, we compute the daily returns and build the simple equally weighted portfolio. Using the pandas assign method, you can easily add a new column to your DataFrame. In this case, we add a column with the sum of AAPL and WMT returns and name it port.\n\nCompute the upside capture ratio\n\nThere are two steps to computing the ratio. In the first step, we build a function to compute the annual return.\n\nThe code divides the number of returns by 252 to get the number of years. The function then computes the cumulative product of the daily returns to get the cumulative return, raises it to the power of the inverse of the number of years, and subtracts 1 to provide the annualized return.\n\nIn the second we build a function to compute the upside capture.\n\nThe ratio is calculated by dividing the investment’s returns by the returns of the benchmark during a rising market. The first step is to find where the benchmark is rising which is done by masking the returns when they are not positive.\n\nThen to compute the up-market capture ratio, divide the annual returns of the positive portfolio returns by the annual return of the positive benchmark returns.\n\nA positive up-market capture ratio indicates this portfolio outperforms the benchmark during bull markets.\n\nNext Steps\n\nThere are two steps you can take.\n\nFirst, adjust the simple two-stock portfolio to reflect your own. You can increase complexity by including a periodic rebalance.\n\nSecond, compute the cousin of the up-market capture ratio: The down-market capture ratio. You can do this by changing one part of the code."
+}

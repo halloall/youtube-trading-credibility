@@ -1,0 +1,66 @@
+{
+  "claim_id": "ca3372177045887c",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "d7ef6874bccfec83",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/ai-revolutionizing-cybersecurity-in-finance",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: AI Revolutionizing Cybersecurity in Finance",
+  "language": "en",
+  "quoted_text": "The complexity and volume of cyberattacks have surged, posing significant risks to financial institutions globally. Enter Artificial Intelligence (AI), a game-changer in enhancing cybersecurity measures within financial systems. This article delves into how AI is transforming cybersecurity in these institutions, providing a strong defense against evolving cyber threats.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter Artificial Intelligence (AI), a game-changer in enhancing cybersecurity measures within financial systems.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1556
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The complexity and volume of cyberattacks have surged, posing significant risks to financial institutions globally."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

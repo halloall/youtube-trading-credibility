@@ -1,0 +1,58 @@
+{
+  "claim_id": "1891aa29a77b817d",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "565b0b224b1732a5",
+  "source_url": "https://algomatictrading.substack.com/p/inside-the-algomatic-strategy-library-ddf",
+  "published_at": "2026-05-10T16:25:06Z",
+  "title": "Inside the Algomatic Strategy Library - (May 2026 Update)",
+  "language": "en",
+  "quoted_text": "Equity Indices | Mean Reversion | Released February 2026 #16 Simple Divergence Oil Strategy US Crude | Mean Reversion | Released March 2026 #17 Gold Trend Breakout Strategy Gold | Trend Following | Released April 2026 #18 The SuperTrend Crossover Strategy Nasdaq100/DOW | Trend Following | Released May 2026",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "QQQ",
+    "DOW"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

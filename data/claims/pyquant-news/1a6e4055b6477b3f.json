@@ -1,0 +1,52 @@
+{
+  "claim_id": "1a6e4055b6477b3f",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a79ab5b6436ad338",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/black-scholes-option-pricing-formula-the-backbone-of-modern-option-pricing",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Black-Scholes Option Pricing Formula: The Backbone of Modern Option Pricing",
+  "language": "en",
+  "quoted_text": "If your model disagrees with the market or delivers nonsensical hedges, rethink before you place the trade. Live Examples That Matter Hedging a Stock Portfolio: You hold $1 million in S&P 500. To hedge against losses, buy puts. Black-Scholes tells you exactly what fair insurance costs and how many contracts to buy. No guesswork—just risk transferred at a known price.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "To hedge against losses, buy puts. Black-Scholes tells you exactly what fair insurance costs and how many contracts to buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "No guesswork—just risk transferred at a known price.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

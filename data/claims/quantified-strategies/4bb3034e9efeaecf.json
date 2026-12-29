@@ -1,0 +1,62 @@
+{
+  "claim_id": "4bb3034e9efeaecf",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "22d5193d66be0c4a",
+  "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+  "published_at": "2026-05-13T13:16:00Z",
+  "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+  "language": "en",
+  "quoted_text": "Oddmund’s firsthand account of NYSE pairs. 17. Coca-Cola and Pepsi reversal Our KO/PEP study watches the share-price ratio for relative weakness, then buys Coca-Cola and shorts Pepsi when the setup qualifies. Both shares can fall and the pair can still gain if Pepsi falls further on equal dollar positions. The cost of borrowing Pepsi and the prices received on both legs belong in the calculation.",
+  "asset_class": "equity",
+  "assets": [
+    "KO",
+    "PEP"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Our KO/PEP study watches the share-price ratio for relative weakness, then buys Coca-Cola and shorts Pepsi when the setup qualifies.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "KO",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Our KO/PEP study watches the share-price ratio for relative weakness, then buys Coca-Cola and shorts Pepsi when the setup qualifies."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

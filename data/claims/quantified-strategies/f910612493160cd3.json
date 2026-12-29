@@ -1,0 +1,66 @@
+{
+  "claim_id": "f910612493160cd3",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "6b92aa3b0c0bbded",
+  "source_url": "https://quantifiedstrategies.substack.com/p/100-free-trading-strategies",
+  "published_at": "2026-11-10T18:06:00Z",
+  "title": "100 Free Trading Strategies (Backtested)",
+  "language": "en",
+  "quoted_text": "Another month, defensive sectors, commodities, bonds, or small caps may perform better. A rotation strategy tries to capture these shifts by allocating capital to the areas showing the best opportunities and reducing exposure to weaker areas. Unlike a buy-and-hold approach, rotation strategies are more active. They require rules for deciding what to buy, what to sell, and when to rebalance.",
+  "asset_class": "equity",
+  "assets": [
+    "CBOE"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Unlike a buy-and-hold approach, rotation strategies are more active. They require rules for deciding what to buy, what to sell, and when to rebalance.",
+  "exit_rule": "They require rules for deciding what to buy, what to sell, and when to rebalance.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13588,
+    15981
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "CBOE",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They require rules for deciding what to buy, what to sell, and when to rebalance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

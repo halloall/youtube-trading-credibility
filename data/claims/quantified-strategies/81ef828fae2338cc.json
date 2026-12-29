@@ -1,0 +1,54 @@
+{
+  "claim_id": "81ef828fae2338cc",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9e5afb6e1abd8cf8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/iwm-trading-strategies",
+  "published_at": "2026-08-19T20:22:00Z",
+  "title": "3 IWM Trading Strategies for the Russell 2000 ETF",
+  "language": "en",
+  "quoted_text": "Each takes a different risk. The June position carries the ETF across several sessions. The overnight strategy accepts the risk of an opening gap. The short strategy can lose money when small caps rally. Those differences matter more to us than which backtest has the highest win rate. IWM is the exchange-traded fund in all three examples. RUT is the commonly quoted cash index.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Each takes a different risk. The overnight strategy accepts the risk of an opening gap.",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "9bf8118253c382e1",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "dfc08f1f88fb7fb1",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-building-series-part-3",
+  "published_at": "2026-07-12T07:01:56Z",
+  "title": "Portfolio Building Series Part 3: Measuring Portfolio Performance (What Actually Matters)",
+  "language": "en",
+  "quoted_text": "A strategy or portfolio with a MAR of 1.0 made as much per year, on average, as its worst peak-to-trough decline. A MAR of 2.0 made twice that. In my experience, below roughly 0.5 you're entering a zone where many traders struggle to stay invested long enough to realise the expected return of the portfolio. It’s not a perfect metric.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "In my experience, below roughly 0.5 you're entering a zone where many traders struggle to stay invested long enough to realise the expected return of the portfolio.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "In my experience, below roughly 0.5 you're entering a zone where many traders struggle to stay invested long enough to realise the expected return of the portfolio."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

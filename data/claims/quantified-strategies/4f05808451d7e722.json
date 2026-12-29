@@ -1,0 +1,61 @@
+{
+  "claim_id": "4f05808451d7e722",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "db3e8aad15b43fc0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-research-papers",
+  "published_at": "2026-05-18T07:00:00Z",
+  "title": "8 Trading Strategies Research Papers Worth Reading",
+  "language": "en",
+  "quoted_text": "If it is negative, go short at the same time. Skip zero signals and sessions without all the required bars. 3. Exit at the close of the 3:55–4 p.m. bar. Use the same notional exposure on each trade. Compare the trade with a long SPY position held over the same interval on the same dates.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If it is negative, go short at the same time.",
+  "exit_rule": "Exit at the close of the 3:55–4 p.m.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exit at the close of the 3:55–4 p.m."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

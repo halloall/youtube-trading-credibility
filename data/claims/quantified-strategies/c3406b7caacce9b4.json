@@ -1,0 +1,56 @@
+{
+  "claim_id": "c3406b7caacce9b4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "3c854dacc0c4dc06",
+  "source_url": "https://quantifiedstrategies.substack.com/p/volatility-trading-strategies",
+  "published_at": "2026-04-15T13:14:00Z",
+  "title": "29 Volatility Trading Strategies Using the VIX and Price Ranges",
+  "language": "en",
+  "quoted_text": "SPY close-to-close exposure study. 21. Nasdaq-100 ATR expansion Here the trigger looks for larger recent ranges alongside a pullback. ATR captures the size of movement, while the pullback supplies direction. Both conditions can arise together during an abrupt market selloff. Nasdaq-100 ATR expansion study.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

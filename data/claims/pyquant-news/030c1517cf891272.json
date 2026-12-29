@@ -1,0 +1,59 @@
+{
+  "claim_id": "030c1517cf891272",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "07200cb14d76e85b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/trading-options-around-earnings-announcements",
+  "published_at": "2026-04-01T02:15:52Z",
+  "title": "PyQuant News: Trading Options Around Earnings Announcements",
+  "language": "en",
+  "quoted_text": "Strangle: Similar to a straddle but involves buying out-of-the-money call and put options. This approach is less expensive but requires a more substantial price movement to be profitable. For example, a trader may buy a $105 call and a $95 put on a stock trading at $100. Risk: Both strategies require significant price movement to offset the premium paid for the options.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Strangle: Similar to a straddle but involves buying out-of-the-money call and put options. For example, a trader may buy a $105 call and a $95 put on a stock trading at $100.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Risk: Both strategies require significant price movement to offset the premium paid for the options.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This approach is less expensive but requires a more substantial price movement to be profitable."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,16 @@
+{
+  "item_id": "4a402c4f9d201867",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Implementing carry portfolios (quantpylib code)",
+  "published_at": "2024-08-26T17:36:41Z",
+  "url": "https://www.research.hangukquant.com/p/implementing-carry-portfolios-quantpylib",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T09:30:59Z",
+  "char_count": 1984,
+  "text": "Our last update was the bybit wrapper:\n\nquantpylib updates\n\nWe have added some important modifications to quantpylib’s backtesting library, that allows us to implement and test carry portfolios. I will write on this more, together with some research - but for now, we will stick with a short demo.\n\nPreviously, fees were split into execution, commission and swaps - and were all static. We have added a dynamic portion to swap cash flows.\n\nWe will demonstrate on hourly data, but this works fine on daily intervals too with funding data provided in hourly or daily granularity.\n\nLet’s do the usual imports for the gateway, ticker and datapollers: we will use hyperliquid\n\nWe retrieve some data…\n\nOur datapoller datapoller.crypto.get_funding_rates strings multiple requests to hpl server to get a funding rate series for the specified interval. Also, a rate limiter has been imposed on info endpoints to prevent bursting the hpl server (which has recently introduced blocking of such burst requests).\n\nTo exaggerate the impact of funding rates, on this universe data - we are going to go long/short the lowest/highest funding rates at 10/90 percentiles using the genetic alpha formulation. To do this, we need to prep the dfs\n\nNow, let me show you how much the funding component affects this particular carry portfolio:\n\nUnder rational expectations theory, the carry portfolio rule that does not account for the portfolio cash flows should in fact lose money, since the funding swaps are market expectations for underlying spot returns.\n\nThe portfolio return reflects said poor performance, while the carry portfolio with cash flows accrued breaks even.\n\nWe will continue to expound on this feature and extend quantpylib. I believe this one is a significant improvement that allows quantpylib users to start testing carry strategies.\n\nQuantpylib is our community github repo meant for annual readers of hangukquant: comment here for access\n\nHangukQuant Community Github Repo\n\nThe code:"
+}

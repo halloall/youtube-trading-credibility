@@ -262,6 +262,22 @@ def load_catalog_dates(root: Path) -> tuple[dict[str, date], dict[str, date]]:
             for row in _read_json_table(path):
                 _add_source_dates(video_dates, row)
 
+    # Watch-page fallback dates for catalog rows that have no published_at.
+    forward_video_dates = root / "data" / "forward" / "video_dates.json"
+    if forward_video_dates.is_file():
+        try:
+            raw = json.loads(forward_video_dates.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            raw = {}
+        if isinstance(raw, dict):
+            for video_id, value in raw.items():
+                if isinstance(value, dict):
+                    when = _first_source_date(value)
+                else:
+                    when = utc_date(value)
+                if when is not None:
+                    video_dates.setdefault(str(video_id), when)
+
     blog_dates: dict[str, date] = {}
     blog_dir = root / "data" / "blog"
     if blog_dir.is_dir():

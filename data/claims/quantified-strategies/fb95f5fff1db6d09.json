@@ -1,0 +1,66 @@
+{
+  "claim_id": "fb95f5fff1db6d09",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "db3e8aad15b43fc0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-research-papers",
+  "published_at": "2026-05-18T07:00:00Z",
+  "title": "8 Trading Strategies Research Papers Worth Reading",
+  "language": "en",
+  "quoted_text": "If you want to test an opening-range idea on equity data, first choose whether your range is defined by an initial time window or by a price threshold measured from the open. Then define whether an intrabar touch is enough to enter, or whether you require a bar close and place the order afterward. If a bar gaps through your level, model a fill your order could have obtained.",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Then define whether an intrabar touch is enough to enter, or whether you require a bar close and place the order afterward.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5287,
+    7664
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you want to test an opening-range idea on equity data, first choose whether your range is defined by an initial time window or by a price threshold measured from the open."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

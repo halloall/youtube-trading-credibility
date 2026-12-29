@@ -1,0 +1,77 @@
+{
+  "claim_id": "6a607b827acf9223",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "ba12dcc1da4acaf4",
+  "source_url": "https://quantifiedstrategies.substack.com/p/rsi-30-50-strategy-for-beginners",
+  "published_at": "2026-04-27T09:32:56Z",
+  "title": "RSI 30 50 Strategy for Beginners",
+  "language": "en",
+  "quoted_text": "This tells the market is pulling back, not reversing. 4. Enter the Trade Once you get confirmation, enter long. 5. When To Sell When the RSI reaches 50, sell.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Enter the Trade Once you get confirmation, enter long.",
+  "exit_rule": "When To Sell When the RSI reaches 50, sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    481,
+    2171
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When the RSI reaches 50, sell."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When the RSI reaches 50, sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

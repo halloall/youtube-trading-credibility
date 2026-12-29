@@ -1,0 +1,66 @@
+{
+  "claim_id": "28819b9b23de4700",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "7f872a54e50ad8ef",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/introduction-to-stocks-bonds-options-and-futures",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Introduction to Stocks, Bonds, Options, and Futures",
+  "language": "en",
+  "quoted_text": "Types of Options Call Options: These give the holder the right to buy an asset at a set price, betting the asset's price will rise. Put Options: These give the holder the right to sell an asset at a set price, betting the asset's price will fall. Options trading offers flexibility and can be used to hedge against potential losses or to speculate on price movements.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Call Options: These give the holder the right to buy an asset at a set price, betting the asset's price will rise.",
+  "exit_rule": "Put Options: These give the holder the right to sell an asset at a set price, betting the asset's price will fall.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2012,
+    4381
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Options trading offers flexibility and can be used to hedge against potential losses or to speculate on price movements."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

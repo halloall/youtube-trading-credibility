@@ -1,0 +1,69 @@
+{
+  "claim_id": "d2fc95edb10942a5",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7f9fbdbcb6ca450f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pairs-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "10 Pairs Trading Strategies for Stocks, ETFs and Futures",
+  "language": "en",
+  "quoted_text": "They matched stocks whose paths stayed closest over the previous year. During the next six months, a gap wider than two historical standard deviations triggered a trade: buy the laggard and short the leader. They closed the pair when the paths crossed or the trading window ended.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "During the next six months, a gap wider than two historical standard deviations triggered a trade: buy the laggard and short the leader.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3506,
+    5786
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They closed the pair when the paths crossed or the trading window ended."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

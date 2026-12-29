@@ -1,0 +1,52 @@
+{
+  "claim_id": "a996d2e33519b23b",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "c995cfd603e16e16",
+  "source_url": "https://algomatictrading.substack.com/p/why-volatility-adjusted-sizing-matters",
+  "published_at": "2026-02-08T08:30:52Z",
+  "title": "Why Volatility Adjusted Sizing Matters More Than You Think",
+  "language": "en",
+  "quoted_text": "A Real Example: The Math That Saves Your Account Let’s revisit those two scenarios with dynamic sizing instead: Portfolio: $10,000 Risk per trade: 0.5% = $50 Position size: $50 ÷ $45 = 1.11 contracts Position size: $50 ÷ $8 = 6.25 contracts Same dollar risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Risk per trade: 0.5% = $50 Position size: $50 ÷ $45 = 1.11 contracts",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Risk per trade: 0.5% = $50",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

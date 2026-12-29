@@ -1,0 +1,64 @@
+{
+  "claim_id": "e89424035c7668d7",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a68e0092e1c66d4b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/technical-analysis-tools-for-options-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Technical Analysis Tools for Options Trading",
+  "language": "en",
+  "quoted_text": "These bands expand and contract based on market volatility. Upper Band: Represents overbought conditions. Lower Band: Represents oversold conditions. When the price touches the upper band, it may signal to sell or buy put options. When it touches the lower band, it may signal to buy or buy call options. The width of the bands also provides insights into market volatility.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When the price touches the upper band, it may signal to sell or buy put options. When it touches the lower band, it may signal to buy or buy call options.",
+  "exit_rule": "When the price touches the upper band, it may signal to sell or buy put options.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2408,
+    4784
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When the price touches the upper band, it may signal to sell or buy put options."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

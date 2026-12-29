@@ -1,0 +1,66 @@
+{
+  "claim_id": "2739470070a5307f",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "33be642fb4a28bf1",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/navigate-backtrader-documentation-build-first-strategy",
+  "published_at": "2026-09-04T08:03:22Z",
+  "title": "PyQuant News: How to navigate the backtrader documentation and build your first strategy",
+  "language": "en",
+  "quoted_text": "First check that your CSV dates fall inside fromdate and todate. Then add a print statement inside next to confirm the moving averages and crossover values actually change. Also check that your starting cash is high enough to buy at least one share at the stock's price. Next Steps",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Also check that your starting cash is high enough to buy at least one share at the stock's price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6489,
+    8392
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then add a print statement inside next to confirm the moving averages and crossover values actually change."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

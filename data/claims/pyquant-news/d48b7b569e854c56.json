@@ -1,0 +1,63 @@
+{
+  "claim_id": "d48b7b569e854c56",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "2109ff96d2c6a0d8",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/master-short-term-mean-reversion-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Master Short-Term Mean Reversion Trading",
+  "language": "en",
+  "quoted_text": "Step 3: Use Technical Indicators Tech indicators such as RSI and Bollinger Bands help pinpoint overbought or oversold states, while moving averages show trends. Step 4: Set Firm Trading Rules Craft your trading rules with precision—like buying when RSI hits 30 and selling at 50. Backtest your ideas to fine-tune their effectiveness. Step 5: Backtesting Trading Strategies",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Craft your trading rules with precision—like buying when RSI hits 30 and selling at 50.",
+  "exit_rule": "Craft your trading rules with precision—like buying when RSI hits 30 and selling at 50.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "moving_average",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Craft your trading rules with precision—like buying when RSI hits 30 and selling at 50."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

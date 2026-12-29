@@ -1,0 +1,52 @@
+{
+  "claim_id": "14e373908ac1caae",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "e0d1214a40baa636",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/python-for-cryptocurrency-trading-algorithms",
+  "published_at": "2026-04-19T03:44:07Z",
+  "title": "PyQuant News: Python for Cryptocurrency Trading Algorithms",
+  "language": "en",
+  "quoted_text": "order = exchange.create_order(symbol, 'market', side, amount) return order # Example: Buying 0.01 BTC execute_trade('BTC/USDT', 'buy', 0.01) Managing Volatility Cryptocurrency markets are highly volatile. Effective risk management strategies are essential to protect investments.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "# Example: Buying 0.01 BTC execute_trade('BTC/USDT', 'buy', 0.01)",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Effective risk management strategies are essential to protect investments.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

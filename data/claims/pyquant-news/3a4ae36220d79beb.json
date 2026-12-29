@@ -1,0 +1,66 @@
+{
+  "claim_id": "3a4ae36220d79beb",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "26a9b9bbc8060e1f",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/quant-trader-jobs-require-these-python-skills-coding-exercises",
+  "published_at": "2026-09-03T08:09:47Z",
+  "title": "PyQuant News: Quant trader jobs require these Python skills and coding exercises",
+  "language": "en",
+  "quoted_text": "Don't stop with one chart and one setting. Test the rule on other stocks, then change the inputs. Try a 30-day average instead of 20, or require a larger price move before entering. If the strategy only works with one specific set of inputs on one specific ticker, it probably won't work going forward.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Try a 30-day average instead of 20, or require a larger price move before entering.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6242,
+    8544
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Try a 30-day average instead of 20, or require a larger price move before entering."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,58 @@
+{
+  "claim_id": "904e212a158bd713",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "ddfeaaff156502f6",
+  "source_url": "https://algomatictrading.substack.com/p/first-batch-of-the-mt5-expansion",
+  "published_at": "2026-08-09T07:01:40Z",
+  "title": "First Batch of the MT5 Expansion is Done",
+  "language": "en",
+  "quoted_text": "- Strategy 1: MACD Hook Gold (FREE) - Strategy 4: MR Linear Regression Slope NQ (FREE) - Strategy 6: LC 2RSI NQ (Premium) - Strategy 8: Donchian Trend Breakout (Premium) - Strategy 9: 5-Day MR NQ/ES (Premium) - Strategy 11: Envelope Reversion ES (Premium) - Strategy 12: Simple MR Daily DAX (Premium)",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ",
+    "ES"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

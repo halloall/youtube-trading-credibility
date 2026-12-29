@@ -1,0 +1,78 @@
+{
+  "claim_id": "d0fecb79ec7e47f5",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a952af9f48533d09",
+  "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+  "published_at": "2026-03-05T14:06:00Z",
+  "title": "146 ETF Trading Strategies (Settings And Rules)",
+  "language": "en",
+  "quoted_text": "The weekday filter is applied in the long Treasury market. Comparing it with equity weekday effects helps separate a bond-specific result from a general calendar pattern. 123. QQQ third-Friday short. The public test shorts at the third Friday’s open and covers at that session’s close. It reports 322 trades and a 1.7 profit factor, with costs unspecified. 124.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "QQQ third-Friday short. The public test shorts at the third Friday’s open and covers at that session’s close.",
+  "exit_rule": "The public test shorts at the third Friday’s open and covers at that session’s close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It reports 322 trades and a 1.7 profit factor, with costs unspecified.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 322,
+    "period": null,
+    "raw": [
+      "322 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27712,
+    30074
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The public test shorts at the third Friday’s open and covers at that session’s close."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The public test shorts at the third Friday’s open and covers at that session’s close."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

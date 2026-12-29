@@ -1,0 +1,52 @@
+{
+  "claim_id": "cc4de32fa84772e3",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "d97f19d6f191ef74",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/generate-income-with-covered-calls-puts",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Generate Income with Covered Calls & Puts",
+  "language": "en",
+  "quoted_text": "This strategy is often used by investors looking to purchase a stock at a lower price. Mechanics of Cash-Secured Puts Suppose Company XYZ is trading at $50 per share, and you want to buy it at $45. You sell a put option with a $45 strike price, expiring in a month, earning a $2 per share premium. To secure the put, you need $4,500 in cash (100 shares x $45).",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Suppose Company XYZ is trading at $50 per share, and you want to buy it at $45.",
+  "exit_rule": "You sell a put option with a $45 strike price, expiring in a month, earning a $2 per share premium.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -117,15 +117,23 @@ uv run pytest tests/blog
 
 These five creators are tracked with `written_only: true` and non-YouTube ids (`web-*`); they are not in `data/youtube/channels.yaml` so YouTube jobs never try to fetch them. All are `lang: en`; blog claims are scanned under `config/claims_sources.yaml`.
 
-| Creator | Channel id / slug | Source | Free public posts | Status |
+| Creator | Channel id / slug | Source | Free public posts (2026-12-29) | Status |
 | --- | --- | --- | --- | --- |
-| Quantified Strategies | `web-quantifiedstrategies` / `quantified-strategies` | Substack RSS `https://quantifiedstrategies.substack.com/feed` | 8 fetched, 12 paid skipped | Main site `https://www.quantifiedstrategies.com/` returns HTTP 403 and is recorded blocked in `data/blog/skipped.json`. |
-| PyQuant News | `web-pyquantnews` / `pyquant-news` | Sitemap `https://www.pyquantnews.com/sitemap.xml` filtered to `/the-pyquant-newsletter/<slug>`; GitHub repo README `https://github.com/orgs/pyquantnews/repositories` → `PyQuant-Newsletter` | 40 newsletter posts + 1 repo README | `/feed` returns 404; sitemap is free and public. |
-| Algomatic Trading Database | `web-algomatictrading` / `algomatic-trading-database` | Substack RSS `https://algomatictrading.substack.com/feed` | 14 fetched, 6 paid skipped | Free public posts only. |
-| The Algorithmic Advantage | `web-algoadvantage` / `algorithmic-advantage` | Substack RSS `https://algoadvantage.substack.com/feed` | 20 fetched, 0 paid | Free public posts. |
-| HangukQuant Research | `web-hangukquant` / `hangukquant-research` | Substack RSS `https://hangukquant.substack.com/feed` (post links resolve to `www.research.hangukquant.com`) | 9 fetched, 11 paid skipped | Free public posts only. |
+| Quantified Strategies | `web-quantifiedstrategies` / `quantified-strategies` | Substack RSS `https://quantifiedstrategies.substack.com/feed` + public Substack `/sitemap.xml` (`/p/<slug>`) | 78 stored, 84 paid skipped | Main site `https://www.quantifiedstrategies.com/` returns HTTP 403 and is recorded blocked in `data/blog/skipped.json`; the Substack feed and sitemap are used. |
+| PyQuant News | `web-pyquantnews` / `pyquant-news` | Sitemap `https://www.pyquantnews.com/sitemap.xml` filtered to `/the-pyquant-newsletter/<slug>` and `/free-python-resources/<slug>` (extra source in `config/blog_extra_sources.yaml`); GitHub repo README `https://github.com/orgs/pyquantnews/repositories` → `PyQuant-Newsletter` | 408 stored (173 newsletter + 234 free Python resources + 1 repo README), 0 paid | `/feed` returns 404; both sitemap sections are free and public. |
+| Algomatic Trading Database | `web-algomatictrading` / `algomatic-trading-database` | Substack RSS `https://algomatictrading.substack.com/feed` + public Substack `/sitemap.xml` (`/p/<slug>`) | 64 stored, 23 paid skipped | Free public posts only; paid posts skipped by paywall metadata. |
+| The Algorithmic Advantage | `web-algoadvantage` / `algorithmic-advantage` | Substack RSS `https://algoadvantage.substack.com/feed` + public Substack `/sitemap.xml` (`/p/<slug>`) | 80 stored, 0 paid | Free public posts. |
+| HangukQuant Research | `web-hangukquant` / `hangukquant-research` | Substack RSS `https://hangukquant.substack.com/feed` + public Substack `/sitemap.xml` (`/p/<slug>`, links resolve to `www.research.hangukquant.com`) | 153 stored, 159 paid skipped | Free public posts only; all 312 sitemap URLs checked, 13 transient HTTP 429 retries recovered later. |
 
 Paid/subscriber-only Substack pages are detected by `is_paywalled` in `src/blog/extract.py` (`isAccessibleForFree: false` or `audience: only_paid`) and skipped without storing text; `skipped_paid` is reported in `data/blog/manifest.json`. New channels with no tested claims still appear on scorecards/site as gray via the `written_only` registry seed.
+
+### More free written content fetched (2026-12-29)
+
+- The RSS listing now also reads the host's public `/sitemap.xml` (`/p/<slug>`) when robots.txt allows it, so older Substack posts beyond the 20-item feed are included. `listing_sources` in `data/blog/manifest.json` records `['rss_feed', 'sitemap']`. Robots.txt was checked per host, the honest bot UA `youtube-credibility-blog/1.0 (+repo)` stayed, and the 1 request/second/host rule stayed.
+- `config/blog_extra_sources.yaml` adds the free PyQuant `/free-python-resources/` sitemap section (234 posts) without editing `data/youtube/sources.yaml`. The runner merges it into the existing `web-pyquantnews` channel.
+- Total stored posts in `data/blog/index.jsonl`: 824 (seed channels 41 + written-only creators 783). Paid skipped: 266. `data/blog/parquet/blog.parquet` rebuilt: 824 rows, 1,351,939 bytes zstd:17.
+- New blog claims after re-extraction (from the 5,759-claim baseline): Quantified Strategies +1,004 (total 1,068), Algomatic Trading Database +251 (total 382), The Algorithmic Advantage +182 (total 310), PyQuant News +878 (total 931), HangukQuant Research +66 (total 71). Full data in `data/claims/manifest.json`.
+- Post dates for these channels come from the RSS `pubDate` or sitemap `lastmod`, with the article page metadata date as the first choice; 0 dated posts are null for all five written-only channels (the remaining 27 null dates are 26 tradesmax articles and 1 PyQuant GitHub README, neither scanned for calls).
 
 
 ## Runner fetch check for the Substack feeds (2026-12-29)
