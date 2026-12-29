@@ -1,0 +1,86 @@
+name: General backtest (manual)
+
+# Manual workflow_dispatch only: one job, uv + Python 3.12.
+# Input claim_id selects specs/<claim_id>.yaml. No market data is downloaded:
+# the repo data files are part of the checkout. Uploads the result card, JSON
+# and summary as artifacts and writes the result card to the run page.
+# No secrets are used. Total workflows stay well under the 8-job limit.
+
+on:
+  workflow_dispatch:
+    inputs:
+      claim_id:
+        description: "Claim id to run (specs/<claim_id>.yaml)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backtest-${{ github.event.inputs.claim_id }}
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Validate claim id
+        env:
+          CLAIM_ID: ${{ github.event.inputs.claim_id }}
+        run: |
+          if ! printf '%s' "$CLAIM_ID" | grep -Eq '^[a-f0-9]{16}$'; then
+            echo "claim_id must be 16 lowercase hex characters" >&2
+            exit 1
+          fi
+          test -f "specs/${CLAIM_ID}.yaml"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run general backtest engine tests (offline)
+        run: uv run --frozen pytest tests/test_backtest_engine.py
+
+      - name: Run one claim backtest
+        env:
+          CLAIM_ID: ${{ github.event.inputs.claim_id }}
+        run: |
+          uv run --frozen python scripts/backtest/run.py --spec "specs/${CLAIM_ID}.yaml"
+          cat "docs/strategies/${CLAIM_ID}.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload result card, JSON and summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-${{ github.event.inputs.claim_id }}-${{ github.run_id }}
+          path: |
+            docs/strategies/${{ github.event.inputs.claim_id }}.md
+            data/backtest/${{ github.event.inputs.claim_id }}.json
+            data/backtest/summary.json
+          if-no-files-found: error
+          retention-days: 30
