@@ -1,13 +1,13 @@
 {
   "schema": "loader.to / p.savenow.to download ledger: one request per video; free key has 25 requests on the account, then pay-as-you-go. calls[] records timestamp, video_id, format, title, success. Buckets are UTC calendar months.",
-  "updated_at": "2026-12-29T05:29:20Z",
+  "updated_at": "2026-12-29T05:35:42Z",
   "monthly_cap": 500,
   "months": {
     "2026-12": {
-      "requests": 1,
-      "successes": 1,
+      "requests": 4,
+      "successes": 4,
       "errors": 0,
-      "transcripts": 0,
+      "transcripts": 1,
       "invocations": 1,
       "calls": [
         {
@@ -15,6 +15,27 @@
           "video_id": "o_5O_qXXe0c",
           "format": "mp3",
           "title": "ARK Wrapped 2026",
+          "success": true
+        },
+        {
+          "timestamp": "2026-12-29T05:33:32Z",
+          "video_id": "o_5O_qXXe0c",
+          "format": "mp3",
+          "title": "ARK Wrapped 2026",
+          "success": true
+        },
+        {
+          "timestamp": "2026-12-29T05:33:47Z",
+          "video_id": "vAoYhmA7Yzw",
+          "format": "mp3",
+          "title": "12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会",
+          "success": true
+        },
+        {
+          "timestamp": "2026-12-29T05:35:42Z",
+          "video_id": "ITkjdp8VRLM",
+          "format": "mp3",
+          "title": "史上最大四巫日！美股连续反攻，标普剑指200日均线！圣诞行情已经来了吗?｜Jay金融财经分析",
           "success": true
         }
       ],
