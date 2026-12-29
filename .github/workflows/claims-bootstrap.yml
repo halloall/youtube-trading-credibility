@@ -1,0 +1,39 @@
+name: Claims bootstrap push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and extract docs
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/claims_docs.tar.gz "https://tmpfiles.org/dl/1798516798.95bf6cf347fd61f3/wMAbEh7i8xFl/claims_docs.tar.gz"
+          tar -tzf /tmp/claims_docs.tar.gz | wc -l
+          tar -xzf /tmp/claims_docs.tar.gz -C .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/claims.md docs/claims-shortlist.md TODO.md MEMORY.md
+          git status --short
+          git commit -m "docs(claims): record owner decisions, workflow run 52444137354 and shortlist counts"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1
