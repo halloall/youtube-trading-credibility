@@ -1,0 +1,92 @@
+name: Temp savenow-first push and measure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Download and apply changes
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 180 "https://envs.sh/3ZwyBia8.xz" -o /tmp/push.patch.xz
+          echo "09fb05488d7adb9e95229f5ab44ff7163b550505e15a04a2c2ea1cffb92ec804  /tmp/push.patch.xz" | sha256sum -c -
+          unxz -f /tmp/push.patch.xz
+          git apply --binary /tmp/push.patch
+          git status --short | head -80
+
+      - name: Measure savenow-first whisper batch on temp data
+        env:
+          VIDEODOWNLOADAPI_KEY: ${{ secrets.VIDEODOWNLOADAPI_KEY }}
+        run: |
+          set +e
+          rm -rf /tmp/measure_data
+          cp -r data/youtube /tmp/measure_data
+          uv run --frozen python scripts/youtube/backfill.py --data-dir /tmp/measure_data --channels-file /tmp/measure_data/channels.yaml --source whisper --whisper --resume --whisper-max 0 --whisper-max-audio-minutes 20 --webdl-max-requests 20 --webdl-monthly-cap 500 --proxy-max-tries 8 --proxy-pool-size 120 2>&1 | while IFS= read -r line; do printf '%s %s\n' "$(date -u +%H:%M:%S)" "$line"; done | tee /tmp/measure.log
+          rc=${PIPESTATUS[0]}
+          echo "measure_rc=$rc"
+          cat /tmp/measure_data/whisper_status.json || true
+          exit 0
+
+      - name: Run full test suite
+        run: uv run --frozen pytest -q
+
+      - name: Validate data samples
+        run: uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Make savenow the first whisper audio route again" -m "Route order for captions-off audio is now savenow API first (when --webdl-max-requests > 0), then the free proxy pool fallback, then direct yt-dlp when both are off. Keep the pool capped at 200 entries with its health records. Update tests and docs; leave captions null on the cloud login check." -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
