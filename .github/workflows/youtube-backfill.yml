@@ -75,7 +75,7 @@ jobs:
           version: "${{ env.UV_VERSION }}"
           enable-cache: false
 
-      - name: Nache uv packages
+      - name: Cache uv packages
         uses: actions/cache@v4
         with:
           path: ~/.cache/uv
