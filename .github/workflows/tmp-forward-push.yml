@@ -60,8 +60,7 @@ jobs:
           git config user.name "Freebuff"
           git config user.email "noreply@freebuff.com"
           git add -A
-          git commit -m "Add six daily series, watch-page dates, more blog fetch and re-scored forward returns" -m "Add TSM, TLT, DXY (DX-Y.NYB), DOGE-USD, SOL-USD and BNB-USD daily series, fill the 371 undated video calls from real YouTube watch-page dates, fetch more free written posts for the five written-only creators, re-extract claims and rescore forward returns with unchanged thresholds and dedup rules." -m "🤖 Generated with Freebuff
-Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Add six daily series, watch-page dates, more blog fetch and re-scored forward returns" -m "Add TSM, TLT, DXY (DX-Y.NYB), DOGE-USD, SOL-USD and BNB-USD daily series, fill the 371 undated video calls from real YouTube watch-page dates, fetch more free written posts for the five written-only creators, re-extract claims and rescore forward returns with unchanged thresholds and dedup rules." -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git fetch origin main
           git pull --rebase origin main
           git push origin HEAD:main
