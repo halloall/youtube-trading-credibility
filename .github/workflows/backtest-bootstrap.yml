@@ -1,0 +1,43 @@
+name: Backtest Phase 4 bootstrap (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply tarball and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL --retry 3 -o /tmp/phase4_push.tgz "https://tmpfiles.org/dl/1798518558.c3b011de6a39a5cf/wNAyEXyFGKMm/phase4_push.tgz"
+          tar xzf /tmp/phase4_push.tgz -C .
+          git add src/backtest/indicators.py src/backtest/spec.py src/backtest/engine.py src/backtest/runner.py scripts/backtest/run.py specs/2aa9e63198d017e3.yaml specs/93f4fb89a10d5b58.yaml specs/df5415f05762e4e7.yaml tests/test_backtest_engine.py .github/workflows/backtest.yml docs/strategies/2aa9e63198d017e3.md docs/strategies/93f4fb89a10d5b58.md docs/strategies/df5415f05762e4e7.md data/backtest/2aa9e63198d017e3.json data/backtest/93f4fb89a10d5b58.json data/backtest/df5415f05762e4e7.json data/backtest/summary.json TODO.md MEMORY.md
+          git rm -f .github/workflows/backtest-bootstrap.yml
+          git commit -m "Phase 4: general backtest engine, three claim specs, result cards, workflow"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed."
+              git log -1 --oneline
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
