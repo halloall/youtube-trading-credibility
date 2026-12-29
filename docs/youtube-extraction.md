@@ -46,7 +46,7 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | `src/youtube/manifest.py`, `exporter.py` | Manifest counts/date ranges; JSONL -> Parquet (zstd level 17). |
 | `src/youtube/runner.py`, `cli.py` | Monitor / backfill / fetch / list-uploads / export / status logic and CLI. |
 | `scripts/youtube/*.py` | Thin CLI wrappers: `channels.py`, `rss.py`, `monitor.py`, `list_uploads.py`, `fetch_transcripts.py`, `backfill.py`, `export_parquet.py`, `status.py`. |
-| `tests/youtube/` | 120 pytest tests without network: VTT cleaning, RSS parsing, catalog dedupe, track selection, storage, TubeAlfred, Apify (batch mapping, TranscriptsDisabled, 100-id split, budget stop, cache, round-robin batches, Supadata retry) and Supadata (200/202 paths, polling, timeout, CJK cleanup, budget, rate-limit 429 retry, request spacing). |
+| `tests/youtube/` | 121 pytest tests without network: VTT cleaning, RSS parsing, catalog dedupe, track selection, storage, TubeAlfred, Apify (batch mapping, TranscriptsDisabled, 100-id split, budget stop, cache, round-robin batches, auto probe skipping cached captions-off rows, Supadata retry) and Supadata (200/202 paths, polling, timeout, CJK cleanup, budget, rate-limit 429 retry, request spacing). |
 
 ## Sources and limits
 

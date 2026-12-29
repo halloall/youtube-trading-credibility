@@ -940,10 +940,13 @@ class Fetcher:
 
         can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
         terminal_no_captions = bool(
-            row and row.get("transcript_status") == "unavailable" and row.get("transcript_reason") == "no_captions"
+            row
+            and row.get("transcript_reason") == "no_captions"
+            and row.get("transcript_status") in ("unavailable", "pending")
         )
         if terminal_no_captions and not can_whisper:
-            # Terminal no_captions state (TubeAlfred): never spend a request on it again.
+            # Captions-off video already known from Apify (unavailable, or pending Supadata retry):
+            # never spend a yt-dlp request on it again.
             stats["skipped_cached"] += 1
             return "cached"
 
@@ -2042,6 +2045,32 @@ def _next_candidate(
     return cursor, None, True
 
 
+def _probe_candidate(
+    channels: list[Channel], listings: dict[str, list[dict]], catalog: dict[str, dict]
+) -> tuple[Channel, dict, int] | None:
+    """First upload yt-dlp would actually attempt, for the auto-mode probe.
+
+    Skips rows that are already transcribed (ok), unavailable, or captions-off known
+    from Apify (``transcript_reason: no_captions``): process_video treats those as
+    cached and never calls yt-dlp for them.  Does not change any cursor.
+    """
+    for ch in channels:
+        for index, entry in enumerate(listings.get(ch.id) or []):
+            video_id = entry.get("video_id")
+            if not video_id:
+                continue
+            row = catalog.get(video_id)
+            if row is None:
+                return ch, entry, index
+            status = row.get("transcript_status")
+            if status in ("ok", "unavailable"):
+                continue
+            if status == "pending" and row.get("transcript_reason") == "no_captions":
+                continue
+            return ch, entry, index
+    return None
+
+
 def run_backfill(
     *,
     data_dir: str | Path | None = None,
@@ -2207,12 +2236,16 @@ def run_backfill(
         apify_batch_mode = fetcher.apify is not None and source == "apify"
 
         if fetcher.apify is not None and source == "auto":
-            # Probe yt-dlp once on the first pending candidate; when the IP is blocked, use Apify batches.
-            probe = _take_next_candidate(
-                channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher), _supadata_allowed(fetcher)
-            )
-            if probe is not None:
-                p_ch, p_entry, p_cursor = probe
+            # Probe yt-dlp once on the first candidate yt-dlp would actually attempt; when the IP is
+            # blocked, use Apify batches.  Transcribed and captions-off rows are not probe material:
+            # process_video never calls yt-dlp for them.
+            probe = _probe_candidate(channels, listings, fetcher.catalog)
+            if probe is None:
+                # Nothing pending for yt-dlp (only transcribed/captions-off rows): Apify batches can still
+                # retry captions-off rows from the cache (free) through Supadata.
+                apify_batch_mode = True
+            else:
+                p_ch, p_entry, p_index = probe
                 p_vid = p_entry["video_id"]
                 p_row = fetcher.catalog.get(p_vid)
                 if p_row and p_row.get("published_at") and _is_older_than(p_row.get("published_at"), cutoff):
@@ -2227,13 +2260,16 @@ def run_backfill(
                     elif outcome in ("transcript", "unavailable", "failed"):
                         attempts += 1
                         stats[p_ch.id]["attempts"] += 1
+                        cursors[p_ch.id] = p_index + 1
                     if outcome in ("blocked", "rate_limited") or fetcher.stop_kind in ("blocked", "rate_limited"):
                         fetcher.stopped = False
                         fetcher.stop_kind = ""
                         fetcher.stop_reason = ""
                         fetcher.consecutive_blocks = 0
                         fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
-                        cursors[p_ch.id] = p_cursor - 1  # reprocess the probe video through Apify
+                        # Batch scan restarts from the top of this channel so cached captions-off
+                        # rows before the probe are retried too (Apify cache hit, free).
+                        cursors[p_ch.id] = 0
                         done[p_ch.id] = False
                         apify_batch_mode = True
                         log("[apify] yt-dlp is blocked on this IP; switching to Apify batch mode")

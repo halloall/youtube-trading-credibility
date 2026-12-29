@@ -19,6 +19,7 @@ from youtube.apify import (
     parse_dataset_items,
     parse_item,
     prune_cache,
+    save_cache,
 )
 from youtube.catalog import catalog_path, load_catalog, save_catalog
 from youtube.channels import Channel
@@ -814,10 +815,9 @@ def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, mon
     )
     assert exit_code == 0
     assert len(apify_transport.calls) == 1
-    # Round-robin across channels, not channel-by-channel (the yt-dlp probe served UCchan1,
-    # so it moved to the back of the queue for the batch).
+    # Round-robin across channels, not channel-by-channel; the blocked probe restarts UCchan1 from the top.
     assert _ids_from_body(apify_transport.calls[0]["body"]) == [
-        "vidB1000001", "vidA1000001", "vidB2000001", "vidA2000001", "vidA3000001"
+        "vidA1000001", "vidB1000001", "vidA2000001", "vidB2000001", "vidA3000001"
     ]
     assert len(sd_calls) == 1 and "v%3DvidB1000001" in sd_calls[0]
 
@@ -859,3 +859,107 @@ def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, mon
     sd_ledger = load_sd_usage(tmp_path)
     assert sd_ledger["totals"]["credits_spent"] == 8 and sd_ledger["totals"]["transcripts"] == 1
     assert (tmp_path / "manifest.json").exists()
+
+
+def test_run_backfill_auto_probe_ignores_cached_no_captions_rows(tmp_path, monkeypatch):
+    """Regression: a cached unavailable/no_captions row at the head of channel 1 must not be the
+    yt-dlp probe (process_video treats it as cached); the probe must use the pending upload,
+    see the block and switch to Apify batches, which replay the cached row for free via Supadata."""
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump(
+            {
+                "channels": [
+                    {"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "zh-Hans"},
+                    {"name": "Chan Two", "id": "UCchan2", "handle": "@two", "lang": "en"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    ids = {"UCchan1": ["vidA1000001", "vidA2000001"], "UCchan2": ["vidB1000001"]}
+    for cid, vids in ids.items():
+        save_uploads_cache(tmp_path, cid, f"Chan {cid}", [{"video_id": v} for v in vids], limit=500)
+    old_row = _catalog_row("vidA1000001", channel_id="UCchan1", published="2026-12-01T00:00:00Z", duration=780, status="unavailable")
+    old_row["transcript_reason"] = "no_captions"
+    save_catalog(
+        catalog_path(tmp_path),
+        [
+            old_row,
+            _catalog_row("vidA2000001", channel_id="UCchan1", published="2026-12-02T00:00:00Z", duration=300),
+            _catalog_row("vidB1000001", channel_id="UCchan2", published="2026-12-03T00:00:00Z", duration=300),
+        ],
+    )
+    save_cache(
+        tmp_path,
+        {
+            "vidA1000001": {
+                "video_id": "vidA1000001",
+                "result": "no_captions",
+                "reason": "no_captions",
+                "error_type": "TranscriptsDisabled",
+                "message": "Subtitles are disabled for this video",
+                "meta": {"title": "Old captions-off", "duration": 780, "published_at": "2026-12-01T00:00:00Z"},
+                "cached_at": "2026-12-29T01:00:00Z",
+            }
+        },
+    )
+
+    apify_items = [
+        _item("vidA2000001", title="A2", upload_date="2026-12-21"),
+        _item("vidB1000001", title="B1", upload_date="2026-12-22"),
+    ]
+    apify_transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [it for it in apify_items if it["video_id"] in _ids_from_body(payload)])
+    )
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):
+        sd_calls.append(url)
+        return _json_response(200, {"content": "旧 视频 转 写", "lang": "zh"}, {"x-billable-requests": "2"})
+
+    ytdlp = FakeYtdlp(blocked=True)
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: ytdlp)
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=apify_transport, sleep=lambda s: None, log=log),
+    )
+    monkeypatch.setattr(
+        runner_mod,
+        "SupadataClient",
+        lambda api_key=None, log=None: SupadataClient(api_key, transport=sd_transport, sleep=lambda s: None, log=log),
+    )
+
+    logs = []
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="auto",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        supadata_max_credits=40,
+        supadata_api_key="sd-key",
+        log=logs.append,
+    )
+    assert exit_code == 0
+    assert ytdlp.calls == [("metadata", "vidA2000001")]  # the pending upload, not the cached row
+    assert len(apify_transport.calls) == 1
+    assert _ids_from_body(apify_transport.calls[0]["body"]) == ["vidB1000001", "vidA2000001"]  # cached row not sent
+    assert len(sd_calls) == 1 and "v%3DvidA1000001" in sd_calls[0]
+    assert summary["apify"]["runs_spent"] == 2 and summary["apify"]["requests"] == 2
+    assert summary["apify"]["estimated_cost_usd"] == pytest.approx(0.0055)
+    assert summary["supadata"]["credits_spent"] == 2 and summary["supadata"]["transcripts"] == 1
+    assert summary["stop_kind"] == ""
+    assert any("switching to Apify batch mode" in line for line in logs)
+
+    transcripts = {t["video_id"]: t for t in load_all_transcripts(tmp_path)}
+    assert sorted(transcripts) == ["vidA1000001", "vidA2000001", "vidB1000001"]
+    assert transcripts["vidA1000001"]["text"] == "旧视频转写"
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidA1000001"]["transcript_status"] == "ok"
+    assert catalog["vidA1000001"]["transcript_reason"] is None
