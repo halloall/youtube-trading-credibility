@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          curl -fsSL --retry 3 -o /tmp/phase4_memory.tgz "https://tmpfiles.org/dl/1798518965.951.bb148d8328affd6f/wsAiEJyoxF2i/phase4_memory.tgz"
+          curl -fsSL --retry 3 -o /tmp/phase4_memory.tgz "https://tmpfiles.org/dl/1798518965.bb148d8328affd6f/wsAiEJyoxF2i/phase4_memory.tgz"
           tar xzf /tmp/phase4_memory.tgz -C .
           git add MEMORY.md
           git commit -m "Restore Phase 4 MEMORY entry with workflow run IDs"
