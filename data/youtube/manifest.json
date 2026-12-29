@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:45:19Z",
+  "updated_at": "2026-12-29T08:05:38Z",
   "schema": {
     "catalog": "data/youtube/catalog.jsonl (one JSON row per known video, no transcript text)",
     "transcripts": "data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl (published month, UTC)",
@@ -19,11 +19,11 @@
   "totals": {
     "catalog_videos": 1099,
     "catalog_dated": 228,
-    "transcripts": 685,
+    "transcripts": 695,
     "manual": 171,
     "auto": 466,
-    "whisper": 48,
-    "pending": 317,
+    "whisper": 58,
+    "pending": 307,
     "unavailable": 97,
     "failed": 0,
     "uploads_listed": 4016
@@ -94,11 +94,11 @@
       "catalog_dated": 16,
       "earliest_published_at": "2026-11-25T01:41:18Z",
       "latest_published_at": "2026-12-29T02:01:46Z",
-      "transcripts": 29,
+      "transcripts": 37,
       "manual": 0,
       "auto": 4,
-      "whisper": 25,
-      "pending": 44,
+      "whisper": 33,
+      "pending": 36,
       "unavailable": 0,
       "failed": 0,
       "uploads_listed": 500,
@@ -227,11 +227,11 @@
       "catalog_dated": 16,
       "earliest_published_at": "2026-12-08T01:50:01Z",
       "latest_published_at": "2026-12-29T01:30:56Z",
-      "transcripts": 1,
+      "transcripts": 3,
       "manual": 0,
       "auto": 0,
-      "whisper": 1,
-      "pending": 66,
+      "whisper": 3,
+      "pending": 64,
       "unavailable": 1,
       "failed": 0,
       "uploads_listed": 447,
@@ -241,8 +241,8 @@
   },
   "last_run": {
     "command": "backfill",
-    "started_at": "2026-12-29T07:22:15Z",
-    "finished_at": "2026-12-29T07:24:01Z",
+    "started_at": "2026-12-29T07:49:41Z",
+    "finished_at": "2026-12-29T07:50:41Z",
     "params": {
       "channel": "all",
       "months": 12,
@@ -263,13 +263,13 @@
       "webdl_monthly_cap": 500,
       "proxy_max_tries": 8,
       "proxy_pool_size": 120,
-      "cutoff": "2025-12-29T07:22:15Z"
+      "cutoff": "2025-12-29T07:49:41Z"
     },
     "totals": {
-      "transcripts_new": 11,
+      "transcripts_new": 10,
       "manual": 0,
       "auto": 0,
-      "whisper": 11,
+      "whisper": 10,
       "apify_transcripts": 0,
       "apify_no_captions": 0,
       "apify_errors": 0,
@@ -277,8 +277,8 @@
       "supadata_no_captions": 0,
       "supadata_errors": 0,
       "webdl_transcripts": 0,
-      "webdl_errors": 12,
-      "proxy_transcripts": 11,
+      "webdl_errors": 14,
+      "proxy_transcripts": 10,
       "tubealfred_transcripts": 0,
       "tubealfred_no_captions": 0,
       "tubealfred_errors": 0,
@@ -287,9 +287,9 @@
       "failed": 0,
       "blocked_errors": 0,
       "rate_limited_errors": 0,
-      "attempts": 15,
+      "attempts": 14,
       "rss_new": 0,
-      "remaining_backlog": 3363
+      "remaining_backlog": 3353
     },
     "blocked": false,
     "rate_limited": false,
@@ -297,7 +297,7 @@
     "stop_reason": "",
     "channels": {
       "UCjuvy7VvwUGPtTnbpfYY1QQ": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 255,
         "transcripts_new": 0,
@@ -325,11 +325,10 @@
         "skipped_old": 0,
         "attempts": 0,
         "remaining_backlog": 243,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCjuvy7VvwUGPtTnbpfYY1QQ: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UCK-zlnUfoDHzUwXcbddtnkg": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 500,
         "transcripts_new": 0,
@@ -357,8 +356,7 @@
         "skipped_old": 0,
         "attempts": 1,
         "remaining_backlog": 372,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCK-zlnUfoDHzUwXcbddtnkg: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UC2-JF8X_LDFEtSa3Ohfwvpg": {
         "rss_entries": 0,
@@ -393,7 +391,7 @@
         "rss_error": "RSS fetch failed for UC2-JF8X_LDFEtSa3Ohfwvpg: HTTP Error 503: Service Unavailable"
       },
       "UCWRAtzLosbGhVt4-fDDSNPw": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 500,
         "transcripts_new": 8,
@@ -420,12 +418,11 @@
         "skipped_cached": 0,
         "skipped_old": 0,
         "attempts": 8,
-        "remaining_backlog": 472,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCWRAtzLosbGhVt4-fDDSNPw: HTTP Error 503: Service Unavailable"
+        "remaining_backlog": 464,
+        "done_scanning": false
       },
       "UCehQbRD_hqaurXYn0rFyNYA": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 71,
         "transcripts_new": 0,
@@ -453,11 +450,10 @@
         "skipped_old": 0,
         "attempts": 0,
         "remaining_backlog": 0,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCehQbRD_hqaurXYn0rFyNYA: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UCfAcqaaxkb6LJkeOcKlbSJQ": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 240,
         "transcripts_new": 0,
@@ -485,17 +481,16 @@
         "skipped_old": 0,
         "attempts": 0,
         "remaining_backlog": 230,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCfAcqaaxkb6LJkeOcKlbSJQ: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UCjQfmtuNPsHXVMhK74hFpog": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 174,
-        "transcripts_new": 1,
+        "transcripts_new": 0,
         "manual": 0,
         "auto": 0,
-        "whisper": 1,
+        "whisper": 0,
         "apify_transcripts": 0,
         "apify_no_captions": 0,
         "apify_errors": 0,
@@ -503,8 +498,8 @@
         "supadata_no_captions": 0,
         "supadata_errors": 0,
         "webdl_transcripts": 0,
-        "webdl_errors": 1,
-        "proxy_transcripts": 1,
+        "webdl_errors": 0,
+        "proxy_transcripts": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
         "tubealfred_errors": 0,
@@ -515,13 +510,12 @@
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 1,
+        "attempts": 0,
         "remaining_backlog": 109,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCjQfmtuNPsHXVMhK74hFpog: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UCWyPo32TSKPr8Py7gb7NhYw": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 483,
         "transcripts_new": 0,
@@ -549,8 +543,7 @@
         "skipped_old": 0,
         "attempts": 0,
         "remaining_backlog": 376,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UCWyPo32TSKPr8Py7gb7NhYw: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UCtjxa77NqamhVC8atV85Rog": {
         "rss_entries": 0,
@@ -567,7 +560,7 @@
         "supadata_no_captions": 0,
         "supadata_errors": 0,
         "webdl_transcripts": 0,
-        "webdl_errors": 0,
+        "webdl_errors": 2,
         "proxy_transcripts": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
@@ -585,13 +578,13 @@
         "rss_error": "RSS fetch failed for UCtjxa77NqamhVC8atV85Rog: HTTP Error 503: Service Unavailable"
       },
       "UC9cfcOuTT9rYkyUimMjLxuw": {
-        "rss_entries": 0,
+        "rss_entries": 15,
         "rss_new": 0,
         "uploads_listed": 348,
-        "transcripts_new": 1,
+        "transcripts_new": 0,
         "manual": 0,
         "auto": 0,
-        "whisper": 1,
+        "whisper": 0,
         "apify_transcripts": 0,
         "apify_no_captions": 0,
         "apify_errors": 0,
@@ -600,7 +593,7 @@
         "supadata_errors": 0,
         "webdl_transcripts": 0,
         "webdl_errors": 1,
-        "proxy_transcripts": 1,
+        "proxy_transcripts": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
         "tubealfred_errors": 0,
@@ -611,19 +604,18 @@
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 2,
+        "attempts": 1,
         "remaining_backlog": 338,
-        "done_scanning": false,
-        "rss_error": "RSS fetch failed for UC9cfcOuTT9rYkyUimMjLxuw: HTTP Error 503: Service Unavailable"
+        "done_scanning": false
       },
       "UCveCI6CK6oPtuy24YH9ii9g": {
-        "rss_entries": 15,
+        "rss_entries": 0,
         "rss_new": 0,
         "uploads_listed": 447,
-        "transcripts_new": 1,
+        "transcripts_new": 2,
         "manual": 0,
         "auto": 0,
-        "whisper": 1,
+        "whisper": 2,
         "apify_transcripts": 0,
         "apify_no_captions": 0,
         "apify_errors": 0,
@@ -631,8 +623,8 @@
         "supadata_no_captions": 0,
         "supadata_errors": 0,
         "webdl_transcripts": 0,
-        "webdl_errors": 1,
-        "proxy_transcripts": 1,
+        "webdl_errors": 2,
+        "proxy_transcripts": 2,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
         "tubealfred_errors": 0,
@@ -643,22 +635,16 @@
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 1,
-        "remaining_backlog": 446,
-        "done_scanning": false
+        "attempts": 2,
+        "remaining_backlog": 444,
+        "done_scanning": false,
+        "rss_error": "RSS fetch failed for UCveCI6CK6oPtuy24YH9ii9g: HTTP Error 503: Service Unavailable"
       }
     },
     "notes": [
-      "RSS failed for XTrader猫姐美股 (UCjuvy7VvwUGPtTnbpfYY1QQ): RSS fetch failed for UCjuvy7VvwUGPtTnbpfYY1QQ: HTTP Error 503: Service Unavailable",
-      "RSS failed for ARK Invest (UCK-zlnUfoDHzUwXcbddtnkg): RSS fetch failed for UCK-zlnUfoDHzUwXcbddtnkg: HTTP Error 503: Service Unavailable",
       "RSS failed for Brooks Trading Course (UC2-JF8X_LDFEtSa3Ohfwvpg): RSS fetch failed for UC2-JF8X_LDFEtSa3Ohfwvpg: HTTP Error 503: Service Unavailable",
-      "RSS failed for 罗尼交易指南 (UCWRAtzLosbGhVt4-fDDSNPw): RSS fetch failed for UCWRAtzLosbGhVt4-fDDSNPw: HTTP Error 503: Service Unavailable",
-      "RSS failed for The Rumers (UCehQbRD_hqaurXYn0rFyNYA): RSS fetch failed for UCehQbRD_hqaurXYn0rFyNYA: HTTP Error 503: Service Unavailable",
-      "RSS failed for StockTalkwithJay美股 (UCfAcqaaxkb6LJkeOcKlbSJQ): RSS fetch failed for UCfAcqaaxkb6LJkeOcKlbSJQ: HTTP Error 503: Service Unavailable",
-      "RSS failed for 投机实验室 (Speculation Lab) (UCjQfmtuNPsHXVMhK74hFpog): RSS fetch failed for UCjQfmtuNPsHXVMhK74hFpog: HTTP Error 503: Service Unavailable",
-      "RSS failed for 美股投资网 (UCWyPo32TSKPr8Py7gb7NhYw): RSS fetch failed for UCWyPo32TSKPr8Py7gb7NhYw: HTTP Error 503: Service Unavailable",
       "RSS failed for The Inner Circle Trader (UCtjxa77NqamhVC8atV85Rog): RSS fetch failed for UCtjxa77NqamhVC8atV85Rog: HTTP Error 503: Service Unavailable",
-      "RSS failed for Money or Life 美股频道 (UC9cfcOuTT9rYkyUimMjLxuw): RSS fetch failed for UC9cfcOuTT9rYkyUimMjLxuw: HTTP Error 503: Service Unavailable"
+      "RSS failed for 牛顿师兄 (UCveCI6CK6oPtuy24YH9ii9g): RSS fetch failed for UCveCI6CK6oPtuy24YH9ii9g: HTTP Error 503: Service Unavailable"
     ],
     "tubealfred": {
       "enabled": false,
@@ -713,16 +699,16 @@
       "month": "2026-12",
       "max_requests": 439,
       "monthly_cap": 500,
-      "requests": 15,
-      "successes": 3,
-      "errors": 12,
+      "requests": 14,
+      "successes": 0,
+      "errors": 14,
       "transcripts": 0,
-      "requests_this_month": 65,
-      "monthly_remaining": 435,
-      "run_remaining": 424,
+      "requests_this_month": 79,
+      "monthly_remaining": 421,
+      "run_remaining": 421,
       "stop_reason": "",
-      "started_at": "2026-12-29T07:24:02Z",
-      "finished_at": "2026-12-29T07:45:19Z"
+      "started_at": "2026-12-29T07:50:42Z",
+      "finished_at": "2026-12-29T08:05:38Z"
     },
     "proxy": {
       "enabled": true,
@@ -731,27 +717,27 @@
       "pool_size": 120,
       "pool_file": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/data/youtube/proxy_pool.json",
       "probed_working": 1,
-      "tried": 12,
-      "downloads": 12,
+      "tried": 14,
+      "downloads": 14,
       "failures": 0,
       "exhausted": false
     },
     "whisper_batch": {
       "resume": true,
-      "audio_minutes": 87.83,
+      "audio_minutes": 88.03,
       "max_audio_minutes": 90.0,
-      "videos_done": 11,
-      "chars_written": 24931,
+      "videos_done": 10,
+      "chars_written": 24837,
       "partial_transcripts": 0,
-      "wall_seconds": 1276.0,
-      "wall_minutes": 21.27,
-      "realtime_factor": 0.242,
-      "remaining": 391,
-      "remaining_effective_minutes": 7796.0,
-      "remaining_raw_minutes": 9097.0
+      "wall_seconds": 896.0,
+      "wall_minutes": 14.93,
+      "realtime_factor": 0.17,
+      "remaining": 381,
+      "remaining_effective_minutes": 7714.4,
+      "remaining_raw_minutes": 9015.4
     },
-    "whisper_used": 11,
-    "whisper_audio_seconds": 5269.6,
+    "whisper_used": 10,
+    "whisper_audio_seconds": 5281.8,
     "whisper_error": null
   }
 }
