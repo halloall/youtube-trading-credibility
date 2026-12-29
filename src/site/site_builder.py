@@ -18,6 +18,13 @@ from typing import Any
 
 import yaml
 
+from scoring.forward_bands import (
+    FORWARD_MIN_HIT_RATE,
+    FORWARD_MIN_MEAN_EXCESS_RETURN,
+    FORWARD_MIN_SCORED_CALLS,
+    band_for_horizon,
+)
+
 BAND_ORDER = ("red", "black", "gray")
 
 # Exact wording used on the home page, channel rows and channel pages.
@@ -29,6 +36,10 @@ BAND_WORDING = {
 
 SMALL_SAMPLE_CLAIMS = 5
 DISCLAIMER = "No result is investment advice."
+FORWARD_SEPARATE_NOTE = (
+    "The backtest band and the forward band are separate evidence; "
+    "a red forward band on a gray backtest channel is not a recommendation."
+)
 
 
 class SiteBuildError(RuntimeError):
@@ -105,6 +116,70 @@ def fmt_pf(value: Any) -> str:
 def band_of(channel: dict[str, Any]) -> str:
     band = str(channel.get("band") or "gray").strip().lower()
     return band if band in BAND_WORDING else "gray"
+
+
+def band_badge(band: str) -> str:
+    band = str(band or "gray").strip().lower()
+    if band not in BAND_WORDING:
+        band = "gray"
+    return f'<span class="badge badge-{band}">{esc(band)}</span>'
+
+
+def forward_band_cell(row: Any) -> str:
+    result = band_for_horizon(row)
+    html = band_badge(result["band"])
+    if result["band"] == "gray":
+        html += (
+            f'<br><span class="muted">n={result["n"]} &lt; '
+            f"{FORWARD_MIN_SCORED_CALLS}</span>"
+        )
+    return html
+
+
+def _backtest_band_lookup(index: dict[str, Any] | None) -> tuple[dict[str, str], dict[str, str]]:
+    by_id: dict[str, str] = {}
+    by_name: dict[str, str] = {}
+    if not isinstance(index, dict):
+        return by_id, by_name
+    for channel in index.get("channels") or []:
+        if not isinstance(channel, dict):
+            continue
+        band = band_of(channel)
+        channel_id = str(channel.get("channel_id") or "")
+        name = str(channel.get("name") or "")
+        if channel_id:
+            by_id[channel_id] = band
+        if name:
+            by_name[name] = band
+    return by_id, by_name
+
+
+def _backtest_band_for(
+    channel: dict[str, Any],
+    by_id: dict[str, str],
+    by_name: dict[str, str],
+) -> str:
+    channel_id = str(channel.get("channel_id") or "")
+    if channel_id and channel_id in by_id:
+        return by_id[channel_id]
+    name = str(channel.get("name") or "")
+    return by_name.get(name, "gray")
+
+
+def _find_forward_channel(forward: dict[str, Any] | None, channel: dict[str, Any]) -> dict[str, Any] | None:
+    if not isinstance(forward, dict):
+        return None
+    channel_id = str(channel.get("channel_id") or "")
+    name = str(channel.get("name") or "")
+    for item in forward.get("channels") or []:
+        if not isinstance(item, dict):
+            continue
+        if channel_id and str(item.get("channel_id") or "") == channel_id:
+            return item
+    for item in forward.get("channels") or []:
+        if isinstance(item, dict) and name and str(item.get("name") or "") == name:
+            return item
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -425,13 +500,14 @@ def render_channel_row(channel: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
-def render_forward_section(forward: dict[str, Any] | None) -> str:
+def render_forward_section(forward: dict[str, Any] | None, index: dict[str, Any] | None = None) -> str:
     if not isinstance(forward, dict):
         return ""
     channels = forward.get("channels") or []
     if not channels:
         return ""
     threshold = int(forward.get("minimum_calls_for_confidence") or 30)
+    backtest_by_id, backtest_by_name = _backtest_band_lookup(index)
     price_through = forward.get("price_data_through") or "unknown"
     horizons = forward.get("horizons") or [
         {"key": "1w", "label": "1 week", "trading_days": 5},
@@ -506,8 +582,12 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
         "Ambiguous claim text stays empty with a recorded reason; no ticker is guessed."
         f"{reason_note}{dedup_note}</p>",
         "<p><strong>A forward hit rate is a separate track record. It does not move a channel's "
-        "red/black/gray band on its own.</strong> The bands come from the rule backtests only. "
-        "Thin rows (fewer than "
+        "red/black/gray band on its own.</strong> The backtest band comes from the rule backtests "
+        "only. The forward band at each horizon is separate evidence: gray when there are fewer "
+        f"than {FORWARD_MIN_SCORED_CALLS} scored calls, red when the mean excess return is above "
+        f"{FORWARD_MIN_MEAN_EXCESS_RETURN:g} and the hit rate is at least "
+        f"{FORWARD_MIN_HIT_RATE * 100:.0f}%, black otherwise. "
+        f"{esc(FORWARD_SEPARATE_NOTE)} Thin rows (fewer than "
         f"{threshold} scored calls at a horizon) are marked and are not evidence of skill.</p>",
     ]
     outcomes = forward.get("horizon_outcomes") or {}
@@ -538,16 +618,20 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
         parts.append("</tbody></table></div>")
     for channel in channels:
         ch_horizons = channel.get("horizons") or {}
+        backtest_band = _backtest_band_for(channel, backtest_by_id, backtest_by_name)
         parts.append('<article class="forward-channel">')
         parts.append(
             f"<h3>{esc(channel.get('name') or 'Unknown channel')}</h3>"
-            f'<p class="muted">Total calls: {esc(fmt_int(channel.get("calls")))}</p>'
+            f'<p class="muted">Total calls: {esc(fmt_int(channel.get("calls")))} · '
+            f"Backtest band: {band_badge(backtest_band)}</p>"
         )
         parts.append('<div class="table-wrap"><table>')
         parts.append(
             "<thead><tr><th>Horizon</th><th>Sample size</th>"
             "<th>Hit rate (sample size)</th><th>Average excess return (sample size)</th>"
-            "<th>Median excess return (sample size)</th><th>Confidence note</th></tr></thead><tbody>"
+            "<th>Median excess return (sample size)</th>"
+            "<th>Forward band</th><th>Backtest band</th>"
+            "<th>Confidence note</th></tr></thead><tbody>"
         )
         for horizon in horizons:
             key = str(horizon.get("key") or "")
@@ -584,6 +668,8 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
             parts.append(f"<td>{esc(hit_text)}</td>")
             parts.append(f"<td>{esc(avg_text)}</td>")
             parts.append(f"<td>{esc(med_text)}</td>")
+            parts.append(f"<td>{forward_band_cell(row)}</td>")
+            parts.append(f"<td>{band_badge(backtest_band)}</td>")
             parts.append(f"<td>{note_html}</td>")
             parts.append("</tr>")
         parts.append("</tbody></table></div></article>")
@@ -614,7 +700,7 @@ def render_home(
         for channel in band_channels:
             parts.append(render_channel_row(channel))
         parts.append("</section>")
-    forward_html = render_forward_section(forward)
+    forward_html = render_forward_section(forward, index)
     if forward_html:
         parts.append(forward_html)
     parts.append(
@@ -659,6 +745,7 @@ def render_channel_page(
     summary_by_id: dict[str, Any],
     specs: dict[str, Any],
     cards: dict[str, str],
+    forward: dict[str, Any] | None = None,
 ) -> str:
     band = band_of(channel)
     name = channel.get("name") or channel.get("channel_id") or "Unknown channel"
@@ -686,6 +773,51 @@ def render_channel_page(
             '<p class="small-sample">Fewer than 5 tested claims: this band rests on '
             f"{tested_count} tested claim{'s' if tested_count != 1 else ''}.</p>"
         )
+
+    if isinstance(forward, dict):
+        forward_channel = _find_forward_channel(forward, channel)
+        horizons = forward.get("horizons") or [
+            {"key": "1w", "label": "1 week", "trading_days": 5},
+            {"key": "1m", "label": "1 month", "trading_days": 21},
+            {"key": "1q", "label": "1 quarter", "trading_days": 63},
+            {"key": "1y", "label": "1 year", "trading_days": 252},
+        ]
+        parts.append('<section class="forward-returns" id="forward-track-record">')
+        parts.append("<h2>Forward track record (separate evidence)</h2>")
+        parts.append(
+            f'<p class="muted">{esc(FORWARD_SEPARATE_NOTE)} Forward band: gray when there are '
+            f"fewer than {FORWARD_MIN_SCORED_CALLS} scored calls, red when the mean excess return "
+            f"is above {FORWARD_MIN_MEAN_EXCESS_RETURN:g} and the hit rate is at least "
+            f"{FORWARD_MIN_HIT_RATE * 100:.0f}%, black otherwise.</p>"
+        )
+        if forward_channel is None:
+            parts.append('<p class="empty">No forward track record for this channel yet.</p>')
+        else:
+            ch_horizons = forward_channel.get("horizons") or {}
+            parts.append('<div class="table-wrap"><table class="forward-bands">')
+            parts.append(
+                "<thead><tr><th>Horizon</th><th class=\"num\">Sample size (n)</th>"
+                "<th class=\"num\">Hit rate</th><th class=\"num\">Mean excess return</th>"
+                "<th>Forward band</th><th>Backtest band</th></tr></thead><tbody>"
+            )
+            for horizon in horizons:
+                key = str(horizon.get("key") or "")
+                label = str(horizon.get("label") or key)
+                trading_days = horizon.get("trading_days")
+                row = ch_horizons.get(key) or {}
+                result = band_for_horizon(row)
+                parts.append(
+                    "<tr>"
+                    f"<td>{esc(label)} ({esc(trading_days)} trading days)</td>"
+                    f'<td class="num">n={result["n"]}</td>'
+                    f'<td class="num">{esc(fmt_pct(result["hit_rate"], 1))}</td>'
+                    f'<td class="num">{esc(fmt_signed_pct(result["mean_excess_return"]))}</td>'
+                    f"<td>{forward_band_cell(row)}</td>"
+                    f"<td>{band_badge(band)}</td>"
+                    "</tr>"
+                )
+            parts.append("</tbody></table></div>")
+        parts.append("</section>")
 
     parts.append('<h2>Tested rules</h2>')
     if not claims:
@@ -943,7 +1075,9 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         page_path = out_dir / "channels" / filename
         page_html = render_page(
             title=f"{channel.get('name') or channel.get('channel_id') or 'Channel'} — Red and black list",
-            body=render_channel_page(channel, index, summary_by_id, specs, cards),
+            body=render_channel_page(
+                channel, index, summary_by_id, specs, cards, docs.get("forward_summary")
+            ),
             index=index,
             prefix="../",
         )

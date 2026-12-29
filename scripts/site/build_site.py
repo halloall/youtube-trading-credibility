@@ -14,9 +14,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE_SRC = ROOT / "src" / "site"
-if str(SITE_SRC) not in sys.path:
-    sys.path.insert(0, str(SITE_SRC))
+SRC = ROOT / "src"
+SITE_SRC = SRC / "site"
+for _path in (str(SRC), str(SITE_SRC)):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 # Import the builder by path directory to avoid the stdlib `site` module name.
 from site_builder import (  # noqa: E402

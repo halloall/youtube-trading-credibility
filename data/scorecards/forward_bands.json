@@ -1,0 +1,352 @@
+{
+  "generated_at": "2026-12-29T11:06:10+00:00",
+  "computed_on": "2026-12-29",
+  "source": "data/forward/summary.json",
+  "rules_doc": "docs/scoring.md",
+  "horizons": [
+    {
+      "key": "1w",
+      "label": "1 week",
+      "trading_days": 5
+    },
+    {
+      "key": "1m",
+      "label": "1 month",
+      "trading_days": 21
+    },
+    {
+      "key": "1q",
+      "label": "1 quarter",
+      "trading_days": 63
+    },
+    {
+      "key": "1y",
+      "label": "1 year",
+      "trading_days": 252
+    }
+  ],
+  "thresholds": {
+    "min_scored_calls": 30,
+    "min_hit_rate": 0.5,
+    "min_mean_excess_return": 0.0
+  },
+  "separate_from_backtest_bands": true,
+  "channel_count": 9,
+  "channels": [
+    {
+      "name": "Algomatic Trading Database",
+      "channel_id": "web-algomatictrading",
+      "calls": 31,
+      "horizons": {
+        "1w": {
+          "n": 31,
+          "hit_rate": 0.7096774193548387,
+          "mean_excess_return": 1.4930511387012402e-05,
+          "band": "red",
+          "reason": "Red: mean excess return +0.00% is above 0 and hit rate 71.0% is at least 50% across 31 scored calls."
+        },
+        "1m": {
+          "n": 30,
+          "hit_rate": 0.6666666666666666,
+          "mean_excess_return": -0.004486996641148418,
+          "band": "black",
+          "reason": "Black: mean excess return -0.45% is not above 0 or hit rate 66.7% is below 50% across 30 scored calls."
+        },
+        "1q": {
+          "n": 24,
+          "hit_rate": 0.7083333333333334,
+          "mean_excess_return": -0.01982146804042891,
+          "band": "gray",
+          "reason": "Gray: 24 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 13,
+          "hit_rate": 0.8461538461538461,
+          "mean_excess_return": 0.10703996961660539,
+          "band": "gray",
+          "reason": "Gray: 13 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "HangukQuant Research",
+      "channel_id": "web-hangukquant",
+      "calls": 3,
+      "horizons": {
+        "1w": {
+          "n": 3,
+          "hit_rate": 0.0,
+          "mean_excess_return": -0.03337478879747539,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 3,
+          "hit_rate": 0.6666666666666666,
+          "mean_excess_return": -0.07410543756033643,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 3,
+          "hit_rate": 0.3333333333333333,
+          "mean_excess_return": -0.06175572688368917,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 2,
+          "hit_rate": 0.0,
+          "mean_excess_return": -0.16769370046237242,
+          "band": "gray",
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "PyQuant News",
+      "channel_id": "web-pyquantnews",
+      "calls": 85,
+      "horizons": {
+        "1w": {
+          "n": 85,
+          "hit_rate": 0.5882352941176471,
+          "mean_excess_return": 0.002650277627265353,
+          "band": "red",
+          "reason": "Red: mean excess return +0.27% is above 0 and hit rate 58.8% is at least 50% across 85 scored calls."
+        },
+        "1m": {
+          "n": 85,
+          "hit_rate": 0.6,
+          "mean_excess_return": 0.02247428700548538,
+          "band": "red",
+          "reason": "Red: mean excess return +2.25% is above 0 and hit rate 60.0% is at least 50% across 85 scored calls."
+        },
+        "1q": {
+          "n": 85,
+          "hit_rate": 0.5294117647058824,
+          "mean_excess_return": 0.035959564356720285,
+          "band": "red",
+          "reason": "Red: mean excess return +3.60% is above 0 and hit rate 52.9% is at least 50% across 85 scored calls."
+        },
+        "1y": {
+          "n": 20,
+          "hit_rate": 0.55,
+          "mean_excess_return": 0.05004593051680902,
+          "band": "gray",
+          "reason": "Gray: 20 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "Quantified Strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "calls": 274,
+      "horizons": {
+        "1w": {
+          "n": 270,
+          "hit_rate": 0.5444444444444444,
+          "mean_excess_return": 0.001368093806782882,
+          "band": "red",
+          "reason": "Red: mean excess return +0.14% is above 0 and hit rate 54.4% is at least 50% across 270 scored calls."
+        },
+        "1m": {
+          "n": 244,
+          "hit_rate": 0.5491803278688525,
+          "mean_excess_return": -0.005611608529017058,
+          "band": "black",
+          "reason": "Black: mean excess return -0.56% is not above 0 or hit rate 54.9% is below 50% across 244 scored calls."
+        },
+        "1q": {
+          "n": 203,
+          "hit_rate": 0.541871921182266,
+          "mean_excess_return": -0.0035804432416299183,
+          "band": "black",
+          "reason": "Black: mean excess return -0.36% is not above 0 or hit rate 54.2% is below 50% across 203 scored calls."
+        },
+        "1y": {
+          "n": 47,
+          "hit_rate": 0.574468085106383,
+          "mean_excess_return": -0.05002149804080294,
+          "band": "black",
+          "reason": "Black: mean excess return -5.00% is not above 0 or hit rate 57.4% is below 50% across 47 scored calls."
+        }
+      }
+    },
+    {
+      "name": "The Algorithmic Advantage",
+      "channel_id": "web-algoadvantage",
+      "calls": 37,
+      "horizons": {
+        "1w": {
+          "n": 37,
+          "hit_rate": 0.5675675675675675,
+          "mean_excess_return": 0.004836340391020598,
+          "band": "red",
+          "reason": "Red: mean excess return +0.48% is above 0 and hit rate 56.8% is at least 50% across 37 scored calls."
+        },
+        "1m": {
+          "n": 37,
+          "hit_rate": 0.35135135135135137,
+          "mean_excess_return": -0.00849650343879076,
+          "band": "black",
+          "reason": "Black: mean excess return -0.85% is not above 0 or hit rate 35.1% is below 50% across 37 scored calls."
+        },
+        "1q": {
+          "n": 20,
+          "hit_rate": 0.55,
+          "mean_excess_return": 0.04524733690725672,
+          "band": "gray",
+          "reason": "Gray: 20 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 18,
+          "hit_rate": 0.3333333333333333,
+          "mean_excess_return": 0.030460719286860456,
+          "band": "gray",
+          "reason": "Gray: 18 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "The Inner Circle Trader",
+      "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+      "calls": 291,
+      "horizons": {
+        "1w": {
+          "n": 291,
+          "hit_rate": 0.5532646048109966,
+          "mean_excess_return": -0.0036139077162782507,
+          "band": "black",
+          "reason": "Black: mean excess return -0.36% is not above 0 or hit rate 55.3% is below 50% across 291 scored calls."
+        },
+        "1m": {
+          "n": 287,
+          "hit_rate": 0.5400696864111498,
+          "mean_excess_return": 0.004028880601542255,
+          "band": "red",
+          "reason": "Red: mean excess return +0.40% is above 0 and hit rate 54.0% is at least 50% across 287 scored calls."
+        },
+        "1q": {
+          "n": 255,
+          "hit_rate": 0.4745098039215686,
+          "mean_excess_return": -0.01167771067300836,
+          "band": "black",
+          "reason": "Black: mean excess return -1.17% is not above 0 or hit rate 47.5% is below 50% across 255 scored calls."
+        },
+        "1y": {
+          "n": 5,
+          "hit_rate": 0.4,
+          "mean_excess_return": -0.020781003590307944,
+          "band": "gray",
+          "reason": "Gray: 5 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "The Rumers",
+      "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+      "calls": 99,
+      "horizons": {
+        "1w": {
+          "n": 99,
+          "hit_rate": 0.47474747474747475,
+          "mean_excess_return": -0.0007146614370656163,
+          "band": "black",
+          "reason": "Black: mean excess return -0.07% is not above 0 or hit rate 47.5% is below 50% across 99 scored calls."
+        },
+        "1m": {
+          "n": 99,
+          "hit_rate": 0.47474747474747475,
+          "mean_excess_return": 0.027719928286069017,
+          "band": "black",
+          "reason": "Black: mean excess return +2.77% is not above 0 or hit rate 47.5% is below 50% across 99 scored calls."
+        },
+        "1q": {
+          "n": 94,
+          "hit_rate": 0.5531914893617021,
+          "mean_excess_return": 0.03950790638071708,
+          "band": "red",
+          "reason": "Red: mean excess return +3.95% is above 0 and hit rate 55.3% is at least 50% across 94 scored calls."
+        },
+        "1y": {
+          "n": 49,
+          "hit_rate": 0.5306122448979592,
+          "mean_excess_return": 0.4382527484982916,
+          "band": "red",
+          "reason": "Red: mean excess return +43.83% is above 0 and hit rate 53.1% is at least 50% across 49 scored calls."
+        }
+      }
+    },
+    {
+      "name": "投机实验室",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "calls": 231,
+      "horizons": {
+        "1w": {
+          "n": 229,
+          "hit_rate": 0.5109170305676856,
+          "mean_excess_return": -0.0031379896774700613,
+          "band": "black",
+          "reason": "Black: mean excess return -0.31% is not above 0 or hit rate 51.1% is below 50% across 229 scored calls."
+        },
+        "1m": {
+          "n": 191,
+          "hit_rate": 0.45549738219895286,
+          "mean_excess_return": -0.00956582069752648,
+          "band": "black",
+          "reason": "Black: mean excess return -0.96% is not above 0 or hit rate 45.5% is below 50% across 191 scored calls."
+        },
+        "1q": {
+          "n": 97,
+          "hit_rate": 0.44329896907216493,
+          "mean_excess_return": 0.016331147495979213,
+          "band": "black",
+          "reason": "Black: mean excess return +1.63% is not above 0 or hit rate 44.3% is below 50% across 97 scored calls."
+        },
+        "1y": {
+          "n": 8,
+          "hit_rate": 0.125,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 8 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "罗尼交易指南",
+      "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+      "calls": 206,
+      "horizons": {
+        "1w": {
+          "n": 171,
+          "hit_rate": 0.5847953216374269,
+          "mean_excess_return": -0.002112507474387532,
+          "band": "black",
+          "reason": "Black: mean excess return -0.21% is not above 0 or hit rate 58.5% is below 50% across 171 scored calls."
+        },
+        "1m": {
+          "n": 149,
+          "hit_rate": 0.28187919463087246,
+          "mean_excess_return": -0.01667888972898661,
+          "band": "black",
+          "reason": "Black: mean excess return -1.67% is not above 0 or hit rate 28.2% is below 50% across 149 scored calls."
+        },
+        "1q": {
+          "n": 70,
+          "hit_rate": 0.14285714285714285,
+          "mean_excess_return": -0.026717109163708595,
+          "band": "black",
+          "reason": "Black: mean excess return -2.67% is not above 0 or hit rate 14.3% is below 50% across 70 scored calls."
+        },
+        "1y": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    }
+  ]
+}

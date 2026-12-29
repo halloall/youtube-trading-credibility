@@ -2,6 +2,10 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (Forward bands per horizon, separate from backtest bands)
+
+- Added `src/scoring/forward_bands.py` + `scripts/scoring/build_forward_bands.py` with constants 30 scored calls (gray, a low bar), mean excess > 0 and hit rate >= 50% (red), else black; wrote `data/scorecards/forward_bands.json` and `.md`, showed forward bands beside backtest bands on the home forward section and channel pages with the separate-evidence sentence, documented the rules and small-sample caveat in `docs/scoring.md`, added `tests/test_forward_bands.py`, and updated `forward.yml` to rebuild the bands; no backtest band or threshold changed.
+
 ## 2026-12-29 (Transcript hole audit, retry and TODO honesty)
 
 - Audit at tip `adeeca1b`: catalog 1,099 rows had 0 `failed` rows; `apify_cache.jsonl` had 0 error rows. The 13 `failed` rows from commit `fe5efd78` were already resolved (2 transcripts, 10 terminal `unavailable/members_only`, 1 moved to the whisper queue); no 32 transient error rows existed in the catalog. Run logs across youtube-backfill runs contain 39 unique video ids with `[failed:apify]` transient errors: before this pass 14 were transcripts, 15 terminal `members_only`, 10 pending `no_captions` in the whisper queue. No Apify or Supadata spend was needed for those fail rows.

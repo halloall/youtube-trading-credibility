@@ -144,6 +144,51 @@ The band decision runs in this order:
 
 Every channel row gives one sentence that states the reason for its band.
 
+## Forward bands (separate evidence)
+
+Forward bands score what each creator said at 1 week (`1w`), 1 month (`1m`),
+1 quarter (`1q`) and 1 year (`1y`). They are built from
+`data/forward/summary.json` by `src/scoring/forward_bands.py` and written by
+`scripts/scoring/build_forward_bands.py` to
+`data/scorecards/forward_bands.json` and `data/scorecards/forward_bands.md`.
+
+**Forward bands are separate evidence from the backtest bands.** They do not
+change a backtest band, and the two numbers are never merged into one score.
+A red forward band on a gray backtest channel is not a recommendation. The red
+list stays the good list and the black list stays the not-recommended list;
+the forward band is shown beside the backtest band, per horizon.
+
+Thresholds, kept as named constants in `src/scoring/forward_bands.py`:
+
+- `FORWARD_MIN_SCORED_CALLS = 30`: **gray** (too little data) when a channel
+  has fewer than 30 scored calls at that horizon. The row says the number of
+  scored calls.
+- `FORWARD_MIN_MEAN_EXCESS_RETURN = 0.0` and `FORWARD_MIN_HIT_RATE = 0.50`:
+  otherwise **red** when the mean excess return is above 0 and the hit rate is
+  at least 50%.
+- Otherwise **black**.
+
+Decision order:
+
+1. If `n < 30` (or the horizon is missing, so `n = 0`): **gray**.
+2. Else if mean excess return `> 0` and hit rate `>= 0.50`: **red**.
+3. Else: **black**.
+
+These thresholds are fixed before looking at any channel and are not tuned to
+make a channel look better. They are simple and symmetric: red needs a
+positive mean excess return and a hit rate of at least a coin flip, and black
+is every other case with enough data.
+
+**Small-sample caveat: 30 scored calls is a low bar.** It is the minimum for a
+forward band at all, not proof of skill. With 30 calls the standard error of a
+hit rate near 50% is about 9 percentage points, so many channels can cross the
+line by chance. Every forward band row shows its `n`, and the site marks rows
+under 30 calls as too small to trust.
+
+Forward bands also inherit the limits of forward scoring (no fees or slippage,
+ETF proxies for some assets, calls that name no stored ticker stay out). See
+`docs/forward-returns.md`.
+
 ## Outputs and commands
 
 `scripts/scoring/build_scorecards.py` reads `data/backtest/summary.json`, the

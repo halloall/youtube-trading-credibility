@@ -86,6 +86,20 @@
 <p><strong>red</strong>.</p>
 <ol><li>Else: <strong>gray</strong>.</li></ol>
 <p>Every channel row gives one sentence that states the reason for its band.</p>
+<h2>Forward bands (separate evidence)</h2>
+<p>Forward bands score what each creator said at 1 week (<code>1w</code>), 1 month (<code>1m</code>), 1 quarter (<code>1q</code>) and 1 year (<code>1y</code>). They are built from <code>data/forward/summary.json</code> by <code>src/scoring/forward_bands.py</code> and written by <code>scripts/scoring/build_forward_bands.py</code> to <code>data/scorecards/forward_bands.json</code> and <code>data/scorecards/forward_bands.md</code>.</p>
+<p><strong>Forward bands are separate evidence from the backtest bands.</strong> They do not change a backtest band, and the two numbers are never merged into one score. A red forward band on a gray backtest channel is not a recommendation. The red list stays the good list and the black list stays the not-recommended list; the forward band is shown beside the backtest band, per horizon.</p>
+<p>Thresholds, kept as named constants in <code>src/scoring/forward_bands.py</code>:</p>
+<ul><li><code>FORWARD_MIN_SCORED_CALLS = 30</code>: <strong>gray</strong> (too little data) when a channel</li></ul>
+<p>has fewer than 30 scored calls at that horizon. The row says the number of scored calls.</p>
+<ul><li><code>FORWARD_MIN_MEAN_EXCESS_RETURN = 0.0</code> and <code>FORWARD_MIN_HIT_RATE = 0.50</code>:</li></ul>
+<p>otherwise <strong>red</strong> when the mean excess return is above 0 and the hit rate is at least 50%.</p>
+<ul><li>Otherwise <strong>black</strong>.</li></ul>
+<p>Decision order:</p>
+<ol><li>If <code>n &lt; 30</code> (or the horizon is missing, so <code>n = 0</code>): <strong>gray</strong>.</li><li>Else if mean excess return <code>&gt; 0</code> and hit rate <code>&gt;= 0.50</code>: <strong>red</strong>.</li><li>Else: <strong>black</strong>.</li></ol>
+<p>These thresholds are fixed before looking at any channel and are not tuned to make a channel look better. They are simple and symmetric: red needs a positive mean excess return and a hit rate of at least a coin flip, and black is every other case with enough data.</p>
+<p><strong>Small-sample caveat: 30 scored calls is a low bar.</strong> It is the minimum for a forward band at all, not proof of skill. With 30 calls the standard error of a hit rate near 50% is about 9 percentage points, so many channels can cross the line by chance. Every forward band row shows its <code>n</code>, and the site marks rows under 30 calls as too small to trust.</p>
+<p>Forward bands also inherit the limits of forward scoring (no fees or slippage, ETF proxies for some assets, calls that name no stored ticker stay out). See <code>docs/forward-returns.md</code>.</p>
 <h2>Outputs and commands</h2>
 <p><code>scripts/scoring/build_scorecards.py</code> reads <code>data/backtest/summary.json</code>, the specs and the claims index for channel ids. It writes:</p>
 <ul><li><code>data/scorecards/index.json</code>: one entry per channel with name, channel id,</li></ul>
