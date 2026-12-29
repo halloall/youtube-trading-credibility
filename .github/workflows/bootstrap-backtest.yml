@@ -1,0 +1,91 @@
+name: Bootstrap MACD backtest files (temporary)
+
+# Temporary workflow: restores tracked files from the bootstrap-tmp branch,
+# updates uv.lock, generates the results JSON/Markdown and commits everything
+# to main. Removed after the first successful run.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bootstrap-macd
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Fetch payload branch and extract files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/bootstrap-tmp:refs/remotes/origin/bootstrap-tmp
+          mkdir -p /tmp/payload
+          git archive origin/bootstrap-tmp .bootstrap | tar -x -C /tmp/payload
+          cat /tmp/payload/.bootstrap/chunk-* | base64 -d > /tmp/payload.tar.xz
+          tar -xJf /tmp/payload.tar.xz -C .
+          git status --short
+
+      - name: Install Python, update lockfile, sync
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv lock
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run MACD triple-divergence backtest
+        run: |
+          mkdir -p out
+          uv run --frozen python scripts/backtest_macd.py \
+            --json docs/strategies/macd-triple-divergence-results.json \
+            --trades out/trades.csv \
+            --summary out/summary.md \
+            --docs-md docs/strategies/macd-triple-divergence-results.md
+
+      - name: Commit code, lockfile and generated results
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          pushed=0
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            pushed=1
+          else
+            git commit -m "Add MACD triple-divergence backtest, rule card, results and workflow"
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+                echo "Pushed backtest commit."
+                pushed=1
+                break
+              fi
+              echo "Push attempt $attempt failed; retrying..."
+              sleep $((attempt * 5))
+            done
+          fi
+          git push origin --delete bootstrap-tmp || true
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::Failed to push backtest commit"
+            exit 1
+          fi
