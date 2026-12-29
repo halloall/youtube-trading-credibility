@@ -1,0 +1,65 @@
+name: Temp EURUSD push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Download and extract changes
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 180 -o /tmp/eurusd_push.tar.gz "https://tmpfiles.org/dl/1798539282.20cc0f60ab937add/w3AzEkFELHqV/eurusd_push_buffy_14823.tar.gz"
+          echo "dcc0132fa0b0685325317165f6fcd9e1c677f224dcf424a0386940007566a255  /tmp/eurusd_push.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/eurusd_push.tar.gz -C .
+          git status --short > /tmp/status.txt
+          wc -l /tmp/status.txt
+          sed -n '1,30p' /tmp/status.txt
+
+      - name: Run full test suite
+        run: uv run --frozen python -m pytest -q
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          git commit -m "Add EURUSD daily series, alias it and rescore forward returns" -m "Fetch EURUSD from Yahoo EURUSD=X (5987 rows, 2003-12-01..2026-12-29) and store it as ticker=EURUSD. Alias EUR/USD names, rescore forward returns with unchanged thresholds and dedup rules, and rebuild forward data, site and docs. HangukQuant Research now has 3 calls and is still thin." -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git fetch origin main
+          git pull --rebase origin main
+          git push origin HEAD:main
