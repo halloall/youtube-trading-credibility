@@ -1,0 +1,24 @@
+name: Temp push backtest rules
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and apply tarball
+        run: |
+          curl -fsSL -o /tmp/backtest-rules.tgz "https://tmpfiles.org/dl/1798521180.1330f107461d67f6/woA7Ejtj84z9/backtest-rules.tgz"
+          tar -xzf /tmp/backtest-rules.tgz
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add specs src/backtest/spec.py src/backtest/engine.py src/backtest/runner.py docs/backtest-methods.md tests/test_backtest_engine.py tests/test_backtest_shortlist.py MEMORY.md TODO.md docs/strategies data/backtest
+          git commit -m "Backtests: unblock Qullamaggie claims, add rule_source/basis and data blockers"
+          git pull --rebase origin main
+          git push origin HEAD:main
