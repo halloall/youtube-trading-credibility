@@ -1,6 +1,6 @@
 # Claims shortlist: top 15 testable claims for the backtest queue
 
-Source: the post-filter run on 2026-12-29 (`config/claims_sources.yaml` on, 519 stored sources = 494 transcripts + 25 blog items). After the scan filter there are **4,325 claims** in 4 channels: **70 testable**, 949 partly_testable, 3,306 not_testable. This shortlist picks 15 of the 70 testable claims and ranks them by how easy they are to test with the market data already in this repo. It is the queue the backtest engine works through.
+Source: the post-filter workflow run on 2026-12-29 (`config/claims_sources.yaml` on, 580 stored sources = 555 transcripts + 25 blog items, run `52444137354`). Before the filter the same 580 sources produced 13,496 candidates; after the filter there are **4,661 claims** in 4 channels: **70 testable**, 1,010 partly_testable, 3,581 not_testable. This shortlist picks 15 of the 70 testable claims and ranks them by how easy they are to test with the market data already in this repo. It is the queue the backtest engine works through.
 
 Data available now (repo facts, not estimates):
 

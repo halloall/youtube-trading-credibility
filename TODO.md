@@ -60,12 +60,17 @@ Working rules for every agent
 - [ ] Blog-to-video matching: link each post to the video on the same topic, and prefer the post when the text is a full version
 
 ## Phase 3: From text to claims
-- [ ] Claim schema (JSON schema in docs/): channel, video, timeframe, asset class, tickers, long/short, entry rule, exit rule, stop, risk, claimed result, confidence, timestamp in the video
-- [ ] Extractor that turns a transcript or post into structured claims (LLM step, run in Actions with a cheap model, with a strict schema and a validation pass)
+- [x] Claim schema: `schemas/claim.schema.json` + `docs/claims.md` (channel, source, timeframe, asset class, assets, direction/regime, entry/exit/stop/target/risk, filters, claimed result/numbers, testability, confidence, extractor, review)
+- [x] Rule-based extractor (no key, no network): `src/claims/`, CLI `scripts/claims/extract.py`, incremental `data/claims/` (per-claim JSON, index.jsonl, processed.json, manifest.json), Parquet export, `.github/workflows/claims-daily.yml` (10:00 UTC), 6 offline fixtures, 16 offline tests; optional LLM pass documented only
+- [x] Owner decisions (2026-12-29): keep all candidates (`--min-confidence` default 0); report default `--view testable` with `--view all`; Parquet leads with testable/partly_testable; scan filter `config/claims_sources.yaml` skips market-recap/news/research channels while text stays stored; `data/claims/review/needs-human.md` regenerated each run; quote cap 400 chars cut at sentence breaks (Chinese at commas, rule sentence whole); LLM pass stays out
+- [x] Filter re-run on 580 stored sources: 13,496 candidates before -> 4,661 after (-8,835, -65.5%); 361 sources excluded, 219 scanned, 211 with claims; testable 70 / partly_testable 1,010 / not_testable 3,581 (before: 73 / 1,553 / 11,870)
+- [x] First GitHub Actions manual dispatch of `claims-daily.yml`: run `52444137354` success (run 2; run 1 `52444006250` failed before `schemas/claim.schema.json` was pushed); tests passed, extract succeeded, summary written, data commit `3054993`; Parquet 4,661 rows / 859,193 bytes zstd:17; review markdown 4,591 needs_human claims
+- [x] `docs/claims-shortlist.md`: top 15 testable claims ranked by ease on existing data (BTC 5m since 2017-08 / 1m since 2026-01-15, daily stocks 2000 onward)
+- [ ] Optional LLM extractor pass behind a flag (same schema, validation, human review queue in `data/claims/review/`)
 - [ ] Claim card writer: every claim gets a rule card in docs/strategies/ with all ambiguities resolved
 - [ ] Claim deduplication and clustering (the same idea repeated across videos counts once for scoring, but the number of repeats matters)
 - [ ] Triage: claims that can be backtested vs opinions and news talk that cannot
-- [ ] Manual review queue for ambiguous claims
+- [~] Manual review: generated queue `data/claims/review/needs-human.md` (4,591 claims, `decision:` lines) exists; no decisions recorded yet
 
 ## Phase 4: Backtests
 - [x] First claim tested: MACD triple divergence (投机实验室, 946sFU0XHCc). Claim did not hold: 12 triple signals on 4h since 2022-07, not 4; 11 traded, 6 won, PF 1.02
@@ -98,6 +103,6 @@ Working rules for every agent
 ## Next up (in order)
 1. Finish the transcript backfill run loop (chat: YouTube extractor and backfill).
 2. Finish the blog and Telegram fetcher, and decide on X via Apify (chat: Blog sources for channels).
-3. Claim schema and the claim extractor, run on the transcripts already stored.
+3. [done] Claim schema and extractor built; owner decisions applied; top-15 shortlist in `docs/claims-shortlist.md`.
 4. General backtest engine and the forward-return scoring engine.
 5. Scorecards, then the red/black list, then the Pages site.
