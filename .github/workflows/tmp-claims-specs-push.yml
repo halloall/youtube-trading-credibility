@@ -24,6 +24,5 @@ jobs:
           git add -A
           git status --short
           git diff --cached --quiet && { echo "no changes"; exit 0; }
-          git commit -m "Add claim clustering and auto-generated specs" -m "Generate clusters from testable claims, auto-create specs for the top 20 clusters, and rebuild backtest summary and scorecards." -m "🤖 Generated with Freebuff
-Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Add claim clustering and auto-generated specs" -m "Generate clusters from testable claims, auto-create specs for the top 20 clusters, and rebuild backtest summary and scorecards." -m "Generated with Freebuff; Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git push origin HEAD:main
