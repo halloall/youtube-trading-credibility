@@ -214,6 +214,50 @@ Forward bands also inherit the limits of forward scoring (no fees or slippage,
 ETF proxies for some assets, calls that name no stored ticker stay out). See
 `docs/forward-returns.md`.
 
+## Cross-video idea dedup and test priority
+
+These two workflow rules decide which spec is written next. They never change
+the scoring thresholds, the 8-per-channel spec cap, the multiple-testing
+correction, the duplicate penalty, or how a finished result is scored.
+
+### Cross-video idea dedup (backtesting only)
+
+Forward scoring stays per call and is deduped per source video or post
+(`src/forward/scorer.py`); the 1w to 1y record is unchanged.
+
+For backtesting clusters (`src/claims/cluster.py`), claims from the same
+channel with the same normalised idea collapse into one cluster when they are
+inside a rolling **14-day** window. The normalised idea is: channel, asset,
+side, normalised rule text, and the same stop and exit values. The window is
+14 days because creators post several similar videos in a short burst, so two
+weeks covers one burst of the same opinion; a restatement 30 days later starts
+a new cluster because it is a separate period. Claims with no stored date stay
+in the same idea cluster because no date is guessed.
+
+Each cluster keeps the newest claim's date (`latest_date`), the number of
+claims (`repeat_count`), and the list of source videos or posts
+(`source_videos`, with `source_video_count`). A cluster whose representative
+already has a spec adds no new spec and no new backtest. Channel pages and rule
+cards show the count as a sentence such as "1 rule, said in 4 videos".
+
+### Test priority order
+
+`src/backtest/priority.py` orders the clusters that get a spec next:
+
+1. **Front:** clusters from creators whose forward band is red at any horizon,
+   or whose backtest band is red or gray with tested claims.
+2. **Next:** creators with no verdict yet (no scorecard row, or zero tested
+   claims and not forward-red).
+3. **Last:** creators whose backtest band is black. A black-band creator gets a
+   spec only for a new idea, not for a cluster whose idea repeats an already
+   tested rule. That repeat cluster is held back.
+
+The 8-per-channel cap and 20-per-run overall cap stay exactly as they are; the
+priority order only decides which eligible clusters fill those slots first.
+`scripts/backtest/make_specs.py` prints `skipped_black_band_repeat` in its
+summary JSON on every run, and `scripts/backtest/priority_report.py` writes
+`docs/test-priority.md`.
+
 ## Outputs and commands
 
 `scripts/scoring/build_scorecards.py` reads `data/backtest/summary.json`, the

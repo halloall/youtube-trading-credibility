@@ -20,7 +20,7 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +31,11 @@ DEFAULT_SHINGLE_JACCARD = 0.55
 DEFAULT_FIELD_OVERLAP = 0.5
 DEFAULT_PER_CHANNEL_CAP = 8
 DEFAULT_OVERALL_CAP = 20
+# Cross-video idea dedup window for backtesting clusters. 14 days covers a
+# burst of videos on the same setup; the same idea 30 days later is a new
+# cluster. Claims without a stored date stay in the same idea cluster because
+# no date is guessed.
+DEFAULT_IDEA_WINDOW_DAYS = 14
 
 
 def _norm(value: Any) -> str:
@@ -76,6 +81,185 @@ def rule_text(claim: dict[str, Any]) -> str:
             if claim.get(key):
                 parts.append(str(claim[key]))
     return " ".join(parts)
+
+
+def _normalise_idea_text(value: Any) -> str:
+    text = unicodedata.normalize("NFKC", str(value or "")).lower()
+    return re.sub(r"[\s\W_]+", "", text, flags=re.UNICODE)
+
+
+def _normalised_block(block: Any) -> dict[str, str] | None:
+    if not isinstance(block, dict):
+        return None
+    out: dict[str, str] = {}
+    for key in (
+        "block",
+        "indicator",
+        "operator",
+        "period",
+        "value",
+        "unit",
+        "fraction",
+        "fast",
+        "slow",
+        "signal",
+        "direction",
+        "pattern",
+        "level",
+        "lookback",
+        "mode",
+        "relation",
+        "target",
+    ):
+        value = block.get(key)
+        if value is not None and value != "":
+            out[key] = _norm(value).strip()
+    if block.get("text"):
+        out["text"] = _normalise_idea_text(block.get("text"))
+    return out
+
+
+def idea_key(claim: dict[str, Any]) -> tuple[str, ...]:
+    """Normalised idea identity: channel, asset, side, rule text, stop/exit values."""
+    rn = claim.get("rules_normalised") or {}
+    rule_parts: list[str] = []
+    for block in rn.get("entry_blocks") or []:
+        if isinstance(block, dict):
+            text = _normalise_idea_text(block.get("text"))
+            values = json.dumps(_normalised_block(block), sort_keys=True, ensure_ascii=False)
+            rule_parts.append(text + " " + values)
+    if not rule_parts:
+        for key in ("entry_rule", "exit_rule"):
+            if claim.get(key):
+                rule_parts.append(_normalise_idea_text(claim.get(key)))
+    rule_norm = _normalise_idea_text(" ".join(rule_parts)) or _normalise_idea_text(rule_text(claim))
+    stop_norm = json.dumps(_normalised_block(rn.get("stop_rule")), sort_keys=True, ensure_ascii=False)
+    exit_norm = json.dumps(_normalised_block(rn.get("target_rule")), sort_keys=True, ensure_ascii=False)
+    exit_text = _normalise_idea_text(claim.get("exit_rule"))
+    channel = str(
+        claim.get("channel_slug")
+        or claim.get("channel_id")
+        or claim.get("channel")
+        or ""
+    )
+    return (
+        channel,
+        str(rn.get("asset") or ""),
+        str(rn.get("direction") or ""),
+        rule_norm,
+        stop_norm,
+        exit_norm + "|" + exit_text,
+    )
+
+
+def idea_key_id(claim: dict[str, Any]) -> str:
+    payload = json.dumps(list(idea_key(claim)), ensure_ascii=False, separators=(",", ":"))
+    return "idea_" + hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def source_video_key(claim: dict[str, Any]) -> str:
+    return str(
+        claim.get("source_url")
+        or claim.get("source_id")
+        or claim.get("claim_id")
+        or ""
+    )
+
+
+def _parse_date(value: Any) -> date | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, datetime):
+        dt = value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).date()
+    if isinstance(value, date):
+        return value
+    if isinstance(value, dict):
+        for key in ("published_at", "date", "upload_date", "post_date"):
+            parsed = _parse_date(value.get(key))
+            if parsed is not None:
+                return parsed
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).date()
+    except ValueError:
+        try:
+            return date.fromisoformat(text[:10])
+        except ValueError:
+            return None
+
+
+def claim_date(claim: dict[str, Any], date_lookup: dict[str, date] | None = None) -> date | None:
+    for key in ("published_at", "published_date", "post_date", "date"):
+        parsed = _parse_date(claim.get(key))
+        if parsed is not None:
+            return parsed
+    if date_lookup:
+        for key in ("source_id", "video_id", "post_id", "source_url"):
+            value = claim.get(key)
+            if value and str(value) in date_lookup:
+                return date_lookup[str(value)]
+    return None
+
+
+def load_date_lookup(data_dir: str | Path) -> dict[str, date]:
+    """Load stored source dates for window checks; never guesses a date."""
+    data_dir = Path(data_dir)
+    lookup: dict[str, date] = {}
+
+    def add(keys: tuple[Any, ...], value: Any) -> None:
+        parsed = _parse_date(value)
+        if parsed is None:
+            return
+        for key in keys:
+            if key:
+                lookup.setdefault(str(key), parsed)
+
+    video_dates = data_dir / "forward" / "video_dates.json"
+    if video_dates.is_file():
+        try:
+            raw = json.loads(video_dates.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        if isinstance(raw, dict):
+            for key, value in raw.items():
+                add((key,), value)
+
+    catalog = data_dir / "youtube" / "catalog.jsonl"
+    if catalog.is_file():
+        for line in catalog.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict):
+                add((row.get("video_id"), row.get("id"), row.get("url")), row.get("published_at"))
+
+    blog_index = data_dir / "blog" / "index.jsonl"
+    if blog_index.is_file():
+        for line in blog_index.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict):
+                add(
+                    (row.get("item_id"), row.get("source_id"), row.get("url")),
+                    row.get("published_at") or row.get("date"),
+                )
+    return lookup
 
 
 def _block_fields(block: dict[str, Any] | None, prefix: str) -> set[str]:
@@ -206,16 +390,27 @@ def build_clusters(
     shingle_k: int = DEFAULT_SHINGLE_SIZE,
     jaccard_threshold: float = DEFAULT_SHINGLE_JACCARD,
     field_threshold: float = DEFAULT_FIELD_OVERLAP,
+    idea_window_days: int = DEFAULT_IDEA_WINDOW_DAYS,
+    date_lookup: dict[str, date] | None = None,
 ) -> list[dict[str, Any]]:
-    """Group testable claims into clusters (per channel)."""
+    """Group testable claims into clusters (per channel).
+
+    Cross-source claims join a cluster only when they have the same normalised
+    idea (channel, asset, side, normalised rule text, stop/exit values) and
+    their dates are inside the rolling ``idea_window_days`` window.
+    """
     by_channel: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for claim in claims:
         if str(claim.get("testability") or "") == "testable":
             by_channel[str(claim.get("channel_slug") or "unknown")].append(claim)
 
     clusters: list[dict[str, Any]] = []
+    window = int(idea_window_days)
     for slug in sorted(by_channel):
         channel_claims = by_channel[slug]
+        claim_dates = {id(c): claim_date(c, date_lookup) for c in channel_claims}
+        claim_sources = {id(c): source_video_key(c) for c in channel_claims}
+        claim_ideas = {id(c): idea_key(c) for c in channel_claims}
         # First split by required context: asset, timeframe, direction.
         by_context: dict[tuple[Any, Any, Any], list[dict[str, Any]]] = defaultdict(list)
         for claim in channel_claims:
@@ -223,25 +418,61 @@ def build_clusters(
             by_context[(rn.get("asset"), rn.get("timeframe"), rn.get("direction"))].append(claim)
         channel_clusters: list[dict[str, Any]] = []
         for context_key, group in by_context.items():
-            dsu = _DSU(len(group))
-            for i in range(len(group)):
-                for j in range(i + 1, len(group)):
-                    if similarity_reason(
-                        group[i],
-                        group[j],
-                        shingle_k=shingle_k,
-                        jaccard_threshold=jaccard_threshold,
-                        field_threshold=field_threshold,
+            ordered_claims = sorted(
+                group,
+                key=lambda c: (
+                    (0, claim_dates[id(c)].isoformat()) if claim_dates[id(c)] else (1, ""),
+                    str(c.get("claim_id") or ""),
+                ),
+            )
+            groups: list[dict[str, Any]] = []
+            for claim in ordered_claims:
+                claim_dt = claim_dates[id(claim)]
+                claim_source = claim_sources[id(claim)]
+                placed = False
+                for cluster_group in groups:
+                    members = cluster_group["members"]
+                    newest = cluster_group["newest"]
+                    if claim_dt is not None and newest is not None:
+                        if abs((claim_dt - newest).days) > window:
+                            continue
+                    same_source = any(claim_sources[id(m)] == claim_source for m in members)
+                    same_idea = any(claim_ideas[id(m)] == claim_ideas[id(claim)] for m in members)
+                    if not (same_source or same_idea):
+                        continue
+                    if not any(
+                        similarity_reason(
+                            claim,
+                            member,
+                            shingle_k=shingle_k,
+                            jaccard_threshold=jaccard_threshold,
+                            field_threshold=field_threshold,
+                        )
+                        for member in members
                     ):
-                        dsu.union(i, j)
-            grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
-            for idx, claim in enumerate(group):
-                grouped[dsu.find(idx)].append(claim)
-            for members in grouped.values():
+                        continue
+                    members.append(claim)
+                    if claim_dt is not None and (newest is None or claim_dt > newest):
+                        cluster_group["newest"] = claim_dt
+                    placed = True
+                    break
+                if not placed:
+                    groups.append({"members": [claim], "newest": claim_dt})
+            for cluster_group in groups:
+                members = cluster_group["members"]
                 ordered = sorted(members, key=representative_sort_key)
                 rep = ordered[0]
                 rn = rep.get("rules_normalised") or {}
                 member_ids = sorted(str(m.get("claim_id") or "") for m in members)
+                member_dates = [claim_dates[id(m)] for m in members if claim_dates[id(m)] is not None]
+                latest = max(member_dates) if member_dates else None
+                newest_claim = rep
+                if member_dates:
+                    newest_claim = sorted(
+                        [m for m in members if claim_dates[id(m)] is not None],
+                        key=lambda m: (claim_dates[id(m)], str(m.get("claim_id") or "")),
+                    )[-1]
+                source_videos = sorted({claim_sources[id(m)] for m in members if claim_sources[id(m)]})
                 channel_clusters.append(
                     {
                         "cluster_id": _cluster_id(slug, member_ids),
@@ -251,6 +482,12 @@ def build_clusters(
                         "representative_claim_id": rep.get("claim_id") or "",
                         "repeat_count": len(members),
                         "member_claim_ids": member_ids,
+                        "idea_key": idea_key_id(rep),
+                        "latest_date": latest.isoformat() if latest else None,
+                        "date": latest.isoformat() if latest else None,
+                        "newest_claim_id": newest_claim.get("claim_id") or "",
+                        "source_videos": source_videos,
+                        "source_video_count": len(source_videos),
                         "asset": rn.get("asset"),
                         "timeframe": rn.get("timeframe"),
                         "direction": rn.get("direction"),
@@ -287,6 +524,7 @@ def render_clusters_markdown(doc: dict[str, Any]) -> str:
         f"Testable claims: {doc.get('testable_claims', 0)}; clusters: {doc.get('cluster_count', 0)}.",
         "",
         "Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.",
+        "Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.",
         "Representative = most complete `rules_normalised`, then longest quote.",
         "",
     ]
@@ -301,13 +539,15 @@ def render_clusters_markdown(doc: dict[str, Any]) -> str:
         name = meta.get("channel") or rows[0].get("channel") or slug
         lines.append(f"## {name} ({slug}) - {len(rows)} clusters")
         lines.append("")
-        lines.append("| cluster_id | repeat_count | representative | asset | timeframe | direction | rule |")
-        lines.append("| --- | ---: | --- | --- | --- | --- | --- |")
+        lines.append("| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |")
+        lines.append("| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |")
         for c in rows:
             lines.append(
-                "| {cid} | {n} | {rep} | {asset} | {tf} | {direction} | {rule} |".format(
+                "| {cid} | {n} | {videos} | {date} | {rep} | {asset} | {tf} | {direction} | {rule} |".format(
                     cid=c.get("cluster_id") or "",
                     n=c.get("repeat_count") or 0,
+                    videos=c.get("source_video_count") or 0,
+                    date=c.get("latest_date") or "-",
                     rep=c.get("representative_claim_id") or "",
                     asset=_one_line(c.get("asset"), 40),
                     tf=_one_line(c.get("timeframe"), 40),
@@ -329,6 +569,7 @@ def run_cluster(
     shingle_k: int = DEFAULT_SHINGLE_SIZE,
     jaccard_threshold: float = DEFAULT_SHINGLE_JACCARD,
     field_threshold: float = DEFAULT_FIELD_OVERLAP,
+    idea_window_days: int = DEFAULT_IDEA_WINDOW_DAYS,
 ) -> dict[str, Any]:
     """Cluster stored testable claims and write clusters.json and clusters.md."""
     data_dir = Path(data_dir)
@@ -351,11 +592,14 @@ def run_cluster(
         claim.setdefault("channel_slug", slug)
         claims.append(claim)
 
+    date_lookup = load_date_lookup(data_dir)
     clusters = build_clusters(
         claims,
         shingle_k=shingle_k,
         jaccard_threshold=jaccard_threshold,
         field_threshold=field_threshold,
+        idea_window_days=idea_window_days,
+        date_lookup=date_lookup,
     )
     by_channel: dict[str, dict[str, Any]] = {}
     for claim in claims:
@@ -368,6 +612,7 @@ def run_cluster(
                 "testable_claims": 0,
                 "clusters": 0,
                 "repeated_clusters": 0,
+                "multi_video_clusters": 0,
             },
         )
         entry["testable_claims"] += 1
@@ -381,11 +626,15 @@ def run_cluster(
                 "testable_claims": 0,
                 "clusters": 0,
                 "repeated_clusters": 0,
+                "multi_video_clusters": 0,
             },
         )
+        entry.setdefault("multi_video_clusters", 0)
         entry["clusters"] += 1
         if int(cluster.get("repeat_count") or 0) > 1:
             entry["repeated_clusters"] += 1
+        if int(cluster.get("source_video_count") or 0) > 1:
+            entry["multi_video_clusters"] += 1
 
     generated_at = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
     doc = {
@@ -397,6 +646,16 @@ def run_cluster(
             "shingle_size": int(shingle_k),
             "shingle_jaccard": float(jaccard_threshold),
             "field_overlap": float(field_threshold),
+            "idea_window_days": int(idea_window_days),
+        },
+        "idea_dedup": {
+            "window_days": int(idea_window_days),
+            "rule": (
+                "Same channel, asset, side, normalised rule text and stop/exit values "
+                "collapse into one backtest cluster inside the rolling window; "
+                "the newest claim date is kept, repeat_count and source_videos are stored. "
+                "Forward scoring stays per call and per video or post."
+            ),
         },
         "representative_selection": "completeness of rules_normalised desc, quote length desc, claim_id asc",
         "by_channel": dict(sorted(by_channel.items())),
@@ -435,13 +694,28 @@ def select_top_clusters(
     *,
     per_channel: int = DEFAULT_PER_CHANNEL_CAP,
     overall: int = DEFAULT_OVERALL_CAP,
+    priority: dict[str, int] | None = None,
+    excluded: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Pick top clusters by repeat_count, skipping incomplete rules and capping."""
+    """Pick top clusters by priority (when given) and repeat_count, skipping incomplete rules and capping."""
     items = clusters.get("clusters", []) if isinstance(clusters, dict) else clusters
-    eligible = [c for c in items if cluster_has_required_parts(c)]
+    excluded_ids = {str(item) for item in (excluded or set())}
+    eligible = [
+        c
+        for c in items
+        if cluster_has_required_parts(c) and str(c.get("cluster_id") or "") not in excluded_ids
+    ]
+
+    def sort_key(cluster: dict[str, Any]) -> tuple[Any, ...]:
+        base = cluster_sort_key(cluster)
+        if priority is None:
+            return base
+        tier = int(priority.get(str(cluster.get("cluster_id") or ""), 9))
+        return (tier, *base)
+
     per_channel_taken: dict[str, int] = defaultdict(int)
     selected: list[dict[str, Any]] = []
-    for cluster in sorted(eligible, key=cluster_sort_key):
+    for cluster in sorted(eligible, key=sort_key):
         slug = str(cluster.get("channel_slug") or "unknown")
         if per_channel_taken[slug] >= int(per_channel):
             continue

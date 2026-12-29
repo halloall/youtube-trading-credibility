@@ -23,6 +23,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from claims.cluster import select_top_clusters  # noqa: E402
+from backtest.priority import build_queue  # noqa: E402
 from backtest.spec import validate_spec  # noqa: E402
 
 NAMED_INDICATORS = {
@@ -1037,6 +1038,7 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
             "notes": [
                 "Generated automatically from the top claim cluster representative.",
                 f"Cluster repeat_count: {cluster.get('repeat_count')}.",
+                f"Source videos: {cluster.get('source_video_count', len(cluster.get('source_videos') or []))}; latest claim date: {cluster.get('latest_date') or 'unknown'}.",
                 *notes,
             ],
         }
@@ -1090,7 +1092,20 @@ def make_specs(
                 c for c in (doc.get("clusters") or [])
                 if str(c.get("channel_slug") or "").casefold() in allowed
             ]
-    selected = select_top_clusters(doc, per_channel=per_channel, overall=overall)
+    priority_map: dict[str, int] | None = None
+    excluded_ids: set[str] = set()
+    queue_doc: dict[str, Any] | None = None
+    if (root / "data" / "scorecards" / "index.json").is_file():
+        queue_doc = build_queue(root, doc, specs_dir=out_dir)
+        priority_map = dict(queue_doc.get("priority_by_cluster") or {})
+        excluded_ids = set(queue_doc.get("excluded_cluster_ids") or [])
+    selected = select_top_clusters(
+        doc,
+        per_channel=per_channel,
+        overall=overall,
+        priority=priority_map,
+        excluded=excluded_ids,
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
     created: list[dict[str, Any]] = []
     existing: list[str] = []
@@ -1133,6 +1148,8 @@ def make_specs(
         "selected": len(selected),
         "created": len(created),
         "existing_skipped": len(existing),
+        "skipped_black_band_repeat": int((queue_doc or {}).get("skipped_black_band_repeat") or 0),
+        "skipped_already_tested": int((queue_doc or {}).get("already_tested_clusters") or 0),
         "ready": ready_count,
         "blocked": blocked_count,
         "blockers": dict(sorted(blockers.items())),

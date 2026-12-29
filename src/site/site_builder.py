@@ -406,7 +406,20 @@ def load_inputs(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, A
                 forward_summary = loaded_forward
         except json.JSONDecodeError as exc:
             raise SiteBuildError(f"invalid forward summary JSON: {exc}") from exc
-    return index, summary, specs, cards, {"scoring_md": scoring_md, "forward_summary": forward_summary}
+    clusters_doc: dict[str, Any] | None = None
+    clusters_path = root / "data" / "claims" / "clusters.json"
+    if clusters_path.is_file():
+        try:
+            loaded_clusters = json.loads(clusters_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_clusters, dict):
+                clusters_doc = loaded_clusters
+        except json.JSONDecodeError:
+            clusters_doc = None
+    return index, summary, specs, cards, {
+        "scoring_md": scoring_md,
+        "forward_summary": forward_summary,
+        "clusters": clusters_doc,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -887,6 +900,39 @@ def _card_link(claim_id: str, cards: dict[str, str], prefix: str = "../") -> str
     return '<span class="muted">No rule card</span>'
 
 
+def cluster_info_map(clusters_doc: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """Map each claim id to its cluster's source-video info."""
+    out: dict[str, dict[str, Any]] = {}
+    if not isinstance(clusters_doc, dict):
+        return out
+    for cluster in clusters_doc.get("clusters") or []:
+        if not isinstance(cluster, dict):
+            continue
+        count = cluster.get("source_video_count")
+        if count is None:
+            count = len(cluster.get("source_videos") or [])
+        info = {
+            "repeat_count": int(cluster.get("repeat_count") or 0),
+            "source_video_count": int(count or 0),
+            "latest_date": cluster.get("latest_date") or cluster.get("date"),
+        }
+        ids = [cluster.get("representative_claim_id")] + list(cluster.get("member_claim_ids") or [])
+        for cid in ids:
+            if cid:
+                out[str(cid)] = info
+    return out
+
+
+def cluster_note(info: dict[str, Any] | None) -> str:
+    """Short sentence: one rule, said in N videos."""
+    if not info:
+        return ""
+    count = int(info.get("source_video_count") or 0)
+    if count <= 0:
+        count = 1
+    return f"1 rule, said in {count} video{'s' if count != 1 else ''}"
+
+
 def claim_result_text(claim: dict[str, Any]) -> str:
     excluded = claim.get("excluded_reason")
     if claim.get("counted") is False or excluded:
@@ -1001,6 +1047,7 @@ def render_channel_page(
     specs: dict[str, Any],
     cards: dict[str, str],
     forward: dict[str, Any] | None = None,
+    cluster_map: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     band = band_of(channel)
     name = channel.get("name") or channel.get("channel_id") or "Unknown channel"
@@ -1072,7 +1119,12 @@ def render_channel_page(
             is_default = claim.get("interpretation") == "default" or spec.get("interpretation") == "default"
             row_badge = f" {default_badge()}" if is_default else ""
             parts.append("<tr>")
-            parts.append(f'<td>{esc(title)}<br><span class="muted">{esc(claim_id)}</span>{row_badge}</td>')
+            info = (cluster_map or {}).get(claim_id)
+            if info is None and claim_id in specs:
+                info = {"source_video_count": 1}
+            note = cluster_note(info)
+            note_html = f'<br><span class="muted">{esc(note)}</span>' if note else ""
+            parts.append(f'<td>{esc(title)}<br><span class="muted">{esc(claim_id)}</span>{row_badge}{note_html}</td>')
             parts.append(f"<td>{esc(asset)}</td>")
             parts.append(f"<td>{esc(timeframe)}</td>")
             parts.append(f'<td class="num">{esc(fmt_int(trades))}</td>')
@@ -1257,6 +1309,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
     channels = index.get("channels") or []
     forward_summary = docs.get("forward_summary")
     extra_channels = collect_extra_channel_pages(root_path, index, forward_summary)
+    cluster_map = cluster_info_map(docs.get("clusters"))
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1301,7 +1354,13 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         page_html = render_page(
             title=f"{channel.get('name') or channel.get('channel_id') or 'Channel'} — Red and black list",
             body=render_channel_page(
-                channel, index, summary_by_id, specs, cards, docs.get("forward_summary")
+                channel,
+                index,
+                summary_by_id,
+                specs,
+                cards,
+                docs.get("forward_summary"),
+                cluster_map,
             ),
             index=index,
             prefix="../",
@@ -1346,6 +1405,9 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
                 '<p class="defaults-note">Default interpretations: '
                 f"{channel_counts[0]} of {channel_counts[1]} tested claims on this channel use defaults.</p>"
             )
+        card_cluster_note = cluster_note(cluster_map.get(stem) or {"source_video_count": 1})
+        if card_cluster_note:
+            card_parts.append(f'<p class="cluster-note">{esc(card_cluster_note)}.</p>')
         card_parts.append(card_html)
         page_html = render_page(
             title=f"Rule card {stem} — Red and black list",

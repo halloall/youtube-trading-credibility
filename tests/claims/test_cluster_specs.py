@@ -391,3 +391,97 @@ def test_make_specs_writes_files_and_skips_existing(tmp_path: Path):
     text = (specs_dir / "abababababababab.yaml").read_text(encoding="utf-8")
     assert "status: ready" in text
     assert "block: adx" in text
+
+
+# ---------------------------------------------------------------------------
+# Cross-video idea dedup (rolling window)
+# ---------------------------------------------------------------------------
+
+def _dated_claim(
+    cid: str,
+    *,
+    published_at: str,
+    source_id: str,
+    source_url: str,
+    stop_value: float = 2.0,
+    asset: str = "BTC",
+    direction: str = "long",
+    channel_slug: str = "chan-a",
+) -> dict:
+    claim = _claim(
+        cid,
+        channel_slug=channel_slug,
+        asset=asset,
+        timeframe="1h",
+        direction=direction,
+        entry_blocks=[_entry_adx()],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(value=stop_value),
+        quoted_text="same idea quote " + cid,
+    )
+    claim["published_at"] = published_at
+    claim["source_id"] = source_id
+    claim["source_url"] = source_url
+    return claim
+
+
+def test_same_idea_in_two_videos_3_days_apart_collapses_to_one_cluster():
+    a = _dated_claim(
+        "a1a1a1a1a1a1a1a1",
+        published_at="2026-12-01T10:00:00Z",
+        source_id="vid-a",
+        source_url="https://www.youtube.com/watch?v=vid-a",
+    )
+    b = _dated_claim(
+        "b2b2b2b2b2b2b2b2",
+        published_at="2026-12-04T10:00:00Z",
+        source_id="vid-b",
+        source_url="https://www.youtube.com/watch?v=vid-b",
+    )
+    clusters = build_clusters([a, b])
+    assert len(clusters) == 1
+    cluster = clusters[0]
+    assert cluster["repeat_count"] == 2
+    assert cluster["source_video_count"] == 2
+    assert len(cluster["source_videos"]) == 2
+    # Newest claim date is kept.
+    assert cluster["latest_date"] == "2026-12-04"
+    assert cluster["date"] == "2026-12-04"
+
+
+def test_same_idea_30_days_later_is_a_new_cluster():
+    a = _dated_claim(
+        "a1a1a1a1a1a1a1a1",
+        published_at="2026-12-01T10:00:00Z",
+        source_id="vid-a",
+        source_url="https://www.youtube.com/watch?v=vid-a",
+    )
+    later = _dated_claim(
+        "c3c3c3c3c3c3c3c3",
+        published_at="2026-12-31T10:00:00Z",
+        source_id="vid-c",
+        source_url="https://www.youtube.com/watch?v=vid-c",
+    )
+    clusters = build_clusters([a, later])
+    assert len(clusters) == 2
+    assert sorted(c["repeat_count"] for c in clusters) == [1, 1]
+    assert sorted(c["latest_date"] for c in clusters) == ["2026-12-01", "2026-12-31"]
+
+
+def test_different_stop_value_across_videos_does_not_collapse():
+    a = _dated_claim(
+        "a1a1a1a1a1a1a1a1",
+        published_at="2026-12-01T10:00:00Z",
+        source_id="vid-a",
+        source_url="https://www.youtube.com/watch?v=vid-a",
+        stop_value=2.0,
+    )
+    b = _dated_claim(
+        "b2b2b2b2b2b2b2b2",
+        published_at="2026-12-02T10:00:00Z",
+        source_id="vid-b",
+        source_url="https://www.youtube.com/watch?v=vid-b",
+        stop_value=3.0,
+    )
+    clusters = build_clusters([a, b])
+    assert len(clusters) == 2

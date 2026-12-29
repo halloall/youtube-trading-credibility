@@ -20,11 +20,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", default="data", help="project data directory (default: data)")
     parser.add_argument("--shingle-jaccard", type=float, default=0.55)
     parser.add_argument("--field-overlap", type=float, default=0.5)
+    parser.add_argument(
+        "--idea-window-days",
+        type=int,
+        default=14,
+        help="Rolling window in days for cross-video idea dedup (default: 14)",
+    )
     args = parser.parse_args(argv)
     doc = run_cluster(
         args.data_dir,
         jaccard_threshold=args.shingle_jaccard,
         field_threshold=args.field_overlap,
+        idea_window_days=args.idea_window_days,
     )
     summary = {
         "testable_claims": doc["testable_claims"],
