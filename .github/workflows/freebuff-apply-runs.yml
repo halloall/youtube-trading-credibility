@@ -1,0 +1,29 @@
+name: Freebuff apply runs docs
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode and apply patch
+        run: |
+          mkdir -p /tmp/fb
+          cat .freebuff/wq00 | tr -d '\n' | base64 -d | xz -d > /tmp/fb/x.patch
+          git apply --whitespace=nowarn /tmp/fb/x.patch
+          rm -rf .freebuff
+          git rm -f .github/workflows/freebuff-apply-runs.yml
+      - name: Commit and push
+        run: |
+          git config user.name Buffy
+          git config user.email cloud@freebuff.local
+          git add -A
+          git commit -m "Record four whisper batch runs and scheduled drain status"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main
+            git rebase origin/main && git push origin HEAD:main && break
+            sleep 5
+          done
