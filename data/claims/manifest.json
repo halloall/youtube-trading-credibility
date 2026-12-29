@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-29T03:51:24Z",
+  "extractor": "rule_based",
+  "extractor_version": "rules-v1",
+  "totals": {
+    "claims": 4661,
+    "channels": 4,
+    "sources_processed": 219,
+    "sources_with_claims": 211,
+    "testable": 70,
+    "partly_testable": 1010,
+    "not_testable": 3581,
+    "pending": 70,
+    "needs_human": 4591
+  },
+  "by_channel": {
+    "inner-circle-trader": {
+      "channel": "The Inner Circle Trader",
+      "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+      "total": 1742,
+      "testable": 2,
+      "partly_testable": 220,
+      "not_testable": 1520,
+      "pending": 2,
+      "needs_human": 1740
+    },
+    "luoni-trading-guide": {
+      "channel": "罗尼交易指南",
+      "channel_id": "UCWRAtzLosbGVt4-fDDSNPw",
+      "total": 38,
+      "testable": 7,
+      "partly_testable": 20,
+      "not_testable": 11,
+      "pending": 7,
+      "needs_human": 31
+    },
+    "speculation-lab": {
+      "channel": "投机实验室",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "total": 1147,
+      "testable": 60,
+      "partly_testable": 519,
+      "not_testable": 568,
+      "pending": 60,
+      "needs_human": 1087
+    },
+    "the-rumers": {
+      "channel": "The Rumers",
+      "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+      "total": 1734,
+      "testable": 1,
+      "partly_testable": 251,
+      "not_testable": 1482,
+      "pending": 1,
+      "needs_human": 1733
+    }
+  },
+  "by_testability": {
+    "testable": 70,
+    "partly_testable": 1010,
+    "not_testable": 3581
+  },
+  "by_source_type": {
+    "telegram": 3,
+    "video": 4658
+  },
+  "by_asset_class": {
+    "crypto": 299,
+    "equity": 107,
+    "etf": 97,
+    "futures": 105,
+    "fx": 7,
+    "unknown": 4046
+  },
+  "by_timeframe": {
+    "15m": 56,
+    "1h": 115,
+    "1m": 54,
+    "4h": 33,
+    "5m": 47,
+    "daily": 389,
+    "unknown": 3941,
+    "weekly": 26
+  },
+  "by_review": {
+    "pending": 70,
+    "accepted": 0,
+    "rejected": 0,
+    "needs_human": 4591
+  },
+  "review_file": "data/claims/review/needs-human.md",
+  "last_run": {
+    "at": "2026-12-29T03:51:24Z",
+    "source": "all",
+    "channel": "all",
+    "limit": 0,
+    "min_confidence": 0.0,
+    "force": false,
+    "dry_run": false,
+    "sources_seen": 580,
+    "sources_excluded": 361,
+    "sources_skipped": 0,
+    "sources_processed": 219,
+    "sources_with_claims": 211,
+    "claims_created": 4661,
+    "claims_duplicates": 262,
+    "claims_removed": 0,
+    "claims_pruned_excluded": 0
+  },
+  "review_markdown": {
+    "path": "data/claims/review/needs-human.md",
+    "count": 4591
+  }
+}

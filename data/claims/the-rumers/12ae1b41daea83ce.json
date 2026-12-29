@@ -1,0 +1,46 @@
+{
+  "claim_id": "12ae1b41daea83ce",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "1yrYWtxD6EA",
+  "source_url": "https://www.youtube.com/watch?v=1yrYWtxD6EA",
+  "published_at": null,
+  "title": "The Only Trading Indicator I’ve Used For 20 Years",
+  "language": "en",
+  "quoted_text": "If the if the instrument is extended above or below the VWAP by 20% of that number, that's adequate enough. And let me show you how that works. we go back to the intraday five minute and if we take $16 and we multiply that daily ATR by 20%. It's going to give us about $320. So at any given time the price of Meta extends $3.20 above or $3.20 below the VWAP.",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry_rule, exit/stop/target rule.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v1",
+  "review": "needs_human"
+}

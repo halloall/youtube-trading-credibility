@@ -1,0 +1,46 @@
+{
+  "claim_id": "f7b296337bf35532",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "eXvgLNTB8V0",
+  "source_url": "https://www.youtube.com/watch?v=eXvgLNTB8V0",
+  "published_at": "2026-12-03T04:15:47Z",
+  "title": "Claude才是交易员的顶峰，世界最强帮手的提示词说明全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "它就挂好了 最后是回测 就是拿过去的行情把规则跑一遍 看历史上是赚还是亏 开头那组数就是这么来的 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 ATR 止损线 不管两背离还是三背离 赚到止损的一点一倍 就全部平掉 每一笔都按最多亏账户的百分之一来算仓位 行情让它从交易所公开的数据里拉 从二零二二年七月拉到十一月二十六号 手续费每个人差很多 有的人很低 所以这里先不算 你把自己的费率告诉它 它马上就能重算一遍 最要紧的一步 是让它先拿 TradingView",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的",
+  "exit_rule": "我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的",
+  "stop_rule": "我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 ATR 止损线 不管两背离还是三背离 赚到止损的一点一倍 就全部平掉 每一笔都按最多亏账户的百分之一来算仓位",
+  "target_rule": null,
+  "risk_rule": "ATR 止损线 不管两背离还是三背离 赚到止损的一点一倍 就全部平掉 每一笔都按最多亏账户的百分之一来算仓位",
+  "filters": [
+    "macd",
+    "atr",
+    "divergence"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "它就挂好了 最后是回测 就是拿过去的行情把规则跑一遍 看历史上是赚还是亏 开头那组数就是这么来的 ATR 止损线 不管两背离还是三背离 赚到止损的一点一倍 就全部平掉 每一笔都按最多亏账户的百分之一来算仓位",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之一",
+      "一倍"
+    ]
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v1",
+  "review": "needs_human"
+}

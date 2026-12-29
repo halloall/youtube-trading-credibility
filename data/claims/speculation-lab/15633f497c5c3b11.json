@@ -1,0 +1,48 @@
+{
+  "claim_id": "15633f497c5c3b11",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "80Opy64nU8E",
+  "source_url": "https://www.youtube.com/watch?v=80Opy64nU8E",
+  "published_at": null,
+  "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
+  "language": "zh-Hans",
+  "quoted_text": "起码短期不够用 看背离主要是看 MACD MACD 是图上一快一慢两条线 参数用默认的十二 二十六 九 价格创了新高 快线的高点却比上一个高点低 这就是顶背离 要找做空的机会 价格创了新低 快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 进入交易的第一步是先找位置 在日线和一小时图上标出支撑和阻力 价格到了这些地方 不提前挂限价单去接 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "二十六 九 价格创了新高 快线的高点却比上一个高点低 这就是顶背离 要找做空的机会 价格创了新低 快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "divergence",
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit/stop/target rule.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v1",
+  "review": "needs_human"
+}
