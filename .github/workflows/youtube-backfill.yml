@@ -21,6 +21,21 @@ on:
         default: "150"
         required: true
         type: string
+      source:
+        description: "Transcript source: auto = yt-dlp, then TubeAlfred when credits > 0, then whisper"
+        default: "auto"
+        required: true
+        type: choice
+        options:
+          - auto
+          - ytdlp
+          - tubealfred
+          - whisper
+      tubealfred_max_credits:
+        description: "Max TubeAlfred credits this run (0 = off; 1 credit per available transcript, 0 for no captions)"
+        default: "0"
+        required: true
+        type: string
       whisper:
         description: "Opt-in whisper fallback for videos with no captions (slow)"
         default: false
@@ -80,7 +95,7 @@ jobs:
         run: |
           mkdir -p "$HOME/.cache/yt-dlp"
           curl -fsSL --retry 3 -o "$HOME/.cache/yt-dlp/yt-dlp" \
-            "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp"
+            "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION=/yt-dlp"
           chmod +x "$HOME/.cache/yt-dlp/yt-dlp"
 
       - name: Show yt-dlp version
@@ -107,12 +122,18 @@ jobs:
       - name: Backfill uploads + transcripts
         id: run
         shell: bash
+        # TUBEALFRED_API_KEY comes from repository secrets. If the secret is missing the
+        # script logs a warning and skips TubeAlfred; the job does not fail.
+        env:
+          TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
         run: |
           set +e
           export YTDLP_BIN="$HOME/.cache/yt-dlp/yt-dlp"
           args=(--channel "${{ inputs.channel }}"
                 --months "${{ inputs.months }}"
                 --max-transcripts "${{ inputs.max_transcripts }}"
+                --source "${{ inputs.source || 'auto' }}"
+                --tubealfred-max-credits "${{ inputs.tubealfred_max_credits || '0' }}"
                 --whisper-max "${{ inputs.whisper_max || '5' }}"
                 --upgrade-ytdlp-on-fail)
           if [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
