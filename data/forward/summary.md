@@ -1,6 +1,6 @@
 # Forward-return scoring
 
-Generated: 2026-12-29T10:08:43+00:00
+Generated: 2026-12-29T10:18:02+00:00
 Price data through: 2026-12-29
 
 **Fees:** No fees or slippage are applied to forward returns.
