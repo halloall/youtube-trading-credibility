@@ -2,6 +2,15 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (deep data-quality validation)
+
+- Added deep validation: `src/marketdb/deepcheck.py`, `scripts/deep_validate.py`, `scripts/crosscheck_yahoo.py`, `tests/test_deep_validate.py` (14 tests, offline), `make deep-validate`, `exchange_calendars>=4.11,<5` in requirements. Report: `docs/data-quality.md`.
+- Result: 0 hard failures; 609 warnings (historical Yahoo limits + short intraday windows). No stored data changed; no bars filled.
+- Yahoo cross-check: 30 random tickers x 1 year (7,530 dates) close and volume median and max relative error 0.0 (adj_close max 3e-7), no bias; 5m SPY 4,604/4,604 and 5m QQQ 4,608/4,608 closes exact, volumes exact on all non-zero bars.
+- Key issues for owner: 1m BTC-USD low quality (65.6% zero volume, 22.6% flat bars, 24,399 missing bars; rebuild from Binance or drop); intraday equity history gaps (5m QQQ 173 sessions missing 2026-01-26..2026-10-01, 5m SPY 60 sessions, 1m SPY 7 sessions, 1m QQQ missing 2026-02-02/03); daily pre-2000 close-only history and 2 unadjusted reverse splits (HUBB 1994-10-31, NVR 1993-10-01); BTC daily (Yahoo) vs 5m (Binance) differs >1% on 221/3,421 days.
+- BTC-USD daily is 24/7; all other daily tickers have 0 non-session dates and 0 missing NYSE sessions inside 2007+ calendar range.
+- Full pytest after this change: 55 passed (16 marketdb pipeline + 25 youtube + 14 deep validation).
+
 ## 2026-12-28 (YouTube extractor + first backfill)
 
 Built the YouTube video/transcript extractor and ran the first 12-month backfill for the 11 tracked channels in `data/youtube/channels.yaml`.
@@ -34,7 +43,7 @@ Built the market data pipeline and full local datasets.
   - 1m QQQ (fork 1m from 2026-01-12 + yfinance 1m): 93,219 rows, 2026-01-12T14:30Z..2026-12-28T20:59Z.
   - 1m BTC-USD (fork 1m from 2026-01-15 + yfinance 1m): 476,683 rows, 2026-01-15T00:00Z..2026-12-28T23:21Z.
 - Notes: fork data actually starts Jan 2026 for 1m (not Oct 2026) and Oct 2025 for 5m QQQ. `api.binance.com` is geo-blocked in this VM; `data-api.binance.vision` works and is the first URL tried. Yahoo 5m/1m align with earlier test. Refresh was run twice: daily/SPY/QQQ row counts and ranges unchanged; BTC datasets gained only new live bars.
-- How to run: `make all` (one command: venv, install, full pull, samples, manifest, validate), `make refresh`, `make validate`, `make test`.
+- How to run: `make all` (one command: venv, install, full pull, samples, manifest, validate), `make refresh`, `make validate`, `make deep-validate`, `make test`.
 - Validation: `scripts/validate.py --samples` passes (daily 521 files / 4,457,696 rows, intraday 6 files / 1,569,732 rows, samples 2 daily ticker dirs (4 parts) + 5m SPY / 620 rows, 0 problems). `pytest` 16 passed.
 - Next: HuggingFace mirror for full data (needs write token from user), then creator/video collection (TubeAlfred).
 
