@@ -1,0 +1,24 @@
+name: Temp push scoring
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and apply tarball
+        run: |
+          curl -fsSL -o /tmp/scoring-phase5.tgz "https://tmpfiles.org/dl/1798521727.bfac1b3e9a05e88c/wvAREeXXLSl2/scoring-phase5.tgz"
+          tar -xzf /tmp/scoring-phase5.tgz
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/scoring.md src/scoring scripts/scoring data/scorecards tests/test_scoring.py
+          git commit -m "Scoring: add rules, scorecard builder, generated scorecards and tests"
+          git pull --rebase origin main
+          git push origin HEAD:main
