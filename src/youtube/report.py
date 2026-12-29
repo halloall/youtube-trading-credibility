@@ -14,6 +14,8 @@ from .catalog import catalog_path, catalog_sort_key, load_catalog
 from .constants import (
     WHISPER_LONG_VIDEO_SECONDS,
     WHISPER_MAX_CLIP_SECONDS,
+    WEBDL_MONTHLY_SAFETY_MARGIN,
+    WHISPER_STATUS_FILENAME,
     default_data_dir,
 )
 from .util import atomic_write_json, utcnow_iso
@@ -191,6 +193,88 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
         },
         "channels": channels,
     }
+
+
+def plan_whisper_batch(
+    queue_rows: list[dict],
+    *,
+    transcript_ids: set[str] | None = None,
+    channel_ids: set[str] | None = None,
+    budget_seconds: float = 0.0,
+) -> tuple[list[dict], float]:
+    """Select the next whisper batch from shortest-first queue rows.
+
+    Skips rows already in the transcript index or outside the selected channels.
+    Adds videos until the next one would push effective audio past ``budget_seconds``.
+    Returns (rows, effective_seconds).
+    """
+    skip_ids = transcript_ids or set()
+    planned: list[dict] = []
+    total = 0.0
+    for row in queue_rows:
+        video_id = str(row.get("video_id") or "")
+        if not video_id or video_id in skip_ids or row.get("transcript_status") == "ok":
+            continue
+        if channel_ids is not None and str(row.get("channel_id") or "") not in channel_ids:
+            continue
+        effective = float(whisper_effective_seconds(row) or 0)
+        if budget_seconds > 0 and planned and total + effective > budget_seconds:
+            break
+        planned.append(row)
+        total += effective
+    return planned, total
+
+
+def webdl_monthly_guard_reason(budget: Any, next_batch_videos: int, *, margin: int = WEBDL_MONTHLY_SAFETY_MARGIN) -> str | None:
+    """Return a skip reason when the next batch could cross the monthly ledger cap + margin.
+
+    One video can spend at most one savenow MP3 request, so the planned batch size
+    is the worst-case request count for that batch.
+    """
+    if budget is None:
+        return None
+    cap = max(0, int(getattr(budget, "monthly_cap", 0) or 0))
+    spent = int(getattr(budget, "month_spent", 0) or 0)
+    needed = max(0, int(next_batch_videos))
+    safe_margin = max(0, int(margin))
+    if spent + needed + safe_margin > cap:
+        return (
+            f"monthly_cap_margin: spent {spent} + next batch {needed} + margin {safe_margin} "
+            f"> cap {cap}"
+        )
+    return None
+
+
+def whisper_status_payload(
+    summary: dict,
+    *,
+    run_id: str | None = None,
+) -> dict:
+    """Build the small status file written after each whisper run."""
+    batch = summary.get("whisper_batch") if isinstance(summary.get("whisper_batch"), dict) else {}
+    return {
+        "updated_at": utcnow_iso(),
+        "run_id": str(run_id or ""),
+        "status": summary.get("status") or batch.get("status") or "ok",
+        "skip_reason": summary.get("skip_reason") or batch.get("skip_reason"),
+        "queue_size": int(batch.get("remaining") or 0),
+        "videos_done": int(batch.get("videos_done") or 0),
+        "audio_minutes": float(batch.get("audio_minutes") or 0.0),
+        "wall_minutes": float(batch.get("wall_minutes") or 0.0),
+        "realtime_factor": batch.get("realtime_factor"),
+        "chars_written": int(batch.get("chars_written") or 0),
+        "partial_transcripts": int(batch.get("partial_transcripts") or 0),
+        "route_used": batch.get("route_used") or "none",
+        "max_audio_minutes": batch.get("max_audio_minutes"),
+        "remaining_effective_minutes": batch.get("remaining_effective_minutes"),
+    }
+
+
+def write_whisper_status(data_dir: str | Path, payload: dict) -> Path:
+    """Write data_dir/whisper_status.json (compact JSON)."""
+    target = Path(data_dir) / WHISPER_STATUS_FILENAME
+    atomic_write_json(target, payload, indent=None)
+    return target
 
 
 def write_whisper_queue(data_dir: str | Path, catalog: dict[str, dict]) -> Path:

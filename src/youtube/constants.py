@@ -63,6 +63,10 @@ WHISPER_NO_SPEECH_THRESHOLD = 0.5
 WHISPER_LONG_VIDEO_SECONDS = 90 * 60
 WHISPER_MAX_CLIP_SECONDS = 45 * 60
 WHISPER_MAX_AUDIO_MINUTES_DEFAULT = 90.0
+WHISPER_STATUS_FILENAME = "whisper_status.json"
+WHISPER_MAX_CONSECUTIVE_AUDIO_FAILURES = 3
+# Keep this many requests of the monthly savenow cap unused as a safety margin.
+WEBDL_MONTHLY_SAFETY_MARGIN = 20
 
 # TubeAlfred REST transcript fallback (https://tubealfred.com/docs).
 # 1 credit per available transcript, 0 credits for unavailable (no captions) transcripts.

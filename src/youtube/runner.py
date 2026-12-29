@@ -31,8 +31,10 @@ from .constants import (
     TUBEALFRED_DEFAULT_MONTHLY_CAP,
     WEBDL_API_KEY_ENV,
     WEBDL_DEFAULT_MONTHLY_CAP,
+    WEBDL_MONTHLY_SAFETY_MARGIN,
     WHISPER_COMPUTE_TYPE,
     WHISPER_LONG_VIDEO_SECONDS,
+    WHISPER_MAX_CONSECUTIVE_AUDIO_FAILURES,
     WHISPER_MAX_AUDIO_MINUTES_DEFAULT,
     WHISPER_MAX_CLIP_SECONDS,
     WHISPER_MAX_PER_RUN,
@@ -67,7 +69,15 @@ from .webdl import (
     WebdlError,
 )
 from .manifest import build_manifest, load_uploads_cache, save_manifest, save_uploads_cache
-from .report import whisper_effective_seconds, whisper_work_rows, write_whisper_queue
+from .report import (
+    plan_whisper_batch,
+    webdl_monthly_guard_reason,
+    whisper_effective_seconds,
+    whisper_status_payload,
+    whisper_work_rows,
+    write_whisper_queue,
+    write_whisper_status,
+)
 from .rss import fetch_channel_rss
 from .storage import load_transcript_index, upsert_transcript
 from .transcript import build_transcript_row, select_track_from_metadata
@@ -1475,17 +1485,20 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
     wb = summary.get("whisper_batch")
     if isinstance(wb, dict):
         lines.append(
-            "whisper batch: videos {v} | audio {a:.1f} min | wall {w:.1f} min | realtime {rt}x | "
-            "chars {ch} | partial {p} | remaining {rem} ({rem_eff:.1f} effective audio min, {rem_raw:.1f} raw min)".format(
+            "whisper batch: status {st} | videos {v} | audio {a:.1f} min | wall {w:.1f} min | realtime {rt}x | "
+            "chars {ch} | partial {p} | route {route} | remaining {rem} ({rem_eff:.1f} effective audio min, {rem_raw:.1f} raw min){reason}".format(
+                st=wb.get("status") or summary.get("status") or "ok",
                 v=wb.get("videos_done", 0),
                 a=float(wb.get("audio_minutes") or 0.0),
                 w=float(wb.get("wall_minutes") or 0.0),
                 rt=(f"{wb.get('realtime_factor'):.2f}" if wb.get("realtime_factor") is not None else "n/a"),
                 ch=wb.get("chars_written", 0),
                 p=wb.get("partial_transcripts", 0),
+                route=wb.get("route_used") or "none",
                 rem=wb.get("remaining", 0),
                 rem_eff=float(wb.get("remaining_effective_minutes") or 0.0),
                 rem_raw=float(wb.get("remaining_raw_minutes") or 0.0),
+                reason=(f" | reason: {wb.get('skip_reason')}" if wb.get("skip_reason") else ""),
             )
         )
     ta = summary.get("tubealfred")
@@ -2754,31 +2767,88 @@ def run_backfill(
             # until about whisper_max_audio_minutes of audio (clipped videos count 45 min).
             batch_started = time.monotonic()
             budget_seconds = max(0.0, float(whisper_max_audio_minutes)) * 60.0
-            processed_audio = 0.0
-            videos_done = 0
             queue_rows = whisper_work_rows(fetcher.catalog)
+            channels_by_id = {ch.id: ch for ch in channels}
+            planned, _planned_seconds = plan_whisper_batch(
+                queue_rows,
+                transcript_ids=set(fetcher.transcript_index),
+                channel_ids=set(channels_by_id),
+                budget_seconds=budget_seconds,
+            )
+            run_id = os.environ.get("GITHUB_RUN_ID") or None
+            remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in queue_rows)
+            remaining_raw = sum(float(r.get("duration") or 0) for r in queue_rows)
+
+            if not planned:
+                reason = "queue_empty" if not queue_rows else "nothing_pending"
+                summary["status"] = "skipped"
+                summary["skip_reason"] = reason
+                summary["whisper_batch"] = {
+                    "resume": bool(resume),
+                    "audio_minutes": 0.0,
+                    "max_audio_minutes": float(whisper_max_audio_minutes),
+                    "videos_done": 0,
+                    "chars_written": 0,
+                    "partial_transcripts": 0,
+                    "wall_seconds": 0.0,
+                    "wall_minutes": 0.0,
+                    "realtime_factor": None,
+                    "remaining": len(queue_rows),
+                    "remaining_effective_minutes": round(remaining_eff / 60.0, 1),
+                    "remaining_raw_minutes": round(remaining_raw / 60.0, 1),
+                    "route_used": "none",
+                    "status": "skipped",
+                    "skip_reason": reason,
+                }
+                log(f"[whisper-guard] skip: {reason} (queue {len(queue_rows)}); no work done")
+                return summary, 0
+
+            if webdl_budget is not None:
+                guard_reason = webdl_monthly_guard_reason(
+                    webdl_budget, len(planned), margin=WEBDL_MONTHLY_SAFETY_MARGIN
+                )
+                if guard_reason:
+                    summary["status"] = "skipped"
+                    summary["skip_reason"] = guard_reason
+                    summary["whisper_batch"] = {
+                        "resume": bool(resume),
+                        "audio_minutes": 0.0,
+                        "max_audio_minutes": float(whisper_max_audio_minutes),
+                        "videos_done": 0,
+                        "chars_written": 0,
+                        "partial_transcripts": 0,
+                        "wall_seconds": 0.0,
+                        "wall_minutes": 0.0,
+                        "realtime_factor": None,
+                        "remaining": len(queue_rows),
+                        "remaining_effective_minutes": round(remaining_eff / 60.0, 1),
+                        "remaining_raw_minutes": round(remaining_raw / 60.0, 1),
+                        "route_used": "none",
+                        "status": "skipped",
+                        "skip_reason": guard_reason,
+                    }
+                    write_whisper_status(data_dir, whisper_status_payload(summary, run_id=run_id))
+                    log(f"[whisper-guard] skipped: {guard_reason}")
+                    return summary, 0
+
             write_whisper_queue(data_dir, fetcher.catalog)
             log(
-                f"[whisper-batch] resume={bool(resume)} | queue {len(queue_rows)} | "
+                f"[whisper-batch] resume={bool(resume)} | queue {len(queue_rows)} | batch {len(planned)} videos | "
                 f"budget {float(whisper_max_audio_minutes):g} min audio | order shortest_first"
             )
-            channels_by_id = {ch.id: ch for ch in channels}
-            for qrow in queue_rows:
+            attempts = 0
+            processed_audio = 0.0
+            videos_done = 0
+            audio_failures = 0
+            consecutive_audio_failures = 0
+            for qrow in planned:
                 if fetcher.stopped or fetcher.whisper_broken:
                     break
                 vid = str(qrow.get("video_id") or "")
-                if not vid or vid in fetcher.transcript_index or qrow.get("transcript_status") == "ok":
-                    continue
                 ch = channels_by_id.get(str(qrow.get("channel_id") or ""))
                 if ch is None:
                     continue
                 eff_s = float(whisper_effective_seconds(qrow) or 0)
-                if budget_seconds > 0 and processed_audio > 0 and processed_audio + eff_s > budget_seconds:
-                    log(
-                        f"[whisper-batch] budget reached after {processed_audio/60:.1f} min audio; "
-                        f"next {vid} needs {eff_s/60:.1f} min"
-                    )
-                    break
                 attempts += 1
                 stats[ch.id]["attempts"] += 1
                 before_used = fetcher.whisper_used
@@ -2788,16 +2858,48 @@ def run_backfill(
                 if outcome == "transcript" and fetcher.whisper_used > before_used:
                     videos_done += 1
                     processed_audio += delta_audio if delta_audio > 0 else eff_s
+                    consecutive_audio_failures = 0
                 else:
                     processed_audio += delta_audio
+                    if delta_audio <= 0:
+                        audio_failures += 1
+                        consecutive_audio_failures += 1
+                    else:
+                        consecutive_audio_failures = 0
                 # Queue file is updated after every processed video, so a canceled run loses no progress.
                 write_whisper_queue(data_dir, fetcher.catalog)
+                if consecutive_audio_failures >= WHISPER_MAX_CONSECUTIVE_AUDIO_FAILURES:
+                    log(f"[whisper-batch] stopped after {consecutive_audio_failures} consecutive videos with no audio")
+                    break
                 if budget_seconds > 0 and processed_audio >= budget_seconds:
                     break
             wall_seconds = time.monotonic() - batch_started
             remaining_rows = whisper_work_rows(fetcher.catalog)
             remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in remaining_rows)
             remaining_raw = sum(float(r.get("duration") or 0) for r in remaining_rows)
+            route_webdl = sum(int(s.get("webdl_transcripts") or 0) for s in stats.values())
+            route_proxy = sum(int(s.get("proxy_transcripts") or 0) for s in stats.values())
+            if route_webdl and route_proxy:
+                route_used = "webdl+proxy"
+            elif route_webdl:
+                route_used = "webdl"
+            elif route_proxy:
+                route_used = "proxy"
+            elif videos_done > 0:
+                route_used = "direct"
+            else:
+                route_used = "none"
+            routes_failed_skip = videos_done == 0 and fetcher.whisper_used == 0 and audio_failures > 0
+            skip_reason = None
+            if routes_failed_skip:
+                webdl_errors = sum(int(s.get("webdl_errors") or 0) for s in stats.values())
+                proxy_failures = int(getattr(proxy_pool, "failures", 0) or 0) if proxy_pool is not None else 0
+                skip_reason = (
+                    f"audio_routes_failed: {audio_failures} videos without audio "
+                    f"(webdl errors {webdl_errors}, proxy failures {proxy_failures})"
+                )
+            summary["status"] = "skipped" if routes_failed_skip else "ok"
+            summary["skip_reason"] = skip_reason
             summary["whisper_batch"] = {
                 "resume": bool(resume),
                 "audio_minutes": round(processed_audio / 60.0, 2),
@@ -2811,13 +2913,18 @@ def run_backfill(
                 "remaining": len(remaining_rows),
                 "remaining_effective_minutes": round(remaining_eff / 60.0, 1),
                 "remaining_raw_minutes": round(remaining_raw / 60.0, 1),
+                "route_used": route_used,
+                "status": summary["status"],
+                "skip_reason": skip_reason,
             }
             summary["whisper_used"] = fetcher.whisper_used
             summary["whisper_audio_seconds"] = round(fetcher.whisper_audio_seconds, 1)
+            write_whisper_status(data_dir, whisper_status_payload(summary, run_id=run_id))
             log(
-                f"[whisper-batch] done: videos {videos_done} | audio {processed_audio/60:.1f} min | "
+                f"[whisper-batch] {summary['status']}: videos {videos_done} | audio {processed_audio/60:.1f} min | "
                 f"wall {wall_seconds/60:.1f} min | realtime {summary['whisper_batch']['realtime_factor']}x | "
-                f"chars {fetcher.whisper_chars_run} | remaining {len(remaining_rows)}"
+                f"chars {fetcher.whisper_chars_run} | route {route_used} | remaining {len(remaining_rows)}"
+                + (f" | reason {skip_reason}" if skip_reason else "")
             )
             # Skip the normal per-channel/direct/while loops; the summary block below still runs.
             attempts = max_transcripts

@@ -14,7 +14,7 @@ from youtube.catalog import catalog_path, load_catalog, save_catalog
 from youtube.channels import Channel
 from youtube.manifest import save_uploads_cache
 from youtube.report import build_whisper_queue
-from youtube.storage import load_all_transcripts
+from youtube.storage import load_all_transcripts, upsert_transcript
 
 CHANNEL = Channel(id="UCtest", name="Test Channel", handle="@test", lang="en")
 
@@ -308,3 +308,176 @@ def test_long_video_is_clipped_to_45_minutes_with_partial_fields(tmp_path, monke
     assert summary["whisper_batch"]["audio_minutes"] == pytest.approx(45.0)
     on_disk = load_catalog(catalog_path(tmp_path))
     assert on_disk["vidVeryLong"]["transcript_status"] == "ok"
+
+
+# ------------------------------------------------------------------ drain guards, status, schedule
+
+
+def test_empty_queue_skip_guard_is_quiet(tmp_path, monkeypatch):
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, [])
+    summary, exit_code = _run(tmp_path, channels_file, resume=True)
+    assert exit_code == 0
+    assert summary["status"] == "skipped"
+    assert summary["skip_reason"] == "queue_empty"
+    assert summary["whisper_batch"]["videos_done"] == 0
+    assert client.downloads == []
+    # A quiet skip must not create a status/queue commit or touch transcripts.
+    assert not (tmp_path / "whisper_status.json").exists()
+    assert not (tmp_path / "whisper_queue.json").exists()
+    assert load_all_transcripts(tmp_path) == []
+
+
+def test_resume_with_nothing_pending_skips_quietly(tmp_path, monkeypatch):
+    rows = [_row("vidDone", duration=120)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    # Stale catalog row: transcript already exists in the transcript index.
+    upsert_transcript(
+        tmp_path,
+        {
+            "video_id": "vidDone",
+            "channel_id": CHANNEL.id,
+            "channel_name": CHANNEL.name,
+            "title": "Video vidDone",
+            "published_at": "2026-12-20T00:00:00Z",
+            "duration": 120,
+            "url": "https://www.youtube.com/watch?v=vidDone",
+            "transcript_source": "whisper",
+            "language": "en",
+            "text": "already done",
+            "segments": [{"start": 0.0, "end": 1.0, "text": "already done"}],
+        },
+    )
+    summary, exit_code = _run(tmp_path, channels_file, resume=True)
+    assert exit_code == 0
+    assert summary["status"] == "skipped"
+    assert summary["skip_reason"] == "nothing_pending"
+    assert client.downloads == []
+    assert not (tmp_path / "whisper_status.json").exists()
+
+
+class _FakeWebdlBudget:
+    def __init__(self, spent, *, cap=500, max_requests=439):
+        self.monthly_cap = cap
+        self.month_spent = spent
+        self.month_remaining = max(0, cap - spent)
+        self.max_requests = max_requests
+        self.run_requests = 0
+        self.finished = False
+
+    def finish(self):
+        self.finished = True
+        return {"enabled": True, "monthly_cap": self.monthly_cap, "requests_this_month": self.month_spent}
+
+
+def test_ledger_guard_skips_batch_when_next_batch_would_cross_cap_with_margin(tmp_path, monkeypatch):
+    rows = [_row(f"vid{i}", duration=60) for i in range(6)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    fake_budget = _FakeWebdlBudget(spent=480)  # 6 planned + 20 margin = 506 > 500
+    monkeypatch.setattr(
+        runner_mod,
+        "_setup_webdl",
+        lambda *args, **kwargs: (None, fake_budget, {"enabled": True, "monthly_cap": 500}),
+    )
+    calls = []
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: calls.append(audio_path) or _fake_result(),
+    )
+
+    summary, exit_code = _run(
+        tmp_path, channels_file, webdl_max_requests=439, webdl_monthly_cap=500
+    )
+    assert exit_code == 0
+    assert summary["status"] == "skipped"
+    assert "monthly_cap_margin" in summary["skip_reason"]
+    assert calls == []
+    assert client.downloads == []
+    assert load_all_transcripts(tmp_path) == []
+    assert not fake_budget.finished  # no requests, ledger not touched
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["status"] == "skipped"
+    assert "monthly_cap_margin" in status["skip_reason"]
+    assert status["queue_size"] == 6
+    assert status["videos_done"] == 0
+    assert status["route_used"] == "none"
+    assert "run_id" in status
+    on_disk = load_catalog(catalog_path(tmp_path))
+    assert all(row["transcript_status"] == "pending" for row in on_disk.values())
+
+
+def test_ledger_guard_allows_batch_inside_cap_and_margin(tmp_path, monkeypatch):
+    rows = [_row("vid1", duration=60), _row("vid2", duration=60)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    fake_budget = _FakeWebdlBudget(spent=400)  # 400 + 2 + 20 <= 500
+    monkeypatch.setattr(
+        runner_mod,
+        "_setup_webdl",
+        lambda *args, **kwargs: (None, fake_budget, {"enabled": True, "monthly_cap": 500}),
+    )
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result(transcribed_seconds=60.0),
+    )
+    summary, exit_code = _run(
+        tmp_path, channels_file, webdl_max_requests=439, webdl_monthly_cap=500
+    )
+    assert exit_code == 0
+    assert summary["status"] == "ok"
+    assert summary["whisper_batch"]["videos_done"] == 2
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["status"] == "ok"
+    assert status["queue_size"] == 0
+    assert status["videos_done"] == 2
+    assert status["audio_minutes"] == 2.0
+    assert status["route_used"] == "direct"
+    assert status["run_id"] == os.environ.get("GITHUB_RUN_ID", "")
+
+
+def test_both_audio_routes_failing_whole_batch_ends_as_skipped(tmp_path, monkeypatch):
+    rows = [_row(f"vid{i}", duration=60) for i in range(3)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    attempts = []
+
+    def failing_download(video_id, workdir):
+        attempts.append(video_id)
+        return None  # webdl failed and the free proxy fallback found no audio
+
+    client.download_audio = failing_download
+    summary, exit_code = _run(tmp_path, channels_file)
+    assert exit_code == 0
+    assert summary["status"] == "skipped"
+    assert summary["skip_reason"].startswith("audio_routes_failed")
+    assert summary["whisper_batch"]["videos_done"] == 0
+    assert summary["whisper_batch"]["route_used"] == "none"
+    # No retry loop: each planned video is tried once, in shortest-first order.
+    assert attempts == ["vid0", "vid1", "vid2"]
+    assert load_all_transcripts(tmp_path) == []
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["status"] == "skipped"
+    assert status["skip_reason"].startswith("audio_routes_failed")
+    assert status["queue_size"] == 3
+    assert status["route_used"] == "none"
+
+
+def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
+    import yaml
+
+    root = Path(__file__).resolve().parents[2]
+    data = yaml.safe_load((root / ".github/workflows/youtube-backfill.yml").read_text(encoding="utf-8"))
+    triggers = data.get("on", data.get(True))
+    assert isinstance(triggers, dict)
+    crons = [item["cron"] for item in triggers["schedule"]]
+    assert "17 */4 * * *" in crons
+    assert data["concurrency"]["group"] == "youtube-pipeline"
+    assert data["concurrency"]["cancel-in-progress"] is False
+    assert len(data["jobs"]) == 1
+    steps = next(iter(data["jobs"].values()))["steps"]
+    run_step = next(step for step in steps if step.get("id") == "run")
+    script = run_step["run"]
+    assert "--whisper-max-audio-minutes" in script
+    assert "github.event_name == 'schedule'" in script
+    assert "schedule' && '90'" in script
+    assert "--webdl-max-requests" in script and "'439'" in script
+    assert "--webdl-monthly-cap" in script and "'500'" in script
