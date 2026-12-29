@@ -25,8 +25,8 @@ jobs:
           git rebase origin/main
           curl -fsSL "https://tmpfiles.org/dl/1798526995.82dac8514684d6c5/weASEOvUqrcc/phase6-site.tar.gz" -o /tmp/x.tar.gz
           tar -xzf /tmp/x.tar.gz -C .
-          git add src/site scripts/site site .github/workflows/site.yml docs/scoring.md tests/test_site.py
+          git add src/site scripts/site site docs/scoring.md tests/test_site.py
           git status --short
           git diff --cached --stat
-          git commit -m "Phase 6: add generated public red and black site and Pages workflow"
+          git commit -m "Phase 6: add generated public red and black site"
           git push origin HEAD:main
