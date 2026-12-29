@@ -457,6 +457,34 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
             f"post={esc(split.get('post', 0))}, none={esc(split.get('none', 0))} "
             "(claim/video/post are calls; none is excluded claims)."
         )
+    excluded = forward.get("excluded") or {}
+    by_reason = excluded.get("by_reason") or {}
+    reason_note = ""
+    if by_reason:
+        reason_note = (
+            " Still out of scoring: no asset="
+            + esc(by_reason.get("no_asset", 0))
+            + ", no date="
+            + esc(by_reason.get("no_date", 0))
+            + ", unknown ticker="
+            + esc(by_reason.get("unknown_ticker", 0))
+            + ". Ambiguous asset text is left empty and counted in no asset"
+            + (
+                f" ({esc(excluded.get('ambiguous_claims', 0))} ambiguous claims)."
+                if excluded.get("ambiguous_claims")
+                else "."
+            )
+        )
+    dedup = forward.get("dedup") or {}
+    dedup_note = ""
+    if dedup:
+        dedup_note = (
+            " Scoring deduplication keeps one call per idea per video or post (same channel, "
+            "source, asset, direction and normalised rule text) and keeps the repeat count: "
+            f"{esc(dedup.get('removed', 0))} repeat calls removed, "
+            f"{esc(dedup.get('remaining', 0))} calls remain"
+            f" (from {esc(dedup.get('calls_before', 0))})."
+        )
     parts = [
         '<section class="forward-returns" id="forward-returns">',
         "<h2>Forward returns after calls</h2>",
@@ -472,7 +500,42 @@ def render_forward_section(forward: dict[str, Any] | None) -> str:
         "<strong>A call on an old video is scored from the video's date, so a 2023 claim is "
         "measured in 2023, not today.</strong> Claims with no date source stay excluded "
         "(<code>none</code>).</p>",
+        "<p>Asset text is mapped to stored daily tickers through "
+        "<code>config/asset_aliases.yaml</code> (common names, tickers with or without $, "
+        "index names, crypto, gold and oil, Simplified and Traditional Chinese names). "
+        "Ambiguous claim text stays empty with a recorded reason; no ticker is guessed."
+        f"{reason_note}{dedup_note}</p>",
+        "<p><strong>A forward hit rate is a separate track record. It does not move a channel's "
+        "red/black/gray band on its own.</strong> The bands come from the rule backtests only. "
+        "Thin rows (fewer than "
+        f"{threshold} scored calls at a horizon) are marked and are not evidence of skill.</p>",
     ]
+    outcomes = forward.get("horizon_outcomes") or {}
+    if outcomes:
+        parts.append('<div class="table-wrap"><table class="forward-outcomes">')
+        parts.append(
+            "<thead><tr><th>Horizon</th><th>Scored calls</th><th>Out total</th>"
+            "<th>No asset</th><th>No date</th><th>Unknown ticker</th>"
+            "<th>No price on that date</th></tr></thead><tbody>"
+        )
+        for horizon in horizons:
+            key = str(horizon.get("key") or "")
+            label = str(horizon.get("label") or key)
+            trading_days = horizon.get("trading_days")
+            row = outcomes.get(key) or {}
+            reasons = row.get("out_by_reason") or {}
+            parts.append(
+                "<tr>"
+                f"<td>{esc(label)} ({esc(trading_days)} trading days)</td>"
+                f"<td>{esc(row.get('scored', 0))}</td>"
+                f"<td>{esc(row.get('out_total', 0))}</td>"
+                f"<td>{esc(reasons.get('no_asset', 0))}</td>"
+                f"<td>{esc(reasons.get('no_date', 0))}</td>"
+                f"<td>{esc(reasons.get('unknown_ticker', 0))}</td>"
+                f"<td>{esc(reasons.get('no_price_on_date', 0))}</td>"
+                "</tr>"
+            )
+        parts.append("</tbody></table></div>")
     for channel in channels:
         ch_horizons = channel.get("horizons") or {}
         parts.append('<article class="forward-channel">')

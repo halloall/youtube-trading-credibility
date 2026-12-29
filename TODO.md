@@ -70,7 +70,7 @@ Working rules for every agent
 - [ ] Optional LLM extractor pass behind a flag (same schema, validation, human review queue)
 - [ ] Claim card writer: every claim gets a rule card in docs/strategies/ with all ambiguities resolved
 - [~] Claim clustering: 412 testable claims to 132 clusters; blog clusters with exit but no stop supported
-- [ ] Claim deduplication for scoring: the same idea repeated across videos counts once, and the repeat count is kept
+- [x] Claim deduplication for scoring: one call per idea per video or post (channel, source, asset, direction, normalised rule text), repeat count kept (`repeat_count`). Removed 48 repeat calls, 483 remain
 - [ ] Triage: claims that can be backtested vs opinions and news talk that cannot
 - [~] Manual review: `data/claims/review/needs-human.md` exists; no decisions recorded yet
 
@@ -85,9 +85,10 @@ Working rules for every agent
 - [ ] Add daily and 1h timeframes to the MACD rule card test
 - [ ] Equity backtester: daily and intraday stock tests, long and short, borrow and funding assumptions stated
 - [x] Forward-return scoring engine: each call measured at 1 week, 1 month, 1 quarter, 1 year against a benchmark
-- [x] Forward dates: video publish date used when a claim has no date, `date_source` on every call (claim 101, video 247, post 0, none 0), 348 calls
-- [~] Forward sample sizes: 1 week 294, 1 month 256, 1 quarter 166, 1 year 44. Only The Rumers clears the 30-call threshold at all four horizons
-- [ ] 1,575 directional claims without a stored daily asset stay out of scoring; decide whether to add the assets they name
+- [x] Forward dates: video publish date used when a claim has no date, `date_source` on every call (claim 212, video 271, post 0, none 371), 483 calls after dedup
+- [x] Asset alias map (`config/asset_aliases.yaml` + `src/forward/aliases.py`): common names, $ tickers, index names (SPY/QQQ/DIA/IWM), crypto (BTC-USD/ETH-USD), gold/oil (GLD/USO), Simplified/Traditional Chinese; ambiguous text left empty with reason. Added DIA, IWM, ETH-USD daily via yfinance (3 files, 0.5 MB)
+- [~] Forward sample sizes (deduped): 1 week 444, 1 month 358, 1 quarter 213, 1 year 53. The Inner Circle Trader, The Rumers and 投机实验室 clear 30 at 1w/1m; The Inner Circle Trader also at 1q; The Rumers at 1q/1y. Thin channels stay marked
+- [~] Excluded directional claims: 1,468 no asset (155 ambiguous), 371 no date, 15 unknown ticker (TSM, DXY, DOGE, SOL, BNB, TLT). Per horizon still out: 1w 39, 1m 125, 1q 270, 1y 430 have no price on that date/open
 - [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index
 
 ## Phase 5: Scorecards and the red/black list
@@ -116,6 +117,6 @@ Working rules for every agent
 1. Whisper backfill: put it on a 4-hour schedule and drain the 391-video queue.
 2. Unblock the 27 blocked specs: missing engine blocks and missing price data, then rerun and rescore.
 3. Promote the chosen candidate channels, including the new Qwen finds.
-4. Decide X access, and whether to add the assets named by 1,575 unscored claims.
-5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer.
+4. Decide X access, and whether to add more assets named by unscored claims (1,468 no asset, 15 unknown ticker).
+5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer (most 1q/1y calls are still open on recent data).
 6. Rebuild the list page from the new scores, then add the daily English brief.

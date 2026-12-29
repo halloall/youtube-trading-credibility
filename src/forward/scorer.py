@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import statistics
+import unicodedata
 from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass
@@ -21,6 +23,13 @@ from typing import Any
 
 import pandas as pd
 
+from forward.aliases import (
+    AssetAliases,
+    ClaimAssetResolution,
+    canonical_ticker,
+    load_asset_aliases,
+)
+
 HORIZONS: tuple[tuple[str, str, int], ...] = (
     ("1w", "1 week", 5),
     ("1m", "1 month", 21),
@@ -29,13 +38,8 @@ HORIZONS: tuple[tuple[str, str, int], ...] = (
 )
 MIN_CALLS_FOR_CONFIDENCE = 30
 BENCHMARKS = {"stocks": "SPY", "crypto": "BTC-USD"}
-ASSET_ALIASES = {
-    "BTC": "BTC-USD",
-    "BTCUSD": "BTC-USD",
-    "BTC-USD": "BTC-USD",
-    "BITCOIN": "BTC-USD",
-}
 FEES_NOTE = "No fees or slippage are applied to forward returns."
+EXCLUSION_REASONS = ("no_asset", "no_date", "unknown_ticker", "no_price_on_date")
 
 
 class ForwardError(RuntimeError):
@@ -82,9 +86,84 @@ def benchmark_for_ticker(ticker: str) -> str:
     return "BTC-USD" if ticker.upper().endswith("-USD") else "SPY"
 
 
-def canonical_ticker(asset: Any) -> str:
-    text = str(asset or "").strip().upper()
-    return ASSET_ALIASES.get(text, text)
+def _normalise_idea_text(value: Any) -> str:
+    text = unicodedata.normalize("NFKC", str(value or "")).lower()
+    return re.sub(r"[\s\W_]+", "", text, flags=re.UNICODE)
+
+
+def dedup_calls(
+    calls: list[dict[str, Any]], claims_by_id: dict[str, dict[str, Any]]
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Keep one call per idea per source video/post and keep the repeat count.
+
+    The same idea in one video or post is one call. Repeat wording of the same
+    asset, direction and normalised rule text inside the same source is merged.
+    The same idea in another video or post stays a separate call.
+    """
+    grouped: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    order: list[tuple[Any, ...]] = []
+    for call in calls:
+        claim = claims_by_id.get(str(call.get("claim_id") or "")) or {}
+        source_key = (
+            call.get("source_id")
+            or call.get("source_url")
+            or call.get("claim_id")
+        )
+        key = (
+            call.get("channel_id") or call.get("channel"),
+            call.get("source_type"),
+            source_key,
+            call.get("asset"),
+            call.get("direction"),
+            _normalise_idea_text(claim.get("entry_rule")),
+            _normalise_idea_text(claim.get("exit_rule")),
+            _normalise_idea_text(claim.get("stop_rule")),
+            _normalise_idea_text(claim.get("target_rule")),
+            _normalise_idea_text(claim.get("risk_rule")),
+        )
+        if key not in grouped:
+            grouped[key] = []
+            order.append(key)
+        grouped[key].append(call)
+
+    kept: list[dict[str, Any]] = []
+    removed = 0
+    removed_by_channel: Counter[str] = Counter()
+    remaining_by_channel: Counter[str] = Counter()
+    for key in order:
+        group = grouped[key]
+        representative = sorted(
+            group,
+            key=lambda row: (
+                str(row.get("call_date") or ""),
+                str(row.get("claim_id") or ""),
+                str(row.get("asset") or ""),
+            ),
+        )[0]
+        merged = dict(representative)
+        merged["repeat_count"] = len(group)
+        merged["repeat_claim_ids"] = sorted(
+            str(row.get("claim_id") or "") for row in group
+        )
+        kept.append(merged)
+        channel = str(representative.get("channel") or "Unknown")
+        remaining_by_channel[channel] += 1
+        if len(group) > 1:
+            removed += len(group) - 1
+            removed_by_channel[channel] += len(group) - 1
+    stats = {
+        "rule": (
+            "One call per channel, source video or post, asset, direction and "
+            "normalised rule text (entry, exit, stop, target, risk). "
+            "repeat_count keeps how many repeats were merged."
+        ),
+        "removed": removed,
+        "remaining": len(kept),
+        "calls_before": len(calls),
+        "removed_by_channel": dict(sorted(removed_by_channel.items())),
+        "remaining_by_channel": dict(sorted(remaining_by_channel.items())),
+    }
+    return kept, stats
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -484,6 +563,9 @@ def aggregate_calls(calls: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "scored_calls": n,
                 "open_calls": sum(1 for row in horizon_rows if row.get("status") == "open"),
                 "no_next_bar_calls": sum(1 for row in horizon_rows if row.get("status") == "no_next_bar"),
+                "missing_price_calls": sum(
+                    1 for row in horizon_rows if row.get("status") == "missing_price"
+                ),
                 "missing_benchmark_calls": sum(
                     1 for row in horizon_rows if row.get("status") == "missing_benchmark"
                 ),
@@ -494,17 +576,43 @@ def aggregate_calls(calls: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "median_raw_return": median_raw,
                 "t_like": t_like,
                 "small_sample": small_sample,
+                "thin": small_sample,
                 "confidence_note": note,
             }
         channels.append(channel_row)
     return channels
 
 
+def _claim_with_source_text(root: Path, claim: dict[str, Any]) -> dict[str, Any]:
+    """Add quoted_text from the per-claim JSON when the index row omits it."""
+    if claim.get("quoted_text"):
+        return claim
+    slug = str(claim.get("channel_slug") or "")
+    claim_id = str(claim.get("claim_id") or "")
+    if not slug or not claim_id:
+        return claim
+    path = root / "data" / "claims" / slug / f"{claim_id}.json"
+    if not path.is_file():
+        return claim
+    try:
+        full = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return claim
+    if not isinstance(full, dict) or not full.get("quoted_text"):
+        return claim
+    merged = dict(claim)
+    merged["quoted_text"] = full.get("quoted_text")
+    return merged
+
+
 def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     root_path = Path(root).resolve()
     claims = load_claims(root_path)
+    claims_by_id = {str(claim.get("claim_id") or ""): claim for claim in claims}
     video_dates, blog_dates = load_catalog_dates(root_path)
     available = available_daily_tickers(root_path)
+    config_path = root_path / "config" / "asset_aliases.yaml"
+    aliases = load_asset_aliases(config_path if config_path.is_file() else None)
     prices: dict[str, DailyBars | None] = {}
 
     directional = [
@@ -512,7 +620,12 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
         for claim in claims
         if str(claim.get("direction") or "").lower() in ("long", "short")
     ]
-    excluded_no_asset = 0
+    excluded_claims: list[dict[str, Any]] = []
+    excluded_by_reason: Counter[str] = Counter()
+    excluded_by_channel_reason: dict[str, dict[str, int]] = {}
+    ambiguous_claims = 0
+    no_stored_asset = 0
+    with_stored_asset = 0
     missing_date_by_channel: dict[str, int] = {}
     date_source_split: dict[str, int] = {"claim": 0, "video": 0, "post": 0, "none": 0}
     eligible_claim_ids: set[str] = set()
@@ -520,17 +633,49 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
     all_used_dates: list[date] = []
     multi_asset_claims = 0
 
+    def record_exclusion(claim: dict[str, Any], reason: str, detail: str) -> None:
+        channel = str(claim.get("channel") or "Unknown")
+        excluded_by_reason[reason] += 1
+        by_channel = excluded_by_channel_reason.setdefault(channel, {})
+        by_channel[reason] = by_channel.get(reason, 0) + 1
+        excluded_claims.append(
+            {
+                "claim_id": claim.get("claim_id"),
+                "channel": channel,
+                "channel_id": claim.get("channel_id"),
+                "source_type": claim.get("source_type"),
+                "source_id": claim.get("source_id"),
+                "title": claim.get("title"),
+                "direction": claim.get("direction"),
+                "claimed_assets": list(claim.get("assets") or []),
+                "reason": reason,
+                "detail": detail,
+            }
+        )
+
     for claim in sorted(directional, key=lambda row: str(row.get("claim_id") or "")):
-        tickers: list[str] = []
-        for asset in claim.get("assets") or []:
-            ticker = canonical_ticker(asset)
-            if ticker in available and ticker not in tickers:
-                tickers.append(ticker)
-        if not tickers:
-            excluded_no_asset += 1
+        resolution: ClaimAssetResolution = aliases.resolve_claim(claim, available)
+        if not resolution.matched and not (claim.get("assets") or []):
+            enriched = _claim_with_source_text(root_path, claim)
+            if enriched is not claim:
+                claim = enriched
+                resolution = aliases.resolve_claim(claim, available)
+        if not resolution.matched:
+            no_stored_asset += 1
+            reason = resolution.reason if resolution.reason in EXCLUSION_REASONS else "no_asset"
+            if reason == "no_asset" and resolution.detail.startswith("ambiguous"):
+                ambiguous_claims += 1
+            record_exclusion(claim, reason, resolution.detail)
             continue
+        with_stored_asset += 1
+        tickers = list(resolution.tickers)
         call_date, date_source = resolve_call_date(claim, video_dates, blog_dates)
         if call_date is None or date_source == "none":
+            record_exclusion(
+                claim,
+                "no_date",
+                "no claim date, source video upload date, or blog/Telegram post date",
+            )
             channel = str(claim.get("channel") or "Unknown")
             missing_date_by_channel[channel] = missing_date_by_channel.get(channel, 0) + 1
             date_source_split["none"] = date_source_split.get("none", 0) + 1
@@ -545,8 +690,9 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
             if benchmark not in prices:
                 prices[benchmark] = load_daily_bars(root_path, benchmark)
             call = score_call(claim, ticker, call_date, date_source, prices)
+            call["asset_from"] = "claim_assets" if claim.get("assets") else "claim_text"
+            call["asset_detail"] = resolution.detail
             calls.append(call)
-            date_source_split[date_source] = date_source_split.get(date_source, 0) + 1
             for ticker_key in (ticker, benchmark):
                 bars = prices.get(ticker_key)
                 if bars and bars.dates:
@@ -560,16 +706,42 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
             str(row.get("asset") or ""),
         )
     )
+    calls_before_dedup = len(calls)
+    calls, dedup_stats = dedup_calls(calls, claims_by_id)
+    for call in calls:
+        date_source_split[str(call.get("date_source") or "claim")] = (
+            date_source_split.get(str(call.get("date_source") or "claim"), 0) + 1
+        )
     price_through = max(all_used_dates).isoformat() if all_used_dates else None
     channels = aggregate_calls(calls)
 
+    horizon_outcomes: dict[str, Any] = {}
     counts_horizons: dict[str, int] = {}
-    for key, _label, _days in HORIZONS:
-        counts_horizons[key] = sum(
+    for key, label, trading_days in HORIZONS:
+        scored = sum(
             1
             for call in calls
             if (call["horizons"].get(key) or {}).get("status") == "scored"
         )
+        no_price = sum(
+            1
+            for call in calls
+            if (call["horizons"].get(key) or {}).get("status") != "scored"
+        )
+        counts_horizons[key] = scored
+        out_by_reason = {
+            "no_asset": excluded_by_reason.get("no_asset", 0),
+            "no_date": excluded_by_reason.get("no_date", 0),
+            "unknown_ticker": excluded_by_reason.get("unknown_ticker", 0),
+            "no_price_on_date": no_price,
+        }
+        horizon_outcomes[key] = {
+            "label": label,
+            "trading_days": trading_days,
+            "scored": scored,
+            "out_total": sum(out_by_reason.values()),
+            "out_by_reason": out_by_reason,
+        }
 
     summary: dict[str, Any] = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -583,28 +755,37 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
         "fees_note": FEES_NOTE,
         "benchmarks": BENCHMARKS,
         "date_source_split": date_source_split,
+        "asset_alias_config": "config/asset_aliases.yaml",
+        "dedup": dedup_stats,
+        "horizon_outcomes": horizon_outcomes,
         "input_counts": {
             "claims_total": len(claims),
             "directional_claims": len(directional),
-            "directional_with_stored_asset": sum(
-                1
-                for claim in directional
-                if any(canonical_ticker(asset) in available for asset in (claim.get("assets") or []))
-            ),
-            "directional_without_stored_asset": excluded_no_asset,
+            "directional_with_stored_asset": with_stored_asset,
+            "directional_without_stored_asset": no_stored_asset,
             "directional_missing_source_date": sum(missing_date_by_channel.values()),
             "eligible_claims": len(eligible_claim_ids),
             "eligible_calls": len(calls),
+            "calls_before_dedup": calls_before_dedup,
             "multi_asset_claims": multi_asset_claims,
             "scored_calls_by_horizon": counts_horizons,
         },
         "excluded": {
+            "by_reason": {
+                reason: excluded_by_reason.get(reason, 0) for reason in EXCLUSION_REASONS
+            },
+            "ambiguous_claims": ambiguous_claims,
+            "by_channel_reason": {
+                channel: dict(sorted(counts.items()))
+                for channel, counts in sorted(excluded_by_channel_reason.items())
+            },
             "missing_source_date_by_channel": dict(sorted(missing_date_by_channel.items())),
             "missing_source_date_note": (
                 "Directional claims with a stored asset and no claim date, no source video "
                 "upload date, and no blog/Telegram post date are not scored. The none count "
                 "in date_source_split is the number of these excluded claims."
             ),
+            "claims": excluded_claims,
         },
         "channels": channels,
     }
@@ -639,6 +820,11 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"A horizon with fewer than **{summary.get('minimum_calls_for_confidence', 30)}** scored "
         "calls is too small to mean anything. The t-like number is only a rough signal, not proof.",
         "",
+        "Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. "
+        "Ambiguous claim text stays out and records why. Repeated ideas in the same video or "
+        "post are merged into one call with `repeat_count`. Forward hit rate is a separate "
+        "track record and does not move a channel's red/black/gray band on its own.",
+        "",
         "## Input counts",
         "",
     ]
@@ -657,11 +843,58 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             + " (none = excluded claims with a stored asset but no date source)"
         )
     excluded = summary.get("excluded") or {}
+    by_reason = excluded.get("by_reason") or {}
+    if by_reason:
+        lines.append(
+            "- `excluded_by_reason` (directional claims): "
+            + ", ".join(f"{key}={value}" for key, value in by_reason.items())
+        )
+    if excluded.get("ambiguous_claims"):
+        lines.append(
+            f"- `ambiguous_claims`: {excluded.get('ambiguous_claims')} (asset left empty with reason)"
+        )
     missing_by_channel = excluded.get("missing_source_date_by_channel") or {}
     if missing_by_channel:
         lines.append("- Directional claims with a stored asset but no source date, by channel:")
         for channel, count in missing_by_channel.items():
             lines.append(f"  - {channel}: {count}")
+    outcomes = summary.get("horizon_outcomes") or {}
+    if outcomes:
+        lines.extend(
+            [
+                "",
+                "## Per horizon: scored calls and calls still out",
+                "",
+                "| Horizon | Scored | Out total | No asset | No date | Unknown ticker | No price on that date |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ]
+        )
+        for key, _label, _days in HORIZONS:
+            row = outcomes.get(key) or {}
+            reasons = row.get("out_by_reason") or {}
+            lines.append(
+                f"| {row.get('label') or key} ({row.get('trading_days')} trading days) | "
+                f"{row.get('scored', 0)} | {row.get('out_total', 0)} | "
+                f"{reasons.get('no_asset', 0)} | {reasons.get('no_date', 0)} | "
+                f"{reasons.get('unknown_ticker', 0)} | {reasons.get('no_price_on_date', 0)} |"
+            )
+    dedup = summary.get("dedup") or {}
+    if dedup:
+        lines.extend(["", "## Deduplication", ""])
+        lines.append(f"- Rule: {dedup.get('rule')}")
+        lines.append(
+            f"- Calls before dedup: {dedup.get('calls_before')}; removed: "
+            f"{dedup.get('removed')}; remaining: {dedup.get('remaining')}"
+        )
+        removed_by = dedup.get("removed_by_channel") or {}
+        remaining_by = dedup.get("remaining_by_channel") or {}
+        if removed_by or remaining_by:
+            lines.append("- By channel (removed / remaining):")
+            for channel in sorted(set(removed_by) | set(remaining_by)):
+                lines.append(
+                    f"  - {channel}: {removed_by.get(channel, 0)} removed, "
+                    f"{remaining_by.get(channel, 0)} remaining"
+                )
     lines.extend(["", "## Per channel", ""])
     channels = summary.get("channels") or []
     if not channels:
@@ -712,6 +945,10 @@ def write_forward_outputs(root: str | Path, calls: list[dict[str, Any]], summary
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "summary.md").write_text(render_summary_markdown(summary), encoding="utf-8")
+    excluded_claims = (summary.get("excluded") or {}).get("claims") or []
+    (out_dir / "excluded_claims.json").write_text(
+        json.dumps(excluded_claims, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     return out_dir
 
 

@@ -1,0 +1,293 @@
+# Asset alias map for forward-return scoring.
+#
+# Each target ticker must exist in data/daily/ticker=<ticker>/part.parquet.
+# Names are matched case-insensitively for ASCII text and with word boundaries
+# for ASCII tokens. Leading "$" is allowed on ticker-like names.
+#
+# When claim text names more than one different target, or only an ambiguous
+# word (see `ambiguous_terms`), the asset stays empty and the reason is recorded.
+# No ticker is guessed.
+
+version: 1
+
+tickers:
+  # Index proxies (ETFs stored as daily bars).
+  SPY:
+    asset_class: equity
+    names:
+      - SPY
+      - "S&P 500"
+      - "S&P500"
+      - "S&P-500"
+      - S&P500
+      - SPX
+      - "标普500"
+      - "标普"
+      - "標普500"
+      - "標普"
+      - "标普五百"
+      - "標普五百"
+      - "E-mini S&P 500"
+      - "Emini S&P 500"
+      - "标普期货"
+      - "標普期貨"
+      - "标普500期货"
+      - ES
+      - "ES=F"
+  QQQ:
+    asset_class: equity
+    names:
+      - QQQ
+      - "Nasdaq 100"
+      - "Nasdaq-100"
+      - "Nasdaq100"
+      - "Nasdaq"
+      - "纳指"
+      - "納指"
+      - "纳斯达克"
+      - "納斯達克"
+      - "纳斯达克100"
+      - "納斯達克100"
+      - "纳指100"
+      - "納指100"
+      - "纳指期货"
+      - "納指期貨"
+      - "纳斯达克期货"
+      - "納斯達克期貨"
+      - NDX
+      - NQ
+      - "NQ=F"
+  DIA:
+    asset_class: equity
+    names:
+      - DIA
+      - "Dow Jones"
+      - "Dow Jones Industrial Average"
+      - "Dow"
+      - DJI
+      - DJIA
+      - "道指"
+      - "道琼斯"
+      - "道瓊斯"
+      - "道琼工业"
+      - "道瓊工業"
+      - "道琼斯工业指数"
+      - "道瓊斯工業指數"
+  IWM:
+    asset_class: equity
+    names:
+      - IWM
+      - "Russell 2000"
+      - "Russell-2000"
+      - RUT
+      - "罗素2000"
+      - "羅素2000"
+      - "罗素"
+      - "羅素"
+
+  # Crypto.
+  BTC-USD:
+    asset_class: crypto
+    names:
+      - "BTC-USD"
+      - BTCUSD
+      - BTC
+      - XBT
+      - Bitcoin
+      - "比特币"
+      - "比特幣"
+      - "大饼"
+      - "大餅"
+  ETH-USD:
+    asset_class: crypto
+    names:
+      - "ETH-USD"
+      - ETHUSD
+      - ETH
+      - Ethereum
+      - "以太坊"
+      - "以太币"
+      - "以太幣"
+
+  # Metals and oil proxies (futures or spot names map to stored ETF bars).
+  GLD:
+    asset_class: equity
+    names:
+      - GLD
+      - Gold
+      - XAU
+      - XAUUSD
+      - "XAU/USD"
+      - "gold ETF"
+      - "黄金"
+      - "黃金"
+      - "金价"
+      - "金價"
+      - "现货黄金"
+      - "現貨黃金"
+      - "黄金期货"
+      - "黃金期貨"
+      - GC
+      - "GC=F"
+  USO:
+    asset_class: equity
+    names:
+      - USO
+      - CL
+      - "CL=F"
+      - Crude
+      - "Crude Oil"
+      - WTI
+      - "WTI Crude"
+      - Oil
+      - "原油"
+      - "石油"
+      - "美油"
+      - "美国原油"
+      - "美國原油"
+      - "WTI原油"
+      - "轻质原油"
+      - "輕質原油"
+
+  # Common stock names.
+  AAPL:
+    asset_class: equity
+    names: [AAPL, Apple, "苹果", "蘋果", "苹果公司", "蘋果公司"]
+  MSFT:
+    asset_class: equity
+    names: [MSFT, Microsoft, "微软", "微軟"]
+  NVDA:
+    asset_class: equity
+    names: [NVDA, Nvidia, "英伟达", "輝達", "英偉達"]
+  TSLA:
+    asset_class: equity
+    names: [TSLA, Tesla, "特斯拉"]
+  AMZN:
+    asset_class: equity
+    names: [AMZN, Amazon, "亚马逊", "亞馬遜"]
+  GOOGL:
+    asset_class: equity
+    names: [GOOGL, GOOG, Google, Alphabet, "谷歌"]
+  META:
+    asset_class: equity
+    names: [META, Meta]
+  MU:
+    asset_class: equity
+    names: [MU, Micron, "美光"]
+  AMD:
+    asset_class: equity
+    names: [AMD, "超微"]
+  COIN:
+    asset_class: equity
+    names: [Coinbase]
+  SHOP:
+    asset_class: equity
+    names: [Shopify]
+  NFLX:
+    asset_class: equity
+    names: [NFLX, Netflix, "奈飞", "奈飛"]
+  AVGO:
+    asset_class: equity
+    names: [AVGO, Broadcom, "博通"]
+  INTC:
+    asset_class: equity
+    names: [INTC, Intel, "英特尔", "英特爾"]
+  JPM:
+    asset_class: equity
+    names: [JPM, "JPMorgan", "JP Morgan"]
+  PLTR:
+    asset_class: equity
+    names: [PLTR, Palantir]
+
+  # Listed but not stored in data/daily. These resolve to "unknown ticker"
+  # (no daily series) instead of being guessed onto another asset.
+  DXY:
+    asset_class: fx
+    names: [DXY, "dollar index", "美元指数", "美元指數"]
+  TSM:
+    asset_class: equity
+    names: [TSM, TSMC, "台积电", "台積電"]
+  TLT:
+    asset_class: equity
+    names: [TLT]
+
+ambiguous_terms:
+  - names: [dollar, USD, US$, "美元", "美金"]
+    reason: "dollar can mean USD cash, a currency pair, or the dollar index"
+  - names: [treasury, treasuries, "美债", "美債", "国债", "國債", "bonds"]
+    reason: "bond text does not name one duration or ticker"
+  - names: ["美股", "港股", "A股", "大盘", "大盤", "stock index", "index"]
+    reason: "index or market text does not name one stored ticker"
+  - names: [crypto, cryptocurrency, "加密货币", "加密貨幣", "币", "幣"]
+    reason: "crypto text does not name one coin"
+  - names: [metal, metals, "贵金属", "貴金屬"]
+    reason: "metal text does not name one stored ticker"
+
+direct_tickers:
+  # Tickers read straight from data/daily (with or without a leading "$").
+  enabled: true
+  min_length: 2
+  stopwords:
+    - AI
+    - ALL
+    - AND
+    - API
+    - APP
+    - ARE
+    - ASK
+    - ATR
+    - BE
+    - BOY
+    - BUY
+    - CAN
+    - CEO
+    - CFO
+    - CL
+    - COO
+    - CPI
+    - CTO
+    - DAY
+    - DOW
+    - EOD
+    - EPS
+    - ES
+    - ETF
+    - FED
+    - FOMC
+    - FOR
+    - GDP
+    - GET
+    - GLD
+    - HAS
+    - HOLD
+    - IPO
+    - IT
+    - LOW
+    - MA
+    - MACD
+    - NEW
+    - NOW
+    - NFP
+    - NQ
+    - OIL
+    - ONE
+    - OUR
+    - OUT
+    - PCE
+    - PE
+    - PPI
+    - PUT
+    - RSI
+    - SELL
+    - SL
+    - SPY
+    - STOP
+    - THE
+    - TLT
+    - TP
+    - USO
+    - VWAP
+    - WAS
+    - WHO
+    - WHY
+    - YOU

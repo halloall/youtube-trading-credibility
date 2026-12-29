@@ -11,6 +11,7 @@ import pytest
 
 from scripts.forward.score_calls import main as forward_main
 from scripts.site.build_site import render_forward_section
+from forward.aliases import load_asset_aliases
 from forward.scorer import (
     benchmark_for_ticker,
     run_forward_scoring,
@@ -347,3 +348,185 @@ def test_cli_writes_outputs_and_site_table_marks_small_samples(tmp_path: Path, c
     assert "+5.00% (n=1)" in html
     assert "Too small to trust: n=1 &lt; 30." in html
     assert "Stock Channel" in html
+    assert "A forward hit rate is a separate track record" in html
+    assert "does not move a channel's red/black/gray band on its own" in html
+
+
+def test_alias_map_common_names_indices_crypto_metals_and_chinese():
+    aliases = load_asset_aliases()
+    available = {
+        "SPY",
+        "QQQ",
+        "DIA",
+        "IWM",
+        "GLD",
+        "USO",
+        "BTC-USD",
+        "ETH-USD",
+        "NVDA",
+        "AAPL",
+        "MSFT",
+    }
+    expected = {
+        "GOLD": "GLD",
+        "GLD": "GLD",
+        "XAU": "GLD",
+        "黄金": "GLD",
+        "黃金": "GLD",
+        "CL": "USO",
+        "WTI": "USO",
+        "USO": "USO",
+        "原油": "USO",
+        "crude": "USO",
+        "S&P 500": "SPY",
+        "标普500": "SPY",
+        "標普": "SPY",
+        "ES": "SPY",
+        "Nasdaq 100": "QQQ",
+        "纳指": "QQQ",
+        "納指": "QQQ",
+        "NQ": "QQQ",
+        "Dow": "DIA",
+        "道琼斯": "DIA",
+        "道瓊斯": "DIA",
+        "Russell 2000": "IWM",
+        "罗素2000": "IWM",
+        "羅素2000": "IWM",
+        "Bitcoin": "BTC-USD",
+        "BTC": "BTC-USD",
+        "比特币": "BTC-USD",
+        "比特幣": "BTC-USD",
+        "Ethereum": "ETH-USD",
+        "ETH": "ETH-USD",
+        "以太坊": "ETH-USD",
+        "以太幣": "ETH-USD",
+        "Apple": "AAPL",
+        "苹果": "AAPL",
+        "蘋果": "AAPL",
+        "$NVDA": "NVDA",
+        "NVDA": "NVDA",
+    }
+    for asset, ticker in expected.items():
+        result = aliases.resolve_asset(asset, available)
+        assert result.ticker == ticker, (asset, result)
+        assert result.reason == "mapped"
+
+    assert aliases.scan_text("$NVDA is breaking out", available).ticker == "NVDA"
+    assert aliases.scan_text("S&P 500 looks strong", available).ticker == "SPY"
+    assert aliases.scan_text("黃金走勢", available).ticker == "GLD"
+    assert aliases.scan_text("以太坊反彈", available).ticker == "ETH-USD"
+    assert aliases.scan_text("WTI 原油", available).ticker == "USO"
+
+    ambiguous = aliases.scan_text("美元走強", available)
+    assert ambiguous.ticker is None
+    assert ambiguous.reason == "no_asset"
+    assert ambiguous.detail.startswith("ambiguous")
+    assert "dollar" in ambiguous.detail
+
+    multi = aliases.scan_text("Bitcoin and Gold both look good", available)
+    assert multi.ticker is None
+    assert multi.reason == "no_asset"
+    assert "more than one asset" in multi.detail
+    assert "BTC-USD" in multi.detail and "GLD" in multi.detail
+
+    unknown = aliases.resolve_asset("DXY", available)
+    assert unknown.ticker == "DXY"
+    assert unknown.reason == "unknown_ticker"
+
+
+def test_dedup_same_idea_per_video_keeps_repeat_count(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = []
+    for index in range(3):
+        claim = _claim(
+            f"dup{index}",
+            "Dedup Channel",
+            "long",
+            ["AAA"],
+            "2026-01-02T12:00:00Z",
+            source_id="vid-same",
+        )
+        claim["entry_rule"] = "Buy when price closes above the 20-day high."
+        claim["stop_rule"] = "Stop below the prior low."
+        claims.append(claim)
+    other_video = _claim(
+        "othervid",
+        "Dedup Channel",
+        "long",
+        ["AAA"],
+        "2026-01-02T12:00:00Z",
+        source_id="vid-other",
+    )
+    other_video["entry_rule"] = "Buy when price closes above the 20-day high."
+    other_video["stop_rule"] = "Stop below the prior low."
+    claims.append(other_video)
+    other_idea = _claim(
+        "otheridea",
+        "Dedup Channel",
+        "long",
+        ["AAA"],
+        "2026-01-02T12:00:00Z",
+        source_id="vid-same",
+    )
+    other_idea["entry_rule"] = "Buy the dip at the 50-day moving average."
+    claims.append(other_idea)
+    _write_inputs(root, claims)
+
+    calls, summary = score_from_root(root)
+    assert len(calls) == 3
+    assert summary["input_counts"]["calls_before_dedup"] == 5
+    assert summary["input_counts"]["eligible_calls"] == 3
+    assert summary["dedup"]["removed"] == 2
+    assert summary["dedup"]["remaining"] == 3
+    assert summary["dedup"]["removed_by_channel"] == {"Dedup Channel": 2}
+    assert summary["dedup"]["remaining_by_channel"] == {"Dedup Channel": 3}
+    merged = [call for call in calls if call["repeat_count"] > 1]
+    assert len(merged) == 1
+    assert merged[0]["repeat_count"] == 3
+    assert merged[0]["repeat_claim_ids"] == ["dup0", "dup1", "dup2"]
+    channel = summary["channels"][0]
+    assert channel["calls"] == 3
+    assert channel["horizons"]["1w"]["n"] == 3
+
+
+def test_scoring_edge_cases_missing_price_unknown_ticker_date_before_first_bar(
+    tmp_path: Path,
+):
+    root = _base_root(tmp_path)
+    _write_daily(root, "ZERO", [0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1])
+    claims = [
+        _claim("before", "Edge Channel", "long", ["AAA"], "2025-12-01T12:00:00Z"),
+        _claim("unknownticker", "Edge Channel", "long", ["ZZZZ"], "2026-01-02T12:00:00Z"),
+        _claim("missingprice", "Edge Channel", "long", ["ZERO"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+
+    calls, summary = score_from_root(root)
+    by_id = {call["call_id"]: call for call in calls}
+    before = by_id["before:AAA"]
+    assert before["call_date"] == "2025-12-01"
+    assert before["entry_date"] == "2026-01-02"
+    assert before["entry_price"] == pytest.approx(90.0)
+    assert before["horizons"]["1w"]["status"] == "scored"
+    assert before["horizons"]["1w"]["exit_date"] == "2026-01-08"
+    assert before["horizons"]["1w"]["raw_return"] == pytest.approx(108.0 / 90.0 - 1.0)
+
+    missing = by_id["missingprice:ZERO"]
+    assert missing["entry_date"] == "2026-01-05"
+    assert missing["entry_price"] == pytest.approx(0.0)
+    assert missing["status"] == "missing_price"
+    assert missing["horizons"]["1w"]["status"] == "missing_price"
+    assert "raw_return" not in missing["horizons"]["1w"]
+
+    assert "unknownticker:ZZZZ" not in by_id
+    assert summary["excluded"]["by_reason"]["unknown_ticker"] == 1
+    assert any(
+        row["claim_id"] == "unknownticker" and row["reason"] == "unknown_ticker"
+        for row in summary["excluded"]["claims"]
+    )
+    outcomes = summary["horizon_outcomes"]["1w"]
+    assert outcomes["scored"] == 1
+    assert outcomes["out_by_reason"]["unknown_ticker"] == 1
+    assert outcomes["out_by_reason"]["no_price_on_date"] == 1
+    assert outcomes["out_by_reason"]["no_asset"] == 0
+    assert outcomes["out_by_reason"]["no_date"] == 0
