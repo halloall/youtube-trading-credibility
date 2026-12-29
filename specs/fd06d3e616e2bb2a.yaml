@@ -1,0 +1,55 @@
+claim_id: fd06d3e616e2bb2a
+channel: Quantified Strategies
+title: 'Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly'
+source_url: https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested
+source_type: blog
+published_at: '2026-09-30T07:18:18Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_cross
+  period: 2
+  level: 10.0
+  direction: bullish
+  basis: Buy when RSI(2) crosses below 10.
+exit:
+- block: rsi_exit
+  period: 2
+  op: '>'
+  value: 80.0
+  basis: Sell when RSI(2) crosses above 80.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- 'Quote states the simple rule: buy when RSI(2) crosses below 10 and sell when it
+  crosses above 80. The article tested several timeframes; the extracted claim timeframe
+  is daily.'
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-09-30.'

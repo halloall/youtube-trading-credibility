@@ -32,13 +32,25 @@ def main(argv: list[str] | None = None) -> int:
         "clusters_waiting": doc["clusters_waiting"],
         "skipped_black_band_repeat": doc["skipped_black_band_repeat"],
         "already_tested_clusters": doc["already_tested_clusters"],
+        "incomplete_clusters": doc["incomplete_clusters"],
         "front_creators": doc["front_creators"],
+        "credible_channels": doc["credible_channels"],
+        "non_credible_channels": doc["non_credible_channels"],
+        "non_credible_per_channel_cap": doc["non_credible_per_channel_cap"],
+        "batch_cap": doc["batch_cap"],
+        "owner_policy_quote": doc["owner_policy_quote"],
         "channels": [
             {
                 "channel": c["channel"],
                 "band": c["backtest_band"],
+                "tested_claims": c["tested_claims"],
+                "forward_red_any_horizon": c["forward_red_any_horizon"],
+                "credible": c["credible"],
+                "per_channel_cap": c["per_channel_cap"],
                 "waiting": c["waiting"],
                 "held_back_black_repeat": c["held_back_black_repeat"],
+                "already_tested_clusters": c["already_tested_clusters"],
+                "incomplete_clusters": c["incomplete_clusters"],
                 "tier": c["priority_tier"],
             }
             for c in doc["channels"]

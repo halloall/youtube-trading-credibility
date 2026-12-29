@@ -52,6 +52,12 @@ ALLOWED_ENTRY_BLOCKS = (
     "rolling_vwap_discount",
     "demarker",
     "close_lowest",
+    "williams_r",
+    "bollinger_breakout",
+    "zscore",
+    "momentum_cross",
+    "weekday_pullback",
+    "opening_range_breakout",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -64,6 +70,10 @@ ALLOWED_EXIT_BLOCKS = (
     "macd_cross_exit",
     "ma_cross_exit",
     "prev_high_exit",
+    "williams_r_exit",
+    "bollinger_exit",
+    "zscore_exit",
+    "session_end_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
@@ -273,7 +283,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
-        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest"):
+        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout"):
             if kind == "ma_cross":
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
                 fast = block.get("fast_period")
@@ -336,6 +346,27 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                 _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"{prefix}.value must be between 0 and 100")
             elif kind == "close_lowest":
                 _require(_is_int(block.get("lookback")) and block.get("lookback") >= 2, f"{prefix}.lookback must be >= 2")
+            elif kind == "williams_r":
+                _require(_is_int(block.get("period", 14)) and block.get("period", 14) >= 2, f"{prefix}.period must be >= 2")
+                _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+                _require(_is_number(block.get("value")) and -100 <= float(block.get("value")) <= 0, f"{prefix}.value must be between -100 and 0")
+            elif kind == "bollinger_breakout":
+                _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"{prefix}.period must be >= 2")
+                _require(_is_number(block.get("mult", 2.0)) and float(block.get("mult", 2.0)) > 0, f"{prefix}.mult must be positive")
+                _require(block.get("relation", "auto") in ("above_upper", "below_lower", "auto"), f"{prefix}.relation is invalid")
+            elif kind == "zscore":
+                _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"{prefix}.period must be >= 2")
+                _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+                _require(_is_number(block.get("value")), f"{prefix}.value must be a number")
+            elif kind == "momentum_cross":
+                _require(_is_int(block.get("lookback", 10)) and block.get("lookback", 10) >= 1, f"{prefix}.lookback must be a positive integer")
+                _require(_is_number(block.get("value", 0.0)), f"{prefix}.value must be a number")
+                _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction is invalid")
+            elif kind == "weekday_pullback":
+                _require(_is_int(block.get("weekday", 0)) and 0 <= block.get("weekday", 0) <= 6, f"{prefix}.weekday must be 0..6")
+            elif kind == "opening_range_breakout":
+                _require(timeframe != "1d", f"{prefix}.opening_range_breakout requires an intraday timeframe")
+                _require(_is_int(block.get("bars", 1)) and 1 <= block.get("bars", 1) <= 12, f"{prefix}.bars must be 1..12")
         elif kind == "trendline":
             _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
             _require(_is_int(block.get("min_touches", 2)) and block.get("min_touches", 2) >= 2, f"{prefix}.min_touches must be >= 2")
@@ -421,6 +452,22 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_int(block.get("period")) and block.get("period") >= 2, f"exit[{idx}].period must be >= 2")
             _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
             _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"exit[{idx}].value must be between 0 and 100")
+        if block.get("block") == "williams_r_exit":
+            _require(_is_int(block.get("period", 14)) and block.get("period", 14) >= 2, f"exit[{idx}].period must be >= 2")
+            _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
+            _require(_is_number(block.get("value")) and -100 <= float(block.get("value")) <= 0, f"exit[{idx}].value must be between -100 and 0")
+        if block.get("block") == "bollinger_exit":
+            _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"exit[{idx}].period must be >= 2")
+            _require(_is_number(block.get("mult", 2.0)) and float(block.get("mult", 2.0)) > 0, f"exit[{idx}].mult must be positive")
+            _require(block.get("relation", "auto") in ("above_upper", "below_lower", "auto"), f"exit[{idx}].relation is invalid")
+        if block.get("block") == "zscore_exit":
+            _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"exit[{idx}].period must be >= 2")
+            _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
+            _require(_is_number(block.get("value")), f"exit[{idx}].value must be a number")
+        if block.get("block") == "prev_high_exit":
+            _require(_is_int(block.get("lookback", 1)) and block.get("lookback", 1) >= 1, f"exit[{idx}].lookback must be a positive integer")
+        if block.get("block") == "session_end_exit":
+            _require(timeframe != "1d", f"exit[{idx}].session_end_exit requires an intraday timeframe")
         if block.get("block") == "macd_cross_exit":
             fast = block.get("fast", 12)
             slow = block.get("slow", 26)

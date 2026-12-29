@@ -1,0 +1,16 @@
+claim_id: d984144ef4209d2f
+channel: Quantified Strategies
+title: 42 RSI Trading Strategies for Pullbacks and Momentum
+source_url: https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests
+source_type: blog
+published_at: '2025-10-15T12:57:00Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: Quote names a three-period RSI with next-open entry and a close-based
+  recovery exit, but gives no oversold threshold and no recovery exit level.
+direction_source: quoted
+notes:
+- 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2025-10-15.'

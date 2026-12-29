@@ -30,7 +30,7 @@ DEFAULT_SHINGLE_SIZE = 3
 DEFAULT_SHINGLE_JACCARD = 0.55
 DEFAULT_FIELD_OVERLAP = 0.5
 DEFAULT_PER_CHANNEL_CAP = 8
-DEFAULT_OVERALL_CAP = 20
+DEFAULT_OVERALL_CAP = 40
 # Cross-video idea dedup window for backtesting clusters. 14 days covers a
 # burst of videos on the same setup; the same idea 30 days later is a new
 # cluster. Claims without a stored date stay in the same idea cluster because
@@ -696,8 +696,13 @@ def select_top_clusters(
     overall: int = DEFAULT_OVERALL_CAP,
     priority: dict[str, int] | None = None,
     excluded: set[str] | None = None,
+    uncapped_channels: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Pick top clusters by priority (when given) and repeat_count, skipping incomplete rules and capping."""
+    """Pick top clusters by priority (when given) and repeat_count, skipping incomplete rules and capping.
+
+    Channels in ``uncapped_channels`` (credible creators) have no per-channel
+    cap; all channels still share the overall batch cap.
+    """
     items = clusters.get("clusters", []) if isinstance(clusters, dict) else clusters
     excluded_ids = {str(item) for item in (excluded or set())}
     eligible = [
@@ -713,11 +718,12 @@ def select_top_clusters(
         tier = int(priority.get(str(cluster.get("cluster_id") or ""), 9))
         return (tier, *base)
 
+    uncapped = {str(s) for s in (uncapped_channels or set())}
     per_channel_taken: dict[str, int] = defaultdict(int)
     selected: list[dict[str, Any]] = []
     for cluster in sorted(eligible, key=sort_key):
         slug = str(cluster.get("channel_slug") or "unknown")
-        if per_channel_taken[slug] >= int(per_channel):
+        if slug not in uncapped and per_channel_taken[slug] >= int(per_channel):
             continue
         if len(selected) >= int(overall):
             break

@@ -1,0 +1,20 @@
+claim_id: b7a254a0e673c208
+channel: The Algorithmic Advantage
+title: 045 - Rob Hanna - Trading the VIX in a Diversified Portfolio
+source_url: https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in
+source_type: blog
+published_at: '2025-12-03T02:50:14Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: both
+blocked_reason: Fed-day overnight trade needs historical FOMC meeting dates and next-day
+  early-afternoon SPY bars to exit before the announcement; the quote also leaves
+  “multi-day low” and the 10/20-day-high avoidance window unstated.
+direction_source: quoted
+needed_data:
+- Historical FOMC meeting dates.
+- SPY intraday bars for next-day early-afternoon exits.
+notes:
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-03.'

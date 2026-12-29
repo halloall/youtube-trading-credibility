@@ -1,0 +1,61 @@
+claim_id: 7be39b3ee9ba48ff
+channel: PyQuant News
+title: 'PyQuant News: Python for Cryptocurrency Trading Algorithms'
+source_url: https://www.pyquantnews.com/free-python-resources/python-for-cryptocurrency-trading-algorithms
+source_type: blog
+published_at: '2026-04-19T03:44:07Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1h
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bullish
+  basis: Buy when the short-term moving average crosses above the long-term moving
+    average (documented default 50/200 periods because the excerpt gives no numbers).
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: Sell when the short-term moving average crosses below the long-term moving
+    average (same 50/200 default periods).
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote gives a classic moving-average crossover example without numeric periods;
+  documented default 50/200 periods are used on BTC 1h bars.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-04-19.'

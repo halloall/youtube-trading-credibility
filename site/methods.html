@@ -11,7 +11,7 @@
 <a class="brand" href="index.html">Red and black list</a>
 <nav aria-label="Site"><a href="index.html">Home</a><a href="methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="34">Scorecard computed on <strong>2026-12-29</strong> · <strong>34</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="49">Scorecard computed on <strong>2026-12-29</strong> · <strong>49</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="index.html">← Back to the red and black list</a></p>
 <h1>Methods</h1>
@@ -23,7 +23,7 @@
 <li><strong>Red threshold:</strong> score at least 65.0 with at least 2 counted winning claims (one winning claim never makes a channel red).</li>
 <li><strong>Gray default:</strong> fewer than 3 tested claims or fewer than 100 total trades stays gray; a score between the thresholds or fewer than 2 winning claims is also gray.</li>
 <li><strong>Duplicate penalty:</strong> 5.0 points per extra repeat of the same rule from the same video, capped at 20.0 points per channel.</li>
-<li><strong>Multiple-testing correction:</strong> N = 41 backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>
+<li><strong>Multiple-testing correction:</strong> N = 56 backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>
 <li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>
 <li><strong>Every tracked channel has a page:</strong> a channel with no tested rule is gray and says so plainly; gray with no tested rule is an honest result, not a missing page.</li>
 <li><strong>Disclaimer:</strong> No result is investment advice.</li>
@@ -106,7 +106,7 @@
 <p><strong>Small-sample caveat: 30 scored calls is a low bar.</strong> It is the minimum for a forward band at all, not proof of skill. With 30 calls the standard error of a hit rate near 50% is about 9 percentage points, so many channels can cross the line by chance. Every forward band row shows its <code>n</code>, and the site marks rows under 30 calls as too small to trust.</p>
 <p>Forward bands also inherit the limits of forward scoring (no fees or slippage, ETF proxies for some assets, calls that name no stored ticker stay out). See <code>docs/forward-returns.md</code>.</p>
 <h2>Cross-video idea dedup and test priority</h2>
-<p>These two workflow rules decide which spec is written next. They never change the scoring thresholds, the 8-per-channel spec cap, the multiple-testing correction, the duplicate penalty, or how a finished result is scored.</p>
+<p>These two workflow rules decide which spec is written next. They never change the scoring thresholds, the multiple-testing correction, the duplicate penalty, or how a finished result is scored. The spec caps follow the owner's rule: credible creators have no per-channel cap, non-credible creators keep the 8-rule cap, and the batch cap is 40 new specs per run.</p>
 <h3>Cross-video idea dedup (backtesting only)</h3>
 <p>Forward scoring stays per call and is deduped per source video or post (<code>src/forward/scorer.py</code>); the 1w to 1y record is unchanged.</p>
 <p>For backtesting clusters (<code>src/claims/cluster.py</code>), claims from the same channel with the same normalised idea collapse into one cluster when they are inside a rolling <strong>14-day</strong> window. The normalised idea is: channel, asset, side, normalised rule text, and the same stop and exit values. The window is 14 days because creators post several similar videos in a short burst, so two weeks covers one burst of the same opinion; a restatement 30 days later starts a new cluster because it is a separate period. Claims with no stored date stay in the same idea cluster because no date is guessed.</p>
@@ -117,9 +117,16 @@
 <p>or whose backtest band is red or gray with tested claims.</p>
 <ol><li><strong>Next:</strong> creators with no verdict yet (no scorecard row, or zero tested</li></ol>
 <p>claims and not forward-red).</p>
-<ol><li><strong>Last:</strong> creators whose backtest band is black. A black-band creator gets a</li></ol>
-<p>spec only for a new idea, not for a cluster whose idea repeats an already tested rule. That repeat cluster is held back.</p>
-<p>The 8-per-channel cap and 20-per-run overall cap stay exactly as they are; the priority order only decides which eligible clusters fill those slots first. <code>scripts/backtest/make_specs.py</code> prints <code>skipped_black_band_repeat</code> in its summary JSON on every run, and <code>scripts/backtest/priority_report.py</code> writes <code>docs/test-priority.md</code>.</p>
+<ol><li><strong>Last:</strong> creators whose backtest band is black. A non-credible black-band</li></ol>
+<p>creator gets a spec only for a new idea, not for a cluster whose idea repeats an already tested rule. That repeat cluster is held back.</p>
+<p>Owner rule: "If a youtuber is credible, do test them all. If a YouTuber is non-credible, you can just ignore some claims and only test a few you feel useful."</p>
+<ul><li><strong>Credible creators</strong> (forward band red at any horizon, plus every gray</li></ul>
+<p>creator; a red backtest band also counts): no per-channel cap. Test every complete cluster that is not already tested and not held back.</p>
+<ul><li><strong>Non-credible creators</strong> (black backtest band and no red forward band):</li></ul>
+<p>keep the 8 tested-rule cap per channel, new ideas only, and keep black-band repeats held back. A black creator can earn more tests if its forward band turns red: it then counts as credible and gets all its complete clusters tested.</p>
+<ul><li><strong>Batch cap:</strong> 40 new specs per run, with one job per workflow so Actions</li></ul>
+<p>stays under 8 jobs. The cap can be set lower, never above 40.</p>
+<p>Current creators: credible are Algomatic Trading Database, The Algorithmic Advantage, PyQuant News, Quantified Strategies, The Rumers and HangukQuant Research; non-credible are 罗尼交易指南 and 投机实验室. The priority order only decides which eligible clusters fill the slots first. <code>scripts/backtest/make_specs.py</code> passes uncapped credible channel slugs to <code>select_top_clusters</code> and prints <code>skipped_black_band_repeat</code> in its summary JSON; <code>scripts/backtest/priority_report.py</code> writes <code>docs/test-priority.md</code> with the policy, the owner quote and both channel lists.</p>
 <h2>Outputs and commands</h2>
 <p><code>scripts/scoring/build_scorecards.py</code> reads <code>data/backtest/summary.json</code>, the specs and the claims index for channel ids. It writes:</p>
 <ul><li><code>data/scorecards/index.json</code>: one entry per channel with name, channel id,</li></ul>

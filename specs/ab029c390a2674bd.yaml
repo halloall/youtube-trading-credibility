@@ -1,0 +1,18 @@
+claim_id: ab029c390a2674bd
+channel: Algomatic Trading Database
+title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+source_type: blog
+published_at: '2025-05-16T12:03:04Z'
+status: blocked
+rule_source: quoted
+asset: QQQ
+timeframe: 1d
+blocker: indicator
+blocked_reason: Rule uses ProRealCode’s RSI Divergence indicator with settings [3,
+  40, 70, 20]; the quote does not define the divergence plot or its ±1 exit signal,
+  so the custom indicator cannot be reproduced honestly.
+direction_source: quoted
+notes:
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-05-16.'
+indicator: RSI divergence

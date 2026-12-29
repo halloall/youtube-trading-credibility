@@ -1,0 +1,58 @@
+claim_id: 02c4ae01b95ce445
+channel: Quantified Strategies
+title: 'We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best'
+source_url: https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq
+source_type: blog
+published_at: '2026-10-01T07:19:05Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  williams_r_period: 14
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: williams_r
+  period: 14
+  op: <
+  value: -90.0
+  basis: 'At the daily close: Williams %R closes below -90.'
+exit:
+- block: prev_high_exit
+  lookback: 1
+  basis: Sell when today’s close is above yesterday’s high.
+- block: williams_r_exit
+  period: 14
+  op: '>'
+  value: -30.0
+  basis: Or sell when Williams %R closes above -30.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote enters at that day’s closing price and exits on either close above yesterday’s
+  high or Williams %R above -30. Williams %R period is not stated; standard 14 is
+  the documented default.
+- 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-10-01.'

@@ -1,0 +1,20 @@
+claim_id: 7388f86b6412614c
+channel: The Algorithmic Advantage
+title: 045 - Rob Hanna - Trading the VIX in a Diversified Portfolio
+source_url: https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in
+source_type: blog
+published_at: '2025-12-03T02:50:14Z'
+status: blocked
+rule_source: quoted
+asset: VIX ETF
+timeframe: 1d
+blocker: data
+blocked_reason: Rule shorts a VIX ETF when SPX 3-day RSI < 20 and VIX term structure
+  is in contango, with exit at RSI > 50 or backwardation; stored data has no VIX term-structure
+  series or short VIX ETF bars.
+direction_source: quoted
+needed_data:
+- VIX spot and 3-month/term-structure series.
+- Short VIX ETF (e.g. VIXY or SVXY) daily bars.
+notes:
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-03.'

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate YAML strategy specs automatically from cluster representatives.
 
-Reads data/claims/clusters.json, picks the top eligible clusters per channel
-(cap 8 per channel, 20 overall), and writes specs/<representative_claim_id>.yaml
+Reads data/claims/clusters.json, picks the top eligible clusters
+(credible creators uncapped, non-credible cap 8 per channel, 40 overall),
+and writes specs/<representative_claim_id>.yaml
 for new representatives. Missing indicators become `status: blocked` with
 `blocker: indicator`; vague rule fields use documented plain defaults.
 """
@@ -1070,7 +1071,7 @@ def make_specs(
     clusters_path: str | Path | None = None,
     specs_dir: str | Path | None = None,
     per_channel: int = 8,
-    overall: int = 20,
+    overall: int = 40,
     overwrite: bool = False,
     dry_run: bool = False,
     channel_filter: str | list[str] | None = None,
@@ -1099,12 +1100,14 @@ def make_specs(
         queue_doc = build_queue(root, doc, specs_dir=out_dir)
         priority_map = dict(queue_doc.get("priority_by_cluster") or {})
         excluded_ids = set(queue_doc.get("excluded_cluster_ids") or [])
+    uncapped_slugs = set((queue_doc or {}).get("credible_channel_slugs") or [])
     selected = select_top_clusters(
         doc,
         per_channel=per_channel,
         overall=overall,
         priority=priority_map,
         excluded=excluded_ids,
+        uncapped_channels=uncapped_slugs,
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     created: list[dict[str, Any]] = []
@@ -1165,7 +1168,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--clusters", default="", help="Path to clusters.json (default: data/claims/clusters.json)")
     parser.add_argument("--specs-dir", default="", help="Output specs dir (default: specs)")
     parser.add_argument("--per-channel", type=int, default=8)
-    parser.add_argument("--overall", type=int, default=20)
+    parser.add_argument("--overall", type=int, default=40)
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing spec files")
     parser.add_argument("--channel", default="", help="Only generate specs for these comma-separated channel slugs")
     parser.add_argument("--dry-run", action="store_true")

@@ -1,0 +1,57 @@
+claim_id: 8779212a84a2c555
+channel: Quantified Strategies
+title: The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies
+source_url: https://quantifiedstrategies.substack.com/p/the-7-best-algo-trading-strategies
+source_type: blog
+published_at: '2026-03-12T11:32:35Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_period: 200
+  ma_type: sma
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: Buy when the S&P 500 is above its moving average (documented default 200-day
+    SMA because the quote gives no period).
+exit:
+- block: ema_exit
+  ma_type: sma
+  period: 200
+  relation: below
+  basis: Exit when the S&P 500 falls below the same 200-day SMA.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote gives “above the average / falls below” without a period; documented default
+  200-day SMA is used.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-03-12.'

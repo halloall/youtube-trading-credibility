@@ -1,0 +1,20 @@
+claim_id: fd12780896a2a9cc
+channel: Quantified Strategies
+title: 'Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly'
+source_url: https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested
+source_type: blog
+published_at: '2026-09-30T07:18:18Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: weekly
+blocker: both
+blocked_reason: Quote says the weekly backtest is long-only, enters on the next bar
+  after a qualifying RSI signal and uses the same short-term price exit with no stop,
+  but does not state the RSI signal threshold or price-exit rule; yahoo data also
+  has no weekly bars.
+direction_source: quoted
+needed_data:
+- SPY weekly bars for the rule window.
+notes:
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-09-30.'

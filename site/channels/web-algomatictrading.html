@@ -11,21 +11,21 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="34">Scorecard computed on <strong>2026-12-29</strong> · <strong>34</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="49">Scorecard computed on <strong>2026-12-29</strong> · <strong>49</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Algomatic Trading Database</h1>
 <p><span class="badge badge-gray">gray</span></p>
 <p class="band-wording">Gray = too little data, so no verdict.</p>
 <dl class="stats">
-<div><dt>Score</dt><dd>—</dd></div>
-<div><dt>Tested claims</dt><dd>0</dd></div>
-<div><dt>Total trades</dt><dd>0</dd></div>
+<div><dt>Score</dt><dd>27.46</dd></div>
+<div><dt>Tested claims</dt><dd>1</dd></div>
+<div><dt>Total trades</dt><dd>434</dd></div>
 <div><dt>Winning claims</dt><dd>0</dd></div>
 </dl>
-<p class="reason"><strong>Band reason:</strong> Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.</p>
-<p class="defaults-note">Default interpretations: 0 of 0 tested claims use defaults.</p>
-<p class="small-sample">Fewer than 5 tested claims: this band rests on 0 tested claims.</p>
+<p class="reason"><strong>Band reason:</strong> Gray: 1 tested claims (minimum 3) and 434 total trades (minimum 100) are too small a sample.</p>
+<p class="defaults-note">Default interpretations: 1 of 1 tested claims use defaults.</p>
+<p class="small-sample">Fewer than 5 tested claims: this band rests on 1 tested claim.</p>
 <section class="forward-returns" id="forward-track-record">
 <h2>Forward track record (separate evidence)</h2>
 <p class="muted">The backtest band and the forward band are separate evidence; a red forward band on a gray backtest channel is not a recommendation. Forward band: gray when there are fewer than 30 scored calls, red when the mean excess return is above 0 and the hit rate is at least 50%, black otherwise.</p>
@@ -40,6 +40,20 @@
 <h2>Tested rules</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th class="num">Trades</th><th class="num">Win rate</th><th class="num">Profit factor</th><th class="num">Return</th><th class="num">Max drawdown</th><th class="num">Random percentile</th><th>Rule source</th><th>Result / why it failed</th><th>Rule card</th></tr></thead><tbody>
+<tr>
+<td>Your Filter Probably Isn’t Working<br><span class="muted">9d140ae408cb2c8f</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>QQQ</td>
+<td>1d</td>
+<td class="num">434</td>
+<td class="num">43.8%</td>
+<td class="num">0.80</td>
+<td class="num">-25.96%</td>
+<td class="num">28.58%</td>
+<td class="num">57.0%</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/9d140ae408cb2c8f.html">Rule card</a></td>
+</tr>
 <tr>
 <td>If I Started Algo Trading From Zero in 2027<br><span class="muted">59e8a56be6858dfd</span><br><span class="muted">1 rule, said in 1 video</span></td>
 <td>SPY</td>
@@ -62,6 +76,7 @@
 <tr><td>Strategy #3: Beat the FTSE 100 with 4 Simple Rules?<br><span class="muted">3122c5dca91047d0</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule uses the ProRealCode RSI Divergence indicator with settings [3, 40, 70, 20]; the engine has no custom RSI divergence block.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>3 Free Trading Strategies You Can Use Right Now<br><span class="muted">4db51ce26cac1524</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>Extracted text is a bullet summary with no numeric entry, exit, stop or timeframe.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins<br><span class="muted">6bfc9527805424f0</span></td><td>GOLD</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule needs the MACD histogram hook and a Hull Moving Average trend filter; the engine has no Hull MA or MACD histogram-hook block.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>Strategy #3: Beat the FTSE 100 with 4 Simple Rules?<br><span class="muted">ab029c390a2674bd</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule uses ProRealCode’s RSI Divergence indicator with settings [3, 40, 70, 20]; the quote does not define the divergence plot or its ±1 exit signal, so the custom indicator cannot be reproduced honestly.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>Strategy #3: Beat the FTSE 100 with 4 Simple Rules?<br><span class="muted">e6f037e942fc87b0</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule uses the ProRealCode RSI Divergence indicator with settings [3, 40, 70, 20]; the engine has no custom RSI divergence block.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)<br><span class="muted">f6f28751b9f7c62d</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>Exit says today’s close exceeds the high X days ago; X is a placeholder, not a number.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 </tbody></table></div>

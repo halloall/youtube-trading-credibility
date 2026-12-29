@@ -11,35 +11,62 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="34">Scorecard computed on <strong>2026-12-29</strong> · <strong>34</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="49">Scorecard computed on <strong>2026-12-29</strong> · <strong>49</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>PyQuant News</h1>
-<p><span class="badge badge-gray">gray</span></p>
-<p class="band-wording">Gray = too little data, so no verdict.</p>
+<p><span class="badge badge-black">black</span></p>
+<p class="band-wording">Black = not recommended.</p>
 <dl class="stats">
-<div><dt>Score</dt><dd>41.87</dd></div>
-<div><dt>Tested claims</dt><dd>3</dd></div>
-<div><dt>Total trades</dt><dd>2011</dd></div>
-<div><dt>Winning claims</dt><dd>1</dd></div>
+<div><dt>Score</dt><dd>38.08</dd></div>
+<div><dt>Tested claims</dt><dd>6</dd></div>
+<div><dt>Total trades</dt><dd>2942</dd></div>
+<div><dt>Winning claims</dt><dd>3</dd></div>
 </dl>
-<p class="reason"><strong>Band reason:</strong> Gray: score 41.87 is between the 40 black threshold and the 65 red threshold, so there is no clear signal.</p>
-<p class="defaults-note">Default interpretations: 3 of 3 tested claims use defaults.</p>
-<p class="small-sample">Fewer than 5 tested claims: this band rests on 3 tested claims.</p>
+<p class="reason"><strong>Band reason:</strong> Black: score 38.08 is below the 40 black threshold across 6 tested claims and 2942 trades.</p>
+<p class="defaults-note">Default interpretations: 6 of 6 tested claims use defaults.</p>
 <section class="forward-returns" id="forward-track-record">
 <h2>Forward track record (separate evidence)</h2>
 <p class="muted">The backtest band and the forward band are separate evidence; a red forward band on a gray backtest channel is not a recommendation. Forward band: gray when there are fewer than 30 scored calls, red when the mean excess return is above 0 and the hit rate is at least 50%, black otherwise.</p>
 <div class="table-wrap"><table class="forward-bands">
 <thead><tr><th>Horizon</th><th class="num">Sample size (n)</th><th class="num">Hit rate</th><th class="num">Mean excess return</th><th>Forward band</th><th>Backtest band</th></tr></thead><tbody>
-<tr><td>1 week (5 trading days)</td><td class="num">n=85</td><td class="num">58.8%</td><td class="num">+0.27%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-gray">gray</span></td></tr>
-<tr><td>1 month (21 trading days)</td><td class="num">n=85</td><td class="num">60.0%</td><td class="num">+2.25%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-gray">gray</span></td></tr>
-<tr><td>1 quarter (63 trading days)</td><td class="num">n=85</td><td class="num">52.9%</td><td class="num">+3.60%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-gray">gray</span></td></tr>
-<tr><td>1 year (252 trading days)</td><td class="num">n=20</td><td class="num">55.0%</td><td class="num">+5.00%</td><td><span class="badge badge-gray">gray</span><br><span class="muted">n=20 &lt; 30</span></td><td><span class="badge badge-gray">gray</span></td></tr>
+<tr><td>1 week (5 trading days)</td><td class="num">n=85</td><td class="num">58.8%</td><td class="num">+0.27%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-black">black</span></td></tr>
+<tr><td>1 month (21 trading days)</td><td class="num">n=85</td><td class="num">60.0%</td><td class="num">+2.25%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-black">black</span></td></tr>
+<tr><td>1 quarter (63 trading days)</td><td class="num">n=85</td><td class="num">52.9%</td><td class="num">+3.60%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-black">black</span></td></tr>
+<tr><td>1 year (252 trading days)</td><td class="num">n=20</td><td class="num">55.0%</td><td class="num">+5.00%</td><td><span class="badge badge-gray">gray</span><br><span class="muted">n=20 &lt; 30</span></td><td><span class="badge badge-black">black</span></td></tr>
 </tbody></table></div>
 </section>
 <h2>Tested rules</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th class="num">Trades</th><th class="num">Win rate</th><th class="num">Profit factor</th><th class="num">Return</th><th class="num">Max drawdown</th><th class="num">Random percentile</th><th>Rule source</th><th>Result / why it failed</th><th>Rule card</th></tr></thead><tbody>
+<tr>
+<td>PyQuant News: Building and Backtesting Trading Strategies with Python<br><span class="muted">3ace55e26575b86a</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>AAPL</td>
+<td>1d</td>
+<td class="num">28</td>
+<td class="num">14.3%</td>
+<td class="num">9.58</td>
+<td class="num">441.11%</td>
+<td class="num">34.24%</td>
+<td class="num">92.0%</td>
+<td>mixed</td>
+<td>Counted; winning rule</td>
+<td><a href="../strategies/3ace55e26575b86a.html">Rule card</a></td>
+</tr>
+<tr>
+<td>PyQuant News: Python for Cryptocurrency Trading Algorithms<br><span class="muted">7be39b3ee9ba48ff</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>BTC-USD</td>
+<td>1h</td>
+<td class="num">269</td>
+<td class="num">8.2%</td>
+<td class="num">1.97</td>
+<td class="num">319.74%</td>
+<td class="num">23.48%</td>
+<td class="num">97.5%</td>
+<td>mixed</td>
+<td>Counted; winning rule</td>
+<td><a href="../strategies/7be39b3ee9ba48ff.html">Rule card</a></td>
+</tr>
 <tr>
 <td>PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners<br><span class="muted">2e947d69150d8010</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
 <td>SPY</td>
@@ -83,6 +110,20 @@
 <td><a href="../strategies/1f8dcaf0f4b7d1c0.html">Rule card</a></td>
 </tr>
 <tr>
+<td>PyQuant News: Quant trader jobs require these Python skills and coding exercises<br><span class="muted">9b3a1574f91f43b8</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>SPY</td>
+<td>1d</td>
+<td class="num">634</td>
+<td class="num">25.1%</td>
+<td class="num">0.78</td>
+<td class="num">-52.18%</td>
+<td class="num">60.03%</td>
+<td class="num">11.0%</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/9b3a1574f91f43b8.html">Rule card</a></td>
+</tr>
+<tr>
 <td>PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data<br><span class="muted">318537e983c70a24</span> <span class="badge badge-default">default interpretation</span><br><span class="muted">1 rule, said in 1 video</span></td>
 <td>BTC-USD</td>
 <td>1d</td>
@@ -101,6 +142,7 @@
 <p class="muted">These rules are blocked, so they are not tested and not scored.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Rule source</th><th>Blocker</th><th>Why it is blocked</th><th>Needed data</th><th>Rule card</th></tr></thead><tbody>
+<tr><td>PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained<br><span class="muted">3036b5f78d82e0a8</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>rule</td><td>Rule flips between long SPY and short TLT each month, which needs two simultaneous positions and a defined opening leg; the engine supports one open position per spec and the quote does not state the full pair-trade schedule.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>PyQuant News: Mastering Trading with Backtrader: A Guide<br><span class="muted">99f40652e5f09068</span></td><td>AAPL</td><td>1d</td><td>quoted</td><td>rule</td><td>Long-term SMA period is not stated; the extracted quote stops at short_period 50.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained<br><span class="muted">c0db376fafd2b387</span></td><td>TLT</td><td>1d</td><td>quoted</td><td>rule</td><td>Rule trades long TLT and short SPY at the same time; the engine supports one position and one exit rule per spec.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>PyQuant News: Fund flows: A powerful strategy that (actually) profits<br><span class="muted">e7c0dd3354c26112</span></td><td>TLT</td><td>1d</td><td>quoted</td><td>rule</td><td>Extracted text is code-template prose with no entry price, signal or exit rule.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>

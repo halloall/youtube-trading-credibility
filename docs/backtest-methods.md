@@ -182,3 +182,19 @@ timeframe when the channel posts name one (The Rumers: QQQ 15m and 1h, resampled
 from stored QQQ 5m); otherwise it defaults to SPY daily and says so in the spec
 and rule card. Full list of the 11 specs run, results and the 13 specs still
 blocked: `docs/backtest-status.md`.
+
+Owner-policy pass additions (2026-12-29): entry blocks `williams_r`
+(Williams %R threshold), `bollinger_breakout` (close above upper or below lower
+Bollinger band), `zscore` (rolling z-score threshold), `momentum_cross`
+(N-bar price change crossing a level), `weekday_pullback` (weekday close beyond
+the prior session extreme) and `opening_range_breakout` (first N bars of an
+intraday session, long above the range high on a bullish first bar or short
+below the low on a bearish one); exit blocks `williams_r_exit`, `bollinger_exit`,
+`zscore_exit` and `session_end_exit` (last intraday bar of the session).
+`prev_high_exit` now takes an optional `lookback` (default 1) for exits above
+the high of N bars earlier. Bollinger bands and z-scores use population
+standard deviation (ddof=0). The new blocks are covered in
+`tests/test_backtest_extra_blocks.py`; no look-ahead is used and the scoring
+thresholds are unchanged. The 15 ready specs from this pass use the documented
+default path where a period, stop or timing is not quoted and show the default
+badge.

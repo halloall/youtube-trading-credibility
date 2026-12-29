@@ -127,3 +127,107 @@ def test_new_rule_exit_masks_fire():
         _spec([{"block": "always"}], [{"block": "prev_high_exit"}]),
     )
     assert dict(ctx["exit_event_masks"])["prev_high_exit"].tolist() == [False] * 5 + [True]
+
+
+def test_williams_bollinger_zscore_momentum_and_weekday_masks():
+    # Williams %R entry below -90 and exit above -30.
+    closes = np.r_[np.linspace(100, 120, 20), np.linspace(119, 100, 12), np.linspace(101, 121, 15)]
+    ctx = engine.prepare_context(
+        _df(closes),
+        _spec([{"block": "williams_r", "period": 14, "op": "<", "value": -90}], [{"block": "williams_r_exit", "period": 14, "op": ">", "value": -30}]),
+    )
+    assert ctx["entry_signals"]["long"].any()
+    assert dict(ctx["exit_event_masks"])["williams_r_exit"].any()
+
+    # Bollinger breakout above upper band, exit below lower band.
+    closes = [100.0] * 25 + [120.0, 125.0, 80.0, 75.0, 70.0]
+    ctx = engine.prepare_context(
+        _df(closes),
+        _spec(
+            [{"block": "bollinger_breakout", "period": 20, "mult": 1.5, "relation": "above_upper"}],
+            [{"block": "bollinger_exit", "period": 20, "mult": 1.5, "relation": "below_lower"}],
+        ),
+    )
+    assert ctx["entry_signals"]["long"][25]
+    assert dict(ctx["exit_event_masks"])["bollinger_exit"][28]
+
+    # Z-score entry below -1.5 and exit above 0.
+    closes = [100.0] * 25 + [80.0, 100.0, 110.0]
+    ctx = engine.prepare_context(
+        _df(closes),
+        _spec([{"block": "zscore", "period": 20, "op": "<", "value": -1.5}], [{"block": "zscore_exit", "period": 20, "op": ">", "value": 0}]),
+    )
+    assert ctx["entry_signals"]["long"][25]
+    assert dict(ctx["exit_event_masks"])["zscore_exit"][27]
+
+    # 10-day momentum crosses above zero only on the cross bar.
+    closes = [100.0] * 12 + [102.0, 103.0, 104.0]
+    ctx = engine.prepare_context(
+        _df(closes),
+        _spec([{"block": "momentum_cross", "lookback": 10, "value": 0, "direction": "bullish"}], []),
+    )
+    sig = ctx["entry_signals"]["long"]
+    assert sig[12] and not sig[13:].any()
+
+    # Prev-high exit with a 5-day lookback uses the high five bars earlier.
+    highs = [10.0] * 8 + [15.0] + [11.0] * 5 + [12.0]
+    closes = [9.0] * 8 + [14.0] + [10.0] * 5 + [13.0]
+    ctx = engine.prepare_context(
+        _df(closes, highs=highs, lows=[x - 1 for x in closes]),
+        _spec([{"block": "always"}], [{"block": "prev_high_exit", "lookback": 5}]),
+    )
+    assert dict(ctx["exit_event_masks"])["prev_high_exit"][-1]
+
+    # Monday close below the prior session low.
+    idx = pd.date_range("2024-01-01", periods=10, freq="D", tz="UTC")  # 2024-01-01 is Monday
+    closes = [100.0] * 10
+    closes[7] = 95.0  # Monday 2024-01-08, prior low is 99
+    df = pd.DataFrame(
+        {"open": closes, "high": [x + 1 for x in closes], "low": [x - 1 for x in closes], "close": closes, "volume": 100.0},
+        index=idx,
+    )
+    ctx = engine.prepare_context(df, _spec([{"block": "weekday_pullback", "weekday": 0}], []))
+    assert ctx["entry_signals"]["long"][7]
+    assert ctx["entry_signals"]["long"].sum() == 1
+
+
+def test_opening_range_breakout_and_session_end_exit():
+    times = pd.to_datetime(
+        [
+            "2024-01-02 14:30", "2024-01-02 14:35", "2024-01-02 14:40", "2024-01-02 14:45",
+            "2024-01-03 14:30", "2024-01-03 14:35",
+        ],
+        utc=True,
+    )
+    opens = [100.0, 102.0, 102.5, 102.8, 103.0, 101.0]
+    highs = [101.5, 103.0, 103.5, 103.8, 103.5, 101.5]
+    lows = [99.5, 101.5, 102.0, 102.2, 100.0, 99.5]
+    closes = [101.0, 102.5, 103.0, 103.5, 100.5, 100.0]
+    df = pd.DataFrame({"open": opens, "high": highs, "low": lows, "close": closes, "volume": 100.0}, index=times)
+    spec = validate_spec(
+        {
+            "claim_id": "0123456789abcdef",
+            "channel": "synthetic",
+            "title": "synthetic",
+            "status": "ready",
+            "rule_source": "mixed",
+            "asset": "SPY",
+            "venue": "nasdaq_intraday",
+            "timeframe": "5m",
+            "data": {"start": "2000-01-01T00:00:00Z", "end": None},
+            "side": "long",
+            "entry_timing": "next_open",
+            "entry": [{"block": "opening_range_breakout", "bars": 1, "basis": "test"}],
+            "exit": [{"block": "session_end_exit", "basis": "test"}],
+            "stop": {"block": "signal_bar_extreme_atr", "atr_period": 2, "atr_mult": 1.0, "basis": "test"},
+            "target": {"block": "none", "basis": "test"},
+            "sizing": {"mode": "fixed_risk", "risk_pct": 1.0, "initial_equity": 1000.0, "leverage_mode": "no_leverage", "max_leverage": 1.0},
+            "costs": {"fee_rate": 0.0, "slippage_ticks": 0, "tick_size": 0.01},
+            "notes": [],
+        }
+    )
+    ctx = engine.prepare_context(df, spec)
+    sig = ctx["entry_signals"]["long"]
+    assert sig[1] and not sig[0] and not sig[2]
+    end_mask = dict(ctx["exit_event_masks"])["session_end_exit"]
+    assert end_mask.tolist() == [False, False, False, True, False, True]

@@ -212,6 +212,30 @@ def _prev(values: np.ndarray) -> np.ndarray:
     return out
 
 
+def _williams_r(high: np.ndarray, low: np.ndarray, close: np.ndarray, period: int) -> np.ndarray:
+    hh = pd.Series(high).rolling(period, min_periods=period).max().to_numpy(dtype=np.float64)
+    ll = pd.Series(low).rolling(period, min_periods=period).min().to_numpy(dtype=np.float64)
+    denom = hh - ll
+    with np.errstate(divide="ignore", invalid="ignore"):
+        wr = np.where(denom > 0, -100.0 * (hh - close) / denom, np.nan)
+    return wr
+
+
+def _bollinger(close: np.ndarray, period: int, mult: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    s = pd.Series(close, dtype=np.float64)
+    mid = s.rolling(period, min_periods=period).mean().to_numpy(dtype=np.float64)
+    sd = s.rolling(period, min_periods=period).std(ddof=0).to_numpy(dtype=np.float64)
+    return mid, mid + mult * sd, mid - mult * sd
+
+
+def _zscore(close: np.ndarray, period: int) -> np.ndarray:
+    s = pd.Series(close, dtype=np.float64)
+    mid = s.rolling(period, min_periods=period).mean().to_numpy(dtype=np.float64)
+    sd = s.rolling(period, min_periods=period).std(ddof=0).to_numpy(dtype=np.float64)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(sd > 0, (close - mid) / sd, np.nan)
+
+
 def _qullamaggie_breakout_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
     """Daily plain-reading of the Qullamaggie breakout setup from the transcript."""
     c, h, l = ctx["close"], ctx["high"], ctx["low"]
@@ -821,6 +845,74 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return _macd_cross_mask(block, ctx, side)
     if kind == "prev_close_break":
         return _prev_close_break_mask(ctx, side)
+    if kind == "williams_r":
+        wr = _williams_r(ctx["high"], ctx["low"], c, int(block.get("period", 14)))
+        return _compare(wr, str(block["op"]), float(block["value"]))
+    if kind == "bollinger_breakout":
+        _, upper, lower = _bollinger(c, int(block.get("period", 20)), float(block.get("mult", 2.0)))
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above_upper" if side == "long" else "below_lower"
+        finite = np.isfinite(upper) & np.isfinite(lower) & np.isfinite(c)
+        if relation == "above_upper":
+            return finite & (c > upper)
+        return finite & (c < lower)
+    if kind == "zscore":
+        z = _zscore(c, int(block.get("period", 20)))
+        return _compare(z, str(block["op"]), float(block["value"]))
+    if kind == "momentum_cross":
+        lookback = int(block.get("lookback", 10))
+        value = float(block.get("value", 0.0))
+        mom = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            mom[lookback:] = c[lookback:] - c[:-lookback]
+        prev_mom = _prev(mom)
+        finite = np.isfinite(mom) & np.isfinite(prev_mom)
+        direction = block.get("direction", "auto")
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        if direction == "bullish":
+            return finite & (mom > value) & (prev_mom <= value)
+        return finite & (mom < value) & (prev_mom >= value)
+    if kind == "weekday_pullback":
+        weekday = int(block.get("weekday", 0))
+        idx = ctx["index"]
+        wd = np.array([d.weekday() for d in idx], dtype=int)
+        if side == "long":
+            prior = _prev(ctx["low"])
+            return (wd == weekday) & np.isfinite(prior) & np.isfinite(c) & (c < prior)
+        prior = _prev(ctx["high"])
+        return (wd == weekday) & np.isfinite(prior) & np.isfinite(c) & (c > prior)
+    if kind == "opening_range_breakout":
+        bars = int(block.get("bars", 1))
+        o = ctx["open"]
+        h = ctx["high"]
+        l = ctx["low"]
+        first = ctx["session_first"]
+        last = ctx["session_last"]
+        mask = np.zeros(n, dtype=bool)
+        starts = np.flatnonzero(first)
+        for s in starts:
+            e = s
+            while e + 1 < n and not first[e + 1]:
+                e += 1
+            r_end = s + bars - 1
+            if r_end >= e:
+                continue
+            rh = float(np.max(h[s : r_end + 1]))
+            rl = float(np.min(l[s : r_end + 1]))
+            bull = bool(c[s] > o[s])
+            bear = bool(c[s] < o[s])
+            for i in range(r_end + 1, e + 1):
+                if side == "long":
+                    if bull and c[i] > rh and c[i - 1] <= rh:
+                        mask[i] = True
+                        break
+                else:
+                    if bear and c[i] < rl and c[i - 1] >= rl:
+                        mask[i] = True
+                        break
+        return mask
     if kind == "ema_vs_past":
         values = ind.ema(c, int(block["period"]))
         lookback = int(block.get("lookback", 1))
@@ -894,9 +986,29 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
             str(block.get("direction", "bearish")),
         )
     if kind == "prev_high_exit":
-        prev_h = _prev(ctx["high"])
-        finite = np.isfinite(c) & np.isfinite(prev_h)
-        return finite & (c > prev_h)
+        lookback = int(block.get("lookback", 1))
+        prior = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            prior[lookback:] = ctx["high"][:-lookback]
+        finite = np.isfinite(c) & np.isfinite(prior)
+        return finite & (c > prior)
+    if kind == "williams_r_exit":
+        wr = _williams_r(ctx["high"], ctx["low"], c, int(block.get("period", 14)))
+        return _compare(wr, str(block["op"]), float(block["value"]))
+    if kind == "bollinger_exit":
+        _, upper, lower = _bollinger(c, int(block.get("period", 20)), float(block.get("mult", 2.0)))
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "below_lower" if ctx.get("side") == "long" else "above_upper"
+        finite = np.isfinite(upper) & np.isfinite(lower) & np.isfinite(c)
+        if relation == "below_lower":
+            return finite & (c < lower)
+        return finite & (c > upper)
+    if kind == "zscore_exit":
+        z = _zscore(c, int(block.get("period", 20)))
+        return _compare(z, str(block["op"]), float(block["value"]))
+    if kind == "session_end_exit":
+        return np.asarray(ctx["session_last"], dtype=bool).copy()
     return np.zeros(n, dtype=bool)
 
 
@@ -941,13 +1053,27 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             (int(b.get("bars", 1)) for b in spec["exit"] if b.get("block") == "time_exit"), None
         ),
     }
+    dates = idx.tz_convert("UTC").normalize().to_numpy()
+    ctx["session_first"] = np.r_[True, dates[1:] != dates[:-1]] if len(dates) else np.array([], dtype=bool)
+    ctx["session_last"] = np.r_[dates[:-1] != dates[1:], True] if len(dates) else np.array([], dtype=bool)
     ctx["exit_event_masks"] = [
         (str(b.get("block")), _event_mask(b, ctx))
         for b in spec["exit"]
         if b.get("block") in ("calendar_exit", "futures_expiration_exit")
     ]
     ctx["exit_event_masks"].extend(
-        (str(b.get("block")), _rule_exit_mask(b, ctx)) for b in spec["exit"] if b.get("block") in ("rsi_exit", "macd_cross_exit", "ma_cross_exit", "prev_high_exit")
+        (str(b.get("block")), _rule_exit_mask(b, ctx))
+        for b in spec["exit"]
+        if b.get("block") in (
+            "rsi_exit",
+            "macd_cross_exit",
+            "ma_cross_exit",
+            "prev_high_exit",
+            "williams_r_exit",
+            "bollinger_exit",
+            "zscore_exit",
+            "session_end_exit",
+        )
     )
     stop = spec["stop"]
     if stop["block"] == "signal_bar_extreme_atr":

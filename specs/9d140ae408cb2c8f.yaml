@@ -1,0 +1,55 @@
+claim_id: 9d140ae408cb2c8f
+channel: Algomatic Trading Database
+title: Your Filter Probably Isn’t Working
+source_url: https://algomatictrading.substack.com/p/your-filter-probably-isnt-working
+source_type: blog
+published_at: '2026-10-11T07:01:15Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  position_sizing: fixed_risk_1pct
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: momentum_cross
+  lookback: 10
+  value: 0.0
+  direction: bullish
+  basis: Buy when 10-day momentum (close minus close 10 bars earlier) crosses above
+    zero.
+exit:
+- block: prev_high_exit
+  lookback: 5
+  basis: Exit when the close rises above the high of five days earlier.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Entry, five-day-high exit and direction are quoted. The claim says ATR-based position
+  sizing, which the engine does not implement; the documented fixed-risk 1% sizing
+  default is used and shown as a default badge.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-10-11.'

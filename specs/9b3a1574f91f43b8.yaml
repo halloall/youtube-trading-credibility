@@ -1,0 +1,56 @@
+claim_id: 9b3a1574f91f43b8
+channel: PyQuant News
+title: 'PyQuant News: Quant trader jobs require these Python skills and coding exercises'
+source_url: https://www.pyquantnews.com/free-python-resources/quant-trader-jobs-require-these-python-skills-coding-exercises
+source_type: blog
+published_at: '2026-09-03T08:09:47Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  zscore_period: 20
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: zscore
+  period: 20
+  op: <
+  value: -1.5
+  basis: 'At the daily close: z-score below -1.5 (documented default 20-day mean and
+    standard deviation).'
+exit:
+- block: zscore_exit
+  period: 20
+  op: '>'
+  value: 0.0
+  basis: Exit when the z-score crosses above 0 (price returns to its average).
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote gives entry at z-score -1.5 and exit when the z-score crosses above 0, but
+  no lookback window; documented default 20-day window is used.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-09-03.'

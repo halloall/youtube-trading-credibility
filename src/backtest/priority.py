@@ -21,6 +21,13 @@ PRIORITY_TIERS = {
     2: "last: backtest band black",
 }
 
+NON_CREDIBLE_PER_CHANNEL_CAP = 8
+BATCH_CAP = 40
+OWNER_POLICY_QUOTE = (
+    'Owner rule: "If a youtuber is credible, do test them all. '
+    'If a YouTuber is non-credible, you can just ignore some claims and only test a few you feel useful."'
+)
+
 
 def _read_json(path: Path) -> dict[str, Any]:
     if not path.is_file():
@@ -148,6 +155,12 @@ def build_queue(
         else:
             tier = 1
 
+        # Owner rule: a credible creator (forward band red at any horizon, or
+        # gray/red backtest band) gets all complete clusters tested and no
+        # per-channel cap. A black creator without a red forward band is
+        # non-credible: cap 8 new ideas per channel and keep repeats held back.
+        credible = bool(forward_red or band in ("gray", "red"))
+
         idea_id = str(cluster.get("idea_key") or idea_key_id(rep))
         member_ids = {str(cid) for cid in (cluster.get("member_claim_ids") or [])}
         if cluster.get("representative_claim_id"):
@@ -155,11 +168,10 @@ def build_queue(
         has_existing_spec = bool(member_ids & existing_specs)
         matches_tested = idea_id in tested_idea_keys
         eligible = cluster_has_required_parts(cluster)
-        black = band == "black"
 
         if not eligible:
             status = "incomplete"
-        elif black and (matches_tested or has_existing_spec):
+        elif not credible and matches_tested and not has_existing_spec:
             status = "held_back_black_repeat"
         elif has_existing_spec:
             status = "already_tested_cluster"
@@ -182,9 +194,11 @@ def build_queue(
                 "channel_id": str(cluster.get("channel_id") or rep.get("channel_id") or ""),
                 "backtest_band": band if has_scorecard else "none",
                 "tested_claims": tested_claims,
-                "forward_red_any_horizon": False,
-                "priority_tier": 3,
-                "priority_label": "no clusters",
+                "forward_red_any_horizon": forward_red,
+                "credible": credible,
+                "per_channel_cap": None if credible else NON_CREDIBLE_PER_CHANNEL_CAP,
+                "priority_tier": tier,
+                "priority_label": PRIORITY_TIERS.get(tier, ""),
                 "clusters_total": 0,
                 "clusters_eligible": 0,
                 "waiting": 0,
@@ -196,14 +210,13 @@ def build_queue(
         row["clusters_total"] += 1
         if eligible:
             row["clusters_eligible"] += 1
+        row["forward_red_any_horizon"] = row["forward_red_any_horizon"] or forward_red
+        row["priority_tier"] = min(int(row["priority_tier"]), tier)
+        row["priority_label"] = PRIORITY_TIERS.get(int(row["priority_tier"]), "")
         if status == "waiting":
             row["waiting"] += 1
-            row["forward_red_any_horizon"] = row["forward_red_any_horizon"] or forward_red
-            row["priority_tier"] = min(int(row["priority_tier"]), tier)
-            row["priority_label"] = PRIORITY_TIERS.get(row["priority_tier"], "")
         elif status == "held_back_black_repeat":
             row["held_back_black_repeat"] += 1
-            row["forward_red_any_horizon"] = row["forward_red_any_horizon"] or forward_red
         elif status == "already_tested_cluster":
             row["already_tested_clusters"] += 1
         elif status == "incomplete":
@@ -224,6 +237,7 @@ def build_queue(
                 "idea_key": idea_id,
                 "backtest_band": band if has_scorecard else "none",
                 "forward_red_any_horizon": forward_red,
+                "credible": credible,
                 "priority_tier": tier,
                 "matches_tested_idea": matches_tested,
                 "has_existing_spec": has_existing_spec,
@@ -254,6 +268,7 @@ def build_queue(
             tier = 2
         else:
             tier = 1
+        credible = bool(forward_red or band in ("gray", "red"))
         channel_rows[slug] = {
             "channel": name,
             "channel_slug": slug,
@@ -261,6 +276,8 @@ def build_queue(
             "backtest_band": band,
             "tested_claims": int(channel.get("tested_claims") or 0),
             "forward_red_any_horizon": forward_red,
+            "credible": credible,
+            "per_channel_cap": None if credible else NON_CREDIBLE_PER_CHANNEL_CAP,
             "priority_tier": tier,
             "priority_label": PRIORITY_TIERS.get(tier, ""),
             "clusters_total": 0,
@@ -283,6 +300,10 @@ def build_queue(
         ),
     )
     front = [r["channel"] for r in rows_sorted if int(r["priority_tier"]) == 0 and int(r["waiting"]) > 0]
+    credible_channels = [r["channel"] for r in rows_sorted if bool(r.get("credible"))]
+    non_credible_channels = [r["channel"] for r in rows_sorted if not bool(r.get("credible"))]
+    credible_slugs = [r["channel_slug"] for r in rows_sorted if bool(r.get("credible"))]
+    non_credible_slugs = [r["channel_slug"] for r in rows_sorted if not bool(r.get("credible"))]
     doc = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "data/claims/clusters.json",
@@ -299,6 +320,13 @@ def build_queue(
         "already_tested_clusters": already_tested,
         "incomplete_clusters": incomplete,
         "front_creators": front,
+        "credible_channels": credible_channels,
+        "non_credible_channels": non_credible_channels,
+        "credible_channel_slugs": credible_slugs,
+        "non_credible_channel_slugs": non_credible_slugs,
+        "non_credible_per_channel_cap": NON_CREDIBLE_PER_CHANNEL_CAP,
+        "batch_cap": BATCH_CAP,
+        "owner_policy_quote": OWNER_POLICY_QUOTE,
         "channels": rows_sorted,
         "priority_by_cluster": priority_by_cluster,
         "excluded_cluster_ids": sorted(excluded_cluster_ids),
@@ -315,7 +343,36 @@ def render_queue_markdown(doc: dict[str, Any]) -> str:
         "",
         f"Cross-video idea window: **{doc.get('window_days')} days**. "
         "The priority order only changes which cluster gets a spec next. "
-        "It never changes the scoring thresholds, the 8-per-channel cap, or how a result is scored.",
+        "It never changes the scoring thresholds or how a result is scored. "
+        f"Credible creators have no per-channel cap; non-credible creators keep an {doc.get('non_credible_per_channel_cap', NON_CREDIBLE_PER_CHANNEL_CAP)}-rule cap; the batch cap is {doc.get('batch_cap', BATCH_CAP)} new specs per run.",
+        "",
+        "## Owner rule",
+        "",
+        f"> {doc.get('owner_policy_quote') or OWNER_POLICY_QUOTE}",
+        "",
+        "- **Credible creators** (forward band red at any horizon, or gray/red backtest band): no per-channel cap. Test every complete cluster that is not already tested and not held back.",
+        "- **Non-credible creators** (black backtest band and no red forward band): keep the 8 tested-rule cap per channel, new ideas only, and keep black-band repeats held back.",
+        "- A black creator can earn more tests if its forward band turns red: it then counts as credible and gets all its complete clusters tested.",
+        f"- Batch cap: **{doc.get('batch_cap', BATCH_CAP)}** new specs per run (one job per workflow, under the 8-job Actions limit).",
+        "",
+        "### Credible creators",
+        "",
+    ]
+    credible = doc.get("credible_channels") or []
+    if credible:
+        for name in credible:
+            lines.append(f"- {name}")
+    else:
+        lines.append("- None")
+    lines.extend(["", "### Non-credible creators", ""])
+    non_credible = doc.get("non_credible_channels") or []
+    if non_credible:
+        for name in non_credible:
+            lines.append(f"- {name}")
+    else:
+        lines.append("- None")
+    lines.extend(
+        [
         "",
         "## Priority order",
         "",
@@ -336,7 +393,8 @@ def render_queue_markdown(doc: dict[str, Any]) -> str:
         "",
         "## Creators that move to the front",
         "",
-    ]
+        ]
+    )
     front = doc.get("front_creators") or []
     if front:
         for name in front:
@@ -351,14 +409,15 @@ def render_queue_markdown(doc: dict[str, Any]) -> str:
             "",
             "## Queue per creator",
             "",
-            "| Creator | Backtest band | Tested claims | Forward red? | Tier | Clusters | Eligible | Waiting | Held back (black repeat) | Already tested cluster | Incomplete |",
-            "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| Creator | Credible? | Backtest band | Tested claims | Forward red? | Tier | Clusters | Eligible | Waiting | Held back (black repeat) | Already tested cluster | Incomplete |",
+            "| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for row in doc.get("channels") or []:
         lines.append(
-            "| {name} | {band} | {tested} | {fwd} | {tier} | {total} | {eligible} | {waiting} | {held} | {done} | {inc} |".format(
+            "| {name} | {cred} | {band} | {tested} | {fwd} | {tier} | {total} | {eligible} | {waiting} | {held} | {done} | {inc} |".format(
                 name=row.get("channel") or "",
+                cred="yes" if row.get("credible") else "no",
                 band=row.get("backtest_band") or "",
                 tested=row.get("tested_claims") or 0,
                 fwd="yes" if row.get("forward_red_any_horizon") else "no",

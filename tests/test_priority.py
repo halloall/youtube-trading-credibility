@@ -141,12 +141,16 @@ def _write_root(tmp_path: Path) -> tuple[Path, dict, dict, dict]:
 def test_black_band_repeat_cluster_held_back_while_new_idea_allowed(tmp_path: Path):
     root, doc, repeat_cluster, new_cluster = _write_root(tmp_path)
     queue = build_queue(root, doc)
-    assert queue["skipped_black_band_repeat"] == 2  # repeat idea + cluster with tested claim
+    assert queue["skipped_black_band_repeat"] == 1  # repeat idea only; tested cluster is already covered
     assert repeat_cluster["cluster_id"] in queue["excluded_cluster_ids"]
     assert new_cluster["cluster_id"] not in queue["excluded_cluster_ids"]
     assert queue["priority_by_cluster"].get(new_cluster["cluster_id"]) == 2
     assert queue["channels"][0]["waiting"] == 1
-    assert queue["channels"][0]["held_back_black_repeat"] == 2
+    assert queue["channels"][0]["held_back_black_repeat"] == 1
+    assert queue["channels"][0]["already_tested_clusters"] == 1
+    assert queue["channels"][0]["credible"] is False
+    assert queue["non_credible_channels"] == ["Black Channel"]
+    assert queue["batch_cap"] == 40
 
 
 def test_select_top_clusters_uses_priority_tiers():
@@ -207,9 +211,58 @@ def test_make_specs_reports_and_skips_black_band_repeats(tmp_path: Path):
         clusters_path=root / "data" / "claims" / "clusters.json",
         specs_dir=root / "specs",
     )
-    assert summary["skipped_black_band_repeat"] == 2
+    assert summary["skipped_black_band_repeat"] == 1
     assert summary["created"] == 1
     assert summary["specs"][0]["claim_id"] == new_cluster["representative_claim_id"]
     assert (root / "specs" / f"{new_cluster['representative_claim_id']}.yaml").is_file()
     assert not (root / "specs" / f"{repeat_cluster['representative_claim_id']}.yaml").exists()
     assert "skipped_black_band_repeat" in summary
+
+
+def test_credible_creator_uncapped_and_repeats_not_held(tmp_path: Path):
+    root, doc, repeat_cluster, new_cluster = _write_root(tmp_path)
+    # Make the black creator credible through a red forward band at one horizon.
+    forward_path = root / "data" / "scorecards" / "forward_bands.json"
+    forward = json.loads(forward_path.read_text(encoding="utf-8"))
+    forward["channels"][0]["horizons"]["1w"]["band"] = "red"
+    forward_path.write_text(json.dumps(forward), encoding="utf-8")
+    queue = build_queue(root, doc)
+    assert queue["skipped_black_band_repeat"] == 0
+    assert queue["channels"][0]["credible"] is True
+    assert queue["channels"][0]["per_channel_cap"] is None
+    assert queue["credible_channels"] == ["Black Channel"]
+    assert repeat_cluster["cluster_id"] not in queue["excluded_cluster_ids"]
+    assert queue["priority_by_cluster"].get(repeat_cluster["cluster_id"]) == 0
+    assert new_cluster["cluster_id"] not in queue["excluded_cluster_ids"]
+
+
+def test_select_top_clusters_uncapped_credible_and_batch_cap():
+    from backtest.priority import BATCH_CAP, NON_CREDIBLE_PER_CHANNEL_CAP
+
+    assert BATCH_CAP == 40
+    assert NON_CREDIBLE_PER_CHANNEL_CAP == 8
+
+    def fake(cid: str, slug: str, repeat: int) -> dict:
+        return {
+            "cluster_id": cid,
+            "channel_slug": slug,
+            "repeat_count": repeat,
+            "completeness": 5,
+            "quote_length": 5,
+            "representative_claim_id": cid,
+            "representative": {
+                "rules_normalised": {
+                    "entry_blocks": [{"block": "indicator_condition", "indicator": "ADX", "operator": "above", "value": 25}],
+                    "stop_rule": {"block": "price_level"},
+                    "target_rule": {"block": "r_multiple", "value": 2},
+                }
+            },
+        }
+
+    clusters = {"clusters": [fake(f"cred{i:02d}", "credible", 20 - i) for i in range(12)] + [fake(f"non{i:02d}", "noncredible", 100 - i) for i in range(12)]}
+    selected = select_top_clusters(clusters, per_channel=8, overall=40, uncapped_channels={"credible"})
+    credible = [c for c in selected if c["channel_slug"] == "credible"]
+    non_credible = [c for c in selected if c["channel_slug"] == "noncredible"]
+    assert len(credible) == 12  # credible creator has no per-channel cap
+    assert len(non_credible) == 8  # non-credible creator keeps the 8-rule cap
+    assert len(selected) == 20  # total is below the 40 batch cap here

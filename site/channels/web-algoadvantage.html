@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="34">Scorecard computed on <strong>2026-12-29</strong> · <strong>34</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="49">Scorecard computed on <strong>2026-12-29</strong> · <strong>49</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>The Algorithmic Advantage</h1>
@@ -39,6 +39,13 @@
 </section>
 <h2>Tested rules</h2>
 <p class="empty">No tested rules yet.</p>
+<h2>Blocked rules (not tested)</h2>
+<p class="muted">These rules are blocked, so they are not tested and not scored.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Rule source</th><th>Blocker</th><th>Why it is blocked</th><th>Needed data</th><th>Rule card</th></tr></thead><tbody>
+<tr><td>045 - Rob Hanna - Trading the VIX in a Diversified Portfolio<br><span class="muted">7388f86b6412614c</span></td><td>VIX ETF</td><td>1d</td><td>quoted</td><td>data</td><td>Rule shorts a VIX ETF when SPX 3-day RSI &lt; 20 and VIX term structure is in contango, with exit at RSI &gt; 50 or backwardation; stored data has no VIX term-structure series or short VIX ETF bars.</td><td>VIX spot and 3-month/term-structure series.; Short VIX ETF (e.g. VIXY or SVXY) daily bars.</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>045 - Rob Hanna - Trading the VIX in a Diversified Portfolio<br><span class="muted">b7a254a0e673c208</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>both</td><td>Fed-day overnight trade needs historical FOMC meeting dates and next-day early-afternoon SPY bars to exit before the announcement; the quote also leaves “multi-day low” and the 10/20-day-high avoidance window unstated.</td><td>Historical FOMC meeting dates.; SPY intraday bars for next-day early-afternoon exits.</td><td><span class="muted">No rule card</span></td></tr>
+</tbody></table></div>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
 </body>

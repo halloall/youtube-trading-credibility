@@ -1,0 +1,54 @@
+claim_id: 26d5c0d8ef27f1b8
+channel: Quantified Strategies
+title: The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies
+source_url: https://quantifiedstrategies.substack.com/p/the-7-best-algo-trading-strategies
+source_type: blog
+published_at: '2026-03-12T11:32:35Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: GLD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_threshold
+  period: 2
+  op: <
+  value: 10.0
+  basis: 'At the daily close: RSI(2) is below 10 (standard 2-day RSI buy rule).'
+exit:
+- block: rsi_exit
+  period: 2
+  op: '>'
+  value: 80.0
+  basis: Sell at the close when RSI(2) is above 80.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.
+  Quote gives standard 2-day RSI buying below 10 and selling above 80.
+- 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-03-12.'

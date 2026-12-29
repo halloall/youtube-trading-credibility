@@ -1,0 +1,54 @@
+claim_id: bb98d46fa212b651
+channel: Quantified Strategies
+title: 'Trading Strategies: 10 Types, How They Work, and When They Fail'
+source_url: https://quantifiedstrategies.substack.com/p/trading-strategies
+source_type: blog
+published_at: '2026-05-18T10:00:00Z'
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: rsi_cross
+  period: 2
+  level: 10.0
+  direction: bullish
+  basis: Buy SPY when the 2-day RSI crosses below 10 at the close.
+exit:
+- block: rsi_exit
+  period: 2
+  op: '>'
+  value: 80.0
+  basis: Sell when the 2-day RSI crosses above 80 at the close.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote explicitly uses closing prices for both entries and exits. The extracted direction
+  says both, but the quoted rule only describes buying SPY when RSI(2) crosses below
+  10, so the spec is long-only.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-05-18.'

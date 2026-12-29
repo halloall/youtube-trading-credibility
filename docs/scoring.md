@@ -217,8 +217,10 @@ ETF proxies for some assets, calls that name no stored ticker stay out). See
 ## Cross-video idea dedup and test priority
 
 These two workflow rules decide which spec is written next. They never change
-the scoring thresholds, the 8-per-channel spec cap, the multiple-testing
-correction, the duplicate penalty, or how a finished result is scored.
+the scoring thresholds, the multiple-testing correction, the duplicate
+penalty, or how a finished result is scored. The spec caps follow the owner's
+rule: credible creators have no per-channel cap, non-credible creators keep
+the 8-rule cap, and the batch cap is 40 new specs per run.
 
 ### Cross-video idea dedup (backtesting only)
 
@@ -248,15 +250,33 @@ cards show the count as a sentence such as "1 rule, said in 4 videos".
    or whose backtest band is red or gray with tested claims.
 2. **Next:** creators with no verdict yet (no scorecard row, or zero tested
    claims and not forward-red).
-3. **Last:** creators whose backtest band is black. A black-band creator gets a
-   spec only for a new idea, not for a cluster whose idea repeats an already
-   tested rule. That repeat cluster is held back.
+3. **Last:** creators whose backtest band is black. A non-credible black-band
+   creator gets a spec only for a new idea, not for a cluster whose idea repeats
+   an already tested rule. That repeat cluster is held back.
 
-The 8-per-channel cap and 20-per-run overall cap stay exactly as they are; the
-priority order only decides which eligible clusters fill those slots first.
-`scripts/backtest/make_specs.py` prints `skipped_black_band_repeat` in its
-summary JSON on every run, and `scripts/backtest/priority_report.py` writes
-`docs/test-priority.md`.
+Owner rule: "If a youtuber is credible, do test them all. If a YouTuber is
+non-credible, you can just ignore some claims and only test a few you feel
+useful."
+
+- **Credible creators** (forward band red at any horizon, plus every gray
+  creator; a red backtest band also counts): no per-channel cap. Test every
+  complete cluster that is not already tested and not held back.
+- **Non-credible creators** (black backtest band and no red forward band):
+  keep the 8 tested-rule cap per channel, new ideas only, and keep black-band
+  repeats held back. A black creator can earn more tests if its forward band
+  turns red: it then counts as credible and gets all its complete clusters
+  tested.
+- **Batch cap:** 40 new specs per run, with one job per workflow so Actions
+  stays under 8 jobs. The cap can be set lower, never above 40.
+
+Current creators: credible are Algomatic Trading Database, The Algorithmic
+Advantage, PyQuant News, Quantified Strategies, The Rumers and HangukQuant
+Research; non-credible are 罗尼交易指南 and 投机实验室. The priority order only
+decides which eligible clusters fill the slots first. `scripts/backtest/make_specs.py`
+passes uncapped credible channel slugs to `select_top_clusters` and prints
+`skipped_black_band_repeat` in its summary JSON; `scripts/backtest/priority_report.py`
+writes `docs/test-priority.md` with the policy, the owner quote and both channel
+lists.
 
 ## Outputs and commands
 

@@ -1,0 +1,17 @@
+claim_id: e94db514f94d59e6
+channel: The Rumers
+title: This One Indicator Spots Every Big Reversal (Simple & Proven)
+source_url: https://www.youtube.com/watch?v=TksyFwpNQ1g
+source_type: video
+status: blocked
+rule_source: quoted
+asset: IWM
+timeframe: 1h
+blocker: data
+blocked_reason: No stored '1h' data for IWM; the engine has no intraday series for
+  this asset.
+direction_source: quoted
+needed_data:
+- IWM 1h bars for the rule window.
+notes:
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-09-06.'

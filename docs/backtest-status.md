@@ -1,5 +1,75 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
+## Owner-policy pass (2026-12-29, credible creators uncapped, batch cap 40)
+
+`data/backtest/summary.json`: **111 specs** = **56 done**, **4 no signal**, **51 blocked**, **0 not run**. Multiple-testing count: **56** (was 41). This pass added **40 new spec files** (15 ready + 25 blocked) from credible creators, front of the queue first, within the new batch cap of 40. No scoring threshold, forward rule or rule-text match changed.
+
+Policy now in `src/backtest/priority.py`, `src/claims/cluster.py` and `scripts/backtest/make_specs.py`: credible creators (forward band red at any horizon, or gray/red backtest band) have no per-channel cap; non-credible creators (black backtest band and no red forward band) keep the 8-rule cap, new ideas only, and black-band repeats held back; batch cap **40**; a black creator can earn more tests if its forward band turns red. Owner rule: "If a youtuber is credible, do test them all. If a YouTuber is non-credible, you can just ignore some claims and only test a few you feel useful."
+
+Bands after this pass (thresholds unchanged): Quantified Strategies stays **black**, score 17.71 (was 22.12), tested claims **18** (was 7), trades **5,873**; PyQuant News moves **gray to black**, score 38.08 (was 41.87), tested claims **6** (was 3), trades **2,942**; Algomatic Trading Database stays **gray**, now first score 27.46 with **1** tested claim (434 trades); The Rumers stays **gray** 36.17 (2 tested, 188 trades); The Algorithmic Advantage and HangukQuant Research stay **gray** with 0 tested claims; 罗尼交易指南 stays **black** 6.95 (3 tested, 2,353 trades); 投机实验室 stays **black** 2.38 (19 tested, 25,332 trades). Forward bands were rebuilt and are unchanged.
+
+Credible creators after the run: Algomatic Trading Database (gray, forward red), PyQuant News (black, forward red), Quantified Strategies (black, forward red), The Algorithmic Advantage (gray, forward red), The Rumers (gray, forward red), HangukQuant Research (gray, no forward red). Non-credible: 罗尼交易指南 (black), 投机实验室 (black). PyQuant and Quantified stay credible through their red forward bands even though their backtest band is black.
+
+### New ready specs run (all 15 use the documented default path and show the badge)
+
+| Spec id | Channel | Asset / timeframe | Trades | Return | Random pctl | Counted? |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| `709048237771f867` | Quantified Strategies | SPY / 5m | 47 | +2.08% | 86.0% | yes |
+| `cbc040232b8f111b` | Quantified Strategies | QQQ / 1d | 524 | -45.90% | 39.0% | yes |
+| `26d5c0d8ef27f1b8` | Quantified Strategies | GLD / 1d | 419 | -33.44% | 30.0% | yes |
+| `02c4ae01b95ce445` | Quantified Strategies | QQQ / 1d | 542 | +53.59% | 93.5% | yes |
+| `7d2de03051f4a2d0` | Quantified Strategies | SPY / 1d | 77 | +222.61% | 46.5% | yes |
+| `fd06d3e616e2bb2a` | Quantified Strategies | SPY / 1d | 439 | -28.96% | 31.0% | yes |
+| `3ace55e26575b86a` | PyQuant News | AAPL / 1d | 28 | +441.11% | 92.0% | yes |
+| `06844373f85010dc` | Quantified Strategies | SPY / 5m | 25 | -2.87% | 58.5% | yes |
+| `bb98d46fa212b651` | Quantified Strategies | SPY / 1d | 484 | -17.97% | 49.5% | yes |
+| `7be39b3ee9ba48ff` | PyQuant News | BTC-USD / 1h | 269 | +319.74% | 97.5% | yes |
+| `9b3a1574f91f43b8` | PyQuant News | SPY / 1d | 634 | -52.18% | 11.0% | yes |
+| `9d140ae408cb2c8f` | Algomatic Trading Database | QQQ / 1d | 434 | -25.96% | 57.0% | yes |
+| `84c78c47223708f7` | Quantified Strategies | GLD / 1d | 51 | +161.27% | 77.5% | yes |
+| `5e4f11c7bcf7390a` | Quantified Strategies | GLD / 1d | 289 | -11.79% | 62.5% | yes |
+| `8779212a84a2c555` | Quantified Strategies | SPY / 1d | 142 | +292.16% | 45.5% | yes |
+
+All 15 have at least 20 trades, so all 15 count. The two SPY 5m opening-range specs use stored SPY 5m bars (60 sessions, 2026-10-02..2026-12-28); the GLD specs use Yahoo GLD as the stored gold daily proxy; the BTC 1h spec uses stored Binance BTC bars. The rest use stored daily SPY, QQQ or AAPL bars.
+
+### New blocked specs (25)
+
+| Spec id | Channel | Asset / timeframe | Blocker | Why it stays blocked |
+| --- | --- | --- | --- | --- |
+| `992699b95352972a` | Quantified Strategies | QQQ / 1d | rule | Quote lists three different QQQ short studies without numeric RSI thresholds, trend/volume filters or calendar exit. |
+| `6402cb3dff051450` | Quantified Strategies | SPY / 1d | rule | Rule uses monthly closes and a 10-month MA; engine has no monthly resampling, daily bars would change the rule. |
+| `d984144ef4209d2f` | Quantified Strategies | SPY / 1d | rule | Three-period RSI next-open study gives no oversold threshold and no recovery exit level. |
+| `0e1ebac63e564586` | Quantified Strategies | ES / 1d | rule | Gap-fade discussion names an ES gap-down reversal but gives no entry, stop or exit. |
+| `1964df721b64778a` | Quantified Strategies | TLT / 1d | rule | Weak-Monday low-IBS pullback gives no eligible weekday, IBS threshold, timing or lookback. |
+| `9d27f260b2d41899` | The Rumers | ES / none | rule | RSI 70 near resistance gives no RSI period, entry trigger, stop distance or timeframe. |
+| `368b44bc7323a92d` | Quantified Strategies | QQQ / weekly | rule | Ranking by 52-week-high distance gives no entry threshold, holding period, exit or rebalance rule. |
+| `58ab545adf0dfe81` | Quantified Strategies | SPY / 5m | rule | 5-minute opening-range description gives no short entry, stop, target or exit. |
+| `070a4f933a35ffed` | Quantified Strategies | SPY / 1d | rule | “RSI 9 is simply the best level” gives no entry threshold or direction; RSI(2) exit lookback missing. |
+| `6d2d37c2099ab0f1` | The Rumers | none / none | rule | Only a VWAP/2:1 target and stop above the day’s high; no asset, direction, entry or timeframe. |
+| `d107a6244f95cd06` | Quantified Strategies | BTC-USD / 1d | rule | Bitcoin upper-band breakout gives no band period/width, exit rule or short-entry rule. |
+| `d66ee8fb44a53a92` | Quantified Strategies | BTC-USD / 1d | rule | Same Bitcoin breakout with no band parameters or executable short trigger. |
+| `aabf672662394194` | Quantified Strategies | BTC-USD / 1d | rule | Bitcoin upper-band breakout with middle-average exit gives no band/MA periods or exit threshold. |
+| `7c1be617e41ab824` | Quantified Strategies | SPY / 1d | rule | Names SPY afternoon momentum with distance-to-average filter, then text switches to Bitcoin with no SPY rule. |
+| `12dbe5d5ce9a591c` | Quantified Strategies | QQQ / 1d | rule | Summarizes four QQQ strategies without entry, exit or calendar rules. |
+| `1a738d761dc090f6` | Quantified Strategies | SPY / 1d | rule | Mixes a 20-day EMA study and an SMA downward-cross study with no SMA periods or clear choice. |
+| `3036b5f78d82e0a8` | PyQuant News | SPY / 1d | rule | Monthly long-SPY/short-TLT flip needs two simultaneous positions and a defined opening leg. |
+| `f0d296ec90d2c781` | Quantified Strategies | BTC-USD / 1d | rule | Bitcoin daily-cutoff example gives no strategy entry, exit or level definition. |
+| `ab029c390a2674bd` | Algomatic Trading Database | QQQ / 1d | indicator | ProRealCode RSI Divergence [3,40,70,20] plot and ±1 exit are not defined in the quote. |
+| `e94db514f94d59e6` | The Rumers | IWM / 1h | data | No stored 1h data for IWM. |
+| `7388f86b6412614c` | The Algorithmic Advantage | VIX ETF / 1d | data | Needs VIX term-structure series and short VIX ETF bars, neither stored. |
+| `3752d7c70de0ed63` | Quantified Strategies | SPY / 1d | both | VIX breakout has no window/threshold; no VIX series; 11:30 exit needs SPY intraday bars. |
+| `0d1e7f02ea4e3a74` | The Rumers | YM / 5m | both | YM 5m VWAP-extension trade has no numeric entry trigger; YM 5m data not stored. |
+| `fd12780896a2a9cc` | Quantified Strategies | SPY / weekly | both | Weekly RSI study gives no RSI threshold or price-exit rule; no weekly yahoo bars. |
+| `b7a254a0e673c208` | The Algorithmic Advantage | SPY / 1d | both | Fed-day trade needs FOMC dates and next-day intraday SPY bars; “multi-day low” unstated. |
+
+Blocked new specs by blocker: **18 rule**, **1 indicator**, **2 data**, **4 both**.
+
+### Queue after the pass
+
+`docs/test-priority.md`: **303** clusters total, **298** complete, **191** waiting, **104** already covered by an existing spec, **3** black-band repeats held back (all 投机实验室), **5** incomplete. Waiting per creator: Algomatic Trading Database **2**, The Algorithmic Advantage **0**, PyQuant News **3**, Quantified Strategies **9**, The Rumers **0**, HangukQuant Research **0**, 罗尼交易指南 **5**, 投机实验室 **172**. Incomplete per creator: Algomatic **2**, PyQuant **1**, Quantified Strategies **2**, others **0**. The 191 waiting includes non-credible channels; credible creators have **14** complete clusters left waiting (Algomatic 2, PyQuant 3, Quantified 9) because the 40-spec batch cap was reached this run. The next run can build those 14 without a per-channel cap; non-credible creators keep their 8-rule cap and new-ideas-only holdback.
+
+Site rebuilt: **80 pages**, **16 channels**, **49 tested claims**, **37,122 trades**, **56 tested-rule rows**, **62 rule cards**. No new data source was added and no look-ahead was used. Fees and slippage stay on. Engine blocks added: `williams_r`, `bollinger_breakout`, `zscore`, `momentum_cross`, `weekday_pullback`, `opening_range_breakout`, `williams_r_exit`, `bollinger_exit`, `zscore_exit`, `session_end_exit`, plus `prev_high_exit.lookback`; tests in `tests/test_backtest_extra_blocks.py`. Full pytest and `scripts/validate.py --samples` passed.
+
 ## Priority-queue pass (2026-12-29, after cross-video idea dedup)
 
 `data/backtest/summary.json`: **71 specs** = **41 done**, **4 no signal**, **26 blocked**, **0 not run**. Multiple-testing count: **41** (was 34). This pass added **20 new spec files** (7 ready + 13 blocked) from the front creators, within the unchanged caps (8 per channel, 20 total). No scoring threshold, cap, or forward rule changed.
