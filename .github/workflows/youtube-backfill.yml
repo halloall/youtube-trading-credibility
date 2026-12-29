@@ -48,8 +48,23 @@ on:
         default: "0"
         required: true
         type: string
+      webdl_max_requests:
+        description: "Max loader.to/p.savenow.to audio requests this run via VIDEODOWNLOADAPI_KEY (free key 25 requests; 0 = off)"
+        default: "0"
+        required: false
+        type: string
+      proxy_max_tries:
+        description: "Max free HTTP proxies to try per video for the yt-dlp audio path (0 = proxy pool off)"
+        default: "8"
+        required: false
+        type: string
+      proxy_pool_size:
+        description: "Probe only the first N proxies from each free list source (monosans http/socks5, proxifly, proxyscrape)"
+        default: "120"
+        required: false
+        type: string
       whisper:
-        description: "Opt-in whisper fallback for videos with no captions (slow)"
+        description: "Opt-in whisper fallback for videos with no captions (slow; uses yt-dlp via free proxy, then savenow API if --webdl-max-requests > 0)"
         default: false
         required: false
         type: boolean
@@ -134,12 +149,13 @@ jobs:
       - name: Backfill uploads + transcripts
         id: run
         shell: bash
-        # APIFY_TOKEN, SUPADATA_API_KEY and TUBEALFRED_API_KEY come from repository secrets.
+        # APIFY_TOKEN, SUPADATA_API_KEY, TUBEALFRED_API_KEY and VIDEODOWNLOADAPI_KEY come from repository secrets.
         # If a key is missing the script logs a warning and skips that source; the job does not fail.
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
+          VIDEODOWNLOADAPI_KEY: ${{ secrets.VIDEODOWNLOADAPI_KEY }}
         run: |
           set +e
           export YTDLP_BIN="$HOME/.cache/yt-dlp/yt-dlp"
@@ -150,6 +166,9 @@ jobs:
                 --apify-max-runs "${{ inputs.apify_max_runs || '1800' }}"
                 --supadata-max-credits "${{ inputs.supadata_max_credits || '50' }}"
                 --tubealfred-max-credits "${{ inputs.tubealfred_max_credits || '0' }}"
+                --webdl-max-requests "${{ inputs.webdl_max_requests || '0' }}"
+                --proxy-max-tries "${{ inputs.proxy_max_tries || '8' }}"
+                --proxy-pool-size "${{ inputs.proxy_pool_size || '120' }}"
                 --whisper-max "${{ inputs.whisper_max || '5' }}"
                 --upgrade-ytdlp-on-fail)
           if [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
