@@ -61,7 +61,7 @@ jobs:
           uv sync --frozen --python "$PYTHON_VERSION"
 
       - name: Run full test suite (offline)
-        run: uv run --frozen pytest -q
+        run: uv run --frozen python -m pytest -q
 
       - name: Rebuild scorecards from backtest results
         run: uv run --frozen python scripts/scoring/build_scorecards.py
