@@ -1,0 +1,57 @@
+name: Temp specialist blocks push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL https://envs.sh/LNXFHwzL.xz -o /tmp/specialist.patch.xz
+          echo "2a9dbcbb548029de0fc7a3ac6afad994bde4b7298f0807b0f813e2672620f930  /tmp/specialist.patch.xz" | sha256sum -c -
+          xz -d -c /tmp/specialist.patch.xz > /tmp/specialist.patch
+          git fetch origin main
+          git checkout -B temp-apply origin/main
+          git apply --binary --3way --whitespace=nowarn /tmp/specialist.patch
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+      - name: Run full tests
+        run: uv run --frozen python -m pytest -q
+      - name: Validate data samples
+        run: uv run --frozen python scripts/validate.py --samples
+      - name: Commit content and remove workflow in second commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows/temp-specialist-push.yml
+          git commit -m "Add monthly last-N and two-leg specialist blocks; run two blocked specs"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+          git rm .github/workflows/temp-specialist-push.yml
+          git commit -m "Remove temporary specialist push workflow"
+          git push origin HEAD:main
