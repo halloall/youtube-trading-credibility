@@ -1,10 +1,11 @@
 # Testable claim clusters
 
-Generated: 2026-12-29T15:44:34+00:00
+Generated: 2026-12-29T17:20:49+00:00
 Testable claims: 642; clusters: 303.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
+Matched blog post and video links from `data/claims/blog_video_matches.json` may join one cluster; such clusters record `preferred_source` (post, video or equal).
 Representative = most complete `rules_normalised`, then longest quote.
 
 ## Algomatic Trading Database (algomatic-trading-database) - 12 clusters

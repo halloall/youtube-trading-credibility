@@ -230,3 +230,91 @@ does not change. Run the cluster builder with
 `multi_video_clusters` per channel. Test priority for which cluster gets a spec
 next is documented in `docs/scoring.md` and `docs/test-priority.md`.
 
+
+## Blog-to-video matching (2026-12-29)
+
+Some creators publish the same idea as a written post and as a video. Without a
+link, a post claim and a video claim can count as two ideas. The offline matcher
+`src/claims/matching.py` (CLI `scripts/claims/match_blogs.py`) links each stored
+post in `data/blog/` to at most one YouTube video in `data/youtube/` (catalog +
+transcripts) of the same channel or the same creator. It uses only rule text,
+extracted tickers, normalised titles and dates. No LLM, no API key, no network.
+`data/blog/` and `data/youtube/` are read only; neither stored text is changed.
+
+### Confidence rule
+
+A pair is kept only when all of these hold:
+
+1. Same creator: same channel id, or the same normalised channel name (per
+   `data/youtube/sources.yaml`, written-only creators such as `web-quantifiedstrategies`
+   have no catalog videos, so they cannot match today).
+2. `score >= 0.45`, where
+   `score = 0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim`.
+3. `title_sim >= 0.50`: token Jaccard of the normalised titles (channel suffix,
+   date suffix, hashtags and stopwords removed; CJK text uses bigrams).
+4. `text_sim >= 0.15`: `max(shingle_containment, 0.6*token_coverage)` of the 3-token
+   shingles / content tokens of the shorter text. This lets a written post match
+   a spoken transcript that is not word-for-word.
+5. `asset_sim` is the Jaccard of the tickers found by the claim extractor in
+   title + text on both sides (0 when either side names no ticker).
+6. `date_sim = 1 - gap_days/14` inside the 14-day window, else 0. A missing post
+   date is not guessed; the pair can still match on title and text (this is why
+   undated 美股投资网 posts match by headline).
+
+Links are one-to-one: the highest score is assigned first, so a post and a video
+are each used at most once. Every pair records `score`, `evidence`
+(`same_channel_id`, `same_channel_name`, `title_similarity`, `text_similarity`,
+`shingle_containment`, `token_coverage`, `shared_assets`, `asset_similarity`,
+`date_gap_days`, `date_similarity`, `creator_match`) and `preferred_source`.
+
+### Preferred side
+
+`preferred_source` is `post`, `video` or `equal`, with `preferred_reason`.
+The post is preferred when its text is at least 1.10x longer than the video
+transcript, or when it has strictly more rule parts and is at least 0.90x the
+length; the video wins under the same rule in reverse; otherwise `equal`. Rule
+parts (out of 7) come from the existing extractor vocabulary: asset, timeframe,
+direction, entry, exit, stop, target. The reason string records both lengths,
+both rule-part counts and whether the video transcript is `partial`.
+
+### Cluster merge
+
+`src/claims/cluster.py` loads `data/claims/blog_video_matches.json` when it
+exists (`load_match_links`). Inside the unchanged per-channel 14-day rolling
+idea dedup, a post claim and its matched video claim are eligible to join one
+cluster even when the normalised idea key differs, and their rule-text shingle
+threshold is relaxed to `MATCH_LINK_JACCARD = 0.35` (same asset, timeframe and
+direction are still required). The cluster keeps `repeat_count`,
+`source_videos` and `source_video_count`, and adds `preferred_source`,
+`preferred_reason`, `source_types` and `cross_source_links`. The preferred side
+leads representative selection, so the fuller text is the cluster representative.
+If the pair's dates are more than 14 days apart, it does not collapse. Forward
+scoring is unchanged (per call, per video or post). `data/claims/clusters.json`
+records `blog_video_matches` (`matches_loaded`, `collapsed_clusters`,
+`by_channel`) and per-channel `cross_source_clusters`.
+
+### Current result (2026-12-29)
+
+- Posts checked: **825** (all stored posts across 8 channel slugs); 42 posts
+  belong to creators with stored videos with text; videos with transcript text:
+  766.
+- Matched pairs: **7** (brooks-trading-course 2, tradesmax 5; the other 35 of the 42
+  posts whose creator has stored videos have no pair above the rule). 罗尼交易指南
+  (5 Telegram notes) and the five written-only Substack creators (Quantified
+  Strategies, PyQuant News, Algomatic Trading Database, The Algorithmic
+  Advantage, HangukQuant Research) produced no pairs: the written-only creators
+  have no catalog videos, and 罗尼 notes did not clear the rule.
+- Preferred side: 6 `post`, 1 `video` (a 146-character Brooks "special" post
+  against a long video transcript), 0 `equal`.
+- Clusters collapsed: **0**, per channel all zero. Reason: all 7 matched posts
+  belong to Brooks Trading Course and 美股投资网, which are stored but excluded
+  from claim scanning in `config/claims_sources.yaml` (`scan: false`), so none of
+  the matched posts or videos has a stored testable claim. Re-clustering gives
+  the same 303 clusters on 642 testable claims (unchanged); the merge path is
+  covered by tests and will collapse pairs when scanned posts and videos both
+  carry testable claims.
+
+Outputs: `data/claims/blog_video_matches.json` and
+`data/claims/blog_video_matches.md`. Re-run with
+`python3 scripts/claims/match_blogs.py`, then
+`python3 scripts/claims/build_clusters.py --idea-window-days 14`.

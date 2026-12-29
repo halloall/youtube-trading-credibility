@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     summary = {
         "testable_claims": doc["testable_claims"],
         "cluster_count": doc["cluster_count"],
+        "blog_video_matches": doc.get("blog_video_matches"),
         "by_channel": doc["by_channel"],
         "clusters_json": "data/claims/clusters.json",
         "clusters_md": "data/claims/clusters.md",

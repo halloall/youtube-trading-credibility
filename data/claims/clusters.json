@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:44:34+00:00",
+  "generated_at": "2026-12-29T17:20:49+00:00",
   "source": "data/claims/index.jsonl",
   "testable_claims": 642,
   "cluster_count": 303,
@@ -13,7 +13,13 @@
     "window_days": 14,
     "rule": "Same channel, asset, side, normalised rule text and stop/exit values collapse into one backtest cluster inside the rolling window; the newest claim date is kept, repeat_count and source_videos are stored. Forward scoring stays per call and per video or post."
   },
-  "representative_selection": "completeness of rules_normalised desc, quote length desc, claim_id asc",
+  "blog_video_matches": {
+    "matches_loaded": 7,
+    "collapsed_clusters": 0,
+    "by_channel": {},
+    "rule": "A blog post claim and its matched video claim (data/claims/blog_video_matches.json) in the same channel and inside the idea window collapse when they state the same normalised idea; the matched pair uses a looser rule-text threshold and stores preferred_source with the fullest side leading the cluster."
+  },
+  "representative_selection": "fuller side of a matched post/video pair first, then completeness of rules_normalised desc, quote length desc, claim_id asc",
   "by_channel": {
     "algomatic-trading-database": {
       "channel": "Algomatic Trading Database",
@@ -21,7 +27,8 @@
       "testable_claims": 22,
       "clusters": 12,
       "repeated_clusters": 6,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     },
     "algorithmic-advantage": {
       "channel": "The Algorithmic Advantage",
@@ -29,7 +36,8 @@
       "testable_claims": 2,
       "clusters": 2,
       "repeated_clusters": 0,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     },
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
@@ -37,7 +45,8 @@
       "testable_claims": 19,
       "clusters": 12,
       "repeated_clusters": 5,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     },
     "pyquant-news": {
       "channel": "PyQuant News",
@@ -45,7 +54,8 @@
       "testable_claims": 26,
       "clusters": 15,
       "repeated_clusters": 6,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     },
     "quantified-strategies": {
       "channel": "Quantified Strategies",
@@ -53,7 +63,8 @@
       "testable_claims": 110,
       "clusters": 55,
       "repeated_clusters": 23,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     },
     "speculation-lab": {
       "channel": "投机实验室",
@@ -61,7 +72,8 @@
       "testable_claims": 450,
       "clusters": 198,
       "repeated_clusters": 117,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     },
     "the-rumers": {
       "channel": "The Rumers",
@@ -69,7 +81,8 @@
       "testable_claims": 13,
       "clusters": 9,
       "repeated_clusters": 4,
-      "multi_video_clusters": 0
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
     }
   },
   "clusters": [

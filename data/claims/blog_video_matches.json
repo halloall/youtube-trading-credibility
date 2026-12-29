@@ -1,0 +1,360 @@
+{
+  "generated_at": "2026-12-29T17:20:48+00:00",
+  "source": "data/blog/ + data/youtube/ (catalog and transcripts)",
+  "rule": "same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15",
+  "thresholds": {
+    "score": 0.45,
+    "title_similarity_min": 0.5,
+    "text_similarity_min": 0.15,
+    "date_window_days": 14,
+    "weights": {
+      "text": 0.35,
+      "title": 0.4,
+      "assets": 0.15,
+      "date": 0.1
+    },
+    "length_ratio_for_fuller_text": 1.1,
+    "shingle_size": 3
+  },
+  "counts": {
+    "posts_checked": 825,
+    "posts_with_text": 825,
+    "posts_with_creator_videos": 42,
+    "videos_with_text": 766,
+    "pairs_matched": 7,
+    "pairs_with_both_testable_claims": 0
+  },
+  "by_channel": {
+    "algomatic-trading-database": {
+      "channel": "Algomatic Trading Database",
+      "posts_checked": 64,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "algorithmic-advantage": {
+      "channel": "The Algorithmic Advantage",
+      "posts_checked": 80,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "brooks-trading-course": {
+      "channel": "Brooks Trading Course",
+      "posts_checked": 10,
+      "matched_pairs": 2,
+      "preferred_post": 1,
+      "preferred_video": 1,
+      "preferred_equal": 0
+    },
+    "hangukquant-research": {
+      "channel": "HangukQuant Research",
+      "posts_checked": 153,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "luoni-trading-guide": {
+      "channel": "罗尼交易指南",
+      "posts_checked": 5,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "pyquant-news": {
+      "channel": "PyQuant News",
+      "posts_checked": 408,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "quantified-strategies": {
+      "channel": "Quantified Strategies",
+      "posts_checked": 78,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "tradesmax": {
+      "channel": "美股投资网",
+      "posts_checked": 27,
+      "matched_pairs": 5,
+      "preferred_post": 5,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    }
+  },
+  "matches": [
+    {
+      "post_id": "93060f7e7de5e50e",
+      "post_url": "https://www.brookstradingcourse.com/analysis/bitcoin-attempt-to-test-60000-breakout-point/",
+      "post_title": "Bitcoin Weekly Attempt to Test $60,000 Breakout Point | Brooks Trading Course",
+      "post_date": "2026-12-27T09:30:00Z",
+      "post_chars": 7557,
+      "post_rule_parts": 7,
+      "channel": "Brooks Trading Course",
+      "channel_id": "UC2-JF8X_LDFEtSa3Ohfwvpg",
+      "channel_slug": "brooks-trading-course",
+      "video_id": "Xb5vsAS2qXo",
+      "video_url": "https://www.youtube.com/watch?v=Xb5vsAS2qXo",
+      "video_title": "Bitcoin Weekly Attempt to Test $60,000 Breakout Point - December 27, 2026",
+      "video_date": "2026-12-27T09:15:22Z",
+      "video_chars": 7038,
+      "video_rule_parts": 6,
+      "video_partial": false,
+      "score": 0.711,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 1.0,
+        "text_similarity": 0.3887,
+        "shingle_containment": 0.0906,
+        "token_coverage": 0.6478,
+        "shared_assets": [
+          "BTC"
+        ],
+        "asset_similarity": 0.5,
+        "date_gap_days": 0,
+        "date_similarity": 1.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 7557 chars vs video 7038 chars (post 1.07x); rule parts post 7/7 vs video 6/7; video transcript partial=false"
+    },
+    {
+      "post_id": "08f6b89818ba6f4d",
+      "post_url": "https://www.brookstradingcourse.com/trading-strategies/price-action-rose-christmas-2026-special/",
+      "post_title": "Price Action Rose Christmas 2026 Special | Brooks Trading Course",
+      "post_date": "2026-12-26T16:09:04Z",
+      "post_chars": 146,
+      "post_rule_parts": 1,
+      "channel": "Brooks Trading Course",
+      "channel_id": "UC2-JF8X_LDFEtSa3Ohfwvpg",
+      "channel_slug": "brooks-trading-course",
+      "video_id": "92eb5353mSQ",
+      "video_url": "https://www.youtube.com/watch?v=92eb5353mSQ",
+      "video_title": "Price Action Rose Christmas 2026 Special - December 26, 2026",
+      "video_date": "2026-12-28T17:48:31Z",
+      "video_chars": 139604,
+      "video_rule_parts": 7,
+      "video_partial": false,
+      "score": 0.6713,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 1.0,
+        "text_similarity": 0.4588,
+        "shingle_containment": 0.1818,
+        "token_coverage": 0.7647,
+        "shared_assets": [
+          "ES"
+        ],
+        "asset_similarity": 0.1667,
+        "date_gap_days": 2,
+        "date_similarity": 0.8571,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "video",
+      "preferred_reason": "post 146 chars vs video 139604 chars (post 0.00x); rule parts post 1/7 vs video 7/7; video transcript partial=false"
+    },
+    {
+      "post_id": "c6c3c819c2e8fc6a",
+      "post_url": "https://www.tradesmax.com/component/k2/item/31987-美股暴力反弹！315亿美元潜在买盘，标普发出二次见底信号，2027年大反转要来了？-",
+      "post_title": "美股暴力反弹！315亿美元潜在买盘，标普发出二次见底信号，2027年大反转要来了？ #spy #qqq - 美股投资网",
+      "post_date": null,
+      "post_chars": 7486,
+      "post_rule_parts": 5,
+      "channel": "美股投资网",
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_slug": "tradesmax",
+      "video_id": "qmbb7SptNSg",
+      "video_url": "https://www.youtube.com/watch?v=qmbb7SptNSg",
+      "video_title": "美股暴力反弹！315亿美元潜在买盘，标普发出二次见底信号，2027年大反转要来了？#spy #qqq",
+      "video_date": "2026-12-17T23:21:01Z",
+      "video_chars": 6845,
+      "video_rule_parts": 4,
+      "video_partial": false,
+      "score": 0.5914,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 1.0,
+        "text_similarity": 0.2611,
+        "shingle_containment": 0.1821,
+        "token_coverage": 0.4352,
+        "shared_assets": [
+          "AVGO",
+          "MU",
+          "QQQ",
+          "SPY"
+        ],
+        "asset_similarity": 0.6667,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 7486 chars vs video 6845 chars (post 1.09x); rule parts post 5/7 vs video 4/7; video transcript partial=false"
+    },
+    {
+      "post_id": "ff5ce7ef3de1101a",
+      "post_url": "https://www.tradesmax.com/component/k2/item/31727-八大科技巨头紧急联合发声！ai正在动摇全球加密体系，下一轮科技投资机会来了？",
+      "post_title": "八大科技巨头紧急联合发声！AI正在动摇全球加密体系，下一轮科技投资机会来了？ - 美股投资网",
+      "post_date": null,
+      "post_chars": 7443,
+      "post_rule_parts": 6,
+      "channel": "美股投资网",
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_slug": "tradesmax",
+      "video_id": "LmrSAqUhhQw",
+      "video_url": "https://www.youtube.com/watch?v=LmrSAqUhhQw",
+      "video_title": "美股 八大科技巨头紧急联合发声！AI正在动摇全球加密体系，下一轮科技投资机会来了？#net",
+      "video_date": "2026-12-03T23:14:08Z",
+      "video_chars": 7168,
+      "video_rule_parts": 3,
+      "video_partial": false,
+      "score": 0.5857,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 0.9677,
+        "text_similarity": 0.2708,
+        "shingle_containment": 0.2024,
+        "token_coverage": 0.4513,
+        "shared_assets": [
+          "ACN",
+          "AMD",
+          "COIN",
+          "CRWD",
+          "GOOGL",
+          "HOOD",
+          "IBM",
+          "MSTR",
+          "PANW"
+        ],
+        "asset_similarity": 0.6923,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 7443 chars vs video 7168 chars (post 1.04x); rule parts post 6/7 vs video 3/7; video transcript partial=false"
+    },
+    {
+      "post_id": "73d877436621f8f4",
+      "post_url": "https://www.tradesmax.com/component/k2/item/31572-美股-英伟达危机真的解除了？华尔街却可能犯了一个致命错误！",
+      "post_title": "美股 英伟达危机真的解除了？华尔街却可能犯了一个致命错误！#nvda - 美股投资网",
+      "post_date": null,
+      "post_chars": 5771,
+      "post_rule_parts": 4,
+      "channel": "美股投资网",
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_slug": "tradesmax",
+      "video_id": "vH0L7Csz5yQ",
+      "video_url": "https://www.youtube.com/watch?v=vH0L7Csz5yQ",
+      "video_title": "美股 英伟达危机真的解除了？华尔街却可能犯了一个致命错误！#nvda",
+      "video_date": "2026-11-25T23:15:08Z",
+      "video_chars": 5484,
+      "video_rule_parts": 0,
+      "video_partial": false,
+      "score": 0.5626,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 1.0,
+        "text_similarity": 0.2504,
+        "shingle_containment": 0.1381,
+        "token_coverage": 0.4173,
+        "shared_assets": [
+          "NVDA"
+        ],
+        "asset_similarity": 0.5,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 5771 chars vs video 5484 chars (post 1.05x); rule parts post 4/7 vs video 0/7; video transcript partial=false"
+    },
+    {
+      "post_id": "dec3342339574ff5",
+      "post_url": "https://www.tradesmax.com/component/k2/item/32167-华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？",
+      "post_title": "华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？ - 美股投资网",
+      "post_date": null,
+      "post_chars": 6738,
+      "post_rule_parts": 5,
+      "channel": "美股投资网",
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_slug": "tradesmax",
+      "video_id": "4v8Ghg8jdT0",
+      "video_url": "https://www.youtube.com/watch?v=4v8Ghg8jdT0",
+      "video_title": "美股 华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？#spy",
+      "video_date": "2026-12-29T00:35:32Z",
+      "video_chars": 6218,
+      "video_rule_parts": 3,
+      "video_partial": false,
+      "score": 0.5417,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 0.96,
+        "text_similarity": 0.279,
+        "shingle_containment": 0.2041,
+        "token_coverage": 0.465,
+        "shared_assets": [
+          "GOOGL",
+          "SPY"
+        ],
+        "asset_similarity": 0.4,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 6738 chars vs video 6218 chars (post 1.08x); rule parts post 5/7 vs video 3/7; video transcript partial=false"
+    },
+    {
+      "post_id": "cfb3c296fe31ebfa",
+      "post_url": "https://www.tradesmax.com/component/k2/item/31626-我们深扒了25座ai数据中心，发现了一个比债务违约更可怕的真相！甲骨文与crwv还能撑多久？",
+      "post_title": "我们深扒了25座AI数据中心，发现了一个比债务违约更可怕的真相！甲骨文与CRWV还能撑多久？ - 美股投资网",
+      "post_date": null,
+      "post_chars": 8800,
+      "post_rule_parts": 4,
+      "channel": "美股投资网",
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_slug": "tradesmax",
+      "video_id": "Ssm32OI0Ic8",
+      "video_url": "https://www.youtube.com/watch?v=Ssm32OI0Ic8",
+      "video_title": "美股 我深扒了25座AI数据中心，发现了一个比债务违约更可怕的真相！甲骨文与CRWV还能撑多久？#orcl",
+      "video_date": "2026-11-29T23:00:31Z",
+      "video_chars": 8575,
+      "video_rule_parts": 3,
+      "video_partial": false,
+      "score": 0.4889,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 0.8824,
+        "text_similarity": 0.2661,
+        "shingle_containment": 0.1986,
+        "token_coverage": 0.4434,
+        "shared_assets": [
+          "AMD",
+          "META"
+        ],
+        "asset_similarity": 0.2857,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 8800 chars vs video 8575 chars (post 1.03x); rule parts post 4/7 vs video 3/7; video transcript partial=false"
+    }
+  ]
+}

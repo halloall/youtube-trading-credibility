@@ -36,6 +36,10 @@ DEFAULT_OVERALL_CAP = 40
 # cluster. Claims without a stored date stay in the same idea cluster because
 # no date is guessed.
 DEFAULT_IDEA_WINDOW_DAYS = 14
+# Matched blog post and video (data/claims/blog_video_matches.json) may join
+# one cluster with a looser rule-text shingle threshold, because the matcher
+# already proved they are the same topic and the same normalised idea.
+MATCH_LINK_JACCARD = 0.35
 
 
 def _norm(value: Any) -> str:
@@ -262,6 +266,64 @@ def load_date_lookup(data_dir: str | Path) -> dict[str, date]:
     return lookup
 
 
+def load_match_links(data_dir: str | Path) -> list[dict[str, Any]]:
+    """Load blog-to-video match links written by claims.matching (may be empty)."""
+    path = Path(data_dir) / "claims" / "blog_video_matches.json"
+    if not path.is_file():
+        return []
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    matches = doc.get("matches") if isinstance(doc, dict) else None
+    if not isinstance(matches, list):
+        return []
+    return [m for m in matches if isinstance(m, dict) and m.get("post_id") and m.get("video_id")]
+
+
+def _link_lookup(match_links: list[dict[str, Any]] | None) -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
+    """Map source ids/urls to a link id, and link id to its preference record."""
+    lookup: dict[str, str] = {}
+    prefs: dict[str, dict[str, Any]] = {}
+    for m in match_links or []:
+        post_id, video_id = str(m.get("post_id") or ""), str(m.get("video_id") or "")
+        if not post_id or not video_id:
+            continue
+        link_id = f"link:{post_id}:{video_id}"
+        for key in (post_id, m.get("post_url"), video_id, m.get("video_url")):
+            if key:
+                lookup.setdefault(str(key), link_id)
+        prefs[link_id] = {
+            "link_id": link_id,
+            "post_id": post_id,
+            "post_url": m.get("post_url") or "",
+            "video_id": video_id,
+            "video_url": m.get("video_url") or "",
+            "preferred_source": str(m.get("preferred_source") or "equal"),
+            "preferred_reason": str(m.get("preferred_reason") or ""),
+            "score": m.get("score"),
+        }
+    return lookup, prefs
+
+
+def _claim_link_id(claim: dict[str, Any], lookup: dict[str, str]) -> str | None:
+    for key in ("source_id", "source_url", "video_id", "post_id"):
+        value = claim.get(key)
+        if value and str(value) in lookup:
+            return lookup[str(value)]
+    return None
+
+
+def _claim_side(claim: dict[str, Any], pref: dict[str, Any]) -> str | None:
+    """Return 'post' or 'video' when the claim is one side of a match link."""
+    keys = {str(claim.get(k)) for k in ("source_id", "source_url", "video_id", "post_id") if claim.get(k)}
+    if keys & {pref.get("post_id"), pref.get("post_url")}:
+        return "post"
+    if keys & {pref.get("video_id"), pref.get("video_url")}:
+        return "video"
+    return None
+
+
 def _block_fields(block: dict[str, Any] | None, prefix: str) -> set[str]:
     if not isinstance(block, dict):
         return set()
@@ -392,13 +454,17 @@ def build_clusters(
     field_threshold: float = DEFAULT_FIELD_OVERLAP,
     idea_window_days: int = DEFAULT_IDEA_WINDOW_DAYS,
     date_lookup: dict[str, date] | None = None,
+    match_links: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Group testable claims into clusters (per channel).
 
     Cross-source claims join a cluster only when they have the same normalised
     idea (channel, asset, side, normalised rule text, stop/exit values) and
-    their dates are inside the rolling ``idea_window_days`` window.
+    their dates are inside the rolling ``idea_window_days`` window. A blog
+    post claim and its matched video claim (``match_links``) may join with a
+    looser rule-text threshold (``MATCH_LINK_JACCARD``).
     """
+    link_lookup, link_prefs = _link_lookup(match_links)
     by_channel: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for claim in claims:
         if str(claim.get("testability") or "") == "testable":
@@ -411,6 +477,7 @@ def build_clusters(
         claim_dates = {id(c): claim_date(c, date_lookup) for c in channel_claims}
         claim_sources = {id(c): source_video_key(c) for c in channel_claims}
         claim_ideas = {id(c): idea_key(c) for c in channel_claims}
+        claim_links = {id(c): _claim_link_id(c, link_lookup) for c in channel_claims}
         # First split by required context: asset, timeframe, direction.
         by_context: dict[tuple[Any, Any, Any], list[dict[str, Any]]] = defaultdict(list)
         for claim in channel_claims:
@@ -438,14 +505,24 @@ def build_clusters(
                             continue
                     same_source = any(claim_sources[id(m)] == claim_source for m in members)
                     same_idea = any(claim_ideas[id(m)] == claim_ideas[id(claim)] for m in members)
-                    if not (same_source or same_idea):
+                    claim_link = claim_links[id(claim)]
+                    same_link = claim_link is not None and any(
+                        claim_links[id(m)] == claim_link for m in members
+                    )
+                    if not (same_source or same_idea or same_link):
                         continue
+                    link_jaccard = min(jaccard_threshold, MATCH_LINK_JACCARD)
                     if not any(
                         similarity_reason(
                             claim,
                             member,
                             shingle_k=shingle_k,
-                            jaccard_threshold=jaccard_threshold,
+                            jaccard_threshold=(
+                                link_jaccard
+                                if claim_links[id(member)] is not None
+                                and claim_links[id(member)] == claim_link
+                                else jaccard_threshold
+                            ),
                             field_threshold=field_threshold,
                         )
                         for member in members
@@ -460,7 +537,30 @@ def build_clusters(
                     groups.append({"members": [claim], "newest": claim_dt})
             for cluster_group in groups:
                 members = cluster_group["members"]
-                ordered = sorted(members, key=representative_sort_key)
+                member_link_ids = sorted(
+                    {claim_links[id(m)] for m in members if claim_links[id(m)] is not None}
+                )
+                linked_prefs = []
+                for lid in member_link_ids:
+                    pref = link_prefs.get(lid)
+                    if not pref:
+                        continue
+                    sides = {_claim_side(m, pref) for m in members}
+                    if "post" in sides and "video" in sides:
+                        linked_prefs.append(pref)
+
+                def member_sort_key(member: dict[str, Any]) -> tuple[Any, ...]:
+                    # A fuller side (preferred_source post|video) leads, so the
+                    # cluster representative and rule card use the fuller text.
+                    rank = 0
+                    for pref in linked_prefs:
+                        preferred = pref.get("preferred_source")
+                        if preferred in ("post", "video") and _claim_side(member, pref) == preferred:
+                            rank = -1
+                            break
+                    return (rank, *representative_sort_key(member))
+
+                ordered = sorted(members, key=member_sort_key)
                 rep = ordered[0]
                 rn = rep.get("rules_normalised") or {}
                 member_ids = sorted(str(m.get("claim_id") or "") for m in members)
@@ -473,8 +573,7 @@ def build_clusters(
                         key=lambda m: (claim_dates[id(m)], str(m.get("claim_id") or "")),
                     )[-1]
                 source_videos = sorted({claim_sources[id(m)] for m in members if claim_sources[id(m)]})
-                channel_clusters.append(
-                    {
+                cluster_record = {
                         "cluster_id": _cluster_id(slug, member_ids),
                         "channel": rep.get("channel") or "",
                         "channel_slug": slug,
@@ -496,7 +595,23 @@ def build_clusters(
                         "quote_length": len(str(rep.get("quoted_text") or "")),
                         "representative": rep,
                     }
-                )
+                if linked_prefs:
+                    first = linked_prefs[0]
+                    cluster_record["source_types"] = sorted(
+                        {str(m.get("source_type") or "unknown") for m in members}
+                    )
+                    cluster_record["preferred_source"] = first.get("preferred_source")
+                    cluster_record["preferred_reason"] = first.get("preferred_reason")
+                    cluster_record["cross_source_links"] = [
+                        {
+                            "post_id": pref.get("post_id"),
+                            "video_id": pref.get("video_id"),
+                            "preferred_source": pref.get("preferred_source"),
+                            "score": pref.get("score"),
+                        }
+                        for pref in linked_prefs
+                    ]
+                channel_clusters.append(cluster_record)
         channel_clusters.sort(
             key=lambda c: (
                 -int(c["repeat_count"]),
@@ -525,6 +640,7 @@ def render_clusters_markdown(doc: dict[str, Any]) -> str:
         "",
         "Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.",
         "Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.",
+        "Matched blog post and video links from `data/claims/blog_video_matches.json` may join one cluster; such clusters record `preferred_source` (post, video or equal).",
         "Representative = most complete `rules_normalised`, then longest quote.",
         "",
     ]
@@ -593,6 +709,7 @@ def run_cluster(
         claims.append(claim)
 
     date_lookup = load_date_lookup(data_dir)
+    match_links = load_match_links(data_dir)
     clusters = build_clusters(
         claims,
         shingle_k=shingle_k,
@@ -600,6 +717,7 @@ def run_cluster(
         field_threshold=field_threshold,
         idea_window_days=idea_window_days,
         date_lookup=date_lookup,
+        match_links=match_links,
     )
     by_channel: dict[str, dict[str, Any]] = {}
     for claim in claims:
@@ -613,6 +731,7 @@ def run_cluster(
                 "clusters": 0,
                 "repeated_clusters": 0,
                 "multi_video_clusters": 0,
+                "cross_source_clusters": 0,
             },
         )
         entry["testable_claims"] += 1
@@ -627,14 +746,18 @@ def run_cluster(
                 "clusters": 0,
                 "repeated_clusters": 0,
                 "multi_video_clusters": 0,
+                "cross_source_clusters": 0,
             },
         )
         entry.setdefault("multi_video_clusters", 0)
+        entry.setdefault("cross_source_clusters", 0)
         entry["clusters"] += 1
         if int(cluster.get("repeat_count") or 0) > 1:
             entry["repeated_clusters"] += 1
         if int(cluster.get("source_video_count") or 0) > 1:
             entry["multi_video_clusters"] += 1
+        if cluster.get("cross_source_links"):
+            entry["cross_source_clusters"] += 1
 
     generated_at = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
     doc = {
@@ -657,7 +780,25 @@ def run_cluster(
                 "Forward scoring stays per call and per video or post."
             ),
         },
-        "representative_selection": "completeness of rules_normalised desc, quote length desc, claim_id asc",
+        "blog_video_matches": {
+            "matches_loaded": len(match_links),
+            "collapsed_clusters": sum(1 for c in clusters if c.get("cross_source_links")),
+            "by_channel": {
+                slug: entry.get("cross_source_clusters", 0)
+                for slug, entry in sorted(by_channel.items())
+                if entry.get("cross_source_clusters")
+            },
+            "rule": (
+                "A blog post claim and its matched video claim (data/claims/blog_video_matches.json) "
+                "in the same channel and inside the idea window collapse when they state the same "
+                "normalised idea; the matched pair uses a looser rule-text threshold and stores "
+                "preferred_source with the fullest side leading the cluster."
+            ),
+        },
+        "representative_selection": (
+            "fuller side of a matched post/video pair first, then completeness of rules_normalised desc, "
+            "quote length desc, claim_id asc"
+        ),
         "by_channel": dict(sorted(by_channel.items())),
         "clusters": clusters,
     }

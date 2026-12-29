@@ -66,7 +66,7 @@ Working rules for every agent
 - [x] Runner fetch fixed: honest bot User-Agent `youtube-credibility-blog/1.0 (+repo)`, sitemap fallback only when robots.txt allows it, no bypass
 - [ ] X access: add an Apify X scraper actor behind a credit cap, or skip X. X reads fine in the owner's browser only. `data/youtube/x_accounts.yaml` now lists 19 accounts from bios/links for the owner to check (no X fetch)
 - [ ] Decide how to treat X and Telegram posts that are shorter than the video (notes vs full text)
-- [ ] Blog-to-video matching: link each post to the video on the same topic, and prefer the post when the text is a full version
+- [x] Blog-to-video matching: link each post to the video on the same topic, and prefer the post when the text is a full version. Offline matcher `src/claims/matching.py` + `scripts/claims/match_blogs.py`, outputs `data/claims/blog_video_matches.json/.md`. Rule: same creator AND score >= 0.45 AND title_sim >= 0.50 AND text_sim >= 0.15. 825 posts checked, 7 pairs matched (brooks-trading-course 2, tradesmax 5), preferred side 6 post / 1 video / 0 equal. Links feed `src/claims/cluster.py` (14-day window, relaxed 0.35 threshold for matched pairs); 0 clusters collapsed because matched posts/videos are not scanned for claims; clusters stay 303 on 642 testable claims. Rule in `docs/claims.md`
 
 ## Phase 3: From text to claims
 - [x] Claim schema `schemas/claim.schema.json` + docs/claims.md
