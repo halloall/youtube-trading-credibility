@@ -1,0 +1,32 @@
+name: Freebuff apply patch 3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          set -euo pipefail
+          cat .freebuff/fb3p0 .freebuff/fb3p1 | tr -d '\n' | base64 -d | xz -d > /tmp/fb3.patch
+          git apply --whitespace=nowarn /tmp/fb3.patch
+          git rm -q .freebuff/fb3p0 .freebuff/fb3p1
+          git rm -q .github/workflows/freebuff-apply3.yml
+          git add -A
+          git config user.name Buffy
+          git config user.email cloud@freebuff.local
+          git commit -q -m "docs: real whisper backfill numbers and savenow-first order; reconcile whisper catalog row"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          exit 1
