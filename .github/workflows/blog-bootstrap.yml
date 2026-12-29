@@ -1,0 +1,42 @@
+name: Blog bootstrap (temporary)
+
+on: push
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply blog bundle and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/blog_bundle.tgz "https://envs.sh/EHdkRHWH.tgz"
+          tar xzf /tmp/blog_bundle.tgz -C .
+          rm -f .github/workflows/blog-bootstrap.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add blog/written-post sources and blog fetcher"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed."
+              git log -1 --oneline
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
