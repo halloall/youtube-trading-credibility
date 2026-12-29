@@ -95,7 +95,7 @@ jobs:
         run: |
           mkdir -p "$HOME/.cache/yt-dlp"
           curl -fsSL --retry 3 -o "$HOME/.cache/yt-dlp/yt-dlp" \
-            "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION=/yt-dlp"
+            "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp"
           chmod +x "$HOME/.cache/yt-dlp/yt-dlp"
 
       - name: Show yt-dlp version
@@ -105,7 +105,7 @@ jobs:
       - name: Install ffmpeg
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+            sudo apt-get update -qq && sudo apt-get install -y -qp ffmpeg
           fi
 
       - name: Cache whisper model (only used with whisper=true)
