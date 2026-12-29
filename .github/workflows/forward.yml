@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: forward-returns
@@ -77,3 +78,11 @@ jobs:
           done
           echo "Could not push forward-return updates after 3 attempts." >&2
           exit 1
+
+      - name: Trigger site deploy
+        run: |
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/site.yml/dispatches" \
+            -d '{"ref":"main"}'
