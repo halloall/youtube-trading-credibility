@@ -1,6 +1,6 @@
 # TODO: youtube-trading-credibility
 
-Goal: find which trading YouTube channels are worth following and which are not. We collect what they publish, turn every testable claim into a rule card, backtest the claim on real market data, and score each creator. The end result is a red list (good, recommended), a black list (not recommended), a GitHub Pages site, and a daily English brief.
+Goal: find which trading creators are worth following and which are not. We collect what they publish, turn every testable claim into a rule card, backtest the claim on real market data, score each creator at 1 week, 1 month, 1 quarter and 1 year, and publish a red list (good, recommended), a black list (not recommended) and gray (too little data).
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` not started, `[?]` needs the owner's decision.
 
@@ -12,100 +12,110 @@ Working rules for every agent
 - Before every push: `git fetch origin && git pull --rebase origin main`. Other chats work in the same repo at the same time.
 - Every claim needs a written rule card before a backtest. State every choice. No look-ahead. Fees and slippage always on.
 - Report real numbers, never estimates. If something was not verified, say so.
+- Speed matters: `uv`, ta-lib, numba, numpy, multicore where useful. Do not abuse free budgets.
 
 ## Phase 0: Repo and docs
 - [x] Public repo, README, AGENTS.md, MEMORY.md, PLAN.md, .gitignore
 - [x] docs/data.md, docs/data-quality.md, docs/youtube-extraction.md
 - [x] Makefile (all, refresh, validate, deep-validate, test)
 
-## Phase 1: Market data (done)
+## Phase 1: Market data
 - [x] Daily OHLCV for 521 tickers, 1962-01-02 to 2026-12-28, 4,457,696 rows
 - [x] 5m BTC-USD from Binance since 2017-08, 983,477 rows
-- [x] 1m BTC-USD rebuilt from Binance klines: 501,082 rows since 2026-01-15, 0 flat, 0 zero-volume, 0 gaps
+- [x] 1m BTC-USD rebuilt from Binance klines: 501,082 rows since 2026-01-15
 - [x] 5m SPY 60 sessions, 5m QQQ 120 of 293 sessions, 1m SPY 7 sessions, 1m QQQ 240 of 242 sessions
 - [x] Deep validation: 0 hard failures, 605 warnings, Yahoo cross-check exact
-- [x] Full data copy in git: 527 Parquet files, 141.2 MB, largest 21.3 MB; data/README.md inventory; scripts/pull_data.sh sparse clone
-- [x] Fresh sparse clone verified (AAPL daily 11,603 rows, BTC 1m 501,082 rows)
+- [x] Full data copy in git: 527 Parquet files, 141.2 MB; data/README.md inventory; scripts/pull_data.sh sparse clone
+- [x] Data-freshness check in CI: `scripts/data/check_freshness.py` + data-freshness.yml (daily 13:00 UTC, read-only, 1 job); tests
+- [~] Daily series for the tickers new blog specs need (GLD, USO) from public sources, same layout and sanity checks
 
 ### Open data decisions for the owner
 - [?] Intraday equity gaps: refill 5m QQQ (173 missing sessions), 1m SPY (short), 1m QQQ (2 days) from another source, or accept the short windows
 - [?] Daily history before 2000 is partly close-only, and HUBB 1994-10-31 (+886%) and NVR 1993-10-01 (+2,633%) are unadjusted reverse splits. Suggested default OHLC backtest start: 2000-01-01
 - [?] Daily BTC-USD (Yahoo) differs from Binance on 221 days. Pick one venue as the canonical BTC price
-- [x] Repaired-row count fixed: manifest now says 14 repaired daily rows (full-build count), matching docs and MEMORY; the old 13 was refresh.py's 10-day incremental-window count
-- [x] Data-freshness check in CI: `scripts/data/check_freshness.py` + `.github/workflows/data-freshness.yml` (daily 13:00 UTC and manual dispatch, read-only, 1 job; total 7 jobs). Fails if the newest daily equity date is older than 5 trading days or BTC 5m is older than 3 days; `--max-staleness-days` override; tests in `tests/test_freshness.py`
 
 ## Phase 2: Content collection
-### YouTube transcripts (in progress)
-- [x] Channel catalog: 11 seed channels in data/youtube/channels.yaml, 16 candidates in candidates.yaml, 165 RSS rows, 4,016 listed uploads
-- [x] yt-dlp path (blocked from cloud IPs; kept as first try)
-- [x] Apify `johnvc/YoutubeTranscripts` as the main source, up to 100 ids per call, metadata to the catalog
-- [x] Supadata generate as the only fallback for captions-off videos, credit ledger, monthly cap 100
-- [x] TubeAlfred client kept as an optional source, off by default, credit ledger, monthly cap 50
-- [~] Backfill runs in youtube-backfill.yml: 236 transcripts so far (68 manual, 168 auto), Apify 233 of 1,800 runs (~$0.64), Supadata 62 of 100 credits
-- [~] Keep dispatching runs until the pending backlog (117 rows, 70 of them captions-off) is small
-- [ ] When Supadata credits reset in January, resume the captions-off queue (mostly 猫姐 and Money or Life)
-- [ ] Skip cached captions-off rows in the attempt count while Supadata is capped
-- [ ] Quality check on stored transcripts: flag transcripts much shorter than the video duration, and re-fetch or mark partial
+### YouTube transcripts
+- [x] Channel catalog: 11 seed channels in data/youtube/channels.yaml, 16 candidates in candidates.yaml, RSS rows, listed uploads
+- [x] Apify `johnvc/YoutubeTranscripts` as the main source (631 of 1,800 runs used), metadata to the catalog
+- [x] Supadata fallback for captions-off videos, credit ledger, monthly cap 100 (98 used; resets in January)
+- [x] TubeAlfred client kept as an optional source, off by default (50 credits/month)
+- [x] Members-only failures marked terminal (`unavailable/members_only`, 19 videos)
+- [x] Whisper route for captions-off videos: shortest-first queue, vad_filter, beam 1, int8, 45-minute clip on long videos with `partial` flag, `--resume`, catalog and queue saved after each transcript
+- [~] Whisper backfill under way. 47 videos done in three runs (265 audio minutes, realtime factor 0.23x, 2 to 3 times faster than before). Queue 391 videos, about 130 audio hours, roughly 15 to 18 more batches
+- [ ] Put the whisper backfill on a 4-hour schedule with a skip guard, a ledger guard and one run at a time
+- [~] Transcript quality check: flags stored in `quality_flags.json`, 6 of 637 flagged
 - [ ] Check the 32 transient Apify item errors and 13 `failed` rows; retry them
 - [?] Choose which of the 16 candidate channels to promote into channels.yaml
 - [ ] Promote chosen candidates and backfill them
+- [ ] New Qwen candidates not ingested yet: @QuantifiedStrategies, @pyquantnews, @hangukquant (YouTube). Xueqiu, Uqer and JoinQuant block the cloud; Bilibili needs a fetcher
 
-### Blogs and written posts (in progress)
-- [x] Find which channels have written versions: ARK Invest (ark-invest.com/articles), Brooks (brookspriceaction.com), 投机实验室 on X (@labspeculation, mirror haowenji.com), Money or Life on X and Patreon (partly paid), 猫姐 on X and Weibo, 罗尼 on Telegram (t.me/LNJYZN, public), Jay on X, 牛顿师兄 paid 知识星球
-- [x] Telegram public channels read fine without login: `https://t.me/s/<channel>` returns the posts as HTML
-- [x] X (Twitter) has no working free keyless route from a cloud IP: syndication, vxtwitter, fxtwitter, nitter forks and r.jina.ai all fail or return nothing
-- [~] Build src/blog/ fetcher: RSS, sitemap, HTML index, Telegram; store clean text in data/blog/; daily workflow
-- [ ] X access: add an Apify X scraper actor (small budget, e.g. apidojo/tweet-scraper) as an optional source behind a credit cap, or skip X if the cost is not worth it
+### Blogs and written posts
+- [x] Find written versions for the seed channels (ARK, Brooks, speculation lab, Money or Life, cat sister, luoni Telegram, Jay, Newton)
+- [x] `src/blog/` fetcher: RSS, sitemap, HTML index, Telegram; clean text in data/blog/; daily workflow
+- [x] Five written-only creators added as tracked channels with `web-*` ids in data/youtube/sources.yaml (kept out of channels.yaml so whisper never touches them): Quantified Strategies, PyQuant News, Algomatic Trading Database, The Algorithmic Advantage, HangukQuant Research. 92 free posts stored, 29 paid posts skipped
+- [x] Paid-post filtering and written-only gray scorecard seeding
+- [x] Runner fetch fixed: honest bot User-Agent `youtube-credibility-blog/1.0 (+repo)`, sitemap fallback only when robots.txt allows it, no bypass
+- [ ] X access: add an Apify X scraper actor behind a credit cap, or skip X. X reads fine in the owner's browser only
 - [ ] Decide how to treat X and Telegram posts that are shorter than the video (notes vs full text)
 - [ ] Blog-to-video matching: link each post to the video on the same topic, and prefer the post when the text is a full version
 
 ## Phase 3: From text to claims
-- [x] Claim schema: `schemas/claim.schema.json` + `docs/claims.md` (channel, source, timeframe, asset class, assets, direction/regime, entry/exit/stop/target/risk, filters, claimed result/numbers, testability, confidence, extractor, review)
-- [x] Rule-based extractor (no key, no network): `src/claims/`, CLI `scripts/claims/extract.py`, incremental `data/claims/` (per-claim JSON, index.jsonl, processed.json, manifest.json), Parquet export, `.github/workflows/claims-daily.yml` (10:00 UTC), 6 offline fixtures, 16 offline tests; optional LLM pass documented only
-- [x] Owner decisions (2026-12-29): keep all candidates (`--min-confidence` default 0); report default `--view testable` with `--view all`; Parquet leads with testable/partly_testable; scan filter `config/claims_sources.yaml` skips market-recap/news/research channels while text stays stored; `data/claims/review/needs-human.md` regenerated each run; quote cap 400 chars cut at sentence breaks (Chinese at commas, rule sentence whole); LLM pass stays out
-- [x] Filter re-run on 580 stored sources: 13,496 candidates before -> 4,661 after (-8,835, -65.5%); 361 sources excluded, 219 scanned, 211 with claims; testable 70 / partly_testable 1,010 / not_testable 3,581 (before: 73 / 1,553 / 11,870)
-- [x] First GitHub Actions manual dispatch of `claims-daily.yml`: run `52444137354` success (run 2; run 1 `52444006250` failed before `schemas/claim.schema.json` was pushed); tests passed, extract succeeded, summary written, data commit `3054993`; Parquet 4,661 rows / 859,193 bytes zstd:17; review markdown 4,591 needs_human claims
-- [x] `docs/claims-shortlist.md`: top 15 testable claims ranked by ease on existing data (BTC 5m since 2017-08 / 1m since 2026-01-15, daily stocks 2000 onward)
-- [ ] Optional LLM extractor pass behind a flag (same schema, validation, human review queue in `data/claims/review/`)
+- [x] Claim schema `schemas/claim.schema.json` + docs/claims.md
+- [x] Rule-based extractor (no key, no network): src/claims/, CLI scripts/claims/extract.py, incremental data/claims/, Parquet export, claims-daily.yml (10:00 UTC), offline fixtures and tests
+- [x] Owner decisions (2026-12-29): keep all candidates, report default `--view testable`, scan filter skips recap and news channels while text stays stored, needs-human queue regenerated each run, LLM pass stays out
+- [x] Filter re-run: 13,496 candidates before, 4,661 after (-65.5%)
+- [x] Written-prose parsing: MA crosses and periods, short and cover, sell after N days, hold until, daily and timeframe phrases, ticker shapes ($SPY, SPX, QQQ, BTC, GLD, USO), 3-sentence blog window, negated stops not read as stops. Blog testable = asset + timeframe + entry + (exit or stop). Diagnosis and rules in docs/claims.md
+- [x] Re-extraction after the prose fix: 5,525 claims in the manifest, 473 testable. Blog claims 381, of them 25 testable (Quantified Strategies 24, Algomatic 1)
+- [ ] Optional LLM extractor pass behind a flag (same schema, validation, human review queue)
 - [ ] Claim card writer: every claim gets a rule card in docs/strategies/ with all ambiguities resolved
-- [ ] Claim deduplication and clustering (the same idea repeated across videos counts once for scoring, but the number of repeats matters)
+- [~] Claim clustering: 412 testable claims to 132 clusters; blog clusters with exit but no stop supported
+- [ ] Claim deduplication for scoring: the same idea repeated across videos counts once, and the repeat count is kept
 - [ ] Triage: claims that can be backtested vs opinions and news talk that cannot
-- [~] Manual review: generated queue `data/claims/review/needs-human.md` (4,591 claims, `decision:` lines) exists; no decisions recorded yet
+- [~] Manual review: `data/claims/review/needs-human.md` exists; no decisions recorded yet
 
 ## Phase 4: Backtests
-- [x] First claim tested: MACD triple divergence (投机实验室, 946sFU0XHCc). Claim did not hold: 12 triple signals on 4h since 2022-07, not 4; 11 traded, 6 won, PF 1.02
-- [x] Reusable pieces: resampling, cost model (0.05% taker per side + 1 tick slippage), 1% risk sizing, metrics, report writer, backtest-macd.yml workflow (36 s)
-- [x] General backtest engine in src/backtest/: YAML specs, composable indicator/rule blocks (EMA, SMA, MACD, ADX, Stoch RSI, ATR, volume, swing, HTF filter), no-look-ahead bar loop, conservative intrabar stop/target, costs, fixed-risk 1x sizing, metrics, buy-and-hold benchmark, 200-run random-entry control, 70/30 walk-forward, yearly table, runner + workflow, offline tests; blocks cover the initial shortlist specs (extend as new claims need more)
-- [x] Three initial claim specs + result cards: `2aa9e63198d017e3` (BTC 1h, 4h 200 EMA + ADX>50 + Stoch RSI cross), `93f4fb89a10d5b58` (BTC daily outside bar), `df5415f05762e4e7` (BTC daily buy-every-day control); specs in `specs/`, runner `scripts/backtest/run.py`, outputs `docs/strategies/<claim_id>.md` + `data/backtest/<claim_id>.json` + `data/backtest/summary.json`, workflow `.github/workflows/backtest.yml` (1 job, no secrets). No blocked specs. Results: 2aa9 -13.9% / 131 trades / PF 0.69; 93f4 +14.9% / 137 trades / PF 1.53 / 96th random percentile; df541 +34.3% / 1260 trades / PF 1.10 / 41st random percentile
-- [x] Whole-shortlist specs: one YAML per claim in `docs/claims-shortlist.md` (all 15). 5 ready specs tested through the general engine: `0ea51420353dde27` (BTC 15m MACD triple divergence), `a5db66a995619ea6` (BTC 4h MACD triple divergence), `2aa9e63198d017e3` (BTC 1h), `93f4fb89a10d5b58` (BTC daily outside bar), `df5415f05762e4e7` (BTC daily buy-every-day control). 10 blocked specs with exact missing data/rule reasons (no proxy data, no guessing): `46fa43b22ad6b20d`, `609b561528766b13`, `242f92a1d357b3f2`, `447493867ff60685`, `6d2989961b8af214`, `095734a56b55dcf5`, `c81acb0abd8f34c9`, `1476abb0f1665be8`, `7c516c7303459e38`, `38c841fa9b3a680e`. Added `macd_triple_divergence` entry block reusing the existing causal detector; no other new indicators were needed (VWAP/Bollinger/ATR bands/Donchian/RSI divergence/previous-day high-low not required by a ready claim). Added `scripts/backtest/run_all.py`, workflow input `all: true`, combined `data/backtest/summary.json` with the required columns sorted by random-control percentile, `data/backtest/summary.md`, and `docs/backtest-methods.md` (multiple-testing caveat: 5 tests of 15 shortlist claims, 10 blocked). Reran all 5 ready specs (including the 3 existing) and full pytest: 204 passed. Results by random percentile: `93f4` 96.0% (+14.89%), `a5db` 66.5% (-13.50%), `0ea5` 44.0% (-96.56%), `df541` 41.5% (+34.28%), `2aa9` 36.5% (-13.93%).
-- [ ] Add daily and 1h timeframes to the MACD rule card test (the first run only did 4h and 15m)
-- [x] Rule-wording pass: read wider same-video transcript windows for 7 rule-blocked specs; 2 Qullamaggie claims moved to ready (`242f92a1d357b3f2`, `447493867ff60685`, TSLA daily, duplicate excerpts of one video, rule_source mixed, 35 trades, PF 1.97, +28.31%, 75.5th percentile). Added rule_source to every spec + summary column and one-line basis to every rule block; 5 specs stay blocked on rule detail, 3 on data with exact needed_data; docs/backtest-methods.md now says 7 tested / 8 blocked and that mixed/inferred rules are our reading.
-- [~] Test the "10 indicators" video claim by claim as separate cards (tested shortlist items from this video: MACD triple divergence 15m/4h, ADX+Stoch RSI 1h, outside bar daily, buy-every-day control; other claims blocked on missing rule detail or data)
-- [ ] Equity backtester: daily and intraday stock tests, long-only long/short, borrow and funding assumptions stated
-- [ ] Forward-return scoring engine: for each channel's actionable call on a date, measure the return at 1 week, 1 month, 1 quarter, 1 year against a benchmark (SPY, BTC)
-- [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index (data/results/)
+- [x] First claim tested: MACD triple divergence on the speculation-lab channel. Claim did not hold: PF 1.02 on 4h
+- [x] General engine in src/backtest/: YAML specs, composable blocks (EMA, SMA, MACD, ADX, Stoch RSI, ATR, volume, swing, HTF filter), no-look-ahead bar loop, conservative intrabar stop and target, costs, 1% risk sizing, buy-and-hold benchmark, 200-run random-entry control, 70/30 walk-forward, yearly table
+- [x] Whole-shortlist specs, including Qullamaggie TSLA daily `242f92a1d357b3f2` (PF 1.97, +28.31%, 75.5th percentile)
+- [x] Combined summary and docs/backtest-methods.md with the multiple-testing caveat
+- [x] Blog specs: 9 generated, 1 ready and run (`59e8a56be6858dfd`, Algomatic SPY daily, 2 trades), 8 blocked (6 on missing engine blocks, 2 on missing GOLD and USO daily data)
+- [~] Current totals: 43 specs = 14 run, 27 blocked, 2 no-signal
+- [ ] Unblock all 27 blocked specs: table in docs/backtest-status.md, then build the 6 missing engine blocks and add the missing data
+- [ ] Add daily and 1h timeframes to the MACD rule card test
+- [ ] Equity backtester: daily and intraday stock tests, long and short, borrow and funding assumptions stated
+- [x] Forward-return scoring engine: each call measured at 1 week, 1 month, 1 quarter, 1 year against a benchmark
+- [x] Forward dates: video publish date used when a claim has no date, `date_source` on every call (claim 101, video 247, post 0, none 0), 348 calls
+- [~] Forward sample sizes: 1 week 294, 1 month 256, 1 quarter 166, 1 year 44. Only The Rumers clears the 30-call threshold at all four horizons
+- [ ] 1,575 directional claims without a stored daily asset stay out of scoring; decide whether to add the assets they name
+- [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index
 
 ## Phase 5: Scorecards and the red/black list
-- [ ] Channel scorecard: number of claims tested, win rate, profit factor, average return at 1w / 1m / 1q / 1y vs benchmark, after costs, sample size, and a confidence note
-- [ ] Scoring rules written down in docs/scoring.md before any list is published
-- [ ] Red list = good, recommended creators; black list = not recommended; gray = too little data
-- [ ] Generate list data (data/scorecards/index.json) from the results, never by hand
+- [x] Channel scorecard: tested claims, win rate, profit factor, average return at 1w, 1m, 1q, 1y against the benchmark, after costs, sample size
+- [x] Scoring rules in docs/scoring.md before any list was published
+- [x] Red list = good, recommended; black list = not recommended; gray = too little data
+- [x] List data generated from results (`data/scorecards/`), never by hand
+- [~] Current bands: speculation lab black 11.44 (8 tested, 5,411 trades), luoni black 8.20 (3 tested, 2,353 trades), six other channels gray
 - [ ] Re-check and re-score every month
 
 ## Phase 6: GitHub Pages and the daily brief
-- [ ] GitHub Pages site: red list and black list, each channel with score, tested claims, and links to the rule cards and the backtest reports
-- [ ] Daily 08:00 ET English brief for red-list non-EN/ZH creators (new video, summary, any testable claim)
+- [x] GitHub Pages site: red list, black list and gray, with score, tested claims, rule cards and backtest reports. Live at https://halloall.github.io/youtube-trading-credibility/
+- [x] Site wording: a call on an old video is scored from the video's date; the 30-call threshold stays; Too small to trust for thin samples
+- [ ] Daily 08:00 ET English brief for red-list non-EN/ZH creators (new video, summary, any testable claim). Needs a red-list creator first
 - [ ] Keep the nightly check that looks for new content and starts the classification step
+- [ ] X posts: fetch in the owner's browser and save to the repo, since the runner cannot read X
 
 ## Phase 7: Maintenance
 - [ ] Secrets rotation note in docs
-- [ ] Budgets written down: Apify 1,800 runs/month free, Supadata 100 credits/month, TubeAlfred 50/month
+- [~] Budgets written down: Apify 1,800 runs/month (631 used), Supadata 100 credits/month (98 used), TubeAlfred 50/month, savenow $0.005 credit plus 25 free requests (65 of 500 used, mostly out of balance)
 - [ ] Remove temp bootstrap workflows after each use
 - [ ] Archive old chats and keep MEMORY.md tidy
+- [ ] Keep this TODO current after every finished piece
 
 ## Next up (in order)
-1. Finish the transcript backfill run loop (chat: YouTube extractor and backfill).
-2. Finish the blog and Telegram fetcher, and decide on X via Apify (chat: Blog sources for channels).
-3. [done] Claim schema and extractor built; owner decisions applied; top-15 shortlist in `docs/claims-shortlist.md`.
-4. General backtest engine and the forward-return scoring engine.
-5. Scorecards, then the red/black list, then the Pages site.
+1. Whisper backfill: put it on a 4-hour schedule and drain the 391-video queue.
+2. Unblock the 27 blocked specs: missing engine blocks and missing price data, then rerun and rescore.
+3. Promote the chosen candidate channels, including the new Qwen finds.
+4. Decide X access, and whether to add the assets named by 1,575 unscored claims.
+5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer.
+6. Rebuild the list page from the new scores, then add the daily English brief.
