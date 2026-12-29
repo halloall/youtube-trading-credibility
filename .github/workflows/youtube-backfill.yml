@@ -22,17 +22,29 @@ on:
         required: true
         type: string
       source:
-        description: "Transcript source: auto = yt-dlp, then TubeAlfred when credits > 0, then whisper"
+        description: "Transcript source: auto = yt-dlp, then Apify batches, Supadata for TranscriptsDisabled ids, whisper last"
         default: "auto"
         required: true
         type: choice
         options:
           - auto
           - ytdlp
+          - apify
+          - supadata
           - tubealfred
           - whisper
+      apify_max_runs:
+        description: "Max Apify runs this run (1 run = 1 successful transcript, $0.00276; 0 = off)"
+        default: "1800"
+        required: true
+        type: string
+      supadata_max_credits:
+        description: "Max Supadata credits this run (2 credits/min of generated transcript; 0 = off)"
+        default: "50"
+        required: true
+        type: string
       tubealfred_max_credits:
-        description: "Max TubeAlfred credits this run (0 = off; 1 credit per available transcript, 0 for no captions)"
+        description: "Max TubeAlfred credits this run (0 = off; extra option, not used by auto)"
         default: "0"
         required: true
         type: string
@@ -122,9 +134,11 @@ jobs:
       - name: Backfill uploads + transcripts
         id: run
         shell: bash
-        # TUBEALFRED_API_KEY comes from repository secrets. If the secret is missing the
-        # script logs a warning and skips TubeAlfred; the job does not fail.
+        # APIFY_TOKEN, SUPADATA_API_KEY and TUBEALFRED_API_KEY come from repository secrets.
+        # If a key is missing the script logs a warning and skips that source; the job does not fail.
         env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
         run: |
           set +e
@@ -133,6 +147,8 @@ jobs:
                 --months "${{ inputs.months }}"
                 --max-transcripts "${{ inputs.max_transcripts }}"
                 --source "${{ inputs.source || 'auto' }}"
+                --apify-max-runs "${{ inputs.apify_max_runs || '1800' }}"
+                --supadata-max-credits "${{ inputs.supadata_max_credits || '50' }}"
                 --tubealfred-max-credits "${{ inputs.tubealfred_max_credits || '0' }}"
                 --whisper-max "${{ inputs.whisper_max || '5' }}"
                 --upgrade-ytdlp-on-fail)
