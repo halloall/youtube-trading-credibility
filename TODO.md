@@ -75,9 +75,10 @@ Working rules for every agent
 ## Phase 4: Backtests
 - [x] First claim tested: MACD triple divergence (投机实验室, 946sFU0XHCc). Claim did not hold: 12 triple signals on 4h since 2022-07, not 4; 11 traded, 6 won, PF 1.02
 - [x] Reusable pieces: resampling, cost model (0.05% taker per side + 1 tick slippage), 1% risk sizing, metrics, report writer, backtest-macd.yml workflow (36 s)
-- [ ] General backtest engine in src/backtest/: signal plugins for common templates (indicator crossover, divergence, breakout, mean reversion, trend filter, seasonality, position sizing advice), with tests
+- [x] General backtest engine in src/backtest/: YAML specs, composable indicator/rule blocks (EMA, SMA, MACD, ADX, Stoch RSI, ATR, volume, swing, HTF filter), no-look-ahead bar loop, conservative intrabar stop/target, costs, fixed-risk 1x sizing, metrics, buy-and-hold benchmark, 200-run random-entry control, 70/30 walk-forward, yearly table, runner + workflow, offline tests; blocks cover the initial shortlist specs (extend as new claims need more)
+- [x] Three initial claim specs + result cards: `2aa9e63198d017e3` (BTC 1h, 4h 200 EMA + ADX>50 + Stoch RSI cross), `93f4fb89a10d5b58` (BTC daily outside bar), `df5415f05762e4e7` (BTC daily buy-every-day control); specs in `specs/`, runner `scripts/backtest/run.py`, outputs `docs/strategies/<claim_id>.md` + `data/backtest/<claim_id>.json` + `data/backtest/summary.json`, workflow `.github/workflows/backtest.yml` (1 job, no secrets). No blocked specs. Results: 2aa9 -13.9% / 131 trades / PF 0.69; 93f4 +14.9% / 137 trades / PF 1.53 / 96th random percentile; df541 +34.3% / 1260 trades / PF 1.10 / 41st random percentile
 - [ ] Add daily and 1h timeframes to the MACD rule card test (the first run only did 4h and 15m)
-- [ ] Test the "10 indicators" video claim by claim as separate cards
+- [~] Test the "10 indicators" video claim by claim as separate cards (1 of the video's indicator claims tested: `2aa9e63198d017e3`; more cards to add)
 - [ ] Equity backtester: daily and intraday stock tests, long-only long/short, borrow and funding assumptions stated
 - [ ] Forward-return scoring engine: for each channel's actionable call on a date, measure the return at 1 week, 1 month, 1 quarter, 1 year against a benchmark (SPY, BTC)
 - [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index (data/results/)

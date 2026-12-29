@@ -1,0 +1,1057 @@
+"""General composable backtest engine (Phase 4).
+
+The engine is spec-driven: entry/exit blocks are evaluated once from causal
+indicator arrays, then a bar-by-bar numpy loop simulates entries, intrabar
+stops, target ladders, close-based exits and costs. It supports one open
+position at a time, fixed-risk sizing capped at 1x equity, a buy-and-hold
+benchmark, a 200-run random-entry control, a 70/30 walk-forward split and
+year-by-year runs.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from . import indicators as ind
+from .spec import SpecError, validate_spec
+
+
+TIMEFRAME_DELTA = {
+    "5m": pd.Timedelta(minutes=5),
+    "15m": pd.Timedelta(minutes=15),
+    "1h": pd.Timedelta(hours=1),
+    "4h": pd.Timedelta(hours=4),
+    "1d": pd.Timedelta(days=1),
+}
+
+BINANCE_RULES = {
+    "5m": ("5min", 1),
+    "15m": ("15min", 3),
+    "1h": ("1h", 12),
+    "4h": ("4h", 48),
+    "1d": ("1D", 288),
+}
+
+
+# ---------------------------------------------------------------------------
+# Data loading
+# ---------------------------------------------------------------------------
+
+def _resample_binance(df_5m: pd.DataFrame, timeframe: str) -> tuple[pd.DataFrame, dict[str, Any]]:
+    if timeframe not in BINANCE_RULES:
+        raise ValueError(f"unsupported Binance timeframe: {timeframe}")
+    rule, expected = BINANCE_RULES[timeframe]
+    bars = df_5m[["open", "high", "low", "close", "volume"]]
+    kwargs: dict[str, Any] = {"label": "left", "closed": "left"}
+    if timeframe != "1d":
+        kwargs["origin"] = "epoch"
+    agg = bars.resample(rule, **kwargs).agg(
+        {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
+    )
+    counts = bars["open"].resample(rule, **kwargs).count()
+    keep = counts > 0
+    agg = agg.loc[keep]
+    counts = counts.loc[keep]
+    info = {
+        "bars": int(len(agg)),
+        "expected_5m_per_bar": int(expected),
+        "partial_buckets": int((counts < expected).sum()) if len(counts) else 0,
+        "first_bar": agg.index[0].isoformat() if len(agg) else None,
+        "last_bar": agg.index[-1].isoformat() if len(agg) else None,
+    }
+    return agg, info
+
+
+def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Load repo market data for a spec without downloading anything."""
+    root = Path(root)
+    venue = spec["venue"]
+    timeframe = spec["timeframe"]
+    asset = spec["asset"]
+    if venue == "binance_btc":
+        path = root / "data" / "intraday" / "interval=5m" / "symbol=BTC-USD" / "part.parquet"
+        if not path.exists():
+            raise FileNotFoundError(f"market data file not found: {path}")
+        raw = pd.read_parquet(path)
+        if "timestamp" not in raw.columns:
+            raise ValueError("5m BTC file must have a timestamp column")
+        raw = raw.sort_values("timestamp").drop_duplicates("timestamp", keep="last")
+        raw = raw.set_index("timestamp")
+        raw.index = pd.DatetimeIndex(raw.index)
+        if raw.index.tz is None:
+            raw.index = raw.index.tz_localize("UTC")
+        else:
+            raw.index = raw.index.tz_convert("UTC")
+        raw = raw[["open", "high", "low", "close", "volume"]].astype(float)
+        bars, resample_info = _resample_binance(raw, timeframe)
+        meta = {
+            "venue": venue,
+            "asset": asset,
+            "timeframe": timeframe,
+            "source_path": str(path.relative_to(root)),
+            "source_rows": int(len(raw)),
+            "source_first_timestamp": raw.index[0].isoformat() if len(raw) else None,
+            "source_last_timestamp": raw.index[-1].isoformat() if len(raw) else None,
+            "resampling": "UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated",
+            **resample_info,
+        }
+        return bars, meta
+    if venue == "yahoo":
+        if timeframe != "1d":
+            raise ValueError("yahoo venue supports only daily data")
+        path = root / "data" / "daily" / f"ticker={asset}" / "part.parquet"
+        if not path.exists():
+            raise FileNotFoundError(f"market data file not found: {path}")
+        raw = pd.read_parquet(path)
+        if "date" not in raw.columns:
+            raise ValueError("daily ticker file must have a date column")
+        raw = raw.sort_values("date").drop_duplicates("date", keep="last")
+        dt = pd.to_datetime(raw["date"], utc=True)
+        raw = raw.set_index(dt)
+        raw.index.name = "date"
+        bars = raw[["open", "high", "low", "close", "volume"]].astype(float)
+        meta = {
+            "venue": venue,
+            "asset": asset,
+            "timeframe": timeframe,
+            "source_path": str(path.relative_to(root)),
+            "source_rows": int(len(bars)),
+            "bars": int(len(bars)),
+            "partial_buckets": 0,
+            "first_bar": bars.index[0].isoformat() if len(bars) else None,
+            "last_bar": bars.index[-1].isoformat() if len(bars) else None,
+            "price_adjustment": "stored OHLC (unadjusted)",
+        }
+        return bars, meta
+    raise ValueError(f"unsupported venue: {venue}")
+
+
+def window_indices(df: pd.DataFrame, spec: dict[str, Any]) -> tuple[int, int]:
+    """Resolve data.start / data.end (end exclusive) to bar indices."""
+    data = spec["data"]
+    start = pd.Timestamp(data["start_ts"] if "start_ts" in data else data["start"])
+    if start.tzinfo is None:
+        start = start.tz_localize("UTC")
+    else:
+        start = start.tz_convert("UTC")
+    end_raw = data.get("end_ts", data.get("end"))
+    end = None if end_raw is None else pd.Timestamp(end_raw)
+    if end is not None:
+        if end.tzinfo is None:
+            end = end.tz_localize("UTC")
+        else:
+            end = end.tz_convert("UTC")
+    start_idx = int(df.index.searchsorted(start, side="left"))
+    end_idx = len(df) if end is None else int(df.index.searchsorted(end, side="left"))
+    if start_idx >= len(df):
+        raise ValueError(f"data.start {start} is after the last bar {df.index[-1]}")
+    if end_idx <= start_idx:
+        raise ValueError("data window contains no bars")
+    return start_idx, min(end_idx, len(df))
+
+
+# ---------------------------------------------------------------------------
+# Rule masks and context
+# ---------------------------------------------------------------------------
+
+def _compare(values: np.ndarray, op: str, threshold: float) -> np.ndarray:
+    finite = np.isfinite(values)
+    out = np.zeros(len(values), dtype=bool)
+    if op == ">":
+        out = values > threshold
+    elif op == ">=":
+        out = values >= threshold
+    elif op == "<":
+        out = values < threshold
+    elif op == "<=":
+        out = values <= threshold
+    else:
+        raise ValueError(f"unsupported comparison op: {op}")
+    return finite & out
+
+
+def _prev(values: np.ndarray) -> np.ndarray:
+    out = np.full(len(values), np.nan, dtype=np.float64)
+    if len(values) > 1:
+        out[1:] = values[:-1]
+    return out
+
+
+def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    kind = block["block"]
+    n = ctx["n"]
+    c = ctx["close"]
+    if kind == "always":
+        return np.ones(n, dtype=bool)
+    if kind == "htf_ema":
+        htf = ind.htf_ema(
+            ctx["index"],
+            c,
+            timeframe=block.get("timeframe", "4h"),
+            period=int(block.get("period", 200)),
+            bar_delta=ctx["bar_delta"],
+        )
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above" if side == "long" else "below"
+        if relation == "above":
+            return np.isfinite(htf) & (c > htf)
+        return np.isfinite(htf) & (c < htf)
+    if kind == "adx":
+        values = ind.adx(ctx["high"], ctx["low"], c, int(block.get("period", 14)))
+        return _compare(values, block["op"], float(block["value"]))
+    if kind == "stoch_rsi_cross":
+        k, d = ind.stoch_rsi(
+            c,
+            rsi_period=int(block.get("rsi_period", 14)),
+            stoch_period=int(block.get("stoch_period", 14)),
+            k_period=int(block.get("k_period", 3)),
+            d_period=int(block.get("d_period", 3)),
+        )
+        k_prev = _prev(k)
+        d_prev = _prev(d)
+        oversold = float(block.get("oversold", 20))
+        direction = block.get("direction", "auto")
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        finite = np.isfinite(k) & np.isfinite(d) & np.isfinite(k_prev) & np.isfinite(d_prev)
+        if direction == "bullish":
+            return finite & (k_prev < oversold) & (k_prev <= d_prev) & (k > d)
+        return finite & (k_prev > 100.0 - oversold) & (k_prev >= d_prev) & (k < d)
+    if kind == "outside_bar":
+        h, l = ctx["high"], ctx["low"]
+        hp, lp = _prev(h), _prev(l)
+        return np.isfinite(hp) & np.isfinite(lp) & (h > hp) & (l < lp)
+    if kind == "body_multiple":
+        body = np.abs(c - ctx["open"])
+        prev_body = _prev(body)
+        multiple = float(block["multiple"])
+        return np.isfinite(prev_body) & (prev_body > 0) & (body >= multiple * prev_body)
+    if kind == "close_beyond_prev_extreme":
+        hp, lp = _prev(ctx["high"]), _prev(ctx["low"])
+        finite = np.isfinite(hp) & np.isfinite(lp)
+        if side == "long":
+            return finite & (c < lp)
+        return finite & (c > hp)
+    raise ValueError(f"unknown entry block: {kind}")
+
+
+def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
+    idx = pd.DatetimeIndex(df.index)
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    else:
+        idx = idx.tz_convert("UTC")
+    timeframe = spec["timeframe"]
+    bar_delta = TIMEFRAME_DELTA[timeframe]
+    o = df["open"].to_numpy(dtype=np.float64)
+    h = df["high"].to_numpy(dtype=np.float64)
+    l = df["low"].to_numpy(dtype=np.float64)
+    c = df["close"].to_numpy(dtype=np.float64)
+    v = df["volume"].to_numpy(dtype=np.float64)
+    side = spec["side"]
+    sides = ["long", "short"] if side == "both" else [side]
+    ctx: dict[str, Any] = {
+        "df": df,
+        "spec": spec,
+        "index": idx,
+        "timeframe": timeframe,
+        "bar_delta": bar_delta,
+        "bar_hours": bar_delta.total_seconds() / 3600.0,
+        "n": len(df),
+        "open": o,
+        "high": h,
+        "low": l,
+        "close": c,
+        "volume": v,
+        "side": side,
+        "sides": sides,
+        "entry_timing": spec.get("entry_timing", "next_open"),
+        "fee_rate": float(spec["costs"]["fee_rate"]),
+        "slip": float(spec["costs"]["slippage_ticks"]) * float(spec["costs"]["tick_size"]),
+        "risk_pct": float(spec["sizing"]["risk_pct"]) / 100.0,
+        "initial_equity": float(spec["sizing"].get("initial_equity", 10000.0)),
+        "max_leverage": min(float(spec["sizing"].get("max_leverage", 1.0)), 1.0),
+        "exit_close_in_profit": any(b.get("block") == "close_in_profit" for b in spec["exit"]),
+    }
+    stop = spec["stop"]
+    if stop["block"] == "signal_bar_extreme_atr":
+        ctx["atr"] = ind.atr(
+            h,
+            l,
+            c,
+            period=int(stop.get("atr_period", 14)),
+            method=stop.get("atr_method", "sma"),
+        )
+    else:
+        ctx["atr"] = None
+    signals: dict[str, np.ndarray] = {}
+    for s in sides:
+        mask = np.ones(ctx["n"], dtype=bool)
+        for block in spec["entry"]:
+            mask &= _entry_block_mask(block, ctx, s)
+        signals[s] = mask
+    ctx["entry_signals"] = signals
+    return ctx
+
+
+def prepare_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
+    """Validate the spec and precompute causal signal/indicator arrays."""
+    spec = validate_spec(spec)
+    return _init_context(df, spec)
+
+
+def _stop_price(ctx: dict[str, Any], side: str, sig_bar: int) -> float:
+    stop = ctx["spec"]["stop"]
+    kind = stop["block"]
+    if kind == "signal_bar_extreme":
+        return float(ctx["low"][sig_bar]) if side == "long" else float(ctx["high"][sig_bar])
+    if kind == "signal_bar_extreme_atr":
+        a = float(ctx["atr"][sig_bar])
+        if not np.isfinite(a):
+            return float("nan")
+        mult = float(stop.get("atr_mult", 1.0))
+        if side == "long":
+            return float(ctx["low"][sig_bar] - mult * a)
+        return float(ctx["high"][sig_bar] + mult * a)
+    raise ValueError(f"unknown stop block: {kind}")
+
+
+def _target_ladder(ctx: dict[str, Any], side: str, entry_ref: float, stop_ref: float) -> list[dict[str, Any]]:
+    target = ctx["spec"]["target"]
+    kind = target["block"]
+    if kind == "none":
+        return []
+    if kind != "r_ladder":
+        raise ValueError(f"unknown target block: {kind}")
+    sign = 1.0 if side == "long" else -1.0
+    risk = abs(entry_ref - stop_ref)
+    legs: list[dict[str, Any]] = []
+    for leg in target["legs"]:
+        legs.append(
+            {
+                "price": float(entry_ref + sign * float(leg["r_multiple"]) * risk),
+                "r_multiple": float(leg["r_multiple"]),
+                "fraction": float(leg["fraction"]),
+                "filled": False,
+            }
+        )
+    return legs
+
+
+# ---------------------------------------------------------------------------
+# Simulation
+# ---------------------------------------------------------------------------
+
+def _profit_factor(pnls: list[float]) -> float | None:
+    if not pnls:
+        return None
+    gross_profit = float(sum(p for p in pnls if p > 0))
+    gross_loss = float(-sum(p for p in pnls if p < 0))
+    if gross_loss > 0:
+        return gross_profit / gross_loss
+    if gross_profit > 0:
+        return None  # infinite, no losing trades
+    return 0.0
+
+
+def _mean(values: list[float]) -> float | None:
+    return float(np.mean(values)) if values else None
+
+
+def _window_metrics(
+    equity_curve: np.ndarray,
+    initial_equity: float,
+    trades: list[dict[str, Any]],
+    exposure_bars: int,
+    close_exposure_bars: int,
+    years: float,
+    counts: dict[str, int],
+    window_start: str | None,
+    window_end: str | None,
+    bars: int,
+) -> dict[str, Any]:
+    curve = np.concatenate(([initial_equity], equity_curve if len(equity_curve) else np.array([initial_equity])))
+    peaks = np.maximum.accumulate(curve)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dd = np.where(peaks > 0, (peaks - curve) / peaks, 0.0)
+    max_dd = float(np.max(dd)) if len(dd) else 0.0
+    final_equity = float(curve[-1])
+    total_return = final_equity / initial_equity - 1.0 if initial_equity > 0 else None
+    annualized = None
+    if final_equity > 0 and years > 0 and initial_equity > 0:
+        annualized = float((final_equity / initial_equity) ** (1.0 / years) - 1.0)
+    pnls = [float(t["pnl"]) for t in trades]
+    wins = [p for p in pnls if p > 0]
+    losses = [p for p in pnls if p < 0]
+    breakeven = [p for p in pnls if p == 0]
+    win_trades = [t for t in trades if t["pnl"] > 0]
+    loss_trades = [t for t in trades if t["pnl"] < 0]
+    r_values = [float(t["r_multiple"]) for t in trades if t["r_multiple"] is not None]
+    win_r = [float(t["r_multiple"]) for t in win_trades if t["r_multiple"] is not None]
+    loss_r = [float(t["r_multiple"]) for t in loss_trades if t["r_multiple"] is not None]
+    avg_hold_bars = _mean([float(t["bars_held"]) for t in trades])
+    avg_hold_hours = _mean([float(t["hold_hours"]) for t in trades])
+    out = {
+        "trades": len(trades),
+        "trades_total": len(trades),
+        "wins": len(wins),
+        "losses": len(losses),
+        "breakeven": len(breakeven),
+        "win_rate": (len(wins) / len(trades)) if trades else None,
+        "profit_factor": _profit_factor(pnls),
+        "expectancy_R": _mean(r_values),
+        "median_R": _mean([float(np.median(r_values))]) if r_values else None,
+        "avg_win_R": _mean(win_r),
+        "avg_loss_R": _mean(loss_r),
+        "median_win_R": _mean([float(np.median(win_r))]) if win_r else None,
+        "median_loss_R": _mean([float(np.median(loss_r))]) if loss_r else None,
+        "expectancy_account_pct": _mean([float(t["pnl_pct"]) for t in trades]),
+        "total_return": total_return,
+        "annualized_return": annualized,
+        "max_drawdown": max_dd,
+        "avg_hold_bars": avg_hold_bars,
+        "avg_hold_hours": avg_hold_hours,
+        "avg_hold_days": (avg_hold_hours / 24.0) if avg_hold_hours is not None else None,
+        "exposure": min(1.0, exposure_bars / bars) if bars else None,
+        "close_exposure": min(1.0, close_exposure_bars / bars) if bars else None,
+        "final_equity": final_equity,
+        "initial_equity": initial_equity,
+        "years": float(years),
+        "avg_win_account_pct": _mean([float(t["pnl_pct"]) for t in win_trades]),
+        "avg_loss_account_pct": _mean([float(t["pnl_pct"]) for t in loss_trades]),
+        "bars": int(bars),
+        "window_start": window_start,
+        "window_end": window_end,
+    }
+    out.update({k: int(v) for k, v in counts.items()})
+    return out
+
+
+def simulate_context(
+    ctx: dict[str, Any],
+    start_idx: int | None = None,
+    end_idx: int | None = None,
+    initial_equity: float | None = None,
+) -> dict[str, Any]:
+    """Simulate one window from a prepared context. Returns metrics and trades."""
+    spec = ctx["spec"]
+    df = ctx["df"]
+    idx = ctx["index"]
+    o, h, l, c = ctx["open"], ctx["high"], ctx["low"], ctx["close"]
+    n = ctx["n"]
+    if start_idx is None or end_idx is None:
+        start_idx, end_idx = window_indices(df, spec)
+    start_idx = int(start_idx)
+    end_idx = int(end_idx)
+    if not (0 <= start_idx < end_idx <= n):
+        raise ValueError("invalid simulation window indices")
+    timing = ctx["entry_timing"]
+    slip = ctx["slip"]
+    fee_rate = ctx["fee_rate"]
+    bar_delta = ctx["bar_delta"]
+    bar_hours = ctx["bar_hours"]
+    equity0 = float(initial_equity if initial_equity is not None else ctx["initial_equity"])
+    equity = equity0
+    nb = end_idx - start_idx
+    years = max(0.0, ((idx[end_idx - 1] + bar_delta) - idx[start_idx]).total_seconds() / (365.25 * 86400.0))
+    equity_curve = np.full(nb, equity0, dtype=np.float64)
+    trades: list[dict[str, Any]] = []
+    counts = {
+        "signals_total": 0,
+        "signals_long": 0,
+        "signals_short": 0,
+        "skipped_position_open": 0,
+        "skipped_invalid_stop": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 0,
+    }
+    exposure_bars = 0
+    close_exposure_bars = 0
+    pending: dict[str, Any] | None = None
+    position: dict[str, Any] | None = None
+
+    def build_position(
+        side: str, sig_bar: int, entry_bar: int, entry_raw: float, equity_before: float
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        sign = 1.0 if side == "long" else -1.0
+        stop_ref = _stop_price(ctx, side, sig_bar)
+        if not np.isfinite(stop_ref) or stop_ref <= 0:
+            return None, "skipped_invalid_stop"
+        entry_fill = float(entry_raw) + sign * slip
+        if not np.isfinite(entry_fill) or entry_fill <= 0:
+            return None, "skipped_invalid_stop"
+        if (sign > 0 and entry_fill <= stop_ref) or (sign < 0 and entry_fill >= stop_ref):
+            return None, "skipped_invalid_stop"
+        if equity_before <= 0:
+            return None, "skipped_no_equity"
+        risk_amount = ctx["risk_pct"] * equity_before
+        stop_dist_fill = abs(entry_fill - stop_ref)
+        if stop_dist_fill <= 0 or not np.isfinite(stop_dist_fill):
+            return None, "skipped_invalid_stop"
+        size_risk = risk_amount / stop_dist_fill
+        size_cap = ctx["max_leverage"] * equity_before / entry_fill
+        size = float(min(size_risk, size_cap))
+        if not np.isfinite(size) or size <= 0:
+            return None, "skipped_no_equity"
+        targets = _target_ladder(ctx, side, float(entry_raw), stop_ref)
+        target_spec = spec["target"]
+        entry_fee = fee_rate * size * entry_fill
+        return {
+            "side": side,
+            "sign": sign,
+            "sig_bar": int(sig_bar),
+            "entry_bar": int(entry_bar),
+            "entry_ts": idx[entry_bar].isoformat(),
+            "entry_ref": float(entry_raw),
+            "entry_fill": float(entry_fill),
+            "stop_ref": float(stop_ref),
+            "stop_active": float(stop_ref),
+            "stop_moved": False,
+            "equity_before": float(equity_before),
+            "orig_size": float(size),
+            "remaining_size": float(size),
+            "entry_fee": float(entry_fee),
+            "fees": float(entry_fee),
+            "realized_cash": float(-entry_fee),
+            "exit_value": 0.0,
+            "exit_raw_value": 0.0,
+            "exits": [],
+            "last_exit_reason": "",
+            "last_exit_bar": None,
+            "targets": targets,
+            "breakeven_after_first": bool(target_spec.get("breakeven_after_first", False)),
+            "risk_dollars": float(stop_dist_fill * size),
+            "stop_distance_frac": float(stop_dist_fill / entry_fill),
+        }, None
+
+    def exit_leg(pos: dict[str, Any], bar: int, exit_size: float, raw_fill: float, reason: str) -> None:
+        sign = pos["sign"]
+        exit_fill = float(raw_fill) - sign * slip
+        exit_fee = fee_rate * exit_size * exit_fill
+        cash = sign * exit_size * (exit_fill - pos["entry_fill"]) - exit_fee
+        pos["realized_cash"] += cash
+        pos["fees"] += exit_fee
+        pos["remaining_size"] = max(0.0, pos["remaining_size"] - exit_size)
+        pos["exit_value"] += exit_size * exit_fill
+        pos["exit_raw_value"] += exit_size * float(raw_fill)
+        pos["exits"].append(
+            {
+                "timestamp": idx[bar].isoformat(),
+                "bar": int(bar),
+                "raw": float(raw_fill),
+                "fill": float(exit_fill),
+                "size": float(exit_size),
+                "fraction": float(exit_size / pos["orig_size"]),
+                "fee": float(exit_fee),
+                "reason": reason,
+            }
+        )
+        pos["last_exit_reason"] = reason
+        pos["last_exit_bar"] = int(bar)
+
+    def close_position(pos: dict[str, Any], bar: int) -> None:
+        nonlocal equity
+        exit_bar = int(bar)
+        entry_bar = int(pos["entry_bar"])
+        bars_held = exit_bar - entry_bar + (1 if timing == "next_open" else 0)
+        bars_held = max(1, bars_held)
+        pnl = float(pos["realized_cash"])
+        equity = float(pos["equity_before"] + pnl)
+        sign = pos["sign"]
+        weighted_exit = (
+            float(pos["exit_value"] / pos["orig_size"]) if pos["orig_size"] > 0 else None
+        )
+        weighted_exit_raw = (
+            float(pos["exit_raw_value"] / pos["orig_size"]) if pos["orig_size"] > 0 else None
+        )
+        risk_dollars = float(pos["risk_dollars"])
+        r_multiple = (pnl / risk_dollars) if risk_dollars > 0 else None
+        record = {
+            "side": pos["side"],
+            "signal_ts": idx[pos["sig_bar"]].isoformat(),
+            "signal_bar": int(pos["sig_bar"]),
+            "entry_ts": pos["entry_ts"],
+            "entry_bar": entry_bar,
+            "entry_ref": float(pos["entry_ref"]),
+            "entry": float(pos["entry_fill"]),
+            "stop": float(pos["stop_ref"]),
+            "stop_initial": float(pos["stop_ref"]),
+            "targets": [
+                {"price": float(t["price"]), "r_multiple": float(t["r_multiple"]), "fraction": float(t["fraction"])}
+                for t in pos["targets"]
+            ],
+            "exit_ts": idx[exit_bar].isoformat(),
+            "exit_bar": exit_bar,
+            "exit_raw": weighted_exit_raw,
+            "exit": weighted_exit,
+            "exit_reason": pos["last_exit_reason"],
+            "exits": pos["exits"],
+            "bars_held": int(bars_held),
+            "hold_hours": float(bars_held * bar_hours),
+            "size": float(pos["orig_size"]),
+            "notional_entry": float(pos["orig_size"] * pos["entry_fill"]),
+            "risk_dollars": risk_dollars,
+            "stop_distance_frac": float(pos["stop_distance_frac"]),
+            "fees": float(pos["fees"]),
+            "pnl": pnl,
+            "pnl_pct": float(100.0 * pnl / pos["equity_before"]) if pos["equity_before"] > 0 else None,
+            "r_multiple": float(r_multiple) if r_multiple is not None else None,
+            "won": bool(pnl > 0.0),
+            "equity_before": float(pos["equity_before"]),
+            "equity_after": float(equity),
+        }
+        trades.append(record)
+
+    for i in range(start_idx, end_idx):
+        active_bar = False
+        # 1) Next-open entry from a signal on the previous bar.
+        if position is None and pending is not None:
+            side = pending["side"]
+            sig_bar = pending["sig_bar"]
+            pending = None
+            pos, err = build_position(side, sig_bar, i, float(o[i]), equity)
+            if pos is None:
+                counts[err or "skipped_invalid_stop"] += 1
+            else:
+                position = pos
+                active_bar = True
+
+        # 2) Manage an open position during this bar: stop first (conservative),
+        # then target ladder, then close-in-profit / end-of-window.
+        if position is not None:
+            active_bar = True
+            pos = position
+            sign = pos["sign"]
+            stop_level = pos["stop_active"]
+            if sign > 0:
+                stop_hit = l[i] <= stop_level
+                raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
+            else:
+                stop_hit = h[i] >= stop_level
+                raw_stop = max(float(o[i]), stop_level) if o[i] >= stop_level else stop_level
+            if stop_hit:
+                reason = (
+                    "breakeven_stop"
+                    if pos["stop_moved"] and abs(stop_level - pos["entry_fill"]) <= 1e-12
+                    else "stop_loss"
+                )
+                exit_leg(pos, i, pos["remaining_size"], raw_stop, reason)
+                close_position(pos, i)
+                position = None
+            else:
+                for leg_idx, leg in enumerate(pos["targets"]):
+                    if pos["remaining_size"] <= 1e-12:
+                        break
+                    if leg["filled"]:
+                        continue
+                    hit = h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"]
+                    if not hit:
+                        break
+                    exit_size = min(pos["orig_size"] * leg["fraction"], pos["remaining_size"])
+                    if exit_size <= 0:
+                        continue
+                    raw_fill = float(leg["price"])
+                    if sign > 0 and o[i] > raw_fill:
+                        raw_fill = float(o[i])
+                    if sign < 0 and o[i] < raw_fill:
+                        raw_fill = float(o[i])
+                    exit_leg(pos, i, exit_size, raw_fill, f"target_{leg_idx + 1}")
+                    leg["filled"] = True
+                    if leg_idx == 0 and pos["breakeven_after_first"] and pos["remaining_size"] > 1e-12:
+                        pos["stop_moved"] = True
+                        if sign > 0:
+                            pos["stop_active"] = max(pos["stop_active"], pos["entry_fill"])
+                        else:
+                            pos["stop_active"] = min(pos["stop_active"], pos["entry_fill"])
+                if pos["remaining_size"] <= 1e-12:
+                    close_position(pos, i)
+                    position = None
+                else:
+                    if ctx["exit_close_in_profit"] and sign * (c[i] - pos["entry_fill"]) > 0:
+                        exit_leg(pos, i, pos["remaining_size"], float(c[i]), "close_in_profit")
+                        close_position(pos, i)
+                        position = None
+                    elif i == end_idx - 1:
+                        exit_leg(pos, i, pos["remaining_size"], float(c[i]), "end_of_data")
+                        close_position(pos, i)
+                        position = None
+
+        # 3) Signals at this bar's close (if flat after exits) for next open or close entry.
+        if position is None:
+            sig_sides = [s for s in ctx["sides"] if bool(ctx["entry_signals"][s][i])]
+            for s in sig_sides:
+                counts["signals_total"] += 1
+                counts[f"signals_{s}"] += 1
+            if sig_sides:
+                if timing == "next_open":
+                    if i + 1 >= end_idx:
+                        for _ in sig_sides:
+                            counts["skipped_no_next_bar"] += 1
+                    else:
+                        pending = {"side": sig_sides[0], "sig_bar": i}
+                        for _ in sig_sides[1:]:
+                            counts["skipped_position_open"] += 1
+                else:  # close_of_bar
+                    if i >= end_idx - 1:
+                        for _ in sig_sides:
+                            counts["skipped_no_next_bar"] += 1
+                    else:
+                        side = sig_sides[0]
+                        pos, err = build_position(side, i, i, float(c[i]), equity)
+                        if pos is None:
+                            counts[err or "skipped_invalid_stop"] += 1
+                        else:
+                            position = pos
+                            active_bar = True
+                        for _ in sig_sides[1:]:
+                            counts["skipped_position_open"] += 1
+        else:
+            for s in ctx["sides"]:
+                if bool(ctx["entry_signals"][s][i]):
+                    counts["signals_total"] += 1
+                    counts[f"signals_{s}"] += 1
+                    counts["skipped_position_open"] += 1
+
+        # 4) Bar-end accounting.
+        if active_bar:
+            exposure_bars += 1
+        if position is not None:
+            close_exposure_bars += 1
+            pos = position
+            equity_curve[i - start_idx] = (
+                pos["equity_before"]
+                + pos["realized_cash"]
+                + pos["sign"] * pos["remaining_size"] * (float(c[i]) - pos["entry_fill"])
+            )
+        else:
+            equity_curve[i - start_idx] = equity
+
+    metrics = _window_metrics(
+        equity_curve,
+        equity0,
+        trades,
+        exposure_bars,
+        close_exposure_bars,
+        years,
+        counts,
+        idx[start_idx].isoformat(),
+        (idx[end_idx - 1] + bar_delta).isoformat(),
+        nb,
+    )
+    return {"metrics": metrics, "trades": trades}
+
+
+# ---------------------------------------------------------------------------
+# Benchmark, walk-forward, yearly and random-entry control
+# ---------------------------------------------------------------------------
+
+def buy_and_hold(ctx: dict[str, Any], start_idx: int, end_idx: int) -> dict[str, Any]:
+    """Buy-and-hold benchmark with the same costs and window (1x notional)."""
+    o, c = ctx["open"], ctx["close"]
+    idx = ctx["index"]
+    slip = ctx["slip"]
+    fee_rate = ctx["fee_rate"]
+    bar_delta = ctx["bar_delta"]
+    nb = end_idx - start_idx
+    years = max(0.0, ((idx[end_idx - 1] + bar_delta) - idx[start_idx]).total_seconds() / (365.25 * 86400.0))
+    entry_raw = float(o[start_idx])
+    entry_fill = entry_raw + slip
+    exit_raw = float(c[end_idx - 1])
+    exit_fill = exit_raw - slip
+    initial = 1.0
+    size = initial / entry_fill
+    entry_fee = fee_rate * size * entry_fill
+    exit_fee = fee_rate * size * exit_fill
+    pnl = size * (exit_fill - entry_fill) - entry_fee - exit_fee
+    final = initial + pnl
+    curve = np.empty(nb, dtype=np.float64)
+    for j in range(start_idx, end_idx):
+        curve[j - start_idx] = initial - entry_fee + size * (float(c[j]) - entry_fill)
+    curve[-1] = final
+    full = np.concatenate(([initial], curve))
+    peaks = np.maximum.accumulate(full)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dd = np.where(peaks > 0, (peaks - full) / peaks, 0.0)
+    max_dd = float(np.max(dd)) if len(dd) else 0.0
+    annualized = float((final / initial) ** (1.0 / years) - 1.0) if final > 0 and years > 0 else None
+    return {
+        "label": "buy_and_hold",
+        "entry_ts": idx[start_idx].isoformat(),
+        "exit_ts": (idx[end_idx - 1] + bar_delta).isoformat(),
+        "entry_ref": entry_raw,
+        "entry": entry_fill,
+        "exit_ref": exit_raw,
+        "exit": exit_fill,
+        "size": float(size),
+        "fees": float(entry_fee + exit_fee),
+        "total_return": float(final / initial - 1.0),
+        "annualized_return": annualized,
+        "max_drawdown": max_dd,
+        "exposure": 1.0,
+        "bars": int(nb),
+        "years": float(years),
+    }
+
+
+def _dist_stats(values: list[float], actual: float | None) -> dict[str, Any]:
+    arr = np.asarray([v for v in values if v is not None and np.isfinite(v)], dtype=np.float64)
+    out: dict[str, Any] = {
+        "count": int(len(arr)),
+        "mean": float(np.mean(arr)) if len(arr) else None,
+        "median": float(np.median(arr)) if len(arr) else None,
+        "p05": float(np.percentile(arr, 5)) if len(arr) else None,
+        "p95": float(np.percentile(arr, 95)) if len(arr) else None,
+        "min": float(np.min(arr)) if len(arr) else None,
+        "max": float(np.max(arr)) if len(arr) else None,
+        "actual": actual,
+        "percentile": (float(np.mean(arr <= actual)) if len(arr) and actual is not None else None),
+    }
+    return out
+
+
+def random_entry_control(
+    ctx: dict[str, Any],
+    trades: list[dict[str, Any]],
+    start_idx: int,
+    end_idx: int,
+    actual_metrics: dict[str, Any],
+    n_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Random-entry control with the same trade count and hold-time multiset.
+
+    Each run reruns the actual number of trades with the actual sides, hold
+    lengths and stop-distance fractions (shuffled together), but entry bars are
+    drawn uniformly from the same data window. Each random trade is entered at
+    the spec's entry timing (next open or close) and exits at the close after
+    the matched hold time. Stops/targets are not applied; this isolates whether
+    the entry timing adds value over being in the market for similar durations.
+    Trades may overlap and are compounded in random-entry date order.
+    """
+    spec = ctx["spec"]
+    timing = ctx["entry_timing"]
+    slip = ctx["slip"]
+    fee_rate = ctx["fee_rate"]
+    risk_pct = ctx["risk_pct"]
+    max_leverage = ctx["max_leverage"]
+    initial_equity = float(actual_metrics.get("initial_equity") or ctx["initial_equity"])
+    o, c = ctx["open"], ctx["close"]
+    window_bars = end_idx - start_idx
+
+    sides = [t["side"] for t in trades]
+    holds = [int(t["bars_held"]) for t in trades]
+    stop_fracs = [float(t.get("stop_distance_frac", 0.01)) for t in trades]
+    n_trades = len(trades)
+    description = (
+        "Random entry bars drawn uniformly in the same window, same side mix and "
+        "same hold-time multiset as actual trades; fixed exit after matched hold; "
+        "no stop/target; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order."
+    )
+    if n_trades == 0:
+        return {
+            "runs": int(n_runs),
+            "seed": int(seed),
+            "trade_count": 0,
+            "method": description,
+            "note": "no actual trades to match",
+            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
+            "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
+            "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
+            "max_drawdown": _dist_stats([], actual_metrics.get("max_drawdown")),
+        }
+
+    rng = np.random.default_rng(int(seed))
+    total_returns: list[float] = []
+    win_rates: list[float] = []
+    profit_factors: list[float | None] = []
+    expectancies: list[float] = []
+    drawdowns: list[float] = []
+    positive_runs = 0
+    for _ in range(int(n_runs)):
+        perm = rng.permutation(n_trades)
+        candidates: list[dict[str, Any]] = []
+        for j in range(n_trades):
+            k = int(perm[j])
+            side = sides[k]
+            hold = holds[k]
+            stop_frac = stop_fracs[k]
+            if timing == "next_open":
+                lo = start_idx
+                hi = end_idx - hold
+                if hi < lo:
+                    continue
+                r = int(rng.integers(lo, hi + 1))
+                entry_bar = r
+                exit_bar = r + hold - 1
+                entry_raw = float(o[entry_bar])
+                exit_raw = float(c[exit_bar])
+            else:
+                lo = start_idx
+                hi = end_idx - 1 - hold
+                if hi < lo:
+                    continue
+                r = int(rng.integers(lo, hi + 1))
+                entry_bar = r
+                exit_bar = r + hold
+                entry_raw = float(c[entry_bar])
+                exit_raw = float(c[exit_bar])
+            candidates.append(
+                {
+                    "side": side,
+                    "hold": hold,
+                    "stop_frac": stop_frac,
+                    "entry_bar": entry_bar,
+                    "entry_raw": entry_raw,
+                    "exit_raw": exit_raw,
+                }
+            )
+        candidates.sort(key=lambda x: (x["entry_bar"], x["side"]))
+        equity = initial_equity
+        peak = equity
+        max_dd = 0.0
+        pnls: list[float] = []
+        rs: list[float] = []
+        for tr in candidates:
+            sign = 1.0 if tr["side"] == "long" else -1.0
+            entry_fill = float(tr["entry_raw"]) + sign * slip
+            exit_fill = float(tr["exit_raw"]) - sign * slip
+            stop_dist = abs(entry_fill) * float(tr["stop_frac"])
+            if stop_dist <= 0 or entry_fill <= 0 or equity <= 0:
+                pnls.append(0.0)
+                rs.append(0.0)
+                continue
+            size = min(risk_pct * equity / stop_dist, max_leverage * equity / entry_fill)
+            if not np.isfinite(size) or size <= 0:
+                pnls.append(0.0)
+                rs.append(0.0)
+                continue
+            fees = fee_rate * size * (entry_fill + exit_fill)
+            pnl = sign * size * (exit_fill - entry_fill) - fees
+            risk_dollars = stop_dist * size
+            r_mult = pnl / risk_dollars if risk_dollars > 0 else 0.0
+            pnls.append(float(pnl))
+            rs.append(float(r_mult))
+            equity += pnl
+            peak = max(peak, equity)
+            if peak > 0:
+                max_dd = max(max_dd, (peak - equity) / peak)
+        total_returns.append(float(equity / initial_equity - 1.0))
+        if equity > initial_equity:
+            positive_runs += 1
+        win_rates.append(float(sum(1 for p in pnls if p > 0) / len(pnls)) if pnls else 0.0)
+        pf = _profit_factor(pnls)
+        profit_factors.append(pf)
+        finite_rs = [r for r in rs if r is not None and np.isfinite(r)]
+        expectancies.append(float(np.mean(finite_rs)) if finite_rs else 0.0)
+        drawdowns.append(float(max_dd))
+
+    pf_values = [p for p in profit_factors if p is not None]
+    actual_pf = actual_metrics.get("profit_factor")
+    return {
+        "runs": int(n_runs),
+        "seed": int(seed),
+        "trade_count": int(n_trades),
+        "method": description,
+        "positive_runs": int(positive_runs),
+        "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
+        "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
+        "profit_factor": _dist_stats(pf_values, actual_pf if actual_pf is not None else None),
+        "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
+        "max_drawdown": _dist_stats(drawdowns, actual_metrics.get("max_drawdown")),
+    }
+
+
+def run_analysis(
+    df: pd.DataFrame,
+    spec: dict[str, Any],
+    data_meta: dict[str, Any] | None = None,
+    random_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Run primary backtest, benchmark, random control, walk-forward and yearly slices."""
+    ctx = prepare_context(df, spec)
+    spec = ctx["spec"]
+    start_idx, end_idx = window_indices(df, spec)
+    primary = simulate_context(ctx, start_idx, end_idx)
+    metrics = primary["metrics"]
+    trades = primary["trades"]
+    benchmark = buy_and_hold(ctx, start_idx, end_idx)
+    random_control = random_entry_control(
+        ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
+    )
+
+    window_start = df.index[start_idx]
+    window_end = df.index[end_idx - 1] + ctx["bar_delta"]
+    split_time = window_start + 0.7 * (window_end - window_start)
+    split_idx = int(df.index.searchsorted(split_time, side="left"))
+    split_idx = max(start_idx + 1, min(end_idx - 1, split_idx))
+    is_res = simulate_context(ctx, start_idx, split_idx)
+    oos_res = simulate_context(ctx, split_idx, end_idx)
+    walk_forward = {
+        "split_fraction": 0.7,
+        "split_time": df.index[split_idx].isoformat(),
+        "in_sample": {
+            "start": df.index[start_idx].isoformat(),
+            "end": df.index[split_idx].isoformat(),
+            "bars": int(split_idx - start_idx),
+            "metrics": is_res["metrics"],
+            "benchmark": buy_and_hold(ctx, start_idx, split_idx),
+            "trades": is_res["trades"],
+        },
+        "out_of_sample": {
+            "start": df.index[split_idx].isoformat(),
+            "end": (df.index[end_idx - 1] + ctx["bar_delta"]).isoformat(),
+            "bars": int(end_idx - split_idx),
+            "metrics": oos_res["metrics"],
+            "benchmark": buy_and_hold(ctx, split_idx, end_idx),
+            "trades": oos_res["trades"],
+        },
+    }
+
+    yearly: list[dict[str, Any]] = []
+    first_year = int(df.index[start_idx].year)
+    last_year = int(df.index[end_idx - 1].year)
+    for year in range(first_year, last_year + 1):
+        y_start_ts = pd.Timestamp(year=year, month=1, day=1, tz="UTC")
+        y_end_ts = pd.Timestamp(year=year + 1, month=1, day=1, tz="UTC")
+        ys = max(start_idx, int(df.index.searchsorted(y_start_ts, side="left")))
+        ye = min(end_idx, int(df.index.searchsorted(y_end_ts, side="left")))
+        if ye <= ys:
+            continue
+        y_res = simulate_context(ctx, ys, ye)
+        yearly.append(
+            {
+                "year": year,
+                "start": df.index[ys].isoformat(),
+                "end": (df.index[ye - 1] + ctx["bar_delta"]).isoformat(),
+                "bars": int(ye - ys),
+                "metrics": y_res["metrics"],
+                "benchmark": buy_and_hold(ctx, ys, ye),
+            }
+        )
+
+    return {
+        "context": {
+            "start_idx": int(start_idx),
+            "end_idx": int(end_idx),
+            "bars": int(end_idx - start_idx),
+            "timeframe": ctx["timeframe"],
+            "bar_hours": ctx["bar_hours"],
+            "entry_timing": ctx["entry_timing"],
+            "side": ctx["side"],
+        },
+        "metrics": metrics,
+        "trades": trades,
+        "benchmark": benchmark,
+        "random_control": random_control,
+        "walk_forward": walk_forward,
+        "yearly": yearly,
+    }

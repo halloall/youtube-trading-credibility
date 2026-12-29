@@ -1,0 +1,261 @@
+"""YAML strategy spec loader and validator for the general backtest engine."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import yaml
+
+
+class SpecError(ValueError):
+    """Raised when a strategy spec is missing a field or has an invalid value."""
+
+
+ALLOWED_VENUES = ("binance_btc", "yahoo")
+ALLOWED_TIMEFRAMES = ("5m", "15m", "1h", "4h", "1d")
+ALLOWED_SIDES = ("long", "short", "both")
+ALLOWED_ENTRY_TIMINGS = ("next_open", "close_of_bar")
+ALLOWED_ENTRY_BLOCKS = (
+    "always",
+    "htf_ema",
+    "adx",
+    "stoch_rsi_cross",
+    "outside_bar",
+    "body_multiple",
+    "close_beyond_prev_extreme",
+)
+ALLOWED_EXIT_BLOCKS = ("close_in_profit",)
+ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
+ALLOWED_TARGET_BLOCKS = ("none", "r_ladder")
+ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
+ALLOWED_ATR_METHODS = ("sma", "wilder")
+CLAIM_ID_RE = re.compile(r"^[a-f0-9]{16}$")
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _parse_timestamp(value: Any, field: str) -> pd.Timestamp:
+    try:
+        ts = pd.Timestamp(value)
+    except Exception as exc:  # pragma: no cover - pandas error wording varies
+        raise SpecError(f"{field} must be an ISO timestamp/date") from exc
+    if ts is pd.NaT:
+        raise SpecError(f"{field} must be a valid timestamp")
+    if ts.tzinfo is None:
+        ts = ts.tz_localize("UTC")
+    else:
+        ts = ts.tz_convert("UTC")
+    return ts
+
+
+def _require(cond: bool, message: str) -> None:
+    if not cond:
+        raise SpecError(message)
+
+
+def validate_spec(spec: Any) -> dict[str, Any]:
+    """Validate a spec dict and return it with defaults filled in.
+
+    Raises SpecError with a concrete field message on the first problem.
+    """
+    _require(isinstance(spec, dict), "spec must be a YAML mapping")
+    assert isinstance(spec, dict)
+
+    claim_id = spec.get("claim_id")
+    _require(isinstance(claim_id, str) and bool(CLAIM_ID_RE.match(claim_id)), "claim_id must be 16 lowercase hex characters")
+    channel = spec.get("channel")
+    _require(isinstance(channel, str) and bool(channel.strip()), "channel is required and must be a non-empty string")
+
+    status = spec.get("status", "ready")
+    _require(status in ("ready", "blocked"), "status must be 'ready' or 'blocked'")
+    if status == "blocked":
+        reason = spec.get("blocked_reason")
+        _require(isinstance(reason, str) and bool(reason.strip()), "blocked spec must have a non-empty blocked_reason")
+        out = dict(spec)
+        out["status"] = "blocked"
+        return out
+
+    for field in ("asset", "venue", "timeframe", "side", "data", "entry", "exit", "stop", "target", "sizing", "costs"):
+        _require(field in spec, f"missing required field: {field}")
+
+    asset = spec["asset"]
+    _require(isinstance(asset, str) and bool(asset.strip()), "asset must be a non-empty string")
+    venue = spec["venue"]
+    _require(venue in ALLOWED_VENUES, f"venue must be one of {ALLOWED_VENUES}")
+    timeframe = spec["timeframe"]
+    _require(timeframe in ALLOWED_TIMEFRAMES, f"unsupported timeframe: {timeframe!r}")
+    if venue == "yahoo":
+        _require(timeframe == "1d", "yahoo venue supports only timeframe '1d'")
+    if venue == "binance_btc":
+        _require(asset.upper() in ("BTC-USD", "BTCUSDT", "BTC"), "binance_btc venue requires asset BTC-USD")
+
+    side = spec["side"]
+    _require(side in ALLOWED_SIDES, f"side must be one of {ALLOWED_SIDES}")
+    entry_timing = spec.get("entry_timing", "next_open")
+    _require(entry_timing in ALLOWED_ENTRY_TIMINGS, f"entry_timing must be one of {ALLOWED_ENTRY_TIMINGS}")
+
+    data = spec["data"]
+    _require(isinstance(data, dict), "data must be a mapping")
+    assert isinstance(data, dict)
+    _require("start" in data, "data.start is required")
+    start = _parse_timestamp(data["start"], "data.start")
+    end_raw = data.get("end")
+    end = None if end_raw is None else _parse_timestamp(end_raw, "data.end")
+    _require(end is None or start < end, "data.start must be earlier than data.end")
+
+    entry = spec["entry"]
+    _require(isinstance(entry, list) and len(entry) > 0, "entry must be a non-empty list of blocks")
+    for idx, block in enumerate(entry):
+        prefix = f"entry[{idx}]"
+        _require(isinstance(block, dict), f"{prefix} must be a mapping")
+        assert isinstance(block, dict)
+        kind = block.get("block")
+        _require(kind in ALLOWED_ENTRY_BLOCKS, f"{prefix} has unknown entry block: {kind!r}")
+        if kind == "htf_ema":
+            htf_tf = block.get("timeframe", "4h")
+            _require(htf_tf in ALLOWED_TIMEFRAMES, f"{prefix}.timeframe is unsupported")
+            _require(htf_tf != timeframe, f"{prefix}.timeframe must be higher than the chart timeframe")
+            period = block.get("period", 200)
+            _require(_is_int(period) and period > 0, f"{prefix}.period must be a positive integer")
+            relation = block.get("relation", "auto")
+            _require(relation in ("above", "below", "auto"), f"{prefix}.relation must be above, below or auto")
+        elif kind == "adx":
+            period = block.get("period", 14)
+            _require(_is_int(period) and period >= 2, f"{prefix}.period must be an integer >= 2")
+            _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+            _require(_is_number(block.get("value")), f"{prefix}.value must be a number")
+        elif kind == "stoch_rsi_cross":
+            for pname in ("rsi_period", "stoch_period"):
+                val = block.get(pname, 14)
+                _require(_is_int(val) and val >= 2, f"{prefix}.{pname} must be an integer >= 2")
+            for pname in ("k_period", "d_period"):
+                val = block.get(pname, 3)
+                _require(_is_int(val) and val >= 1, f"{prefix}.{pname} must be a positive integer")
+            oversold = block.get("oversold", 20)
+            _require(_is_number(oversold) and 0 < oversold < 50, f"{prefix}.oversold must be between 0 and 50")
+            direction = block.get("direction", "auto")
+            _require(direction in ("bullish", "bearish", "auto"), f"{prefix}.direction must be bullish, bearish or auto")
+        elif kind == "body_multiple":
+            multiple = block.get("multiple")
+            _require(_is_number(multiple) and multiple > 0, f"{prefix}.multiple must be a positive number")
+        elif kind == "close_beyond_prev_extreme":
+            mode = block.get("mode", "reversal")
+            _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
+
+    exit_blocks = spec["exit"]
+    _require(isinstance(exit_blocks, list), "exit must be a list (it may be empty)")
+    for idx, block in enumerate(exit_blocks):
+        _require(isinstance(block, dict), f"exit[{idx}] must be a mapping")
+        assert isinstance(block, dict)
+        _require(block.get("block") in ALLOWED_EXIT_BLOCKS, f"exit[{idx}] has unknown exit block: {block.get('block')!r}")
+
+    stop = spec["stop"]
+    _require(isinstance(stop, dict), "stop must be a mapping")
+    assert isinstance(stop, dict)
+    stop_kind = stop.get("block")
+    _require(stop_kind in ALLOWED_STOP_BLOCKS, f"stop has unknown block: {stop_kind!r}")
+    if stop_kind == "signal_bar_extreme_atr":
+        atr_period = stop.get("atr_period", 14)
+        _require(_is_int(atr_period) and atr_period >= 1, "stop.atr_period must be a positive integer")
+        atr_mult = stop.get("atr_mult", 1.0)
+        _require(_is_number(atr_mult) and atr_mult >= 0, "stop.atr_mult must be a non-negative number")
+        atr_method = stop.get("atr_method", "sma")
+        _require(atr_method in ALLOWED_ATR_METHODS, f"stop.atr_method must be one of {ALLOWED_ATR_METHODS}")
+
+    target = spec["target"]
+    _require(isinstance(target, dict), "target must be a mapping")
+    assert isinstance(target, dict)
+    target_kind = target.get("block")
+    _require(target_kind in ALLOWED_TARGET_BLOCKS, f"target has unknown block: {target_kind!r}")
+    if target_kind == "r_ladder":
+        legs = target.get("legs")
+        _require(isinstance(legs, list) and len(legs) > 0, "target.legs must be a non-empty list")
+        prev_r = 0.0
+        total_fraction = 0.0
+        for idx, leg in enumerate(legs):
+            prefix = f"target.legs[{idx}]"
+            _require(isinstance(leg, dict), f"{prefix} must be a mapping")
+            assert isinstance(leg, dict)
+            r_mult = leg.get("r_multiple")
+            fraction = leg.get("fraction")
+            _require(_is_number(r_mult) and r_mult > 0, f"{prefix}.r_multiple must be a positive number")
+            _require(_is_number(fraction) and fraction > 0, f"{prefix}.fraction must be a positive number")
+            _require(r_mult > prev_r, f"{prefix}.r_multiple must be strictly increasing")
+            prev_r = float(r_mult)
+            total_fraction += float(fraction)
+        _require(abs(total_fraction - 1.0) <= 1e-6, "target leg fractions must sum to 1.0")
+        _require(isinstance(target.get("breakeven_after_first", False), bool), "target.breakeven_after_first must be a boolean")
+
+    sizing = spec["sizing"]
+    _require(isinstance(sizing, dict), "sizing must be a mapping")
+    assert isinstance(sizing, dict)
+    _require(sizing.get("mode", "fixed_risk") == "fixed_risk", "sizing.mode must be 'fixed_risk'")
+    risk_pct = sizing.get("risk_pct")
+    _require(_is_number(risk_pct) and 0 < risk_pct <= 100, "sizing.risk_pct must be > 0 and <= 100")
+    initial_equity = sizing.get("initial_equity", 10000.0)
+    _require(_is_number(initial_equity) and initial_equity > 0, "sizing.initial_equity must be positive")
+    leverage_mode = sizing.get("leverage_mode")
+    _require(leverage_mode in ALLOWED_LEVERAGE_MODES, f"sizing.leverage_mode must be one of {ALLOWED_LEVERAGE_MODES}")
+    max_leverage = sizing.get("max_leverage", 1.0)
+    _require(_is_number(max_leverage) and max_leverage > 0, "sizing.max_leverage must be positive")
+    _require(max_leverage <= 1.0, "sizing.max_leverage must be <= 1.0 (spot BTC cap / stock no-leverage mode)")
+    if venue == "yahoo":
+        _require(leverage_mode == "no_leverage", "yahoo/stocks specs must use sizing.leverage_mode: no_leverage")
+    else:
+        _require(leverage_mode == "spot_1x", "binance_btc specs must use sizing.leverage_mode: spot_1x")
+
+    costs = spec["costs"]
+    _require(isinstance(costs, dict), "costs must be a mapping")
+    assert isinstance(costs, dict)
+    fee_rate = costs.get("fee_rate")
+    _require(_is_number(fee_rate) and 0 <= fee_rate < 1, "costs.fee_rate must be a number in [0, 1)")
+    slippage_ticks = costs.get("slippage_ticks", 0)
+    _require(_is_number(slippage_ticks) and slippage_ticks >= 0, "costs.slippage_ticks must be a non-negative number")
+    tick_size = costs.get("tick_size")
+    _require(_is_number(tick_size) and tick_size > 0, "costs.tick_size must be a positive number")
+
+    notes = spec.get("notes", [])
+    _require(isinstance(notes, list) and all(isinstance(n, str) for n in notes), "notes must be a list of strings")
+
+    out = dict(spec)
+    out["status"] = "ready"
+    out["entry_timing"] = entry_timing
+    out["notes"] = notes
+    out["data"] = dict(data)
+    out["data"]["start_ts"] = start
+    out["data"]["end_ts"] = end
+    out["sizing"] = dict(sizing)
+    out["sizing"]["max_leverage"] = float(max_leverage)
+    out["sizing"]["initial_equity"] = float(initial_equity)
+    out["costs"] = dict(costs)
+    out["costs"]["slippage_ticks"] = float(slippage_ticks)
+    out["costs"]["tick_size"] = float(tick_size)
+    out["costs"]["fee_rate"] = float(fee_rate)
+    out["stop"] = dict(stop)
+    out["target"] = dict(target)
+    out["entry"] = [dict(b) for b in entry]
+    out["exit"] = [dict(b) for b in exit_blocks]
+    return out
+
+
+def load_spec(path: str | Path) -> dict[str, Any]:
+    """Load and validate one YAML strategy spec."""
+    p = Path(path)
+    if not p.exists():
+        raise SpecError(f"spec file not found: {p}")
+    try:
+        raw = yaml.safe_load(p.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise SpecError(f"invalid YAML in {p}: {exc}") from exc
+    spec = validate_spec(raw)
+    spec["spec_path"] = str(p)
+    return spec
