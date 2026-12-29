@@ -537,3 +537,25 @@ def htf_ema(
         timestamps + bar_delta, method="ffill"
     )
     return aligned.to_numpy(dtype=np.float64)
+
+
+def linreg_slope(values: Any, period: int = 3) -> np.ndarray:
+    """Rolling linear-regression slope over the last `period` values.
+
+    x is 0..period-1 within each window; slope = cov(x, y) / var(x). Only bars
+    up to the current one are used, so the series is causal.
+    """
+    y = _arr(values)
+    p = _check_period(period)
+    out = np.full(len(y), np.nan, dtype=np.float64)
+    if p < 2 or len(y) < p:
+        return out
+    x = np.arange(p, dtype=np.float64)
+    x_centered = x - x.mean()
+    denom = float(np.dot(x_centered, x_centered))
+    for i in range(p - 1, len(y)):
+        window = y[i - p + 1 : i + 1]
+        if not np.all(np.isfinite(window)):
+            continue
+        out[i] = float(np.dot(x_centered, window - window.mean()) / denom)
+    return out

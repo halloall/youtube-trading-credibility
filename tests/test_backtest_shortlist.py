@@ -53,7 +53,11 @@ def test_every_shortlist_claim_has_a_valid_spec():
     for s in specs:
         assert s["rule_source"] in ("quoted", "inferred", "mixed")
     for s in ready:
-        assert s["rule_source"] == "mixed"
+        # A ready rule is our reading (mixed) unless every block is quoted verbatim
+        # from the source rule, as in the stated pair-flip calendar spec.
+        assert s["rule_source"] in ("mixed", "quoted")
+        if s["rule_source"] == "quoted":
+            assert "defaults" not in s
         for block in s["entry"] + s["exit"] + [s["stop"], s["target"]]:
             assert isinstance(block["basis"], str) and block["basis"].strip()
             assert "\n" not in block["basis"]

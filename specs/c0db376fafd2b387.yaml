@@ -4,17 +4,55 @@ title: 'PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Lo
 source_url: https://www.pyquantnews.com/free-python-resources/trading-the-monthly-window-dressing-effect-the-tlt-spy-long-short-swap-explained
 source_type: blog
 published_at: '2026-03-30T03:37:34Z'
-status: blocked
+status: ready
 rule_source: quoted
-asset: TLT
+asset: SPY/TLT
 timeframe: 1d
-blocker: rule
-blocked_reason: Rule trades long TLT and short SPY at the same time; the engine supports one position and one exit rule per
-  spec.
 notes:
-- At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts. Hold through
-  the last day. At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short
-  TLT. Repeat each month. Some adjust the window—using a three-day hold, entering the day before last and exiting after the
-  second day of the new month.
+- 'Two simultaneous equal-dollar ETF positions: opening leg long TLT / short SPY at the close of the second-to-last trading
+  day each month; hold through the last day; close both and flip to long SPY / short TLT at the close of the first trading
+  day of the new month; repeat.'
+- Common daily dates of stored Yahoo TLT and SPY are used; fees 0.05%/side and 1 tick adverse slippage are applied on both
+  legs at each open and close.
+- The article also mentions an optional three-day variant; this spec uses the primary stated second-to-last-day / first-trading-day
+  window.
+- This spec and its sibling are two excerpts of the same article and rule; they are duplicate tests, not independent ones
+  (duplicate policy handles the second).
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted
+venue: yahoo
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+side: both
+entry_timing: close_of_bar
+entry:
+- block: pair_flip
+  basis: At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts; hold
+    through the last day; at the close on the first trading day of the new month, close both and flip to long SPY / short
+    TLT; repeat.
+  long_asset: TLT
+  short_asset: SPY
+  opening_leg: long_TLT_short_SPY
+  opening_day: second_to_last_trading_day
+  flip_day: first_trading_day
+exit:
+- block: pair_flip_exit
+  basis: Close both legs at the close of the first trading day of the new month and flip; each leg also closes at the end
+    of the data window.
+stop:
+  block: pair_none
+  basis: The stated calendar pair rule gives no stop-loss; both legs are closed and flipped on the scheduled dates.
+target:
+  block: none
+  basis: The stated calendar flip is the exit; no fixed price target.

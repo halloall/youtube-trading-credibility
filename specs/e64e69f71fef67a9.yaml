@@ -1,0 +1,18 @@
+claim_id: e64e69f71fef67a9
+channel: Quantified Strategies
+title: Five Algorithmic Trading Strategies for the Stock Market
+source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
+source_type: blog
+published_at: '2026-02-19T12:54:27Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: Quote is a portfolio-combination summary (“all five strategies share the same sell signal”); the individual
+  strategies' entry and exit rules are not in this excerpt.
+direction_source: quoted
+notes:
+- Combining All Five Strategies Finally, we tested all five algorithmic trading strategies for the stock market together as
+  a portfolio. We trade all strategies simultaneously, allocating 100% of equity to a single position and ignoring new buy
+  signals if a trade is already open. Since all strategies share the same sell signal, there are no conflicts when exiting.

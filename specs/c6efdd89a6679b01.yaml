@@ -2,16 +2,54 @@ claim_id: c6efdd89a6679b01
 channel: The Rumers
 title: This One Indicator Spots Every Big Reversal (Simple & Proven)
 source_url: https://www.youtube.com/watch?v=TksyFwpNQ1g
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
 asset: IWM
 timeframe: 1h
-blocker: data
-blocked_reason: No stored '1h' data for IWM; the engine has no intraday series for this asset.
 direction_source: quoted
-needed_data:
-- IWM 1h bars for the rule window.
 notes:
-- We have one red candlestick and I want to enter as soon as the price starts going below the low of this candlestick. In
-  this case, the stop-loss can be placed slightly above. So that right here would be our entry and the stop-loss above. Now,
-  just to demonstrate you how that looks like, I'm going to place a sell order.
+- 'Quote: after a slight break above (liquidity grab), wait for one red candlestick and enter short as price goes below that
+  candlestick low; stop slightly above; target the previous low support zone.'
+- Stored IWM 1h bars (Yahoo, half-hour offset grid) are used directly; no resampling.
+- The quote gives no numeric stop distance, previous-low lookback or entry timing; next-bar open, signal-bar high stop and
+  a 20-bar/2-bar-pivot swing low are documented defaults.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-09-06.'
+venue: nasdaq_intraday
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+  previous_low_lookback: 20
+  previous_low_pivot: 2
+side: short
+entry_timing: next_open
+entry:
+- block: price_action
+  basis: After a slight break above, wait for one red candlestick and enter short when price goes below the low of that red
+    candlestick (modeled as a close below the prior red candle low, next bar open).
+  pattern: close_beyond_range
+  prev_color: red
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop slightly above the entry candle; modeled as the short signal bar high because slightly
+    above is not numeric.'
+target:
+  block: swing_level
+  basis: Target the previous low that acts as previous support; modeled as the nearest confirmed swing low.
+  level: low
+  lookback: 20
+  pivot: 2

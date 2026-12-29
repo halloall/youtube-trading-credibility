@@ -1,0 +1,17 @@
+claim_id: 4848ec3bd05ff6d4
+channel: 投机实验室
+title: '极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统'
+source_url: https://www.youtube.com/watch?v=dupK4CXT7tU
+source_type: video
+status: blocked
+rule_source: quoted
+asset: XRP
+timeframe: 1d
+blocker: data
+blocked_reason: No stored daily data file for ticker XRP.
+direction_source: inferred
+needed_data:
+- XRP daily bars for the rule window.
+notes:
+- 空单止盈就是在外包线的最低价 第二种是风险回报比止盈 策略计算的是开仓点到止损价的距离是风险 然后根据设定的盈亏比确定盈利目标 比如盈亏比设成2 如果止损距离是50 止盈目标就是100 第三种是转天开盘止盈的FPO法 这种方式不设定固定的止盈
+  只是规定如果开仓后 转天的开盘价如果处于盈利状态 就直接获利了结 如果没有盈利也没有止损 就继续持有 直到止损或再转天收盘出现盈利 策略会在每天开盘时检查浮盈 讲完了所有策略的设置 接下来我就进行一下广泛的测试

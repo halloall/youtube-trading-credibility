@@ -8,8 +8,8 @@ import pandas as pd
 
 from .manifest import now_utc
 
-INTERVAL_MINUTES = {"1m": 1, "5m": 5}
-EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78}
+INTERVAL_MINUTES = {"1m": 1, "5m": 5, "1h": 60}
+EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "1h": 7}
 
 
 def _iso(value) -> str | None:

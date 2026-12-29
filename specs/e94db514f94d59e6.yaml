@@ -7,11 +7,9 @@ status: blocked
 rule_source: quoted
 asset: IWM
 timeframe: 1h
-blocker: data
-blocked_reason: No stored '1h' data for IWM; the engine has no intraday series for
-  this asset.
+blocker: rule
+blocked_reason: Quote only recalls buying a breakout at previous-high resistance early in the speaker's career; it gives no
+  executable entry trigger, exit or timeframe, so stored IWM 1h data does not make this rule testable.
 direction_source: quoted
-needed_data:
-- IWM 1h bars for the rule window.
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-09-06.'

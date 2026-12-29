@@ -55,6 +55,7 @@ TIMEFRAME_MAP = {
     "daily": "1d",
     "1d": "1d",
     "weekly": "weekly",
+    "monthly": "monthly",
 }
 ABOVE_OPS = {"above", "breaks_above", "cross_above", "break_above", "crosses_above"}
 BELOW_OPS = {"below", "breaks_below", "cross_below", "break_below", "crosses_below"}
@@ -874,12 +875,15 @@ def _resolve_market(
             raise SpecBlock("data", "Stored Binance BTC 5m data file is missing.", needed_data=["BTC-USD 5m bars."])
         return "BTC-USD", "binance_btc", tf, "2017-08-17T00:00:00Z"
     path = root / "data" / "daily" / f"ticker={asset}" / "part.parquet"
-    if tf == "1d" and path.exists():
-        return asset, "yahoo", "1d", "1900-01-01T00:00:00Z"
+    if tf in ("1d", "weekly", "monthly") and path.exists():
+        return asset, "yahoo", tf, "1900-01-01T00:00:00Z"
+    direct_intraday = root / "data" / "intraday" / f"interval={tf}" / f"symbol={asset}" / "part.parquet"
     intraday_path = root / "data" / "intraday" / "interval=5m" / f"symbol={asset}" / "part.parquet"
+    if tf in ("5m", "15m", "1h", "4h", "1d") and direct_intraday.exists():
+        return asset, "nasdaq_intraday", tf, "1900-01-01T00:00:00Z"
     if tf in ("5m", "15m", "1h", "4h", "1d") and intraday_path.exists():
         return asset, "nasdaq_intraday", tf, "1900-01-01T00:00:00Z"
-    if tf != "1d":
+    if tf not in ("1d", "weekly", "monthly"):
         raise SpecBlock(
             "data",
             f"No stored {timeframe_raw!r} data for {asset}; the engine has no intraday series for this asset.",

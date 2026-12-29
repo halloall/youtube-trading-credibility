@@ -8,13 +8,9 @@ status: blocked
 rule_source: quoted
 asset: SPY
 timeframe: 1d
-blocker: both
-blocked_reason: VIX breakout as a SPY short signal; the quote gives no breakout window
-  or threshold, no VIX series is stored, and the stated 11:30 exit needs intraday
-  SPY bars.
+blocker: rule
+blocked_reason: VIX breakout as a SPY short signal; the quote gives no breakout window or threshold, so the entry is not executable.
+  VIX daily and SPY intraday data are now stored, but the stated 11:30 exit does not define the entry.
 direction_source: quoted
-needed_data:
-- VIX daily series for the rule window.
-- SPY intraday bars around an 11:30 exit.
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-11-23.'

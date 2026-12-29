@@ -1,0 +1,19 @@
+claim_id: 9c5f8d684510157a
+channel: Quantified Strategies
+title: The Ultimo Effect In Stocks
+source_url: https://quantifiedstrategies.substack.com/p/the-ultimo-effect-in-stocks
+source_type: blog
+published_at: '2026-05-05T09:28:18Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: Rule is numeric (long at close of the fifth-last trading day of the month, exit at close of the third trading
+  day of the next month), but calendar blocks support only fixed-month rules; a monthly last-N/next-month wrap calendar block
+  is missing.
+direction_source: quoted
+notes:
+- 'Risk-adjusted return: 20% (CAGR divided by time spent in the market (0.33)) Max drawdown: -27% Trading Rules We go long
+  at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading
+  day of the next month.'

@@ -4,17 +4,56 @@ title: 'Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Mont
 source_url: https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested
 source_type: blog
 published_at: '2026-09-30T07:18:18Z'
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
 asset: SPY
 timeframe: weekly
-blocker: both
-blocked_reason: Quote says the weekly backtest is long-only, enters on the next bar
-  after a qualifying RSI signal and uses the same short-term price exit with no stop,
-  but does not state the RSI signal threshold or price-exit rule; yahoo data also
-  has no weekly bars.
 direction_source: quoted
-needed_data:
-- SPY weekly bars for the rule window.
 notes:
+- 'Article trading rules: buy when RSI(2) crosses below 10, sell when it crosses above 80; long-only, enters on the following
+  bar after a qualifying signal, no overlapping positions, no stop-loss.'
+- Stored Yahoo daily SPY bars are resampled to weekly bars (calendar week ending Friday, timestamp = last trading bar in the
+  week); the unfinished final week is kept and counted as a partial bucket.
+- The article states no stop-loss; a signal-bar extreme stop is used as a documented default so fixed-risk sizing can run,
+  and the result uses the default badge.
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-09-30.'
+venue: yahoo
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_cross
+  basis: Buy when weekly RSI(2) crosses below 10; enter on the next weekly bar open (the article says entry is on the following
+    bar after a qualifying signal).
+  period: 2
+  level: 10.0
+  direction: bearish
+exit:
+- block: rsi_exit
+  basis: Sell when weekly RSI(2) crosses above 80.
+  period: 2
+  op: '>'
+  value: 80.0
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the article says no stop-loss was used, but the engine requires a stop for fixed-risk sizing;
+    use the weekly signal bar low as the documented default.'
+target:
+  block: none
+  basis: Exit is set by the stated RSI(2) rule; no fixed price target.

@@ -58,3 +58,10 @@ DEFAULT_ASSET = "SPY"
 
 DEFAULT_TIMEFRAME = "1d"
 """Daily bars are the default timeframe when the claim names none."""
+
+# Event-rule defaults.
+MULTI_DAY_LOW_LOOKBACK = 5
+"""Five trading days is the default multi-day low window when a claim says multi-day without a number."""
+
+FOMC_EXIT_TIME_ET = "13:00"
+"""13:00 New York time is the default early-afternoon pre-announcement exit when the claim gives no clock time."""

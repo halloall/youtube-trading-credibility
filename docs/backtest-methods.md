@@ -115,14 +115,20 @@ fills at the open, which can be better than the target price.
 - Daily `1d` specs now prefer the stored daily file (`yahoo` venue) when it exists, so SPY/QQQ rules use full daily history instead of the 60-day 5m resample. Intraday-timeframe specs still use the intraday series.
 - Not built honestly, so those specs stay blocked: a historical Nasdaq-100 additions calendar plus constituent stock data (`4780868ba7dbd38f`), a two-leg sequential-position model (`ccef35102b853e9f`), and rules whose entry sentence gives no executable buy/sell action (`4285d4e62ac719ae`, `0665fe0baeeda459`). Full table: `docs/backtest-status.md`.
 
+## Unblocking pass (2026-12-29): resampling, pair flip, VIX term, FOMC and linreg
+
+- Monthly and weekly resampling: daily bars are grouped by calendar month or ISO week and OHLCV is aggregated causally (open first, high max, low min, close last, volume sum). Partial buckets at the start and end of the file are kept and counted, not filled. Weekly/monthly specs load daily bars and resample in the engine.
+- `pair_flip`: two-position block for the long-SPY / short-TLT flip with a stated opening leg. Both legs use the same signal and rebalance schedule; one position per leg, costs on every fill, and a pair random-entry control. The second spec of the same article is flagged as a duplicate by the scorecard, not counted twice.
+- `vix_term_entry` / `vix_term_exit`: SPY RSI threshold plus VIX < VIX3M contango entry, short VIXY (the stored short VIX ETF) as primary, exit when RSI crosses above its level or VIX > VIX3M backwardation; SPY, VIX and VIX3M are auxiliary series. The stated default stop applies where the rule gives no stop.
+- `fomc_entry` + `time_of_day_exit`: enter SPY at the prior trading day's close when it is at the 5-day closing low and avoid 10/20-day closing highs, exit at 13:00 ET the next day. Dates come from the checked-in calendar `config/fomc_decision_dates.json` (48 decision dates 2021-2026); source: Federal Reserve Board FOMC calendars, https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, retrieved 2026-12-29. Decision date is the second (final) day of each scheduled meeting; no dates are guessed. `MULTI_DAY_LOW_LOOKBACK = 5` and `FOMC_EXIT_TIME_ET = "13:00"` are in `src/backtest/defaults.py`.
+- `linreg_hook`: 3-period linear-regression slope of typical price `(high+low+close)/3`; entry when slope > yesterday's slope and yesterday's slope < the day before, red candle, long; exit close above the 5-period SMA; default signal-bar stop.
+- Data added for named rules: VIX daily (HF `thillsss/SPX-MES-VIX-data/VIX_daily.txt`), VIXY and VIX3M daily, IWM 1h and YM 5m (Yahoo/yfinance fallback). All Parquet zstd 17; exact row counts and date ranges are in `docs/data.md` and `data/manifest.json`.
+- Reruns and new ready specs with results are in `docs/backtest-status.md`. Summary is now **138 specs = 65 done, 5 no signal, 68 blocked, 0 not run** (multiple-testing count 65).
+
 ## Data limits and blocked claims
 
-- We only use stored repo OHLCV. No futures, order flow, order-book, options,
-  M2/economic data or proxy data are used. Claims that need those, or need a
-  rule definition we cannot pin down without guessing, are `status: blocked`
-  and are not backtested.
-- **Data-blocked (`blocker: data`)**: 8 specs need intraday, futures or order-flow data that is not stored (QQQ 1m/NQ/order-flow/options for `1476abb0f1665be8`; META 15m `4a2d64586f793f45`; IWM 1h `76c09414158d2a6f` and `c6efdd89a6679b01`; NQ 1m/30s `7c516c7303459e38`; CL 1h `7fbcd28d7060e30e`; CL weekly `b6c033757dba3b7f`; QQQ 5m gap plus MNQ volume `c81acb0abd8f34c9`). Exact gaps are in `docs/backtest-status.md` and `blocked_reason`.
-- **Rule-blocked (`blocker: rule`)**: 14 specs: 6 need an executable action or numeric definition, 5 have no asset/timeframe, 1 needs a two-leg engine, 1 needs a Nasdaq-100 additions calendar and constituent data, and `0665fe0baeeda459` still has no executable entry action after the GLD proxy was added. Full table in `docs/backtest-status.md`.
+- We only use stored repo OHLCV and the checked-in FOMC date calendar. No futures, order flow, order-book, options, M2/economic data or proxy data are used. Claims that need those, or need a rule definition we cannot pin down without guessing, are `status: blocked` and are not backtested.
+- Current blocked totals: **68** = **56 rule** + **4 indicator** + **8 data**. Data-blocked specs (8): QQQ 1m/NQ/order-flow/options `1476abb0f1665be8`; ETH 4h `15a0e1be6d4ee4e7`; META 15m `4a2d64586f793f45`; XRP daily `4848ec3bd05ff6d4`; NQ 1m/30s `7c516c7303459e38`; CL 1h `7fbcd28d7060e30e`; CL weekly `b6c033757dba3b7f`; QQQ 5m gap plus MNQ volume `c81acb0abd8f34c9`. Indicator-blocked (4): ProRealCode RSI Divergence `3122c5dca91047d0`, `ab029c390a2674bd`, `e6f037e942fc87b0`, and Hull MA + MACD histogram hook `6bfc9527805424f0`. The other 56 rule-blocked specs need a numeric threshold, period, exit, executable action, asset/direction, a two-leg sequential engine, a Nasdaq-100 additions calendar or a monthly last-N calendar block. Full tables, including the 25 new blocked specs, are in `docs/backtest-status.md`.
 - No result is investment advice. Backtests are historical simulations on a
   small number of claims; they do not predict future returns and they do not
   tell you whether to trade.

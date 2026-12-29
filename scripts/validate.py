@@ -15,7 +15,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from marketdb.storage import read_parquet  # noqa: E402
 from marketdb.validate import validate_daily, validate_intraday  # noqa: E402
 
-INTERVAL_STEP = {"1m": pd.Timedelta(minutes=1), "5m": pd.Timedelta(minutes=5)}
+INTERVAL_STEP = {"1m": pd.Timedelta(minutes=1), "5m": pd.Timedelta(minutes=5), "1h": pd.Timedelta(hours=1)}
 
 
 def check_intraday_grid(df: pd.DataFrame, interval: str, label: str) -> list[str]:
@@ -26,10 +26,13 @@ def check_intraday_grid(df: pd.DataFrame, interval: str, label: str) -> list[str
     ts = pd.to_datetime(df["timestamp"], utc=True)
     if len(ts) >= 2 and (ts.diff().dropna() < step).any():
         problems.append(f"{label}: bars closer than interval {interval} (mixed intervals?)")
-    # Every timestamp must sit on the interval grid.
+    # Every timestamp must sit on the interval grid. Hourly Yahoo bars start
+    # on the half hour (09:30 New York = 13:30/14:30 UTC), so 1h bars are
+    # aligned to a half-hour offset rather than the UTC epoch hour.
     epoch_ms = ts.astype("int64")
     step_ms = int(step.value // 1_000_000)
-    if (epoch_ms % step_ms != 0).any():
+    offset_ms = step_ms // 2 if interval == "1h" else 0
+    if ((epoch_ms - offset_ms) % step_ms != 0).any():
         problems.append(f"{label}: timestamps not aligned to {interval} grid")
     return problems
 

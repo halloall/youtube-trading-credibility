@@ -1,0 +1,19 @@
+claim_id: d0fecb79ec7e47f5
+channel: Quantified Strategies
+title: 146 ETF Trading Strategies (Settings And Rules)
+source_url: https://quantifiedstrategies.substack.com/p/etf-trading-strategies
+source_type: blog
+published_at: '2026-03-05T14:06:00Z'
+status: blocked
+rule_source: quoted
+asset: TLT
+timeframe: 1d
+blocker: rule
+blocked_reason: Quote mentions a QQQ third-Friday open-to-close short as one item in a 146-strategy list; daily bars cannot
+  enter at the third-Friday open and exit at that session's close, and the extracted asset is TLT while the quote describes
+  QQQ.
+direction_source: quoted
+notes:
+- The weekday filter is applied in the long Treasury market. Comparing it with equity weekday effects helps separate a bond-specific
+  result from a general calendar pattern. 123. QQQ third-Friday short. The public test shorts at the third Friday’s open and
+  covers at that session’s close. It reports 322 trades and a 1.7 profit factor, with costs unspecified. 124.

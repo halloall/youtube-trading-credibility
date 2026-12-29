@@ -4,17 +4,59 @@ title: 045 - Rob Hanna - Trading the VIX in a Diversified Portfolio
 source_url: https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in
 source_type: blog
 published_at: '2025-12-03T02:50:14Z'
-status: blocked
-rule_source: quoted
+status: no_signal
+signal_count: 0
+rule_source: mixed
 asset: SPY
-timeframe: 1d
-blocker: both
-blocked_reason: Fed-day overnight trade needs historical FOMC meeting dates and next-day
-  early-afternoon SPY bars to exit before the announcement; the quote also leaves
-  “multi-day low” and the 10/20-day-high avoidance window unstated.
+timeframe: 5m
 direction_source: quoted
-needed_data:
-- Historical FOMC meeting dates.
-- SPY intraday bars for next-day early-afternoon exits.
 notes:
+- 'Rule 4.4: When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hold until next day’s
+  early afternoon (pre-announcement). Avoid when SPX closes at 10- or 20-day highs into the meeting.'
+- FOMC decision dates come from the checked-in config/fomc_decision_dates.json (Federal Reserve FOMC calendars, 2021–2026);
+  SPY 5m data stores only the last ~60 days, covering the 2026-10-28 and 2026-12-09 decisions.
+- “Multi-day low” is not numeric; a 5-trading-day closing low is the documented default. “Early afternoon” is 13:00 New York
+  time by default.
+- The claim states no stop-loss; a 5m signal-bar low stop is the documented default for fixed-risk sizing.
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-03.'
+venue: nasdaq_intraday
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+interpretation: default
+defaults:
+  low_lookback: 5
+  exit_time_et: '13:00'
+  default_stop: signal_bar_extreme
+side: long
+entry_timing: close_of_bar
+entry:
+- block: fomc_entry
+  basis: When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at the close; avoid when SPX closes at
+    a 10- or 20-day high into the meeting.
+  offset: -1
+  low_lookback: 5
+  avoid_high_lookbacks:
+  - 10
+  - 20
+  calendar_file: config/fomc_decision_dates.json
+exit:
+- block: time_of_day_exit
+  basis: Hold until next day’s early afternoon (pre-announcement); exit at 13:00 New York time (documented default).
+  time_et: '13:00'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim states no stop-loss; use the 5m signal bar low as the documented default.'
+target:
+  block: none
+  basis: Exit is set by the stated next-day early-afternoon time rule; no fixed price target.

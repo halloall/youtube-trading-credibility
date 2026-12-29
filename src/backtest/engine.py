@@ -10,8 +10,10 @@ year-by-year runs.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -29,6 +31,8 @@ TIMEFRAME_DELTA = {
     "1h": pd.Timedelta(hours=1),
     "4h": pd.Timedelta(hours=4),
     "1d": pd.Timedelta(days=1),
+    "weekly": pd.Timedelta(days=7),
+    "monthly": pd.Timedelta(days=30),
 }
 
 BINANCE_RULES = {
@@ -69,12 +73,147 @@ def _resample_binance(df_5m: pd.DataFrame, timeframe: str) -> tuple[pd.DataFrame
     return agg, info
 
 
+def _resample_daily(df: pd.DataFrame, timeframe: str) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Resample stored daily bars to weekly (W-FRI) or monthly calendar bars.
+
+    The bar timestamp is the last actual trading day in the period, so a
+    monthly/weekly close is observed only when that trading day closes. Open is
+    the first bar's open, high/low are the period extremes, close is the last
+    close and volume is summed. The unfinished final period is kept as a partial
+    bucket and is reported in metadata; no bars are fabricated.
+    """
+    if timeframe not in ("weekly", "monthly"):
+        raise ValueError(f"unsupported daily resampling timeframe: {timeframe}")
+    idx = df.index
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    else:
+        idx = idx.tz_convert("UTC")
+    naive = idx.tz_localize(None)
+    period = naive.to_period("W-FRI" if timeframe == "weekly" else "M")
+    rows: list[dict[str, float]] = []
+    stamps: list[pd.Timestamp] = []
+    keys: list[Any] = []
+    for key, group in df.groupby(period, sort=True):
+        if group.empty:
+            continue
+        rows.append(
+            {
+                "open": float(group["open"].iloc[0]),
+                "high": float(group["high"].max()),
+                "low": float(group["low"].min()),
+                "close": float(group["close"].iloc[-1]),
+                "volume": float(group["volume"].sum()),
+            }
+        )
+        stamps.append(pd.Timestamp(group.index[-1]))
+        keys.append(key)
+    out = pd.DataFrame(rows, index=pd.DatetimeIndex(stamps, name=df.index.name))
+    if out.index.tz is None:
+        out.index = out.index.tz_localize("UTC")
+    else:
+        out.index = out.index.tz_convert("UTC")
+    partial = 0
+    if keys and len(naive):
+        last_period_end = pd.Timestamp(keys[-1].end_time).normalize()
+        if naive[-1].normalize() < last_period_end:
+            partial = 1
+    info = {
+        "bars": int(len(out)),
+        "partial_buckets": int(partial),
+        "first_bar": out.index[0].isoformat() if len(out) else None,
+        "last_bar": out.index[-1].isoformat() if len(out) else None,
+    }
+    return out, info
+
+
+def _read_daily_bars(root: Path, ticker: str) -> pd.DataFrame:
+    path = root / "data" / "daily" / f"ticker={ticker}" / "part.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"market data file not found: {path}")
+    raw = pd.read_parquet(path)
+    if "date" not in raw.columns:
+        raise ValueError("daily ticker file must have a date column")
+    raw = raw.sort_values("date").drop_duplicates("date", keep="last")
+    dt = pd.to_datetime(raw["date"], utc=True)
+    raw = raw.set_index(dt)
+    raw.index.name = "date"
+    return raw[["open", "high", "low", "close", "volume"]].astype(float)
+
+
+def _pair_block(spec: dict[str, Any]) -> dict[str, Any] | None:
+    for block in spec.get("entry") or []:
+        if isinstance(block, dict) and block.get("block") == "pair_flip":
+            return block
+    return None
+
+
+def _load_pair_data(spec: dict[str, Any], root: Path) -> tuple[pd.DataFrame, dict[str, Any]]:
+    block = _pair_block(spec)
+    assert block is not None
+    long_asset = str(block["long_asset"]).upper()
+    short_asset = str(block["short_asset"]).upper()
+    long_df = _read_daily_bars(root, long_asset)
+    short_df = _read_daily_bars(root, short_asset)
+    common = long_df.index.intersection(short_df.index).sort_values()
+    if len(common) == 0:
+        raise ValueError(f"pair assets {long_asset}/{short_asset} have no common daily dates")
+    long_df = long_df.loc[common]
+    short_df = short_df.loc[common]
+    primary = "SPY" if "SPY" in (long_asset, short_asset) else long_asset
+    base = _read_daily_bars(root, primary).loc[common]
+    df = base.copy()
+    df["pair_long_close"] = long_df["close"].to_numpy(dtype=float)
+    df["pair_short_close"] = short_df["close"].to_numpy(dtype=float)
+    meta = {
+        "venue": spec["venue"],
+        "asset": spec["asset"],
+        "timeframe": spec["timeframe"],
+        "source_path": f"data/daily/ticker={long_asset}/part.parquet + data/daily/ticker={short_asset}/part.parquet",
+        "source_rows": int(len(common)),
+        "bars": int(len(df)),
+        "partial_buckets": 0,
+        "first_bar": df.index[0].isoformat() if len(df) else None,
+        "last_bar": df.index[-1].isoformat() if len(df) else None,
+        "price_adjustment": "stored OHLC (unadjusted), common daily dates of both pair legs",
+        "pair": {
+            "long_asset": long_asset,
+            "short_asset": short_asset,
+            "opening_leg": block.get("opening_leg"),
+            "opening_day": block.get("opening_day", "second_to_last_trading_day"),
+            "flip_day": block.get("flip_day", "first_trading_day"),
+            "equal_dollar": True,
+            "note": "At the close of the second-to-last trading day each month: long TLT / short SPY in equal dollar amounts. At the close of the first trading day of the new month: close both and flip to long SPY / short TLT. Repeat each month.",
+        },
+    }
+    return df, meta
+
+
+def _attach_aux_series(spec: dict[str, Any], bars: pd.DataFrame, root: Path) -> tuple[pd.DataFrame, list[str]]:
+    wanted: list[str] = []
+    for block in list(spec.get("entry") or []) + list(spec.get("exit") or []):
+        if not isinstance(block, dict) or block.get("block") not in ("vix_term_entry", "vix_term_exit"):
+            continue
+        for key in ("rsi_asset", "vix_asset", "vix3m_asset"):
+            val = block.get(key)
+            if isinstance(val, str) and val.strip():
+                wanted.append(val.strip().upper())
+    out = bars.copy()
+    for ticker in sorted(set(wanted)):
+        aux = _read_daily_bars(root, ticker)["close"]
+        aligned = aux.reindex(out.index).ffill()
+        out[f"aux_{ticker}_close"] = aligned.to_numpy(dtype=float)
+    return out, sorted(set(wanted))
+
+
 def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load repo market data for a spec without downloading anything."""
     root = Path(root)
     venue = spec["venue"]
     timeframe = spec["timeframe"]
     asset = spec["asset"]
+    if _pair_block(spec) is not None:
+        return _load_pair_data(spec, root)
     if venue == "binance_btc":
         path = root / "data" / "intraday" / "interval=5m" / "symbol=BTC-USD" / "part.parquet"
         if not path.exists():
@@ -104,12 +243,13 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
         }
         return bars, meta
     if venue == "nasdaq_intraday":
-        path = root / "data" / "intraday" / "interval=5m" / f"symbol={asset}" / "part.parquet"
+        direct_path = root / "data" / "intraday" / f"interval={timeframe}" / f"symbol={asset}" / "part.parquet"
+        path = direct_path if direct_path.exists() else root / "data" / "intraday" / "interval=5m" / f"symbol={asset}" / "part.parquet"
         if not path.exists():
             raise FileNotFoundError(f"market data file not found: {path}")
         raw = pd.read_parquet(path)
         if "timestamp" not in raw.columns:
-            raise ValueError("5m intraday file must have a timestamp column")
+            raise ValueError("intraday file must have a timestamp column")
         raw = raw.sort_values("timestamp").drop_duplicates("timestamp", keep="last")
         raw = raw.set_index("timestamp")
         raw.index = pd.DatetimeIndex(raw.index)
@@ -118,7 +258,18 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
         else:
             raw.index = raw.index.tz_convert("UTC")
         raw = raw[["open", "high", "low", "close", "volume"]].astype(float)
-        bars, resample_info = _resample_binance(raw, timeframe)
+        if path == direct_path:
+            bars = raw
+            resample_info = {
+                "bars": int(len(bars)),
+                "partial_buckets": 0,
+                "first_bar": bars.index[0].isoformat() if len(bars) else None,
+                "last_bar": bars.index[-1].isoformat() if len(bars) else None,
+            }
+            resampling = "stored intraday bars used directly (no resampling)"
+        else:
+            bars, resample_info = _resample_binance(raw, timeframe)
+            resampling = "UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated"
         meta = {
             "venue": venue,
             "asset": asset,
@@ -127,13 +278,13 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
             "source_rows": int(len(raw)),
             "source_first_timestamp": raw.index[0].isoformat() if len(raw) else None,
             "source_last_timestamp": raw.index[-1].isoformat() if len(raw) else None,
-            "resampling": "UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated",
+            "resampling": resampling,
             **resample_info,
         }
         return bars, meta
     if venue == "yahoo":
-        if timeframe != "1d":
-            raise ValueError("yahoo venue supports only daily data")
+        if timeframe not in ("1d", "weekly", "monthly"):
+            raise ValueError("yahoo venue supports only '1d', 'weekly' or 'monthly' data")
         path = root / "data" / "daily" / f"ticker={asset}" / "part.parquet"
         if not path.exists():
             raise FileNotFoundError(f"market data file not found: {path}")
@@ -145,18 +296,44 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
         raw = raw.set_index(dt)
         raw.index.name = "date"
         bars = raw[["open", "high", "low", "close", "volume"]].astype(float)
+        source_rows = int(len(bars))
+        resampling = None
+        resample_info: dict[str, Any] = {
+            "bars": int(len(bars)),
+            "partial_buckets": 0,
+            "first_bar": bars.index[0].isoformat() if len(bars) else None,
+            "last_bar": bars.index[-1].isoformat() if len(bars) else None,
+        }
+        if timeframe in ("weekly", "monthly"):
+            bars, resample_info = _resample_daily(bars, timeframe)
+            if timeframe == "weekly":
+                resampling = (
+                    "Daily bars grouped by calendar week ending Friday; timestamp = last trading bar in the week; "
+                    "open=first, high=max, low=min, close=last, volume=sum; unfinished final week kept as a partial bucket; no bars fabricated"
+                )
+            else:
+                resampling = (
+                    "Daily bars grouped by calendar month; timestamp = last trading bar in the month; "
+                    "open=first, high=max, low=min, close=last, volume=sum; unfinished final month kept as a partial bucket; no bars fabricated"
+                )
+        aux_meta: dict[str, Any] = {}
+        bars, aux_tickers = _attach_aux_series(spec, bars, root)
+        if aux_tickers:
+            aux_meta["aux_series"] = aux_tickers
         meta = {
             "venue": venue,
             "asset": asset,
             "timeframe": timeframe,
             "source_path": str(path.relative_to(root)),
-            "source_rows": int(len(bars)),
-            "bars": int(len(bars)),
-            "partial_buckets": 0,
+            "source_rows": source_rows,
+            **resample_info,
             "first_bar": bars.index[0].isoformat() if len(bars) else None,
             "last_bar": bars.index[-1].isoformat() if len(bars) else None,
             "price_adjustment": "stored OHLC (unadjusted)",
         }
+        if resampling:
+            meta["resampling"] = resampling
+        meta.update(aux_meta)
         return bars, meta
     raise ValueError(f"unsupported venue: {venue}")
 
@@ -383,6 +560,181 @@ def _futures_expiration_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.n
         if 0 <= target < len(out):
             out[target] = True
     return out
+
+
+def _session_dates(idx: pd.DatetimeIndex, timeframe: str) -> pd.DatetimeIndex:
+    """Return naive session dates: UTC date for daily bars, New York date for intraday."""
+    if len(idx) == 0:
+        return pd.DatetimeIndex([])
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    if timeframe in ("1d", "weekly", "monthly"):
+        return pd.DatetimeIndex(idx.tz_convert("UTC").tz_localize(None).normalize())
+    et = idx.tz_convert(ZoneInfo("America/New_York"))
+    return pd.DatetimeIndex(et.tz_localize(None).normalize())
+
+
+def _daily_event_arrays(idx: pd.DatetimeIndex) -> dict[str, np.ndarray]:
+    """First trading day and second-to-last trading day of each calendar month."""
+    n = len(idx)
+    ftd = np.zeros(n, dtype=bool)
+    stl = np.zeros(n, dtype=bool)
+    if n == 0:
+        return {"first_trading_day": ftd, "second_to_last_trading_day": stl, "state_after": np.zeros(0, dtype=np.int8)}
+    dates = _session_dates(idx, "1d")
+    keys = dates.year.to_numpy() * 100 + dates.month.to_numpy()
+    for key in np.unique(keys):
+        pos = np.flatnonzero(keys == key)
+        if len(pos):
+            ftd[pos[0]] = True
+        if len(pos) >= 2:
+            stl[pos[-2]] = True
+    state = np.zeros(n, dtype=np.int8)
+    cur = 0  # 0 = opening leg (long_asset / short_asset), 1 = flipped leg
+    for i in range(n):
+        if stl[i]:
+            cur = 0
+        if ftd[i]:
+            cur = 1
+        state[i] = cur
+    return {"first_trading_day": ftd, "second_to_last_trading_day": stl, "state_after": state}
+
+
+def _pair_event_arrays(ctx: dict[str, Any]) -> dict[str, np.ndarray]:
+    return _daily_event_arrays(pd.DatetimeIndex(ctx["index"]))
+
+
+def _pair_flip_entry_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    events = _pair_event_arrays(ctx)
+    # Pair simulation consumes the schedule directly; this mask exposes the
+    # opening-leg (long/short pair) and flip-leg bars for tests and rule cards.
+    return events["second_to_last_trading_day"] if side == "long" else events["first_trading_day"]
+
+
+def _pair_flip_exit_mask(ctx: dict[str, Any]) -> np.ndarray:
+    events = _pair_event_arrays(ctx)
+    return events["first_trading_day"] | events["second_to_last_trading_day"]
+
+
+def _fomc_dates_path(block: dict[str, Any]) -> Path:
+    raw = Path(str(block.get("calendar_file") or "config/fomc_decision_dates.json"))
+    if raw.is_absolute():
+        return raw
+    return Path(__file__).resolve().parents[2] / raw
+
+
+def _load_fomc_dates(block: dict[str, Any]) -> set[pd.Timestamp]:
+    path = _fomc_dates_path(block)
+    if not path.exists():
+        raise FileNotFoundError(f"FOMC calendar file not found: {path}")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return {pd.Timestamp(d).normalize() for d in doc.get("dates") or []}
+
+
+def _fomc_entry_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Last bar of a session that closes at a multi-day low before an FOMC decision.
+
+    Sessions before a scheduled FOMC decision date (the prior trading day) are
+    checked. "Multi-day low" uses `low_lookback` (documented default 5 when the
+    claim says only "multi-day"). The 10/20-day-high avoidance filters use the
+    closes available up to and including that session.
+    """
+    idx = pd.DatetimeIndex(ctx["index"])
+    n = ctx["n"]
+    out = np.zeros(n, dtype=bool)
+    if n == 0:
+        return out
+    dates = _session_dates(idx, ctx["timeframe"])
+    close = ctx["close"]
+    fomc_dates = _load_fomc_dates(block)
+    # Collect session dates in order and the last bar of each session.
+    uniq: list[pd.Timestamp] = []
+    last_pos: list[int] = []
+    for i in range(n):
+        d = dates[i]
+        if not uniq or d != uniq[-1]:
+            uniq.append(d)
+            last_pos.append(i)
+        else:
+            last_pos[-1] = i
+    if not uniq:
+        return out
+    daily_close = np.array([close[pos] for pos in last_pos], dtype=float)
+    low_lb = int(block.get("low_lookback", dflt.MULTI_DAY_LOW_LOOKBACK))
+    high_lbs = [int(x) for x in (block.get("avoid_high_lookbacks") or [10, 20])]
+    for k, d in enumerate(uniq):
+        if k + 1 >= len(uniq):
+            continue
+        next_d = uniq[k + 1]
+        if next_d not in fomc_dates:
+            continue
+        if k + 1 < low_lb:
+            continue
+        cur = float(daily_close[k])
+        if not np.isfinite(cur):
+            continue
+        window_low = daily_close[k - low_lb + 1 : k + 1]
+        if not np.all(np.isfinite(window_low)) or cur > float(np.min(window_low)):
+            continue
+        avoid = False
+        for lb in high_lbs:
+            start = max(0, k + 1 - lb)
+            win = daily_close[start : k + 1]
+            if len(win) and np.all(np.isfinite(win)) and cur >= float(np.max(win)):
+                avoid = True
+                break
+        if avoid:
+            continue
+        out[last_pos[k]] = True
+    return out
+
+
+def _vix_term_masks(block: dict[str, Any], ctx: dict[str, Any]) -> tuple[np.ndarray, ...] | None:
+    df = ctx["df"]
+    rsi_col = f"aux_{str(block.get('rsi_asset', 'SPY')).upper()}_close"
+    vix_col = f"aux_{str(block.get('vix_asset', 'VIX')).upper()}_close"
+    vix3m_col = f"aux_{str(block.get('vix3m_asset', 'VIX3M')).upper()}_close"
+    if rsi_col not in df.columns or vix_col not in df.columns or vix3m_col not in df.columns:
+        return None
+    rsi_vals = ind.rsi(df[rsi_col].to_numpy(dtype=float), int(block.get("rsi_period", 3)))
+    vix = df[vix_col].to_numpy(dtype=float)
+    vix3m = df[vix3m_col].to_numpy(dtype=float)
+    return rsi_vals, vix, vix3m
+
+
+def _vix_term_entry_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    vals = _vix_term_masks(block, ctx)
+    n = ctx["n"]
+    if vals is None:
+        return np.zeros(n, dtype=bool)
+    rsi_vals, vix, vix3m = vals
+    below = float(block.get("rsi_below", 20.0))
+    finite = np.isfinite(rsi_vals) & np.isfinite(vix) & np.isfinite(vix3m)
+    return finite & (rsi_vals < below) & (vix < vix3m)
+
+
+def _vix_term_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    vals = _vix_term_masks(block, ctx)
+    n = ctx["n"]
+    if vals is None:
+        return np.zeros(n, dtype=bool)
+    rsi_vals, vix, vix3m = vals
+    above = float(block.get("rsi_above", 50.0))
+    finite = np.isfinite(rsi_vals) & np.isfinite(vix) & np.isfinite(vix3m)
+    return finite & ((rsi_vals > above) | (vix > vix3m))
+
+
+def _time_of_day_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    idx = pd.DatetimeIndex(ctx["index"])
+    if len(idx) == 0:
+        return np.zeros(0, dtype=bool)
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    et = idx.tz_convert(ZoneInfo("America/New_York"))
+    hh, mm = [int(x) for x in str(block.get("time_et", dflt.FOMC_EXIT_TIME_ET)).split(":")]
+    threshold = hh * 60 + mm
+    minutes = et.hour.to_numpy() * 60 + et.minute.to_numpy()
+    return minutes >= threshold
 
 
 def _event_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
@@ -630,6 +982,12 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return np.ones(n, dtype=bool)
     if kind in ("calendar_entry", "futures_expiration_entry"):
         return _event_mask(block, ctx)
+    if kind == "pair_flip":
+        return _pair_flip_entry_mask(block, ctx, side)
+    if kind == "vix_term_entry":
+        return _vix_term_entry_mask(block, ctx)
+    if kind == "fomc_entry":
+        return _fomc_entry_mask(block, ctx)
     if kind == "htf_ema":
         htf = ind.htf_ema(
             ctx["index"],
@@ -954,6 +1312,21 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         lookback = int(block.get("lookback", 7))
         rolling_min = pd.Series(c).rolling(lookback, min_periods=lookback).min().to_numpy(dtype=np.float64)
         return np.isfinite(rolling_min) & np.isfinite(c) & (c <= rolling_min)
+    if kind == "linreg_hook":
+        period = int(block.get("period", 3))
+        typical = (ctx["high"] + ctx["low"] + ctx["close"]) / 3.0
+        slope = ind.linreg_slope(typical, period)
+        prev_slope = _prev(slope)
+        prev2_slope = _prev(prev_slope)
+        finite = np.isfinite(slope) & np.isfinite(prev_slope) & np.isfinite(prev2_slope)
+        hook = finite & (slope > prev_slope) & (prev_slope < prev2_slope)
+        if block.get("require_red", True):
+            hook = hook & (c < ctx["open"])
+        if side == "long":
+            return hook
+        return finite & (slope < prev_slope) & (prev_slope > prev2_slope) & (
+            (c > ctx["open"]) if block.get("require_red", True) else True
+        )
     raise ValueError(f"unknown entry block: {kind}")
 
 
@@ -1009,6 +1382,12 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
         return _compare(z, str(block["op"]), float(block["value"]))
     if kind == "session_end_exit":
         return np.asarray(ctx["session_last"], dtype=bool).copy()
+    if kind == "pair_flip_exit":
+        return _pair_flip_exit_mask(ctx)
+    if kind == "vix_term_exit":
+        return _vix_term_exit_mask(block, ctx)
+    if kind == "time_of_day_exit":
+        return _time_of_day_exit_mask(block, ctx)
     return np.zeros(n, dtype=bool)
 
 
@@ -1056,6 +1435,15 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     dates = idx.tz_convert("UTC").normalize().to_numpy()
     ctx["session_first"] = np.r_[True, dates[1:] != dates[:-1]] if len(dates) else np.array([], dtype=bool)
     ctx["session_last"] = np.r_[dates[:-1] != dates[1:], True] if len(dates) else np.array([], dtype=bool)
+    if "pair_long_close" in df.columns and "pair_short_close" in df.columns:
+        ctx["pair"] = {
+            "long_close": df["pair_long_close"].to_numpy(dtype=np.float64),
+            "short_close": df["pair_short_close"].to_numpy(dtype=np.float64),
+            "events": _pair_event_arrays(ctx),
+            "opening_leg": (_pair_block(spec) or {}).get("opening_leg", "long_TLT_short_SPY"),
+            "long_asset": (_pair_block(spec) or {}).get("long_asset", "TLT"),
+            "short_asset": (_pair_block(spec) or {}).get("short_asset", "SPY"),
+        }
     ctx["exit_event_masks"] = [
         (str(b.get("block")), _event_mask(b, ctx))
         for b in spec["exit"]
@@ -1073,6 +1461,9 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "bollinger_exit",
             "zscore_exit",
             "session_end_exit",
+            "pair_flip_exit",
+            "vix_term_exit",
+            "time_of_day_exit",
         )
     )
     stop = spec["stop"]
@@ -1318,6 +1709,197 @@ def _window_metrics(
     return out
 
 
+def _pair_leg_return(leg: int, long_close: np.ndarray, short_close: np.ndarray, entry_bar: int, exit_bar: int) -> float:
+    """Equal-dollar return of pair leg 0 (long/short) or leg 1 (flipped)."""
+    if entry_bar < 0 or exit_bar < 0 or entry_bar >= len(long_close) or exit_bar >= len(long_close):
+        return 0.0
+    lr = float(long_close[exit_bar] / long_close[entry_bar] - 1.0)
+    sr = float(short_close[exit_bar] / short_close[entry_bar] - 1.0)
+    return 0.5 * lr - 0.5 * sr if int(leg) == 0 else -0.5 * lr + 0.5 * sr
+
+
+def _pair_costs(notional: float, long_price: float, short_price: float, fee_rate: float, slip: float) -> tuple[float, float]:
+    """Return (open_cost, close_cost) for two equal-dollar legs.
+
+    One turnover (open or close) trades 0.5 * equity in each asset, so fees are
+    fee_rate * equity and adverse slippage is 0.5 * equity * slip * (1/P_long + 1/P_short).
+    """
+    if notional <= 0 or long_price <= 0 or short_price <= 0:
+        return 0.0, 0.0
+    fee = fee_rate * notional
+    slip_cost = slip * 0.5 * notional * (1.0 / long_price + 1.0 / short_price)
+    cost = float(fee + slip_cost)
+    return cost, cost
+
+
+def _simulate_pair_context(
+    ctx: dict[str, Any],
+    start_idx: int,
+    end_idx: int,
+    initial_equity: float | None = None,
+    ) -> dict[str, Any]:
+    """Simulate the scheduled two-position long/short ETF pair flip."""
+    spec = ctx["spec"]
+    idx = ctx["index"]
+    n = ctx["n"]
+    pair = ctx["pair"]
+    lc = pair["long_close"]
+    sc = pair["short_close"]
+    state_after = pair["events"]["state_after"]
+    bar_delta = ctx["bar_delta"]
+    bar_hours = ctx["bar_hours"]
+    fee_rate = ctx["fee_rate"]
+    slip = ctx["slip"]
+    equity0 = float(initial_equity if initial_equity is not None else ctx["initial_equity"])
+    long_asset = str(pair.get("long_asset", "TLT"))
+    short_asset = str(pair.get("short_asset", "SPY"))
+    nb = end_idx - start_idx
+    years = max(0.0, ((idx[end_idx - 1] + bar_delta) - idx[start_idx]).total_seconds() / (365.25 * 86400.0))
+    equity_curve = np.empty(nb, dtype=np.float64)
+    trades: list[dict[str, Any]] = []
+    counts = {
+        "signals_total": 0,
+        "signals_long": 0,
+        "signals_short": 0,
+        "skipped_position_open": 0,
+        "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0,
+    }
+    if nb <= 0 or len(lc) != n or len(sc) != n:
+        metrics = _window_metrics(
+            np.array([], dtype=float), equity0, trades, 0, 0, 0.0, counts,
+            idx[start_idx].isoformat() if start_idx < n else None, None, 0,
+        )
+        return {"metrics": metrics, "trades": trades}
+
+    def make_trade(leg: int, entry_bar: int, exit_bar: int, equity_before: float, capital: float, entry_cost: float, close_cost: float) -> dict[str, Any]:
+        gross = capital * (1.0 + _pair_leg_return(leg, lc, sc, entry_bar, exit_bar))
+        after_close = gross - close_cost
+        pnl = after_close - equity_before
+        bars_held = max(1, int(exit_bar - entry_bar))
+        side_label = f"long {long_asset}/short {short_asset}" if leg == 0 else f"long {short_asset}/short {long_asset}"
+        record = {
+            "side": side_label,
+            "pair_leg": "A" if leg == 0 else "B",
+            "signal_ts": idx[entry_bar].isoformat(),
+            "signal_bar": int(entry_bar),
+            "entry_ts": idx[entry_bar].isoformat(),
+            "entry_bar": int(entry_bar),
+            "entry_ref": float(lc[entry_bar]),
+            "entry": float(lc[entry_bar]),
+            "stop": None,
+            "stop_initial": None,
+            "targets": [],
+            "exit_ts": idx[exit_bar].isoformat(),
+            "exit_bar": int(exit_bar),
+            "exit_raw": float(lc[exit_bar]),
+            "exit": float(lc[exit_bar]),
+            "exit_reason": "pair_flip" if exit_bar < end_idx - 1 else "end_of_data",
+            "exits": [
+                {
+                    "timestamp": idx[exit_bar].isoformat(),
+                    "bar": int(exit_bar),
+                    "raw": float(lc[exit_bar]),
+                    "fill": float(lc[exit_bar]),
+                    "size": float(capital),
+                    "fraction": 1.0,
+                    "fee": float(close_cost),
+                    "reason": "pair_flip" if exit_bar < end_idx - 1 else "end_of_data",
+                }
+            ],
+            "bars_held": int(bars_held),
+            "hold_hours": float(bars_held * bar_hours),
+            "size": float(capital),
+            "notional_entry": float(capital),
+            "risk_dollars": None,
+            "stop_distance_frac": None,
+            "fees": float(entry_cost + close_cost),
+            "pnl": float(pnl),
+            "pnl_pct": float(100.0 * pnl / equity_before) if equity_before > 0 else None,
+            "r_multiple": None,
+            "won": bool(pnl > 0.0),
+            "equity_before": float(equity_before),
+            "equity_after": float(after_close),
+            "entry_cost": float(entry_cost),
+            "close_cost": float(close_cost),
+        }
+        return record
+
+    # State at the close of the first bar in the window. The opening leg is the
+    # stated long_asset/short_asset leg; the first-trading-day event flips it.
+    leg = int(state_after[start_idx])
+    equity = equity0
+    open_cost, _ = _pair_costs(equity, lc[start_idx], sc[start_idx], fee_rate, slip)
+    position: dict[str, Any] | None = {
+        "leg": leg,
+        "entry_bar": start_idx,
+        "equity_before": equity,
+        "capital": equity - open_cost,
+        "entry_cost": open_cost,
+    }
+    equity_curve[0] = float(position["capital"])
+    for j in range(start_idx + 1, end_idx):
+        assert position is not None
+        pos_leg = int(position["leg"])
+        target_leg = int(state_after[j])
+        is_flip = target_leg != pos_leg
+        is_end = j == end_idx - 1
+        if is_flip or is_end:
+            _, close_cost = _pair_costs(
+                float(position["capital"]) * (1.0 + _pair_leg_return(pos_leg, lc, sc, int(position["entry_bar"]), j)),
+                lc[j], sc[j], fee_rate, slip,
+            )
+            record = make_trade(
+                pos_leg,
+                int(position["entry_bar"]),
+                j,
+                float(position["equity_before"]),
+                float(position["capital"]),
+                float(position["entry_cost"]),
+                close_cost,
+            )
+            trades.append(record)
+            equity = float(record["equity_after"])
+            if is_flip and not is_end:
+                open_cost, _ = _pair_costs(equity, lc[j], sc[j], fee_rate, slip)
+                position = {
+                    "leg": target_leg,
+                    "entry_bar": j,
+                    "equity_before": equity,
+                    "capital": equity - open_cost,
+                    "entry_cost": open_cost,
+                }
+                equity_curve[j - start_idx] = float(position["capital"])
+            else:
+                position = None
+                equity_curve[j - start_idx] = equity
+        else:
+            equity_curve[j - start_idx] = float(position["capital"]) * (
+                1.0 + _pair_leg_return(pos_leg, lc, sc, int(position["entry_bar"]), j)
+            )
+    counts["signals_total"] = len(trades)
+    counts["signals_long"] = sum(1 for t in trades if t.get("pair_leg") == "A")
+    counts["signals_short"] = sum(1 for t in trades if t.get("pair_leg") == "B")
+    exposure_bars = nb if trades else 0
+    close_exposure = nb if trades else 0
+    metrics = _window_metrics(
+        equity_curve,
+        equity0,
+        trades,
+        exposure_bars,
+        close_exposure,
+        years,
+        counts,
+        idx[start_idx].isoformat(),
+        (idx[end_idx - 1] + bar_delta).isoformat(),
+        nb,
+    )
+    return {"metrics": metrics, "trades": trades}
+
+
 def simulate_context(
     ctx: dict[str, Any],
     start_idx: int | None = None,
@@ -1336,6 +1918,8 @@ def simulate_context(
     end_idx = int(end_idx)
     if not (0 <= start_idx < end_idx <= n):
         raise ValueError("invalid simulation window indices")
+    if "pair" in ctx:
+        return _simulate_pair_context(ctx, start_idx, end_idx, initial_equity)
     timing = ctx["entry_timing"]
     slip = ctx["slip"]
     fee_rate = ctx["fee_rate"]
@@ -1933,6 +2517,115 @@ def random_entry_control(
     }
 
 
+def _pair_random_control(
+    ctx: dict[str, Any],
+    trades: list[dict[str, Any]],
+    start_idx: int,
+    end_idx: int,
+    actual_metrics: dict[str, Any],
+    n_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Random-date control for the scheduled pair flip.
+
+    Each actual leg (same side mix and hold-time multiset) is placed at a
+    uniformly random entry bar in the same window, using the same underlying
+    pair leg returns and the same fee/slippage model; trades may overlap and are
+    compounded in date order.
+    """
+    pair = ctx["pair"]
+    lc = pair["long_close"]
+    sc = pair["short_close"]
+    fee_rate = ctx["fee_rate"]
+    slip = ctx["slip"]
+    initial_equity = float(actual_metrics.get("initial_equity") or ctx["initial_equity"])
+    n_trades = len(trades)
+    description = (
+        "Random entry bars drawn uniformly in the same window with the actual pair-leg side mix "
+        "and hold-time multiset; same equal-dollar leg returns, fees and slippage; no stop/target; "
+        "compounded in entry-date order."
+    )
+    if n_trades == 0:
+        return {
+            "runs": int(n_runs),
+            "seed": int(seed),
+            "trade_count": 0,
+            "method": description,
+            "note": "no actual trades to match",
+            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
+            "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
+            "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
+            "max_drawdown": _dist_stats([], actual_metrics.get("max_drawdown")),
+        }
+    legs = [0 if t.get("pair_leg") == "A" else 1 for t in trades]
+    holds = [int(t["bars_held"]) for t in trades]
+    rng = np.random.default_rng(int(seed))
+    total_returns: list[float] = []
+    win_rates: list[float] = []
+    profit_factors: list[float | None] = []
+    expectancies: list[float] = []
+    drawdowns: list[float] = []
+    positive_runs = 0
+    for _ in range(int(n_runs)):
+        perm = rng.permutation(n_trades)
+        candidates: list[dict[str, Any]] = []
+        for j in range(n_trades):
+            k = int(perm[j])
+            hold = max(1, holds[k])
+            if end_idx - 1 - hold < start_idx:
+                continue
+            entry_bar = int(rng.integers(start_idx, end_idx - hold))
+            exit_bar = entry_bar + hold
+            leg = legs[k]
+            lr = float(lc[exit_bar] / lc[entry_bar] - 1.0)
+            sr = float(sc[exit_bar] / sc[entry_bar] - 1.0)
+            ret = 0.5 * lr - 0.5 * sr if leg == 0 else -0.5 * lr + 0.5 * sr
+            candidates.append({"entry_bar": entry_bar, "exit_bar": exit_bar, "leg": leg, "ret": ret})
+        candidates.sort(key=lambda x: x["entry_bar"])
+        equity = initial_equity
+        peak = equity
+        max_dd = 0.0
+        pnls: list[float] = []
+        for tr in candidates:
+            e = int(tr["entry_bar"])
+            x = min(len(lc) - 1, int(tr["exit_bar"]))
+            open_cost, _ = _pair_costs(1.0, float(lc[e]), float(sc[e]), fee_rate, slip)
+            capital = 1.0 - open_cost
+            gross = capital * (1.0 + float(tr["ret"]))
+            _, close_cost = _pair_costs(gross, float(lc[x]), float(sc[x]), fee_rate, slip)
+            unit_after = gross - close_cost
+            pnl_frac = unit_after - 1.0
+            pnl = equity * pnl_frac
+            pnls.append(float(pnl))
+            equity += pnl
+            peak = max(peak, equity)
+            if peak > 0:
+                max_dd = max(max_dd, (peak - equity) / peak)
+        total_returns.append(float(equity / initial_equity - 1.0))
+        if equity > initial_equity:
+            positive_runs += 1
+        win_rates.append(float(sum(1 for p in pnls if p > 0) / len(pnls)) if pnls else 0.0)
+        profit_factors.append(_profit_factor(pnls))
+        expectancies.append(0.0)
+        drawdowns.append(float(max_dd))
+    pf_values = [p for p in profit_factors if p is not None]
+    return {
+        "runs": int(n_runs),
+        "seed": int(seed),
+        "trade_count": int(n_trades),
+        "method": description,
+        "positive_runs": int(positive_runs),
+        "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
+        "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
+        "profit_factor": _dist_stats(pf_values, actual_metrics.get("profit_factor")),
+        "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
+        "max_drawdown": _dist_stats(drawdowns, actual_metrics.get("max_drawdown")),
+    }
+
+
 def run_analysis(
     df: pd.DataFrame,
     spec: dict[str, Any],
@@ -1948,9 +2641,14 @@ def run_analysis(
     metrics = primary["metrics"]
     trades = primary["trades"]
     benchmark = buy_and_hold(ctx, start_idx, end_idx)
-    random_control = random_entry_control(
-        ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
-    )
+    if "pair" in ctx:
+        random_control = _pair_random_control(
+            ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
+        )
+    else:
+        random_control = random_entry_control(
+            ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
+        )
 
     window_start = df.index[start_idx]
     window_end = df.index[end_idx - 1] + ctx["bar_delta"]

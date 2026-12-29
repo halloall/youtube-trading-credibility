@@ -2,11 +2,11 @@
 
 ## Datasets (2026-12-29)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 539 files, 143.0 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 544 files, 143.7 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + 7 added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD` (533 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds) | 4,528,599 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.5 MB |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M` (536 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face, see below) | 4,547,108 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.8 MB |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) | 4,604 | 2026-10-02 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 112 KB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) | 9,213 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 224 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
@@ -41,6 +41,24 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 
 Manifest after the runs: `daily_us_stocks` 533 symbols, 4,528,599 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. `scripts/build_daily.py` maps `DXY` to fetch symbol `DX-Y.NYB` and `EURUSD` to `EURUSD=X`, and stores them as `ticker=DXY` and `ticker=EURUSD`; no series was skipped. `config/asset_aliases.yaml` adds explicit names for `DOGE-USD`, `SOL-USD`, `BNB-USD` and `EURUSD` so the old unknown-ticker claims resolve to stored daily series; `unknown_ticker` is now 0.
 
+## Unblocking data pass (2026-12-29)
+
+Five series named by blocked rules were added through `scripts/data/build_added_series.py` (Parquet zstd 17, about 0.62 MB total; recorded in `data/manifest.json` under `added_series_2026_12_29` and merged into the dataset table):
+
+| Series | Path | Source | Rows | Date range |
+| --- | --- | --- | ---: | --- |
+| VIX daily | `data/daily/ticker=VIX/part.parquet` | Hugging Face `thillsss/SPX-MES-VIX-data/VIX_daily.txt` (public, no key) | 9,343 | 1990-01-02 .. 2026-12-22 |
+| VIXY daily | `data/daily/ticker=VIXY/part.parquet` | Yahoo Finance via yfinance | 4,020 | 2011-01-04 .. 2026-12-29 |
+| VIX3M daily | `data/daily/ticker=VIX3M/part.parquet` | Yahoo Finance via yfinance | 5,146 | 2006-07-17 .. 2026-12-29 |
+| IWM 1h | `data/intraday/interval=1h/symbol=IWM/part.parquet` | Yahoo Finance via yfinance (`interval=1h`, 730 days) | 5,047 | 2024-02-01T14:30Z .. 2026-12-29T16:30Z |
+| YM 5m | `data/intraday/interval=5m/symbol=YM/part.parquet` | Yahoo Finance via yfinance (`YM=F`, `interval=5m`, 60 days) | 13,305 | 2026-10-19T04:00Z .. 2026-12-29T16:40Z |
+
+VIX daily uses the public Hugging Face source first. The other four series use the existing Yahoo/yfinance fallback because no free Hugging Face file with the needed history was available. Daily totals after the addition: 536 symbols, 4,547,108 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. Full data: 544 files, 143.7 MB; no file is above 100 MB, so no Release is needed. IWM 1h and YM 5m are stored as specific files; YM 5m data exists but its VWAP rule stays blocked on the missing trigger (see `docs/backtest-status.md`).
+
+### FOMC decision-date calendar
+
+`config/fomc_decision_dates.json` holds 48 past FOMC decision dates for 2021-2026 with metadata. Source: Federal Reserve Board, FOMC meeting calendars, https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (retrieved 2026-12-29). The decision date is the second (final) day of each scheduled meeting shown on the Board calendar. No dates were guessed. The engine reads this file for `fomc_entry`; the source line is repeated in `docs/backtest-methods.md`.
+
 ## Schemas
 
 - Daily: `date` (date32, trading date YYYY-MM-DD), `open`, `high`, `low`, `close`, `adj_close` (float64), `volume` (int64), `ticker` (string).
@@ -74,6 +92,10 @@ Manifest after the runs: `daily_us_stocks` 533 symbols, 4,528,599 rows, 1962-01-
 | BTC-USD 5m | Binance public API (BTCUSDT klines via data-api.binance.vision) | since 2017-08-17 | no key needed; api.binance.com is geo-blocked in some regions |
 | BTC-USD 1m | Binance public API (BTCUSDT klines via data-api.binance.vision) | 2026-01-15 to 2026-12-28 in this dataset | rebuilt 2026-12-29; replaces the Yahoo/fork 1m series; no key needed |
 | 1m / 5m snapshots | halloall/download fork `history/` | 1m from Jan 2026, 5m from Oct 2025 | actual fork contents differ from the earlier Oct 2026 note |
+| VIX daily | Hugging Face `thillsss/SPX-MES-VIX-data/VIX_daily.txt` | from 1990-01-02 | public, no key; ends 2026-12-22 |
+| VIXY / VIX3M daily | yfinance | VIXY from 2011-01-04; VIX3M from 2006-07-17 | Yahoo fallback; public source used first where available |
+| IWM 1h / YM 5m | yfinance | IWM 1h from 2024-02-01; YM 5m from 2026-10-19 | Yahoo fallback; YM is `YM=F` |
+| FOMC decision dates | Federal Reserve Board FOMC calendars (`config/fomc_decision_dates.json`) | 2021-2026, 48 dates | https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, retrieved 2026-12-29 |
 
 ## HuggingFace download test (2026-12-28, Buffy cloud)
 
@@ -90,7 +112,7 @@ Manifest after the runs: `daily_us_stocks` 533 symbols, 4,528,599 rows, 1962-01-
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 538 files, 142.9 MB, largest file 21.3 MB (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 544 files, 143.7 MB, largest file 21.3 MB (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

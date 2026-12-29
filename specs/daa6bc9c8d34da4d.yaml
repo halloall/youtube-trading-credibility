@@ -1,0 +1,57 @@
+claim_id: daa6bc9c8d34da4d
+channel: 投机实验室
+title: 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！
+source_url: https://www.youtube.com/watch?v=fklnLclljFQ
+source_type: video
+status: blocked
+rule_source: mixed
+direction_source: quoted
+asset: QQQ
+venue: nasdaq_intraday
+timeframe: 5m
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_action
+  basis: 'Cluster representative rule: 也就是在哪里进场 上升结构里只在折扣区做多不能在高处追 价值区下方叫折扣区上方叫溢价区 具体位置可以用斐波那契来画'
+  pattern: close_beyond_range
+- block: breakout
+  basis: 'Cluster representative rule: 而且最好是之前价格很快冲过去后 成交量很少的地方 价格要是跌破零点八八六 这笔交易就不做了 Plain default 20-bar breakout lookback
+    when the claim gives no number.'
+  lookback: 20
+  level: low
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 三个信号都出现k线再翻阳 就可以进场做多只有吸收还 还不能进因为吸收不一定会反转 第四步是执行止损放在卖方第二次失败的低点下面 Plain default:
+    signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 Plain default
+    target: 2R because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 6.'
+- 'Source videos: 1; latest claim date: 2026-09-30.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+blocker: rule
+blocked_reason: Entry needs order-flow/value-area signals (discount zone, low-volume gap, absorption and seller-failure low);
+  the engine has no order-flow block and a price-action plus 20-bar breakout would guess the rule.

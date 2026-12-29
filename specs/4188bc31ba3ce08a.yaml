@@ -1,0 +1,54 @@
+claim_id: 4188bc31ba3ce08a
+channel: 投机实验室
+title: '另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型'
+source_url: https://www.youtube.com/watch?v=6dzxufwE5Ro
+source_type: video
+status: blocked
+rule_source: mixed
+direction_source: inferred
+asset: EURUSD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: close_of_bar
+entry:
+- block: breakout
+  basis: 'Cluster representative rule: 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 Plain default 20-bar breakout
+    lookback when the claim gives no number.'
+  lookback: 20
+  level: low
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 Plain default: signal-bar
+    extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 Plain default target:
+    2R because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 5.'
+- 'Source videos: 1; latest claim date: 2026-02-07.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+blocker: rule
+blocked_reason: Entry uses a discretionary OTE/Fibonacci retracement model (0.2 and 0.5 ratio references) without the swing
+  anchors, confirmation trigger or numeric stop/target definition; a 20-bar breakout and 2R target would guess the rule.

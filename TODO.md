@@ -89,10 +89,10 @@ Working rules for every agent
 - [x] Whole-shortlist specs, including Qullamaggie TSLA daily `242f92a1d357b3f2` (PF 1.97, +28.31%, 75.5th percentile)
 - [x] Combined summary and docs/backtest-methods.md with the multiple-testing caveat
 - [x] Blog specs: 9 generated, 1 ready and run (`59e8a56be6858dfd`, Algomatic SPY daily, 2 trades), 8 blocked (6 on missing engine blocks, 2 on missing GOLD and USO daily data)
-- [x] Current totals: 111 specs = 56 done, 4 no-signal, 51 blocked, 0 not run (full table in docs/backtest-status.md)
+- [x] Current totals: 138 specs = 65 done, 5 no-signal, 68 blocked, 0 not run (full table in docs/backtest-status.md)
 - [x] Test priority order in `src/backtest/priority.py`: forward-red or backtest red/gray creators first, no-verdict next, black-band creators last and only with a new idea; skip count printed as `skipped_black_band_repeat`; queue report `docs/test-priority.md` (41 black-band repeat clusters held back, front: Algomatic, Algorithmic Advantage, PyQuant, Quantified, The Rumers). Thresholds and cap unchanged
 - [x] Default-interpretation pass: 11 vague-rule or missing-asset/timeframe specs unblocked with explicit `interpretation: default` + `defaults:` map; named constants in src/backtest/defaults.py; 11 run, 13 still blocked (order-flow/options, index calendar, two-leg, missing price data, no executable action)
-- [ ] Unblock the 51 still-blocked specs where honest: order-flow/options data, index-inclusion calendar, two-position engine, missing intraday/futures/VIX/FOMC series, missing thresholds/periods and no-action rules; tables in docs/backtest-status.md. Credible creators still have 14 complete clusters waiting, within the 40-spec batch cap.
+- [x] Unblocking pass (2026-12-29): added monthly/weekly resampling, pair-flip two-position block, VIX term-structure block, FOMC calendar entry/exit and linreg-hook block with tests; added VIX, VIXY, VIX3M, IWM 1h and YM 5m data and `config/fomc_decision_dates.json` (source in docs/data.md). Reran 8 old blocked specs that became ready (7 counted, 2 duplicates excluded, 1 no-signal) and built 27 new specs from the 14 remaining credible clusters (2 ready, 25 blocked). Summary now 138 specs = 65 done, 5 no-signal, 68 blocked. Still blocked: 68 (56 rule, 4 indicator, 8 data); full reasons in docs/backtest-status.md. Credible queue waiting is now 0; 164 waiting clusters are all non-credible 投机实验室, with 3 black-band repeats held back.
 - [ ] Add daily and 1h timeframes to the MACD rule card test
 - [ ] Equity backtester: daily and intraday stock tests, long and short, borrow and funding assumptions stated
 - [x] Forward-return scoring engine: each call measured at 1 week, 1 month, 1 quarter, 1 year against a benchmark
@@ -107,7 +107,7 @@ Working rules for every agent
 - [x] Scoring rules in docs/scoring.md before any list was published
 - [x] Red list = good, recommended; black list = not recommended; gray = too little data
 - [x] List data generated from results (`data/scorecards/`), never by hand
-- [~] Current bands: speculation lab black 2.38 (19 tested, 25,332 trades), Quantified Strategies black 17.71 (18 tested, 5,873 trades), PyQuant News black 38.08 (6 tested, 2,942 trades, still credible through red forward bands), Algomatic Trading Database gray 27.46 (1 tested, 434 trades), luoni black 6.95 (3 tested, 2,353 trades), The Rumers gray 36.17 (2 tested, 188 trades, needs 3 claims), The Algorithmic Advantage and HangukQuant Research gray (0 tested)
+- [~] Current bands: speculation lab black 2.38 (19 tested, 25,332 trades), Quantified Strategies black 18.22 (21 tested, 5,999 trades), PyQuant News black 31.23 (7 tested, 3,528 trades, still credible through red forward bands), Algomatic Trading Database gray 24.39 (2 tested, 807 trades), luoni black 6.95 (3 tested, 2,353 trades), The Rumers black 20.55 (3 tested, 565 trades, still credible through red forward band), The Algorithmic Advantage gray 58.13 (1 tested, 196 trades), HangukQuant Research gray (0 tested)
 - [ ] Re-check and re-score every month
 
 ## Phase 6: GitHub Pages and the daily brief
@@ -126,7 +126,7 @@ Working rules for every agent
 
 ## Next up (in order)
 1. Whisper backfill: put it on a 4-hour schedule and drain the 391-video queue.
-2. Work the 14 waiting complete clusters for credible creators (Algomatic 2, PyQuant 3, Quantified 9) next, within the 40-spec batch cap; unblock the 51 blocked specs where honest (data, indicators, missing thresholds, two-position engine), then rerun and rescore.
+2. Credible queue is clear (0 waiting complete clusters after the 2026-12-29 unblocking pass). Next: work the remaining 68 blocked specs only where honest (missing numeric thresholds/periods, order-flow/options, index-inclusion calendars, NQ/CL/ETH/XRP data), and decide on any new data sources for the 8 data-blocked specs.
 3. Promote the chosen candidate channels, including the new Qwen finds.
 4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 0 unknown ticker).
 5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer (most 1q/1y calls are still open on recent data).

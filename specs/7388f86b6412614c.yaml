@@ -4,17 +4,62 @@ title: 045 - Rob Hanna - Trading the VIX in a Diversified Portfolio
 source_url: https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in
 source_type: blog
 published_at: '2025-12-03T02:50:14Z'
-status: blocked
-rule_source: quoted
-asset: VIX ETF
+status: ready
+rule_source: mixed
+asset: VIXY
 timeframe: 1d
-blocker: data
-blocked_reason: Rule shorts a VIX ETF when SPX 3-day RSI < 20 and VIX term structure
-  is in contango, with exit at RSI > 50 or backwardation; stored data has no VIX term-structure
-  series or short VIX ETF bars.
 direction_source: quoted
-needed_data:
-- VIX spot and 3-month/term-structure series.
-- Short VIX ETF (e.g. VIXY or SVXY) daily bars.
 notes:
+- 'Rule 4.3: If SPX 3-day RSI < 20 and VIX term-structure is still in contango, initiate a small short VIX ETF position. Exit
+  when RSI crosses back above ~50, or when term-structure flips into backwardation.'
+- VIXY daily bars are the short VIX ETF proxy; SPX is proxied by stored SPY daily closes, contango is VIX < VIX3M and backwardation
+  is VIX > VIX3M using stored VIX and VIX3M daily closes.
+- The article says “small” size and “~50”; fixed 1% risk sizing, the 50 exit threshold, next-open entry and a default signal-bar
+  stop are documented defaults.
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-03.'
+venue: yahoo
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+  exit_rsi_above: 50.0
+  short_vix_etf: VIXY
+side: short
+entry_timing: next_open
+entry:
+- block: vix_term_entry
+  basis: If SPX 3-day RSI < 20 and VIX term structure is still in contango (VIX < VIX3M), initiate a short VIX ETF position
+    (VIXY proxy).
+  rsi_asset: SPY
+  rsi_period: 3
+  rsi_below: 20.0
+  vix_asset: VIX
+  vix3m_asset: VIX3M
+exit:
+- block: vix_term_exit
+  basis: Exit when SPX 3-day RSI crosses back above ~50, or when term structure flips into backwardation (VIX > VIX3M).
+  rsi_asset: SPY
+  rsi_period: 3
+  rsi_above: 50.0
+  vix_asset: VIX
+  vix3m_asset: VIX3M
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim states no stop-loss; use the daily signal bar high for a short position as the
+    documented default.'
+target:
+  block: none
+  basis: Exit is set by the stated RSI or term-structure rule; no fixed price target.

@@ -15,7 +15,7 @@ class SpecError(ValueError):
 
 
 ALLOWED_VENUES = ("binance_btc", "yahoo", "nasdaq_intraday")
-ALLOWED_TIMEFRAMES = ("5m", "15m", "1h", "4h", "1d")
+ALLOWED_TIMEFRAMES = ("5m", "15m", "1h", "4h", "1d", "weekly", "monthly")
 ALLOWED_SIDES = ("long", "short", "both")
 ALLOWED_ENTRY_TIMINGS = ("next_open", "close_of_bar")
 ALLOWED_ENTRY_BLOCKS = (
@@ -58,6 +58,10 @@ ALLOWED_ENTRY_BLOCKS = (
     "momentum_cross",
     "weekday_pullback",
     "opening_range_breakout",
+    "linreg_hook",
+    "pair_flip",
+    "vix_term_entry",
+    "fomc_entry",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -74,10 +78,13 @@ ALLOWED_EXIT_BLOCKS = (
     "bollinger_exit",
     "zscore_exit",
     "session_end_exit",
+    "pair_flip_exit",
+    "vix_term_exit",
+    "time_of_day_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
-ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
+ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "pair_none")
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
@@ -220,7 +227,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     timeframe = spec["timeframe"]
     _require(timeframe in ALLOWED_TIMEFRAMES, f"unsupported timeframe: {timeframe!r}")
     if venue == "yahoo":
-        _require(timeframe == "1d", "yahoo venue supports only timeframe '1d'")
+        _require(timeframe in ("1d", "weekly", "monthly"), "yahoo venue supports only '1d', 'weekly' or 'monthly' data")
     if venue == "binance_btc":
         _require(asset.upper() in ("BTC-USD", "BTCUSDT", "BTC"), "binance_btc venue requires asset BTC-USD")
 
@@ -283,7 +290,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
-        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout"):
+        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout", "linreg_hook", "pair_flip", "vix_term_entry", "fomc_entry"):
             if kind == "ma_cross":
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
                 fast = block.get("fast_period")
@@ -367,6 +374,37 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             elif kind == "opening_range_breakout":
                 _require(timeframe != "1d", f"{prefix}.opening_range_breakout requires an intraday timeframe")
                 _require(_is_int(block.get("bars", 1)) and 1 <= block.get("bars", 1) <= 12, f"{prefix}.bars must be 1..12")
+            elif kind == "linreg_hook":
+                _require(_is_int(block.get("period", 3)) and block.get("period", 3) >= 2, f"{prefix}.period must be >= 2")
+                _require(isinstance(block.get("require_red", True), bool), f"{prefix}.require_red must be a boolean")
+            elif kind == "pair_flip":
+                long_asset = block.get("long_asset")
+                short_asset = block.get("short_asset")
+                _require(isinstance(long_asset, str) and bool(long_asset.strip()), f"{prefix}.long_asset is required")
+                _require(isinstance(short_asset, str) and bool(short_asset.strip()), f"{prefix}.short_asset is required")
+                _require(str(long_asset).upper() != str(short_asset).upper(), f"{prefix}.long_asset and short_asset must differ")
+                opening = block.get("opening_leg")
+                _require(
+                    opening in ("long_TLT_short_SPY", "long_SPY_short_TLT"),
+                    f"{prefix}.opening_leg must state the opening leg (long_TLT_short_SPY or long_SPY_short_TLT)",
+                )
+                _require(block.get("opening_day", "second_to_last_trading_day") == "second_to_last_trading_day", f"{prefix}.opening_day must be second_to_last_trading_day")
+                _require(block.get("flip_day", "first_trading_day") == "first_trading_day", f"{prefix}.flip_day must be first_trading_day")
+            elif kind == "vix_term_entry":
+                _require(_is_int(block.get("rsi_period", 3)) and block.get("rsi_period", 3) >= 2, f"{prefix}.rsi_period must be >= 2")
+                below = block.get("rsi_below", 20.0)
+                _require(_is_number(below) and 0 < float(below) < 100, f"{prefix}.rsi_below must be between 0 and 100")
+                for key in ("rsi_asset", "vix_asset", "vix3m_asset"):
+                    _require(isinstance(block.get(key), str) and bool(str(block.get(key)).strip()), f"{prefix}.{key} is required")
+            elif kind == "fomc_entry":
+                _require(_is_int(block.get("offset", -1)) and -5 <= block.get("offset", -1) <= 0, f"{prefix}.offset must be -5..0")
+                _require(_is_int(block.get("low_lookback", 5)) and block.get("low_lookback", 5) >= 2, f"{prefix}.low_lookback must be >= 2")
+                lookbacks = block.get("avoid_high_lookbacks", [10, 20])
+                _require(
+                    isinstance(lookbacks, list) and len(lookbacks) > 0 and all(_is_int(x) and x >= 2 for x in lookbacks),
+                    f"{prefix}.avoid_high_lookbacks must be a non-empty list of integers >= 2",
+                )
+                _require(isinstance(block.get("calendar_file", "config/fomc_decision_dates.json"), str), f"{prefix}.calendar_file must be a path string")
         elif kind == "trendline":
             _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
             _require(_is_int(block.get("min_touches", 2)) and block.get("min_touches", 2) >= 2, f"{prefix}.min_touches must be >= 2")
@@ -483,6 +521,18 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_int(fast) and fast >= 1, f"exit[{idx}].fast_period must be a positive integer")
             _require(_is_int(slow) and slow > fast, f"exit[{idx}].slow_period must be greater than fast_period")
             _require(block.get("direction", "bearish") in ("bullish", "bearish"), f"exit[{idx}].direction must be bullish or bearish")
+        if block.get("block") == "vix_term_exit":
+            _require(_is_int(block.get("rsi_period", 3)) and block.get("rsi_period", 3) >= 2, f"exit[{idx}].rsi_period must be >= 2")
+            above = block.get("rsi_above", 50.0)
+            _require(_is_number(above) and 0 < float(above) < 100, f"exit[{idx}].rsi_above must be between 0 and 100")
+            for key in ("rsi_asset", "vix_asset", "vix3m_asset"):
+                _require(isinstance(block.get(key), str) and bool(str(block.get(key)).strip()), f"exit[{idx}].{key} is required")
+        if block.get("block") == "time_of_day_exit":
+            time_et = block.get("time_et")
+            _require(
+                isinstance(time_et, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", time_et) is not None,
+                f"exit[{idx}].time_et must be HH:MM (24-hour New York time)",
+            )
         if block.get("block") == "qullamaggie_manage":
             partial_after_bars = block.get("partial_after_bars", 5)
             partial_fraction = block.get("partial_fraction", 0.5)

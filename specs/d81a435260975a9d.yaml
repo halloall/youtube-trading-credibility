@@ -1,0 +1,55 @@
+claim_id: d81a435260975a9d
+channel: 罗尼交易指南
+title: 10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？
+source_url: https://www.youtube.com/watch?v=r3wGi7U5E4g
+source_type: video
+status: blocked
+rule_source: mixed
+direction_source: quoted
+asset: GLD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: breakout
+  basis: 'Cluster representative rule: 很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧 Plain default 20-bar breakout lookback
+    when the claim gives no number.'
+  lookback: 20
+  level: high
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式 Plain default target: 2R
+    because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2026-10-11.'
+- Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+blocker: rule
+blocked_reason: Quote is discretionary commentary on shorting a shallow high breakout; it gives no numeric entry trigger,
+  stop or target, so a 20-bar breakout and 2R target would guess the rule.

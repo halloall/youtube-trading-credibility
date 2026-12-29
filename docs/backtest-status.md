@@ -1,5 +1,86 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
+## Unblocking pass (2026-12-29): repeated engine blocks, data gaps, FOMC calendar
+
+`data/backtest/summary.json`: **138 specs** = **65 done**, **5 no signal**, **68 blocked**, **0 not run**. Multiple-testing count: **65**. This pass added the repeated engine blocks, five data series, an FOMC decision-date calendar, reran all 8 old blocked specs that became ready, and built **27 new specs** (2 ready, 25 blocked) covering the remaining credible clusters. No scoring threshold or rule-text matching was loosened.
+
+### Engine and data additions
+
+- Monthly and weekly resampling (10-month MA and weekly RSI(2) rules), with partial buckets kept and counted; `pair_flip` two-position block (long SPY / short TLT, stated opening leg, one position per leg, costs and random control); `vix_term_entry`/`vix_term_exit` (VIX vs VIX3M term structure with SPY RSI and VIXY short legs); `fomc_entry` with `time_of_day_exit` at 13:00 ET; `linreg_hook` (3-period linear-regression slope of typical price, red candle, exit above 5-period SMA). Tests: `tests/test_backtest_resample_pair_fomc.py` (10 passed).
+- Data added (Parquet zstd 17): VIX daily 9,343 rows 1990-01-02..2026-12-22 (Hugging Face `thillsss/SPX-MES-VIX-data/VIX_daily.txt`); VIXY daily 4,020 rows 2011-01-04..2026-12-29; VIX3M daily 5,146 rows 2006-07-17..2026-12-29; IWM 1h 5,047 rows 2024-02-01..2026-12-29; YM 5m 13,305 rows 2026-10-19..2026-12-29 (last four via Yahoo/yfinance). Build script: `scripts/data/build_added_series.py`; manifest has `added_series_2026_12_29`.
+- FOMC calendar: `config/fomc_decision_dates.json`, 48 decision dates 2021-2026. Source: Federal Reserve Board, FOMC meeting calendars, https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (retrieved 2026-12-29). Decision date is the second (final) day of each scheduled meeting; no dates were guessed.
+- Defaults added: `MULTI_DAY_LOW_LOOKBACK = 5`, `FOMC_EXIT_TIME_ET = "13:00"`; documented in `docs/backtest-methods.md`.
+
+### Reruns of old blocked specs that became ready (8) and newly ready credible specs (2)
+
+| Spec id | Channel | Asset / timeframe | Trades | Return | Random pctl | Counted? |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| `6402cb3dff051450` | Quantified Strategies | SPY / monthly | 24 | +85.46% | 83.5% | yes (default) |
+| `fd12780896a2a9cc` | Quantified Strategies | SPY / weekly | 75 | +18.08% | 63.0% | yes (default) |
+| `3036b5f78d82e0a8` | PyQuant News | SPY/TLT / 1d pair | 586 | -39.43% | 15.0% | yes (literal) |
+| `c0db376fafd2b387` | PyQuant News | SPY/TLT / 1d pair | 586 | -39.43% | 15.0% | no, duplicate of `3036b5f78d82e0a8` |
+| `76c09414158d2a6f` | The Rumers | IWM / 1h | 377 | -36.67% | 53.0% | yes (default) |
+| `c6efdd89a6679b01` | The Rumers | IWM / 1h | 377 | -36.67% | 53.0% | no, duplicate of `76c09414158d2a6f` |
+| `7388f86b6412614c` | The Algorithmic Advantage | VIXY / 1d | 196 | +43.94% | 92.5% | yes (default) |
+| `b7a254a0e673c208` | The Algorithmic Advantage | SPY / 5m | 0 | — | — | no signal (`status: no_signal`, `signal_count: 0`) |
+| `02ed90d7d29b6c2f` | Quantified Strategies | IWM / 1d | 27 | -5.40% | 33.0% | yes (default) |
+| `72f7f1619a73a26d` | Algomatic Trading Database | QQQ / 1d | 373 | -35.73% | 51.5% | yes (default) |
+
+`b7a254a0e673c208` (FOMC SPY 5m) had 0 trades in the stored 60-session SPY 5m window: the prior close on Oct 27 (769.72) was not at the 5-day closing low and Dec 8 (724.35) was not at the 5-day closing low, so no entry signal fired. It is recorded as no-signal, not blocked. The pair and IWM duplicates stay in the files but the scorecard counts one test each.
+
+### Bands and queue after the pass
+
+| Channel | Band | Score | Tested claims | Trades | Change |
+| --- | --- | ---: | ---: | ---: | --- |
+| The Algorithmic Advantage | gray | 58.13 | 1 | 196 | first tested claim (was gray, 0) |
+| PyQuant News | black | 31.23 | 7 | 3,528 | was black 38.08, 6 tested, 2,942 |
+| Algomatic Trading Database | gray | 24.39 | 2 | 807 | was gray 27.46, 1 tested, 434 |
+| The Rumers | black | 20.55 | 3 | 565 | was gray 36.17, 2 tested, 188; now 3 claims, still credible through red forward band |
+| Quantified Strategies | black | 18.22 | 21 | 5,999 | was black 17.71, 18 tested, 5,873 |
+| 罗尼交易指南 | black | 6.95 | 3 | 2,353 | unchanged |
+| 投机实验室 | black | 2.38 | 19 | 25,332 | unchanged |
+| HangukQuant Research | gray | — | 0 | 0 | unchanged |
+
+Thresholds unchanged. Forward bands rebuilt and unchanged. Site rebuilt: 99 pages, 25 published channels (includes the 9 promoted channels from the parallel promotion pass), 56 tested claims, 38,780 trades, 65 tested-rule rows, 72 rule cards. Multiple-testing count 65; scorecard tested claims 56 after duplicates and <20-trade exclusions.
+
+Credible queue after the run: **0 complete clusters waiting** (Algomatic 0, Algorithmic Advantage 0, PyQuant 0, Quantified 0, The Rumers 0, Hanguk 0). Queue totals: 303 clusters = 298 eligible; 131 already covered by a spec; 3 black-band repeats held back; 5 incomplete; 164 waiting, all 投机实验室 (non-credible, 8-rule cap). The 68 blocked specs below are not results.
+
+### Blocked specs after the pass (68)
+
+The 8 old blocked specs above were unblocked and run; 4 old specs had their data gap resolved but stay rule-blocked (`0d1e7f02ea4e3a74`, `34886288fa24e0e4`, `3752d7c70de0ed63`, `e94db514f94d59e6`). The remaining 43 old blocked specs are the tables below minus those 8. New blocked specs: **25** (2 data, 23 rule).
+
+New blocked specs from this pass:
+
+| Spec id | Channel | Asset / timeframe | Why it stays blocked |
+| --- | --- | --- | --- |
+| `075f5b1c6a06b2ba` | Quantified Strategies | CL / 1d | No existing exit block matches the claim target rule. |
+| `15a0e1be6d4ee4e7` | The Rumers | ETH / 4h | No stored ETH 4h bars. |
+| `1ba34fb5609c1898` | Quantified Strategies | none / 1d | Asset or timeframe missing from the rule. |
+| `1d95ad66bb2012ee` | Quantified Strategies | none / 1d | Direction missing and cannot be inferred. |
+| `1f7d5f1e9df4a0ff` | Quantified Strategies | QQQ / 5m | Unsupported breakout indicator LEVEL. |
+| `2d7fd8dac1e3bcf9` | Quantified Strategies | BTC / 1h | Entry is a generic mention with no executable condition. |
+| `4188bc31ba3ce08a` | PyQuant News | EURUSD / 1d | Discretionary OTE/Fibonacci entry without swing anchors, trigger or numeric stop/target. |
+| `4848ec3bd05ff6d4` | Quantified Strategies | XRP / 1d | No stored daily XRP data. |
+| `55bcb5a8210b6a6d` | Quantified Strategies | AAPL / 1d | Entry is a generic mention with no executable condition. |
+| `5f20080ff1a1c2b7` | Quantified Strategies | QQQ / 1d | Nasdaq-100 inclusion needs an additions calendar and constituent data; N is not stated. |
+| `71a036839ceda9d3` | Quantified Strategies | BTC-USD / 4h | Trendline breakdown/retest commentary has no numeric trigger, stop or target. |
+| `77c49dd516ddb9d9` | PyQuant News | MSFT / 1d | SMA crossover periods are not stated in the article or code. |
+| `8079c398e6e3c308` | Quantified Strategies | SPY / 1d | Pullback-after-high description has no numeric trigger, exit or lookback. |
+| `82b09a70151586df` | Quantified Strategies | BTC / 1d | Upper-band breakout has no band period/width, middle period or exit. |
+| `87b46f83d5bd132c` | Quantified Strategies | QQQ / 1d | Nasdaq-100 inclusion needs an additions calendar and constituent data; N is not stated. |
+| `8e845fcbc489dd7e` | Quantified Strategies | none / 1d | Direction missing and cannot be inferred. |
+| `8fa4366805a035b1` | Algomatic Trading Database | GOLD / 1d | Summary of linear-regression hook has no numeric period, exit or stop; the detailed spec is `72f7f1619a73a26d`. |
+| `981f993b53252bfe` | Quantified Strategies | QQQ / 1d | Nasdaq-100 inclusion needs an additions calendar and constituent data; N is not stated. |
+| `9c5f8d684510157a` | Quantified Strategies | SPY / 1d | Numeric fifth-last/third-next-month rule needs a monthly last-N/next-month calendar block that the engine lacks. |
+| `d0fecb79ec7e47f5` | Quantified Strategies | TLT / 1d | QQQ third-Friday open-to-close short is one item in a list; daily bars cannot model that session timing, and extracted asset is TLT. |
+| `d81a435260975a9d` | Quantified Strategies | GLD / 1d | Discretionary shallow high breakout short has no numeric trigger, stop or target. |
+| `daa6bc9c8d34da4d` | Quantified Strategies | QQQ / 5m | Needs order-flow/value-area signals not in the engine. |
+| `daf9ffa034ac3465` | Quantified Strategies | BTC / 1d | Entry describes market behavior but no executable action. |
+| `e64e69f71fef67a9` | Quantified Strategies | SPY / 1d | Portfolio-combination summary; individual entry/exit rules are not in the excerpt. |
+| `f23b2e4713493d16` | Quantified Strategies | BTC / 4h | ADX entry condition has no numeric threshold. |
+
+Blocked totals: **56 rule, 4 indicator, 8 data**. Full old tables (51 blocked before this pass) are kept below; their 43 still-blocked specs remain accurate except for the 4 wording updates noted above.
+
 ## Owner-policy pass (2026-12-29, credible creators uncapped, batch cap 40)
 
 `data/backtest/summary.json`: **111 specs** = **56 done**, **4 no signal**, **51 blocked**, **0 not run**. Multiple-testing count: **56** (was 41). This pass added **40 new spec files** (15 ready + 25 blocked) from credible creators, front of the queue first, within the new batch cap of 40. No scoring threshold, forward rule or rule-text match changed.

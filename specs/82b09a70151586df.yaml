@@ -1,0 +1,18 @@
+claim_id: 82b09a70151586df
+channel: Quantified Strategies
+title: 12 Crypto Trading Strategies for Bitcoin and Beyond
+source_url: https://quantifiedstrategies.substack.com/p/crypto-trading-strategies
+source_type: blog
+published_at: '2026-08-19T10:00:00Z'
+status: blocked
+rule_source: quoted
+asset: BTC
+timeframe: 1d
+blocker: rule
+blocked_reason: Bitcoin upper-band breakout excerpt gives no band period/width, no middle-average period and no exit rule;
+  thresholds would be guessed.
+direction_source: quoted
+notes:
+- Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of its value from peak
+  to trough in the backtest. The rule buys a market already moving fast enough to break its upper price band. A brief holding
+  period can still include a large loss.

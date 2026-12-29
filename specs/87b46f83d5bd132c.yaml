@@ -1,0 +1,19 @@
+claim_id: 87b46f83d5bd132c
+channel: Quantified Strategies
+title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
+source_type: blog
+published_at: '2026-12-22T10:21:05Z'
+status: blocked
+rule_source: quoted
+asset: QQQ
+timeframe: 1d
+blocker: rule
+blocked_reason: Nasdaq-100 index-inclusion strategy (buy after inclusion and sell after N days); needs a historical additions
+  calendar and constituent stock data, and N is not stated in this quote.
+direction_source: quoted
+notes:
+- Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because
+  we trade after the stock has officially entered the index. The purpose of the backtest is to determine whether stocks continue
+  to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from
+  index funds and ETFs disappears.
