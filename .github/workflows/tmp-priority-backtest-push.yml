@@ -1,0 +1,81 @@
+name: Temp priority queue backtest push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Download and apply changes
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 180 "https://envs.sh/eJHE4zC8.bin" -o /tmp/push3.part_00
+          curl -fsSL --max-time 180 "https://envs.sh/RJUyZ9SL.bin" -o /tmp/push3.part_01
+          cat /tmp/push3.part_00 /tmp/push3.part_01 > /tmp/push3.patch.xz
+          echo "2ce664f185712539117951194d50357845d818841b6ef29c19cbe7f1639da07c  /tmp/push3.patch.xz" | sha256sum -c -
+          unxz -f /tmp/push3.patch.xz
+          git apply --binary /tmp/push3.patch
+          git status --short | head -80
+
+      - name: Run full test suite
+        run: uv run --frozen pytest -q
+
+      - name: Validate data samples
+        run: uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Run priority-queue backtests and add small engine blocks" -m "Create 20 new specs from the front of the priority queue within unchanged caps (7 ready, 13 blocked); add small engine entry/exit blocks with tests and fix split-time rounding for daily datetime64[s] files; run the 7 ready specs; rebuild summary, scorecards, forward bands, priority report and site; update docs/backtest-status.md, docs/test-priority.md open question, docs/backtest-methods.md, TODO and MEMORY. No scoring threshold change." -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
