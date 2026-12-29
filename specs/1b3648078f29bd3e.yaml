@@ -4,14 +4,51 @@ title: The Santa Claus Rally In Stocks
 source_url: https://quantifiedstrategies.substack.com/p/the-santa-claus-rally-in-stocks
 source_type: blog
 published_at: '2026-12-10T08:28:14Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: calendar_entry
+  basis: 'Cluster representative rule: Buy at the close on the third Friday of December.'
+  rule: nth_weekday
+  month: 12
+  nth: 3
+  weekday: 4
+exit:
+- block: calendar_exit
+  basis: 'Cluster representative target rule: Sell at the close on the third trading day of January. Exit at the close when
+    the bar matches the stated calendar date.'
+  rule: nth_trading_day
+  month: 1
+  nth: 3
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Sell at the close on the third trading day of January. Calendar exit is modeled
+    as an exit block; no price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'Paid subscribers can browse hundreds of strategy ideas, backtests, and articles on rule-based trading. The Santa Claus
-  Rally In Stocks We backtested the following trading rules: Buy at the close on the third Friday of December. Sell at the
-  close on the third trading day of January. Since 1960 we get the following equity curve for the S&P 500: Performance'
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

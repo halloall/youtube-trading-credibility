@@ -353,7 +353,7 @@ def test_uninferable_direction_stays_blocked():
 def test_missing_market_data_is_blocked_as_data():
     rep = _claim(
         "2222222222222222",
-        asset="GOLD",
+        asset="IWM",
         timeframe="daily",
         entry_blocks=[_entry_adx()],
         stop_rule=_stop_low(),

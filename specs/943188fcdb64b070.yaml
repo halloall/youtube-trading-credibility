@@ -4,14 +4,48 @@ title: A 24-Hour Trading Strategy in USO (#CL - WTI)
 source_url: https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso
 source_type: blog
 published_at: '2026-12-17T10:34:34Z'
-status: blocked
-rule_source: quoted
-asset: CL
-timeframe: 1d
-blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: USO
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: futures_expiration_entry
+  basis: 'Cluster representative rule: We buy USO at the close of the first trading day after WTI crude oil futures expiration.
+    WTI expiration date from CME rule: 3 CME business days before the 25th of the month before delivery.'
+  exchange: WTI
+  offset: 1
+exit:
+- block: time_exit
+  basis: 'Cluster representative target rule: We sell at the close of the following trading day. Exit at the close of the
+    next trading bar after entry.'
+  bars: 1
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: We sell at the close of the following trading day. Time exit is modeled as an
+    exit block; no price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'Crude oil futures expiration trading strategy Based on the results above, we backtested the following simple trading rules:
-  We buy USO at the close of the first trading day after WTI crude oil futures expiration. We sell at the close of the following
-  trading day. There are no technical indicators, trend filters, or stop-losses.'
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build daily OHLCV for S&P 500 + Nasdaq 100 constituents plus SPY, QQQ, BTC-USD."""
+"""Build daily OHLCV for S&P 500 + Nasdaq 100 constituents plus SPY, QQQ, BTC-USD, GLD, USO."""
 
 from __future__ import annotations
 

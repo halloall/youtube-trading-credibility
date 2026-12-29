@@ -38,12 +38,21 @@ ALLOWED_ENTRY_BLOCKS = (
     "breakout",
     "pullback",
     "price_action",
+    "calendar_entry",
+    "futures_expiration_entry",
 )
-ALLOWED_EXIT_BLOCKS = ("close_in_profit", "qullamaggie_manage", "ema_exit")
+ALLOWED_EXIT_BLOCKS = (
+    "close_in_profit",
+    "qullamaggie_manage",
+    "ema_exit",
+    "time_exit",
+    "calendar_exit",
+    "futures_expiration_exit",
+)
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
 ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
-ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level")
+ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
 CLAIM_ID_RE = re.compile(r"^[a-f0-9]{16}$")
@@ -82,6 +91,32 @@ def _require_block_basis(block: dict[str, Any], prefix: str) -> None:
         isinstance(basis, str) and bool(basis.strip()) and "\n" not in basis,
         f"{prefix}.basis is required and must be a non-empty one-line string",
     )
+
+
+def _validate_calendar_block(block: dict[str, Any], prefix: str) -> None:
+    month = block.get("month")
+    _require(_is_int(month) and 1 <= month <= 12, f"{prefix}.month must be 1..12")
+    rule = block.get("rule")
+    _require(rule in ("nth_weekday", "nth_trading_day", "first_trading_day_after"), f"{prefix}.rule is invalid")
+    if rule == "nth_weekday":
+        _require(_is_int(block.get("nth")) and 1 <= block.get("nth", 0) <= 5, f"{prefix}.nth must be 1..5")
+        _require(
+            _is_int(block.get("weekday")) and 0 <= block.get("weekday", -1) <= 6,
+            f"{prefix}.weekday must be 0..6 (0=Monday)",
+        )
+    elif rule == "nth_trading_day":
+        _require(_is_int(block.get("nth")) and 1 <= block.get("nth", 0) <= 23, f"{prefix}.nth must be 1..23")
+    else:
+        _require(
+            _is_int(block.get("day")) and 1 <= block.get("day", 0) <= 31,
+            f"{prefix}.day must be 1..31",
+        )
+
+
+def _validate_futures_expiration_block(block: dict[str, Any], prefix: str) -> None:
+    _require(block.get("exchange", "WTI") in ("WTI", "CL"), f"{prefix}.exchange must be WTI")
+    offset = block.get("offset")
+    _require(_is_int(offset) and -10 <= offset <= 10, f"{prefix}.offset must be an integer -10..10")
 
 
 def validate_spec(spec: Any) -> dict[str, Any]:
@@ -165,6 +200,12 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         kind = block.get("block")
         _require(kind in ALLOWED_ENTRY_BLOCKS, f"{prefix} has unknown entry block: {kind!r}")
         _require_block_basis(block, prefix)
+        if kind == "calendar_entry":
+            _validate_calendar_block(block, prefix)
+            continue
+        if kind == "futures_expiration_entry":
+            _validate_futures_expiration_block(block, prefix)
+            continue
         if kind == "htf_ema":
             htf_tf = block.get("timeframe", "4h")
             _require(htf_tf in ALLOWED_TIMEFRAMES, f"{prefix}.timeframe is unsupported")
@@ -278,6 +319,13 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         assert isinstance(block, dict)
         _require(block.get("block") in ALLOWED_EXIT_BLOCKS, f"exit[{idx}] has unknown exit block: {block.get('block')!r}")
         _require_block_basis(block, f"exit[{idx}]")
+        if block.get("block") == "time_exit":
+            bars = block.get("bars")
+            _require(_is_int(bars) and 1 <= bars <= 250, f"exit[{idx}].bars must be an integer 1..250")
+        if block.get("block") == "calendar_exit":
+            _validate_calendar_block(block, f"exit[{idx}]")
+        if block.get("block") == "futures_expiration_exit":
+            _validate_futures_expiration_block(block, f"exit[{idx}]")
         if block.get("block") == "ema_exit":
             _require(block.get("ma_type", "ema") in ("sma", "ema"), f"exit[{idx}].ma_type must be sma or ema")
             _require(_is_int(block.get("period", 9)) and block.get("period", 9) >= 1, f"exit[{idx}].period must be a positive integer")
@@ -316,6 +364,9 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     target_kind = target.get("block")
     _require(target_kind in ALLOWED_TARGET_BLOCKS, f"target has unknown block: {target_kind!r}")
     _require_block_basis(target, "target")
+    if target_kind == "percent_target":
+        pct = target.get("pct")
+        _require(_is_number(pct) and 0 < float(pct) <= 1000, "target.pct must be a positive percent <= 1000")
     if target_kind == "swing_level":
         _require(target.get("level", "auto") in ("high", "low", "auto"), "target.level must be high, low or auto")
         _require(_is_int(target.get("lookback", 20)) and target.get("lookback", 20) >= 1, "target.lookback must be a positive integer")

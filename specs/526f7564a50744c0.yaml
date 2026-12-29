@@ -4,17 +4,51 @@ title: 'Gold’s December–January Rally: What the Backtest Shows'
 source_url: https://quantifiedstrategies.substack.com/p/golds-decemberjanuary-rally-what
 source_type: blog
 published_at: '2026-12-08T08:25:13Z'
-status: blocked
-rule_source: quoted
-asset: GOLD
-timeframe: 1d
-blocker: data
-blocked_reason: No stored daily data file for ticker GOLD.
+status: ready
+rule_source: mixed
 direction_source: quoted
-needed_data:
-- GOLD daily bars for the rule window.
+asset: GLD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: calendar_entry
+  basis: 'Cluster representative rule: Buy at the close on the first trading day after calendar day 15 in December.'
+  rule: first_trading_day_after
+  month: 12
+  day: 15
+exit:
+- block: calendar_exit
+  basis: 'Cluster representative target rule: Sell at the close on the first trading day in January after calendar day 15.
+    Exit at the close when the bar matches the stated calendar date.'
+  rule: first_trading_day_after
+  month: 1
+  day: 15
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Sell at the close on the first trading day in January after calendar day 15.
+    Calendar exit is modeled as an exit block; no price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'The risk appetite tends to increase, which is typical around holidays (in general). Trading Rules The trading rules are
-  pretty simple: Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first
-  trading day in January after calendar day 15. This simple rule has generated strong returns considering the little time
-  you spend invested:'
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 2.'
+- Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

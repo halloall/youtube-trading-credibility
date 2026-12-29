@@ -2,6 +2,15 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (Unblock 27 blocked specs: 6 blocks, GLD/USO daily, 5 new results)
+
+- Wrote `docs/backtest-status.md` with all 27 previously blocked specs grouped by cause (id, channel, one-line claim, exact missing piece, state after pass).
+- Added six reusable engine blocks in `src/backtest/spec.py`/`engine.py`: `time_exit`, `calendar_entry`, `calendar_exit`, `futures_expiration_entry`, `futures_expiration_exit`, `percent_target`; docs in `docs/backtest-methods.md`; hand-series tests in `tests/test_backtest_event_blocks.py` (plus parser/validator/resolver tests). Futures expiration uses CME WTI rule (3 CME business days before 25th of month before delivery) via `exchange_calendars`, skipping dates outside stored range. Daily `1d` specs now prefer stored daily file (`yahoo`) over 60-day 5m resample; GOLD/XAU/GC map to GLD.
+- Added GLD (5,561 rows, 2004-11-18..2026-12-28) and USO (5,212 rows, 2006-04-10..2026-12-28) daily from existing yfinance source, Parquet zstd 17, 523 daily symbols / 4,468,469 rows, manifest refreshed, `validate.py --samples` 0 problems; recorded in `docs/data.md`.
+- Ran 5 newly ready QS specs (200 random runs; same costs/stops/5% fees/1 tick): `1162491b1c5cf85a` SPY short below MA200 + `time_exit` 1: 1,126 trades, -73.67%, pctl 0.45; `1b3648078f29bd3e` SPY third Friday Dec -> third trading day Jan: 33 trades, +8.45%, pctl 0.67; `f96f6f1403e3a74a` SPY WTI expiration -1/0: 400 trades, -48.74%, pctl 0.035; `943188fcdb64b070` USO WTI expiration +1 + `time_exit` 1: 247 trades, +16.07%, pctl 0.925; `526f7564a50744c0` GLD Dec 15+/Jan 15+ calendar: 23 trades, +17.34%, pctl 0.78. Summary now 43 specs = 19 done, 2 no_signal, 22 blocked; multiple-testing count 19.
+- Still blocked (22): 6 rule not executable, 5 no asset/timeframe, 1 two-leg (`ccef35102b853e9f`), 1 Nasdaq-100 additions (`4780868ba7dbd38f`; not built honestly), 8 missing intraday/futures/order-flow data, and `0665fe0baeeda459` (GLD proxy added but entry gives no action). `4285d4e62ac719ae` also entry gives no action. No new source added.
+- Rebuilt scorecards/forward/site: QS moves off gray to black (score 18.35, 5 tested claims, 1,829 trades, clears existing threshold unchanged); 投机实验室 black 11.31 (8/5,411), 罗尼交易指南 black 7.16 (3/2,353), other 5 channels gray. Full pytest passed (all tests); tests for new blocks/validator/parser/resolver included.
+
 ## 2026-12-29 (YouTube: savenow-first whisper, proxy sources, real backfill start)
 
 - Workspace git credentials are absent in this VM (`git push` cannot authenticate; no credential files/env tokens), so the code/docs were pushed to `main` through the connected GitHub integration plus a temporary apply workflow (temp files removed in the same commit). No token was invented or written to disk.

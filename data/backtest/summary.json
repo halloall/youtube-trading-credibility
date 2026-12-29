@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:49:49+00:00",
+  "generated_at": "2026-12-29T08:22:36+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -21,9 +21,9 @@
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
   "count": 43,
-  "done_count": 14,
+  "done_count": 19,
   "no_signal_count": 2,
-  "blocked_count": 27,
+  "blocked_count": 22,
   "not_run_count": 0,
   "specs": [
     {
@@ -147,6 +147,46 @@
       "generated_at": "2026-12-29T07:32:18+00:00"
     },
     {
+      "claim_id": "943188fcdb64b070",
+      "channel": "Quantified Strategies",
+      "asset": "USO",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 249,
+      "signals_rejected": 2,
+      "trades": 247,
+      "win_rate": 0.4777327935222672,
+      "profit_factor": 1.1086555069080462,
+      "total_return": 0.16070933715160307,
+      "max_drawdown": 0.22810549131881835,
+      "random_control_percentile": 0.925,
+      "in_sample_return": -0.07312068132518912,
+      "out_of_sample_return": 0.25227665971779967,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+      "spec_path": "specs/943188fcdb64b070.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 118,
+      "expectancy_R": -0.23999206870812032,
+      "avg_hold_bars": 1.0,
+      "exposure": 0.09478127398311588,
+      "benchmark_return": -0.7524784344609072,
+      "benchmark_max_drawdown": 0.9821545504200268,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.2695496081907094,
+      "walk_forward_is_trades": 173,
+      "walk_forward_oos_trades": 74,
+      "result_json": "data/backtest/943188fcdb64b070.json",
+      "result_md": "docs/strategies/943188fcdb64b070.md",
+      "generated_at": "2026-12-29T08:20:05+00:00"
+    },
+    {
       "claim_id": "6c1d84ff8f2ff1fb",
       "channel": "投机实验室",
       "asset": "BTC-USD",
@@ -185,6 +225,46 @@
       "result_json": "data/backtest/6c1d84ff8f2ff1fb.json",
       "result_md": "docs/strategies/6c1d84ff8f2ff1fb.md",
       "generated_at": "2026-12-29T07:32:14+00:00"
+    },
+    {
+      "claim_id": "526f7564a50744c0",
+      "channel": "Quantified Strategies",
+      "asset": "GLD",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 23,
+      "signals_rejected": 0,
+      "trades": 23,
+      "win_rate": 0.21739130434782608,
+      "profit_factor": 2.087820555024337,
+      "total_return": 0.17340261429553339,
+      "max_drawdown": 0.12356469211628256,
+      "random_control_percentile": 0.78,
+      "in_sample_return": 0.0805124698206805,
+      "out_of_sample_return": 0.08596860014976837,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "Gold’s December–January Rally: What the Backtest Shows",
+      "spec_path": "specs/526f7564a50744c0.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 5,
+      "expectancy_R": 2.9071546622253552,
+      "avg_hold_bars": 8.565217391304348,
+      "exposure": 0.03956122999460528,
+      "benchmark_return": 6.399263315952667,
+      "benchmark_max_drawdown": 0.45560497073993833,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 0.029421245404338325,
+      "walk_forward_is_trades": 16,
+      "walk_forward_oos_trades": 7,
+      "result_json": "data/backtest/526f7564a50744c0.json",
+      "result_md": "docs/strategies/526f7564a50744c0.md",
+      "generated_at": "2026-12-29T08:20:06+00:00"
     },
     {
       "claim_id": "242f92a1d357b3f2",
@@ -307,6 +387,46 @@
       "generated_at": "2026-12-29T07:32:00+00:00"
     },
     {
+      "claim_id": "1b3648078f29bd3e",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 34,
+      "signals_rejected": 1,
+      "trades": 33,
+      "win_rate": 0.3333333333333333,
+      "profit_factor": 1.571265126849304,
+      "total_return": 0.08445003216046088,
+      "max_drawdown": 0.068674385517639,
+      "random_control_percentile": 0.67,
+      "in_sample_return": 0.09466204459548888,
+      "out_of_sample_return": -0.009328917984729346,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "The Santa Claus Rally In Stocks",
+      "spec_path": "specs/1b3648078f29bd3e.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 11,
+      "expectancy_R": 0.2794850178237976,
+      "avg_hold_bars": 5.818181818181818,
+      "exposure": 0.026358950328022494,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 0.030784007857729834,
+      "walk_forward_is_trades": 22,
+      "walk_forward_oos_trades": 11,
+      "result_json": "data/backtest/1b3648078f29bd3e.json",
+      "result_md": "docs/strategies/1b3648078f29bd3e.md",
+      "generated_at": "2026-12-29T08:20:03+00:00"
+    },
+    {
       "claim_id": "a5db66a995619ea6",
       "channel": "投机实验室",
       "asset": "BTC-USD",
@@ -385,6 +505,46 @@
       "result_json": "data/backtest/cab3112311184766.json",
       "result_md": "docs/strategies/cab3112311184766.md",
       "generated_at": "2026-12-29T07:32:19+00:00"
+    },
+    {
+      "claim_id": "1162491b1c5cf85a",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 2093,
+      "signals_rejected": 284,
+      "trades": 1126,
+      "win_rate": 0.31793960923623443,
+      "profit_factor": 0.7506381513171817,
+      "total_return": -0.7367308785240236,
+      "max_drawdown": 0.742510328007394,
+      "random_control_percentile": 0.45,
+      "in_sample_return": -0.6072446785667358,
+      "out_of_sample_return": -0.3296866850454373,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+      "spec_path": "specs/1162491b1c5cf85a.yaml",
+      "venue": "yahoo",
+      "side": "short",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 358,
+      "expectancy_R": -0.31255672432701775,
+      "avg_hold_bars": 1.6234458259325044,
+      "exposure": 0.21415182755388942,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.7246988055634653,
+      "walk_forward_is_trades": 887,
+      "walk_forward_oos_trades": 239,
+      "result_json": "data/backtest/1162491b1c5cf85a.json",
+      "result_md": "docs/strategies/1162491b1c5cf85a.md",
+      "generated_at": "2026-12-29T08:20:02+00:00"
     },
     {
       "claim_id": "0ea51420353dde27",
@@ -587,6 +747,46 @@
       "generated_at": "2026-12-29T07:32:14+00:00"
     },
     {
+      "claim_id": "f96f6f1403e3a74a",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 407,
+      "signals_rejected": 7,
+      "trades": 400,
+      "win_rate": 0.3275,
+      "profit_factor": 0.5638985461167243,
+      "total_return": -0.4873751610469804,
+      "max_drawdown": 0.5207333762825761,
+      "random_control_percentile": 0.035,
+      "in_sample_return": -0.45704331384597463,
+      "out_of_sample_return": -0.055864211592749013,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+      "spec_path": "specs/f96f6f1403e3a74a.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 131,
+      "expectancy_R": -0.36100251180082893,
+      "avg_hold_bars": 1.0,
+      "exposure": 0.09372071227741331,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.24761986236563438,
+      "walk_forward_is_trades": 278,
+      "walk_forward_oos_trades": 122,
+      "result_json": "data/backtest/f96f6f1403e3a74a.json",
+      "result_md": "docs/strategies/f96f6f1403e3a74a.md",
+      "generated_at": "2026-12-29T08:20:05+00:00"
+    },
+    {
       "claim_id": "36b0616e442cdbe1",
       "channel": "投机实验室",
       "asset": "QQQ",
@@ -684,15 +884,13 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
-      "blocker": "data",
-      "needed_data": [
-        "GOLD daily bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？",
       "spec_path": "specs/0665fe0baeeda459.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored daily data file for ticker GOLD."
+      "blocked_reason": "Entry sentence describes market behavior but gives no executable buy or sell action."
     },
     {
       "claim_id": "095734a56b55dcf5",
@@ -719,32 +917,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Transcript still leaves exact executable thresholds undefined: knife-catch key-support zones are discretionary (structure/supply-demand/Fib/trendline/prior highs-lows) with no numeric large-down-day or huge-volume threshold, and the RSI/volume divergence rule does not fix the divergence lookback, confirmation bar, stop, target or holding time."
-    },
-    {
-      "claim_id": "1162491b1c5cf85a",
-      "channel": "Quantified Strategies",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
-      "spec_path": "specs/1162491b1c5cf85a.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close)."
     },
     {
       "claim_id": "1476abb0f1665be8",
@@ -775,32 +947,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing."
-    },
-    {
-      "claim_id": "1b3648078f29bd3e",
-      "channel": "Quantified Strategies",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "The Santa Claus Rally In Stocks",
-      "spec_path": "specs/1b3648078f29bd3e.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
     },
     {
       "claim_id": "38c841fa9b3a680e",
@@ -852,7 +998,7 @@
       "spec_path": "specs/4285d4e62ac719ae.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close)."
+      "blocked_reason": "Entry sentence describes market behavior but gives no executable buy or sell action."
     },
     {
       "claim_id": "46fa43b22ad6b20d",
@@ -904,7 +1050,7 @@
       "spec_path": "specs/4780868ba7dbd38f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close)."
+      "blocked_reason": "Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added."
     },
     {
       "claim_id": "4a2d64586f793f45",
@@ -933,34 +1079,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "No stored '15m' data for META; the engine has no intraday series for this asset."
-    },
-    {
-      "claim_id": "526f7564a50744c0",
-      "channel": "Quantified Strategies",
-      "asset": "GOLD",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "blocker": "data",
-      "needed_data": [
-        "GOLD daily bars for the rule window."
-      ],
-      "title": "Gold’s December–January Rally: What the Backtest Shows",
-      "spec_path": "specs/526f7564a50744c0.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "No stored daily data file for ticker GOLD."
     },
     {
       "claim_id": "609b561528766b13",
@@ -1124,32 +1242,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "No stored '1h' data for CL; the engine has no intraday series for this asset."
-    },
-    {
-      "claim_id": "943188fcdb64b070",
-      "channel": "Quantified Strategies",
-      "asset": "CL",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
-      "spec_path": "specs/943188fcdb64b070.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
     },
     {
       "claim_id": "ac6a588f1f217c38",
@@ -1332,15 +1424,13 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
-      "blocker": "data",
-      "needed_data": [
-        "USO daily bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
       "spec_path": "specs/ccef35102b853e9f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored daily data file for ticker USO."
+      "blocked_reason": "Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec."
     },
     {
       "claim_id": "f5f88f2fee09ca7b",
@@ -1367,32 +1457,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Asset or timeframe is missing from the rule, so no market data can be selected."
-    },
-    {
-      "claim_id": "f96f6f1403e3a74a",
-      "channel": "Quantified Strategies",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
-      "spec_path": "specs/f96f6f1403e3a74a.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "No existing backtest target block matches the claim target rule (percentage)."
     }
   ],
   "blocked": [
@@ -1403,11 +1467,9 @@
       "spec_path": "specs/0665fe0baeeda459.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored daily data file for ticker GOLD.",
-      "needed_data": [
-        "GOLD daily bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "Entry sentence describes market behavior but gives no executable buy or sell action.",
+      "needed_data": null
     },
     {
       "claim_id": "095734a56b55dcf5",
@@ -1418,17 +1480,6 @@
       "direction_source": null,
       "blocker": "rule",
       "blocked_reason": "Transcript still leaves exact executable thresholds undefined: knife-catch key-support zones are discretionary (structure/supply-demand/Fib/trendline/prior highs-lows) with no numeric large-down-day or huge-volume threshold, and the RSI/volume divergence rule does not fix the divergence lookback, confirmation bar, stop, target or holding time.",
-      "needed_data": null
-    },
-    {
-      "claim_id": "1162491b1c5cf85a",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "spec_path": "specs/1162491b1c5cf85a.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close).",
       "needed_data": null
     },
     {
@@ -1445,17 +1496,6 @@
         "NQ futures 1m bars for the same window if the rule uses futures open/initial balance.",
         "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."
       ]
-    },
-    {
-      "claim_id": "1b3648078f29bd3e",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "spec_path": "specs/1b3648078f29bd3e.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
-      "needed_data": null
     },
     {
       "claim_id": "38c841fa9b3a680e",
@@ -1476,7 +1516,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close).",
+      "blocked_reason": "Entry sentence describes market behavior but gives no executable buy or sell action.",
       "needed_data": null
     },
     {
@@ -1498,7 +1538,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close).",
+      "blocked_reason": "Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added.",
       "needed_data": null
     },
     {
@@ -1512,19 +1552,6 @@
       "blocked_reason": "No stored '15m' data for META; the engine has no intraday series for this asset.",
       "needed_data": [
         "META 15m bars for the rule window."
-      ]
-    },
-    {
-      "claim_id": "526f7564a50744c0",
-      "asset": "GOLD",
-      "timeframe": "1d",
-      "spec_path": "specs/526f7564a50744c0.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored daily data file for ticker GOLD.",
-      "needed_data": [
-        "GOLD daily bars for the rule window."
       ]
     },
     {
@@ -1599,17 +1626,6 @@
       "needed_data": [
         "CL 1h bars for the rule window."
       ]
-    },
-    {
-      "claim_id": "943188fcdb64b070",
-      "asset": "CL",
-      "timeframe": "1d",
-      "spec_path": "specs/943188fcdb64b070.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
-      "needed_data": null
     },
     {
       "claim_id": "ac6a588f1f217c38",
@@ -1691,11 +1707,9 @@
       "spec_path": "specs/ccef35102b853e9f.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored daily data file for ticker USO.",
-      "needed_data": [
-        "USO daily bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec.",
+      "needed_data": null
     },
     {
       "claim_id": "f5f88f2fee09ca7b",
@@ -1706,17 +1720,6 @@
       "direction_source": "quoted",
       "blocker": "rule",
       "blocked_reason": "Asset or timeframe is missing from the rule, so no market data can be selected.",
-      "needed_data": null
-    },
-    {
-      "claim_id": "f96f6f1403e3a74a",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "spec_path": "specs/f96f6f1403e3a74a.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "No existing backtest target block matches the claim target rule (percentage).",
       "needed_data": null
     }
   ]

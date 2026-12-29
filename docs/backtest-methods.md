@@ -106,29 +106,23 @@ fills at the open, which can be better than the target price.
   divided by planned stop risk). Read mean expectancy together with median R and
   the account-percentage win/loss numbers in each result card.
 
+## New reusable blocks (2026-12-29)
+
+- `time_exit` (exit): close the position at the close of the Nth trading bar after entry; `bars: 1` covers "next trading day" exits.
+- `calendar_entry` and `calendar_exit` (entry/exit): enter or exit at the close when the bar matches a calendar rule: `nth_weekday` (e.g. third Friday of December), `nth_trading_day` (e.g. third trading day of January), or `first_trading_day_after` (e.g. first trading day after Dec 15). Dates come from the stored trading bars, so holidays are respected.
+- `futures_expiration_entry` and `futures_expiration_exit` (entry/exit): enter or exit at the close on the Nth trading bar around the CME WTI crude-oil expiration date. WTI expiration is 3 CME business days before the 25th of the month before delivery, computed with `exchange_calendars` CME and matched to the stored trading bars; `offset` 0 is expiration day, +1 the next trading day, -1 the prior trading day. Dates outside the data range are skipped.
+- `percent_target` (target): exit at an entry-referenced percent gain/loss target (`pct` in percent). It is used only when the claim states a target; it is not used to back-fit a reported result (the 0.15% in the USO claim is a reported outcome, not a target, so `f96f6f1403e3a74a` uses `none` plus a futures-expiration exit).
+- Daily `1d` specs now prefer the stored daily file (`yahoo` venue) when it exists, so SPY/QQQ rules use full daily history instead of the 60-day 5m resample. Intraday-timeframe specs still use the intraday series.
+- Not built honestly, so those specs stay blocked: a historical Nasdaq-100 additions calendar plus constituent stock data (`4780868ba7dbd38f`), a two-leg sequential-position model (`ccef35102b853e9f`), and rules whose entry sentence gives no executable buy/sell action (`4285d4e62ac719ae`, `0665fe0baeeda459`). Full table: `docs/backtest-status.md`.
+
 ## Data limits and blocked claims
 
 - We only use stored repo OHLCV. No futures, order flow, order-book, options,
   M2/economic data or proxy data are used. Claims that need those, or need a
   rule definition we cannot pin down without guessing, are `status: blocked`
   and are not backtested.
-- **Data-blocked (`blocker: data`)**:
-  - `1476abb0f1665be8` (QQQ 1m): QQQ 1m bars for 2026-01-02..2026-12-28
-    including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier
-    QQQ 1m history needed); NQ futures 1m for the same window if the rule uses
-    futures open/initial balance; order-flow or options data if the IVB filters
-    need them. No proxy data.
-  - `7c516c7303459e38` (NQ 1m): CME NQ futures 1m bars for
-    2026-01-01..2026-12-28 and 30s bars for the same window if the rule card
-    uses 30s confirmation. QQQ is not an allowed proxy.
-  - `c81acb0abd8f34c9` (QQQ 5m): QQQ 5m bars with reliable volume for all
-    sessions 2025-10-28..2026-12-28 (currently 120 of 293 sessions; gap
-    2026-01-26..2026-10-01) and Micro E-mini Nasdaq-100 (MNQ) futures 5m volume
-    for the same window for the 20k-contract filter. No proxy data.
-- **Rule-blocked (`blocker: rule`)**: `095734a56b55dcf5`,
-  `46fa43b22ad6b20d`, `609b561528766b13`, `6d2989961b8af214`,
-  `38c841fa9b3a680e`. Their exact remaining gaps are in `blocked_reason` in
-  each spec and in `summary.md`.
+- **Data-blocked (`blocker: data`)**: 8 specs need intraday, futures or order-flow data that is not stored (QQQ 1m/NQ/order-flow/options for `1476abb0f1665be8`; META 15m `4a2d64586f793f45`; IWM 1h `76c09414158d2a6f` and `c6efdd89a6679b01`; NQ 1m/30s `7c516c7303459e38`; CL 1h `7fbcd28d7060e30e`; CL weekly `b6c033757dba3b7f`; QQQ 5m gap plus MNQ volume `c81acb0abd8f34c9`). Exact gaps are in `docs/backtest-status.md` and `blocked_reason`.
+- **Rule-blocked (`blocker: rule`)**: 14 specs: 6 need an executable action or numeric definition, 5 have no asset/timeframe, 1 needs a two-leg engine, 1 needs a Nasdaq-100 additions calendar and constituent data, and `0665fe0baeeda459` still has no executable entry action after the GLD proxy was added. Full table in `docs/backtest-status.md`.
 - No result is investment advice. Backtests are historical simulations on a
   small number of claims; they do not predict future returns and they do not
   tell you whether to trade.

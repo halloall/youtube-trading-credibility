@@ -251,12 +251,132 @@ def _qullamaggie_breakout_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np
     return out
 
 
+def _calendar_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Match daily bars on a simple calendar rule (month + nth weekday/day/day-of-month)."""
+    idx = ctx["index"]
+    if idx.tz is not None:
+        idx = idx.tz_convert("UTC")
+    month = int(block["month"])
+    rule = str(block["rule"])
+    n = len(idx)
+    base = np.asarray(idx.month == month, dtype=bool)
+    out = np.zeros(n, dtype=bool)
+    if rule == "nth_weekday":
+        nth = int(block["nth"])
+        weekday = int(block["weekday"])
+        days = np.asarray(idx.day)
+        weekdays = np.asarray(idx.day_of_week)
+        return base & (weekdays == weekday) & (days > 7 * (nth - 1)) & (days <= 7 * nth)
+    years = np.asarray(idx.year)
+    months = np.asarray(idx.month)
+    days = np.asarray(idx.day)
+    keys = years.astype(np.int64) * 100 + months.astype(np.int64)
+    # Iterate each year-month once; daily data has one bar per trading day.
+    uniq = np.unique(keys[base]) if n else np.array([], dtype=np.int64)
+    for key in uniq:
+        positions = np.flatnonzero(keys == key)
+        if rule == "nth_trading_day":
+            nth = int(block["nth"])
+            if len(positions) >= nth:
+                out[positions[nth - 1]] = True
+        elif rule == "first_trading_day_after":
+            threshold = int(block["day"])
+            for pos in positions:
+                if int(days[pos]) > threshold:
+                    out[pos] = True
+                    break
+    return out
+
+
+def _wti_expiration_dates(start: pd.Timestamp, end: pd.Timestamp) -> list[pd.Timestamp]:
+    """CME WTI expiration dates: 3 CME business days before the 25th of the month before delivery."""
+    import exchange_calendars as xc
+
+    cal = xc.get_calendar("CME", start=start.normalize() - pd.Timedelta(days=400), end=end.normalize() + pd.Timedelta(days=400))
+    sessions = cal.sessions
+    sessions_naive = sessions.tz_localize(None) if sessions.tz is not None else sessions
+    out: list[pd.Timestamp] = []
+    y, m = int(start.year), int(start.month)
+    end_y, end_m = int(end.year), int(end.month)
+    # Walk delivery months from one month before start to one month after end.
+    if m == 1:
+        y, m = y - 1, 12
+    else:
+        m -= 1
+    while (y, m) <= (end_y + (1 if end_m == 12 else 0), 1 if end_m == 12 else end_m + 1):
+        base_year = y if m > 1 else y - 1
+        base_month = m - 1 if m > 1 else 12
+        month_start = pd.Timestamp(year=base_year, month=base_month, day=1)
+        month_end = month_start + pd.offsets.MonthEnd(0)
+        month_sessions = sessions_naive[(sessions_naive >= month_start) & (sessions_naive <= month_end)]
+        candidates = month_sessions[month_sessions.day <= 25]
+        if len(candidates):
+            last_before = candidates[-1]
+            try:
+                pos = sessions_naive.get_loc(last_before)
+            except KeyError:
+                pos = None
+            if pos is not None and pos >= 3:
+                out.append(pd.Timestamp(sessions_naive[pos - 3]))
+        if m == 12:
+            y, m = y + 1, 1
+        else:
+            m += 1
+    return sorted(set(out))
+
+
+def _futures_expiration_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Match bars at an offset in trading days around CME WTI expiration dates."""
+    idx = ctx["index"]
+    if idx.tz is not None:
+        idx = idx.tz_convert("UTC").tz_localize(None)
+    dates = idx.normalize()
+    out = np.zeros(len(dates), dtype=bool)
+    if len(dates) == 0:
+        return out
+    offset = int(block.get("offset", 0))
+    try:
+        exps = _wti_expiration_dates(pd.Timestamp(dates[0]), pd.Timestamp(dates[-1]))
+    except Exception:
+        return out
+    dvals = dates.values
+    first_day = pd.Timestamp(dates[0])
+    last_day = pd.Timestamp(dates[-1])
+    for exp in exps:
+        if exp < first_day or exp > last_day:
+            continue
+        ev = exp.normalize().to_datetime64()
+        pos = int(np.searchsorted(dvals, ev, side="left"))
+        if pos < len(dvals) and dvals[pos] == ev:
+            target = pos + offset
+        elif offset == 0:
+            continue
+        elif offset < 0:
+            target = (pos - 1) + (offset + 1)
+        else:
+            target = pos + (offset - 1)
+        if 0 <= target < len(out):
+            out[target] = True
+    return out
+
+
+def _event_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    kind = block.get("block")
+    if kind in ("calendar_entry", "calendar_exit"):
+        return _calendar_mask(block, ctx)
+    if kind in ("futures_expiration_entry", "futures_expiration_exit"):
+        return _futures_expiration_mask(block, ctx)
+    raise ValueError(f"unknown calendar/event block: {kind}")
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
     c = ctx["close"]
     if kind == "always":
         return np.ones(n, dtype=bool)
+    if kind in ("calendar_entry", "futures_expiration_entry"):
+        return _event_mask(block, ctx)
     if kind == "htf_ema":
         htf = ind.htf_ema(
             ctx["index"],
@@ -490,7 +610,15 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         "initial_equity": float(spec["sizing"].get("initial_equity", 10000.0)),
         "max_leverage": min(float(spec["sizing"].get("max_leverage", 1.0)), 1.0),
         "exit_close_in_profit": any(b.get("block") == "close_in_profit" for b in spec["exit"]),
+        "exit_time_bars": next(
+            (int(b.get("bars", 1)) for b in spec["exit"] if b.get("block") == "time_exit"), None
+        ),
     }
+    ctx["exit_event_masks"] = [
+        (str(b.get("block")), _event_mask(b, ctx))
+        for b in spec["exit"]
+        if b.get("block") in ("calendar_exit", "futures_expiration_exit")
+    ]
     stop = spec["stop"]
     if stop["block"] == "signal_bar_extreme_atr":
         ctx["atr"] = ind.atr(
@@ -598,6 +726,19 @@ def _target_ladder(
                 "filled": False,
             }
         )
+        return legs
+    if kind == "percent_target":
+        pct = float(target["pct"])
+        price = float(entry_ref * (1.0 + sign * pct / 100.0))
+        if risk > 0:
+            legs.append(
+                {
+                    "price": price,
+                    "r_multiple": float(abs(price - entry_ref) / risk),
+                    "fraction": 1.0,
+                    "filled": False,
+                }
+            )
         return legs
     if kind != "r_ladder":
         raise ValueError(f"unknown target block: {kind}")
@@ -999,6 +1140,22 @@ def simulate_context(
                             exit_leg(pos, i, pos["remaining_size"], float(c[i]), "ema_exit")
                             close_position(pos, i)
                             position = None
+                    if position is not None:
+                        for event_name, event_mask in ctx.get("exit_event_masks") or []:
+                            if bool(event_mask[i]):
+                                exit_leg(pos, i, pos["remaining_size"], float(c[i]), event_name)
+                                close_position(pos, i)
+                                position = None
+                                break
+                    time_bars = ctx.get("exit_time_bars")
+                    if (
+                        position is not None
+                        and time_bars is not None
+                        and i - pos["entry_bar"] >= int(time_bars)
+                    ):
+                        exit_leg(pos, i, pos["remaining_size"], float(c[i]), "time_exit")
+                        close_position(pos, i)
+                        position = None
                     if position is not None and ctx["exit_close_in_profit"] and sign * (c[i] - pos["entry_fill"]) > 0:
                         exit_leg(pos, i, pos["remaining_size"], float(c[i]), "close_in_profit")
                         close_position(pos, i)

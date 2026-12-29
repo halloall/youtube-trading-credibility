@@ -11,34 +11,100 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="11">Scorecard computed on <strong>2026-12-29</strong> · <strong>11</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="16">Scorecard computed on <strong>2026-12-29</strong> · <strong>16</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Quantified Strategies</h1>
-<p><span class="badge badge-gray">gray</span></p>
-<p class="band-wording">Gray = too little data, so no verdict.</p>
+<p><span class="badge badge-black">black</span></p>
+<p class="band-wording">Black = not recommended.</p>
 <dl class="stats">
-<div><dt>Score</dt><dd>—</dd></div>
-<div><dt>Tested claims</dt><dd>0</dd></div>
-<div><dt>Total trades</dt><dd>0</dd></div>
-<div><dt>Winning claims</dt><dd>0</dd></div>
+<div><dt>Score</dt><dd>18.35</dd></div>
+<div><dt>Tested claims</dt><dd>5</dd></div>
+<div><dt>Total trades</dt><dd>1829</dd></div>
+<div><dt>Winning claims</dt><dd>3</dd></div>
 </dl>
-<p class="reason"><strong>Band reason:</strong> Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.</p>
-<p class="small-sample">Fewer than 5 tested claims: this band rests on 0 tested claims.</p>
+<p class="reason"><strong>Band reason:</strong> Black: score 18.35 is below the 40 black threshold across 5 tested claims and 1829 trades.</p>
 <h2>Tested rules</h2>
-<p class="empty">No tested rules yet.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th class="num">Trades</th><th class="num">Win rate</th><th class="num">Profit factor</th><th class="num">Return</th><th class="num">Max drawdown</th><th class="num">Random percentile</th><th>Rule source</th><th>Result / why it failed</th><th>Rule card</th></tr></thead><tbody>
+<tr>
+<td>Gold’s December–January Rally: What the Backtest Shows<br><span class="muted">526f7564a50744c0</span></td>
+<td>GLD</td>
+<td>1d</td>
+<td class="num">23</td>
+<td class="num">21.7%</td>
+<td class="num">2.09</td>
+<td class="num">17.34%</td>
+<td class="num">12.36%</td>
+<td class="num">78.0%</td>
+<td>mixed</td>
+<td>Counted; winning rule</td>
+<td><a href="../strategies/526f7564a50744c0.html">Rule card</a></td>
+</tr>
+<tr>
+<td>The Santa Claus Rally In Stocks<br><span class="muted">1b3648078f29bd3e</span></td>
+<td>SPY</td>
+<td>1d</td>
+<td class="num">33</td>
+<td class="num">33.3%</td>
+<td class="num">1.57</td>
+<td class="num">8.45%</td>
+<td class="num">6.87%</td>
+<td class="num">67.0%</td>
+<td>mixed</td>
+<td>Counted; winning rule</td>
+<td><a href="../strategies/1b3648078f29bd3e.html">Rule card</a></td>
+</tr>
+<tr>
+<td>A 24-Hour Trading Strategy in USO (#CL - WTI)<br><span class="muted">943188fcdb64b070</span></td>
+<td>USO</td>
+<td>1d</td>
+<td class="num">247</td>
+<td class="num">47.8%</td>
+<td class="num">1.11</td>
+<td class="num">16.07%</td>
+<td class="num">22.81%</td>
+<td class="num">92.5%</td>
+<td>mixed</td>
+<td>Counted; winning rule</td>
+<td><a href="../strategies/943188fcdb64b070.html">Rule card</a></td>
+</tr>
+<tr>
+<td>A 24-Hour Trading Strategy in USO (#CL - WTI)<br><span class="muted">f96f6f1403e3a74a</span></td>
+<td>SPY</td>
+<td>1d</td>
+<td class="num">400</td>
+<td class="num">32.8%</td>
+<td class="num">0.56</td>
+<td class="num">-48.74%</td>
+<td class="num">52.07%</td>
+<td class="num">3.5%</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/f96f6f1403e3a74a.html">Rule card</a></td>
+</tr>
+<tr>
+<td>Does Short Selling Work Better in Bear Markets? A Backtest<br><span class="muted">1162491b1c5cf85a</span></td>
+<td>SPY</td>
+<td>1d</td>
+<td class="num">1126</td>
+<td class="num">31.8%</td>
+<td class="num">0.75</td>
+<td class="num">-73.67%</td>
+<td class="num">74.25%</td>
+<td class="num">45.0%</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/1162491b1c5cf85a.html">Rule card</a></td>
+</tr>
+</tbody></table></div>
 <h2>Blocked rules (not tested)</h2>
 <p class="muted">These rules are blocked, so they are not tested and not scored.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Rule source</th><th>Blocker</th><th>Why it is blocked</th><th>Needed data</th><th>Rule card</th></tr></thead><tbody>
-<tr><td>Does Short Selling Work Better in Bear Markets? A Backtest<br><span class="muted">1162491b1c5cf85a</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>rule</td><td>No existing backtest exit condition matches the claim target rule (close).</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>The Santa Claus Rally In Stocks<br><span class="muted">1b3648078f29bd3e</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>rule</td><td>Entry rule is only a generic mention with no executable condition.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>A Crude Oil Trading Strategy: Weakness And Rebound<br><span class="muted">4285d4e62ac719ae</span></td><td>CL</td><td>1d</td><td>quoted</td><td>rule</td><td>No existing backtest exit condition matches the claim target rule (close).</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>What Happens to Stocks When They Are Added to the Nasdaq-100?<br><span class="muted">4780868ba7dbd38f</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>No existing backtest exit condition matches the claim target rule (close).</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>Gold’s December–January Rally: What the Backtest Shows<br><span class="muted">526f7564a50744c0</span></td><td>GOLD</td><td>1d</td><td>quoted</td><td>data</td><td>No stored daily data file for ticker GOLD.</td><td>GOLD daily bars for the rule window.</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>A 24-Hour Trading Strategy in USO (#CL - WTI)<br><span class="muted">943188fcdb64b070</span></td><td>CL</td><td>1d</td><td>quoted</td><td>rule</td><td>Entry rule is only a generic mention with no executable condition.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>A Crude Oil Trading Strategy: Weakness And Rebound<br><span class="muted">ccef35102b853e9f</span></td><td>USO</td><td>1d</td><td>quoted</td><td>data</td><td>No stored daily data file for ticker USO.</td><td>USO daily bars for the rule window.</td><td><span class="muted">No rule card</span></td></tr>
-<tr><td>A 24-Hour Trading Strategy in USO (#CL - WTI)<br><span class="muted">f96f6f1403e3a74a</span></td><td>SPY</td><td>1d</td><td>quoted</td><td>rule</td><td>No existing backtest target block matches the claim target rule (percentage).</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>A Crude Oil Trading Strategy: Weakness And Rebound<br><span class="muted">4285d4e62ac719ae</span></td><td>CL</td><td>1d</td><td>quoted</td><td>rule</td><td>Entry sentence describes market behavior but gives no executable buy or sell action.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>What Happens to Stocks When They Are Added to the Nasdaq-100?<br><span class="muted">4780868ba7dbd38f</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>A Crude Oil Trading Strategy: Weakness And Rebound<br><span class="muted">ccef35102b853e9f</span></td><td>USO</td><td>1d</td><td>quoted</td><td>rule</td><td>Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 </tbody></table></div>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

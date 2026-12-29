@@ -8,11 +8,10 @@ status: blocked
 rule_source: quoted
 asset: USO
 timeframe: 1d
-blocker: data
-blocked_reason: No stored daily data file for ticker USO.
+blocker: rule
+blocked_reason: Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one
+  position and one exit rule per spec.
 direction_source: quoted
-needed_data:
-- USO daily bars for the rule window.
 notes:
 - 'Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14)) Max drawdown: 27% The trading rules Short USO
   at the close before futures expiration. Cover the short position at the close of the first trading day after expiration

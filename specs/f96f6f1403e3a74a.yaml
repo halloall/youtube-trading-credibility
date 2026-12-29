@@ -4,14 +4,53 @@ title: A 24-Hour Trading Strategy in USO (#CL - WTI)
 source_url: https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso
 source_type: blog
 published_at: '2026-12-17T10:34:34Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: No existing backtest target block matches the claim target rule (percentage).
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: futures_expiration_entry
+  basis: 'Cluster representative rule: Buying SPY at the close before crude oil futures expiration and selling at the close
+    on expiration day has resulted in an average loss of 0.15% over 248 trades. WTI expiration date from CME rule: 3 CME business
+    days before the 25th of the month before delivery.'
+  exchange: WTI
+  offset: -1
+exit:
+- block: futures_expiration_exit
+  basis: 'Cluster representative target rule: Buying SPY at the close before crude oil futures expiration and selling at the
+    close on expiration day has resulted in an average loss of 0.15% over 248 trades. WTI expiration date from CME rule: 3
+    CME business days before the 25th of the month before delivery.'
+  exchange: WTI
+  offset: 0
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Buying SPY at the close before crude oil futures expiration and selling at the
+    close on expiration day has resulted in an average loss of 0.15% over 248 trades. Reported result percentage is not a
+    target; event exit is modeled as an exit block.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before
-  crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248
-  trades. The profit factor for holding a long position on this day is only 0.64.'
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Claimed result percentage was not used as a target; target left none.

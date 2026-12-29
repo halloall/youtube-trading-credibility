@@ -4,15 +4,48 @@ title: Does Short Selling Work Better in Bear Markets? A Backtest
 source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
 source_type: blog
 published_at: '2026-12-02T09:21:34Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  basis: 'Cluster representative rule: Backtest #2: Short selling below the 200-day moving average'
+  ma_type: sma
+  period: 200
+  relation: below
+exit:
+- block: time_exit
+  basis: 'Cluster representative target rule: Cover the short position at the close of the following trading day. Exit at
+    the close of the next trading bar after entry.'
+  bars: 1
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Cover the short position at the close of the following trading day. Time exit
+    is modeled as an exit block; no price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average
-  We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position.
-  All the other trading rules remain unchanged. We use the 200-day moving average as a simple proxy for the underlying market
-  regime.'
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 5.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

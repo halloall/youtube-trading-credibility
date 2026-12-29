@@ -14,7 +14,7 @@ from .retry import with_retries
 
 SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 NDX_URL = "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies"
-EXTRA_TICKERS = ["SPY", "QQQ", "BTC-USD"]
+EXTRA_TICKERS = ["SPY", "QQQ", "BTC-USD", "GLD", "USO"]
 HEADERS = {"User-Agent": "Mozilla/5.0 (youtube-trading-credibility market data pipeline)"}
 
 

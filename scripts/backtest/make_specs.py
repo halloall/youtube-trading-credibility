@@ -269,6 +269,92 @@ def _map_ma_block(
     }
 
 
+MONTH_WORDS = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+}
+ORDINAL_WORDS = {
+    "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+    "1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5,
+}
+WEEKDAY_WORDS = {
+    "monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3,
+    "friday": 4, "saturday": 5, "sunday": 6,
+}
+
+
+def _parse_calendar_rule(text: str) -> dict[str, Any] | None:
+    """Read simple prose calendar rules into reusable calendar block fields."""
+    lower = " ".join(str(text or "").lower().split())
+    month = None
+    for name, number in MONTH_WORDS.items():
+        if re.search(rf"\b{name}\b", lower):
+            month = number
+            break
+    if month is None:
+        return None
+    m = re.search(r"first\s+trading\s+day\b.*?after\s+calendar\s+day\s+(\d{1,2})", lower)
+    if m:
+        return {"rule": "first_trading_day_after", "month": month, "day": int(m.group(1))}
+    m = re.search(r"\b(" + "|".join(ORDINAL_WORDS) + r")\s+trading\s+day\b", lower)
+    if m:
+        return {"rule": "nth_trading_day", "month": month, "nth": ORDINAL_WORDS[m.group(1)]}
+    m = re.search(
+        r"\b(" + "|".join(ORDINAL_WORDS) + r")\s+(" + "|".join(WEEKDAY_WORDS) + r")\b",
+        lower,
+    )
+    if m:
+        return {
+            "rule": "nth_weekday",
+            "month": month,
+            "nth": ORDINAL_WORDS[m.group(1)],
+            "weekday": WEEKDAY_WORDS[m.group(2)],
+        }
+    return None
+
+
+def _parse_futures_expiration(text: str, mode: str = "entry") -> int | None:
+    """Return trading-day offset around WTI futures expiration, or None."""
+    lower = " ".join(str(text or "").lower().split())
+    if "expir" not in lower:
+        return None
+    if "first trading day after" in lower and "expir" in lower:
+        return 1
+    on_expiration = bool(
+        re.search(
+            r"\bon\s+(?:wti\s+)?(?:crude\s+oil\s+)?(?:futures\s+)?expir(?:ation)?\s+day\b",
+            lower,
+        )
+    ) or "on expiration day" in lower
+    if mode == "exit":
+        if on_expiration:
+            return 0
+        if re.search(r"\bbefore\b.*\bexpir", lower):
+            return -1
+        return None
+    if re.search(r"\bbefore\b.*\bexpir", lower):
+        return -1
+    if on_expiration:
+        return 0
+    return None
+
+
+def _effective_asset(rep: dict[str, Any], rn: dict[str, Any]) -> Any:
+    """Prefer the instrument named in the executable rule over a title ticker."""
+    text = " ".join(
+        [
+            str(rep.get("entry_rule") or ""),
+            str(rep.get("exit_rule") or ""),
+            str(rep.get("target_rule") or ""),
+        ]
+    ).lower()
+    for asset in rep.get("assets") or []:
+        symbol = str(asset).strip().lower()
+        if symbol and re.search(rf"(?<![a-z0-9]){re.escape(symbol)}(?![a-z0-9])", text):
+            return asset
+    return rn.get("asset")
+
+
 def _map_entry_blocks(
     rn: dict[str, Any], chart_tf: str | None, side: str
 ) -> tuple[list[dict[str, Any]], list[str]]:
@@ -293,6 +379,29 @@ def _map_entry_blocks(
         basis = f"Cluster representative rule: {text}" if text else "Cluster representative rule."
 
         if kind == "generic":
+            lower_text = lower
+            if "expir" in lower_text and ("buy" in lower_text or "short" in lower_text or "sell" in lower_text):
+                offset = _parse_futures_expiration(text)
+                if offset is not None:
+                    add(
+                        {
+                            "block": "futures_expiration_entry",
+                            "basis": basis + " WTI expiration date from CME rule: 3 CME business days before the 25th of the month before delivery.",
+                            "exchange": "WTI",
+                            "offset": offset,
+                        }
+                    )
+                    continue
+            cal = _parse_calendar_rule(text)
+            if cal is not None:
+                add(
+                    {
+                        "block": "calendar_entry",
+                        "basis": basis,
+                        **cal,
+                    }
+                )
+                continue
             raise SpecBlock("rule", "Entry rule is only a generic mention with no executable condition.")
         if kind == "divergence":
             if ind not in ("MACD", "") and not ("macd" in lower or "背离" in text):
@@ -469,6 +578,21 @@ def _map_entry_blocks(
             )
             continue
         if kind == "price_action":
+            action_words = r"(?:\bbuy(?:ing)?\b|\bshort(?:ing)?\b|\bsell(?:ing)?\b|\blong\b|\benter\b|\bentry\b|买入|卖出|做多|做空|进场|开仓)"
+            if text and not re.search(action_words, lower):
+                raise SpecBlock("rule", "Entry sentence describes market behavior but gives no executable buy or sell action.")
+            if "expir" in lower and re.search(r"\b(buy|buying|short|shorting|sell|selling)\b", lower):
+                offset = _parse_futures_expiration(text)
+                if offset is not None:
+                    add(
+                        {
+                            "block": "futures_expiration_entry",
+                            "basis": basis + " WTI expiration date from CME rule: 3 CME business days before the 25th of the month before delivery.",
+                            "exchange": "WTI",
+                            "offset": offset,
+                        }
+                    )
+                    continue
             if ind in ("SUPPORT_RESISTANCE", "SUPPORT", "RESISTANCE", "LEVEL"):
                 level = "resistance" if ("resistance" in lower or op in ABOVE_OPS or side == "short") else "support"
                 mode = "breakout" if op in BELOW_OPS and side == "long" else "bounce"
@@ -573,6 +697,24 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
     lower = text.lower()
     basis = f"Cluster representative target rule: {text}" if text else "Cluster representative target rule."
 
+    if block == "percentage":
+        if re.search(r"average\s+(?:loss|gain)|has\s+resulted|over\s+\d+\s+trades|returns?\s+on\s+the", lower):
+            notes.append("Claimed result percentage was not used as a target; target left none.")
+            exp_offset = _parse_futures_expiration(text, "exit")
+            if exp_offset is not None:
+                return (
+                    {"block": "none", "basis": basis + " Reported result percentage is not a target; event exit is modeled as an exit block."},
+                    [
+                        {
+                            "block": "futures_expiration_exit",
+                            "basis": basis + " WTI expiration date from CME rule: 3 CME business days before the 25th of the month before delivery.",
+                            "exchange": "WTI",
+                            "offset": exp_offset,
+                        }
+                    ],
+                )
+            raise SpecBlock("rule", "Percentage in the claim is a reported result, not an executable exit target.")
+        raise SpecBlock("rule", "Percentage target is not anchored to entry price in a reproducible way in the claim.")
     if block == "r_multiple":
         value = _as_number(target.get("value"))
         if value is None or value <= 0:
@@ -616,6 +758,52 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
             [],
         )
     if block == "exit_condition":
+        if "inclusion" in lower:
+            raise SpecBlock(
+                "rule",
+                "Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added.",
+            )
+        if "immediately go long" in lower:
+            raise SpecBlock(
+                "rule",
+                "Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec.",
+            )
+        cal = _parse_calendar_rule(text)
+        if cal is not None:
+            return (
+                {"block": "none", "basis": basis + " Calendar exit is modeled as an exit block; no price target."},
+                [
+                    {
+                        "block": "calendar_exit",
+                        "basis": basis + " Exit at the close when the bar matches the stated calendar date.",
+                        **cal,
+                    }
+                ],
+            )
+        exp_offset = _parse_futures_expiration(text, "exit")
+        if exp_offset is not None and ("sell" in lower or "cover" in lower or "exit" in lower or "close" in lower):
+            return (
+                {"block": "none", "basis": basis + " Event exit is modeled as an exit block; no price target."},
+                [
+                    {
+                        "block": "futures_expiration_exit",
+                        "basis": basis + " WTI expiration date from CME rule: 3 CME business days before the 25th of the month before delivery.",
+                        "exchange": "WTI",
+                        "offset": exp_offset,
+                    }
+                ],
+            )
+        if "following trading day" in lower or "next trading day" in lower or "next day" in lower:
+            return (
+                {"block": "none", "basis": basis + " Time exit is modeled as an exit block; no price target."},
+                [
+                    {
+                        "block": "time_exit",
+                        "basis": basis + " Exit at the close of the next trading bar after entry.",
+                        "bars": 1,
+                    }
+                ],
+            )
         if ind in ("ema", "sma", "ma"):
             periods = _parse_periods(text)
             period = periods[0] if periods else (9 if ind == "ema" else 20)
@@ -666,6 +854,8 @@ def _resolve_market(
     if not asset_raw or not timeframe_raw:
         raise SpecBlock("rule", "Asset or timeframe is missing from the rule, so no market data can be selected.")
     asset = str(asset_raw).strip().upper()
+    if asset in ("GOLD", "XAU", "GC"):
+        asset = "GLD"
     tf_raw = str(timeframe_raw).strip().lower()
     tf = TIMEFRAME_MAP.get(tf_raw)
     if tf is None:
@@ -681,6 +871,9 @@ def _resolve_market(
         if not path.exists():
             raise SpecBlock("data", "Stored Binance BTC 5m data file is missing.", needed_data=["BTC-USD 5m bars."])
         return "BTC-USD", "binance_btc", tf, "2017-08-17T00:00:00Z"
+    path = root / "data" / "daily" / f"ticker={asset}" / "part.parquet"
+    if tf == "1d" and path.exists():
+        return asset, "yahoo", "1d", "1900-01-01T00:00:00Z"
     intraday_path = root / "data" / "intraday" / "interval=5m" / f"symbol={asset}" / "part.parquet"
     if tf in ("5m", "15m", "1h", "4h", "1d") and intraday_path.exists():
         return asset, "nasdaq_intraday", tf, "1900-01-01T00:00:00Z"
@@ -690,14 +883,11 @@ def _resolve_market(
             f"No stored {timeframe_raw!r} data for {asset}; the engine has no intraday series for this asset.",
             needed_data=[f"{asset} {tf} bars for the rule window."],
         )
-    path = root / "data" / "daily" / f"ticker={asset}" / "part.parquet"
-    if not path.exists():
-        raise SpecBlock(
-            "data",
-            f"No stored daily data file for ticker {asset}.",
-            needed_data=[f"{asset} daily bars for the rule window."],
-        )
-    return asset, "yahoo", "1d", "1900-01-01T00:00:00Z"
+    raise SpecBlock(
+        "data",
+        f"No stored daily data file for ticker {asset}.",
+        needed_data=[f"{asset} daily bars for the rule window."],
+    )
 
 
 def _entry_timing(claim: dict[str, Any]) -> str:
@@ -707,6 +897,8 @@ def _entry_timing(claim: dict[str, Any]) -> str:
             " ".join(str(b.get("text") or "") for b in (claim.get("rules_normalised") or {}).get("entry_blocks") or []),
         ]
     ).lower()
+    if re.search(r"buy at the open|at the opening price|opening price|开盘", text):
+        return "next_open"
     if re.search(r"close of bar|at the close|on the close|收盘|收在", text):
         return "close_of_bar"
     return "next_open"
@@ -789,8 +981,9 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
     raw_tf = rn.get("timeframe")
     chart_tf = TIMEFRAME_MAP.get(str(raw_tf or "").lower())
 
+    asset_raw = _effective_asset(rep, rn)
     try:
-        asset, venue, timeframe, data_start = _resolve_market(rn.get("asset"), raw_tf, root)
+        asset, venue, timeframe, data_start = _resolve_market(asset_raw, raw_tf, root)
     except SpecBlock as exc:
         spec = _blocked_spec(rep, rn, exc)
         if direction_source is not None:
@@ -798,6 +991,8 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
         return validate_spec(spec)
 
     notes: list[str] = []
+    if str(asset_raw or "").strip().upper() in ("GOLD", "XAU", "GC"):
+        notes.append("Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.")
     entry_blocks, entry_notes = _map_entry_blocks(rn, chart_tf, side)
     notes.extend(entry_notes)
     stop_rule_norm = rn.get("stop_rule") or {}

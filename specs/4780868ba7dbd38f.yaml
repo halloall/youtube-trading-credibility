@@ -9,7 +9,8 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+blocked_reason: Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock
+  data is stored, and QQQ is not the stock being added.
 direction_source: quoted
 notes:
 - Sell at the close on the last trading day before official index inclusion. We test entry points ranging from 1 to 21 trading
