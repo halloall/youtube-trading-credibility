@@ -2,7 +2,7 @@ SHELL := /bin/bash
 PY := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: all setup build refresh validate test clean
+.PHONY: all setup build refresh validate deep-validate test clean
 
 all: setup build validate ## reproducible full build: install deps, pull data, samples, manifest, validate
 
@@ -22,6 +22,9 @@ refresh: setup
 
 validate: setup
 	$(PY) scripts/validate.py --samples
+
+deep-validate: setup ## deep data-quality checks: calendars, gaps, splits, overlap, Yahoo cross-check
+	$(PY) scripts/deep_validate.py
 
 test: setup
 	$(PY) -m pytest -q
