@@ -783,6 +783,68 @@ def test_run_backfill_skips_queued_captions_off_rows_when_supadata_is_stopped(tm
     assert summary["channels"]["UCchan2"]["skipped_cached"] == 0
 
 
+def test_run_backfill_limits_captions_off_candidates_to_affordable_credits(tmp_path, monkeypatch):
+    """Queued captions-off rows enter a batch only while their summed estimates fit the credits
+    left this run; extra ones are skipped for later and attempts go to fetchable videos."""
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump({"channels": [{"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "zh-Hans"}]}),
+        encoding="utf-8",
+    )
+    vids = ["vidC1000001", "vidC2000001", "vidC3000001", "vidC4000001"]
+    save_uploads_cache(tmp_path, "UCchan1", "Chan One", [{"video_id": v} for v in vids], limit=500)
+
+    def queued(vid):
+        return {**_catalog_row(vid, channel_id="UCchan1", duration=300), "transcript_status": "pending", "transcript_reason": "no_captions"}
+
+    save_catalog(
+        catalog_path(tmp_path),
+        [queued("vidC1000001"), queued("vidC2000001"), _catalog_row("vidC3000001", channel_id="UCchan1"), _catalog_row("vidC4000001", channel_id="UCchan1")],
+    )
+    cache_row = {"result": "no_captions", "reason": "no_captions", "error_type": "TranscriptsDisabled", "meta": {"title": "Captions off", "duration": 300}, "cached_at": "2026-12-29T01:00:00Z"}
+    save_cache(tmp_path, {"vidC1000001": {**cache_row, "video_id": "vidC1000001"}, "vidC2000001": {**cache_row, "video_id": "vidC2000001"}})
+
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_item(vid, upload_date="2026-12-21") for vid in _ids_from_body(payload)]))
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):
+        sd_calls.append(url)
+        return _json_response(200, {"content": "短 视频 转 写", "lang": "zh"}, {"x-billable-requests": "10"})
+
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(runner_mod, "ApifyClient", lambda token=None, log=None: ApifyClient(token, transport=apify_transport, sleep=lambda s: None, log=log))
+    monkeypatch.setattr(runner_mod, "SupadataClient", lambda api_key=None, log=None: SupadataClient(api_key, transport=sd_transport, sleep=lambda s: None, log=log))
+
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="auto",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        supadata_max_credits=10,
+        supadata_api_key="sd-key",
+        log=lambda m: None,
+    )
+    assert exit_code == 0
+    # Probe picks C3 (first pending video); blocked -> batch has room for C1 (est 10 <= 10 left),
+    # C2 (est 10 > 0 left) is skipped; C3 and C4 are fetched from Apify.
+    bodies = [_ids_from_body(call["body"]) for call in apify_transport.calls]
+    assert bodies == [["vidC3000001", "vidC4000001"]]
+    assert len(sd_calls) == 1 and "v%3DvidC1000001" in sd_calls[0]
+    assert summary["apify"]["runs_spent"] == 2 and summary["supadata"]["credits_spent"] == 10
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidC1000001"]["transcript_status"] == "ok"
+    assert catalog["vidC2000001"]["transcript_status"] == "pending" and catalog["vidC2000001"]["transcript_reason"] == "no_captions"
+    assert catalog["vidC3000001"]["transcript_status"] == "ok" and catalog["vidC4000001"]["transcript_status"] == "ok"
+    assert summary["channels"]["UCchan1"]["attempts"] == 3  # C1 replay + C3 + C4
+    transcripts = {t["video_id"]: t for t in load_all_transcripts(tmp_path)}
+    assert transcripts["vidC1000001"]["text"] == "短视频转写"
+
+
 def test_supadata_206_is_terminal_not_retried(tmp_path):
     stats = {}
     catalog = {"vid2": _catalog_row("vid2", duration=300)}

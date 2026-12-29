@@ -2308,10 +2308,14 @@ def run_backfill(
                     fetcher.stop_apify_budget()
                     break
                 batch: list[tuple[str, Channel]] = []
+                # Credits Supadata could spend on queued captions-off rows in this batch: the sum of
+                # their estimates may not exceed what is left this run, so the batch mostly fills
+                # with fetchable videos.  Rows that do not fit are skipped (stay queued) for later.
+                supadata_left = _supadata_remaining_credits(fetcher)
                 while len(batch) < capacity:
                     took = _take_next_candidate(
                         channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher),
-                        _supadata_allowed(fetcher), _supadata_remaining_credits(fetcher)
+                        _supadata_allowed(fetcher), supadata_left
                     )
                     if took is None:
                         break
@@ -2322,6 +2326,8 @@ def run_backfill(
                         done[ch.id] = True
                         log(f"[backfill] {ch.name}: reached uploads older than cutoff")
                         continue
+                    if row and row.get("transcript_reason") == "no_captions" and row.get("transcript_status") in ("unavailable", "pending"):
+                        supadata_left = max(0, supadata_left - supadata_estimate_credits(row.get("duration")))
                     batch.append((entry["video_id"], ch))
                 if not batch:
                     break
