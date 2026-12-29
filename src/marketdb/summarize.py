@@ -8,8 +8,8 @@ import pandas as pd
 
 from .manifest import now_utc
 
-INTERVAL_MINUTES = {"1m": 1, "5m": 5, "1h": 60}
-EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "1h": 7}
+INTERVAL_MINUTES = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240}
+EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "15m": 26, "1h": 7, "4h": 2}
 
 
 def _iso(value) -> str | None:
@@ -145,7 +145,7 @@ def scan_intraday(
     entry["date_range"] = [_iso(first), _iso(last)]
     entry["utc"] = True
     entry["volume_dtype"] = "float64" if str(df["volume"].dtype) == "float64" else "int64"
-    if symbol == "BTC-USD":
+    if symbol in ("BTC-USD", "ETH-USD"):
         expected = int((last - first) / step) + 1
         missing = expected - int(len(df))
         entry["gaps_noted"] = {

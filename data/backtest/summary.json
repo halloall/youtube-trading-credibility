@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:17:12+00:00",
+  "generated_at": "2026-12-29T18:53:31+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -22,9 +22,9 @@
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
   "count": 138,
-  "done_count": 65,
+  "done_count": 66,
   "no_signal_count": 5,
-  "blocked_count": 68,
+  "blocked_count": 67,
   "not_run_count": 0,
   "specs": [
     {
@@ -70,7 +70,7 @@
       "walk_forward_oos_trades": 380,
       "result_json": "data/backtest/1f8dcaf0f4b7d1c0.json",
       "result_md": "docs/strategies/1f8dcaf0f4b7d1c0.md",
-      "generated_at": "2026-12-29T16:03:04+00:00"
+      "generated_at": "2026-12-29T18:52:09+00:00"
     },
     {
       "claim_id": "35f79339ad39c787",
@@ -117,7 +117,7 @@
       "walk_forward_oos_trades": 114,
       "result_json": "data/backtest/35f79339ad39c787.json",
       "result_md": "docs/strategies/35f79339ad39c787.md",
-      "generated_at": "2026-12-29T16:02:59+00:00"
+      "generated_at": "2026-12-29T18:52:14+00:00"
     },
     {
       "claim_id": "7be39b3ee9ba48ff",
@@ -166,7 +166,7 @@
       "walk_forward_oos_trades": 85,
       "result_json": "data/backtest/7be39b3ee9ba48ff.json",
       "result_md": "docs/strategies/7be39b3ee9ba48ff.md",
-      "generated_at": "2026-12-29T16:25:05+00:00"
+      "generated_at": "2026-12-29T18:52:58+00:00"
     },
     {
       "claim_id": "93f4fb89a10d5b58",
@@ -208,7 +208,7 @@
       "walk_forward_oos_trades": 48,
       "result_json": "data/backtest/93f4fb89a10d5b58.json",
       "result_md": "docs/strategies/93f4fb89a10d5b58.md",
-      "generated_at": "2026-12-29T07:32:16+00:00"
+      "generated_at": "2026-12-29T18:53:12+00:00"
     },
     {
       "claim_id": "90d132fdb617a4eb",
@@ -250,7 +250,7 @@
       "walk_forward_oos_trades": 153,
       "result_json": "data/backtest/90d132fdb617a4eb.json",
       "result_md": "docs/strategies/90d132fdb617a4eb.md",
-      "generated_at": "2026-12-29T07:32:16+00:00"
+      "generated_at": "2026-12-29T18:53:00+00:00"
     },
     {
       "claim_id": "02c4ae01b95ce445",
@@ -295,7 +295,7 @@
       "walk_forward_oos_trades": 158,
       "result_json": "data/backtest/02c4ae01b95ce445.json",
       "result_md": "docs/strategies/02c4ae01b95ce445.md",
-      "generated_at": "2026-12-29T16:25:02+00:00"
+      "generated_at": "2026-12-29T18:51:50+00:00"
     },
     {
       "claim_id": "c2b4d90956af2376",
@@ -337,7 +337,7 @@
       "walk_forward_oos_trades": 30,
       "result_json": "data/backtest/c2b4d90956af2376.json",
       "result_md": "docs/strategies/c2b4d90956af2376.md",
-      "generated_at": "2026-12-29T07:32:18+00:00"
+      "generated_at": "2026-12-29T18:53:19+00:00"
     },
     {
       "claim_id": "7388f86b6412614c",
@@ -384,7 +384,7 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/7388f86b6412614c.json",
       "result_md": "docs/strategies/7388f86b6412614c.md",
-      "generated_at": "2026-12-29T17:10:11+00:00"
+      "generated_at": "2026-12-29T18:52:56+00:00"
     },
     {
       "claim_id": "943188fcdb64b070",
@@ -426,7 +426,7 @@
       "walk_forward_oos_trades": 74,
       "result_json": "data/backtest/943188fcdb64b070.json",
       "result_md": "docs/strategies/943188fcdb64b070.md",
-      "generated_at": "2026-12-29T08:20:05+00:00"
+      "generated_at": "2026-12-29T18:53:12+00:00"
     },
     {
       "claim_id": "3ace55e26575b86a",
@@ -475,7 +475,49 @@
       "walk_forward_oos_trades": 7,
       "result_json": "data/backtest/3ace55e26575b86a.json",
       "result_md": "docs/strategies/3ace55e26575b86a.md",
-      "generated_at": "2026-12-29T16:25:03+00:00"
+      "generated_at": "2026-12-29T18:52:15+00:00"
+    },
+    {
+      "claim_id": "4848ec3bd05ff6d4",
+      "channel": "投机实验室",
+      "asset": "XRP",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 131,
+      "signals_rejected": 86,
+      "trades": 45,
+      "win_rate": 0.044444444444444446,
+      "profit_factor": 0.08871372305124056,
+      "total_return": -0.4805121407304709,
+      "max_drawdown": 0.49531987617130524,
+      "random_control_percentile": 0.87,
+      "in_sample_return": -0.4745286631148009,
+      "out_of_sample_return": -0.011386877257925865,
+      "status": "done",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统",
+      "spec_path": "specs/4848ec3bd05ff6d4.yaml",
+      "venue": "yahoo",
+      "side": "both",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 2,
+      "expectancy_R": -1.4475684588127997,
+      "avg_hold_bars": 1.1333333333333333,
+      "exposure": 0.015278609946075494,
+      "benchmark_return": 2.2223919271161874,
+      "benchmark_max_drawdown": 0.958693429114009,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.6002369485631046,
+      "walk_forward_is_trades": 36,
+      "walk_forward_oos_trades": 9,
+      "result_json": "data/backtest/4848ec3bd05ff6d4.json",
+      "result_md": "docs/strategies/4848ec3bd05ff6d4.md",
+      "generated_at": "2026-12-29T18:52:19+00:00"
     },
     {
       "claim_id": "709048237771f867",
@@ -523,7 +565,7 @@
       "walk_forward_oos_trades": 12,
       "result_json": "data/backtest/709048237771f867.json",
       "result_md": "docs/strategies/709048237771f867.md",
-      "generated_at": "2026-12-29T16:25:04+00:00"
+      "generated_at": "2026-12-29T18:52:55+00:00"
     },
     {
       "claim_id": "6402cb3dff051450",
@@ -568,7 +610,7 @@
       "walk_forward_oos_trades": 10,
       "result_json": "data/backtest/6402cb3dff051450.json",
       "result_md": "docs/strategies/6402cb3dff051450.md",
-      "generated_at": "2026-12-29T17:09:40+00:00"
+      "generated_at": "2026-12-29T18:52:51+00:00"
     },
     {
       "claim_id": "44180427e6edbc57",
@@ -610,7 +652,7 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/44180427e6edbc57.json",
       "result_md": "docs/strategies/44180427e6edbc57.md",
-      "generated_at": "2026-12-29T08:37:51+00:00"
+      "generated_at": "2026-12-29T18:52:15+00:00"
     },
     {
       "claim_id": "6c1d84ff8f2ff1fb",
@@ -652,7 +694,7 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/6c1d84ff8f2ff1fb.json",
       "result_md": "docs/strategies/6c1d84ff8f2ff1fb.md",
-      "generated_at": "2026-12-29T07:32:14+00:00"
+      "generated_at": "2026-12-29T18:52:53+00:00"
     },
     {
       "claim_id": "16de0bd7621a1d1e",
@@ -694,7 +736,7 @@
       "walk_forward_oos_trades": 144,
       "result_json": "data/backtest/16de0bd7621a1d1e.json",
       "result_md": "docs/strategies/16de0bd7621a1d1e.md",
-      "generated_at": "2026-12-29T08:37:51+00:00"
+      "generated_at": "2026-12-29T18:52:06+00:00"
     },
     {
       "claim_id": "526f7564a50744c0",
@@ -736,7 +778,7 @@
       "walk_forward_oos_trades": 7,
       "result_json": "data/backtest/526f7564a50744c0.json",
       "result_md": "docs/strategies/526f7564a50744c0.md",
-      "generated_at": "2026-12-29T08:20:06+00:00"
+      "generated_at": "2026-12-29T18:52:20+00:00"
     },
     {
       "claim_id": "84c78c47223708f7",
@@ -781,7 +823,7 @@
       "walk_forward_oos_trades": 21,
       "result_json": "data/backtest/84c78c47223708f7.json",
       "result_md": "docs/strategies/84c78c47223708f7.md",
-      "generated_at": "2026-12-29T16:25:06+00:00"
+      "generated_at": "2026-12-29T18:52:58+00:00"
     },
     {
       "claim_id": "242f92a1d357b3f2",
@@ -823,7 +865,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/242f92a1d357b3f2.json",
       "result_md": "docs/strategies/242f92a1d357b3f2.md",
-      "generated_at": "2026-12-29T07:32:11+00:00"
+      "generated_at": "2026-12-29T18:52:10+00:00"
     },
     {
       "claim_id": "447493867ff60685",
@@ -865,7 +907,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/447493867ff60685.json",
       "result_md": "docs/strategies/447493867ff60685.md",
-      "generated_at": "2026-12-29T07:32:12+00:00"
+      "generated_at": "2026-12-29T18:52:15+00:00"
     },
     {
       "claim_id": "0ab8021fcb04eb4d",
@@ -907,7 +949,7 @@
       "walk_forward_oos_trades": 340,
       "result_json": "data/backtest/0ab8021fcb04eb4d.json",
       "result_md": "docs/strategies/0ab8021fcb04eb4d.md",
-      "generated_at": "2026-12-29T07:32:00+00:00"
+      "generated_at": "2026-12-29T18:51:53+00:00"
     },
     {
       "claim_id": "1b3648078f29bd3e",
@@ -949,53 +991,7 @@
       "walk_forward_oos_trades": 11,
       "result_json": "data/backtest/1b3648078f29bd3e.json",
       "result_md": "docs/strategies/1b3648078f29bd3e.md",
-      "generated_at": "2026-12-29T08:20:03+00:00"
-    },
-    {
-      "claim_id": "c00eaa4cf140ac2b",
-      "channel": "The Rumers",
-      "asset": "QQQ",
-      "timeframe": "15m",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 216,
-      "signals_rejected": 2,
-      "trades": 138,
-      "win_rate": 0.2608695652173913,
-      "profit_factor": 0.8547977393123654,
-      "total_return": -0.06922876987086124,
-      "max_drawdown": 0.15114592904765944,
-      "random_control_percentile": 0.67,
-      "in_sample_return": -0.10165547966024657,
-      "out_of_sample_return": -0.14124321850588561,
-      "status": "done",
-      "interpretation": "default",
-      "defaults": {
-        "asset": "QQQ",
-        "timeframe": "15m",
-        "default_target_r": 2.0
-      },
-      "blocker": null,
-      "needed_data": null,
-      "title": "The \" ONE CANDLE \" Scalping Strategy I Will Use For Life",
-      "spec_path": "specs/c00eaa4cf140ac2b.yaml",
-      "venue": "nasdaq_intraday",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 36,
-      "expectancy_R": 0.12104926741650679,
-      "avg_hold_bars": 8.579710144927537,
-      "exposure": 0.3854166666666667,
-      "benchmark_return": 0.07568336318868751,
-      "benchmark_max_drawdown": 0.20212741397912445,
-      "random_control_runs": 200,
-      "random_control_total_return_median": -0.12716301182978396,
-      "walk_forward_is_trades": 77,
-      "walk_forward_oos_trades": 61,
-      "result_json": "data/backtest/c00eaa4cf140ac2b.json",
-      "result_md": "docs/strategies/c00eaa4cf140ac2b.md",
-      "generated_at": "2026-12-29T14:17:07+00:00"
+      "generated_at": "2026-12-29T18:52:06+00:00"
     },
     {
       "claim_id": "a5db66a995619ea6",
@@ -1037,7 +1033,7 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/a5db66a995619ea6.json",
       "result_md": "docs/strategies/a5db66a995619ea6.md",
-      "generated_at": "2026-12-29T07:32:18+00:00"
+      "generated_at": "2026-12-29T18:53:15+00:00"
     },
     {
       "claim_id": "f4e64b9a6d77dce8",
@@ -1079,7 +1075,7 @@
       "walk_forward_oos_trades": 15,
       "result_json": "data/backtest/f4e64b9a6d77dce8.json",
       "result_md": "docs/strategies/f4e64b9a6d77dce8.md",
-      "generated_at": "2026-12-29T08:37:50+00:00"
+      "generated_at": "2026-12-29T18:53:27+00:00"
     },
     {
       "claim_id": "1d4909dc59397bb2",
@@ -1123,7 +1119,7 @@
       "walk_forward_oos_trades": 101,
       "result_json": "data/backtest/1d4909dc59397bb2.json",
       "result_md": "docs/strategies/1d4909dc59397bb2.md",
-      "generated_at": "2026-12-29T16:01:53+00:00"
+      "generated_at": "2026-12-29T18:52:07+00:00"
     },
     {
       "claim_id": "fd12780896a2a9cc",
@@ -1168,7 +1164,7 @@
       "walk_forward_oos_trades": 17,
       "result_json": "data/backtest/fd12780896a2a9cc.json",
       "result_md": "docs/strategies/fd12780896a2a9cc.md",
-      "generated_at": "2026-12-29T17:09:45+00:00"
+      "generated_at": "2026-12-29T18:53:30+00:00"
     },
     {
       "claim_id": "5e4f11c7bcf7390a",
@@ -1214,7 +1210,7 @@
       "walk_forward_oos_trades": 97,
       "result_json": "data/backtest/5e4f11c7bcf7390a.json",
       "result_md": "docs/strategies/5e4f11c7bcf7390a.md",
-      "generated_at": "2026-12-29T16:25:04+00:00"
+      "generated_at": "2026-12-29T18:52:20+00:00"
     },
     {
       "claim_id": "06844373f85010dc",
@@ -1262,7 +1258,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/06844373f85010dc.json",
       "result_md": "docs/strategies/06844373f85010dc.md",
-      "generated_at": "2026-12-29T16:25:02+00:00"
+      "generated_at": "2026-12-29T18:51:50+00:00"
     },
     {
       "claim_id": "9d140ae408cb2c8f",
@@ -1308,7 +1304,7 @@
       "walk_forward_oos_trades": 115,
       "result_json": "data/backtest/9d140ae408cb2c8f.json",
       "result_md": "docs/strategies/9d140ae408cb2c8f.md",
-      "generated_at": "2026-12-29T16:25:09+00:00"
+      "generated_at": "2026-12-29T18:53:14+00:00"
     },
     {
       "claim_id": "38c841fa9b3a680e",
@@ -1356,7 +1352,7 @@
       "walk_forward_oos_trades": 38,
       "result_json": "data/backtest/38c841fa9b3a680e.json",
       "result_md": "docs/strategies/38c841fa9b3a680e.md",
-      "generated_at": "2026-12-29T14:15:55+00:00"
+      "generated_at": "2026-12-29T18:52:14+00:00"
     },
     {
       "claim_id": "76c09414158d2a6f",
@@ -1403,7 +1399,7 @@
       "walk_forward_oos_trades": 105,
       "result_json": "data/backtest/76c09414158d2a6f.json",
       "result_md": "docs/strategies/76c09414158d2a6f.md",
-      "generated_at": "2026-12-29T17:10:01+00:00"
+      "generated_at": "2026-12-29T18:52:57+00:00"
     },
     {
       "claim_id": "c495056adf96b2e5",
@@ -1448,7 +1444,7 @@
       "walk_forward_oos_trades": 214,
       "result_json": "data/backtest/c495056adf96b2e5.json",
       "result_md": "docs/strategies/c495056adf96b2e5.md",
-      "generated_at": "2026-12-29T16:01:56+00:00"
+      "generated_at": "2026-12-29T18:53:20+00:00"
     },
     {
       "claim_id": "c6efdd89a6679b01",
@@ -1495,53 +1491,7 @@
       "walk_forward_oos_trades": 105,
       "result_json": "data/backtest/c6efdd89a6679b01.json",
       "result_md": "docs/strategies/c6efdd89a6679b01.md",
-      "generated_at": "2026-12-29T17:10:06+00:00"
-    },
-    {
-      "claim_id": "f5f88f2fee09ca7b",
-      "channel": "The Rumers",
-      "asset": "QQQ",
-      "timeframe": "1h",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 151,
-      "signals_rejected": 70,
-      "trades": 50,
-      "win_rate": 0.3,
-      "profit_factor": 0.7924495489401431,
-      "total_return": -0.037212872455657964,
-      "max_drawdown": 0.08464393698951564,
-      "random_control_percentile": 0.53,
-      "in_sample_return": -0.027403590333464845,
-      "out_of_sample_return": -0.010085665569706137,
-      "status": "done",
-      "interpretation": "default",
-      "defaults": {
-        "asset": "QQQ",
-        "swing_pivot_length": 3,
-        "target_lookback": 20
-      },
-      "blocker": null,
-      "needed_data": null,
-      "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
-      "spec_path": "specs/f5f88f2fee09ca7b.yaml",
-      "venue": "nasdaq_intraday",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 15,
-      "expectancy_R": -0.5657911054895094,
-      "avg_hold_bars": 3.7,
-      "exposure": 0.22342995169082125,
-      "benchmark_return": 0.07568336318868751,
-      "benchmark_max_drawdown": 0.1996121461759933,
-      "random_control_runs": 200,
-      "random_control_total_return_median": -0.04209463770944438,
-      "walk_forward_is_trades": 26,
-      "walk_forward_oos_trades": 24,
-      "result_json": "data/backtest/f5f88f2fee09ca7b.json",
-      "result_md": "docs/strategies/f5f88f2fee09ca7b.md",
-      "generated_at": "2026-12-29T14:17:16+00:00"
+      "generated_at": "2026-12-29T18:53:20+00:00"
     },
     {
       "claim_id": "72f7f1619a73a26d",
@@ -1587,7 +1537,7 @@
       "walk_forward_oos_trades": 128,
       "result_json": "data/backtest/72f7f1619a73a26d.json",
       "result_md": "docs/strategies/72f7f1619a73a26d.md",
-      "generated_at": "2026-12-29T17:17:10+00:00"
+      "generated_at": "2026-12-29T18:52:56+00:00"
     },
     {
       "claim_id": "bb98d46fa212b651",
@@ -1631,49 +1581,7 @@
       "walk_forward_oos_trades": 141,
       "result_json": "data/backtest/bb98d46fa212b651.json",
       "result_md": "docs/strategies/bb98d46fa212b651.md",
-      "generated_at": "2026-12-29T16:25:10+00:00"
-    },
-    {
-      "claim_id": "cab3112311184766",
-      "channel": "投机实验室",
-      "asset": "QQQ",
-      "timeframe": "5m",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 595,
-      "signals_rejected": 5,
-      "trades": 241,
-      "win_rate": 0.17012448132780084,
-      "profit_factor": 0.40225550060671844,
-      "total_return": -0.22799399491864525,
-      "max_drawdown": 0.23629347049713456,
-      "random_control_percentile": 0.495,
-      "in_sample_return": -0.13387461295294312,
-      "out_of_sample_return": -0.108667155325617,
-      "status": "done",
-      "interpretation": "literal",
-      "defaults": {},
-      "blocker": null,
-      "needed_data": null,
-      "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
-      "spec_path": "specs/cab3112311184766.yaml",
-      "venue": "nasdaq_intraday",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 41,
-      "expectancy_R": -1.2432299030226182,
-      "avg_hold_bars": 7.178423236514523,
-      "exposure": 0.18777813958536851,
-      "benchmark_return": 0.07568336318868751,
-      "benchmark_max_drawdown": 0.20212741397912445,
-      "random_control_runs": 200,
-      "random_control_total_return_median": -0.22574368263433842,
-      "walk_forward_is_trades": 127,
-      "walk_forward_oos_trades": 114,
-      "result_json": "data/backtest/cab3112311184766.json",
-      "result_md": "docs/strategies/cab3112311184766.md",
-      "generated_at": "2026-12-29T07:32:19+00:00"
+      "generated_at": "2026-12-29T18:53:16+00:00"
     },
     {
       "claim_id": "bc70096a4b6f2493",
@@ -1718,7 +1626,7 @@
       "walk_forward_oos_trades": 3,
       "result_json": "data/backtest/bc70096a4b6f2493.json",
       "result_md": "docs/strategies/bc70096a4b6f2493.md",
-      "generated_at": "2026-12-29T16:03:11+00:00"
+      "generated_at": "2026-12-29T18:53:17+00:00"
     },
     {
       "claim_id": "7d2de03051f4a2d0",
@@ -1763,7 +1671,7 @@
       "walk_forward_oos_trades": 24,
       "result_json": "data/backtest/7d2de03051f4a2d0.json",
       "result_md": "docs/strategies/7d2de03051f4a2d0.md",
-      "generated_at": "2026-12-29T16:25:06+00:00"
+      "generated_at": "2026-12-29T18:52:58+00:00"
     },
     {
       "claim_id": "8779212a84a2c555",
@@ -1810,7 +1718,7 @@
       "walk_forward_oos_trades": 46,
       "result_json": "data/backtest/8779212a84a2c555.json",
       "result_md": "docs/strategies/8779212a84a2c555.md",
-      "generated_at": "2026-12-29T16:25:06+00:00"
+      "generated_at": "2026-12-29T18:52:59+00:00"
     },
     {
       "claim_id": "1162491b1c5cf85a",
@@ -1852,7 +1760,7 @@
       "walk_forward_oos_trades": 239,
       "result_json": "data/backtest/1162491b1c5cf85a.json",
       "result_md": "docs/strategies/1162491b1c5cf85a.md",
-      "generated_at": "2026-12-29T08:20:02+00:00"
+      "generated_at": "2026-12-29T18:52:04+00:00"
     },
     {
       "claim_id": "0ea51420353dde27",
@@ -1894,7 +1802,7 @@
       "walk_forward_oos_trades": 957,
       "result_json": "data/backtest/0ea51420353dde27.json",
       "result_md": "docs/strategies/0ea51420353dde27.md",
-      "generated_at": "2026-12-29T07:32:10+00:00"
+      "generated_at": "2026-12-29T18:52:02+00:00"
     },
     {
       "claim_id": "df5415f05762e4e7",
@@ -1936,7 +1844,7 @@
       "walk_forward_oos_trades": 382,
       "result_json": "data/backtest/df5415f05762e4e7.json",
       "result_md": "docs/strategies/df5415f05762e4e7.md",
-      "generated_at": "2026-12-29T07:32:22+00:00"
+      "generated_at": "2026-12-29T18:53:26+00:00"
     },
     {
       "claim_id": "cbc040232b8f111b",
@@ -1981,7 +1889,7 @@
       "walk_forward_oos_trades": 150,
       "result_json": "data/backtest/cbc040232b8f111b.json",
       "result_md": "docs/strategies/cbc040232b8f111b.md",
-      "generated_at": "2026-12-29T16:25:11+00:00"
+      "generated_at": "2026-12-29T18:53:24+00:00"
     },
     {
       "claim_id": "2aa9e63198d017e3",
@@ -2023,7 +1931,7 @@
       "walk_forward_oos_trades": 33,
       "result_json": "data/backtest/2aa9e63198d017e3.json",
       "result_md": "docs/strategies/2aa9e63198d017e3.md",
-      "generated_at": "2026-12-29T07:32:12+00:00"
+      "generated_at": "2026-12-29T18:52:11+00:00"
     },
     {
       "claim_id": "59e8a56be6858dfd",
@@ -2065,7 +1973,7 @@
       "walk_forward_oos_trades": 1,
       "result_json": "data/backtest/59e8a56be6858dfd.json",
       "result_md": "docs/strategies/59e8a56be6858dfd.md",
-      "generated_at": "2026-12-29T07:48:30+00:00"
+      "generated_at": "2026-12-29T18:52:20+00:00"
     },
     {
       "claim_id": "02ed90d7d29b6c2f",
@@ -2109,7 +2017,7 @@
       "walk_forward_oos_trades": 8,
       "result_json": "data/backtest/02ed90d7d29b6c2f.json",
       "result_md": "docs/strategies/02ed90d7d29b6c2f.md",
-      "generated_at": "2026-12-29T17:17:05+00:00"
+      "generated_at": "2026-12-29T18:51:50+00:00"
     },
     {
       "claim_id": "2e947d69150d8010",
@@ -2154,7 +2062,95 @@
       "walk_forward_oos_trades": 24,
       "result_json": "data/backtest/2e947d69150d8010.json",
       "result_md": "docs/strategies/2e947d69150d8010.md",
-      "generated_at": "2026-12-29T16:04:29+00:00"
+      "generated_at": "2026-12-29T18:52:12+00:00"
+    },
+    {
+      "claim_id": "cab3112311184766",
+      "channel": "投机实验室",
+      "asset": "QQQ",
+      "timeframe": "5m",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 1580,
+      "signals_rejected": 6,
+      "trades": 603,
+      "win_rate": 0.18076285240464346,
+      "profit_factor": 0.3655701084029202,
+      "total_return": -0.4914497760932113,
+      "max_drawdown": 0.49691696175753125,
+      "random_control_percentile": 0.32,
+      "in_sample_return": -0.39360764091987976,
+      "out_of_sample_return": -0.1613512006017943,
+      "status": "done",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
+      "spec_path": "specs/cab3112311184766.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 109,
+      "expectancy_R": -1.2539218151669664,
+      "avg_hold_bars": 7.4212271973466,
+      "exposure": 0.19703240577668193,
+      "benchmark_return": 0.07568336318868751,
+      "benchmark_max_drawdown": 0.20212741397912445,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.458296802183025,
+      "walk_forward_is_trades": 431,
+      "walk_forward_oos_trades": 172,
+      "result_json": "data/backtest/cab3112311184766.json",
+      "result_md": "docs/strategies/cab3112311184766.md",
+      "generated_at": "2026-12-29T18:53:23+00:00"
+    },
+    {
+      "claim_id": "f5f88f2fee09ca7b",
+      "channel": "The Rumers",
+      "asset": "QQQ",
+      "timeframe": "1h",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 374,
+      "signals_rejected": 170,
+      "trades": 131,
+      "win_rate": 0.33587786259541985,
+      "profit_factor": 0.6599302255925101,
+      "total_return": -0.15884098757861287,
+      "max_drawdown": 0.20028012428908704,
+      "random_control_percentile": 0.32,
+      "in_sample_return": -0.12071444006317467,
+      "out_of_sample_return": -0.03847844777072973,
+      "status": "done",
+      "interpretation": "default",
+      "defaults": {
+        "asset": "QQQ",
+        "swing_pivot_length": 3,
+        "target_lookback": 20
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)",
+      "spec_path": "specs/f5f88f2fee09ca7b.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 44,
+      "expectancy_R": -0.5020550387780731,
+      "avg_hold_bars": 3.763358778625954,
+      "exposure": 0.24154826065654092,
+      "benchmark_return": 0.07568336318868751,
+      "benchmark_max_drawdown": 0.1996121461759933,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.1111086627256005,
+      "walk_forward_is_trades": 93,
+      "walk_forward_oos_trades": 38,
+      "result_json": "data/backtest/f5f88f2fee09ca7b.json",
+      "result_md": "docs/strategies/f5f88f2fee09ca7b.md",
+      "generated_at": "2026-12-29T18:53:27+00:00"
     },
     {
       "claim_id": "fd06d3e616e2bb2a",
@@ -2199,7 +2195,7 @@
       "walk_forward_oos_trades": 123,
       "result_json": "data/backtest/fd06d3e616e2bb2a.json",
       "result_md": "docs/strategies/fd06d3e616e2bb2a.md",
-      "generated_at": "2026-12-29T16:25:12+00:00"
+      "generated_at": "2026-12-29T18:53:29+00:00"
     },
     {
       "claim_id": "26d5c0d8ef27f1b8",
@@ -2244,7 +2240,7 @@
       "walk_forward_oos_trades": 116,
       "result_json": "data/backtest/26d5c0d8ef27f1b8.json",
       "result_md": "docs/strategies/26d5c0d8ef27f1b8.md",
-      "generated_at": "2026-12-29T16:25:03+00:00"
+      "generated_at": "2026-12-29T18:52:10+00:00"
     },
     {
       "claim_id": "6d2989961b8af214",
@@ -2293,7 +2289,7 @@
       "walk_forward_oos_trades": 204,
       "result_json": "data/backtest/6d2989961b8af214.json",
       "result_md": "docs/strategies/6d2989961b8af214.md",
-      "generated_at": "2026-12-29T14:16:46+00:00"
+      "generated_at": "2026-12-29T18:52:55+00:00"
     },
     {
       "claim_id": "46fa43b22ad6b20d",
@@ -2344,7 +2340,7 @@
       "walk_forward_oos_trades": 26,
       "result_json": "data/backtest/46fa43b22ad6b20d.json",
       "result_md": "docs/strategies/46fa43b22ad6b20d.md",
-      "generated_at": "2026-12-29T14:15:59+00:00"
+      "generated_at": "2026-12-29T18:52:19+00:00"
     },
     {
       "claim_id": "e51a061daccde2a2",
@@ -2386,7 +2382,7 @@
       "walk_forward_oos_trades": 11,
       "result_json": "data/backtest/e51a061daccde2a2.json",
       "result_md": "docs/strategies/e51a061daccde2a2.md",
-      "generated_at": "2026-12-29T08:37:50+00:00"
+      "generated_at": "2026-12-29T18:53:26+00:00"
     },
     {
       "claim_id": "45e03c54e4d4f62c",
@@ -2428,7 +2424,7 @@
       "walk_forward_oos_trades": 190,
       "result_json": "data/backtest/45e03c54e4d4f62c.json",
       "result_md": "docs/strategies/45e03c54e4d4f62c.md",
-      "generated_at": "2026-12-29T07:32:14+00:00"
+      "generated_at": "2026-12-29T18:52:17+00:00"
     },
     {
       "claim_id": "3036b5f78d82e0a8",
@@ -2470,7 +2466,7 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/3036b5f78d82e0a8.json",
       "result_md": "docs/strategies/3036b5f78d82e0a8.md",
-      "generated_at": "2026-12-29T17:09:49+00:00"
+      "generated_at": "2026-12-29T18:52:13+00:00"
     },
     {
       "claim_id": "c0db376fafd2b387",
@@ -2512,7 +2508,7 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/c0db376fafd2b387.json",
       "result_md": "docs/strategies/c0db376fafd2b387.md",
-      "generated_at": "2026-12-29T17:09:55+00:00"
+      "generated_at": "2026-12-29T18:53:18+00:00"
     },
     {
       "claim_id": "095734a56b55dcf5",
@@ -2559,7 +2555,7 @@
       "walk_forward_oos_trades": 50,
       "result_json": "data/backtest/095734a56b55dcf5.json",
       "result_md": "docs/strategies/095734a56b55dcf5.md",
-      "generated_at": "2026-12-29T14:15:48+00:00"
+      "generated_at": "2026-12-29T18:51:51+00:00"
     },
     {
       "claim_id": "c89b981149f808b9",
@@ -2605,7 +2601,7 @@
       "walk_forward_oos_trades": 254,
       "result_json": "data/backtest/c89b981149f808b9.json",
       "result_md": "docs/strategies/c89b981149f808b9.md",
-      "generated_at": "2026-12-29T14:17:12+00:00"
+      "generated_at": "2026-12-29T18:53:22+00:00"
     },
     {
       "claim_id": "9b3a1574f91f43b8",
@@ -2651,7 +2647,7 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/9b3a1574f91f43b8.json",
       "result_md": "docs/strategies/9b3a1574f91f43b8.md",
-      "generated_at": "2026-12-29T16:25:08+00:00"
+      "generated_at": "2026-12-29T18:53:13+00:00"
     },
     {
       "claim_id": "318537e983c70a24",
@@ -2700,7 +2696,7 @@
       "walk_forward_oos_trades": 3,
       "result_json": "data/backtest/318537e983c70a24.json",
       "result_md": "docs/strategies/318537e983c70a24.md",
-      "generated_at": "2026-12-29T16:03:08+00:00"
+      "generated_at": "2026-12-29T18:52:13+00:00"
     },
     {
       "claim_id": "67fe9990807db390",
@@ -2748,7 +2744,7 @@
       "walk_forward_oos_trades": 139,
       "result_json": "data/backtest/67fe9990807db390.json",
       "result_md": "docs/strategies/67fe9990807db390.md",
-      "generated_at": "2026-12-29T14:26:54+00:00"
+      "generated_at": "2026-12-29T18:52:52+00:00"
     },
     {
       "claim_id": "ac6a588f1f217c38",
@@ -2795,7 +2791,53 @@
       "walk_forward_oos_trades": 149,
       "result_json": "data/backtest/ac6a588f1f217c38.json",
       "result_md": "docs/strategies/ac6a588f1f217c38.md",
-      "generated_at": "2026-12-29T14:17:04+00:00"
+      "generated_at": "2026-12-29T18:53:16+00:00"
+    },
+    {
+      "claim_id": "c00eaa4cf140ac2b",
+      "channel": "The Rumers",
+      "asset": "QQQ",
+      "timeframe": "15m",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 544,
+      "signals_rejected": 6,
+      "trades": 362,
+      "win_rate": 0.292817679558011,
+      "profit_factor": 0.5190134936039046,
+      "total_return": -0.4330330483465369,
+      "max_drawdown": 0.43868791959944864,
+      "random_control_percentile": 0.035,
+      "in_sample_return": -0.3183853928163801,
+      "out_of_sample_return": -0.16820011531717682,
+      "status": "done",
+      "interpretation": "default",
+      "defaults": {
+        "asset": "QQQ",
+        "timeframe": "15m",
+        "default_target_r": 2.0
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "The \" ONE CANDLE \" Scalping Strategy I Will Use For Life",
+      "spec_path": "specs/c00eaa4cf140ac2b.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 106,
+      "expectancy_R": -0.8889080458129766,
+      "avg_hold_bars": 7.745856353591161,
+      "exposure": 0.37031167459059694,
+      "benchmark_return": 0.07568336318868751,
+      "benchmark_max_drawdown": 0.20212741397912445,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.30120768594942426,
+      "walk_forward_is_trades": 261,
+      "walk_forward_oos_trades": 101,
+      "result_json": "data/backtest/c00eaa4cf140ac2b.json",
+      "result_md": "docs/strategies/c00eaa4cf140ac2b.md",
+      "generated_at": "2026-12-29T18:53:17+00:00"
     },
     {
       "claim_id": "f96f6f1403e3a74a",
@@ -2837,7 +2879,7 @@
       "walk_forward_oos_trades": 122,
       "result_json": "data/backtest/f96f6f1403e3a74a.json",
       "result_md": "docs/strategies/f96f6f1403e3a74a.md",
-      "generated_at": "2026-12-29T08:20:05+00:00"
+      "generated_at": "2026-12-29T18:53:28+00:00"
     },
     {
       "claim_id": "609b561528766b13",
@@ -2884,7 +2926,7 @@
       "walk_forward_oos_trades": 3242,
       "result_json": "data/backtest/609b561528766b13.json",
       "result_md": "docs/strategies/609b561528766b13.md",
-      "generated_at": "2026-12-29T14:16:37+00:00"
+      "generated_at": "2026-12-29T18:52:47+00:00"
     },
     {
       "claim_id": "934503589fb9492a",
@@ -2932,7 +2974,7 @@
       "walk_forward_oos_trades": 1287,
       "result_json": "data/backtest/934503589fb9492a.json",
       "result_md": "docs/strategies/934503589fb9492a.md",
-      "generated_at": "2026-12-29T14:27:06+00:00"
+      "generated_at": "2026-12-29T18:53:10+00:00"
     },
     {
       "claim_id": "36b0616e442cdbe1",
@@ -3336,17 +3378,17 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
+      "blocker": "both",
       "needed_data": [
-        "QQQ 1m bars for 2026-01-02..2026-12-28, including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs).",
-        "NQ futures 1m bars for the same window if the rule uses futures open/initial balance.",
+        "QQQ 1m bars covering 2026-01-02..2026-12-28 including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs).",
+        "NQ futures 1m bars for the same window if the rule uses futures open/initial balance; stored NQ 1m ends 2025-07-25.",
         "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."
       ],
       "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
       "spec_path": "specs/1476abb0f1665be8.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing."
+      "blocked_reason": "Stored QQQ 1m still covers only 2026-01-12..2026-12-28 with sessions 2026-02-02 and 2026-02-03 missing; an HF syncster QQQ 1m series covers those dates but its license is 'other' so raw 1m bars cannot be copied into the repo. Order-flow/options data is absent, and the plain-price IVB version still needs a value-area/POC volume-profile block and exact opening-range/value-area rules that the engine lacks."
     },
     {
       "claim_id": "15a0e1be6d4ee4e7",
@@ -3368,15 +3410,13 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "ETH 4h bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？",
       "spec_path": "specs/15a0e1be6d4ee4e7.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '4h' data for ETH; the engine has no intraday series for this asset."
+      "blocked_reason": "ETH 4h bars are now stored (2017-08-17..2026-12-29), but the quote only says to watch a support/resistance flip and a 61.8% Fibonacci pullback on a small timeframe; it gives no executable entry trigger, stop distance or exit."
     },
     {
       "claim_id": "1964df721b64778a",
@@ -3743,36 +3783,6 @@
       "blocked_reason": "Exit is tied to a Nasdaq-100 index-inclusion event; no historical additions calendar or constituent stock data is stored, and QQQ is not the stock being added."
     },
     {
-      "claim_id": "4848ec3bd05ff6d4",
-      "channel": "投机实验室",
-      "asset": "XRP",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "inferred",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "XRP daily bars for the rule window."
-      ],
-      "title": "极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统",
-      "spec_path": "specs/4848ec3bd05ff6d4.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "No stored daily data file for ticker XRP."
-    },
-    {
       "claim_id": "4a2d64586f793f45",
       "channel": "The Rumers",
       "asset": "META",
@@ -3792,15 +3802,13 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "META 15m bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "If I Could Only Trade ONE Strategy… This Would Be It",
       "spec_path": "specs/4a2d64586f793f45.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '15m' data for META; the engine has no intraday series for this asset."
+      "blocked_reason": "META 15m regular-session bars are now stored (2016-01-04..2026-10-23), but the rule still needs exact candle and setup definitions the engine lacks: a power-of-tower (engulfing) or John Wick (hammer/inverted hammer) candle on a 5-minute sub-timeframe, a first-15-minute opening range >= 20% of daily ATR(14), entry on a following candle breaking the candle extreme, and a target of 50-100% of the range (a range, not one number)."
     },
     {
       "claim_id": "4db51ce26cac1524",
@@ -4074,16 +4082,16 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
+      "blocker": "both",
       "needed_data": [
-        "CME NQ futures 1m bars for 2026-01-01..2026-12-28.",
-        "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule card uses 30s confirmation; no QQQ proxy."
+        "CME NQ futures 1m bars for 2026-01-01..2026-12-28 (stored NQ 1m ends 2025-07-25; no 2026 bars found free).",
+        "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule uses the 30s chart; no QQQ proxy."
       ],
       "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
       "spec_path": "specs/7c516c7303459e38.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy."
+      "blocked_reason": "NQ 1m bars are now stored for 2015-01-01..2025-07-25 (HF mdelcristo, MIT), but 2026 and 30s NQ bars are still missing, and the rule also needs Fibonacci 23.6% entry / 38.2% target levels plus MACD fast-line + RSI + volume divergence confirmation; the engine has no Fibonacci-retracement entry or target block and no matching divergence block."
     },
     {
       "claim_id": "7fbcd28d7060e30e",
@@ -4105,15 +4113,13 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "CL 1h bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？",
       "spec_path": "specs/7fbcd28d7060e30e.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '1h' data for CL; the engine has no intraday series for this asset."
+      "blocked_reason": "CL 1h bars are now stored (Yahoo CL=F 730-day window, 2024-08-07..2026-12-29), but the quote is discretionary commentary: watch a support/resistance flip near 3570 and look for a long if price retests it; it gives no executable entry trigger, stop distance or target."
     },
     {
       "claim_id": "8079c398e6e3c308",
@@ -4583,15 +4589,13 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "CL weekly bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？",
       "spec_path": "specs/b6c033757dba3b7f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored 'weekly' data for CL; the engine has no intraday series for this asset."
+      "blocked_reason": "Stored CL daily bars can be resampled to weekly, but the claim does not state a weekly chart: the video title and quote talk about a small-timeframe pullback, and the same video's CL break-retest cluster is already tested at daily as 45e03c54e4d4f62c. Resampling to weekly would guess the timeframe; the quote also gives no numeric stop or target."
     },
     {
       "claim_id": "c81acb0abd8f34c9",
@@ -4613,16 +4617,15 @@
       "status": "blocked",
       "interpretation": "literal",
       "defaults": {},
-      "blocker": "data",
+      "blocker": "both",
       "needed_data": [
-        "QQQ 5m bars with reliable volume for all sessions 2025-10-28..2026-12-28 (currently 120 of 293 sessions; gap 2026-01-26..2026-10-01).",
-        "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for the same window for the 20k-contract filter; no proxy data."
+        "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for 2025-10-28..2026-12-28 for the 20k-contract filter; no proxy data (NQ volume is not MNQ volume)."
       ],
       "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
       "spec_path": "specs/c81acb0abd8f34c9.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares."
+      "blocked_reason": "QQQ 5m gap is now filled: stored QQQ 5m covers all 293 sessions 2025-10-28..2026-12-28 after filling 2026-01-26..2026-10-01 from derived syncster QQQ 1m bars. The spec still stays blocked: the 20k-contract volume filter needs Micro E-mini Nasdaq-100 (MNQ) 5m volume, which is not stored and was not found free (only NQ, not MNQ, exists on syncster), and the rule needs order-flow footprint/delta absorption, value-area/POC and options GEX levels that the engine lacks."
     },
     {
       "claim_id": "ccef35102b853e9f",
@@ -5147,11 +5150,11 @@
       "spec_path": "specs/1476abb0f1665be8.yaml",
       "rule_source": "quoted",
       "direction_source": null,
-      "blocker": "data",
-      "blocked_reason": "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing.",
+      "blocker": "both",
+      "blocked_reason": "Stored QQQ 1m still covers only 2026-01-12..2026-12-28 with sessions 2026-02-02 and 2026-02-03 missing; an HF syncster QQQ 1m series covers those dates but its license is 'other' so raw 1m bars cannot be copied into the repo. Order-flow/options data is absent, and the plain-price IVB version still needs a value-area/POC volume-profile block and exact opening-range/value-area rules that the engine lacks.",
       "needed_data": [
-        "QQQ 1m bars for 2026-01-02..2026-12-28, including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs).",
-        "NQ futures 1m bars for the same window if the rule uses futures open/initial balance.",
+        "QQQ 1m bars covering 2026-01-02..2026-12-28 including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs).",
+        "NQ futures 1m bars for the same window if the rule uses futures open/initial balance; stored NQ 1m ends 2025-07-25.",
         "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."
       ]
     },
@@ -5162,11 +5165,9 @@
       "spec_path": "specs/15a0e1be6d4ee4e7.yaml",
       "rule_source": "quoted",
       "direction_source": "inferred",
-      "blocker": "data",
-      "blocked_reason": "No stored '4h' data for ETH; the engine has no intraday series for this asset.",
-      "needed_data": [
-        "ETH 4h bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "ETH 4h bars are now stored (2017-08-17..2026-12-29), but the quote only says to watch a support/resistance flip and a 61.8% Fibonacci pullback on a small timeframe; it gives no executable entry trigger, stop distance or exit.",
+      "needed_data": null
     },
     {
       "claim_id": "1964df721b64778a",
@@ -5312,30 +5313,15 @@
       "needed_data": null
     },
     {
-      "claim_id": "4848ec3bd05ff6d4",
-      "asset": "XRP",
-      "timeframe": "1d",
-      "spec_path": "specs/4848ec3bd05ff6d4.yaml",
-      "rule_source": "quoted",
-      "direction_source": "inferred",
-      "blocker": "data",
-      "blocked_reason": "No stored daily data file for ticker XRP.",
-      "needed_data": [
-        "XRP daily bars for the rule window."
-      ]
-    },
-    {
       "claim_id": "4a2d64586f793f45",
       "asset": "META",
       "timeframe": "15m",
       "spec_path": "specs/4a2d64586f793f45.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored '15m' data for META; the engine has no intraday series for this asset.",
-      "needed_data": [
-        "META 15m bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "META 15m regular-session bars are now stored (2016-01-04..2026-10-23), but the rule still needs exact candle and setup definitions the engine lacks: a power-of-tower (engulfing) or John Wick (hammer/inverted hammer) candle on a 5-minute sub-timeframe, a first-15-minute opening range >= 20% of daily ATR(14), entry on a following candle breaking the candle extreme, and a target of 50-100% of the range (a range, not one number).",
+      "needed_data": null
     },
     {
       "claim_id": "4db51ce26cac1524",
@@ -5443,11 +5429,11 @@
       "spec_path": "specs/7c516c7303459e38.yaml",
       "rule_source": "quoted",
       "direction_source": null,
-      "blocker": "data",
-      "blocked_reason": "Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy.",
+      "blocker": "both",
+      "blocked_reason": "NQ 1m bars are now stored for 2015-01-01..2025-07-25 (HF mdelcristo, MIT), but 2026 and 30s NQ bars are still missing, and the rule also needs Fibonacci 23.6% entry / 38.2% target levels plus MACD fast-line + RSI + volume divergence confirmation; the engine has no Fibonacci-retracement entry or target block and no matching divergence block.",
       "needed_data": [
-        "CME NQ futures 1m bars for 2026-01-01..2026-12-28.",
-        "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule card uses 30s confirmation; no QQQ proxy."
+        "CME NQ futures 1m bars for 2026-01-01..2026-12-28 (stored NQ 1m ends 2025-07-25; no 2026 bars found free).",
+        "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule uses the 30s chart; no QQQ proxy."
       ]
     },
     {
@@ -5457,11 +5443,9 @@
       "spec_path": "specs/7fbcd28d7060e30e.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored '1h' data for CL; the engine has no intraday series for this asset.",
-      "needed_data": [
-        "CL 1h bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "CL 1h bars are now stored (Yahoo CL=F 730-day window, 2024-08-07..2026-12-29), but the quote is discretionary commentary: watch a support/resistance flip near 3570 and look for a long if price retests it; it gives no executable entry trigger, stop distance or target.",
+      "needed_data": null
     },
     {
       "claim_id": "8079c398e6e3c308",
@@ -5646,11 +5630,9 @@
       "spec_path": "specs/b6c033757dba3b7f.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored 'weekly' data for CL; the engine has no intraday series for this asset.",
-      "needed_data": [
-        "CL weekly bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "Stored CL daily bars can be resampled to weekly, but the claim does not state a weekly chart: the video title and quote talk about a small-timeframe pullback, and the same video's CL break-retest cluster is already tested at daily as 45e03c54e4d4f62c. Resampling to weekly would guess the timeframe; the quote also gives no numeric stop or target.",
+      "needed_data": null
     },
     {
       "claim_id": "c81acb0abd8f34c9",
@@ -5659,11 +5641,10 @@
       "spec_path": "specs/c81acb0abd8f34c9.yaml",
       "rule_source": "quoted",
       "direction_source": null,
-      "blocker": "data",
-      "blocked_reason": "Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares.",
+      "blocker": "both",
+      "blocked_reason": "QQQ 5m gap is now filled: stored QQQ 5m covers all 293 sessions 2025-10-28..2026-12-28 after filling 2026-01-26..2026-10-01 from derived syncster QQQ 1m bars. The spec still stays blocked: the 20k-contract volume filter needs Micro E-mini Nasdaq-100 (MNQ) 5m volume, which is not stored and was not found free (only NQ, not MNQ, exists on syncster), and the rule needs order-flow footprint/delta absorption, value-area/POC and options GEX levels that the engine lacks.",
       "needed_data": [
-        "QQQ 5m bars with reliable volume for all sessions 2025-10-28..2026-12-28 (currently 120 of 293 sessions; gap 2026-01-26..2026-10-01).",
-        "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for the same window for the 20k-contract filter; no proxy data."
+        "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for 2025-10-28..2026-12-28 for the 20k-contract filter; no proxy data (NQ volume is not MNQ volume)."
       ]
     },
     {

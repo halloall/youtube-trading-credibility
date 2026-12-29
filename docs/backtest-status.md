@@ -1,5 +1,70 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
+## Price-data pass (2026-12-29): missing series added, one spec unblocked and run
+
+`data/backtest/summary.json`: **138 specs** = **66 done**, **5 no signal**, **67 blocked**, **0 not run**. Multiple-testing count: **66**. This pass added the missing free price series, reran every ready spec through `scripts/backtest/run_all.py`, and rescored. No scoring threshold or rule-text matching was loosened.
+
+### Data added (sources, licenses, rows, dates)
+
+Build script: `scripts/data/build_price_data_pass.py`; manifest key `price_data_pass_2026_12_29`; Parquet zstd 17. Details and sanity checks are in `docs/data.md`.
+
+| Series | Path | Source and license | Rows | Date range |
+| --- | --- | --- | ---: | --- |
+| XRP daily | `data/daily/ticker=XRP/part.parquet` | Yahoo Finance via yfinance `XRP-USD`; Yahoo public data (unofficial, free) | 3,338 | 2017-11-09 .. 2026-12-29 |
+| ETH-USD 4h | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines `ETHUSDT` interval 4h via data-api.binance.vision; Binance public market data (free, no key) | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z |
+| NQ 1m | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (2015-2025 files); MIT | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z |
+| CL 1h | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance `CL=F`, interval=1h, 730 days; Yahoo public data (unofficial, free) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z |
+| META 15m | `data/intraday/interval=15m/symbol=META/part.parquet` | HF `syncster-data/historical-market-data` META 1m resampled to regular-session 15m bars; license **other** (derived bars only) | 70,646 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z |
+| QQQ 5m gap fill | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | existing rows kept + missing sessions derived from HF syncster QQQ 1m (license **other**, derived bars only) | 22,712 total (+13,499) | 2025-10-28 13:30Z .. 2026-12-28 20:55Z |
+
+QQQ 5m now covers all **293 sessions** 2025-10-28..2026-12-28 (289 full 78-bar days, 4 early closes); existing rows win on overlap. Validation: `scripts/validate.py --samples` OK (samples 620 rows; daily 537 files / 4,550,446 rows; intraday 12 files / 5,397,189 rows; 0 problems). New files: no OHLC violations, no duplicate timestamps, zero-volume bars recorded (ETH 1, CL 501, QQQ 129 from existing rows, NQ 0, META 0, XRP 0). Full data: 549 files, 185.8 MB; largest file NQ 1m 39.1 MB, so no GitHub Release is needed.
+
+### Spec unblocked and run: `4848ec3bd05ff6d4` (XRP daily, Larry Williams outside bar)
+
+Built a ready rule card from the full stored transcript (not only the short quote): outside bar + body >= 2x prior body + close below prior low (long) or above prior high (short), next-open entry; stop at the prior bar low/high plus 0.2 * ATR(14) buffer (the reported backtest sets the buffer parameter to 1 and its default is 0.2 ATR); FPO exit at the first profitable next-day open, or the first daily close in profit if not stopped; no fixed target. `rule_source: mixed` (buffer/FPO reading stated in `basis:` and notes). Added two small engine blocks with tests (`tests/test_backtest_xrp_fpo.py`, 2 passed): stop `prev_bar_extreme_atr` and exit `fpo_exit`.
+
+| Spec id | Channel | Trades | Win rate | Profit factor | Return | Max DD | Random pctl | IS / OOS | Counted? |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `4848ec3bd05ff6d4` | 投机实验室 | 45 | 4.44% | 0.089 | -48.05% | 49.53% | 87.0% | -47.45% / -1.14% | yes (>=20 trades) |
+
+Run window: stored XRP daily 2017-11-09..2026-12-29. Full rerun of all 66 ready specs via `scripts/backtest/run_all.py` exited 0; all results were unchanged except the new spec and the three QQQ intraday specs that now use the filled QQQ 5m file:
+
+| Spec id | Channel | Asset / timeframe | Before | After |
+| --- | --- | --- | --- | --- |
+| `cab3112311184766` | 投机实验室 | QQQ / 5m | 241 trades, -22.80%, pctl 49.5% | 603 trades, -49.14%, pctl 32.0%, max DD 49.69% |
+| `f5f88f2fee09ca7b` | The Rumers | QQQ / 1h | 50 trades, -3.72%, pctl 53.0% | 131 trades, -15.88%, pctl 32.0%, max DD 20.03% |
+| `c00eaa4cf140ac2b` | The Rumers | QQQ / 15m | 138 trades, -6.92%, pctl 67.0% | 362 trades, -43.30%, pctl 3.5%, max DD 43.87% |
+
+### Specs that stay blocked and exact reasons
+
+`IWM 1h` was rechecked: stored IWM 1h exists and both specs (`76c09414158d2a6f` ready/done 377 trades -36.67% pctl 53.0%; `c6efdd89a6679b01` duplicate) are unchanged; `e94db514f94d59e6` is still rule-blocked (no executable entry). No data-only blocked spec remains after this pass.
+
+| Spec id | Channel | Asset / timeframe | Blocker | Exact reason |
+| --- | --- | --- | --- | --- |
+| `4a2d64586f793f45` | The Rumers | META / 15m | rule | META 15m now stored, but the rule needs a 5-minute sub-timeframe pattern (power-of-tower engulfing or John Wick hammer), first-15-minute range >= 20% of daily ATR(14), entry break and a 50-100% range target; the candle definitions and target range are not numeric and no META 5m file is stored. |
+| `15a0e1be6d4ee4e7` | 罗尼交易指南 | ETH / 4h | rule | ETH 4h now stored, but the quote only says support/resistance flip + 61.8% Fibonacci pullback on a small timeframe; no entry trigger, stop distance or exit. |
+| `7fbcd28d7060e30e` | 罗尼交易指南 | CL / 1h | rule | CL 1h now stored (Yahoo 730-day window 2024-08-07..2026-12-29), but the quote is discretionary commentary around a ~3570 support retest; no numeric trigger, stop or target. |
+| `b6c033757dba3b7f` | 罗尼交易指南 | CL / weekly | rule | Stored CL daily can be resampled to weekly, but the claim is not weekly (video talks about small-timeframe pullback; same video's CL break-retest is tested at daily as `45e03c54e4d4f62c`); weekly resampling would guess the timeframe, and the quote gives no numeric stop/target. |
+| `7c516c7303459e38` | 投机实验室 | NQ / 1m | both | NQ 1m stored for 2015-01-01..2025-07-25 from HF (MIT), but 2026 and 30s NQ bars are still missing; the rule also needs Fibonacci 23.6% entry / 38.2% target plus MACD fast-line + RSI + volume divergence blocks that the engine lacks. |
+| `1476abb0f1665be8` | 投机实验室 | QQQ / 1m | both | QQQ 1m still covers only 2026-01-12..2026-12-28 with 2026-02-02 and 2026-02-03 missing; HF syncster QQQ 1m covers them but its license "other" forbids copying raw 1m bars; order-flow/options data is absent and the plain IVB version needs a value-area/POC volume-profile block. |
+| `c81acb0abd8f34c9` | 投机实验室 | QQQ / 5m | both | QQQ 5m gap is now filled (293 sessions), but the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) 5m volume, which is not stored and no free source was found (syncster has NQ, not MNQ; NQ volume is not MNQ volume); the rule also needs order-flow footprint/delta absorption, value-area/POC and options GEX levels the engine lacks. |
+
+### Bands and queue after the pass
+
+| Channel | Band | Score | Tested claims | Trades | Change |
+| --- | --- | ---: | ---: | ---: | --- |
+| The Algorithmic Advantage | gray | 58.13 | 1 | 196 | unchanged |
+| PyQuant News | black | 31.23 | 7 | 3,528 | unchanged |
+| Algomatic Trading Database | gray | 24.39 | 2 | 807 | unchanged |
+| Quantified Strategies | black | 18.22 | 21 | 5,999 | unchanged |
+| The Rumers | black | 14.53 | 3 | 870 | was black 20.55, 3 tested, 565 trades; QQQ 1h/15m rerun on filled QQQ 5m |
+| 罗尼交易指南 | black | 6.95 | 3 | 2,353 | unchanged |
+| 投机实验室 | black | 2.21 | 20 | 25,739 | was black 2.38, 19 tested, 25,332 trades; new XRP result counted |
+| HangukQuant Research | gray | — | 0 | 0 | unchanged |
+
+Thresholds unchanged. Forward bands rebuilt and unchanged. Site rebuilt: **100 pages**, 25 published channels, 57 tested claims, 39,492 trades, 66 tested-rule rows, 73 rule cards. Queue unchanged: 0 credible clusters waiting; 303 clusters = 298 eligible, 131 covered, 3 black-band repeats held back, 5 incomplete, 164 waiting (all 投机实验室). Blocked totals: **60 rule, 4 indicator, 3 both, 0 data**.
+
+
 ## Unblocking pass (2026-12-29): repeated engine blocks, data gaps, FOMC calendar
 
 `data/backtest/summary.json`: **138 specs** = **65 done**, **5 no signal**, **68 blocked**, **0 not run**. Multiple-testing count: **65**. This pass added the repeated engine blocks, five data series, an FOMC decision-date calendar, reran all 8 old blocked specs that became ready, and built **27 new specs** (2 ready, 25 blocked) covering the remaining credible clusters. No scoring threshold or rule-text matching was loosened.

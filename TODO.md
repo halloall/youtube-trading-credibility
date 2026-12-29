@@ -26,15 +26,19 @@ Working rules for every agent
 - [x] Daily OHLCV for 521 tickers, 1962-01-02 to 2026-12-28, 4,457,696 rows
 - [x] 5m BTC-USD from Binance since 2017-08, 983,477 rows
 - [x] 1m BTC-USD rebuilt from Binance klines: 501,082 rows since 2026-01-15
-- [x] 5m SPY 60 sessions, 5m QQQ 120 of 293 sessions, 1m SPY 7 sessions, 1m QQQ 240 of 242 sessions
+- [x] 5m SPY 60 sessions, 5m QQQ all 293 sessions (gap filled 2026-12-29 from derived syncster 1m), 1m SPY 7 sessions, 1m QQQ 240 of 242 sessions
 - [x] Deep validation: 0 hard failures, 605 warnings, Yahoo cross-check exact
-- [x] Full data copy in git: 527 Parquet files, 141.2 MB; data/README.md inventory; scripts/pull_data.sh sparse clone
+- [x] Full data copy in git: 549 Parquet files, 185.8 MB; data/README.md inventory; scripts/pull_data.sh sparse clone
 - [x] Data-freshness check in CI: `scripts/data/check_freshness.py` + data-freshness.yml (daily 13:00 UTC, read-only, 1 job); tests
 - [x] Daily series for the tickers new blog specs need (GLD, USO) from public sources, same layout and sanity checks (GLD 5,561 rows, USO 5,212 rows)
 - [x] Six more daily series for forward scoring (TSM, TLT, DXY, DOGE-USD, SOL-USD, BNB-USD; 0.858 MB) and EURUSD (5,987 rows, 0.132 MB), Parquet zstd 17, in the manifest; daily totals 533 symbols, 4,528,599 rows, 1962-01-02..2026-12-29
+- [x] Missing price data pass (2026-12-29): added XRP daily (3,338 rows, 2017-11-09..2026-12-29, Yahoo XRP-USD), ETH-USD 4h (20,513 rows, 2017-08-17..2026-12-29, Binance klines ETHUSDT), NQ 1m (3,666,547 rows, 2015-01-01..2025-07-25, HF mdelcristo MIT), CL 1h (13,501 rows, 2024-08-07..2026-12-29, Yahoo CL=F 730d), META 15m (70,646 rows, 2016-01-04..2026-10-23, derived from HF syncster META 1m, license other derived only), and filled QQQ 5m to all 293 sessions 2025-10-28..2026-12-28 (+13,499 rows derived from HF syncster QQQ 1m). Script `scripts/data/build_price_data_pass.py`; manifest `price_data_pass_2026_12_29`; docs/data.md updated. Daily 537 symbols / 4,550,446 rows; intraday 12 files / 5,397,189 rows; 549 files / 185.8 MB; validate --samples OK.
+- [x] Unblocked `4848ec3bd05ff6d4` (XRP daily outside bar, 45 trades -48.05%, pctl 87.0%, counted) with new engine blocks `prev_bar_extreme_atr` and `fpo_exit` (tests/test_backtest_xrp_fpo.py). Full run_all rerun changed 3 QQQ intraday results because of the filled QQQ 5m data: `cab3112311184766` QQQ 5m 603 trades -49.14% pctl 32.0%; `f5f88f2fee09ca7b` QQQ 1h 131 trades -15.88% pctl 32.0%; `c00eaa4cf140ac2b` QQQ 15m 362 trades -43.30% pctl 3.5%. Summary 138 specs = 66 done, 5 no_signal, 67 blocked (60 rule, 4 indicator, 3 both). Bands: 投机实验室 black 2.21 (20 tested, 25,739 trades), The Rumers black 14.53 (3 tested, 870 trades), others unchanged; site 100 pages, 57 tested claims, 39,492 trades.
+- [x] Still blocked with exact data/rule reasons (see docs/backtest-status.md): META 15m (rule candle/5m gap), ETH 4h (rule discretionary), CL 1h (rule discretionary), CL weekly (claim not weekly; daily resample would guess), NQ 1m (no 2026/30s data + Fib/divergence blocks), QQQ 1m IVB (missing 2 sessions raw-copy license + order-flow/value-area blocks), QQQ 5m MNQ filter (MNQ volume not found free + order-flow/GEX blocks). No data-only blocked spec remains.
 
 ### Open data decisions for the owner
-- [?] Intraday equity gaps: refill 5m QQQ (173 missing sessions), 1m SPY (short), 1m QQQ (2 days) from another source, or accept the short windows
+- [x] 5m QQQ (173 missing sessions) refilled from derived syncster QQQ 1m; QQQ 5m now covers all 293 sessions
+- [?] Intraday equity gaps remaining: 1m SPY (short), 1m QQQ (2 days), raw QQQ 1m earlier history (syncster 1m is license other, raw copy not allowed), and MNQ 5m volume for the 20k-contract filter (no free source found)
 - [?] Daily history before 2000 is partly close-only, and HUBB 1994-10-31 (+886%) and NVR 1993-10-01 (+2,633%) are unadjusted reverse splits. Suggested default OHLC backtest start: 2000-01-01
 - [?] Daily BTC-USD (Yahoo) differs from Binance on 221 days. Pick one venue as the canonical BTC price
 
@@ -107,7 +111,7 @@ Working rules for every agent
 - [x] Scoring rules in docs/scoring.md before any list was published
 - [x] Red list = good, recommended; black list = not recommended; gray = too little data
 - [x] List data generated from results (`data/scorecards/`), never by hand
-- [~] Current bands: speculation lab black 2.38 (19 tested, 25,332 trades), Quantified Strategies black 18.22 (21 tested, 5,999 trades), PyQuant News black 31.23 (7 tested, 3,528 trades, still credible through red forward bands), Algomatic Trading Database gray 24.39 (2 tested, 807 trades), luoni black 6.95 (3 tested, 2,353 trades), The Rumers black 20.55 (3 tested, 565 trades, still credible through red forward band), The Algorithmic Advantage gray 58.13 (1 tested, 196 trades), HangukQuant Research gray (0 tested)
+- [~] Current bands: 投机实验室 black 2.21 (20 tested, 25,739 trades), Quantified Strategies black 18.22 (21 tested, 5,999 trades), PyQuant News black 31.23 (7 tested, 3,528 trades, still credible through red forward bands), Algomatic Trading Database gray 24.39 (2 tested, 807 trades), 罗尼交易指南 black 6.95 (3 tested, 2,353 trades), The Rumers black 14.53 (3 tested, 870 trades, still credible through red forward band), The Algorithmic Advantage gray 58.13 (1 tested, 196 trades), HangukQuant Research gray (0 tested)
 - [ ] Re-check and re-score every month
 
 ## Phase 6: GitHub Pages and the daily brief

@@ -2,17 +2,21 @@
 
 ## Datasets (2026-12-29)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 544 files, 143.7 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 549 files, 185.8 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M` (536 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face, see below) | 4,547,108 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.8 MB |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP` (537 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face, see below) | 4,550,446 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.9 MB |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) | 4,604 | 2026-10-02 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 112 KB |
-| 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) | 9,213 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 224 KB |
+| 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill | 22,712 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
 | 1m SPY | `data/intraday/interval=1m/symbol=SPY/part.parquet` | yfinance (~8 days) | 2,536 | 2026-12-17 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 60 KB |
 | 1m QQQ | `data/intraday/interval=1m/symbol=QQQ/part.parquet` | fork 1m (from 2026-01-12) + yfinance 1m | 93,219 | 2026-01-12 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 1.9 MB |
 | 1m BTC-USD | `data/intraday/interval=1m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; rebuilt 2026-12-29 (was Yahoo/fork 1m) | 501,082 | 2026-01-15 00:00Z .. 2026-12-28 23:21Z | zstd 17 | 11 MB |
+| 4h ETH-USD | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines ETHUSDT via data-api.binance.vision, no key | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z | zstd 17 | 623 KB |
+| 1m NQ | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (MIT) | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | zstd 17 | 39.1 MB |
+| 1h CL | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance (`CL=F`, interval=1h, 730 days) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z | zstd 17 | 242 KB |
+| 15m META | `data/intraday/interval=15m/symbol=META/part.parquet` | derived from HF `syncster-data/historical-market-data` META 1m (license other; derived bars only) | 70,646 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | zstd 17 | 1.7 MB |
 | Sample daily AAPL, MSFT | `data/sample/daily/ticker=XXX/part-000.parquet`, `part-001.parquet` | cut from full daily, 1 year | 251 each | 2025-12-29 .. 2026-12-28 | zstd 3 | about 5 KB per part (2 parts per ticker) |
 | Sample 5m SPY | `data/sample/intraday/interval=5m/symbol=SPY/part.parquet` | cut from full 5m SPY, last 2 stored dates | 118 | 2026-12-24 .. 2026-12-28 | zstd 3 | 3.9 KB |
 
@@ -55,6 +59,23 @@ Five series named by blocked rules were added through `scripts/data/build_added_
 
 VIX daily uses the public Hugging Face source first. The other four series use the existing Yahoo/yfinance fallback because no free Hugging Face file with the needed history was available. Daily totals after the addition: 536 symbols, 4,547,108 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. Full data: 544 files, 143.7 MB; no file is above 100 MB, so no Release is needed. IWM 1h and YM 5m are stored as specific files; YM 5m data exists but its VWAP rule stays blocked on the missing trigger (see `docs/backtest-status.md`).
 
+## Missing-price-data pass (2026-12-29)
+
+Six new price builds were added through `scripts/data/build_price_data_pass.py` (Parquet zstd 17; manifest key `price_data_pass_2026_12_29`):
+
+| Series | Path | Source and license | Rows | Date range | Sanity checks |
+| --- | --- | --- | ---: | --- | --- |
+| XRP daily | `data/daily/ticker=XRP/part.parquet` | Yahoo Finance via yfinance `XRP-USD`; Yahoo public data (unofficial, free) | 3,338 | 2017-11-09 .. 2026-12-29 | no OHLC violations, no duplicate dates, 0 zero-volume rows |
+| ETH-USD 4h | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines `ETHUSDT` interval 4h via data-api.binance.vision; Binance public market data (free, no key) | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z | no OHLC violations, no duplicate timestamps, 1 zero-volume bar, current open bar dropped |
+| NQ 1m | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (11 yearly files 2015-2025); MIT | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | 71 duplicate timestamps dropped (keep last), no OHLC violations, 0 zero-volume rows; source naive timestamps match CME UTC session hours (session opens 23:00Z / 18:00 ET), treated as UTC; no 2026 and no 30s bars |
+| CL 1h | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance `CL=F`, interval=1h, 730 days; Yahoo public data (unofficial, free) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z | 729 sessions; no OHLC violations, no duplicate timestamps, 501 zero-volume bars; full available Yahoo 730-day window |
+| META 15m | `data/intraday/interval=15m/symbol=META/part.parquet` | HF `syncster-data/historical-market-data` META 1m resampled to regular-session 15m bars; license **other** (derived bars only, raw 1m bars not copied) | 70,646 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | 2,718 sessions (2,710 full 26-bar days, 4 early closes, 3 partial, 1 short); no OHLC violations, 0 duplicate timestamps, 0 zero-volume rows |
+| QQQ 5m gap fill | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | existing fork + Yahoo rows kept; missing sessions filled with HF `syncster-data/historical-market-data` QQQ 1m resampled to regular-session 5m bars; license **other** (derived bars only) | 22,712 total (+13,499) | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | all 293 sessions covered (289 full 78-bar days, 4 early closes 42-43 bars); existing rows win on overlap; no OHLC violations, 0 duplicate timestamps, 129 zero-volume bars (from existing rows) |
+
+Totals after the pass: daily 537 symbols / 4,550,446 rows / 108.9 MB; intraday 12 files / 5,397,189 rows / 76.9 MB; full data 549 files / 185.8 MB. Largest file is `data/intraday/interval=1m/symbol=NQ/part.parquet` (39.1 MB), so no file is above 100 MB and no Release is needed. `scripts/validate.py --samples` reports samples 620 rows, daily 537 files / 4,550,446 rows, intraday 12 files / 5,397,189 rows, 0 problems. `src/marketdb/summarize.py` and `scripts/validate.py` now know the 15m and 4h interval folders; 1h validation accepts both hour-aligned and half-hour-aligned grids (CL=F is hour-aligned; IWM starts on the half hour).
+
+Not added: NQ 30s and NQ 1m for 2026 (no free source found), MNQ 5m volume (no free source found; syncster has NQ, not MNQ, and NQ volume is not MNQ volume), raw QQQ 1m from syncster (license other forbids copying raw 1m bars; only derived bars are kept), order-flow/options data (not free in repo). No CL weekly file was added; stored CL daily can be resampled by the engine, but the claim is not weekly (see `docs/backtest-status.md`).
+
 ### FOMC decision-date calendar
 
 `config/fomc_decision_dates.json` holds 48 past FOMC decision dates for 2021-2026 with metadata. Source: Federal Reserve Board, FOMC meeting calendars, https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (retrieved 2026-12-29). The decision date is the second (final) day of each scheduled meeting shown on the Board calendar. No dates were guessed. The engine reads this file for `fomc_entry`; the source line is repeated in `docs/backtest-methods.md`.
@@ -88,7 +109,7 @@ VIX daily uses the public Hugging Face source first. The other four series use t
 | Gold futures 1m | HF syncster futures/1m/GC.parquet | 2025-09-19 to 2026-10-08 | 4.5 MB, 371,350 rows |
 | BTCUSD 1m | HF syncster crypto/1m/BTCUSD.parquet | 2017-08-17 to 2026-10-21 | 90 MB, 4,572,606 rows |
 | ES 1m | HF syncster futures/1m/ES.parquet | check | 35 MB |
-| NQ 1m | HF syncster futures/1m/NQ.parquet | check | 41 MB |
+| NQ 1m | HF syncster futures/1m/NQ.parquet | check | 41 MB (not used; NQ 1m stored from HF mdelcristo, MIT, 2015-2025) |
 | BTC-USD 5m | Binance public API (BTCUSDT klines via data-api.binance.vision) | since 2017-08-17 | no key needed; api.binance.com is geo-blocked in some regions |
 | BTC-USD 1m | Binance public API (BTCUSDT klines via data-api.binance.vision) | 2026-01-15 to 2026-12-28 in this dataset | rebuilt 2026-12-29; replaces the Yahoo/fork 1m series; no key needed |
 | 1m / 5m snapshots | halloall/download fork `history/` | 1m from Jan 2026, 5m from Oct 2025 | actual fork contents differ from the earlier Oct 2026 note |
@@ -112,7 +133,7 @@ VIX daily uses the public Hugging Face source first. The other four series use t
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 544 files, 143.7 MB, largest file 21.3 MB (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 549 files, 185.8 MB, largest file 39.1 MB (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

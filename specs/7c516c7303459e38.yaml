@@ -6,8 +6,10 @@ status: blocked
 rule_source: quoted
 asset: NQ
 timeframe: 1m
-blocker: data
-blocked_reason: "Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy."
+blocker: both
+blocked_reason: "NQ 1m bars are now stored for 2015-01-01..2025-07-25 (HF mdelcristo, MIT), but 2026 and 30s NQ bars are still missing, and the rule also needs Fibonacci 23.6% entry / 38.2% target levels plus MACD fast-line + RSI + volume divergence confirmation; the engine has no Fibonacci-retracement entry or target block and no matching divergence block."
 needed_data:
-  - "CME NQ futures 1m bars for 2026-01-01..2026-12-28."
-  - "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule card uses 30s confirmation; no QQQ proxy."
+  - "CME NQ futures 1m bars for 2026-01-01..2026-12-28 (stored NQ 1m ends 2025-07-25; no 2026 bars found free)."
+  - "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule uses the 30s chart; no QQQ proxy."
+notes:
+- 'Data note 2026-12-29: added NQ 1m from HF mdelcristo/NQ-F_1min_OHLCV_Parquet (11 yearly files, MIT, 3,666,547 rows). The rule itself also needs Fibonacci retracement blocks and the MACD fast-line/RSI/volume divergence detector.'

@@ -1428,6 +1428,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         "initial_equity": float(spec["sizing"].get("initial_equity", 10000.0)),
         "max_leverage": min(float(spec["sizing"].get("max_leverage", 1.0)), 1.0),
         "exit_close_in_profit": any(b.get("block") == "close_in_profit" for b in spec["exit"]),
+        "exit_fpo": any(b.get("block") == "fpo_exit" for b in spec["exit"]),
         "exit_time_bars": next(
             (int(b.get("bars", 1)) for b in spec["exit"] if b.get("block") == "time_exit"), None
         ),
@@ -1467,7 +1468,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         )
     )
     stop = spec["stop"]
-    if stop["block"] == "signal_bar_extreme_atr":
+    if stop["block"] in ("signal_bar_extreme_atr", "prev_bar_extreme_atr"):
         ctx["atr"] = ind.atr(
             h,
             l,
@@ -1523,6 +1524,17 @@ def _stop_price(ctx: dict[str, Any], side: str, sig_bar: int) -> float:
         if side == "long":
             return float(ctx["low"][sig_bar] - mult * a)
         return float(ctx["high"][sig_bar] + mult * a)
+    if kind == "prev_bar_extreme_atr":
+        prev = int(sig_bar) - 1
+        if prev < 0:
+            return float("nan")
+        a = float(ctx["atr"][sig_bar])
+        if not np.isfinite(a):
+            return float("nan")
+        mult = float(stop.get("atr_mult", 1.0))
+        if side == "long":
+            return float(ctx["low"][prev] - mult * a)
+        return float(ctx["high"][prev] + mult * a)
     raise ValueError(f"unknown stop block: {kind}")
 
 
@@ -2114,6 +2126,14 @@ def simulate_context(
             active_bar = True
             pos = position
             sign = pos["sign"]
+            if ctx.get("exit_fpo") and i > pos["entry_bar"] and sign * (float(o[i]) - pos["entry_fill"]) > 0:
+                exit_leg(pos, i, pos["remaining_size"], float(o[i]), "fpo_open")
+                close_position(pos, i)
+                position = None
+        if position is not None:
+            active_bar = True
+            pos = position
+            sign = pos["sign"]
             stop_level = pos["stop_active"]
             if sign > 0:
                 stop_hit = l[i] <= stop_level
@@ -2215,8 +2235,10 @@ def simulate_context(
                         exit_leg(pos, i, pos["remaining_size"], float(c[i]), "time_exit")
                         close_position(pos, i)
                         position = None
-                    if position is not None and ctx["exit_close_in_profit"] and sign * (c[i] - pos["entry_fill"]) > 0:
-                        exit_leg(pos, i, pos["remaining_size"], float(c[i]), "close_in_profit")
+                    fpo_close = bool(ctx.get("exit_fpo")) and i > pos["entry_bar"]
+                    if position is not None and (ctx["exit_close_in_profit"] or fpo_close) and sign * (c[i] - pos["entry_fill"]) > 0:
+                        reason = "close_in_profit" if ctx["exit_close_in_profit"] else "fpo_close"
+                        exit_leg(pos, i, pos["remaining_size"], float(c[i]), reason)
                         close_position(pos, i)
                         position = None
                     elif position is not None and i == end_idx - 1:

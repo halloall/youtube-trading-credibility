@@ -19,7 +19,7 @@ BASE_URLS = [
     "https://api.binance.com",
 ]
 PAGE_LIMIT = 1000
-INTERVAL_MS = {"1m": 60_000, "2m": 120_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000}
+INTERVAL_MS = {"1m": 60_000, "2m": 120_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000}
 
 
 def _get_klines(
@@ -92,6 +92,7 @@ def fetch_binance_klines(
     start_ms: int | None = None,
     end_ms: int | None = None,
     workers: int = 8,
+    symbol_label: str = "BTC-USD",
     log: Callable[[str], None] = print,
 ) -> pd.DataFrame:
     """Fetch klines in parallel time ranges. Incomplete (still open) bars are dropped."""
@@ -161,6 +162,6 @@ def fetch_binance_klines(
             "volume": raw["volume"],
         }
     )
-    out = normalize_intraday(df, "BTC-USD", integer_volume=False)
+    out = normalize_intraday(df, symbol_label, integer_volume=False)
     log(f"[binance {interval}] fetched rows={len(out)}")
     return out

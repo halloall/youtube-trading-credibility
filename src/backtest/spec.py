@@ -81,10 +81,11 @@ ALLOWED_EXIT_BLOCKS = (
     "pair_flip_exit",
     "vix_term_exit",
     "time_of_day_exit",
+    "fpo_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
-ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "pair_none")
+ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar_extreme_atr", "pair_none")
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
@@ -553,7 +554,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         _require(_is_int(adr_period) and adr_period >= 2, "stop.adr_period must be an integer >= 2")
         max_adr = stop.get("max_adr_multiple")
         _require(_is_number(max_adr) and max_adr > 0, "stop.max_adr_multiple must be a positive number when adr_period is set")
-    if stop_kind == "signal_bar_extreme_atr":
+    if stop_kind in ("signal_bar_extreme_atr", "prev_bar_extreme_atr"):
         atr_period = stop.get("atr_period", 14)
         _require(_is_int(atr_period) and atr_period >= 1, "stop.atr_period must be a positive integer")
         atr_mult = stop.get("atr_mult", 1.0)

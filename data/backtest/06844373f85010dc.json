@@ -17,7 +17,7 @@
       "raw": []
     },
     "spec_path": "specs/06844373f85010dc.yaml",
-    "generated_at": "2026-12-29T16:25:02+00:00",
+    "generated_at": "2026-12-29T18:51:50+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "06844373f85010dc",
@@ -87,7 +87,7 @@
         "Long-only excerpt of the opening-range breakout: first 5-minute range, long above the high in a bullish range, ATR stop, end-of-day exit. Stored SPY 5m bars 2026-10-02..2026-12-28 are used.",
         "Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-02-03."
       ],
-      "spec_path": "specs/06844373f85010dc.yaml"
+      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/06844373f85010dc.yaml"
     },
     "data": {
       "venue": "nasdaq_intraday",
@@ -97,9 +97,8 @@
       "source_rows": 4604,
       "source_first_timestamp": "2026-10-02T13:30:00+00:00",
       "source_last_timestamp": "2026-12-28T20:55:00+00:00",
-      "resampling": "UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated",
+      "resampling": "stored intraday bars used directly (no resampling)",
       "bars": 4604,
-      "expected_5m_per_bar": 1,
       "partial_buckets": 0,
       "first_bar": "2026-10-02T13:30:00+00:00",
       "last_bar": "2026-12-28T20:55:00+00:00"

@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-29T17:17:29+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2026-12-29T18:58:35+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -59,7 +59,7 @@ Skipped now because the creator has a black band and the idea repeats: **3**.
 | The Rumers | yes | black | 3 | yes | 0 | 9 | 9 | 0 | 0 | 9 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
 | 罗尼交易指南 | no | black | 3 | no | 2 | 12 | 12 | 0 | 0 | 12 | 0 |
-| 投机实验室 | no | black | 19 | no | 2 | 198 | 198 | 164 | 3 | 31 | 0 |
+| 投机实验室 | no | black | 20 | no | 2 | 198 | 198 | 164 | 3 | 31 | 0 |
 
 ## Open question
 
