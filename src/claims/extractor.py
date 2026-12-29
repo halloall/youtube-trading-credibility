@@ -27,7 +27,9 @@ MAX_QUOTE_CHARS = 400
 
 CORE_ACTION_RE = re.compile(
     r"\b(?:buy|buying|bought|sell|selling|sold|enter|entering|entry|exit|exiting|"
+    r"initiat(?:e|es|ed)|cover(?:s|ed|ing)?|"
     r"go long|go short|stop[\s-]?loss|stop out|take[\s-]?profit|target)\b|"
+    r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
     r"买入|买进|卖出|卖空|进场|入场|出场|离场|开仓|平仓|做多|做空|止损|止盈|目标位|目标价|目标",
     re.IGNORECASE,
 )
@@ -150,7 +152,12 @@ TIMEFRAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         r"(?<![\dA-Za-z])(?:4|四)\s*(?:小时|h(?![\w])|hour(?:s)?)",
         re.I,
     )),
-    ("daily", re.compile(r"日线|日图|daily|day chart|每天|日k", re.I)),
+    ("daily", re.compile(
+        r"日线|日图|daily(?:\s+chart)?|day\s+chart|每天|日k|"
+        r"trading\s+days?|today'?s\s+close|yesterday'?s\s+close|day'?s\s+range|"
+        r"\b(?:\d+|N)[- ](?:trading\s+)?days?\b|\b\d+[- ]day\b",
+        re.I,
+    )),
     ("weekly", re.compile(r"周线|周图|weekly|每周|周k", re.I)),
 ]
 
@@ -166,9 +173,11 @@ ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"标普期货|标普500期货|e-?mini|s&p\s*500\s*e-?mini|\bES(?:=F)?\b", re.I), "ES", "futures"),
     (re.compile(r"黄金期货|\bGC(?:=F)?\b", re.I), "GC", "futures"),
     (re.compile(r"原油|\bcrude\s*oil\b|\bCL(?:=F)?\b|\bwti\b", re.I), "CL", "futures"),
-    (re.compile(r"黄金|金价|\bgold\b|\bXAU(?:USD)?\b", re.I), "GOLD", "futures"),
+    (re.compile(r"黄金|金价|\bgold\b(?!\s+(?:standard|medal|rush|mine|record))|\bXAU(?:USD)?\b", re.I), "GOLD", "futures"),
     (re.compile(r"纳指|纳斯达克(?:100)?|nasdaq|\bQQQ\b", re.I), "QQQ", "etf"),
-    (re.compile(r"标普(?:500)?|s&p\s*500|\bSPY\b", re.I), "SPY", "etf"),
+    (re.compile(r"标普(?:500)?|s&p\s*500|\bSPX\b|\bSPY\b", re.I), "SPY", "etf"),
+    (re.compile(r"\bGLD\b", re.I), "GLD", "etf"),
+    (re.compile(r"\bUSO\b", re.I), "USO", "etf"),
     (re.compile(r"道指|道琼斯|dow\s*jones|\bDIA\b", re.I), "DIA", "etf"),
     (re.compile(r"罗素(?:2000)?|russell\s*2000|\bIWM\b", re.I), "IWM", "etf"),
     (re.compile(r"美元指数|dxy|dollar\s*index", re.I), "DXY", "fx"),
@@ -701,14 +710,28 @@ def _is_candidate_sentence(sentence: str) -> bool:
     return False
 
 
+_NEGATED_RISK_SENTENCE_RE = re.compile(
+    r"\b(?:no|without|not|never|none|zero)\b[^.!?]{0,40}"
+    r"\b(?:stop[\s-]?loss(?:es)?|stop(?:s)?|trailing\s+stop|profit\s+target(?:s)?|target(?:s)?)\b|"
+    r"(?:没有|无|不设|不设置|不用)[^。！？]{0,20}(?:止损|止盈|目标)",
+    re.I,
+)
+
+
+def _clear_negated(sentence: str | None) -> str | None:
+    if sentence and _NEGATED_RISK_SENTENCE_RE.search(sentence):
+        return None
+    return sentence
+
+
 def _classify_rule_fields(sentences: list[str], analysis: dict[str, Any] | None = None) -> dict[str, Any]:
     # Keep the original loose rule fields so candidate identity and counts stay
     # stable; the stricter complete-rule detector drives testability and
     # rules_normalised.
     entry = _first_matching(sentences, ENTRY_RE)
-    stop = _first_matching(sentences, STOP_RE)
-    target = _first_matching(sentences, TARGET_RE)
-    exit_rule = _first_matching(sentences, EXIT_RE)
+    stop = _clear_negated(_first_matching(sentences, STOP_RE))
+    target = _clear_negated(_first_matching(sentences, TARGET_RE))
+    exit_rule = _clear_negated(_first_matching(sentences, EXIT_RE))
     risk = _first_matching(sentences, RISK_RE)
     fields = {
         "entry_rule": entry,
@@ -786,6 +809,37 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
         score += 0.0
 
     missing: list[str] = []
+    if claim.get("source_type") == "blog":
+        # Written prose states the entry and the exit/stop in separate
+        # sentences ("buy when X crosses Y ... sell after N days"). A blog
+        # rule is testable with entry + exit or stop, plus an asset and a
+        # timeframe; it does not need both a stop and a target.
+        has_exit_or_stop = has_stop or has_target_or_exit
+        if not has_asset and not has_tf:
+            score = min(score, 0.20)
+            testability = "not_testable"
+            reason = "No asset and no timeframe named; cannot map the rule to market data."
+            confidence = round(max(0.0, min(1.0, score)), 2)
+            return confidence, testability, reason
+        if has_entry and has_exit_or_stop and has_asset and has_tf:
+            testability = "testable"
+            reason = "Names an explicit entry condition, exit or stop, asset and timeframe."
+        else:
+            if not has_asset:
+                missing.append("asset")
+            if not has_tf:
+                missing.append("timeframe")
+            if not has_entry:
+                missing.append("entry condition")
+            if not has_exit_or_stop:
+                missing.append("exit or stop")
+            testability = "partly_testable"
+            reason = "Missing: " + ", ".join(missing) + "."
+            if not has_asset or not has_tf:
+                score = min(score, 0.55)
+        confidence = round(max(0.0, min(1.0, score)), 2)
+        return confidence, testability, reason
+
     has_asset_or_tf = has_asset or has_tf
     if not has_asset and not has_tf:
         score = min(score, 0.20)
@@ -817,10 +871,16 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
 def _direction_from_entry(entry_rule: str | None, fallback: str | None) -> str | None:
     text = entry_rule or ""
     long_hit = bool(
-        re.search(r"(?<![\w-])buy|go\s+long|买入|买进|做多|多头|long\s+entry", text, re.I)
+        re.search(r"(?<![\w-])buy|go\s+long|买入|买进|做多|多头|long\s+entry|initiate\s+a\s+long", text, re.I)
     )
     short_hit = bool(
-        re.search(r"go\s+short|sell\s+short|short\s+entry|做空|卖空|开空|空头|做空头", text, re.I)
+        re.search(
+            r"go\s+short|sell\s+short|short\s+(?:entry|position|stock|the)|"
+            r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
+            r"initiate\s+a\s+short|做空|卖空|开空|空头|做空头",
+            text,
+            re.I,
+        )
     )
     if long_hit and short_hit:
         return "both"
@@ -1065,7 +1125,10 @@ def extract_claims(
     for index, sentence in enumerate(sentences):
         if not _is_candidate_sentence(sentence):
             continue
-        selected_sentences = window_sentences(sentences, index)
+        if meta.get("source_type") == "blog":
+            selected_sentences = window_sentences(sentences, index, before=3, after=3)
+        else:
+            selected_sentences = window_sentences(sentences, index)
         quoted_text = " ".join(selected_sentences)
         if not quoted_text:
             continue

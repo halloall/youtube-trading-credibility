@@ -1,0 +1,66 @@
+{
+  "claim_id": "2bae7a92cbd0536d",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "efe82e94d5da8c56",
+  "source_url": "https://quantifiedstrategies.substack.com/p/macro-trading-signals-for-stocks-bonds-and-currencies",
+  "published_at": "2026-12-09T09:21:11Z",
+  "title": "8 Macro Trading Signals for Stocks, Bonds and Currencies",
+  "language": "en",
+  "quoted_text": "Bond yields may rise as traders revise expected policy, or stocks may respond to stronger demand. Imagine a payroll report released before the regular equity opening. An ETF trader entering at 9:30 a.m. gets the opening price after the announcement. A futures trader who reacts at 8:30 faces a faster market, different fills and potentially much wider slippage.",
+  "asset_class": "futures",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "An ETF trader entering at 9:30 a.m.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2894,
+    5255
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Imagine a payroll report released before the regular equity opening."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

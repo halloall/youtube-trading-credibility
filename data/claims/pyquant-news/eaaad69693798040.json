@@ -8,7 +8,7 @@
   "published_at": "2022-11-11T00:00:00Z",
   "title": "PyQuant News: Automate your algo trading with Python and IB",
   "language": "en",
-  "quoted_text": "If that doesn't work, uncomment the last three lines the script. If that doesn't work, investigate based on the log output. Step 4: Buy AAPL To buy a stock, you send information about what you want to buy to IB through the API. The app.placeOrder the method does all the hard work for you.",
+  "quoted_text": "If you don't get output, change the client ID and try again. If that doesn't work, uncomment the last three lines the script. If that doesn't work, investigate based on the log output. Step 4: Buy AAPL To buy a stock, you send information about what you want to buy to IB through the API. The app.placeOrder the method does all the hard work for you. First, import the classes from the IB API.",
   "asset_class": "equity",
   "assets": [
     "AAPL"
@@ -44,7 +44,7 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
   "confidence": 0.25,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

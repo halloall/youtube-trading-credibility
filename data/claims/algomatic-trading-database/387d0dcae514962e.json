@@ -1,0 +1,53 @@
+{
+  "claim_id": "387d0dcae514962e",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "02831a6669a6f985",
+  "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+  "published_at": "2026-10-04T07:30:59Z",
+  "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+  "language": "en",
+  "quoted_text": "This answers the most practical question there is: can the account physically hold these positions? The second is notional exposure. Add up the notional value of your positions, split into longs and shorts and divide by equity. Holding $400,000 of NQ on a $100,000 account means 4x long exposure to the Nasdaq. This tells you how leveraged you are and in which direction.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

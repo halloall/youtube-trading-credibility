@@ -48,20 +48,12 @@
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "high",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "Breakout Above a Prior Swing High"
-      },
-      {
-        "block": "price_action",
-        "indicator": "entry",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "Entry: When price closes above the most recent significant swing high."
+        "text": "Because SAR accelerates quickly, it tends to enter earlier than moving average crosses, but that speed comes with more false signals in ranging conditions."
       }
     ],
     "stop_rule": null,

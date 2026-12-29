@@ -46,13 +46,22 @@
     "asset": "USDJPY",
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The backtest tests long USD/JPY and a version that admits the trade only when the dollar index exceeds its ten-month moving average."
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
-  "confidence": 0.35,
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.5,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

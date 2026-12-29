@@ -1,0 +1,86 @@
+{
+  "claim_id": "1162491b1c5cf85a",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "01b9096878635d22",
+  "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+  "published_at": "2026-12-02T09:21:34Z",
+  "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+  "language": "en",
+  "quoted_text": "But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position. All the other trading rules remain unchanged. We use the 200-day moving average as a simple proxy for the underlying market regime.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "bear market",
+  "entry_rule": "But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average",
+  "exit_rule": "Cover the short position at the close of the following trading day.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1700,
+    4087
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "Backtest #2: Short selling below the 200-day moving average"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "SPY must close below its 200-day moving average before we initiate a short position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Cover the short position at the close of the following trading day."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -38,13 +38,13 @@
   "rules_normalised": {
     "asset": "COIN",
     "timeframe": null,
-    "direction": "long",
+    "direction": "both",
     "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
   "confidence": 0.25,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

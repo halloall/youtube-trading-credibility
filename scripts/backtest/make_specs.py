@@ -117,6 +117,15 @@ def _parse_periods(text: str) -> list[int]:
     # examples elsewhere in the quoted sentence cannot become the period.
     attached = [int(x) for x in re.findall(r"(?:EMA|SMA|MA|ema|sma|ma)\s*(\d+)", text)]
     attached += [int(x) for x in re.findall(r"(?<![A-Za-z0-9])(\d+)\s*(?:EMA|SMA|MA|ema|sma|ma)", text)]
+    attached += [
+        int(x)
+        for x in re.findall(
+            r"(?<![A-Za-z0-9])(\d+)\s*(?:-|\s)*(?:period|day|bar|日|天)?\s*"
+            r"(?:moving\s+average(?:s)?|moving\s+avg)",
+            text,
+            re.I,
+        )
+    ]
     for tok in re.findall(r"([一二两三四五六七八九十]+)\s*(?:EMA|SMA|MA|ema|sma|ma)", text):
         n = _cn_number(tok)
         if n:
@@ -631,6 +640,20 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
                     }
                 ],
             )
+        if ind in ("close", "price", "") and re.search(
+            r"\b(?:bounces?\s+back|rebounds?|pullback|profit|in\s+profit|trailing)\b",
+            lower,
+        ):
+            notes.append("Exit uses a discretionary price bounce; plain default close_in_profit exit used in basis.")
+            return (
+                {"block": "none", "basis": basis},
+                [
+                    {
+                        "block": "close_in_profit",
+                        "basis": basis + " Plain default close_in_profit exit because the claim states a discretionary price-bounce exit without an indicator threshold.",
+                    }
+                ],
+            )
         raise SpecBlock("rule", f"No existing backtest exit condition matches the claim target rule ({ind or 'no indicator'}).")
     raise SpecBlock("rule", f"No existing backtest target block matches the claim target rule ({block or 'unknown'}).")
 
@@ -745,7 +768,10 @@ def generate_spec(cluster: dict[str, Any], *, root: str | Path = ".") -> dict[st
 def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[str, Any]:
     rep = cluster.get("representative") or {}
     rn = rep.get("rules_normalised") or {}
-    if not rn.get("entry_blocks") or not rn.get("stop_rule") or not rn.get("target_rule"):
+    is_blog = str(rep.get("source_type") or "") == "blog"
+    if not rn.get("entry_blocks") or not rn.get("target_rule"):
+        raise SpecBlock("rule", "Rule still has a null entry, stop, or target field.")
+    if not rn.get("stop_rule") and not is_blog:
         raise SpecBlock("rule", "Rule still has a null entry, stop, or target field.")
 
     unsupported = _unsupported_indicator_names(rn)
@@ -774,7 +800,19 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
     notes: list[str] = []
     entry_blocks, entry_notes = _map_entry_blocks(rn, chart_tf, side)
     notes.extend(entry_notes)
-    stop_block = _map_stop(rn.get("stop_rule") or {}, side, notes)
+    stop_rule_norm = rn.get("stop_rule") or {}
+    if not stop_rule_norm and is_blog:
+        notes.append("Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.")
+        stop_rule_norm = {
+            "block": "price_level",
+            "indicator": None,
+            "operator": None,
+            "period": None,
+            "value": None,
+            "unit": "price",
+            "text": "Plain default signal-bar extreme stop because the claim states no explicit stop.",
+        }
+    stop_block = _map_stop(stop_rule_norm, side, notes)
     target_block, exit_blocks = _map_target(rn.get("target_rule") or {}, side, notes)
 
     spec = _base_meta(rep)

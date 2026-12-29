@@ -408,10 +408,16 @@ def run_cluster(
 
 
 def cluster_has_required_parts(cluster: dict[str, Any]) -> bool:
-    """Skip clusters whose representative still has a null entry, stop or target."""
+    """Skip clusters whose representative still has a null entry, stop or target.
+
+    Written blog rules can be testable with entry + exit (target_rule holds
+    either a target or an exit condition); they do not need a separate stop.
+    """
     rep = cluster.get("representative") or cluster
     rn = rep.get("rules_normalised") or {}
-    return bool(rn.get("entry_blocks")) and bool(rn.get("stop_rule")) and bool(rn.get("target_rule"))
+    is_blog = str(rep.get("source_type") or "") == "blog"
+    has_stop = bool(rn.get("stop_rule")) or is_blog
+    return bool(rn.get("entry_blocks")) and has_stop and bool(rn.get("target_rule"))
 
 
 def cluster_sort_key(cluster: dict[str, Any]) -> tuple[Any, ...]:

@@ -44,11 +44,11 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": null,
+      "indicator": "MA",
       "operator": null,
       "period": null,
       "value": null,
-      "unit": null,
+      "unit": "price",
       "fraction": null,
       "text": "I also included this exit for MR strategies but it was with a very fast moving average like a 5 or 10."
     }

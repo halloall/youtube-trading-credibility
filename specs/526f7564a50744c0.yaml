@@ -1,0 +1,20 @@
+claim_id: 526f7564a50744c0
+channel: Quantified Strategies
+title: 'Gold’s December–January Rally: What the Backtest Shows'
+source_url: https://quantifiedstrategies.substack.com/p/golds-decemberjanuary-rally-what
+source_type: blog
+published_at: '2026-12-08T08:25:13Z'
+status: blocked
+rule_source: quoted
+asset: GOLD
+timeframe: 1d
+blocker: data
+blocked_reason: No stored daily data file for ticker GOLD.
+direction_source: quoted
+needed_data:
+- GOLD daily bars for the rule window.
+notes:
+- 'The risk appetite tends to increase, which is typical around holidays (in general). Trading Rules The trading rules are
+  pretty simple: Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first
+  trading day in January after calendar day 15. This simple rule has generated strong returns considering the little time
+  you spend invested:'

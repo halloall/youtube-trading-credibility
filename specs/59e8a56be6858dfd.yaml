@@ -1,0 +1,55 @@
+claim_id: 59e8a56be6858dfd
+channel: Algomatic Trading Database
+title: If I Started Algo Trading From Zero in 2027
+source_url: https://algomatictrading.substack.com/p/if-i-started-algo-trading-from-zero
+source_type: blog
+published_at: '2026-12-13T08:02:01Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: SPY
+venue: nasdaq_intraday
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback
+  basis: 'Cluster representative rule: You buy after a few down days or when the close is near the bottom of the day’s range,
+    and you sell when the price bounces back. Plain default nearest swing support/resistance with a 20-bar lookback.'
+  target: level
+  level: auto
+  lookback: 20
+  ma_type: sma
+  ma_period: 20
+exit:
+- block: close_in_profit
+  basis: 'Cluster representative target rule: You buy after a few down days or when the close is near the bottom of the day’s
+    range, and you sell when the price bounces back. Plain default close_in_profit exit because the claim states a discretionary
+    price-bounce exit without an indicator threshold.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: You buy after a few down days or when the close is near the bottom of the day’s
+    range, and you sell when the price bounces back.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Exit uses a discretionary price bounce; plain default close_in_profit exit used in basis.

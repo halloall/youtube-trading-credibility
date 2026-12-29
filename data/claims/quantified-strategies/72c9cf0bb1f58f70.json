@@ -1,0 +1,56 @@
+{
+  "claim_id": "72c9cf0bb1f58f70",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "01b9096878635d22",
+  "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+  "published_at": "2026-12-02T09:21:34Z",
+  "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+  "language": "en",
+  "quoted_text": "That’s it. We have no stop-loss, profit target, commissions, or additional entry conditions. We use the SPDR S&P 500 ETF (SPY), allocate 100% of our available equity to each trade, and exclude transaction costs. Backtest #1: Short selling without a trend filter Our first backtest shorts SPY after an up day, irrespective of the underlying market trend. The trading statistics are as follows:",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "We have no stop-loss, profit target, commissions, or additional entry conditions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "We have no stop-loss, profit target, commissions, or additional entry conditions. We use the SPDR S&P 500 ETF (SPY), allocate 100% of our available equity to each trade, and exclude transaction costs.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

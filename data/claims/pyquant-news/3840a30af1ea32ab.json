@@ -8,7 +8,7 @@
   "published_at": "2022-11-11T00:00:00Z",
   "title": "PyQuant News: Automate your algo trading with Python and IB",
   "language": "en",
-  "quoted_text": "The next step is to create an order and send it to IB. This is where the core logic of your algorithm lives. In this case, I keep it simple and just buy 10 shares of AAPL. IB expects the order to be a Python object with buy or sell, quantity, and order type. Because I send a limit order, I set the limit price too.",
+  "quoted_text": "Otherwise, it returns None. The next step is to create an order and send it to IB. This is where the core logic of your algorithm lives. In this case, I keep it simple and just buy 10 shares of AAPL. IB expects the order to be a Python object with buy or sell, quantity, and order type. Because I send a limit order, I set the limit price too.",
   "asset_class": "equity",
   "assets": [
     "AAPL"
@@ -44,7 +44,7 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
   "confidence": 0.25,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

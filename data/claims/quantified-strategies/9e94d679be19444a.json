@@ -41,8 +41,7 @@
     3416
   ],
   "context_fill_parts": [
-    "asset",
-    "timeframe"
+    "asset"
   ],
   "rules_normalised": {
     "asset": "QQQ",
@@ -55,16 +54,25 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "We test entry points ranging from 1 to 21 trading days before inclusion."
+        "text": "For the one-day test, we buy at the open and sell at the close on the day before inclusion."
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For the one-day test, we buy at the open and sell at the close on the day before inclusion."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation, target/exit.",
-  "confidence": 0.55,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

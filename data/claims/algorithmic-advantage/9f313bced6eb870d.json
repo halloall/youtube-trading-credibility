@@ -8,7 +8,7 @@
   "published_at": "2026-12-15T10:35:00Z",
   "title": "What a Backtest is Really For!",
   "language": "en",
-  "quoted_text": "Rob’s trend strategy on the S&P isn’t one rule. It’s a bundle of signals: fast, medium and slow trend, carry, and so on. Each one is like a shop, and MVO decides how much say each signal gets in the final buy or sell decision. The trade-off is the same as before: Earnings: how well did each signal do historically?",
+  "quoted_text": "Inside a single strategy, the “investments” are your rule variations Rob’s trend strategy on the S&P isn’t one rule. It’s a bundle of signals: fast, medium and slow trend, carry, and so on. Each one is like a shop, and MVO decides how much say each signal gets in the final buy or sell decision. The trade-off is the same as before: Earnings: how well did each signal do historically?",
   "asset_class": "equity",
   "assets": [
     "SHOP"
@@ -46,7 +46,7 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
   "confidence": 0.3,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

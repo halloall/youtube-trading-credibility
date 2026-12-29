@@ -48,22 +48,6 @@
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "Volatility Contraction Breakout"
-      },
-      {
-        "block": "breakout",
-        "indicator": "entry",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "Entry: When price breaks out following a period of unusually low volatility."
-      },
-      {
         "block": "indicator_condition",
         "indicator": "ATR",
         "operator": "above",

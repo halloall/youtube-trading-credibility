@@ -37,13 +37,22 @@
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price gets \"too high\" or \"too low,\" it will eventually revert back to the fair value."
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.1,
+  "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

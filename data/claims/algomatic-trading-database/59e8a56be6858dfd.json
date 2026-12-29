@@ -40,14 +40,32 @@
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back."
+      }
+    ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
-  "confidence": 0.4,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

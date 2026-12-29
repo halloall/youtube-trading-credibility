@@ -1,0 +1,52 @@
+{
+  "claim_id": "5daa640b9a31c5fb",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "5aad725a60645cce",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/1000000-backtest-simulations-20-seconds-vectorbt",
+  "published_at": "2023-04-29T00:00:00Z",
+  "title": "PyQuant News: 1,000,000 backtest simulations in 20 seconds with vectorbt",
+  "language": "en",
+  "quoted_text": "Imports and set up Start by importing NumPy and vectorbt. You’ll use SciPy to test the statistical significance of the results. Then create an array of moving average windows to test and download price data. Build the functions Create the data splits for the walk-forward optimization. This code segments the prices into 30 splits, each two years long, and reserves 180 days for the test.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,76 @@
+{
+  "claim_id": "4285d4e62ac719ae",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "255fa6ca167ec323",
+  "source_url": "https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness",
+  "published_at": "2026-12-18T07:32:32Z",
+  "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
+  "language": "en",
+  "quoted_text": "However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below: Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading strategy? The strategy has the following performance statistics:",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading strategy?",
+  "exit_rule": "Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1508
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below:"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Cover the short position at the close of the first trading day after expiration and immediately go long."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

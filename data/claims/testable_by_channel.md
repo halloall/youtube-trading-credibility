@@ -1,11 +1,13 @@
 # Testable claims by channel
 
-Generated: 2026-12-29T07:36:22Z
-Total testable claims: 448
+Generated: 2026-12-29T07:50:21Z
+Total testable claims: 473
 
-## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 0 testable
+## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 1 testable
 
-No testable claims.
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 59e8a56be6858dfd | SPY | daily | entry: You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back. / target/exit: You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back. |
 
 ## The Algorithmic Advantage (algorithmic-advantage, web-algoadvantage) - 0 testable
 
@@ -19,7 +21,7 @@ No testable claims.
 
 No testable claims.
 
-## 罗尼交易指南 (luoni-trading-guide, UCWRAtzLosbGVt4-fDDSNPw) - 18 testable
+## 罗尼交易指南 (luoni-trading-guide, UCWRAtzLosbGhVt4-fDDSNPw) - 18 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
@@ -46,9 +48,34 @@ No testable claims.
 
 No testable claims.
 
-## Quantified Strategies (quantified-strategies, web-quantifiedstrategies) - 0 testable
+## Quantified Strategies (quantified-strategies, web-quantifiedstrategies) - 24 testable
 
-No testable claims.
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 0be711e1056ed281 | SPY | daily | entry: Backtest #2: Short selling below the 200-day moving average / target/exit: Cover the short position at the close of the following trading day. |
+| 1162491b1c5cf85a | SPY | daily | entry: Backtest #2: Short selling below the 200-day moving average SPY must close below its 200-day moving average before we initiate a short position. / target/exit: Cover the short position at the close of the following trading day. |
+| 76c51c27e9780e8c | SPY | daily | entry: If today’s close is higher than yesterday’s close, short SPY at the close. / target/exit: Cover the short position at the close of the following trading day. |
+| 87699d90fd0fb1e7 | SPY | daily | entry: In this article, we backtest a remarkably simple short-selling strategy on the S&P 500 and investigate how a 200-day moving average trend filter influences its performance. / target/exit: Cover the short position at the close of the following trading day. |
+| c7f82bf75c01585e | SPY | daily | entry: If today’s close is higher than yesterday’s close, short SPY at the close. / target/exit: Cover the short position at the close of the following trading day. |
+| 526f7564a50744c0 | GOLD | daily | entry: Buy at the close on the first trading day after calendar day 15 in December. / target/exit: Sell at the close on the first trading day in January after calendar day 15. |
+| 9e569bad1fd53c1f | GOLD | daily | entry: Buy at the close on the first trading day after calendar day 15 in December. / target/exit: Sell at the close on the first trading day in January after calendar day 15. |
+| 1b3648078f29bd3e | SPY | daily | entry: Buy at the close on the third Friday of December. / target/exit: Sell at the close on the third trading day of January. |
+| 943188fcdb64b070 | CL | daily | entry: We buy USO at the close of the first trading day after WTI crude oil futures expiration. / target/exit: We sell at the close of the following trading day. |
+| f96f6f1403e3a74a | SPY | daily | entry: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. / target/exit: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss... |
+| 4285d4e62ac719ae | CL | daily | entry: However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below: / target/exit: Cover the short position at the close of the first trading day after expiration and immediately go long. |
+| b873eff3008be97c | USO | daily | entry: Short USO at the close before futures expiration. / target/exit: Cover the short position at the close of the first trading day after expiration and immediately go long. |
+| ccef35102b853e9f | USO | daily | entry: Short USO at the close before futures expiration. / target/exit: Cover the short position at the close of the first trading day after expiration and immediately go long. |
+| 4780868ba7dbd38f | QQQ | daily | entry: For the one-day test, we buy at the open and sell at the close on the day before inclusion. / target/exit: Sell at the close on the last trading day before official index inclusion. |
+| 5480611e380b8a47 | QQQ | daily | entry: If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. / target/exit: Sell at the close of the Nth trading day of the position. |
+| 5f20080ff1a1c2b7 | QQQ | daily | entry: We buy delisted stocks N days before it gets included in Nasdaq-100 / target/exit: We buy when it is included and sell after N days. |
+| 87b46f83d5bd132c | QQQ | daily | entry: Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index. / target/exit: Buying and holding for 5 days returns the following equity curve: |
+| 981f993b53252bfe | QQQ | daily | entry: We buy when it is included and sell after N days. / target/exit: We buy when it is included and sell after N days. |
+| 9e94d679be19444a | QQQ | daily | entry: For the one-day test, we buy at the open and sell at the close on the day before inclusion. / target/exit: For the one-day test, we buy at the open and sell at the close on the day before inclusion. |
+| a35d814ba5f974b0 | QQQ | daily | entry: The share price must be above $5. / target/exit: Sell at the close on the last trading day before official index inclusion. |
+| c439e3fd426bb635 | QQQ | daily | entry: The average daily trading volume over the last 50 trading days must be higher than 100,000 shares. / target/exit: Sell at the close of the Nth trading day of the position. |
+| c92189cd56c7c913 | QQQ | daily | entry: For the one-day test, we buy at the open and sell at the close on the day before inclusion. / target/exit: Sell at the close on the last trading day before official index inclusion. |
+| c9603be479c5e50b | QQQ | daily | entry: If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. / target/exit: Sell at the close of the Nth trading day of the position. |
+| d8c56c6818576de2 | QQQ | daily | entry: If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. / target/exit: Sell at the close of the Nth trading day of the position. |
 
 ## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 417 testable
 

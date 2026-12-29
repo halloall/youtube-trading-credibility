@@ -1,0 +1,19 @@
+claim_id: ccef35102b853e9f
+channel: Quantified Strategies
+title: 'A Crude Oil Trading Strategy: Weakness And Rebound'
+source_url: https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness
+source_type: blog
+published_at: '2026-12-18T07:32:32Z'
+status: blocked
+rule_source: quoted
+asset: USO
+timeframe: 1d
+blocker: data
+blocked_reason: No stored daily data file for ticker USO.
+direction_source: quoted
+needed_data:
+- USO daily bars for the rule window.
+notes:
+- 'Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14)) Max drawdown: 27% The trading rules Short USO
+  at the close before futures expiration. Cover the short position at the close of the first trading day after expiration
+  and immediately go long. Sell the long position at the close of the next day. Drawbacks of The Strategy'

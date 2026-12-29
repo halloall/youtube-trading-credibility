@@ -1,0 +1,64 @@
+{
+  "claim_id": "6d02f204679d9eac",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "01b9096878635d22",
+  "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+  "published_at": "2026-12-02T09:21:34Z",
+  "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+  "language": "en",
+  "quoted_text": "This opens up several interesting research opportunities: Should we only short individual stocks when the S&P 500 is below its 200-day moving average? Does combining an individual stock’s trend filter with an overall market trend filter improve short-selling strategies? Does shorting after two or three consecutive higher closes improve performance in bear markets?",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "bear market",
+  "entry_rule": "Should we only short individual stocks when the S&P 500 is below its 200-day moving average?",
+  "exit_rule": "Does combining an individual stock’s trend filter with an overall market trend filter improve short-selling strategies?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "Should we only short individual stocks when the S&P 500 is below its 200-day moving average?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

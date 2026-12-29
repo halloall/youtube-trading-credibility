@@ -1,0 +1,70 @@
+{
+  "claim_id": "807e5000b380eead",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "efe82e94d5da8c56",
+  "source_url": "https://quantifiedstrategies.substack.com/p/macro-trading-signals-for-stocks-bonds-and-currencies",
+  "published_at": "2026-12-09T09:21:11Z",
+  "title": "8 Macro Trading Signals for Stocks, Bonds and Currencies",
+  "language": "en",
+  "quoted_text": "The rule requires a reading above 3%. The first estimate is 2.8%, later revised to 3.1%. The live February decision is to leave the position unchanged. A backtest using the latest database may buy. The error is subtle because neither number is a data-entry mistake. The researcher needs the version that was available at the date of each decision.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A backtest using the latest database may buy. The error is subtle because neither number is a data-entry mistake.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The first estimate is 2.8%, later revised to 3.1%.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The rule requires a reading above 3%. The first estimate is 2.8%, later revised to 3.1%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%",
+      "2.8%",
+      "3.1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2113,
+    4460
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The rule requires a reading above 3%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

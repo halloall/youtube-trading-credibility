@@ -1,0 +1,79 @@
+{
+  "claim_id": "0d645d5fdf6b6c55",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "f69884950cae8121",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-7-thirty",
+  "published_at": "2026-11-16T03:44:50Z",
+  "title": "The Part Time Trader · Part 7: Thirty-Four Ways to Measure the Same Thing",
+  "language": "en",
+  "quoted_text": "None of the 34 factors passed all four tests. Five passed three, and they fell short in different places. The smoothed RSI and ATR-adjusted factors fell short on beating random or in the core US groups (a pretty bad sign I thought). The two trend-slope factors (Clenow and log-slope) fell short on ranking consistently, because they were weak in Australia (not a bad thing).",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Five passed three, and they fell short in different places. The smoothed RSI and ATR-adjusted factors fell short on beating random or in the core US groups (a pretty bad sign I thought).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "atr",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3882,
+    6256
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The smoothed RSI and ATR-adjusted factors fell short on beating random or in the core US groups (a pretty bad sign I thought)."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The smoothed RSI and ATR-adjusted factors fell short on beating random or in the core US groups (a pretty bad sign I thought)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

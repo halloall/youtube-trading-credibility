@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:32:23+00:00",
+  "generated_at": "2026-12-29T07:49:49+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -20,10 +20,10 @@
     "status"
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
-  "count": 34,
-  "done_count": 13,
+  "count": 43,
+  "done_count": 14,
   "no_signal_count": 2,
-  "blocked_count": 19,
+  "blocked_count": 27,
   "not_run_count": 0,
   "specs": [
     {
@@ -507,6 +507,46 @@
       "generated_at": "2026-12-29T07:32:12+00:00"
     },
     {
+      "claim_id": "59e8a56be6858dfd",
+      "channel": "Algomatic Trading Database",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 2,
+      "signals_rejected": 0,
+      "trades": 2,
+      "win_rate": 0.5,
+      "profit_factor": 0.7122636473385352,
+      "total_return": -0.003131444254276694,
+      "max_drawdown": 0.01088303311455711,
+      "random_control_percentile": 0.34,
+      "in_sample_return": -0.010883033114557072,
+      "out_of_sample_return": 0.007836877861562508,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "If I Started Algo Trading From Zero in 2027",
+      "spec_path": "specs/59e8a56be6858dfd.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 1,
+      "expectancy_R": -0.15230776264972323,
+      "avg_hold_bars": 1.0,
+      "exposure": 0.03333333333333333,
+      "benchmark_return": -0.042440995822971006,
+      "benchmark_max_drawdown": 0.11635240604828921,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.0001867927223812016,
+      "walk_forward_is_trades": 1,
+      "walk_forward_oos_trades": 1,
+      "result_json": "data/backtest/59e8a56be6858dfd.json",
+      "result_md": "docs/strategies/59e8a56be6858dfd.md",
+      "generated_at": "2026-12-29T07:48:30+00:00"
+    },
+    {
       "claim_id": "45e03c54e4d4f62c",
       "channel": "罗尼交易指南",
       "asset": "CL",
@@ -681,6 +721,32 @@
       "blocked_reason": "Transcript still leaves exact executable thresholds undefined: knife-catch key-support zones are discretionary (structure/supply-demand/Fib/trendline/prior highs-lows) with no numeric large-down-day or huge-volume threshold, and the RSI/volume divergence rule does not fix the divergence lookback, confirmation bar, stop, target or holding time."
     },
     {
+      "claim_id": "1162491b1c5cf85a",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+      "spec_path": "specs/1162491b1c5cf85a.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close)."
+    },
+    {
       "claim_id": "1476abb0f1665be8",
       "channel": "投机实验室",
       "asset": "QQQ",
@@ -711,6 +777,32 @@
       "blocked_reason": "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing."
     },
     {
+      "claim_id": "1b3648078f29bd3e",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "The Santa Claus Rally In Stocks",
+      "spec_path": "specs/1b3648078f29bd3e.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
+    },
+    {
       "claim_id": "38c841fa9b3a680e",
       "channel": "罗尼交易指南",
       "asset": "BTC-USD",
@@ -735,6 +827,32 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Transcript is discretionary chart commentary: the M2/trendline/neckline, swing anchors and measured-move target for the M-head are not defined with numeric rules or a fixed lookback, so no reproducible entry/stop/target can be fixed without guessing."
+    },
+    {
+      "claim_id": "4285d4e62ac719ae",
+      "channel": "Quantified Strategies",
+      "asset": "CL",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
+      "spec_path": "specs/4285d4e62ac719ae.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close)."
     },
     {
       "claim_id": "46fa43b22ad6b20d",
@@ -763,6 +881,32 @@
       "blocked_reason": "Transcript describes the custom 'volume support/resistance' indicator only qualitatively and does not define its pivot detection or the exact support/resistance line-selection rule, so the stop and resistance levels cannot be fixed without guessing."
     },
     {
+      "claim_id": "4780868ba7dbd38f",
+      "channel": "Quantified Strategies",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+      "spec_path": "specs/4780868ba7dbd38f.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close)."
+    },
+    {
       "claim_id": "4a2d64586f793f45",
       "channel": "The Rumers",
       "asset": "META",
@@ -789,6 +933,34 @@
       "venue": null,
       "side": null,
       "blocked_reason": "No stored '15m' data for META; the engine has no intraday series for this asset."
+    },
+    {
+      "claim_id": "526f7564a50744c0",
+      "channel": "Quantified Strategies",
+      "asset": "GOLD",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "data",
+      "needed_data": [
+        "GOLD daily bars for the rule window."
+      ],
+      "title": "Gold’s December–January Rally: What the Backtest Shows",
+      "spec_path": "specs/526f7564a50744c0.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "No stored daily data file for ticker GOLD."
     },
     {
       "claim_id": "609b561528766b13",
@@ -954,6 +1126,32 @@
       "blocked_reason": "No stored '1h' data for CL; the engine has no intraday series for this asset."
     },
     {
+      "claim_id": "943188fcdb64b070",
+      "channel": "Quantified Strategies",
+      "asset": "CL",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+      "spec_path": "specs/943188fcdb64b070.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
+    },
+    {
       "claim_id": "ac6a588f1f217c38",
       "channel": "投机实验室",
       "asset": null,
@@ -1117,6 +1315,34 @@
       "blocked_reason": "Asset or timeframe is missing from the rule, so no market data can be selected."
     },
     {
+      "claim_id": "ccef35102b853e9f",
+      "channel": "Quantified Strategies",
+      "asset": "USO",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "data",
+      "needed_data": [
+        "USO daily bars for the rule window."
+      ],
+      "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
+      "spec_path": "specs/ccef35102b853e9f.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "No stored daily data file for ticker USO."
+    },
+    {
       "claim_id": "f5f88f2fee09ca7b",
       "channel": "The Rumers",
       "asset": null,
@@ -1141,6 +1367,32 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Asset or timeframe is missing from the rule, so no market data can be selected."
+    },
+    {
+      "claim_id": "f96f6f1403e3a74a",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+      "spec_path": "specs/f96f6f1403e3a74a.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "No existing backtest target block matches the claim target rule (percentage)."
     }
   ],
   "blocked": [
@@ -1169,6 +1421,17 @@
       "needed_data": null
     },
     {
+      "claim_id": "1162491b1c5cf85a",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "spec_path": "specs/1162491b1c5cf85a.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close).",
+      "needed_data": null
+    },
+    {
       "claim_id": "1476abb0f1665be8",
       "asset": "QQQ",
       "timeframe": "1m",
@@ -1184,6 +1447,17 @@
       ]
     },
     {
+      "claim_id": "1b3648078f29bd3e",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "spec_path": "specs/1b3648078f29bd3e.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
+      "needed_data": null
+    },
+    {
       "claim_id": "38c841fa9b3a680e",
       "asset": "BTC-USD",
       "timeframe": "4h",
@@ -1192,6 +1466,17 @@
       "direction_source": null,
       "blocker": "rule",
       "blocked_reason": "Transcript is discretionary chart commentary: the M2/trendline/neckline, swing anchors and measured-move target for the M-head are not defined with numeric rules or a fixed lookback, so no reproducible entry/stop/target can be fixed without guessing.",
+      "needed_data": null
+    },
+    {
+      "claim_id": "4285d4e62ac719ae",
+      "asset": "CL",
+      "timeframe": "1d",
+      "spec_path": "specs/4285d4e62ac719ae.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close).",
       "needed_data": null
     },
     {
@@ -1206,6 +1491,17 @@
       "needed_data": null
     },
     {
+      "claim_id": "4780868ba7dbd38f",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "spec_path": "specs/4780868ba7dbd38f.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "No existing backtest exit condition matches the claim target rule (close).",
+      "needed_data": null
+    },
+    {
       "claim_id": "4a2d64586f793f45",
       "asset": "META",
       "timeframe": "15m",
@@ -1216,6 +1512,19 @@
       "blocked_reason": "No stored '15m' data for META; the engine has no intraday series for this asset.",
       "needed_data": [
         "META 15m bars for the rule window."
+      ]
+    },
+    {
+      "claim_id": "526f7564a50744c0",
+      "asset": "GOLD",
+      "timeframe": "1d",
+      "spec_path": "specs/526f7564a50744c0.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "data",
+      "blocked_reason": "No stored daily data file for ticker GOLD.",
+      "needed_data": [
+        "GOLD daily bars for the rule window."
       ]
     },
     {
@@ -1292,6 +1601,17 @@
       ]
     },
     {
+      "claim_id": "943188fcdb64b070",
+      "asset": "CL",
+      "timeframe": "1d",
+      "spec_path": "specs/943188fcdb64b070.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
+      "needed_data": null
+    },
+    {
       "claim_id": "ac6a588f1f217c38",
       "asset": null,
       "timeframe": "1d",
@@ -1365,6 +1685,19 @@
       "needed_data": null
     },
     {
+      "claim_id": "ccef35102b853e9f",
+      "asset": "USO",
+      "timeframe": "1d",
+      "spec_path": "specs/ccef35102b853e9f.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "data",
+      "blocked_reason": "No stored daily data file for ticker USO.",
+      "needed_data": [
+        "USO daily bars for the rule window."
+      ]
+    },
+    {
       "claim_id": "f5f88f2fee09ca7b",
       "asset": null,
       "timeframe": "1h",
@@ -1373,6 +1706,17 @@
       "direction_source": "quoted",
       "blocker": "rule",
       "blocked_reason": "Asset or timeframe is missing from the rule, so no market data can be selected.",
+      "needed_data": null
+    },
+    {
+      "claim_id": "f96f6f1403e3a74a",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "spec_path": "specs/f96f6f1403e3a74a.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "No existing backtest target block matches the claim target rule (percentage).",
       "needed_data": null
     }
   ]

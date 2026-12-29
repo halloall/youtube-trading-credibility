@@ -1,0 +1,52 @@
+{
+  "claim_id": "c240b1db88c88682",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a7ec4b4c20b4f21b",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/seeking-alpha-hedge-your-beta-with-python",
+  "published_at": "2022-11-25T00:00:00Z",
+  "title": "PyQuant News: Seeking alpha? Hedge your beta with Python",
+  "language": "en",
+  "quoted_text": "Hedging beta will result in a portfolio with returns close to 0 because alpha is close to 0. The first step is to construct a beta-hedged portfolio. This says “be short a number of shares in the market equal to the beta plus TSLA.” Since we’re beta hedged (market neutral) you should expect that the portfolio returns closely resemble that of TSLA.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

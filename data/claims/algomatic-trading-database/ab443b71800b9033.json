@@ -1,0 +1,86 @@
+{
+  "claim_id": "ab443b71800b9033",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "825c246b1cec4d91",
+  "source_url": "https://algomatictrading.substack.com/p/8-simple-entry-signals-for-trend",
+  "published_at": "2026-09-20T07:01:30Z",
+  "title": "8 Simple Entry Signals for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "Thanks for reading! Subscribe for free to receive new posts and support my work. 1. Moving Average Cross Entry: When a fast moving average crosses above a slow moving average. This is probably the most common trend-following entry and for a good reason. For example, buy when the 20-period moving average crosses above the 50-period moving average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Entry: When a fast moving average crosses above a slow moving average. This is probably the most common trend-following entry and for a good reason.",
+  "exit_rule": "Their effectiveness depends on multiple things like the market, timeframe and exit rules and even if you probably won’t reach the profitability that these crossovers had 30-40 years ago they can still be effective. This is the entry half of the classic Turtle Trading system and it pairs naturally with the Donchian exit from the last post (11 Essential Exits for Trend-Following).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2217
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": 20.0,
+        "value": null,
+        "text": "For example, buy when the 20-period moving average crosses above the 50-period moving average."
+      },
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": 50.0,
+        "value": null,
+        "text": "For example, buy when the 20-period moving average crosses above the 50-period moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Their effectiveness depends on multiple things like the market, timeframe and exit rules and even if you probably won’t reach the profitability that these crossovers had 30-40 years ago they can still be effective."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

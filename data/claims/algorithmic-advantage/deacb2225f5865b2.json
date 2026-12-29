@@ -1,0 +1,61 @@
+{
+  "claim_id": "deacb2225f5865b2",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "86bf80a0759f1d39",
+  "source_url": "https://algoadvantage.substack.com/p/053-martyn-tinsley-walk-forward-correlation",
+  "published_at": "2026-05-26T03:22:18Z",
+  "title": "053 - Martyn Tinsley - Walk Forward Correlation: A New Tool for Robust Strategy Design!",
+  "language": "en",
+  "quoted_text": "Martyn is in the Collective, along with 80 other very bright traders & experienced managers. There’s a three-day free trial so it’s worth checking out! The bonus section with Martyn covers his entire 14-step process for robust strategy development! What WFC actually measures WFC computes the correlation between in-sample and out-of-sample results across the full parameter grid.",
+  "asset_class": "equity",
+  "assets": [
+    "WFC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The bonus section with Martyn covers his entire 14-step process for robust strategy development!",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "WFC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The bonus section with Martyn covers his entire 14-step process for robust strategy development!"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

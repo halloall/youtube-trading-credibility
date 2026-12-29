@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T07:31:52+00:00",
+  "generated_at": "2026-12-29T07:50:33+00:00",
   "source": "data/claims/index.jsonl",
-  "testable_claims": 412,
-  "cluster_count": 132,
+  "testable_claims": 473,
+  "cluster_count": 151,
   "thresholds": {
     "shingle_size": 3,
     "shingle_jaccard": 0.55,
@@ -10,6 +10,13 @@
   },
   "representative_selection": "completeness of rules_normalised desc, quote length desc, claim_id asc",
   "by_channel": {
+    "algomatic-trading-database": {
+      "channel": "Algomatic Trading Database",
+      "channel_id": "web-algomatictrading",
+      "testable_claims": 1,
+      "clusters": 1,
+      "repeated_clusters": 0
+    },
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
       "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
@@ -17,12 +24,19 @@
       "clusters": 10,
       "repeated_clusters": 5
     },
+    "quantified-strategies": {
+      "channel": "Quantified Strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "testable_claims": 24,
+      "clusters": 11,
+      "repeated_clusters": 4
+    },
     "speculation-lab": {
       "channel": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "testable_claims": 381,
-      "clusters": 113,
-      "repeated_clusters": 78
+      "testable_claims": 417,
+      "clusters": 120,
+      "repeated_clusters": 81
     },
     "the-rumers": {
       "channel": "The Rumers",
@@ -33,6 +47,95 @@
     }
   },
   "clusters": [
+    {
+      "cluster_id": "cl_533713d4178f",
+      "channel": "Algomatic Trading Database",
+      "channel_slug": "algomatic-trading-database",
+      "channel_id": "web-algomatictrading",
+      "representative_claim_id": "59e8a56be6858dfd",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "59e8a56be6858dfd"
+      ],
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back. You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.",
+      "completeness": 11,
+      "quote_length": 382,
+      "representative": {
+        "claim_id": "59e8a56be6858dfd",
+        "channel": "Algomatic Trading Database",
+        "channel_id": "web-algomatictrading",
+        "source_type": "blog",
+        "source_id": "22d46d7f5ea388a9",
+        "source_url": "https://algomatictrading.substack.com/p/if-i-started-algo-trading-from-zero",
+        "published_at": "2026-12-13T08:02:01Z",
+        "title": "If I Started Algo Trading From Zero in 2027",
+        "language": "en",
+        "quoted_text": "If I could only build one strategy in my first year, it would be a simple daily mean reversion strategy on a stock index, such as the S&P 500 or the Nasdaq 100. The idea is easy to explain: in a long-term uptrend, short-term selloffs tend to get bought. You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY",
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": "range",
+        "entry_rule": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.",
+        "exit_rule": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "algomatic-trading-database"
+      }
+    },
     {
       "cluster_id": "cl_b72c64e9984e",
       "channel": "罗尼交易指南",
@@ -1189,6 +1292,1040 @@
       }
     },
     {
+      "cluster_id": "cl_065ff0aafcfa",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "4780868ba7dbd38f",
+      "repeat_count": 8,
+      "member_claim_ids": [
+        "4780868ba7dbd38f",
+        "5480611e380b8a47",
+        "9e94d679be19444a",
+        "a35d814ba5f974b0",
+        "c439e3fd426bb635",
+        "c92189cd56c7c913",
+        "c9603be479c5e50b",
+        "d8c56c6818576de2"
+      ],
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "For the one-day test, we buy at the open and sell at the close on the day before inclusion. Sell at the close on the last trading day before official index inclusion.",
+      "completeness": 11,
+      "quote_length": 368,
+      "representative": {
+        "claim_id": "4780868ba7dbd38f",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "2caa8b295831fb13",
+        "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+        "published_at": "2026-12-22T10:21:05Z",
+        "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+        "language": "en",
+        "quoted_text": "Sell at the close on the last trading day before official index inclusion. We test entry points ranging from 1 to 21 trading days before inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion. We allocate 5% of our equity to each position and include commissions of 0.03% per transaction. This means a lot of idle capital",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "We test entry points ranging from 1 to 21 trading days before inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion.",
+        "exit_rule": "Sell at the close on the last trading day before official index inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "5%",
+            "0.03%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1011,
+          3381
+        ],
+        "context_fill_parts": [
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "For the one-day test, we buy at the open and sell at the close on the day before inclusion."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Sell at the close on the last trading day before official index inclusion."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_aff8bf26277d",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "1162491b1c5cf85a",
+      "repeat_count": 5,
+      "member_claim_ids": [
+        "0be711e1056ed281",
+        "1162491b1c5cf85a",
+        "76c51c27e9780e8c",
+        "87699d90fd0fb1e7",
+        "c7f82bf75c01585e"
+      ],
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "Backtest #2: Short selling below the 200-day moving average SPY must close below its 200-day moving average before we initiate a short position. Cover the short position at the close of the following trading day.",
+      "completeness": 20,
+      "quote_length": 383,
+      "representative": {
+        "claim_id": "1162491b1c5cf85a",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "01b9096878635d22",
+        "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+        "published_at": "2026-12-02T09:21:34Z",
+        "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+        "language": "en",
+        "quoted_text": "But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position. All the other trading rules remain unchanged. We use the 200-day moving average as a simple proxy for the underlying market regime.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "regime": "bear market",
+        "entry_rule": "But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average",
+        "exit_rule": "Cover the short position at the close of the following trading day.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "moving_average"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1700,
+          4087
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "indicator_condition",
+              "indicator": "MA",
+              "operator": "below",
+              "period": 200.0,
+              "value": null,
+              "text": "Backtest #2: Short selling below the 200-day moving average"
+            },
+            {
+              "block": "indicator_condition",
+              "indicator": "MA",
+              "operator": "below",
+              "period": 200.0,
+              "value": null,
+              "text": "SPY must close below its 200-day moving average before we initiate a short position."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Cover the short position at the close of the following trading day."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_c0ac58b84b15",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "526f7564a50744c0",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "526f7564a50744c0",
+        "9e569bad1fd53c1f"
+      ],
+      "asset": "GOLD",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first trading day in January after calendar day 15.",
+      "completeness": 11,
+      "quote_length": 382,
+      "representative": {
+        "claim_id": "526f7564a50744c0",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "5da3918f9b4572b3",
+        "source_url": "https://quantifiedstrategies.substack.com/p/golds-decemberjanuary-rally-what",
+        "published_at": "2026-12-08T08:25:13Z",
+        "title": "Gold’s December–January Rally: What the Backtest Shows",
+        "language": "en",
+        "quoted_text": "The risk appetite tends to increase, which is typical around holidays (in general). Trading Rules The trading rules are pretty simple: Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first trading day in January after calendar day 15. This simple rule has generated strong returns considering the little time you spend invested:",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "Buy at the close on the first trading day after calendar day 15 in December.",
+        "exit_rule": "Sell at the close on the first trading day in January after calendar day 15.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": "The risk appetite tends to increase, which is typical around holidays (in general).",
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          2085
+        ],
+        "context_fill_parts": [
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Buy at the close on the first trading day after calendar day 15 in December."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Sell at the close on the first trading day in January after calendar day 15."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_89dbf0cc5cea",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "ccef35102b853e9f",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "b873eff3008be97c",
+        "ccef35102b853e9f"
+      ],
+      "asset": "USO",
+      "timeframe": "daily",
+      "direction": "both",
+      "rule_text": "Short USO at the close before futures expiration. Cover the short position at the close of the first trading day after expiration and immediately go long.",
+      "completeness": 11,
+      "quote_length": 344,
+      "representative": {
+        "claim_id": "ccef35102b853e9f",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "255fa6ca167ec323",
+        "source_url": "https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness",
+        "published_at": "2026-12-18T07:32:32Z",
+        "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
+        "language": "en",
+        "quoted_text": "Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14)) Max drawdown: 27% The trading rules Short USO at the close before futures expiration. Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day. Drawbacks of The Strategy",
+        "asset_class": "etf",
+        "assets": [
+          "USO"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "Cover the short position at the close of the first trading day after expiration and immediately go long.",
+        "exit_rule": "Sell the long position at the close of the next day.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": "Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14))",
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": "Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14)) Max drawdown: 27%",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": 37.0,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "37%",
+            "27%"
+          ]
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "USO",
+          "timeframe": "daily",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Short USO at the close before futures expiration."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Cover the short position at the close of the first trading day after expiration and immediately go long."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_0cb454751b5c",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "f96f6f1403e3a74a",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "f96f6f1403e3a74a"
+      ],
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+      "completeness": 14,
+      "quote_length": 323,
+      "representative": {
+        "claim_id": "f96f6f1403e3a74a",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "a82ff0a70a5009c0",
+        "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+        "published_at": "2026-12-17T10:34:34Z",
+        "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+        "language": "en",
+        "quoted_text": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. The profit factor for holding a long position on this day is only 0.64.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY",
+          "CL"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+        "exit_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": 0.15,
+          "multiple": null,
+          "trade_count": 248,
+          "period": null,
+          "raw": [
+            "0.15%",
+            "248 trades"
+          ]
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "close",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": "above",
+            "period": null,
+            "value": 0.15,
+            "unit": "percent",
+            "fraction": null,
+            "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_3fb20e9fd070",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "4285d4e62ac719ae",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "4285d4e62ac719ae"
+      ],
+      "asset": "CL",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below: Cover the short position at the close of the first trading day after expiration and immediately go long.",
+      "completeness": 12,
+      "quote_length": 308,
+      "representative": {
+        "claim_id": "4285d4e62ac719ae",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "255fa6ca167ec323",
+        "source_url": "https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness",
+        "published_at": "2026-12-18T07:32:32Z",
+        "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
+        "language": "en",
+        "quoted_text": "However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below: Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading strategy? The strategy has the following performance statistics:",
+        "asset_class": "futures",
+        "assets": [
+          "CL"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading strategy?",
+        "exit_rule": "Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1508
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "CL",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": null,
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below:"
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Cover the short position at the close of the first trading day after expiration and immediately go long."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_5e32b7a9bb45",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "1b3648078f29bd3e",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "1b3648078f29bd3e"
+      ],
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Buy at the close on the third Friday of December. Sell at the close on the third trading day of January.",
+      "completeness": 11,
+      "quote_length": 356,
+      "representative": {
+        "claim_id": "1b3648078f29bd3e",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "77375a109ab3f263",
+        "source_url": "https://quantifiedstrategies.substack.com/p/the-santa-claus-rally-in-stocks",
+        "published_at": "2026-12-10T08:28:14Z",
+        "title": "The Santa Claus Rally In Stocks",
+        "language": "en",
+        "quoted_text": "Paid subscribers can browse hundreds of strategy ideas, backtests, and articles on rule-based trading. The Santa Claus Rally In Stocks We backtested the following trading rules: Buy at the close on the third Friday of December. Sell at the close on the third trading day of January. Since 1960 we get the following equity curve for the S&P 500: Performance",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "Buy at the close on the third Friday of December.",
+        "exit_rule": "Sell at the close on the third trading day of January.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Buy at the close on the third Friday of December."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Sell at the close on the third trading day of January."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_358bbece53a5",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "943188fcdb64b070",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "943188fcdb64b070"
+      ],
+      "asset": "CL",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "We buy USO at the close of the first trading day after WTI crude oil futures expiration. We sell at the close of the following trading day.",
+      "completeness": 11,
+      "quote_length": 329,
+      "representative": {
+        "claim_id": "943188fcdb64b070",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "a82ff0a70a5009c0",
+        "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+        "published_at": "2026-12-17T10:34:34Z",
+        "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+        "language": "en",
+        "quoted_text": "Crude oil futures expiration trading strategy Based on the results above, we backtested the following simple trading rules: We buy USO at the close of the first trading day after WTI crude oil futures expiration. We sell at the close of the following trading day. There are no technical indicators, trend filters, or stop-losses.",
+        "asset_class": "futures",
+        "assets": [
+          "CL",
+          "USO"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "We buy USO at the close of the first trading day after WTI crude oil futures expiration.",
+        "exit_rule": "We sell at the close of the following trading day.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "CL",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "We buy USO at the close of the first trading day after WTI crude oil futures expiration."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "We sell at the close of the following trading day."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_8275a27c0d61",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "87b46f83d5bd132c",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "87b46f83d5bd132c"
+      ],
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index. Buying and holding for 5 days returns the following equity curve:",
+      "completeness": 9,
+      "quote_length": 400,
+      "representative": {
+        "claim_id": "87b46f83d5bd132c",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "2caa8b295831fb13",
+        "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+        "published_at": "2026-12-22T10:21:05Z",
+        "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+        "language": "en",
+        "quoted_text": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index. The purpose of the backtest is to determine whether stocks continue to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from index funds and ETFs disappears.",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index. The purpose of the backtest is to determine whether stocks continue to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from index funds and ETFs disappears.",
+        "exit_rule": "Buying and holding for 5 days returns the following equity curve:",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          2530,
+          4469
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "timeframe",
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "Buying and holding for 5 days returns the following equity curve:"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_0cca066aea00",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "981f993b53252bfe",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "981f993b53252bfe"
+      ],
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "We buy when it is included and sell after N days. We buy when it is included and sell after N days.",
+      "completeness": 9,
+      "quote_length": 398,
+      "representative": {
+        "claim_id": "981f993b53252bfe",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "2caa8b295831fb13",
+        "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+        "published_at": "2026-12-22T10:21:05Z",
+        "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+        "language": "en",
+        "quoted_text": "We buy when it is included and sell after N days. When do we know a stock gets included? According to the Nasdaq website, for the Nasdaq-100, we normally know which stocks will be included six trading days before they officially enter the index. According to Nasdaq’s official methodology, the annual reconstitution follows this schedule: Selection reference date: The last trading day of November.",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "We buy when it is included and sell after N days. According to the Nasdaq website, for the Nasdaq-100, we normally know which stocks will be included six trading days before they officially enter the index.",
+        "exit_rule": "We buy when it is included and sell after N days.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "We buy when it is included and sell after N days."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "We buy when it is included and sell after N days."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_78c702895677",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "5f20080ff1a1c2b7",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "5f20080ff1a1c2b7"
+      ],
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "We buy delisted stocks N days before it gets included in Nasdaq-100 We buy when it is included and sell after N days.",
+      "completeness": 9,
+      "quote_length": 251,
+      "representative": {
+        "claim_id": "5f20080ff1a1c2b7",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "2caa8b295831fb13",
+        "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+        "published_at": "2026-12-22T10:21:05Z",
+        "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+        "language": "en",
+        "quoted_text": "In this article, we only look at the Nasdaq-100. Trading rules We backtest two strategies: We buy delisted stocks N days before it gets included in Nasdaq-100 and We buy when it is included and sell after N days. When do we know a stock gets included?",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "We buy delisted stocks N days before it gets included in Nasdaq-100 We buy when it is included and sell after N days.",
+        "exit_rule": "We buy when it is included and sell after N days.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "We buy delisted stocks N days before it gets included in Nasdaq-100"
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "We buy when it is included and sell after N days."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
       "cluster_id": "cl_fa34784e8168",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -1355,12 +2492,12 @@
       }
     },
     {
-      "cluster_id": "cl_cda645927eab",
+      "cluster_id": "cl_b64fe2cb0fb8",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
       "representative_claim_id": "67fe9990807db390",
-      "repeat_count": 21,
+      "repeat_count": 22,
       "member_claim_ids": [
         "0143249456f09bb3",
         "0c966a63de8eba1e",
@@ -1380,6 +2517,7 @@
         "a39a8793cb5b489c",
         "ca89839ad3700962",
         "d65052ed24db74a5",
+        "d6de9fb6bf3976e2",
         "d9f1c8a98381c4ac",
         "dc51abb6d07af55a",
         "fd83dd46177678eb"
@@ -1525,12 +2663,12 @@
       }
     },
     {
-      "cluster_id": "cl_1d953713591b",
+      "cluster_id": "cl_e58f2be92934",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "ac6a588f1f217c38",
-      "repeat_count": 16,
+      "representative_claim_id": "921b04b5d62ebc15",
+      "repeat_count": 21,
       "member_claim_ids": [
         "0f3c79856befc7ae",
         "1bef4133d10f8d5e",
@@ -1538,47 +2676,51 @@
         "2065479bfebc31ed",
         "4115049a406f5de8",
         "5109df869bb0a3bc",
+        "52d890c982083a11",
         "5cb909690ad6c925",
+        "6083acc44ddb8968",
         "64e0f0162fb14438",
         "8ff03789c62de40a",
+        "921b04b5d62ebc15",
         "a99152bd405852c3",
         "ac6a588f1f217c38",
         "c981ff29df0cef99",
+        "cc1846b029c1f5b3",
         "d0f5711d953bad23",
         "d5bd66e125fa8865",
         "da840b9d27b2b8a7",
-        "ec48f85bc3e174fd"
+        "ec48f85bc3e174fd",
+        "fb55363f4f01c31e"
       ],
       "asset": null,
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
-      "completeness": 33,
-      "quote_length": 269,
+      "rule_text": "带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢 赢亏比至少要在1比1以上 进入空头的规则是 在一波上涨中 4个随机指标全部都在80的超买线上方 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+      "completeness": 34,
+      "quote_length": 274,
       "representative": {
-        "claim_id": "ac6a588f1f217c38",
+        "claim_id": "921b04b5d62ebc15",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
         "source_type": "video",
-        "source_id": "T1CawPmNG-0",
-        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+        "source_id": "HRCwZPlBATQ",
+        "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
         "published_at": null,
-        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+        "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
         "language": "zh-Hans",
-        "quoted_text": "越标准越好 这表示卖方的抛压正在减弱 买方的力量在逐渐增加 如果整理区间的形态 在日线或周线图上形成了高锦旗型 扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 仓位分配方面 在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1%",
+        "quoted_text": "带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢 赢亏比至少要在1比1以上 进入空头的规则是 在一波上涨中 4个随机指标全部都在80的超买线上方",
         "asset_class": null,
         "assets": [],
         "timeframe": "daily",
         "direction": "long",
-        "regime": "区间",
-        "entry_rule": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入",
-        "exit_rule": null,
-        "stop_rule": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 但是止损的宽度 不能超过平均日波动幅度ADL 或平均真实波幅ATR的值 也就是说 如果一只股票的ADR是5%",
-        "target_rule": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
-        "risk_rule": "仓位分配方面 在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1%",
+        "regime": null,
+        "entry_rule": "这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢",
+        "exit_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+        "stop_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+        "target_rule": null,
+        "risk_rule": null,
         "filters": [
-          "moving_average",
-          "breakout"
+          "divergence"
         ],
         "costs_mentioned": false,
         "claimed_result": null,
@@ -1588,22 +2730,18 @@
           "multiple": null,
           "trade_count": null,
           "period": null,
-          "raw": [
-            "10%",
-            "20%",
-            "0.25%",
-            "1%"
-          ]
+          "raw": []
         },
         "filled_from_context": true,
         "context_fill_range": [
           0,
-          1921
+          2134
         ],
         "context_fill_parts": [
           "stop",
-          "target",
-          "target_or_exit"
+          "exit",
+          "target_or_exit",
+          "timeframe"
         ],
         "rules_normalised": {
           "asset": null,
@@ -1611,61 +2749,242 @@
           "direction": "long",
           "entry_blocks": [
             {
-              "block": "breakout",
+              "block": "price_action",
               "indicator": "price",
-              "operator": "breaks_above",
+              "operator": "below",
               "period": null,
               "value": null,
-              "text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现"
+              "text": "带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低"
+            },
+            {
+              "block": "divergence",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置"
+            },
+            {
+              "block": "divergence",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
             },
             {
               "block": "breakout",
-              "indicator": "MA",
-              "operator": "breaks_above",
+              "indicator": "low",
+              "operator": "breaks_below",
               "period": null,
               "value": null,
-              "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
+              "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
             },
             {
-              "block": "indicator_condition",
-              "indicator": "MA",
-              "operator": "breaks_above",
+              "block": "divergence",
+              "indicator": null,
+              "operator": null,
               "period": null,
               "value": null,
-              "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
+              "text": "就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢"
             },
             {
-              "block": "breakout",
-              "indicator": "close",
-              "operator": "breaks_above",
+              "block": "price_action",
+              "indicator": null,
+              "operator": "above",
               "period": null,
               "value": null,
-              "text": "可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入"
+              "text": "赢亏比至少要在1比1以上 进入空头的规则是 在一波上涨中 4个随机指标全部都在80的超买线上方"
             }
           ],
           "stop_rule": {
             "block": "price_level",
-            "indicator": "low",
+            "indicator": "close",
             "operator": "above",
             "period": null,
             "value": null,
             "unit": "price",
-            "text": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近"
+            "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
           },
           "target_rule": {
-            "block": "price_level",
-            "indicator": "level",
+            "block": "exit_condition",
+            "indicator": null,
             "operator": null,
             "period": null,
             "value": null,
-            "unit": "price",
+            "unit": null,
             "fraction": null,
-            "text": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
+            "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
           }
         },
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.8,
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_abb984044ce1",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "bfe9380bddfa7940",
+      "repeat_count": 16,
+      "member_claim_ids": [
+        "2451b597e3e2f822",
+        "36c8b856bbe5a0f3",
+        "379ba5de8f0d8d81",
+        "61212233ec76ceb7",
+        "bba3455339b40498",
+        "bfe9380bddfa7940",
+        "c6ba23b82c438bbe",
+        "cab3112311184766",
+        "ce3fa882e6ade30d",
+        "d3e427fa18588940",
+        "d79677b215983ac1",
+        "daa6bc9c8d34da4d",
+        "e7341ae2fb063222",
+        "fac8024379ebfd05",
+        "fc79c741ddf2dced",
+        "fe8b2ff5ec958bb9"
+      ],
+      "asset": "QQQ",
+      "timeframe": "5m",
+      "direction": "long",
+      "rule_text": "也分不清什么是陷阱 能赚钱的秘密不在于功而在于手 有些细节能让它避开绝大多数的假突破 而这些是很少有人讲的 接下来我就把他这套突破 回彩结合自指数公正的策略泄露给各位 哪怕你是个交易老手 这次也绝对会让你对突破交易 有一个全新的认识 首先我们要纠正一个做法 很多人做突破总是被套的原因 是他们总是在追高 经常一突破就要开单 那样被套住的概率非常高 因为真突破往往只有一次 假突破却有很多 那是给散户准备的踏空恐惧陷阱 成功率很低 所以我们不再突破K线买入 而是在回采关键位置的时候再考虑买入 这里的关键位置只有两个 成功率很低 所以我们不再突破K线买入 而是在回采关键位置的时候再考虑买入 这里的关键位置只有两个 如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1 平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+      "completeness": 38,
+      "quote_length": 257,
+      "representative": {
+        "claim_id": "bfe9380bddfa7940",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "PqveSaOuVXg",
+        "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+        "published_at": null,
+        "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+        "language": "zh-Hans",
+        "quoted_text": "也分不清什么是陷阱 能赚钱的秘密不在于功而在于手 有些细节能让它避开绝大多数的假突破 而这些是很少有人讲的 接下来我就把他这套突破 回彩结合自指数公正的策略泄露给各位 哪怕你是个交易老手 这次也绝对会让你对突破交易 有一个全新的认识 首先我们要纠正一个做法 很多人做突破总是被套的原因 是他们总是在追高 经常一突破就要开单 那样被套住的概率非常高 因为真突破往往只有一次 假突破却有很多 那是给散户准备的踏空恐惧陷阱 成功率很低 所以我们不再突破K线买入 而是在回采关键位置的时候再考虑买入 这里的关键位置只有两个",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ",
+          "SPY"
+        ],
+        "timeframe": "5m",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "成功率很低 所以我们不再突破K线买入 而是在回采关键位置的时候再考虑买入 这里的关键位置只有两个",
+        "exit_rule": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+        "stop_rule": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1 有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "breakout"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "也分不清什么是陷阱 能赚钱的秘密不在于功而在于手 有些细节能让它避开绝大多数的假突破 而这些是很少有人讲的 接下来我就把他这套突破 回彩结合自指数公正的策略泄露给各位 哪怕你是个交易老手 这次也绝对会让你对突破交易",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": 1,
+          "period": null,
+          "raw": [
+            "只有一次"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          191,
+          1448
+        ],
+        "context_fill_parts": [
+          "stop",
+          "exit",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "5m",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "也分不清什么是陷阱 能赚钱的秘密不在于功而在于手 有些细节能让它避开绝大多数的假突破 而这些是很少有人讲的"
+            },
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "接下来我就把他这套突破 回彩结合自指数公正的策略泄露给各位 哪怕你是个交易老手 这次也绝对会让你对突破交易"
+            },
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "有一个全新的认识 首先我们要纠正一个做法 很多人做突破总是被套的原因 是他们总是在追高 经常一突破就要开单"
+            },
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "那样被套住的概率非常高 因为真突破往往只有一次 假突破却有很多 那是给散户准备的踏空恐惧陷阱"
+            },
+            {
+              "block": "breakout",
+              "indicator": "level",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "成功率很低 所以我们不再突破K线买入 而是在回采关键位置的时候再考虑买入 这里的关键位置只有两个"
+            },
+            {
+              "block": "price_action",
+              "indicator": "SUPPORT_RESISTANCE",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "成功率很低 所以我们不再突破K线买入 而是在回采关键位置的时候再考虑买入 这里的关键位置只有两个"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.95,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -1829,60 +3148,54 @@
       }
     },
     {
-      "cluster_id": "cl_64e356349945",
+      "cluster_id": "cl_17cca5f5e1a9",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "cab3112311184766",
+      "representative_claim_id": "c89b981149f808b9",
       "repeat_count": 12,
       "member_claim_ids": [
-        "2451b597e3e2f822",
-        "36c8b856bbe5a0f3",
-        "61212233ec76ceb7",
-        "c6ba23b82c438bbe",
-        "cab3112311184766",
-        "ce3fa882e6ade30d",
-        "d3e427fa18588940",
-        "d79677b215983ac1",
-        "daa6bc9c8d34da4d",
-        "e7341ae2fb063222",
-        "fc79c741ddf2dced",
-        "fe8b2ff5ec958bb9"
+        "008213b7553d59f9",
+        "181bf4e376c28bc8",
+        "287d82a8e60ae90f",
+        "48fd64f60f97ae7c",
+        "623a2aef60edeb3d",
+        "6eb5185caef353c4",
+        "7b28ac31ee20d18e",
+        "a76581cd796d9479",
+        "b2a21ac0b7bbcad7",
+        "b3fa448947898597",
+        "c89b981149f808b9",
+        "f62c8bb64976f21d"
       ],
-      "asset": "QQQ",
-      "timeframe": "5m",
-      "direction": "long",
-      "rule_text": "这只股票又涨了四成 第二笔是突破 二零二四年 11 月的 SOFI 它先从七块涨到十一块上下 月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱 月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱 股价收到了九 EMA 下面 第二天盘中一掉头 他在十五块四毛一全部卖掉 这一批是十九个 R",
-      "completeness": 25,
-      "quote_length": 228,
+      "asset": null,
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+      "completeness": 28,
+      "quote_length": 256,
       "representative": {
-        "claim_id": "cab3112311184766",
+        "claim_id": "c89b981149f808b9",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
         "source_type": "video",
-        "source_id": "Y7Xb8LjXacI",
-        "source_url": "https://www.youtube.com/watch?v=Y7Xb8LjXacI",
+        "source_id": "T1CawPmNG-0",
+        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
         "published_at": null,
-        "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
+        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
         "language": "zh-Hans",
-        "quoted_text": "这只股票又涨了四成 第二笔是突破 二零二四年 11 月的 SOFI 它先从七块涨到十一块上下 横了一个多星期 最后三天贴着九 EMA 回落 最高点一天比一天低 最后一天是十一块一毛三 11 月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱 距离百分之一点九七 这时候整理区的最高点十一块五还在头顶 他没有等 三天后涨到十二块五毛二 他卖了八分之一 这一批是六个 R 剩下的一直拿着 12 月 9 日",
-        "asset_class": "etf",
-        "assets": [
-          "QQQ",
-          "IWM"
-        ],
-        "timeframe": "5m",
-        "direction": "long",
+        "quoted_text": "幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "daily",
+        "direction": "short",
         "regime": null,
-        "entry_rule": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱",
-        "exit_rule": "股价收到了九 EMA 下面 第二天盘中一掉头 他在十五块四毛一全部卖掉 这一批是十九个 R R 9 月 29 日趁着上涨把剩下的全部卖掉 二十七个 R 卖完以后",
-        "stop_rule": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱",
+        "entry_rule": "幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开",
+        "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+        "stop_rule": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
         "target_rule": null,
-        "risk_rule": "距离百分之一点九七 这时候整理区的最高点十一块五还在头顶 他没有等 三天后涨到十二块五毛二",
-        "filters": [
-          "ema",
-          "breakout"
-        ],
+        "risk_rule": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位",
+        "filters": [],
         "costs_mentioned": false,
         "claimed_result": null,
         "claimed_numbers": {
@@ -1891,66 +3204,71 @@
           "multiple": null,
           "trade_count": null,
           "period": null,
-          "raw": [
-            "百分之一"
-          ]
+          "raw": []
         },
         "filled_from_context": true,
         "context_fill_range": [
-          3863,
-          5091
+          10834,
+          13090
         ],
         "context_fill_parts": [
+          "stop",
           "exit",
-          "target_or_exit",
-          "asset",
-          "timeframe"
+          "target_or_exit"
         ],
         "rules_normalised": {
-          "asset": "QQQ",
-          "timeframe": "5m",
-          "direction": "long",
+          "asset": null,
+          "timeframe": "daily",
+          "direction": "short",
           "entry_blocks": [
             {
               "block": "breakout",
-              "indicator": null,
-              "operator": "breaks_above",
+              "indicator": "close",
+              "operator": "breaks_below",
               "period": null,
               "value": null,
-              "text": "这只股票又涨了四成 第二笔是突破 二零二四年 11 月的 SOFI 它先从七块涨到十一块上下"
+              "text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开"
             },
             {
-              "block": "price_action",
-              "indicator": "open",
-              "operator": "below",
+              "block": "breakout",
+              "indicator": "high",
+              "operator": "breaks_below",
               "period": null,
               "value": null,
-              "text": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱"
+              "text": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后"
+            },
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方"
             }
           ],
           "stop_rule": {
             "block": "price_level",
-            "indicator": "open",
-            "operator": "below",
+            "indicator": "price",
+            "operator": null,
             "period": null,
             "value": null,
             "unit": "price",
-            "text": "月 5 日开盘六七分钟 股价涨过了这个最高点 他在十一块一毛六买入 止损十块九毛四 在当天最低点下面一分钱"
+            "text": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局"
           },
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "EMA",
-            "operator": "below",
+            "indicator": "close",
+            "operator": "above",
             "period": null,
             "value": null,
             "unit": "price",
-            "fraction": 1.0,
-            "text": "股价收到了九 EMA 下面 第二天盘中一掉头 他在十五块四毛一全部卖掉 这一批是十九个 R"
+            "fraction": null,
+            "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
           }
         },
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -2128,133 +3446,6 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.9,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "speculation-lab"
-      }
-    },
-    {
-      "cluster_id": "cl_7c1f3b8ca5fb",
-      "channel": "投机实验室",
-      "channel_slug": "speculation-lab",
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "c89b981149f808b9",
-      "repeat_count": 11,
-      "member_claim_ids": [
-        "181bf4e376c28bc8",
-        "287d82a8e60ae90f",
-        "48fd64f60f97ae7c",
-        "623a2aef60edeb3d",
-        "6eb5185caef353c4",
-        "7b28ac31ee20d18e",
-        "a76581cd796d9479",
-        "b2a21ac0b7bbcad7",
-        "b3fa448947898597",
-        "c89b981149f808b9",
-        "f62c8bb64976f21d"
-      ],
-      "asset": null,
-      "timeframe": "daily",
-      "direction": "short",
-      "rule_text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
-      "completeness": 28,
-      "quote_length": 256,
-      "representative": {
-        "claim_id": "c89b981149f808b9",
-        "channel": "投机实验室",
-        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-        "source_type": "video",
-        "source_id": "T1CawPmNG-0",
-        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
-        "published_at": null,
-        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
-        "language": "zh-Hans",
-        "quoted_text": "幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方",
-        "asset_class": null,
-        "assets": [],
-        "timeframe": "daily",
-        "direction": "short",
-        "regime": null,
-        "entry_rule": "幅度也会非常可观 第二步要等价格真正的出现阴线 再考虑入场 不能提前预判 也不能感觉价格涨的太多 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开",
-        "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
-        "stop_rule": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
-        "target_rule": null,
-        "risk_rule": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位",
-        "filters": [],
-        "costs_mentioned": false,
-        "claimed_result": null,
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": []
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          10834,
-          13090
-        ],
-        "context_fill_parts": [
-          "stop",
-          "exit",
-          "target_or_exit"
-        ],
-        "rules_normalised": {
-          "asset": null,
-          "timeframe": "daily",
-          "direction": "short",
-          "entry_blocks": [
-            {
-              "block": "breakout",
-              "indicator": "close",
-              "operator": "breaks_below",
-              "period": null,
-              "value": null,
-              "text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开"
-            },
-            {
-              "block": "breakout",
-              "indicator": "high",
-              "operator": "breaks_below",
-              "period": null,
-              "value": null,
-              "text": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后"
-            },
-            {
-              "block": "breakout",
-              "indicator": "price",
-              "operator": "breaks_below",
-              "period": null,
-              "value": null,
-              "text": "就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方"
-            }
-          ],
-          "stop_rule": {
-            "block": "price_level",
-            "indicator": "price",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "text": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局"
-          },
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "close",
-            "operator": "above",
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -2756,6 +3947,405 @@
       }
     },
     {
+      "cluster_id": "cl_cae895b61876",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "1a55e481f7fe0a0e",
+      "repeat_count": 9,
+      "member_claim_ids": [
+        "1a55e481f7fe0a0e",
+        "212e6dc25ff51f40",
+        "4899b46d0f18895f",
+        "4f1ba80bfa53017a",
+        "79f7c5935ac42568",
+        "85c26af7e7c0f982",
+        "96c472864a937218",
+        "977cced420f866c0",
+        "be1aea9a1e1d6fef"
+      ],
+      "asset": "QQQ",
+      "timeframe": "5m",
+      "direction": "short",
+      "rule_text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时 首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时 长上引线的拒绝后 又有阴线吞没了前面的阳线 同时还跌破了这个雄旗下沿 就满足了做空要求 这根跌破K线 就是我们要找的关键K线 我们就可以在关键K线的收盘价 入场空单 如果价格收盘反弹回了关键位上方 就要立刻止损 可以自己设定一个小缓冲区 价格回去就说明了跌破失败 如果离上一个低点的盈区笔超过1 平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+      "completeness": 32,
+      "quote_length": 251,
+      "representative": {
+        "claim_id": "1a55e481f7fe0a0e",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "PqveSaOuVXg",
+        "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+        "published_at": null,
+        "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+        "language": "zh-Hans",
+        "quoted_text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时 我们就可以打开两分钟图表 观察这个整体的下跌走势 是否是一个标准的雄旗形态 当关键位附近出现了 长上引线的拒绝后 又有阴线吞没了前面的阳线 同时还跌破了这个雄旗下沿 就满足了做空要求 这根跌破K线 就是我们要找的关键K线 我们就可以在关键K线的收盘价 入场空单 如果价格收盘反弹回了关键位上方 就要立刻止损 可以自己设定一个小缓冲区 价格回去就说明了跌破失败 如果离上一个低点的盈区笔超过1",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ",
+          "SPY"
+        ],
+        "timeframe": "5m",
+        "direction": "short",
+        "regime": null,
+        "entry_rule": "长上引线的拒绝后 又有阴线吞没了前面的阳线 同时还跌破了这个雄旗下沿 就满足了做空要求 这根跌破K线 就是我们要找的关键K线 我们就可以在关键K线的收盘价 入场空单 如果价格收盘反弹回了关键位上方",
+        "exit_rule": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点",
+        "stop_rule": "就要立刻止损 可以自己设定一个小缓冲区 价格回去就说明了跌破失败 如果离上一个低点的盈区笔超过1",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          65,
+          1998
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "5m",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "low",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
+            },
+            {
+              "block": "price_action",
+              "indicator": "SUPPORT_RESISTANCE",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
+            },
+            {
+              "block": "breakout",
+              "indicator": "low",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "长上引线的拒绝后 又有阴线吞没了前面的阳线 同时还跌破了这个雄旗下沿 就满足了做空要求 这根跌破K线"
+            },
+            {
+              "block": "price_action",
+              "indicator": "SUPPORT_RESISTANCE",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "就是我们要找的关键K线 我们就可以在关键K线的收盘价 入场空单 如果价格收盘反弹回了关键位上方"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "就要立刻止损 可以自己设定一个小缓冲区 价格回去就说明了跌破失败 如果离上一个低点的盈区笔超过1"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.85,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_c5bead9770c1",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "1f7d5f1e9df4a0ff",
+      "repeat_count": 8,
+      "member_claim_ids": [
+        "1f7d5f1e9df4a0ff",
+        "22b08e10938dec3d",
+        "536cbd3c35f19257",
+        "696cff58e7bf22ef",
+        "a07868e060daaf4b",
+        "c0f2cdd67c3d7e64",
+        "c81acb0abd8f34c9",
+        "e3bd91ed5a5dfb3e"
+      ],
+      "asset": "QQQ",
+      "timeframe": "5m",
+      "direction": null,
+      "rule_text": "首先是标注关键位置 也就是前一日的高点区域 然后等价格突破 价格必须强势突破关键位后再回落 首先是标注关键位置 也就是前一日的高点区域 然后等价格突破 价格必须强势突破关键位后再回落 并且是否在关键位附近 出现了长下影线的拒绝行为 当一根阳线吞没了前面的阴线 又突破了这个牛气上颜的时候 条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位 如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1 平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+      "completeness": 30,
+      "quote_length": 256,
+      "representative": {
+        "claim_id": "1f7d5f1e9df4a0ff",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "PqveSaOuVXg",
+        "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+        "published_at": null,
+        "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+        "language": "zh-Hans",
+        "quoted_text": "首先是标注关键位置 也就是前一日的高点区域 然后等价格突破 价格必须强势突破关键位后再回落 我们就可以打开2分钟或5分钟图表 等价格回彩的同时 观察这个整体的上涨形态 是否是一个标准的牛气形态 并且是否在关键位附近 出现了长下影线的拒绝行为 当一根阳线吞没了前面的阴线 又突破了这个牛气上颜的时候 条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位 如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ",
+          "SPY"
+        ],
+        "timeframe": "5m",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位",
+        "exit_rule": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+        "stop_rule": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "breakout"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          497,
+          1753
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "5m",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "level",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "首先是标注关键位置 也就是前一日的高点区域 然后等价格突破 价格必须强势突破关键位后再回落"
+            },
+            {
+              "block": "price_action",
+              "indicator": "SUPPORT_RESISTANCE",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "首先是标注关键位置 也就是前一日的高点区域 然后等价格突破 价格必须强势突破关键位后再回落"
+            },
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "并且是否在关键位附近 出现了长下影线的拒绝行为 当一根阳线吞没了前面的阴线 又突破了这个牛气上颜的时候"
+            },
+            {
+              "block": "breakout",
+              "indicator": "close",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_4a330518d7df",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "e5a30d4755130bf1",
+      "repeat_count": 7,
+      "member_claim_ids": [
+        "07b8469b56487fe6",
+        "36cdc124a40575dd",
+        "5b8a2bbde9a8f985",
+        "730ac15676648a3d",
+        "7b79a7e9e74ee172",
+        "e5a30d4755130bf1",
+        "e98e001fd9836580"
+      ],
+      "asset": "BTC",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+      "completeness": 29,
+      "quote_length": 254,
+      "representative": {
+        "claim_id": "e5a30d4755130bf1",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "T1CawPmNG-0",
+        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+        "published_at": null,
+        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+        "language": "zh-Hans",
+        "quoted_text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "regime": null,
+        "entry_rule": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后",
+        "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
+        "stop_rule": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局",
+        "target_rule": null,
+        "risk_rule": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位",
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          11883,
+          13137
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "close",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开"
+            },
+            {
+              "block": "breakout",
+              "indicator": "high",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后"
+            },
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_84d76bc4a456",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -3014,50 +4604,51 @@
       }
     },
     {
-      "cluster_id": "cl_4b3c1fec3b98",
+      "cluster_id": "cl_dee99c82ea71",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "be1aea9a1e1d6fef",
+      "representative_claim_id": "b47a9c51044075a8",
       "repeat_count": 6,
       "member_claim_ids": [
-        "212e6dc25ff51f40",
-        "4899b46d0f18895f",
-        "4f1ba80bfa53017a",
-        "85c26af7e7c0f982",
-        "96c472864a937218",
-        "be1aea9a1e1d6fef"
+        "3628d78506e78a78",
+        "88a2d0f9296b6ac3",
+        "ac584a74c58efb08",
+        "b47a9c51044075a8",
+        "bf497850a62a8caa",
+        "da164cb4c76de685"
       ],
-      "asset": "QQQ",
+      "asset": null,
       "timeframe": "5m",
-      "direction": "short",
-      "rule_text": "再看空单七月二十八日 纳指已经连着跌了好几天 价值区一天比一天低 开盘前价格在零伽马线两万八千一百四十下面是负伽马 买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住 他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空 买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住 目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八 两笔加起来赚了一百五十点左右",
-      "completeness": 29,
-      "quote_length": 274,
+      "direction": "long",
+      "rule_text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
+      "completeness": 33,
+      "quote_length": 262,
       "representative": {
-        "claim_id": "be1aea9a1e1d6fef",
+        "claim_id": "b47a9c51044075a8",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
         "source_type": "video",
-        "source_id": "fklnLclljFQ",
-        "source_url": "https://www.youtube.com/watch?v=fklnLclljFQ",
+        "source_id": "T1CawPmNG-0",
+        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
         "published_at": null,
-        "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
+        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
         "language": "zh-Hans",
-        "quoted_text": "再看空单七月二十八日 纳指已经连着跌了好几天 价值区一天比一天低 开盘前价格在零伽马线两万八千一百四十下面是负伽马 看跌期权强在两万七千六百九十 开盘前的五分钟 价格已经往下砸了一段 九点半开盘第一根k线先反弹到两万七千九百九十二 买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住 他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空 目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八 两笔加起来赚了一百五十点左右",
-        "asset_class": "etf",
-        "assets": [
-          "QQQ"
-        ],
+        "quoted_text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 仓位分配方面 在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1% 之间 不要在单笔交易中 出现超过账户1%的风险 不同阶段的风险承受力 也可以有所不同 在资金较小",
+        "asset_class": null,
+        "assets": [],
         "timeframe": "5m",
-        "direction": "short",
-        "regime": null,
-        "entry_rule": "买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住 他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空",
-        "exit_rule": "他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空 目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八 两笔加起来赚了一百五十点左右",
-        "stop_rule": "买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住 他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空",
-        "target_rule": "目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八 两笔加起来赚了一百五十点左右",
-        "risk_rule": null,
-        "filters": [],
+        "direction": "long",
+        "regime": "区间",
+        "entry_rule": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入",
+        "exit_rule": null,
+        "stop_rule": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 但是止损的宽度 不能超过平均日波动幅度ADL 或平均真实波幅ATR的值 也就是说 如果一只股票的ADR是5%",
+        "target_rule": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入",
+        "risk_rule": "仓位分配方面 在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1% 之间 不要在单笔交易中 出现超过账户1%的风险 不同阶段的风险承受力 也可以有所不同 在资金较小",
+        "filters": [
+          "moving_average",
+          "breakout"
+        ],
         "costs_mentioned": false,
         "claimed_result": null,
         "claimed_numbers": {
@@ -3066,64 +4657,84 @@
           "multiple": null,
           "trade_count": null,
           "period": null,
-          "raw": []
+          "raw": [
+            "10%",
+            "20%",
+            "0.25%",
+            "1%"
+          ]
         },
-        "filled_from_context": false,
-        "context_fill_range": null,
-        "context_fill_parts": [],
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1970
+        ],
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit"
+        ],
         "rules_normalised": {
-          "asset": "QQQ",
+          "asset": null,
           "timeframe": "5m",
-          "direction": "short",
+          "direction": "long",
           "entry_blocks": [
-            {
-              "block": "price_action",
-              "indicator": "value_area",
-              "operator": "below",
-              "period": null,
-              "value": null,
-              "text": "再看空单七月二十八日 纳指已经连着跌了好几天 价值区一天比一天低 开盘前价格在零伽马线两万八千一百四十下面是负伽马"
-            },
-            {
-              "block": "price_action",
-              "indicator": "high",
-              "operator": "above",
-              "period": null,
-              "value": null,
-              "text": "买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住"
-            },
             {
               "block": "breakout",
               "indicator": "price",
-              "operator": "breaks_below",
+              "operator": "breaks_above",
               "period": null,
               "value": null,
-              "text": "他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空"
+              "text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现"
+            },
+            {
+              "block": "breakout",
+              "indicator": "MA",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
+            },
+            {
+              "block": "indicator_condition",
+              "indicator": "MA",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
+            },
+            {
+              "block": "breakout",
+              "indicator": "close",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入"
             }
           ],
           "stop_rule": {
             "block": "price_level",
-            "indicator": "high",
+            "indicator": "low",
             "operator": "above",
             "period": null,
             "value": null,
             "unit": "price",
-            "text": "买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住"
+            "text": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近"
           },
           "target_rule": {
             "block": "price_level",
-            "indicator": "open",
+            "indicator": "level",
             "operator": null,
             "period": null,
             "value": null,
             "unit": "price",
             "fraction": null,
-            "text": "目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八 两笔加起来赚了一百五十点左右"
+            "text": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
           }
         },
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.85,
+        "confidence": 0.8,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -3503,129 +5114,6 @@
       }
     },
     {
-      "cluster_id": "cl_c744a5a97d91",
-      "channel": "投机实验室",
-      "channel_slug": "speculation-lab",
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "e5a30d4755130bf1",
-      "repeat_count": 5,
-      "member_claim_ids": [
-        "36cdc124a40575dd",
-        "5b8a2bbde9a8f985",
-        "730ac15676648a3d",
-        "e5a30d4755130bf1",
-        "e98e001fd9836580"
-      ],
-      "asset": "BTC",
-      "timeframe": "daily",
-      "direction": "short",
-      "rule_text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
-      "completeness": 29,
-      "quote_length": 254,
-      "representative": {
-        "claim_id": "e5a30d4755130bf1",
-        "channel": "投机实验室",
-        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-        "source_type": "video",
-        "source_id": "T1CawPmNG-0",
-        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
-        "published_at": null,
-        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
-        "language": "zh-Hans",
-        "quoted_text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局",
-        "asset_class": "crypto",
-        "assets": [
-          "BTC"
-        ],
-        "timeframe": "daily",
-        "direction": "short",
-        "regime": null,
-        "entry_rule": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后",
-        "exit_rule": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表",
-        "stop_rule": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局",
-        "target_rule": null,
-        "risk_rule": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后 再入场主要的仓位 也就是说当你看到走弱迹象的时候 就可以用小仓位去入场试探 但是主要的仓位",
-        "filters": [],
-        "costs_mentioned": false,
-        "claimed_result": null,
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": []
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          11883,
-          13137
-        ],
-        "context_fill_parts": [
-          "exit",
-          "target_or_exit",
-          "asset"
-        ],
-        "rules_normalised": {
-          "asset": "BTC",
-          "timeframe": "daily",
-          "direction": "short",
-          "entry_blocks": [
-            {
-              "block": "breakout",
-              "indicator": "close",
-              "operator": "breaks_below",
-              "period": null,
-              "value": null,
-              "text": "就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开"
-            },
-            {
-              "block": "breakout",
-              "indicator": "high",
-              "operator": "breaks_below",
-              "period": null,
-              "value": null,
-              "text": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后"
-            },
-            {
-              "block": "breakout",
-              "indicator": "price",
-              "operator": "breaks_below",
-              "period": null,
-              "value": null,
-              "text": "就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方"
-            }
-          ],
-          "stop_rule": {
-            "block": "price_level",
-            "indicator": "price",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "text": "如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局"
-          },
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "close",
-            "operator": "above",
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表"
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.9,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "speculation-lab"
-      }
-    },
-    {
       "cluster_id": "cl_2eaf94614afd",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -3758,6 +5246,114 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_b61d4aa478a8",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "4188bc31ba3ce08a",
+      "repeat_count": 5,
+      "member_claim_ids": [
+        "2031b69e08acbae8",
+        "3c3792926753f9ef",
+        "4188bc31ba3ce08a",
+        "a122462bbb9cec7d",
+        "c181ca3e97b6c3f8"
+      ],
+      "asset": "EURUSD",
+      "timeframe": "daily",
+      "direction": null,
+      "rule_text": "赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+      "completeness": 19,
+      "quote_length": 264,
+      "representative": {
+        "claim_id": "4188bc31ba3ce08a",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "6dzxufwE5Ro",
+        "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+        "published_at": null,
+        "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+        "language": "zh-Hans",
+        "quoted_text": "0.9 0.705 0.62 0.5和0 然后从左往右连接这断走式的高点和低点 如果价格没有反弹到0.5位置 就继续下跌创出新低 我们也需要跟随调整斐波纳期的低点 空担的入场位置必须在0.5到0.705这个溢价区间 入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "asset_class": "fx",
+        "assets": [
+          "EURUSD",
+          "QQQ",
+          "BTC"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "regime": "区间",
+        "entry_rule": "就继续下跌创出新低 我们也需要跟随调整斐波纳期的低点 空担的入场位置必须在0.5到0.705这个溢价区间 入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场",
+        "exit_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "stop_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          262,
+          2194
+        ],
+        "context_fill_parts": [
+          "timeframe",
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "EURUSD",
+          "timeframe": "daily",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.85,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -3909,142 +5505,6 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.95,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "speculation-lab"
-      }
-    },
-    {
-      "cluster_id": "cl_6efa1026a621",
-      "channel": "投机实验室",
-      "channel_slug": "speculation-lab",
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "b47a9c51044075a8",
-      "repeat_count": 4,
-      "member_claim_ids": [
-        "3628d78506e78a78",
-        "88a2d0f9296b6ac3",
-        "ac584a74c58efb08",
-        "b47a9c51044075a8"
-      ],
-      "asset": null,
-      "timeframe": "5m",
-      "direction": "long",
-      "rule_text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
-      "completeness": 33,
-      "quote_length": 262,
-      "representative": {
-        "claim_id": "b47a9c51044075a8",
-        "channel": "投机实验室",
-        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-        "source_type": "video",
-        "source_id": "T1CawPmNG-0",
-        "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
-        "published_at": null,
-        "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
-        "language": "zh-Hans",
-        "quoted_text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 仓位分配方面 在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1% 之间 不要在单笔交易中 出现超过账户1%的风险 不同阶段的风险承受力 也可以有所不同 在资金较小",
-        "asset_class": null,
-        "assets": [],
-        "timeframe": "5m",
-        "direction": "long",
-        "regime": "区间",
-        "entry_rule": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入",
-        "exit_rule": null,
-        "stop_rule": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 但是止损的宽度 不能超过平均日波动幅度ADL 或平均真实波幅ATR的值 也就是说 如果一只股票的ADR是5%",
-        "target_rule": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入",
-        "risk_rule": "仓位分配方面 在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1% 之间 不要在单笔交易中 出现超过账户1%的风险 不同阶段的风险承受力 也可以有所不同 在资金较小",
-        "filters": [
-          "moving_average",
-          "breakout"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": null,
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": [
-            "10%",
-            "20%",
-            "0.25%",
-            "1%"
-          ]
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          0,
-          1970
-        ],
-        "context_fill_parts": [
-          "stop",
-          "target",
-          "target_or_exit"
-        ],
-        "rules_normalised": {
-          "asset": null,
-          "timeframe": "5m",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "breakout",
-              "indicator": "price",
-              "operator": "breaks_above",
-              "period": null,
-              "value": null,
-              "text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现"
-            },
-            {
-              "block": "breakout",
-              "indicator": "MA",
-              "operator": "breaks_above",
-              "period": null,
-              "value": null,
-              "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
-            },
-            {
-              "block": "indicator_condition",
-              "indicator": "MA",
-              "operator": "breaks_above",
-              "period": null,
-              "value": null,
-              "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
-            },
-            {
-              "block": "breakout",
-              "indicator": "close",
-              "operator": "breaks_above",
-              "period": null,
-              "value": null,
-              "text": "可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入"
-            }
-          ],
-          "stop_rule": {
-            "block": "price_level",
-            "indicator": "low",
-            "operator": "above",
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "text": "止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近"
-          },
-          "target_rule": {
-            "block": "price_level",
-            "indicator": "level",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.8,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -6911,109 +8371,6 @@
       }
     },
     {
-      "cluster_id": "cl_f5f0afb9b8af",
-      "channel": "投机实验室",
-      "channel_slug": "speculation-lab",
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "c81acb0abd8f34c9",
-      "repeat_count": 3,
-      "member_claim_ids": [
-        "22b08e10938dec3d",
-        "a07868e060daaf4b",
-        "c81acb0abd8f34c9"
-      ],
-      "asset": "QQQ",
-      "timeframe": "5m",
-      "direction": null,
-      "rule_text": "微型纳指的五分钟k线 成交量低于两万手就不能交易 开盘时一根通常都有五万手以上 一般中午前就会跌到两万以下 进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓 止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推",
-      "completeness": 17,
-      "quote_length": 274,
-      "representative": {
-        "claim_id": "c81acb0abd8f34c9",
-        "channel": "投机实验室",
-        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-        "source_type": "video",
-        "source_id": "fklnLclljFQ",
-        "source_url": "https://www.youtube.com/watch?v=fklnLclljFQ",
-        "published_at": null,
-        "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
-        "language": "zh-Hans",
-        "quoted_text": "进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓 止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 就一路往上去移动止损 按他自己统计这种方式做下来 平均盈亏比在一点五到两倍左右 他觉得一点五倍就够了 比如五万美元的账户 最多只能亏两千 赚到三千就止盈 这就正好是一点五倍 还有两条过滤规则一是成交量 微型纳指的五分钟k线 成交量低于两万手就不能交易 开盘时一根通常都有五万手以上 一般中午前就会跌到两万以下",
-        "asset_class": "etf",
-        "assets": [
-          "QQQ"
-        ],
-        "timeframe": "5m",
-        "direction": null,
-        "regime": null,
-        "entry_rule": "进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓",
-        "exit_rule": "进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓 止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推",
-        "stop_rule": "进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓 就一路往上去移动止损 按他自己统计这种方式做下来 平均盈亏比在一点五到两倍左右 他觉得一点五倍就够了",
-        "target_rule": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 比如五万美元的账户 最多只能亏两千 赚到三千就止盈 这就正好是一点五倍 还有两条过滤规则一是成交量",
-        "risk_rule": null,
-        "filters": [
-          "volume"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 就一路往上去移动止损 按他自己统计这种方式做下来 平均盈亏比在一点五到两倍左右 他觉得一点五倍就够了",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": 2.0,
-          "trade_count": null,
-          "period": null,
-          "raw": [
-            "两倍",
-            "五倍"
-          ]
-        },
-        "filled_from_context": false,
-        "context_fill_range": null,
-        "context_fill_parts": [],
-        "rules_normalised": {
-          "asset": "QQQ",
-          "timeframe": "5m",
-          "direction": null,
-          "entry_blocks": [
-            {
-              "block": "price_action",
-              "indicator": "open",
-              "operator": "below",
-              "period": null,
-              "value": null,
-              "text": "微型纳指的五分钟k线 成交量低于两万手就不能交易 开盘时一根通常都有五万手以上 一般中午前就会跌到两万以下"
-            }
-          ],
-          "stop_rule": {
-            "block": "price_level",
-            "indicator": "price",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "text": "进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓"
-          },
-          "target_rule": {
-            "block": "price_level",
-            "indicator": "value_area",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推"
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.95,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "speculation-lab"
-      }
-    },
-    {
       "cluster_id": "cl_57b5ab435b0f",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -8793,6 +10150,131 @@
       }
     },
     {
+      "cluster_id": "cl_5f97e118c768",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "edc44f6043dcd743",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "4137deae1b4465da",
+        "edc44f6043dcd743"
+      ],
+      "asset": null,
+      "timeframe": "5m",
+      "direction": "short",
+      "rule_text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 贪数分别是20、50和200 这可以帮助我们识别处于明显上升趋势中的骑行是牛骑 当价格从高位积极回调至关键支撑位的时候 就是非常好的机会 规则是首先市场要处在上升趋势 出现齐行结构 也就是当前价格运行在50EMA上方 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+      "completeness": 24,
+      "quote_length": 282,
+      "representative": {
+        "claim_id": "edc44f6043dcd743",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "HRCwZPlBATQ",
+        "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
+        "published_at": null,
+        "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
+        "language": "zh-Hans",
+        "quoted_text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 第二种超级信号是骑行形态的四重轮动 用到了指数移动平均线 EMA 我们添加三条均线到图表 均线主要用于判断市场的趋势和动态的支撑阻力 贪数分别是20、50和200 这可以帮助我们识别处于明显上升趋势中的骑行是牛骑 当价格从高位积极回调至关键支撑位的时候 就是非常好的机会 规则是首先市场要处在上升趋势 出现齐行结构 也就是当前价格运行在50EMA上方 然后价格要回调到20EMA或50EMA附近 然后是快速的93随机指标 已经回落到了20超卖线附近",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "5m",
+        "direction": "short",
+        "regime": "趋势",
+        "entry_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+        "exit_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+        "stop_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "ema",
+          "moving_average",
+          "pullback",
+          "support",
+          "resistance",
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          233,
+          2165
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "5m",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "close",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
+            },
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "贪数分别是20、50和200 这可以帮助我们识别处于明显上升趋势中的骑行是牛骑 当价格从高位积极回调至关键支撑位的时候"
+            },
+            {
+              "block": "price_action",
+              "indicator": "price",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "就是非常好的机会 规则是首先市场要处在上升趋势 出现齐行结构 也就是当前价格运行在50EMA上方"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "close",
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_4496c6075e68",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -9245,6 +10727,120 @@
             "unit": "price",
             "fraction": null,
             "text": "进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_b7ce10217a57",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "219de5fc26032d75",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "219de5fc26032d75",
+        "6f2ddea4590cc7e6"
+      ],
+      "asset": "BTC",
+      "timeframe": "daily",
+      "direction": "both",
+      "rule_text": "最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线 第二天一开盘就空 直损 改成放在外包线的最低价下面 再多留一个ATR ATR就是过去14天里 比特币一天里高低差个4% 很正常 在打到止损之前 还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高",
+      "completeness": 22,
+      "quote_length": 260,
+      "representative": {
+        "claim_id": "219de5fc26032d75",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "h7lUd34GKX4",
+        "source_url": "https://www.youtube.com/watch?v=h7lUd34GKX4",
+        "published_at": "2026-12-14T03:04:27Z",
+        "title": "11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！",
+        "language": "zh-Hans",
+        "quoted_text": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线 很多书都把它当成卖出信号 但它发现大家看着坏的K线短线反而常常会涨 我们把它用到比特币上改了好几处 先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价 第二天一开盘就空 直损 改成放在外包线的最低价下面 再多留一个ATR ATR就是过去14天里",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价",
+        "exit_rule": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 很多书都把它当成卖出信号 但它发现大家看着坏的K线短线反而常常会涨 我们把它用到比特币上改了好几处",
+        "stop_rule": "比特币一天里高低差个4% 很正常 在打到止损之前",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价",
+        "claimed_numbers": {
+          "win_rate_pct": 80.0,
+          "return_pct": null,
+          "multiple": 2.0,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "80%",
+            "两倍"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          126,
+          1040
+        ],
+        "context_fill_parts": [
+          "stop",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "daily",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "low",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线"
+            },
+            {
+              "block": "indicator_condition",
+              "indicator": "ATR",
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "第二天一开盘就空 直损 改成放在外包线的最低价下面 再多留一个ATR ATR就是过去14天里"
+            }
+          ],
+          "stop_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 4.0,
+            "unit": "percent",
+            "text": "比特币一天里高低差个4% 很正常 在打到止损之前"
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 80.0,
+            "unit": "percent",
+            "fraction": null,
+            "text": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高"
           }
         },
         "testability": "testable",
@@ -10677,115 +12273,6 @@
       }
     },
     {
-      "cluster_id": "cl_f4241faf8504",
-      "channel": "投机实验室",
-      "channel_slug": "speculation-lab",
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "6083acc44ddb8968",
-      "repeat_count": 2,
-      "member_claim_ids": [
-        "6083acc44ddb8968",
-        "fb55363f4f01c31e"
-      ],
-      "asset": null,
-      "timeframe": "daily",
-      "direction": "long",
-      "rule_text": "然后把它们添加到观察清单 等他们回调到关键位置 这里的关键位置需要用到EMA均线 我们打开TradingView的指标搜索栏 止损可以设置在入场K线的最低点或是当日价格的最低点 波动大的时候也可以设置在开盘价附近 止损幅度一般控制在1.5%到3%之间 当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损",
-      "completeness": 16,
-      "quote_length": 276,
-      "representative": {
-        "claim_id": "6083acc44ddb8968",
-        "channel": "投机实验室",
-        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-        "source_type": "video",
-        "source_id": "cUUIyhTKUsg",
-        "source_url": "https://www.youtube.com/watch?v=cUUIyhTKUsg",
-        "published_at": null,
-        "title": "22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk",
-        "language": "zh-Hans",
-        "quoted_text": "只要做对一次 就能把前期的损失赚回来 甚至抓住几倍甚至十几倍的幅度 这种翻盘的感觉很好 他已经试过很多次 他很喜欢自己的策略 如果各位对这种紧凑止损的打法也有兴趣 接下来我会把他的策略细节全部告诉给各位 我们先看多头的规则 第一步是选股和寻找关键支撑 Martin大部分的交易都是找机会顺势做多 他喜欢在最热流动性最好的板块筛选交易品种 比如去年最火的是量子计算 人工智能这些 他会重点关注里面那些放量大涨后开始横盘整理的品种 然后把它们添加到观察清单 等他们回调到关键位置 这里的关键位置需要用到EMA均线 我们打开TradingView的指标搜索栏",
-        "asset_class": null,
-        "assets": [],
-        "timeframe": "daily",
-        "direction": "long",
-        "regime": "横盘",
-        "entry_rule": "我们先看多头的规则 第一步是选股和寻找关键支撑 Martin大部分的交易都是找机会顺势做多",
-        "exit_rule": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损 跌破就离场 Martin八成以上的交易都是做多交易 但这个交易逻辑也适用于做空 看一个空单的例子",
-        "stop_rule": "止损可以设置在入场K线的最低点或是当日价格的最低点 波动大的时候也可以设置在开盘价附近 止损幅度一般控制在1.5%到3%之间 当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损",
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [
-          "moving_average",
-          "pullback",
-          "support"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": "只要做对一次 就能把前期的损失赚回来 甚至抓住几倍甚至十几倍的幅度 这种翻盘的感觉很好 他已经试过很多次",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": 1,
-          "period": null,
-          "raw": [
-            "一次"
-          ]
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          0,
-          1467
-        ],
-        "context_fill_parts": [
-          "stop",
-          "exit",
-          "target_or_exit",
-          "timeframe"
-        ],
-        "rules_normalised": {
-          "asset": null,
-          "timeframe": "daily",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "pullback",
-              "indicator": "EMA",
-              "operator": null,
-              "period": null,
-              "value": null,
-              "text": "然后把它们添加到观察清单 等他们回调到关键位置 这里的关键位置需要用到EMA均线 我们打开TradingView的指标搜索栏"
-            }
-          ],
-          "stop_rule": {
-            "block": "percentage",
-            "indicator": null,
-            "operator": null,
-            "period": null,
-            "value": 1.5,
-            "unit": "percent",
-            "text": "止损可以设置在入场K线的最低点或是当日价格的最低点 波动大的时候也可以设置在开盘价附近 止损幅度一般控制在1.5%到3%之间"
-          },
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "EMA",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损"
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.8,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "speculation-lab"
-      }
-    },
-    {
       "cluster_id": "cl_7f9b7165b56d",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -11107,6 +12594,110 @@
       }
     },
     {
+      "cluster_id": "cl_f4e5e95d665a",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "d9afb0438c840a3a",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "c658df5ae7d12727",
+        "d9afb0438c840a3a"
+      ],
+      "asset": "GOLD",
+      "timeframe": "daily",
+      "direction": null,
+      "rule_text": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少 比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半",
+      "completeness": 13,
+      "quote_length": 255,
+      "representative": {
+        "claim_id": "d9afb0438c840a3a",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "tDKnmWCW0sc",
+        "source_url": "https://www.youtube.com/watch?v=tDKnmWCW0sc",
+        "published_at": "2026-12-17T05:30:06Z",
+        "title": "资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！",
+        "language": "zh-Hans",
+        "quoted_text": "一张只能放100 爆价3毛的护金期权 一手就要300 根本放不下 开赛头半个月 他也确实一手护金都没碰 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少 比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价 那种要大涨大跌才值钱的期权 算出来常常只有两分钱 比如前面那张568 9月每天都收在三四毛",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少",
+        "exit_rule": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+        "stop_rule": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少",
+        "target_rule": null,
+        "risk_rule": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+        "filters": [
+          "support"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1814,
+          2584
+        ],
+        "context_fill_parts": [
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": "daily",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": 0.5,
+            "text": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_b6d54ef63031",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -11257,6 +12848,149 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_23ab83d6ac96",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "10c549e82e279589",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "10c549e82e279589"
+      ],
+      "asset": null,
+      "timeframe": "15m",
+      "direction": "long",
+      "rule_text": "15分钟 一小时几别 进入多头的规则是 在一波下跌中 四个随机指标全部都跌破20的超卖线 然后价格小幅反弹 带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+      "completeness": 35,
+      "quote_length": 280,
+      "representative": {
+        "claim_id": "10c549e82e279589",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "HRCwZPlBATQ",
+        "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
+        "published_at": null,
+        "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
+        "language": "zh-Hans",
+        "quoted_text": "15分钟 一小时几别 进入多头的规则是 在一波下跌中 四个随机指标全部都跌破20的超卖线 然后价格小幅反弹 带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "15m",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢",
+        "exit_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+        "stop_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "divergence"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          2086
+        ],
+        "context_fill_parts": [
+          "stop",
+          "exit",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "15m",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "15分钟 一小时几别 进入多头的规则是 在一波下跌中 四个随机指标全部都跌破20的超卖线 然后价格小幅反弹"
+            },
+            {
+              "block": "price_action",
+              "indicator": "price",
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低"
+            },
+            {
+              "block": "divergence",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置"
+            },
+            {
+              "block": "divergence",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
+            },
+            {
+              "block": "breakout",
+              "indicator": "low",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
+            },
+            {
+              "block": "divergence",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "close",
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -13480,6 +15214,217 @@
       }
     },
     {
+      "cluster_id": "cl_44b55e9a4f34",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "289c24f582748898",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "289c24f582748898"
+      ],
+      "asset": "EURUSD",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+      "completeness": 20,
+      "quote_length": 262,
+      "representative": {
+        "claim_id": "289c24f582748898",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "6dzxufwE5Ro",
+        "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+        "published_at": null,
+        "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+        "language": "zh-Hans",
+        "quoted_text": "入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌 那最好就直接平仓离场 因为对于机构资金来说 在资金量充足的时候 快速派发才是最好的选择 再看多头的规则",
+        "asset_class": "fx",
+        "assets": [
+          "EURUSD",
+          "QQQ",
+          "BTC"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能",
+        "exit_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 那最好就直接平仓离场 因为对于机构资金来说 在资金量充足的时候 快速派发才是最好的选择 再看多头的规则",
+        "stop_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "risk_rule": "剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌",
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          370,
+          2194
+        ],
+        "context_fill_parts": [
+          "timeframe",
+          "asset"
+        ],
+        "rules_normalised": {
+          "asset": "EURUSD",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "price",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_bbf61751c09a",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "2189ed9f6760894b",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "2189ed9f6760894b"
+      ],
+      "asset": "EURUSD",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "最常用判断趋势的方法 就是用EMA200军线 价格在军线上方就是多头趋势 在下方就是空头趋势 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+      "completeness": 20,
+      "quote_length": 255,
+      "representative": {
+        "claim_id": "2189ed9f6760894b",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "6dzxufwE5Ro",
+        "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+        "published_at": null,
+        "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+        "language": "zh-Hans",
+        "quoted_text": "才应该进行交易 欧马尔主要交易的品种 是欧元对美元 美元对日元这类 高流动性的货币 对如果要做股票 或是加密货币 也必须选择成交 最活跃最热门的品种 比如标谱 纳指 比特币一态 像小盘谷和山寨币这种就不能参与 进入交易之前 就要确定好交易的趋势 有一个要交易的倾向 如果日线图或4小时图是下跌趋势 那就只找做空的机会 最常用判断趋势的方法 就是用EMA200军线 价格在军线上方就是多头趋势 在下方就是空头趋势 以空头规则为例 第一步 在日线或者4小时图表确认趋势 并标记出关键价格 也就是最容易发生操纵的地方",
+        "asset_class": "fx",
+        "assets": [
+          "EURUSD",
+          "QQQ",
+          "BTC"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "regime": "趋势",
+        "entry_rule": "进入交易之前 就要确定好交易的趋势 有一个要交易的倾向 如果日线图或4小时图是下跌趋势 那就只找做空的机会",
+        "exit_rule": null,
+        "stop_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的",
+        "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "risk_rule": null,
+        "filters": [
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          646,
+          1901
+        ],
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": "EURUSD",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "price",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "最常用判断趋势的方法 就是用EMA200军线 价格在军线上方就是多头趋势 在下方就是空头趋势"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
       "cluster_id": "cl_69f63fc4646c",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -13699,6 +15644,111 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
         "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_664fdd8ceb37",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "93b1d22ee4951f81",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "93b1d22ee4951f81"
+      ],
+      "asset": "BTC",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线 比特币一天里高低差个4% 很正常 在打到止损之前 还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高",
+      "completeness": 18,
+      "quote_length": 280,
+      "representative": {
+        "claim_id": "93b1d22ee4951f81",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "h7lUd34GKX4",
+        "source_url": "https://www.youtube.com/watch?v=h7lUd34GKX4",
+        "published_at": "2026-12-14T03:04:27Z",
+        "title": "11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！",
+        "language": "zh-Hans",
+        "quoted_text": "一年的时间把1万美元做到110多万美元翻了100多倍 Larry Williams靠这个成绩拿下了罗宾斯杯期货交易大赛的冠军 他的外包线策略我们之前专门讲过一起 标题写的是比特币胜率连续8年稳定在81.74% 这次我把这套策略拿比特币从头重新测了一遍 还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线 很多书都把它当成卖出信号 但它发现大家看着坏的K线短线反而常常会涨 我们把它用到比特币上改了好几处",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高",
+        "exit_rule": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 很多书都把它当成卖出信号 但它发现大家看着坏的K线短线反而常常会涨 我们把它用到比特币上改了好几处",
+        "stop_rule": "比特币一天里高低差个4% 很正常 在打到止损之前",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": "一年的时间把1万美元做到110多万美元翻了100多倍 Larry Williams靠这个成绩拿下了罗宾斯杯期货交易大赛的冠军 他的外包线策略我们之前专门讲过一起 标题写的是比特币胜率连续8年稳定在81.74% 这次我把这套策略拿比特币从头重新测了一遍",
+        "claimed_numbers": {
+          "win_rate_pct": 81.74,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "81.74%",
+            "80%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1040
+        ],
+        "context_fill_parts": [
+          "stop",
+          "timeframe"
+        ],
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "low",
+              "operator": "breaks_below",
+              "period": null,
+              "value": null,
+              "text": "最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线"
+            }
+          ],
+          "stop_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 4.0,
+            "unit": "percent",
+            "text": "比特币一天里高低差个4% 很正常 在打到止损之前"
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 80.0,
+            "unit": "percent",
+            "fraction": null,
+            "text": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.9,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -14439,108 +16489,6 @@
       }
     },
     {
-      "cluster_id": "cl_71fe4ff25e06",
-      "channel": "投机实验室",
-      "channel_slug": "speculation-lab",
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "representative_claim_id": "6f2ddea4590cc7e6",
-      "repeat_count": 1,
-      "member_claim_ids": [
-        "6f2ddea4590cc7e6"
-      ],
-      "asset": "BTC",
-      "timeframe": "daily",
-      "direction": "both",
-      "rule_text": "ATR 是四千二百四十五 离进场价只差百分之二点四 结果当天比特币一口气涨了百分之十八 之前那份代码这里写漏了 比前一天的最高价还高 出了做空信号 第二天开盘四千一百四十四做空 止损在外包线最高价再往上一个 买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月",
-      "completeness": 17,
-      "quote_length": 258,
-      "representative": {
-        "claim_id": "6f2ddea4590cc7e6",
-        "channel": "投机实验室",
-        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-        "source_type": "video",
-        "source_id": "3Fxp9ZWWD3A",
-        "source_url": "https://www.youtube.com/watch?v=3Fxp9ZWWD3A",
-        "published_at": "2026-12-12T04:12:43Z",
-        "title": "11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！",
-        "language": "zh-Hans",
-        "quoted_text": "买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月 比特币在四千附近横了一个多星期 有一天出了一根外包线 实体是前一天的十几倍 收盘涨到四千一百四十五 比前一天的最高价还高 出了做空信号 第二天开盘四千一百四十四做空 止损在外包线最高价再往上一个 ATR 是四千二百四十五 离进场价只差百分之二点四 结果当天比特币一口气涨了百分之十八 之前那份代码这里写漏了 进场当天没挂止损 要等这根日线收完才挂上 那时价格早就冲过了止损 所以隔天一开盘 在四千八百五十七才平掉",
-        "asset_class": "crypto",
-        "assets": [
-          "BTC"
-        ],
-        "timeframe": "daily",
-        "direction": "both",
-        "regime": null,
-        "entry_rule": "买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月 比前一天的最高价还高 出了做空信号 第二天开盘四千一百四十四做空 止损在外包线最高价再往上一个",
-        "exit_rule": "买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月 进场当天没挂止损 要等这根日线收完才挂上 那时价格早就冲过了止损 所以隔天一开盘 在四千八百五十七才平掉",
-        "stop_rule": "比前一天的最高价还高 出了做空信号 第二天开盘四千一百四十四做空 止损在外包线最高价再往上一个 进场当天没挂止损 要等这根日线收完才挂上 那时价格早就冲过了止损 所以隔天一开盘 在四千八百五十七才平掉",
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [
-          "atr"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": "买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月 比特币在四千附近横了一个多星期 有一天出了一根外包线 实体是前一天的十几倍 收盘涨到四千一百四十五",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": 4.0,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": [
-            "百分之四",
-            "百分之二",
-            "百分之十八"
-          ]
-        },
-        "filled_from_context": false,
-        "context_fill_range": null,
-        "context_fill_parts": [],
-        "rules_normalised": {
-          "asset": "BTC",
-          "timeframe": "daily",
-          "direction": "both",
-          "entry_blocks": [
-            {
-              "block": "indicator_condition",
-              "indicator": "ATR",
-              "operator": null,
-              "period": null,
-              "value": null,
-              "text": "ATR 是四千二百四十五 离进场价只差百分之二点四 结果当天比特币一口气涨了百分之十八 之前那份代码这里写漏了"
-            }
-          ],
-          "stop_rule": {
-            "block": "price_level",
-            "indicator": "high",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "text": "比前一天的最高价还高 出了做空信号 第二天开盘四千一百四十四做空 止损在外包线最高价再往上一个"
-          },
-          "target_rule": {
-            "block": "percentage",
-            "indicator": null,
-            "operator": null,
-            "period": null,
-            "value": 4.0,
-            "unit": "percent",
-            "fraction": null,
-            "text": "买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月"
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-        "confidence": 0.95,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "speculation-lab"
-      }
-    },
-    {
       "cluster_id": "cl_173575693ca2",
       "channel": "投机实验室",
       "channel_slug": "speculation-lab",
@@ -15174,6 +17122,108 @@
             "unit": "percent",
             "fraction": null,
             "text": "50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "speculation-lab"
+      }
+    },
+    {
+      "cluster_id": "cl_3dc45fadc7c1",
+      "channel": "投机实验室",
+      "channel_slug": "speculation-lab",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "representative_claim_id": "c53c2dbf78e5d5ff",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "c53c2dbf78e5d5ff"
+      ],
+      "asset": null,
+      "timeframe": "15m",
+      "direction": null,
+      "rule_text": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+      "completeness": 15,
+      "quote_length": 273,
+      "representative": {
+        "claim_id": "c53c2dbf78e5d5ff",
+        "channel": "投机实验室",
+        "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+        "source_type": "video",
+        "source_id": "6dzxufwE5Ro",
+        "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+        "published_at": null,
+        "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+        "language": "zh-Hans",
+        "quoted_text": "所以我们可以把FVG和前一日低点 作为一个关键区 当价格向下刺破这个低点的时候 我们就将图表切换到15分钟或是30分钟 可以看到价格先走出一个低点后 又反弹形成了一个高点再回落 这时候我们就可以用匪伯纳奇工具 连接这个波段的低点和高点 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置 保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "15m",
+        "direction": null,
+        "regime": "区间",
+        "entry_rule": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场",
+        "exit_rule": null,
+        "stop_rule": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置",
+        "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+        "risk_rule": null,
+        "filters": [
+          "pullback"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          736,
+          2194
+        ],
+        "context_fill_parts": [
+          "target",
+          "target_or_exit"
+        ],
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "15m",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "price",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
           }
         },
         "testability": "testable",

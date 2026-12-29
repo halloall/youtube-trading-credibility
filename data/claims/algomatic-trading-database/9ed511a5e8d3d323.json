@@ -1,0 +1,61 @@
+{
+  "claim_id": "9ed511a5e8d3d323",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "a6d43cf066c0a7e1",
+  "source_url": "https://algomatictrading.substack.com/p/11-essential-exits-for-trend-following",
+  "published_at": "2026-09-13T07:00:36Z",
+  "title": "11 Essential Exits for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "That puts it somewhere between a traditional moving-average exit and a volatility-based trailing stop. 6. Donchian Channel Exit Exit: When price closes below a shorter-period Donchian Channel. This is one of the classic trend-following exits. For example, exit when price breaks the lowest low of the previous 10 days. The famous Turtle Trading systems used variations of this concept.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That puts it somewhere between a traditional moving-average exit and a volatility-based trailing stop. Donchian Channel Exit",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exit: When price closes below a shorter-period Donchian Channel."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

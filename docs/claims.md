@@ -156,3 +156,51 @@ If the owner later wants higher recall or better field filling, add an optional 
 ## What a claim card still needs for a backtest
 
 A claim record is structured input, not a full rule card. The backtest pipeline still needs the explicit choices that `docs/strategies/macd-triple-divergence.md` lists: data venue, bar alignment, indicator parameters, entries, stops, targets, sizing, costs, and robustness variants. A `testable` claim has enough fields for that card-writing step; a `partly_testable` claim goes to human review first.
+
+
+## Blog prose diagnosis (2026-12-29)
+
+### Why 344 claims became 0 testable
+
+The 344 claims were real claims (not an empty scan): all five new channels have `scan: true` and `source_types.blog: true` in `config/claims_sources.yaml`; no post was excluded by the channel/skip filter. On the 20 most rule-like posts below, the scan filter only dropped promo/news sentences, not rule sentences. The failure was in the strict rule detector and the blog testability rule:
+
+- The parser looked for speech-shaped phrases and missed written-prose shapes: bare `short SPY` and `cover the short position`, `initiate a short position`, `20-period moving average crosses above`, `sell after N days`, `hold until ...`, `on the daily chart` / `trading day`, `$SPY`, `SPX`, `Nasdaq-100`/`QQQ`, and `BTC`.
+- The strict check required **both** a stop and a target/exit. Written strategy posts usually state entry + exit (`buy when ...; sell after 5 days`) and often say `no stop-loss`; that was treated as a missing stop or, worse, the negation was read as a stop. A blog rule is now testable with entry + exit **or** stop, plus asset and timeframe; absent fields still stay partly/not testable.
+- Some posts only state an entry example (Algomatic entry list) or only exits (Algomatic exit list), or are research/commentary without a single rule (most Algorithmic Advantage and HangukQuant posts). Those correctly remain partial or untestable.
+
+### 20 rule-like posts (before -> after this change)
+
+Required fields for a testable rule: asset, timeframe, entry condition, and exit or stop (the old detector also demanded a separate stop and target).
+
+| # | Source / post | Claim text (short) | Strict fields needed | Missing before -> after |
+| --- | --- | --- | --- | --- |
+| 1 | Quantified Strategies - Does Short Selling Work Better in Bear Markets? | "If today's close is higher than yesterday's close, short SPY at the close. Cover the short position at the close of the following trading day." | asset SPY, timeframe, entry short on up day, exit cover next day | timeframe + parser (bare short/cover) + old stop requirement; after: testable (exit, no stop stated) |
+| 2 | Quantified Strategies - A 24-Hour Trading Strategy in USO | "We buy USO at the close of the first trading day after WTI crude oil futures expiration. We sell at the close of the following trading day." | asset USO/CL, timeframe, entry, exit | timeframe + generic calendar entry not parsed; after: testable, spec blocked (calendar/time exit not an engine block) |
+| 3 | Quantified Strategies - What Happens to Stocks When They Are Added to the Nasdaq-100? | "We buy when it is included and sell after N days." / "Buy the stock at the close N trading days before it enters the index. Sell at the close on the last trading day before official index inclusion." | asset QQQ, timeframe, entry, exit | timeframe + "sell after N days"/event entry + stop; after: testable, spec blocked (event entry/time exit) |
+| 4 | Quantified Strategies - Gold's December-January Rally | "Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first trading day in January after calendar day 15." | asset GOLD, timeframe, entry, exit | timeframe + stop; after: testable, spec blocked (no stored GOLD daily data) |
+| 5 | Quantified Strategies - The Santa Claus Rally In Stocks | "Buy at the close ... Sell at the close ..." | asset SPY, timeframe, entry, exit | timeframe + stop; after: testable, spec blocked (calendar/time exit) |
+| 6 | Quantified Strategies - A Crude Oil Trading Strategy: Weakness And Rebound | "Short USO at the close before futures expiration. Cover the short position at the close ... and immediately go long. Sell the long position at the close of the next day." | asset USO/CL, timeframe, entry, exit | timeframe + bare short/cover + stop; after: testable, spec blocked (no stored USO daily data) |
+| 7 | PyQuant News - Evaluate A Real Trading Strategy With Python and Pandas | "Buy and hold TLT during the last week of the month. Short and hold TLT during the first week of the month." | asset TLT, timeframe, entry, exit or stop | exit/stop absent (hold period is not a sell rule); stays partly_testable |
+| 8 | PyQuant News - Build and run a backtest like the pros | "daily portfolio weights ... out-of-sample data ..." | asset, timeframe, entry, exit | no entry/exit rule (method article); not testable |
+| 9 | PyQuant News - 10 ways to find systematic trading strategies | "The system will buy when the price is too low and sell when it returns to fair value." | asset, timeframe, entry, exit | asset + timeframe + stop absent; stays not/partly testable |
+| 10 | PyQuant News - The 8-step framework for algo trading strategies | "Step 5: The backtest setup ..." | asset, timeframe, entry, exit | no concrete asset/entry/exit; not testable |
+| 11 | Algomatic Trading Database - 11 Essential Exits for Trend-Following Strategies | "Exit: When price closes below the highest high since entry minus a multiple of ATR." / "Exit: When price closes back below the moving average..." | asset, timeframe, entry, exit | entry absent (post only lists exits) + asset/timeframe absent; stays partly/not testable |
+| 12 | Algomatic Trading Database - 8 Simple Entry Signals for Trend-Following Strategies | "For example, buy when the 20-period moving average crosses above the 50-period moving average." | asset, timeframe, entry, exit or stop | asset/timeframe + exit/stop absent (entry-only post); parser now recognises MA cross, still partly |
+| 13 | Algomatic Trading Database - If I Started Algo Trading From Zero in 2027 | "You buy after a few down days or when the close is near the bottom of the day's range, and you sell when the price bounces back." | asset SPY/QQQ, timeframe daily, entry, exit | stop absent + prose entry/exit not parsed; after: testable (exit close_in_profit default, signal-bar stop default for engine), one ready spec ran |
+| 14 | Algomatic Trading Database - Your Filter Probably Isn't Working | "There's a filter in it: the entry only fires if 2-day RSI is below 90." | asset COIN/QQQ, timeframe daily, entry, exit or stop | exit/stop absent (filter discussion, no complete rule); stays partly |
+| 15 | The Algorithmic Advantage - Part 8: Dials, Not Edges | "everything in my research just blocks entries when the regime shifts. Let the open trades exit naturally." | asset QQQ/SPY, timeframe weekly, entry, exit or stop | no single explicit entry/exit/stop rule (research discussion); stays not testable |
+| 16 | The Algorithmic Advantage - Part 5: Half a Million Backtests & a Coin Flip | "The regime's real job is the tail, not the return." | asset, timeframe, entry, exit | no rule sentence (results discussion); no claim / not testable |
+| 17 | The Algorithmic Advantage - Part 2: The Questions Before the Backtest | "weekly rotation ... SPX ..." | asset, timeframe, entry, exit | no entry/exit/stop rule; not testable |
+| 18 | The Algorithmic Advantage - Part 9: The Reckoning | "Position count ... ranking pays ... stop extreme events ..." | asset, timeframe, entry, exit | no executable entry/exit/stop; not testable |
+| 19 | HangukQuant Research - HFT MM: Detailed Guide to Queue Modelling and Calibration | "The following invariants must hold..." | asset, timeframe, entry, exit | no trading rule (technical research); not testable |
+| 20 | HangukQuant Research - HFT Event Journaling / Introduce QuantTerminal | "The compiler then appends the original binary records to a daily .qet file." | asset, timeframe, entry, exit | no entry/exit/stop rule; not testable |
+
+**Result after fixes:** 381 blog claims across the five channels, **25 testable** (24 Quantified Strategies, 1 Algomatic Trading Database; PyQuant/Algorithmic Advantage/HangukQuant 0 because those posts contain no complete executable rule). 9 new specs were generated (1 ready, 8 blocked by missing engine block/data); the new ready spec ran on SPY daily (2 trades, too few for scoring). All five new channels stay gray (fewer than 3 tested claims / insufficient trades).
+
+### What changed for blog prose
+
+- `src/claims/complete_rules.py`: added moving-average names and periods (`20-period moving average`), `\$SPY`/`SPX`/`Nasdaq-100`/`BTC` asset recognition via `src/claims/extractor.py`; `short SPY`/`initiate a short`/`cover` entry/exit shapes; `sell after N days`, `hold until ...`, `sell at the close`, `cover the short position`; `on the daily chart`, `trading day`, `N-day` daily timeframe; multi-sentence rule windows (blog window 3 sentences before/after); negated `no stop-loss`/`no profit target` no longer fills a stop or target.
+- `src/claims/extractor.py`: blog testability requires asset + timeframe + entry + (exit **or** stop); video/telegram/post scoring is unchanged; `source_type: blog` is preserved; claim window for blog is 3 sentences before/after and adjacent rule sentences join.
+- `src/claims/cluster.py`: blog clusters with entry + exit are eligible for spec generation even without a separate stop.
+- `scripts/backtest/make_specs.py`: parses `20-period moving average` periods; for blog claims without a stop uses the documented plain default signal-bar extreme stop; handles discretionary bounce exits with the existing `close_in_profit` block; blocked specs still record why no existing block fits.
+- Skip filter: all five channels are scanned (`scan: true`); no post-level skip was active on the 20 posts. Sentence skipping only removed promo/no-rule text; no rule sentence was dropped as news/opinion. No loosening was needed beyond the parser/negation fixes above.

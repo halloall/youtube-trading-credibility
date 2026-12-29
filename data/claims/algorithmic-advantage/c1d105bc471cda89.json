@@ -1,0 +1,52 @@
+{
+  "claim_id": "c1d105bc471cda89",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "1c6219a65faebe5c",
+  "source_url": "https://algoadvantage.substack.com/p/what-a-backtest-is-really-for",
+  "published_at": "2026-12-15T10:35:00Z",
+  "title": "What a Backtest is Really For!",
+  "language": "en",
+  "quoted_text": "With lookbacks of up to about a year (256 days) there are 256 × 256 ≈ 65,000 possible pairs, and “just pick one of those, well, is kind of ridiculous”. Instead he uses a short grid with the slow average four times the fast one: 2/8, 4/16, 8/32, 16/64, 32/128, 64/256. That gives six variants, each weighted rather than one picked:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "With lookbacks of up to about a year (256 days) there are 256 × 256 ≈ 65,000 possible pairs, and “just pick one of those, well, is kind of ridiculous”.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 256.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "× 256"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

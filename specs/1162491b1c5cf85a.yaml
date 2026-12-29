@@ -1,0 +1,18 @@
+claim_id: 1162491b1c5cf85a
+channel: Quantified Strategies
+title: Does Short Selling Work Better in Bear Markets? A Backtest
+source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
+source_type: blog
+published_at: '2026-12-02T09:21:34Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+direction_source: quoted
+notes:
+- 'But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average
+  We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position.
+  All the other trading rules remain unchanged. We use the 200-day moving average as a simple proxy for the underlying market
+  regime.'

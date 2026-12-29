@@ -1,0 +1,73 @@
+{
+  "claim_id": "ccef35102b853e9f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "255fa6ca167ec323",
+  "source_url": "https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness",
+  "published_at": "2026-12-18T07:32:32Z",
+  "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
+  "language": "en",
+  "quoted_text": "Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14)) Max drawdown: 27% The trading rules Short USO at the close before futures expiration. Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day. Drawbacks of The Strategy",
+  "asset_class": "etf",
+  "assets": [
+    "USO"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Cover the short position at the close of the first trading day after expiration and immediately go long.",
+  "exit_rule": "Sell the long position at the close of the next day.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14))",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Risk-adjusted return: 37% (CAGR divided by time spent in the market (.14)) Max drawdown: 27%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 37.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "37%",
+      "27%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "USO",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Short USO at the close before futures expiration."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Cover the short position at the close of the first trading day after expiration and immediately go long."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -43,21 +43,30 @@
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
+        "block": "generic",
         "indicator": null,
-        "operator": "above",
+        "operator": null,
         "period": null,
         "value": null,
         "text": "The average daily trading volume over the last 50 trading days must be higher than 100,000 shares."
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Sell at the close of the Nth trading day of the position."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation, target/exit.",
-  "confidence": 0.6,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

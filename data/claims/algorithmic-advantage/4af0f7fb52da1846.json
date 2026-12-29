@@ -50,21 +50,13 @@
         "period": null,
         "value": null,
         "text": "The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it."
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Monthly had lost less in most of the declines, and a rule designed to detect divergence can’t see a consistent direction."
       }
     ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "testability_reason": "Missing: asset, exit or stop.",
   "confidence": 0.5,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

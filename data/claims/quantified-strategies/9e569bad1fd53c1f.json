@@ -1,0 +1,70 @@
+{
+  "claim_id": "9e569bad1fd53c1f",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5da3918f9b4572b3",
+  "source_url": "https://quantifiedstrategies.substack.com/p/golds-decemberjanuary-rally-what",
+  "published_at": "2026-12-08T08:25:13Z",
+  "title": "Gold’s December–January Rally: What the Backtest Shows",
+  "language": "en",
+  "quoted_text": "Trading Rules The trading rules are pretty simple: Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first trading day in January after calendar day 15. This simple rule has generated strong returns considering the little time you spend invested: Gold’s December–January Rally - Backtest 1971 - Today",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy at the close on the first trading day after calendar day 15 in December.",
+  "exit_rule": "Sell at the close on the first trading day in January after calendar day 15.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buy at the close on the first trading day after calendar day 15 in December."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Sell at the close on the first trading day in January after calendar day 15."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

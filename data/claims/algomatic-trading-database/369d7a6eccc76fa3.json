@@ -8,7 +8,7 @@
   "published_at": "2026-09-13T07:00:36Z",
   "title": "11 Essential Exits for Trend-Following Strategies",
   "language": "en",
-  "quoted_text": "Percentage Trailing Stop Exit: When price falls by more than a fixed percentage from the highest close since entry. Exit if price closes 8% below the highest close reached during the trade. That’s it. No ATR.",
+  "quoted_text": "For a systematic trader, it needs to be converted into an objective rule. 11. Percentage Trailing Stop Exit: When price falls by more than a fixed percentage from the highest close since entry. Exit if price closes 8% below the highest close reached during the trade. That’s it. No ATR.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -23,7 +23,7 @@
     "atr"
   ],
   "costs_mentioned": false,
-  "claimed_result": "Exit if price closes 8% below the highest close reached during the trade.",
+  "claimed_result": "For a systematic trader, it needs to be converted into an objective rule. Exit if price closes 8% below the highest close reached during the trade.",
   "claimed_numbers": {
     "win_rate_pct": null,
     "return_pct": null,
@@ -44,14 +44,14 @@
     "entry_blocks": null,
     "stop_rule": null,
     "target_rule": {
-      "block": "percentage",
-      "indicator": null,
-      "operator": "below",
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
       "period": null,
-      "value": 8.0,
-      "unit": "percent",
+      "value": null,
+      "unit": "price",
       "fraction": null,
-      "text": "Exit if price closes 8% below the highest close reached during the trade."
+      "text": "Exit: When price falls by more than a fixed percentage from the highest close since entry."
     }
   },
   "testability": "not_testable",

@@ -8,7 +8,7 @@
   "published_at": "2026-09-20T07:01:30Z",
   "title": "8 Simple Entry Signals for Trend-Following Strategies",
   "language": "en",
-  "quoted_text": "1. Moving Average Cross Entry: When a fast moving average crosses above a slow moving average. This is probably the most common trend-following entry and for a good reason. For example, buy when the 20-period moving average crosses above the 50-period moving average.",
+  "quoted_text": "1. Moving Average Cross Entry: When a fast moving average crosses above a slow moving average. This is probably the most common trend-following entry and for a good reason. For example, buy when the 20-period moving average crosses above the 50-period moving average. The logic is simple: recent price action is outpacing the longer-term trend, suggesting momentum is shifting.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -36,7 +36,7 @@
   "filled_from_context": true,
   "context_fill_range": [
     0,
-    2217
+    2328
   ],
   "context_fill_parts": [
     "exit",
@@ -49,17 +49,17 @@
     "entry_blocks": [
       {
         "block": "crossover",
-        "indicator": null,
+        "indicator": "MA",
         "operator": "cross_above",
-        "period": null,
+        "period": 20.0,
         "value": null,
-        "text": "Entry: When a fast moving average crosses above a slow moving average."
+        "text": "For example, buy when the 20-period moving average crosses above the 50-period moving average."
       },
       {
         "block": "crossover",
-        "indicator": null,
+        "indicator": "MA",
         "operator": "cross_above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "For example, buy when the 20-period moving average crosses above the 50-period moving average."
       }

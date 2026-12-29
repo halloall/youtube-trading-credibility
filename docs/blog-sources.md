@@ -126,3 +126,13 @@ These five creators are tracked with `written_only: true` and non-YouTube ids (`
 | HangukQuant Research | `web-hangukquant` / `hangukquant-research` | Substack RSS `https://hangukquant.substack.com/feed` (post links resolve to `www.research.hangukquant.com`) | 9 fetched, 11 paid skipped | Free public posts only. |
 
 Paid/subscriber-only Substack pages are detected by `is_paywalled` in `src/blog/extract.py` (`isAccessibleForFree: false` or `audience: only_paid`) and skipped without storing text; `skipped_paid` is reported in `data/blog/manifest.json`. New channels with no tested claims still appear on scorecards/site as gray via the `written_only` registry seed.
+
+
+## Runner fetch check for the Substack feeds (2026-12-29)
+
+The four Substack hosts (`quantifiedstrategies.substack.com`, `algomatictrading.substack.com`, `algoadvantage.substack.com`, `hangukquant.substack.com`) return HTTP 200 for `/robots.txt` to the cloud fetcher. Their real robots files allow `User-agent: *` to fetch `/feed` and `/p/...`; only `/feed/private`, `/subscribe`, `/embed` etc. are disallowed. The previous GitHub Actions failures (`robots.txt disallows ...`) were not caused by the requested `/feed` path and not by a real robots rule against our bot name. The client previously sent a spoofed browser User-Agent (`Mozilla/5.0 ... Chrome/126 ...`) and treated any robots HTTP 401/403 as disallow-all; GitHub's runner IP can receive a Cloudflare 403 for robots.txt and the old UA made that more likely.
+
+Changes:
+- `src/blog/http.py` now sends an honest bot User-Agent: `youtube-credibility-blog/1.0 (+https://github.com/halloall/youtube-trading-credibility)`.
+- `src/blog/runner.py` keeps the no-retry-loop rule. If an RSS listing fetch fails, it tries the host's `sitemap.xml` **once**, only when the fetcher's robots check allows that sitemap URL; the Substack robots files explicitly declare `/sitemap.xml`. If robots.txt is 401/403 (disallow-all), no fallback bypasses it.
+- Cloud fetch still works: `PYTHONPATH=src python3 scripts/blog/fetch_blog.py --source blog --blog-max-items 10` (or the channel-specific command in the previous section). If the GitHub runner is still blocked by a host-level 403, run the claim/substack fetch from the cloud path and let the normal `blog-daily.yml` workflow record the skipped reason.

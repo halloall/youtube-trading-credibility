@@ -1,0 +1,66 @@
+{
+  "claim_id": "409b66adc6b4fd34",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "5678cd12c7778491",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/backtesting-with-backtrader-step-by-step",
+  "published_at": "2023-01-21T00:00:00Z",
+  "title": "PyQuant News: Backtesting with Backtrader: Step-by-step",
+  "language": "en",
+  "quoted_text": "The last step closes the open positions. The strategy closes the long position if the current day is no longer within the last week of the month. The strategy closes the short position if the current day is no longer within the first week of the month. Now, run the backtest. The first step is to create a backtesting engine (Backtrader calls it Cerebro).",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The strategy closes the short position if the current day is no longer within the first week of the month.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2473,
+    4829
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The strategy closes the long position if the current day is no longer within the last week of the month."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

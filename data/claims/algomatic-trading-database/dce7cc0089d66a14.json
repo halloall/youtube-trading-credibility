@@ -8,7 +8,7 @@
   "published_at": "2026-10-25T08:02:46Z",
   "title": "Why I'm Putting My Strategies on the Line",
   "language": "en",
-  "quoted_text": "If you find a discrepancy, I’d appreciate hearing about it. You can find the MT5 version at the end of the Strategy 24 article here: Strategy #24: Short Term LH/LL Breakout What’s Coming Every strategy going into the DARWIN has already been published here.",
+  "quoted_text": "As always, test the code independently before using it. If you find a discrepancy, I’d appreciate hearing about it. You can find the MT5 version at the end of the Strategy 24 article here: Strategy #24: Short Term LH/LL Breakout What’s Coming Every strategy going into the DARWIN has already been published here. The DARWIN is in its calibration phase right now and should be finished very soon.",
   "asset_class": "equity",
   "assets": [
     "LH"
@@ -46,7 +46,7 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
   "confidence": 0.3,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

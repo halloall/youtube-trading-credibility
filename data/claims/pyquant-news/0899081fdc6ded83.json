@@ -8,7 +8,7 @@
   "published_at": "2022-07-29T00:00:00Z",
   "title": "PyQuant News: Evaluate A Real Trading Strategy With Python and Pandas",
   "language": "en",
-  "quoted_text": "Step 4: Build A Simple Trading Strategy Let’s build a naive strategy to test our hypothesis: Buy and hold TLT during the last week of the month Short and hold TLT during the first week of the month Simple.",
+  "quoted_text": "Explore the persistence by grouping and averaging returns during different time frames. Step 4: Build A Simple Trading Strategy Let’s build a naive strategy to test our hypothesis: Buy and hold TLT during the last week of the month Short and hold TLT during the first week of the month Simple. This code creates 3 new columns:",
   "asset_class": "etf",
   "assets": [
     "TLT"
@@ -38,13 +38,13 @@
   "rules_normalised": {
     "asset": "TLT",
     "timeframe": null,
-    "direction": "long",
+    "direction": "both",
     "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
   "confidence": 0.25,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -1,0 +1,63 @@
+{
+  "claim_id": "57fdf75f60e73e04",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "1c42b6cfdc266053",
+  "source_url": "https://algomatictrading.substack.com/p/black-friday-week-more-than-just",
+  "published_at": "2026-11-28T08:30:55Z",
+  "title": "Black Friday Week: More Than Just 25 Trading Strategies",
+  "language": "en",
+  "quoted_text": "Get Premium for €299 – Save €200 Every Year! 25 Strategies, Now Built for MT5 The database holds 25 systematic strategies across equity indices, gold, oil and the DAX, covering mean reversion, trend following and intraday approaches. Each one comes with complete rules, parameters and the research behind it.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The database holds 25 systematic strategies across equity indices, gold, oil and the DAX, covering mean reversion, trend following and intraday approaches.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The database holds 25 systematic strategies across equity indices, gold, oil and the DAX, covering mean reversion, trend following and intraday approaches."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

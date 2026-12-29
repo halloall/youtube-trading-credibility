@@ -51,7 +51,21 @@ def _sort_items(items: list[dict]) -> list[dict]:
 
 
 def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> list[dict]:
-    listing_html = fetcher.fetch(source.base_url)
+    try:
+        listing_html = fetcher.fetch(source.base_url)
+    except FetchError:
+        # Substack publishers expose the same public posts in sitemap.xml
+        # (declared in robots.txt). If the RSS path is blocked but the
+        # sitemap is allowed by robots.txt, use that route once; never retry
+        # in a loop and never skip a robots.txt disallow.
+        if source.type != "rss":
+            raise
+        parts = urllib.parse.urlsplit(source.base_url)
+        sitemap_url = f"{parts.scheme}://{parts.netloc}/sitemap.xml"
+        if not fetcher.allowed(sitemap_url):
+            raise
+        listing_html = fetcher.fetch(sitemap_url)
+        return parse_sitemap(listing_html, sitemap_url, r"/p/[^/]+$")
     if source.type == "rss":
         return parse_feed(listing_html, source.base_url)
     if source.type == "sitemap":

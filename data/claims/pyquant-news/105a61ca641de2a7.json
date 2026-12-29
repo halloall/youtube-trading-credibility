@@ -1,0 +1,52 @@
+{
+  "claim_id": "105a61ca641de2a7",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "fdc16e05b20f9122",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/2-tools-professional-backtesting-step-by-stepzipline-beginners",
+  "published_at": "2023-03-04T00:00:00Z",
+  "title": "PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners",
+  "language": "en",
+  "quoted_text": "Use the counter to make sure there is enough data to compute the moving averages. If not, skip processing for the day. If there is enough data, get 14 and 50 days' worth of prices and calculate the moving average. Then, execute the trading logic. When the 14-day moving average crosses over a 50-day moving average, the strategy buys 100 shares.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
