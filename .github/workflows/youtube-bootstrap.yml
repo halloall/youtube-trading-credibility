@@ -23,16 +23,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin main
-          page=$(curl -fsSL --retry 4 --retry-delay 5 "https://tmpfiles.org/dl/wAAiEpdMc5fL/youtube-payload.tgz")
-          link=$(printf '%s' "$page" | grep -oE 'https://tmpfiles\.org/dl/[0-9.a-f]+/wAAiEpdMc5fL/youtube-payload\.tgz' | head -n 1)
-          echo "payload link: $link"
-          test -n "$link"
-          curl -fsSL --retry 4 --retry-delay 5 -o /tmp/youtube-payload.tgz "$link"
-          tar -tzf /tmp/youtube-payload.tgz >/dev/null
-          tar -xzf /tmp/youtube-payload.tgz -C "$GITHUB_WORKSPACE"
-          git add .github/workflows/youtube-daily.yml .github/workflows/youtube-backfill.yml pyproject.toml requirements.txt uv.lock src/youtube scripts/youtube tests/youtube data/youtube docs/youtube-extraction.md MEMORY.md
-          git rm -q .github/workflows/youtube-bootstrap.yml
-          git commit -m "Add YouTube extractor, GitHub Actions workflows, catalog and upload listings"
+          curl -fsSL --retry 4 --retry-delay 5 -o /tmp/youtube-payload2.tgz "https://envs.sh/sji5W1jV.tgz"
+          echo "229b8abf65d002c153ca28da80fe18d8ed9c84eb580166c897ab3f44e0842964  /tmp/youtube-payload2.tgz" | sha256sum -c -
+          tar -tzf /tmp/youtube-payload2.tgz >/dev/null
+          tar -xzf /tmp/youtube-payload2.tgz -C "$GITHUB_WORKSPACE"
+          git add pyproject.toml requirements.txt uv.lock src/youtube scripts/youtube tests/youtube data/youtube docs/youtube-extraction.md MEMORY.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Add YouTube extractor, catalog, upload listings and tests"
           for attempt in 1 2 3 4 5; do
             if git pull --rebase --autostash origin main && git push origin HEAD:main; then
               echo "Pushed YouTube extractor payload."
