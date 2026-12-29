@@ -665,6 +665,115 @@ def test_no_captions_row_retried_via_supadata_from_cache(tmp_path):
     assert transcript["text"] == "你好世界"
 
 
+def test_next_candidate_skips_pending_no_captions_when_supadata_not_allowed():
+    catalog = {
+        "vid1": {**_catalog_row("vid1"), "transcript_status": "pending", "transcript_reason": "no_captions"},
+        "vid2": _catalog_row("vid2"),
+    }
+    uploads = [{"video_id": "vid1"}, {"video_id": "vid2"}]
+    # Supadata stopped/capped: the queued captions-off row is skipped, the pending row is taken.
+    cursor, entry, done = _next_candidate(uploads, 0, catalog, None, False, False)
+    assert entry == {"video_id": "vid2"} and cursor == 2 and done is False
+    # Supadata allowed again: the queued captions-off row comes first.
+    cursor, entry, done = _next_candidate(uploads, 0, catalog, None, False, True)
+    assert entry == {"video_id": "vid1"} and cursor == 1 and done is False
+    # Only queued captions-off rows left and Supadata not allowed: scan ends, rows stay pending.
+    cursor, entry, done = _next_candidate([{"video_id": "vid1"}], 0, catalog, None, False, False)
+    assert entry is None and done is True
+    # Whisper allowed still takes them.
+    cursor, entry, done = _next_candidate([{"video_id": "vid1"}], 0, catalog, None, True, False)
+    assert entry == {"video_id": "vid1"} and done is False
+
+
+def test_run_backfill_skips_queued_captions_off_rows_when_supadata_is_stopped(tmp_path, monkeypatch):
+    """When Supadata stops, pending/no_captions rows are not replayed: the 150-attempt budget
+    goes to fetchable pending rows and the captions-off rows stay queued."""
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump(
+            {
+                "channels": [
+                    {"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "en"},
+                    {"name": "Chan Two", "id": "UCchan2", "handle": "@two", "lang": "en"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    ids = {"UCchan1": ["vidA1000001", "vidA2000001", "vidA3000001"], "UCchan2": ["vidB1000001", "vidB2000001", "vidB3000001"]}
+    for cid, vids in ids.items():
+        save_uploads_cache(tmp_path, cid, f"Chan {cid}", [{"video_id": v} for v in vids], limit=500)
+    queued = {**_catalog_row("vidA1000001", channel_id="UCchan1"), "transcript_status": "pending", "transcript_reason": "no_captions"}
+    queued_b = {**_catalog_row("vidB2000001", channel_id="UCchan2"), "transcript_status": "pending", "transcript_reason": "no_captions"}
+    rows = [
+        queued,
+        _catalog_row("vidA2000001", channel_id="UCchan1"),
+        _catalog_row("vidA3000001", channel_id="UCchan1"),
+        _catalog_row("vidB1000001", channel_id="UCchan2"),
+        queued_b,
+        _catalog_row("vidB3000001", channel_id="UCchan2"),
+    ]
+    save_catalog(catalog_path(tmp_path), rows)
+    cache_row = {
+        "result": "no_captions",
+        "reason": "no_captions",
+        "error_type": "TranscriptsDisabled",
+        "meta": {"title": "Captions off", "duration": 3600},
+        "cached_at": "2026-12-29T01:00:00Z",
+    }
+    save_cache(
+        tmp_path,
+        {
+            "vidA1000001": {**cache_row, "video_id": "vidA1000001"},
+            "vidB2000001": {**cache_row, "video_id": "vidB2000001"},
+        },
+    )
+
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_item(vid, upload_date="2026-12-21") for vid in _ids_from_body(payload)]))
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):  # pragma: no cover - never reached
+        sd_calls.append(url)
+        return _json_response(200, {"content": "x", "lang": "en"})
+
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(runner_mod, "ApifyClient", lambda token=None, log=None: ApifyClient(token, transport=apify_transport, sleep=lambda s: None, log=log))
+    monkeypatch.setattr(runner_mod, "SupadataClient", lambda api_key=None, log=None: SupadataClient(api_key, transport=sd_transport, sleep=lambda s: None, log=log))
+
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="auto",
+        apify_max_runs=3,
+        apify_api_key="apify-key",
+        supadata_max_credits=10,
+        supadata_api_key="sd-key",
+        log=lambda m: None,
+    )
+    assert exit_code == 0
+    # Batch 1: A1 (queued captions-off, replay hits the Supadata run cap: estimate 120 > 10), B1, A2.
+    # Batch 2 runs with Supadata stopped: B2 (queued captions-off) is skipped, B3 is taken instead.
+    bodies = [_ids_from_body(call["body"]) for call in apify_transport.calls]
+    assert bodies == [["vidB1000001", "vidA2000001"], ["vidB3000001"]]
+    assert sd_calls == []  # estimate 120 credits > run cap 10: no HTTP request
+    assert summary["apify"]["runs_spent"] == 3 and summary["apify"]["requests"] == 3
+    assert summary["supadata"]["requests"] == 0 and summary["supadata"]["credits_spent"] == 0
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidA1000001"]["transcript_status"] == "pending"
+    assert catalog["vidA1000001"]["transcript_reason"] == "no_captions"
+    assert catalog["vidB2000001"]["transcript_status"] == "pending"
+    assert catalog["vidB2000001"]["transcript_reason"] == "no_captions"
+    assert catalog["vidB3000001"]["transcript_status"] == "ok"
+    assert catalog["vidA3000001"]["transcript_status"] == "pending"  # not reached: Apify run cap
+    assert summary["channels"]["UCchan1"]["attempts"] == 2  # A1 replay + A2
+    assert summary["channels"]["UCchan2"]["attempts"] == 2  # B1 + B3 (B2 skipped)
+    assert summary["channels"]["UCchan2"]["skipped_cached"] == 0
+
+
 def test_supadata_206_is_terminal_not_retried(tmp_path):
     stats = {}
     catalog = {"vid2": _catalog_row("vid2", duration=300)}

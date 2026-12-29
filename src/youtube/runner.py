@@ -2017,9 +2017,12 @@ def _next_candidate(
 ) -> tuple[int, dict | None, bool]:
     """Advance through uploads skipping finished rows. Returns (cursor, entry, done).
 
-    ``unavailable`` rows with reason ``no_captions`` are still candidates while Supadata is
-    enabled: they go back through the (free) Apify cache and Supadata until Supadata decides
-    (transcript, 206 transcript_unavailable, empty_content) or fails.
+    Captions-off rows known from Apify (status ``unavailable`` or ``pending`` with reason
+    ``no_captions``) are candidates only while Supadata is allowed (they go back through
+    the free Apify cache and Supadata until Supadata decides: transcript, 206
+    transcript_unavailable, empty_content) or while whisper is allowed.  While Supadata is
+    stopped or capped they are skipped, so the attempt budget goes to fetchable videos;
+    they stay queued (pending/no_captions) for a later run when credits are back.
     """
     while cursor < len(uploads):
         entry = uploads[cursor]
@@ -2033,11 +2036,17 @@ def _next_candidate(
             if _is_older_than((row or {}).get("published_at"), cutoff):
                 return cursor, None, True
             continue
+        reason = (row or {}).get("transcript_reason")
+        captions_off = status in ("unavailable", "pending") and reason == "no_captions"
+        if captions_off:
+            if _is_older_than((row or {}).get("published_at"), cutoff):
+                return cursor, None, True
+            if supadata_allowed or whisper_allowed:
+                return cursor, entry, False
+            continue
         if status == "unavailable":
             if _is_older_than((row or {}).get("published_at"), cutoff):
                 return cursor, None, True
-            if (row or {}).get("transcript_reason") == "no_captions" and supadata_allowed:
-                return cursor, entry, False
             if whisper_allowed:
                 return cursor, entry, False
             continue
@@ -2377,11 +2386,15 @@ def run_backfill(
                 row = catalog.get(entry.get("video_id"))
                 if row and row.get("transcript_status") == "ok":
                     continue
-                if row and row.get("transcript_status") == "unavailable":
-                    retryable = (fetcher.whisper_active and not fetcher.whisper_broken) or (
-                        fetcher.supadata is not None and row.get("transcript_reason") == "no_captions"
-                    )
-                    if not retryable:
+                status = (row or {}).get("transcript_status")
+                reason = (row or {}).get("transcript_reason")
+                whisper_ok = fetcher.whisper_active and not fetcher.whisper_broken
+                if status in ("unavailable", "pending") and reason == "no_captions":
+                    # Queued for Supadata (or whisper): still remaining until Supadata decides.
+                    if not (whisper_ok or fetcher.supadata is not None):
+                        continue
+                elif status == "unavailable":
+                    if not whisper_ok:
                         continue
                 if _is_older_than((row or {}).get("published_at"), cutoff):
                     continue
