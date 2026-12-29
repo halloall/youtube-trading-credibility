@@ -387,6 +387,7 @@ SUMMARY_COLUMNS = [
     "channel",
     "asset",
     "timeframe",
+    "rule_source",
     "trades",
     "win_rate",
     "profit_factor",
@@ -419,8 +420,8 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
         f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
-        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "| claim_id | channel | asset | timeframe | rule_source | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
+        "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for row in summary.get("specs", []):
         pct = row.get("random_control_percentile")
@@ -430,6 +431,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             str(row.get("channel") or "—"),
             str(row.get("asset") or "—"),
             str(row.get("timeframe") or "—"),
+            str(row.get("rule_source") or "—"),
             "—" if row.get("trades") is None else str(row.get("trades")),
             _pct(row.get("win_rate")),
             "—" if row.get("trades") is None else _pf(row.get("profit_factor")),
@@ -445,7 +447,15 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
     if blocked_rows:
         lines.extend(["", "## Blocked specs (not tested)", ""])
         for row in blocked_rows:
-            lines.append(f"- `{row.get('claim_id')}`: {row.get('blocked_reason') or '—'}")
+            blocker = f" [{row.get('blocker')}]" if row.get("blocker") else ""
+            lines.append(f"- `{row.get('claim_id')}`{blocker}: {row.get('blocked_reason') or '—'}")
+            needed = row.get("needed_data")
+            if needed:
+                if isinstance(needed, list):
+                    for item in needed:
+                        lines.append(f"  - needed: {item}")
+                else:
+                    lines.append(f"  - needed: {needed}")
     lines.extend(["", "No result is investment advice. See `docs/backtest-methods.md` for limits and multiple-testing caveats.", ""])
     return "\n".join(lines)
 
@@ -475,6 +485,9 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 "channel": raw.get("channel"),
                 "asset": raw.get("asset"),
                 "timeframe": raw.get("timeframe"),
+                "rule_source": raw.get("rule_source"),
+                "blocker": raw.get("blocker") if spec_status == "blocked" else None,
+                "needed_data": raw.get("needed_data") if spec_status == "blocked" else None,
                 "status": spec_status,
                 "title": raw.get("title"),
                 "spec_path": rel_spec,
@@ -541,7 +554,10 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 "asset": r.get("asset"),
                 "timeframe": r.get("timeframe"),
                 "spec_path": r["spec_path"],
+                "rule_source": r.get("rule_source"),
+                "blocker": r.get("blocker"),
                 "blocked_reason": r["blocked_reason"],
+                "needed_data": r.get("needed_data"),
             }
             for r in rows
             if r["status"] == "blocked"

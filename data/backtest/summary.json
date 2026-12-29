@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-29T04:42:24+00:00",
+  "generated_at": "2026-12-29T05:06:17+00:00",
   "columns": [
     "claim_id",
     "channel",
     "asset",
     "timeframe",
+    "rule_source",
     "trades",
     "win_rate",
     "profit_factor",
@@ -17,8 +18,8 @@
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
   "count": 15,
-  "done_count": 5,
-  "blocked_count": 10,
+  "done_count": 7,
+  "blocked_count": 8,
   "not_run_count": 0,
   "specs": [
     {
@@ -26,6 +27,7 @@
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "1d",
+      "rule_source": "mixed",
       "trades": 137,
       "win_rate": 0.7664233576642335,
       "profit_factor": 1.5285194810517833,
@@ -35,6 +37,8 @@
       "in_sample_return": 0.0733946515869206,
       "out_of_sample_return": 0.07036655308801798,
       "status": "done",
+      "blocker": null,
+      "needed_data": null,
       "title": "11376%收益率的交易冠军！！... Larry 外包线策略",
       "spec_path": "specs/93f4fb89a10d5b58.yaml",
       "venue": "binance_btc",
@@ -53,13 +57,88 @@
       "walk_forward_oos_trades": 48,
       "result_json": "data/backtest/93f4fb89a10d5b58.json",
       "result_md": "docs/strategies/93f4fb89a10d5b58.md",
-      "generated_at": "2026-12-29T04:42:22+00:00"
+      "generated_at": "2026-12-29T05:06:11+00:00"
+    },
+    {
+      "claim_id": "242f92a1d357b3f2",
+      "channel": "投机实验室",
+      "asset": "TSLA",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "trades": 35,
+      "win_rate": 0.2571428571428571,
+      "profit_factor": 1.96567903455061,
+      "total_return": 0.28308034402535687,
+      "max_drawdown": 0.13039813668177702,
+      "random_control_percentile": 0.755,
+      "in_sample_return": 0.35605662331217225,
+      "out_of_sample_return": -0.05381506791992996,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+      "spec_path": "specs/242f92a1d357b3f2.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 9,
+      "expectancy_R": 1.010509483559372,
+      "avg_hold_bars": 4.371428571428571,
+      "exposure": 0.03686746987951807,
+      "benchmark_return": 301.05718147974846,
+      "benchmark_max_drawdown": 0.7363233208956644,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 0.05068163899662259,
+      "walk_forward_is_trades": 26,
+      "walk_forward_oos_trades": 9,
+      "result_json": "data/backtest/242f92a1d357b3f2.json",
+      "result_md": "docs/strategies/242f92a1d357b3f2.md",
+      "generated_at": "2026-12-29T05:06:10+00:00"
+    },
+    {
+      "claim_id": "447493867ff60685",
+      "channel": "投机实验室",
+      "asset": "TSLA",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "trades": 35,
+      "win_rate": 0.2571428571428571,
+      "profit_factor": 1.96567903455061,
+      "total_return": 0.28308034402535687,
+      "max_drawdown": 0.13039813668177702,
+      "random_control_percentile": 0.755,
+      "in_sample_return": 0.35605662331217225,
+      "out_of_sample_return": -0.05381506791992996,
+      "status": "done",
+      "blocker": null,
+      "needed_data": null,
+      "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+      "spec_path": "specs/447493867ff60685.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 9,
+      "expectancy_R": 1.010509483559372,
+      "avg_hold_bars": 4.371428571428571,
+      "exposure": 0.03686746987951807,
+      "benchmark_return": 301.05718147974846,
+      "benchmark_max_drawdown": 0.7363233208956644,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 0.05068163899662259,
+      "walk_forward_is_trades": 26,
+      "walk_forward_oos_trades": 9,
+      "result_json": "data/backtest/447493867ff60685.json",
+      "result_md": "docs/strategies/447493867ff60685.md",
+      "generated_at": "2026-12-29T05:06:11+00:00"
     },
     {
       "claim_id": "a5db66a995619ea6",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "4h",
+      "rule_source": "mixed",
       "trades": 271,
       "win_rate": 0.45387453874538747,
       "profit_factor": 0.8524478240076824,
@@ -69,6 +148,8 @@
       "in_sample_return": -0.15111282689235483,
       "out_of_sample_return": 0.019027591582235326,
       "status": "done",
+      "blocker": null,
+      "needed_data": null,
       "title": "真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (4h)",
       "spec_path": "specs/a5db66a995619ea6.yaml",
       "venue": "binance_btc",
@@ -87,13 +168,14 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/a5db66a995619ea6.json",
       "result_md": "docs/strategies/a5db66a995619ea6.md",
-      "generated_at": "2026-12-29T04:42:22+00:00"
+      "generated_at": "2026-12-29T05:06:12+00:00"
     },
     {
       "claim_id": "0ea51420353dde27",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "15m",
+      "rule_source": "mixed",
       "trades": 3272,
       "win_rate": 0.3462713936430318,
       "profit_factor": 0.6016488785136647,
@@ -103,6 +185,8 @@
       "in_sample_return": -0.9026346762072768,
       "out_of_sample_return": -0.6468660098832213,
       "status": "done",
+      "blocker": null,
+      "needed_data": null,
       "title": "真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (15m)",
       "spec_path": "specs/0ea51420353dde27.yaml",
       "venue": "binance_btc",
@@ -121,13 +205,14 @@
       "walk_forward_oos_trades": 957,
       "result_json": "data/backtest/0ea51420353dde27.json",
       "result_md": "docs/strategies/0ea51420353dde27.md",
-      "generated_at": "2026-12-29T04:42:20+00:00"
+      "generated_at": "2026-12-29T05:06:08+00:00"
     },
     {
       "claim_id": "df5415f05762e4e7",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "1d",
+      "rule_source": "mixed",
       "trades": 1260,
       "win_rate": 0.7634920634920634,
       "profit_factor": 1.0989751985058591,
@@ -137,6 +222,8 @@
       "in_sample_return": 0.5032170042311741,
       "out_of_sample_return": -0.1090020231071227,
       "status": "done",
+      "blocker": null,
+      "needed_data": null,
       "title": "11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）",
       "spec_path": "specs/df5415f05762e4e7.yaml",
       "venue": "binance_btc",
@@ -155,13 +242,14 @@
       "walk_forward_oos_trades": 382,
       "result_json": "data/backtest/df5415f05762e4e7.json",
       "result_md": "docs/strategies/df5415f05762e4e7.md",
-      "generated_at": "2026-12-29T04:42:23+00:00"
+      "generated_at": "2026-12-29T05:06:16+00:00"
     },
     {
       "claim_id": "2aa9e63198d017e3",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "1h",
+      "rule_source": "mixed",
       "trades": 131,
       "win_rate": 0.4732824427480916,
       "profit_factor": 0.6949703734636928,
@@ -171,6 +259,8 @@
       "in_sample_return": -0.13142430716307352,
       "out_of_sample_return": -0.009114972125088938,
       "status": "done",
+      "blocker": null,
+      "needed_data": null,
       "title": "真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉",
       "spec_path": "specs/2aa9e63198d017e3.yaml",
       "venue": "binance_btc",
@@ -189,13 +279,14 @@
       "walk_forward_oos_trades": 33,
       "result_json": "data/backtest/2aa9e63198d017e3.json",
       "result_md": "docs/strategies/2aa9e63198d017e3.md",
-      "generated_at": "2026-12-29T04:42:21+00:00"
+      "generated_at": "2026-12-29T05:06:11+00:00"
     },
     {
       "claim_id": "095734a56b55dcf5",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "1d",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -205,17 +296,20 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
       "title": "炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略 #crypto",
       "spec_path": "specs/095734a56b55dcf5.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing the exact key-support definition, confirmation/volume filter, stop, target and holding time; the claim is conceptual and cannot be fixed without guessing."
+      "blocked_reason": "Transcript still leaves exact executable thresholds undefined: knife-catch key-support zones are discretionary (structure/supply-demand/Fib/trendline/prior highs-lows) with no numeric large-down-day or huge-volume threshold, and the RSI/volume divergence rule does not fix the divergence lookback, confirmation bar, stop, target or holding time."
     },
     {
       "claim_id": "1476abb0f1665be8",
       "channel": "投机实验室",
       "asset": "QQQ",
       "timeframe": "1m",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -225,37 +319,24 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "data",
+      "needed_data": [
+        "QQQ 1m bars for 2026-01-02..2026-12-28, including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs).",
+        "NQ futures 1m bars for the same window if the rule uses futures open/initial balance.",
+        "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."
+      ],
       "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
       "spec_path": "specs/1476abb0f1665be8.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing the exact value-area window and open/initial-balance definition; QQQ 1m only starts in 2026 (240 of 242 sessions), and no NQ 1m or order-flow/options data are stored."
-    },
-    {
-      "claim_id": "242f92a1d357b3f2",
-      "channel": "投机实验室",
-      "asset": "TSLA",
-      "timeframe": "1d",
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
-      "spec_path": "specs/242f92a1d357b3f2.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Missing the buy setup/entry trigger, the ADR lookback period, and whether the trailing exit uses the 10-day or 20-day moving average."
+      "blocked_reason": "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing."
     },
     {
       "claim_id": "38c841fa9b3a680e",
       "channel": "罗尼交易指南",
       "asset": "BTC-USD",
       "timeframe": "4h",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -265,37 +346,20 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
       "title": "12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？",
       "spec_path": "specs/38c841fa9b3a680e.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing pinned-down M2 trendline/neckline and head-and-shoulders measured-move rules plus swing/range lookback; the M2 definition is discretionary."
-    },
-    {
-      "claim_id": "447493867ff60685",
-      "channel": "投机实验室",
-      "asset": "TSLA",
-      "timeframe": "1d",
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
-      "spec_path": "specs/447493867ff60685.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Missing the buy setup/entry trigger, the exact ADR lookback, and whether the trailing exit uses the 10-day or 20-day moving average."
+      "blocked_reason": "Transcript is discretionary chart commentary: the M2/trendline/neckline, swing anchors and measured-move target for the M-head are not defined with numeric rules or a fixed lookback, so no reproducible entry/stop/target can be fixed without guessing."
     },
     {
       "claim_id": "46fa43b22ad6b20d",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "1h",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -305,17 +369,20 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
       "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
       "spec_path": "specs/46fa43b22ad6b20d.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing the custom 'volume support/resistance' indicator definition, its pivot rule, and the trough-size filter (3x vs 5x); the stop and resistance levels cannot be fixed without guessing."
+      "blocked_reason": "Transcript describes the custom 'volume support/resistance' indicator only qualitatively and does not define its pivot detection or the exact support/resistance line-selection rule, so the stop and resistance levels cannot be fixed without guessing."
     },
     {
       "claim_id": "609b561528766b13",
       "channel": "投机实验室",
       "asset": "BTC-USD",
       "timeframe": "15m",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -325,17 +392,20 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
       "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
       "spec_path": "specs/609b561528766b13.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing exact swing/BOS/CHoCH and order-block detection rules and how the 'lower half of the range' is measured; the order-block rule cannot be fixed without guessing."
+      "blocked_reason": "Transcript names BOS, CHoCH, order blocks and the 'lower half of the range' but does not define swing pivots, break/close confirmation, order-block detection, or how the range midpoint is measured; exact trade rules cannot be fixed without guessing."
     },
     {
       "claim_id": "6d2989961b8af214",
       "channel": "投机实验室",
       "asset": "SPY, QQQ",
       "timeframe": "1d",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -345,17 +415,20 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "rule",
+      "needed_data": null,
       "title": "传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！",
       "spec_path": "specs/6d2989961b8af214.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing the entry signal, stop placement, and 'next line above' definition; the quote only fixes position sizing, so no trade rule can be tested."
+      "blocked_reason": "Transcript gives lines, confirmation and sizing but not the exact numeric test for a 'quick/large' rejection at resistance, how many touches/lookback define a valid line, or how the 'next line above' target is selected; no executable signal can be fixed without guessing."
     },
     {
       "claim_id": "7c516c7303459e38",
       "channel": "投机实验室",
       "asset": "NQ",
       "timeframe": "1m",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -365,17 +438,23 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "data",
+      "needed_data": [
+        "CME NQ futures 1m bars for 2026-01-01..2026-12-28.",
+        "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule card uses 30s confirmation; no QQQ proxy."
+      ],
       "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
       "spec_path": "specs/7c516c7303459e38.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing NQ futures 1m and 30s bars; the repo only has QQQ 1m for 2026, and no proxy is allowed."
+      "blocked_reason": "Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy."
     },
     {
       "claim_id": "c81acb0abd8f34c9",
       "channel": "投机实验室",
       "asset": "QQQ",
       "timeframe": "5m",
+      "rule_source": "quoted",
       "trades": null,
       "win_rate": null,
       "profit_factor": null,
@@ -385,11 +464,16 @@
       "in_sample_return": null,
       "out_of_sample_return": null,
       "status": "blocked",
+      "blocker": "data",
+      "needed_data": [
+        "QQQ 5m bars with reliable volume for all sessions 2025-10-28..2026-12-28 (currently 120 of 293 sessions; gap 2026-01-26..2026-10-01).",
+        "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for the same window for the 20k-contract filter; no proxy data."
+      ],
       "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
       "spec_path": "specs/c81acb0abd8f34c9.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Missing 173 of 293 QQQ 5m sessions and all QQQ 5m history before 2025-10; value-area/POC needs reliable volume, and the 20k-contract filter is micro NQ futures, not QQQ shares."
+      "blocked_reason": "Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares."
     }
   ],
   "blocked": [
@@ -398,70 +482,90 @@
       "asset": "BTC-USD",
       "timeframe": "1d",
       "spec_path": "specs/095734a56b55dcf5.yaml",
-      "blocked_reason": "Missing the exact key-support definition, confirmation/volume filter, stop, target and holding time; the claim is conceptual and cannot be fixed without guessing."
+      "rule_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Transcript still leaves exact executable thresholds undefined: knife-catch key-support zones are discretionary (structure/supply-demand/Fib/trendline/prior highs-lows) with no numeric large-down-day or huge-volume threshold, and the RSI/volume divergence rule does not fix the divergence lookback, confirmation bar, stop, target or holding time.",
+      "needed_data": null
     },
     {
       "claim_id": "1476abb0f1665be8",
       "asset": "QQQ",
       "timeframe": "1m",
       "spec_path": "specs/1476abb0f1665be8.yaml",
-      "blocked_reason": "Missing the exact value-area window and open/initial-balance definition; QQQ 1m only starts in 2026 (240 of 242 sessions), and no NQ 1m or order-flow/options data are stored."
-    },
-    {
-      "claim_id": "242f92a1d357b3f2",
-      "asset": "TSLA",
-      "timeframe": "1d",
-      "spec_path": "specs/242f92a1d357b3f2.yaml",
-      "blocked_reason": "Missing the buy setup/entry trigger, the ADR lookback period, and whether the trailing exit uses the 10-day or 20-day moving average."
+      "rule_source": "quoted",
+      "blocker": "data",
+      "blocked_reason": "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing.",
+      "needed_data": [
+        "QQQ 1m bars for 2026-01-02..2026-12-28, including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs).",
+        "NQ futures 1m bars for the same window if the rule uses futures open/initial balance.",
+        "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."
+      ]
     },
     {
       "claim_id": "38c841fa9b3a680e",
       "asset": "BTC-USD",
       "timeframe": "4h",
       "spec_path": "specs/38c841fa9b3a680e.yaml",
-      "blocked_reason": "Missing pinned-down M2 trendline/neckline and head-and-shoulders measured-move rules plus swing/range lookback; the M2 definition is discretionary."
-    },
-    {
-      "claim_id": "447493867ff60685",
-      "asset": "TSLA",
-      "timeframe": "1d",
-      "spec_path": "specs/447493867ff60685.yaml",
-      "blocked_reason": "Missing the buy setup/entry trigger, the exact ADR lookback, and whether the trailing exit uses the 10-day or 20-day moving average."
+      "rule_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Transcript is discretionary chart commentary: the M2/trendline/neckline, swing anchors and measured-move target for the M-head are not defined with numeric rules or a fixed lookback, so no reproducible entry/stop/target can be fixed without guessing.",
+      "needed_data": null
     },
     {
       "claim_id": "46fa43b22ad6b20d",
       "asset": "BTC-USD",
       "timeframe": "1h",
       "spec_path": "specs/46fa43b22ad6b20d.yaml",
-      "blocked_reason": "Missing the custom 'volume support/resistance' indicator definition, its pivot rule, and the trough-size filter (3x vs 5x); the stop and resistance levels cannot be fixed without guessing."
+      "rule_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Transcript describes the custom 'volume support/resistance' indicator only qualitatively and does not define its pivot detection or the exact support/resistance line-selection rule, so the stop and resistance levels cannot be fixed without guessing.",
+      "needed_data": null
     },
     {
       "claim_id": "609b561528766b13",
       "asset": "BTC-USD",
       "timeframe": "15m",
       "spec_path": "specs/609b561528766b13.yaml",
-      "blocked_reason": "Missing exact swing/BOS/CHoCH and order-block detection rules and how the 'lower half of the range' is measured; the order-block rule cannot be fixed without guessing."
+      "rule_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Transcript names BOS, CHoCH, order blocks and the 'lower half of the range' but does not define swing pivots, break/close confirmation, order-block detection, or how the range midpoint is measured; exact trade rules cannot be fixed without guessing.",
+      "needed_data": null
     },
     {
       "claim_id": "6d2989961b8af214",
       "asset": "SPY, QQQ",
       "timeframe": "1d",
       "spec_path": "specs/6d2989961b8af214.yaml",
-      "blocked_reason": "Missing the entry signal, stop placement, and 'next line above' definition; the quote only fixes position sizing, so no trade rule can be tested."
+      "rule_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Transcript gives lines, confirmation and sizing but not the exact numeric test for a 'quick/large' rejection at resistance, how many touches/lookback define a valid line, or how the 'next line above' target is selected; no executable signal can be fixed without guessing.",
+      "needed_data": null
     },
     {
       "claim_id": "7c516c7303459e38",
       "asset": "NQ",
       "timeframe": "1m",
       "spec_path": "specs/7c516c7303459e38.yaml",
-      "blocked_reason": "Missing NQ futures 1m and 30s bars; the repo only has QQQ 1m for 2026, and no proxy is allowed."
+      "rule_source": "quoted",
+      "blocker": "data",
+      "blocked_reason": "Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy.",
+      "needed_data": [
+        "CME NQ futures 1m bars for 2026-01-01..2026-12-28.",
+        "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule card uses 30s confirmation; no QQQ proxy."
+      ]
     },
     {
       "claim_id": "c81acb0abd8f34c9",
       "asset": "QQQ",
       "timeframe": "5m",
       "spec_path": "specs/c81acb0abd8f34c9.yaml",
-      "blocked_reason": "Missing 173 of 293 QQQ 5m sessions and all QQQ 5m history before 2025-10; value-area/POC needs reliable volume, and the 20k-contract filter is micro NQ futures, not QQQ shares."
+      "rule_source": "quoted",
+      "blocker": "data",
+      "blocked_reason": "Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares.",
+      "needed_data": [
+        "QQQ 5m bars with reliable volume for all sessions 2025-10-28..2026-12-28 (currently 120 of 293 sessions; gap 2026-01-26..2026-10-01).",
+        "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for the same window for the 20k-contract filter; no proxy data."
+      ]
     }
   ]
 }

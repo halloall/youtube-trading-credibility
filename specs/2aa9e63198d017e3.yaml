@@ -26,6 +26,7 @@ channel: 投机实验室
 title: "真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉"
 source_url: "https://www.youtube.com/watch?v=XGprSA41GNA"
 status: ready
+rule_source: mixed
 asset: BTC-USD
 venue: binance_btc
 timeframe: 1h
@@ -36,14 +37,17 @@ side: long
 entry_timing: close_of_bar
 entry:
   - block: htf_ema
+    basis: "Transcript: price above the 4h 200 EMA; plain reading maps closed 4h buckets to the 1h close with no look-ahead."
     timeframe: 4h
     period: 200
     relation: above
   - block: adx
+    basis: "Transcript: ADX above 50 using the community version; plain reading is standard Wilder ADX(14) > 50 because the custom formula is not stated."
     period: 14
     op: ">"
     value: 50
   - block: stoch_rsi_cross
+    basis: "Transcript: Stoch RSI below 20 then lines cross; plain reading is standard Stoch RSI(14,14,3,3) with %K < 20 on the prior bar and %K crossing above %D."
     rsi_period: 14
     stoch_period: 14
     k_period: 3
@@ -53,8 +57,10 @@ entry:
 exit: []
 stop:
   block: signal_bar_extreme
+  basis: "Transcript: stop below the on-screen stop line; plain reading is the signal bar low because the line is not defined."
 target:
   block: r_ladder
+  basis: "Transcript: take profit in two batches like Vegas; plain reading is 50% at 1R, stop to entry, 50% at 2R."
   breakeven_after_first: true
   legs:
     - r_multiple: 1.0

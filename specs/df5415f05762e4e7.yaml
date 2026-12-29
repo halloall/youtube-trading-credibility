@@ -28,6 +28,7 @@ channel: 投机实验室
 title: "11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）"
 source_url: "https://www.youtube.com/watch?v=3Fxp9ZWWD3A"
 status: ready
+rule_source: mixed
 asset: BTC-USD
 venue: binance_btc
 timeframe: 1d
@@ -38,15 +39,19 @@ side: long
 entry_timing: next_open
 entry:
   - block: always
+    basis: "Transcript: buy-any-day control enters every day regardless of an outside bar; plain reading enters next open."
 exit:
   - block: close_in_profit
+    basis: "Transcript: same profit exit as the outside-bar rule, first daily close in profit versus entry; stop checked first on the same bar."
 stop:
   block: signal_bar_extreme_atr
+  basis: "Transcript: same stop formula as the outside-bar rule; plain reading uses the signal day's low minus 1 SMA ATR(14)."
   atr_period: 14
   atr_mult: 1.0
   atr_method: sma
 target:
   block: none
+  basis: "Transcript states no price target; exit is the first profitable close or the stop."
 sizing:
   mode: fixed_risk
   risk_pct: 1.0

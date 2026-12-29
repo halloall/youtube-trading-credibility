@@ -44,12 +44,24 @@ def test_every_shortlist_claim_has_a_valid_spec():
         "2aa9e63198d017e3",
         "93f4fb89a10d5b58",
         "df5415f05762e4e7",
+        "242f92a1d357b3f2",
+        "447493867ff60685",
     }
-    assert len(blocked) == 10
+    assert len(blocked) == 8
+    for s in specs:
+        assert s["rule_source"] in ("quoted", "inferred", "mixed")
+    for s in ready:
+        assert s["rule_source"] == "mixed"
+        for block in s["entry"] + s["exit"] + [s["stop"], s["target"]]:
+            assert isinstance(block["basis"], str) and block["basis"].strip()
+            assert "\n" not in block["basis"]
     for s in blocked:
         assert s["blocked_reason"].strip()
         assert "\n" not in s["blocked_reason"]
         assert s.get("asset") and s.get("timeframe")
+        assert s["blocker"] in ("rule", "data", "both")
+        if s["blocker"] in ("data", "both"):
+            assert s.get("needed_data")
     macd = next(s for s in ready if s["claim_id"] == "a5db66a995619ea6")
     assert macd["entry"][0]["block"] == "macd_triple_divergence"
     assert macd["costs"]["fee_rate"] == 0.0005
@@ -68,6 +80,7 @@ def test_summary_columns_and_random_percentile_sort(tmp_path: Path):
             "channel": "test-channel",
             "asset": "BTC-USD",
             "timeframe": "4h",
+            "rule_source": "mixed",
             "status": status,
         }
         data.update(extra)
@@ -98,7 +111,16 @@ def test_summary_columns_and_random_percentile_sort(tmp_path: Path):
 
     write_spec("aaaaaaaaaaaaaaaa", asset="BTC-USD", timeframe="4h")
     write_spec("bbbbbbbbbbbbbbbb", asset="BTC-USD", timeframe="1d")
-    write_spec("cccccccccccccccc", status="blocked", asset="QQQ", timeframe="1m", blocked_reason="missing NQ data")
+    write_spec(
+        "cccccccccccccccc",
+        status="blocked",
+        asset="QQQ",
+        timeframe="1m",
+        rule_source="quoted",
+        blocker="data",
+        blocked_reason="missing NQ data",
+        needed_data=["CME NQ 1m 2026-01-01..2026-12-28"],
+    )
     write_result("aaaaaaaaaaaaaaaa", 0.41, 0.10)
     write_result("bbbbbbbbbbbbbbbb", 0.96, 0.20)
 
@@ -115,6 +137,12 @@ def test_summary_columns_and_random_percentile_sort(tmp_path: Path):
     assert rows[0]["out_of_sample_return"] == -0.05
     assert rows[2]["status"] == "blocked"
     assert rows[2]["blocked_reason"] == "missing NQ data"
+    assert rows[2]["blocker"] == "data"
+    assert rows[2]["needed_data"] == ["CME NQ 1m 2026-01-01..2026-12-28"]
+    assert rows[0]["rule_source"] == "mixed"
+    assert "rule_source" in SUMMARY_COLUMNS
     md = (out_dir / "summary.md").read_text(encoding="utf-8")
     assert "random-control percentile" in md
+    assert "| claim_id | channel | asset | timeframe | rule_source |" in md
     assert "| bbbbbbbbbbbbbbbb |" in md
+    assert "needed: CME NQ 1m 2026-01-01..2026-12-28" in md

@@ -19,7 +19,7 @@
       ]
     },
     "spec_path": "specs/0ea51420353dde27.yaml",
-    "generated_at": "2026-12-29T04:42:20+00:00",
+    "generated_at": "2026-12-29T05:06:08+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "0ea51420353dde27",
@@ -27,6 +27,7 @@
       "title": "真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (15m)",
       "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
       "status": "ready",
+      "rule_source": "mixed",
       "asset": "BTC-USD",
       "venue": "binance_btc",
       "timeframe": "15m",
@@ -41,6 +42,7 @@
       "entry": [
         {
           "block": "macd_triple_divergence",
+          "basis": "Transcript: MACD histogram divergence, second shortening bar confirms, next open entry; numeric epsilons, zero reset and swing pivots are the existing rule-card plain reading.",
           "fast": 12,
           "slow": 26,
           "signal": 9,
@@ -56,10 +58,12 @@
       ],
       "exit": [],
       "stop": {
-        "block": "signal_bar_extreme"
+        "block": "signal_bar_extreme",
+        "basis": "Transcript: stop at the confirmation bar low/high minus/plus one ATR; confirmation-bar extreme is the rule-card primary plain reading."
       },
       "target": {
         "block": "r_ladder",
+        "basis": "Transcript: take profit at 1.1x the stop distance; full exit, no partial.",
         "breakeven_after_first": false,
         "legs": [
           {
@@ -157,6 +161,7 @@
     "signals_short": 1741,
     "skipped_position_open": 22,
     "skipped_invalid_stop": 24,
+    "skipped_stop_too_wide": 0,
     "skipped_no_equity": 0,
     "skipped_no_next_bar": 0
   },
@@ -284,6 +289,7 @@
         "signals_short": 1230,
         "skipped_position_open": 19,
         "skipped_invalid_stop": 17,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -111467,6 +111473,7 @@
         "signals_short": 511,
         "skipped_position_open": 3,
         "skipped_invalid_stop": 7,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157469,6 +157476,7 @@
         "signals_short": 84,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 5,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157531,6 +157539,7 @@
         "signals_short": 192,
         "skipped_position_open": 1,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157593,6 +157602,7 @@
         "signals_short": 187,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 3,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157655,6 +157665,7 @@
         "signals_short": 188,
         "skipped_position_open": 9,
         "skipped_invalid_stop": 1,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157717,6 +157728,7 @@
         "signals_short": 216,
         "skipped_position_open": 2,
         "skipped_invalid_stop": 3,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157779,6 +157791,7 @@
         "signals_short": 181,
         "skipped_position_open": 4,
         "skipped_invalid_stop": 2,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157841,6 +157854,7 @@
         "signals_short": 157,
         "skipped_position_open": 3,
         "skipped_invalid_stop": 3,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157903,6 +157917,7 @@
         "signals_short": 182,
         "skipped_position_open": 1,
         "skipped_invalid_stop": 2,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -157965,6 +157980,7 @@
         "signals_short": 194,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 4,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -158027,6 +158043,7 @@
         "signals_short": 160,
         "skipped_position_open": 2,
         "skipped_invalid_stop": 1,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },

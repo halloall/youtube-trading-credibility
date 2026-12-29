@@ -3,6 +3,11 @@ channel: 投机实验室
 title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
 source_url: https://www.youtube.com/watch?v=80Opy64nU8E
 status: blocked
+rule_source: quoted
 asset: NQ
 timeframe: 1m
-blocked_reason: Missing NQ futures 1m and 30s bars; the repo only has QQQ 1m for 2026, and no proxy is allowed.
+blocker: data
+blocked_reason: "Missing stored data: CME NQ futures 1m and 30s bars for 2026 are not in the repo; QQQ is not an allowed proxy."
+needed_data:
+  - "CME NQ futures 1m bars for 2026-01-01..2026-12-28."
+  - "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule card uses 30s confirmation; no QQQ proxy."

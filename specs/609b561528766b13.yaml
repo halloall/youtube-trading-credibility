@@ -3,6 +3,8 @@ channel: 投机实验室
 title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
 source_url: https://www.youtube.com/watch?v=XGprSA41GNA
 status: blocked
+rule_source: quoted
 asset: BTC-USD
 timeframe: 15m
-blocked_reason: Missing exact swing/BOS/CHoCH and order-block detection rules and how the 'lower half of the range' is measured; the order-block rule cannot be fixed without guessing.
+blocker: rule
+blocked_reason: "Transcript names BOS, CHoCH, order blocks and the 'lower half of the range' but does not define swing pivots, break/close confirmation, order-block detection, or how the range midpoint is measured; exact trade rules cannot be fixed without guessing."

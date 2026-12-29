@@ -3,6 +3,11 @@ channel: 投机实验室
 title: 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！
 source_url: https://www.youtube.com/watch?v=fklnLclljFQ
 status: blocked
+rule_source: quoted
 asset: QQQ
 timeframe: 5m
-blocked_reason: Missing 173 of 293 QQQ 5m sessions and all QQQ 5m history before 2025-10; value-area/POC needs reliable volume, and the 20k-contract filter is micro NQ futures, not QQQ shares.
+blocker: data
+blocked_reason: "Missing stored data: 173 of 293 QQQ 5m sessions in 2025-10-28..2026-12-28 are absent (gap 2026-01-26..2026-10-01) and the 20k-contract filter needs Micro E-mini Nasdaq-100 (MNQ) futures volume, not QQQ shares."
+needed_data:
+  - "QQQ 5m bars with reliable volume for all sessions 2025-10-28..2026-12-28 (currently 120 of 293 sessions; gap 2026-01-26..2026-10-01)."
+  - "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for the same window for the 20k-contract filter; no proxy data."

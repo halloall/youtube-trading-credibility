@@ -27,8 +27,11 @@ ALLOWED_ENTRY_BLOCKS = (
     "body_multiple",
     "close_beyond_prev_extreme",
     "macd_triple_divergence",
+    "qullamaggie_breakout",
 )
-ALLOWED_EXIT_BLOCKS = ("close_in_profit",)
+ALLOWED_EXIT_BLOCKS = ("close_in_profit", "qullamaggie_manage")
+ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
+ALLOWED_BLOCKERS = ("rule", "data", "both")
 ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
@@ -63,6 +66,14 @@ def _require(cond: bool, message: str) -> None:
         raise SpecError(message)
 
 
+def _require_block_basis(block: dict[str, Any], prefix: str) -> None:
+    basis = block.get("basis")
+    _require(
+        isinstance(basis, str) and bool(basis.strip()) and "\n" not in basis,
+        f"{prefix}.basis is required and must be a non-empty one-line string",
+    )
+
+
 def validate_spec(spec: Any) -> dict[str, Any]:
     """Validate a spec dict and return it with defaults filled in.
 
@@ -75,14 +86,28 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     _require(isinstance(claim_id, str) and bool(CLAIM_ID_RE.match(claim_id)), "claim_id must be 16 lowercase hex characters")
     channel = spec.get("channel")
     _require(isinstance(channel, str) and bool(channel.strip()), "channel is required and must be a non-empty string")
+    rule_source = spec.get("rule_source")
+    _require(
+        rule_source in ALLOWED_RULE_SOURCES,
+        f"rule_source must be one of {ALLOWED_RULE_SOURCES}",
+    )
 
     status = spec.get("status", "ready")
     _require(status in ("ready", "blocked"), "status must be 'ready' or 'blocked'")
     if status == "blocked":
         reason = spec.get("blocked_reason")
         _require(isinstance(reason, str) and bool(reason.strip()), "blocked spec must have a non-empty blocked_reason")
+        blocker = spec.get("blocker")
+        if blocker is not None:
+            _require(blocker in ALLOWED_BLOCKERS, f"blocker must be one of {ALLOWED_BLOCKERS}")
+            if blocker in ("data", "both"):
+                needed = spec.get("needed_data")
+                ok_str = isinstance(needed, str) and bool(needed.strip())
+                ok_list = isinstance(needed, list) and len(needed) > 0 and all(isinstance(x, str) and x.strip() for x in needed)
+                _require(ok_str or ok_list, "data-blocked spec must list needed_data (series and window)")
         out = dict(spec)
         out["status"] = "blocked"
+        out["rule_source"] = rule_source
         return out
 
     for field in ("asset", "venue", "timeframe", "side", "data", "entry", "exit", "stop", "target", "sizing", "costs"):
@@ -121,6 +146,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         assert isinstance(block, dict)
         kind = block.get("block")
         _require(kind in ALLOWED_ENTRY_BLOCKS, f"{prefix} has unknown entry block: {kind!r}")
+        _require_block_basis(block, prefix)
         if kind == "htf_ema":
             htf_tf = block.get("timeframe", "4h")
             _require(htf_tf in ALLOWED_TIMEFRAMES, f"{prefix}.timeframe is unsupported")
@@ -151,6 +177,15 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
+        elif kind == "qullamaggie_breakout":
+            gain_lookback = block.get("gain_lookback", 60)
+            base_days = block.get("base_days", 20)
+            min_gain = block.get("min_gain", 0.30)
+            ma_period = block.get("ma_period", 20)
+            _require(_is_int(gain_lookback) and gain_lookback >= 5, f"{prefix}.gain_lookback must be an integer >= 5")
+            _require(_is_int(base_days) and base_days >= 5, f"{prefix}.base_days must be an integer >= 5")
+            _require(_is_number(min_gain) and min_gain > 0, f"{prefix}.min_gain must be a positive number")
+            _require(_is_int(ma_period) and ma_period >= 2, f"{prefix}.ma_period must be an integer >= 2")
         elif kind == "macd_triple_divergence":
             fast = block.get("fast", 12)
             slow = block.get("slow", 26)
@@ -177,12 +212,27 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         _require(isinstance(block, dict), f"exit[{idx}] must be a mapping")
         assert isinstance(block, dict)
         _require(block.get("block") in ALLOWED_EXIT_BLOCKS, f"exit[{idx}] has unknown exit block: {block.get('block')!r}")
+        _require_block_basis(block, f"exit[{idx}]")
+        if block.get("block") == "qullamaggie_manage":
+            partial_after_bars = block.get("partial_after_bars", 5)
+            partial_fraction = block.get("partial_fraction", 0.5)
+            trail_ma_period = block.get("trail_ma_period", 10)
+            _require(_is_int(partial_after_bars) and partial_after_bars >= 1, f"exit[{idx}].partial_after_bars must be a positive integer")
+            _require(_is_number(partial_fraction) and 0 < partial_fraction <= 1, f"exit[{idx}].partial_fraction must be in (0, 1]")
+            _require(_is_int(trail_ma_period) and trail_ma_period >= 2, f"exit[{idx}].trail_ma_period must be an integer >= 2")
+            _require(isinstance(block.get("breakeven", True), bool), f"exit[{idx}].breakeven must be a boolean")
 
     stop = spec["stop"]
     _require(isinstance(stop, dict), "stop must be a mapping")
     assert isinstance(stop, dict)
     stop_kind = stop.get("block")
     _require(stop_kind in ALLOWED_STOP_BLOCKS, f"stop has unknown block: {stop_kind!r}")
+    _require_block_basis(stop, "stop")
+    if stop_kind == "signal_bar_extreme" and "adr_period" in stop:
+        adr_period = stop.get("adr_period")
+        _require(_is_int(adr_period) and adr_period >= 2, "stop.adr_period must be an integer >= 2")
+        max_adr = stop.get("max_adr_multiple")
+        _require(_is_number(max_adr) and max_adr > 0, "stop.max_adr_multiple must be a positive number when adr_period is set")
     if stop_kind == "signal_bar_extreme_atr":
         atr_period = stop.get("atr_period", 14)
         _require(_is_int(atr_period) and atr_period >= 1, "stop.atr_period must be a positive integer")
@@ -196,6 +246,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     assert isinstance(target, dict)
     target_kind = target.get("block")
     _require(target_kind in ALLOWED_TARGET_BLOCKS, f"target has unknown block: {target_kind!r}")
+    _require_block_basis(target, "target")
     if target_kind == "r_ladder":
         legs = target.get("legs")
         _require(isinstance(legs, list) and len(legs) > 0, "target.legs must be a non-empty list")

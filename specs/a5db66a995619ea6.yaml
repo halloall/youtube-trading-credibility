@@ -28,6 +28,7 @@ channel: 投机实验室
 title: "真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (4h)"
 source_url: "https://www.youtube.com/watch?v=XGprSA41GNA"
 status: ready
+rule_source: mixed
 asset: BTC-USD
 venue: binance_btc
 timeframe: 4h
@@ -38,6 +39,7 @@ side: both
 entry_timing: next_open
 entry:
   - block: macd_triple_divergence
+    basis: "Transcript: MACD histogram divergence, second shortening bar confirms, next open entry; numeric epsilons, zero reset and swing pivots are the existing rule-card plain reading."
     fast: 12
     slow: 26
     signal: 9
@@ -52,8 +54,10 @@ entry:
 exit: []
 stop:
   block: signal_bar_extreme
+  basis: "Transcript: stop at the confirmation bar low/high minus/plus one ATR; confirmation-bar extreme is the rule-card primary plain reading."
 target:
   block: r_ladder
+  basis: "Transcript: take profit at 1.1x the stop distance; full exit, no partial."
   breakeven_after_first: false
   legs:
     - r_multiple: 1.1

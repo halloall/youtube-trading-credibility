@@ -183,6 +183,46 @@ def _prev(values: np.ndarray) -> np.ndarray:
     return out
 
 
+def _qullamaggie_breakout_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Daily plain-reading of the Qullamaggie breakout setup from the transcript."""
+    c, h, l = ctx["close"], ctx["high"], ctx["low"]
+    n = ctx["n"]
+    gain_lookback = int(block.get("gain_lookback", 60))
+    base_days = int(block.get("base_days", 20))
+    min_gain = float(block.get("min_gain", 0.30))
+    ma_period = int(block.get("ma_period", 20))
+    ma = ind.sma(c, ma_period)
+    half = max(1, base_days // 2)
+    out = np.zeros(n, dtype=bool)
+    for i in range(base_days + gain_lookback + 5, n):
+        first_start = i - base_days - gain_lookback
+        first_end = i - base_days
+        leg_h = h[first_start:first_end]
+        leg_l = l[first_start:first_end]
+        if len(leg_h) == 0 or np.min(leg_l) <= 0:
+            continue
+        if float(np.max(leg_h) / np.min(leg_l) - 1.0) < min_gain:
+            continue
+        base_start = i - base_days
+        base_end = i
+        base_high = float(np.max(h[base_start:base_end]))
+        if not (float(c[i]) > base_high):
+            continue
+        mid = base_start + half
+        first_low = float(np.min(l[base_start:mid]))
+        second_low = float(np.min(l[mid:base_end]))
+        first_range = float(np.max(h[base_start:mid])) - first_low
+        second_range = float(np.max(h[mid:base_end])) - second_low
+        if not (second_low > first_low):
+            continue
+        if not (second_range < first_range):
+            continue
+        if not (np.isfinite(ma[i]) and np.isfinite(ma[i - 5]) and float(c[i]) > ma[i] and ma[i] > ma[i - 5]):
+            continue
+        out[i] = True
+    return out
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
@@ -224,6 +264,8 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         if direction == "bullish":
             return finite & (k_prev < oversold) & (k_prev <= d_prev) & (k > d)
         return finite & (k_prev > 100.0 - oversold) & (k_prev >= d_prev) & (k < d)
+    if kind == "qullamaggie_breakout":
+        return _qullamaggie_breakout_mask(block, ctx)
     if kind == "macd_triple_divergence":
         params = MacdStrategyParams(
             fast=int(block.get("fast", 12)),
@@ -315,6 +357,14 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         )
     else:
         ctx["atr"] = None
+    ctx["stop_adr"] = (
+        ind.sma(h - l, int(stop.get("adr_period", 20))) if "adr_period" in stop else None
+    )
+    q_manage = next((b for b in spec["exit"] if b.get("block") == "qullamaggie_manage"), None)
+    ctx["q_manage"] = q_manage
+    ctx["q_ma"] = (
+        ind.sma(c, int(q_manage.get("trail_ma_period", 10))) if q_manage is not None else None
+    )
     signals: dict[str, np.ndarray] = {}
     for s in sides:
         mask = np.ones(ctx["n"], dtype=bool)
@@ -493,6 +543,7 @@ def simulate_context(
         "signals_short": 0,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
     }
@@ -515,6 +566,12 @@ def simulate_context(
         # the existing MACD rule card; slippage only shifts the fill against the trade.
         if (sign > 0 and float(entry_raw) <= stop_ref) or (sign < 0 and float(entry_raw) >= stop_ref):
             return None, "skipped_invalid_stop"
+        stop_adr = ctx.get("stop_adr")
+        if stop_adr is not None:
+            adr_val = float(stop_adr[sig_bar]) if 0 <= sig_bar < len(stop_adr) else float("nan")
+            adr_mult = float(ctx["spec"]["stop"].get("max_adr_multiple", 1.0))
+            if not np.isfinite(adr_val) or abs(float(entry_raw) - stop_ref) > adr_mult * adr_val:
+                return None, "skipped_stop_too_wide"
         if equity_before <= 0:
             return None, "skipped_no_equity"
         risk_amount = ctx["risk_pct"] * equity_before
@@ -540,6 +597,7 @@ def simulate_context(
             "stop_ref": float(stop_ref),
             "stop_active": float(stop_ref),
             "stop_moved": False,
+            "q_partial_done": False,
             "equity_before": float(equity_before),
             "orig_size": float(size),
             "remaining_size": float(size),
@@ -700,11 +758,41 @@ def simulate_context(
                     close_position(pos, i)
                     position = None
                 else:
-                    if ctx["exit_close_in_profit"] and sign * (c[i] - pos["entry_fill"]) > 0:
+                    q_manage = ctx.get("q_manage")
+                    if q_manage is not None and position is not None:
+                        age_bars = i - pos["entry_bar"] + 1
+                        partial_after_bars = int(q_manage.get("partial_after_bars", 5))
+                        if not pos["q_partial_done"] and age_bars >= partial_after_bars:
+                            partial_fraction = float(q_manage.get("partial_fraction", 0.5))
+                            exit_size = min(pos["orig_size"] * partial_fraction, pos["remaining_size"])
+                            if exit_size > 0:
+                                exit_leg(pos, i, exit_size, float(c[i]), "partial_after_days")
+                                if q_manage.get("breakeven", True) and pos["remaining_size"] > 1e-12:
+                                    pos["stop_moved"] = True
+                                    if pos["sign"] > 0:
+                                        pos["stop_active"] = max(pos["stop_active"], pos["entry_fill"])
+                                    else:
+                                        pos["stop_active"] = min(pos["stop_active"], pos["entry_fill"])
+                                pos["q_partial_done"] = True
+                            if pos["remaining_size"] <= 1e-12:
+                                close_position(pos, i)
+                                position = None
+                        if position is not None and pos["q_partial_done"]:
+                            ma_vals = ctx.get("q_ma")
+                            if ma_vals is not None:
+                                ma_val = float(ma_vals[i])
+                                if np.isfinite(ma_val) and (
+                                    (pos["sign"] > 0 and float(c[i]) < ma_val)
+                                    or (pos["sign"] < 0 and float(c[i]) > ma_val)
+                                ):
+                                    exit_leg(pos, i, pos["remaining_size"], float(c[i]), "ma_trail_exit")
+                                    close_position(pos, i)
+                                    position = None
+                    if position is not None and ctx["exit_close_in_profit"] and sign * (c[i] - pos["entry_fill"]) > 0:
                         exit_leg(pos, i, pos["remaining_size"], float(c[i]), "close_in_profit")
                         close_position(pos, i)
                         position = None
-                    elif i == end_idx - 1:
+                    elif position is not None and i == end_idx - 1:
                         exit_leg(pos, i, pos["remaining_size"], float(c[i]), "end_of_data")
                         close_position(pos, i)
                         position = None

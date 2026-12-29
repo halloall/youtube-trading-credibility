@@ -37,6 +37,7 @@ def _base_spec(**overrides) -> dict:
         "asset": "BTC-USD",
         "venue": "binance_btc",
         "timeframe": "1d",
+        "rule_source": "mixed",
         "data": {"start": "2000-01-01T00:00:00Z", "end": None},
         "side": "long",
         "entry_timing": "next_open",
@@ -59,6 +60,17 @@ def _base_spec(**overrides) -> dict:
             spec[key] = {**spec[key], **value}
         else:
             spec[key] = value
+    # Every rule block needs a one-line basis; test overrides get a default one.
+    for field in ("stop", "target"):
+        if isinstance(spec.get(field), dict) and "basis" not in spec[field]:
+            spec[field] = {**spec[field], "basis": "synthetic test basis"}
+    for field in ("entry", "exit"):
+        blocks = spec.get(field)
+        if isinstance(blocks, list):
+            spec[field] = [
+                {**b, "basis": b.get("basis", "synthetic test basis")} if isinstance(b, dict) else b
+                for b in blocks
+            ]
     return spec
 
 
@@ -257,6 +269,67 @@ def test_same_bar_stop_and_target_assumes_stop():
     assert t2["r_multiple"] == pytest.approx(1.0)
 
 
+def test_qullamaggie_breakout_validate_and_manage_exit():
+    # Build 60 rising days (>=30% leg), then a 20-day base with higher lows and
+    # narrowing ranges, then a breakout above the base high.
+    bars: list[tuple[float, float, float, float]] = []
+    price = 100.0
+    for _ in range(70):
+        bars.append((price, price + 1.0, price - 1.0, price + 0.8))
+        price += 1.0
+    base_top = price + 4.5
+    for k in range(20):
+        half = k // 10
+        low = price - 3.0 + 0.1 * (k % 10) + (0.5 if half else 0.0)
+        high = price + (4.0 - 0.1 * (k % 10) if half == 0 else 3.0 - 0.1 * (k % 10))
+        bars.append((low + 1.0, high, low, (low + high) / 2.0))
+    breakout = (price - 1.0, base_top + 1.0, price + 2.0, base_top)
+    bars.append(breakout)
+    # Entry day, then five quiet days inside the base, then a close below MA10.
+    bars.append((base_top, base_top + 0.5, base_top - 1.0, base_top + 0.2))
+    for _ in range(4):
+        bars.append((base_top + 0.2, base_top + 0.8, base_top - 0.5, base_top + 0.4))
+    bars.append((base_top + 0.4, base_top + 0.5, base_top - 2.0, base_top - 1.5))
+    bars.append((base_top - 1.5, base_top - 1.3, base_top - 3.0, base_top - 2.5))
+    bars.append((base_top - 2.5, base_top - 2.0, base_top - 4.0, base_top - 3.5))
+    df = _df_daily(bars)
+    spec = _base_spec(
+        venue="yahoo",
+        asset="TSLA",
+        timeframe="1d",
+        side="long",
+        entry_timing="next_open",
+        entry=[{
+            "block": "qullamaggie_breakout",
+            "gain_lookback": 60,
+            "base_days": 20,
+            "min_gain": 0.30,
+            "ma_period": 20,
+        }],
+        exit=[{
+            "block": "qullamaggie_manage",
+            "partial_after_bars": 5,
+            "partial_fraction": 0.5,
+            "trail_ma_period": 10,
+            "breakeven": True,
+        }],
+        stop={"block": "signal_bar_extreme", "adr_period": 20, "max_adr_multiple": 1.0},
+        target={"block": "none"},
+        sizing={"leverage_mode": "no_leverage", "risk_pct": 1.0, "initial_equity": 1000.0, "max_leverage": 1.0},
+        costs={"fee_rate": 0.0, "slippage_ticks": 0, "tick_size": 0.01},
+    )
+    ctx = prepare_context(df, spec)
+    res = simulate_context(ctx, 0, len(df))
+    trades = res["trades"]
+    assert trades, "expected the synthetic breakout to trigger a trade"
+    t = trades[0]
+    assert t["entry_bar"] == len(bars) - 8
+    assert t["stop"] == pytest.approx(breakout[2])
+    assert any(e["reason"] == "partial_after_days" for e in t["exits"])
+    assert any(e["reason"] in ("ma_trail_exit", "breakeven_stop", "end_of_data") for e in t["exits"])
+    assert t["exit_reason"] in ("ma_trail_exit", "breakeven_stop", "end_of_data")
+
+
 def test_fee_math_known_answer():
     bars = [
         (100.0, 101.0, 99.0, 100.0),  # signal bar; stop = 99
@@ -333,6 +406,23 @@ def test_spec_validation_errors():
         validate_spec(_base_spec(venue="yahoo", asset="TSLA", leverage_mode="spot_1x"))
     with pytest.raises(SpecError, match="yahoo venue supports only"):
         validate_spec(_base_spec(venue="yahoo", asset="TSLA", timeframe="1h", sizing={"leverage_mode": "no_leverage"}))
+
+    with pytest.raises(SpecError, match="rule_source"):
+        bad = _base_spec()
+        bad.pop("rule_source")
+        validate_spec(bad)
+    with pytest.raises(SpecError, match="basis"):
+        bad = _base_spec(entry=[{"block": "always"}])
+        bad["entry"][0].pop("basis")
+        validate_spec(bad)
+    with pytest.raises(SpecError, match="needed_data"):
+        validate_spec(
+            _base_spec(
+                status="blocked",
+                blocked_reason="missing NQ data",
+                blocker="data",
+            )
+        )
 
     blocked = _base_spec(status="blocked", blocked_reason="missing order-flow data")
     blocked.pop("costs")

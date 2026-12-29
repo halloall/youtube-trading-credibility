@@ -18,7 +18,7 @@
       ]
     },
     "spec_path": "specs/93f4fb89a10d5b58.yaml",
-    "generated_at": "2026-12-29T04:42:22+00:00",
+    "generated_at": "2026-12-29T05:06:11+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "93f4fb89a10d5b58",
@@ -26,6 +26,7 @@
       "title": "11376%收益率的交易冠军！！... Larry 外包线策略",
       "source_url": "https://www.youtube.com/watch?v=3Fxp9ZWWD3A",
       "status": "ready",
+      "rule_source": "mixed",
       "asset": "BTC-USD",
       "venue": "binance_btc",
       "timeframe": "1d",
@@ -39,30 +40,36 @@
       "entry_timing": "next_open",
       "entry": [
         {
-          "block": "outside_bar"
+          "block": "outside_bar",
+          "basis": "Transcript: outside bar means high > previous high and low < previous low."
         },
         {
           "block": "body_multiple",
+          "basis": "Transcript: body at least 2x the previous bar's body (the quoted 30x is an example).",
           "multiple": 2.0
         },
         {
           "block": "close_beyond_prev_extreme",
+          "basis": "Transcript: reversal close beyond the previous extreme (long close < prior low, short close > prior high).",
           "mode": "reversal"
         }
       ],
       "exit": [
         {
-          "block": "close_in_profit"
+          "block": "close_in_profit",
+          "basis": "Transcript: exit at the first daily close in profit versus entry; plain reading checks stop first on the same bar."
         }
       ],
       "stop": {
         "block": "signal_bar_extreme_atr",
+        "basis": "Transcript: stop at outside-bar high/low minus/plus 1 ATR(14); plain reading uses SMA ATR of true range.",
         "atr_period": 14,
         "atr_mult": 1.0,
         "atr_method": "sma"
       },
       "target": {
-        "block": "none"
+        "block": "none",
+        "basis": "Transcript states no price target; exit is the first profitable close or the stop."
       },
       "sizing": {
         "mode": "fixed_risk",
@@ -157,6 +164,7 @@
     "signals_short": 70,
     "skipped_position_open": 3,
     "skipped_invalid_stop": 0,
+    "skipped_stop_too_wide": 0,
     "skipped_no_equity": 0,
     "skipped_no_next_bar": 0
   },
@@ -284,6 +292,7 @@
         "signals_short": 47,
         "skipped_position_open": 2,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -4085,6 +4094,7 @@
         "signals_short": 23,
         "skipped_position_open": 1,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6167,6 +6177,7 @@
         "signals_short": 2,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6229,6 +6240,7 @@
         "signals_short": 3,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6291,6 +6303,7 @@
         "signals_short": 9,
         "skipped_position_open": 1,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6353,6 +6366,7 @@
         "signals_short": 7,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6415,6 +6429,7 @@
         "signals_short": 10,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6477,6 +6492,7 @@
         "signals_short": 5,
         "skipped_position_open": 1,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6539,6 +6555,7 @@
         "signals_short": 8,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6601,6 +6618,7 @@
         "signals_short": 8,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6663,6 +6681,7 @@
         "signals_short": 10,
         "skipped_position_open": 1,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },
@@ -6725,6 +6744,7 @@
         "signals_short": 8,
         "skipped_position_open": 0,
         "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0
       },

@@ -3,6 +3,12 @@ channel: 投机实验室
 title: 全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！
 source_url: https://www.youtube.com/watch?v=EucLjn0Wdnw
 status: blocked
+rule_source: quoted
 asset: QQQ
 timeframe: 1m
-blocked_reason: Missing the exact value-area window and open/initial-balance definition; QQQ 1m only starts in 2026 (240 of 242 sessions), and no NQ 1m or order-flow/options data are stored.
+blocker: data
+blocked_reason: "Missing stored data: QQQ 1m covers only 2026 (two 2026 sessions missing) and there is no NQ 1m, order-flow or options data; the value-area window and open/initial-balance definition also need exact fixing."
+needed_data:
+  - "QQQ 1m bars for 2026-01-02..2026-12-28, including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs)."
+  - "NQ futures 1m bars for the same window if the rule uses futures open/initial balance."
+  - "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."

@@ -31,6 +31,7 @@ channel: 投机实验室
 title: "11376%收益率的交易冠军！！... Larry 外包线策略"
 source_url: "https://www.youtube.com/watch?v=3Fxp9ZWWD3A"
 status: ready
+rule_source: mixed
 asset: BTC-USD
 venue: binance_btc
 timeframe: 1d
@@ -41,19 +42,25 @@ side: both
 entry_timing: next_open
 entry:
   - block: outside_bar
+    basis: "Transcript: outside bar means high > previous high and low < previous low."
   - block: body_multiple
+    basis: "Transcript: body at least 2x the previous bar's body (the quoted 30x is an example)."
     multiple: 2.0
   - block: close_beyond_prev_extreme
+    basis: "Transcript: reversal close beyond the previous extreme (long close < prior low, short close > prior high)."
     mode: reversal
 exit:
   - block: close_in_profit
+    basis: "Transcript: exit at the first daily close in profit versus entry; plain reading checks stop first on the same bar."
 stop:
   block: signal_bar_extreme_atr
+  basis: "Transcript: stop at outside-bar high/low minus/plus 1 ATR(14); plain reading uses SMA ATR of true range."
   atr_period: 14
   atr_mult: 1.0
   atr_method: sma
 target:
   block: none
+  basis: "Transcript states no price target; exit is the first profitable close or the stop."
 sizing:
   mode: fixed_risk
   risk_pct: 1.0
