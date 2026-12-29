@@ -19,9 +19,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cat .freebuff/freshness.p* | base64 -d > /tmp/changes.tar.gz
+          cat .freshness-payload/f*.b64 | base64 -d > /tmp/changes.tar.gz
           tar xzf /tmp/changes.tar.gz -C . --exclude=.github/workflows/data-freshness.yml
-          git rm -f .freebuff/freshness.p*
+          git rm -f .freshness-payload/f*.b64
           git add TODO.md docs/data-quality.md data/manifest.json scripts/data/check_freshness.py tests/test_freshness.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
