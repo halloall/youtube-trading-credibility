@@ -1,0 +1,16 @@
+{
+  "item_id": "91718e0121b2c829",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: Visualize the trend with pandas rolling statistics",
+  "published_at": "2022-08-19T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/visualize-the-trend-with-pandas-rolling",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T07:27:45Z",
+  "char_count": 2539,
+  "text": "Visualize the trend with pandas rolling statistics\n\nIn today's issue, I'm going to show you how to apply rolling statistics to stock prices with pandas.\n\n“Rolling” a statistic applies a calculation to a chunk of data, slides (or rolls) the chunk forward, and does it again. It's how all technical analysis calculations are done.\n\nToday I'll show you two examples: z-score and minimum return.\n\nLearning how to apply rolling statistics unlocks the power of pandas:\n\nIdentify outliers\n\nVisualize trends\n\nApply predictive measures\n\nUnfortunately, most people are lost when it comes to rolling statistics.\n\nBut you're in luck!\n\nI'm going to show you how to do it. Step by step.\n\nStep 1: Get the data\n\nI'm using Jupyter Notebook. I want to plot my charts inline, so I call %matplotlib inline first.\n\nWe'll start by importing the libraries we need.\n\nLet's get some data.\n\nWe'll use yfinance to get stock data – in this case, Netflix. You can use any stock and any price range you want.\n\nStep 2: Define the function for z-score\n\nThe z-score is the number of standard deviations a value is away from it's mean. It's a great way to summarize where a value lies on a distribution.\n\nFor example, if you're 189 cm tall, the z-score of your height might be 2.5. That means you are 2.5 standard deviations away from the mean height of everyone in the distribution.\n\nThe math is simple:\n\n(value - average value) / standard deviation of values\n\nHere's what it looks like in Python.\n\nThis function accepts a chunk of data. Then it takes the last value from the chunk, subtracts the mean (average), and divides by the standard deviation.\n\nThe [-1] means \"take the last value from the chunk\".\n\nStep 3: Create the rolling statistic\n\nCreating the rolling z-score is one line of code using pandas.\n\nWe use the closing price and apply the rolling function to it. The job of rolling is to take 30 rows of data and apply the z_score function to those rows. Then move forward one row, and do it again.\n\nNow we can plot the z-score over time.\n\nAnd as a histogram.\n\nYou can see a large negative z-score of -4.4. This is a -4.4 standard deviation move in the stock price! It corresponds to the -35% drop in NFLX on 20 April 2022.\n\nStep 4: Rolling minimum return\n\nLet's take a look at the largest percentage drop over a rolling 30-day period.\n\nHere, we calculate the daily percentage change on the closing price. Then we apply the min function to the rolling window of data.\n\nHere's the plot.\n\nAnd the histogram.\n\nYou can see Netflix has had a couple of pretty bad days!"
+}

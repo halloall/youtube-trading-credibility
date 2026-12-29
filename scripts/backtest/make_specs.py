@@ -690,12 +690,17 @@ def _entry_timing(claim: dict[str, Any]) -> str:
 
 
 def _base_meta(claim: dict[str, Any]) -> dict[str, Any]:
-    return {
+    meta = {
         "claim_id": claim.get("claim_id"),
         "channel": claim.get("channel") or "",
         "title": claim.get("title") or "",
         "source_url": claim.get("source_url"),
     }
+    if claim.get("source_type"):
+        meta["source_type"] = claim.get("source_type")
+    if claim.get("published_at"):
+        meta["published_at"] = claim.get("published_at")
+    return meta
 
 
 def _blocked_spec(claim: dict[str, Any], rn: dict[str, Any], exc: SpecBlock) -> dict[str, Any]:
@@ -833,11 +838,25 @@ def make_specs(
     overall: int = 20,
     overwrite: bool = False,
     dry_run: bool = False,
+    channel_filter: str | list[str] | None = None,
 ) -> dict[str, Any]:
     root = Path(root)
     clusters_file = Path(clusters_path) if clusters_path else root / "data" / "claims" / "clusters.json"
     out_dir = Path(specs_dir) if specs_dir else root / "specs"
     doc = json.loads(clusters_file.read_text(encoding="utf-8"))
+    if channel_filter:
+        tokens = [channel_filter] if isinstance(channel_filter, str) else list(channel_filter)
+        allowed: set[str] = set()
+        for token in tokens:
+            for part in str(token).split(","):
+                if part.strip():
+                    allowed.add(part.strip().casefold())
+        if allowed:
+            doc = dict(doc)
+            doc["clusters"] = [
+                c for c in (doc.get("clusters") or [])
+                if str(c.get("channel_slug") or "").casefold() in allowed
+            ]
     selected = select_top_clusters(doc, per_channel=per_channel, overall=overall)
     out_dir.mkdir(parents=True, exist_ok=True)
     created: list[dict[str, Any]] = []
@@ -898,6 +917,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--per-channel", type=int, default=8)
     parser.add_argument("--overall", type=int, default=20)
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing spec files")
+    parser.add_argument("--channel", default="", help="Only generate specs for these comma-separated channel slugs")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
@@ -910,6 +930,7 @@ def main(argv: list[str] | None = None) -> int:
             overall=args.overall,
             overwrite=args.overwrite,
             dry_run=args.dry_run,
+            channel_filter=args.channel or None,
         )
     except (OSError, ValueError, SpecBlock) as exc:
         print(f"error: {exc}", file=sys.stderr)

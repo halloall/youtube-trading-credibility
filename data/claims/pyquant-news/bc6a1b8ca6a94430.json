@@ -1,0 +1,59 @@
+{
+  "claim_id": "bc6a1b8ca6a94430",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "2d9c6194ada1f2cc",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/the-1-thing-rentec-gets-right-rest-get-wrong",
+  "published_at": "2023-03-25T00:00:00Z",
+  "title": "PyQuant News: The 1 thing RenTec gets right (and the rest of us get wrong)",
+  "language": "en",
+  "quoted_text": "The second chart is the signal which oscillates between -1 and 1. In this example, the signal is a cycle model of market prices. I use a naive strategy of entering short when the signal exceeds 0.75 and entering long when the signal goes below -0.75. The last chart shows the position either long (1), short (-1), or flat.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I use a naive strategy of entering short when the signal exceeds 0.75 and entering long when the signal goes below -0.75.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I use a naive strategy of entering short when the signal exceeds 0.75 and entering long when the signal goes below -0.75."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "bc403da65a5de900",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "825c246b1cec4d91",
+  "source_url": "https://algomatictrading.substack.com/p/8-simple-entry-signals-for-trend",
+  "published_at": "2026-09-20T07:01:30Z",
+  "title": "8 Simple Entry Signals for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "This entry waits for a temporary retracement within an established uptrend. For example, price is above its 50-period moving average and trending up, then dips down to touch that average before closing higher again. This can offer a better entry price than buying at fresh highs, but it also means sitting on your hands during strong trends that never pull back far enough to trigger the setup.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "This entry waits for a temporary retracement within an established uptrend. This can offer a better entry price than buying at fresh highs, but it also means sitting on your hands during strong trends that never pull back far enough to trigger the setup.",
+  "exit_rule": "As with the exit version, defining what counts as a “significant” swing high is the hard part for a systematic rule and usually requires some kind of lookback window or minimum retracement size.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3253,
+    5648
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "For example, price is above its 50-period moving average and trending up, then dips down to touch that average before closing higher again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "As with the exit version, defining what counts as a “significant” swing high is the hard part for a systematic rule and usually requires some kind of lookback window or minimum retracement size."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

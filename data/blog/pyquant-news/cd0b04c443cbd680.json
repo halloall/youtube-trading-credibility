@@ -1,0 +1,16 @@
+{
+  "item_id": "cd0b04c443cbd680",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How to compute drawdown on an investment",
+  "published_at": "2022-08-27T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/how-to-compute-drawdown-on-an-investment",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T07:27:45Z",
+  "char_count": 2189,
+  "text": "How to compute drawdown on an investment\n\nIn today’s issue, I’m going to show you how to compute the drawdown of the SPY ETF with Python.\n\nDrawdown is the maximum decline from peak to trough during a specific period before a new peak is reached. Every trading strategy experiences drawdowns. Computing it helps you compare the relative riskiness between assets or strategies.\n\nUnfortunately, most people don’t consider drawdown when managing their investments. Or if they do, struggle to compute it.\n\nToday I’m going to walk you through it step by step.\n\nStep 1: Get the data\n\nI start by importing the libraries I need.\n\nThen I get data and compute the simple returns.\n\nI use yfinance to get stock data – in this case, SPY. Drawdown is usually computed with the returns of a portfolio. I want to keep it simple so I use the S&P500 ETF.\n\nStep 2: Create the drawdown function\n\nDrawdown is computed with 4 lines of code.\n\nWhen computing returns, the first value is turned into np.nan. I replace it with a 0.0 to compute cumulative returns. Then I create a cumulative return series which is the cumulative product of 1 plus the return. Next, I use NumPy’s accumulate function. Accumulate tracks the running maximum value which is perfect for keeping tabs on the peak return.\n\nFinally, I compute the percentage difference between the cumulative and peak returns.\n\nHere’s the code:\n\nAnd the plot.\n\nThis chart shows SPY dropping 33.7% from its peak to trough return in 2020.\n\nStep 3: Create a max drawdown function\n\nNext, I use the drawdown to compute a max drawdown chart.\n\nThe max drawdown differs from the drawdown by tracking the maximum drawdown of a 30-day rolling window of returns. To use rolling statistics, check out this issue of The PyQuant Newsletter.\n\nHere’s the code.\n\nmax_drawdown applies the drawdown function to 30 days of returns and figures out the smallest (most negative) value that occurs over those 30 days. Then it moves forward one day, computes it again, until the end of the series.\n\nHere’s the plot.\n\nDrawdown and max drawdown focus on capital preservation. It’s a useful indicator of the riskiness of a stock, portfolio, or strategy. Use it to help manage your risk."
+}

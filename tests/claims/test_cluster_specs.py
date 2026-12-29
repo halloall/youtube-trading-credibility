@@ -202,6 +202,64 @@ def test_generate_ready_spec_from_supported_rule():
     assert spec["target"]["legs"] == [{"r_multiple": 2.0, "fraction": 1.0}]
 
 
+def test_full_spec_from_written_source_keeps_post_provenance():
+    rep = _claim(
+        "abababababababab",
+        asset="MSFT",
+        timeframe="daily",
+        entry_blocks=[_entry_adx()],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+    )
+    rep.update(
+        {
+            "channel": "Quantified Strategies",
+            "channel_id": "web-quantifiedstrategies",
+            "source_type": "blog",
+            "source_url": "https://quantifiedstrategies.substack.com/p/pullback-rule",
+            "published_at": "2026-12-22T10:21:05Z",
+        }
+    )
+    cluster = _cluster(rep, repeat=1, slug="quantified-strategies")
+    cluster["channel"] = "Quantified Strategies"
+    cluster["channel_id"] = "web-quantifiedstrategies"
+    spec = make_specs.generate_spec(cluster, root=ROOT)
+    assert spec["status"] == "ready"
+    assert spec["channel"] == "Quantified Strategies"
+    assert spec["asset"] == "MSFT"
+    assert spec["venue"] == "yahoo"
+    assert spec["timeframe"] == "1d"
+    assert spec["entry"][0]["block"] == "adx"
+    assert spec["stop"]["block"] == "signal_bar_extreme"
+    assert spec["target"]["block"] == "r_ladder"
+    assert spec["source_type"] == "blog"
+    assert spec["source_url"] == "https://quantifiedstrategies.substack.com/p/pullback-rule"
+    assert spec["published_at"] == "2026-12-22T10:21:05Z"
+
+
+def test_make_specs_channel_filter_selects_only_requested_slug(tmp_path: Path):
+    rep_a = _claim("abababababababab", channel_slug="quantified-strategies", asset="SPY", timeframe="daily", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r())
+    rep_b = _claim("cdcdcdcdcdcdcdcd", channel_slug="speculation-lab", asset="BTC", timeframe="1h", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r())
+    doc = {
+        "clusters": [
+            _cluster(rep_a, slug="quantified-strategies"),
+            _cluster(rep_b, slug="speculation-lab"),
+        ]
+    }
+    clusters_path = tmp_path / "clusters.json"
+    clusters_path.write_text(json.dumps(doc), encoding="utf-8")
+    summary = make_specs.make_specs(
+        root=tmp_path,
+        clusters_path=clusters_path,
+        specs_dir=tmp_path / "specs",
+        channel_filter="quantified-strategies",
+    )
+    assert summary["selected"] == 1
+    assert summary["created"] == 1
+    assert summary["specs"][0]["claim_id"] == "abababababababab"
+    assert not (tmp_path / "specs" / "cdcdcdcdcdcdcdcd.yaml").exists()
+
+
 def test_missing_thresholds_and_partial_targets_are_blocked_not_guessed():
     rep = _claim(
         "cdcdcdcdcdcdcdcd",

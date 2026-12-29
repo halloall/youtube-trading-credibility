@@ -1,0 +1,61 @@
+{
+  "claim_id": "448b2c8821c6f8be",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "eb6c9dc4f911dc12",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/8-step-framework-algo-trading-strategies",
+  "published_at": "2023-01-28T00:00:00Z",
+  "title": "PyQuant News: The 8-step framework for algo trading strategies",
+  "language": "en",
+  "quoted_text": "Finally, move to live execution. Make sure you have a way to control trade volume during the trading day. Build a way to lock in profits or exit all open positions in the case of bad news. Make it easy to retrain the model and update parameters in real-time. Most importantly, give yourself a way to compare the backtest results with the live results.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Build a way to lock in profits or exit all open positions in the case of bad news.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Build a way to lock in profits or exit all open positions in the case of bad news."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

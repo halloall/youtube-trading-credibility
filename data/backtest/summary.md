@@ -1,6 +1,6 @@
 # Backtest summary
 
-Generated: 2026-12-29T06:33:49+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2026-12-29T07:32:23+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 34; done: 13; no signal: 2; blocked: 19; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |

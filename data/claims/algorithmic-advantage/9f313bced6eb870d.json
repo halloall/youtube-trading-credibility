@@ -1,0 +1,54 @@
+{
+  "claim_id": "9f313bced6eb870d",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "1c6219a65faebe5c",
+  "source_url": "https://algoadvantage.substack.com/p/what-a-backtest-is-really-for",
+  "published_at": "2026-12-15T10:35:00Z",
+  "title": "What a Backtest is Really For!",
+  "language": "en",
+  "quoted_text": "Rob’s trend strategy on the S&P isn’t one rule. It’s a bundle of signals: fast, medium and slow trend, carry, and so on. Each one is like a shop, and MVO decides how much say each signal gets in the final buy or sell decision. The trade-off is the same as before: Earnings: how well did each signal do historically?",
+  "asset_class": "equity",
+  "assets": [
+    "SHOP"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Each one is like a shop, and MVO decides how much say each signal gets in the final buy or sell decision.",
+  "exit_rule": "Each one is like a shop, and MVO decides how much say each signal gets in the final buy or sell decision.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SHOP",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

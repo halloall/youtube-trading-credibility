@@ -1,0 +1,53 @@
+{
+  "claim_id": "5fe9d36d9d512f17",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "01d3ed0c9f6a4e8d",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+  "published_at": "2026-11-23T07:26:56Z",
+  "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+  "language": "en",
+  "quoted_text": "MAR will happily tell you to keep adding volatility control until the right tail is gone. The long S&P 500 study crossed volatility in the factor with volatility in a filter, giving zero, one or two “doses” of volatility control. Each dose bought some drawdown and cost per-trade edge, every time. By the second dose, MAR had barely moved while expectancy kept falling.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

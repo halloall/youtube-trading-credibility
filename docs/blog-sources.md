@@ -112,3 +112,17 @@ uv run python scripts/blog/fetch_blog.py --source blog --blog-max-items 5 --incl
 uv run python scripts/blog/export_parquet.py
 uv run pytest tests/blog
 ```
+
+## Written-only creators added 2026-12-29
+
+These five creators are tracked with `written_only: true` and non-YouTube ids (`web-*`); they are not in `data/youtube/channels.yaml` so YouTube jobs never try to fetch them. All are `lang: en`; blog claims are scanned under `config/claims_sources.yaml`.
+
+| Creator | Channel id / slug | Source | Free public posts | Status |
+| --- | --- | --- | --- | --- |
+| Quantified Strategies | `web-quantifiedstrategies` / `quantified-strategies` | Substack RSS `https://quantifiedstrategies.substack.com/feed` | 8 fetched, 12 paid skipped | Main site `https://www.quantifiedstrategies.com/` returns HTTP 403 and is recorded blocked in `data/blog/skipped.json`. |
+| PyQuant News | `web-pyquantnews` / `pyquant-news` | Sitemap `https://www.pyquantnews.com/sitemap.xml` filtered to `/the-pyquant-newsletter/<slug>`; GitHub repo README `https://github.com/orgs/pyquantnews/repositories` → `PyQuant-Newsletter` | 40 newsletter posts + 1 repo README | `/feed` returns 404; sitemap is free and public. |
+| Algomatic Trading Database | `web-algomatictrading` / `algomatic-trading-database` | Substack RSS `https://algomatictrading.substack.com/feed` | 14 fetched, 6 paid skipped | Free public posts only. |
+| The Algorithmic Advantage | `web-algoadvantage` / `algorithmic-advantage` | Substack RSS `https://algoadvantage.substack.com/feed` | 20 fetched, 0 paid | Free public posts. |
+| HangukQuant Research | `web-hangukquant` / `hangukquant-research` | Substack RSS `https://hangukquant.substack.com/feed` (post links resolve to `www.research.hangukquant.com`) | 9 fetched, 11 paid skipped | Free public posts only. |
+
+Paid/subscriber-only Substack pages are detected by `is_paywalled` in `src/blog/extract.py` (`isAccessibleForFree: false` or `audience: only_paid`) and skipped without storing text; `skipped_paid` is reported in `data/blog/manifest.json`. New channels with no tested claims still appear on scorecards/site as gray via the `written_only` registry seed.

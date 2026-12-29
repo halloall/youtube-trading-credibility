@@ -1,0 +1,52 @@
+{
+  "claim_id": "22a78324623a45eb",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "b3905538f1f47de7",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/use-kelly-criterion-optimal-position-sizing",
+  "published_at": "2023-02-18T00:00:00Z",
+  "title": "PyQuant News: Use the Kelly criterion for optimal position sizing",
+  "language": "en",
+  "quoted_text": "Unfortunately for most people, risk management—and position sizing—is an afterthought. And usually only after their account gets to $0. In today’s newsletter, you will find the optimal position size for the S&P500 using the Kelly criterion. The Kelly criterion is a formula that determines the optimal size for a bet. It’s the position size that maximizes the expected growth rate of an account.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Unfortunately for most people, risk management—and position sizing—is an afterthought. In today’s newsletter, you will find the optimal position size for the S&P500 using the Kelly criterion.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

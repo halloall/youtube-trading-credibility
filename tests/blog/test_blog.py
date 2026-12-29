@@ -8,6 +8,7 @@ import pytest
 
 from blog.extract import (
     extract_article,
+    is_paywalled,
     parse_feed,
     parse_html_index,
     parse_sitemap,
@@ -107,6 +108,89 @@ def test_parse_html_index_raghee():
     assert all(i["url"].rstrip("/") != "https://www.ragheehorner.com/blog" for i in items)
 
 
+def test_parse_substack_feed():
+    items = parse_feed(fixture("substack_feed.xml"), "https://quantifiedstrategies.substack.com/feed")
+    assert len(items) == 2
+    assert items[0]["url"].startswith("https://quantifiedstrategies.substack.com/p/")
+    assert items[0]["published_at"] == "2026-12-28T10:16:22Z"
+    assert all(i["title"] and i["url"] for i in items)
+
+
+def test_parse_pyquant_sitemap_filter():
+    items = parse_sitemap(
+        fixture("pyquant_sitemap.xml"),
+        "https://www.pyquantnews.com/sitemap.xml",
+        r"/the-pyquant-newsletter/[^/]+$",
+    )
+    assert len(items) == 2
+    assert all("/the-pyquant-newsletter/" in i["url"] for i in items)
+    assert all(i["published_at"] for i in items)
+    all_items = parse_sitemap(fixture("pyquant_sitemap.xml"), "https://www.pyquantnews.com/sitemap.xml")
+    assert len(all_items) == 3
+
+
+def test_substack_paywall_detection_and_article_extraction():
+    free = fixture("substack_free_article.html")
+    paid = fixture("substack_paid_article.html")
+    assert is_paywalled(free) is False
+    assert is_paywalled(paid) is True
+    art = extract_article(free, "https://quantifiedstrategies.substack.com/p/example")
+    assert art["published_at"] == "2026-12-02T09:21:34Z"
+    assert "200-day moving average" in art["text"]
+
+
+def test_run_fetch_rss_skips_paid_posts_offline(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: Quantified Strategies
+    channel_id: web-quantifiedstrategies
+    slug: quantified-strategies
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: rss
+        base_url: https://quantifiedstrategies.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+""",
+        encoding="utf-8",
+    )
+    feed_xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Free post</title><link>https://quantifiedstrategies.substack.com/p/free</link><pubDate>Mon, 28 Dec 2026 10:16:22 GMT</pubDate></item>
+<item><title>Paid post</title><link>https://quantifiedstrategies.substack.com/p/paid</link><pubDate>Sun, 27 Dec 2026 10:16:22 GMT</pubDate></item>
+</channel></rss>"""
+    fake = FakeFetcher(
+        {
+            "https://quantifiedstrategies.substack.com/feed": feed_xml,
+            "https://quantifiedstrategies.substack.com/p/free": fixture("substack_free_article.html"),
+            "https://quantifiedstrategies.substack.com/p/paid": fixture("substack_paid_article.html"),
+        }
+    )
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=2,
+        fetcher=fake,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 1
+    assert summary["totals"]["skipped_paid"] == 1
+    row = summary["channels"]["quantified-strategies"]["sources"][0]
+    assert row["skipped_paid"] == 1
+    items = load_all_items(data_dir)
+    assert len(items) == 1
+    assert items[0]["url"] == "https://quantifiedstrategies.substack.com/p/free"
+    assert items[0]["source_type"] == "rss"
+    assert items[0]["language"] == "en"
+    assert items[0]["published_at"] == "2026-12-02T09:21:34Z"
+
+
 def test_parse_sitemap():
     items = parse_sitemap(fixture("tradesmax_sitemap.xml"), "https://www.tradesmax.com/sitemap.xml")
     assert len(items) == 20
@@ -121,10 +205,19 @@ def test_parse_sitemap():
 
 def test_sources_yaml_is_valid():
     channels = load_sources("data/youtube/sources.yaml")
-    assert len(channels) == 27
+    assert len(channels) == 32
     tracked = [c for c in channels if c.tracked]
-    assert len(tracked) == 11
+    assert len(tracked) == 16
     assert len(channels) - len(tracked) == 16
+    written = {c.name: c for c in channels if c.channel_id.startswith("web-")}
+    assert set(written) == {
+        "Quantified Strategies",
+        "PyQuant News",
+        "Algomatic Trading Database",
+        "The Algorithmic Advantage",
+        "HangukQuant Research",
+    }
+    assert all(c.lang == "en" and c.tracked for c in written.values())
     allowed_types = {"rss", "sitemap", "html_index", "x", "telegram", "patreon", "none"}
     allowed_match = {"same_content", "different_content", "none"}
     for ch in channels:

@@ -1,0 +1,68 @@
+{
+  "claim_id": "d515666c043b1bb1",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "44e1cb41f2f37605",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+  "published_at": "2026-10-27T06:02:00Z",
+  "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+  "language": "en",
+  "quoted_text": "This is just an open invite to over-fitting. The rule I took from it: re-run the null on every candidate configuration, not once at the start, and credit an improvement to the factor only if the gap between factor and random grows. The coin toss also answered a question I’d been avoiding: what does the factor actually buy you?",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The coin toss also answered a question I’d been avoiding: what does the factor actually buy you?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14825,
+    17153
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "This is just an open invite to over-fitting."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

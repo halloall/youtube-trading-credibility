@@ -1,0 +1,52 @@
+{
+  "claim_id": "a665db7cd50cfc1e",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "44e1cb41f2f37605",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+  "published_at": "2026-10-27T06:02:00Z",
+  "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+  "language": "en",
+  "quoted_text": "Factor: 34 ways of measuring momentum. Market regime: 13 options in this run, index-level filters of a few kinds (trend, absolute momentum, channels, near-the-high), etc. Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

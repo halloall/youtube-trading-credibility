@@ -1,0 +1,61 @@
+{
+  "claim_id": "ab5ab43cc4b46394",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "02831a6669a6f985",
+  "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+  "published_at": "2026-10-04T07:30:59Z",
+  "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+  "language": "en",
+  "quoted_text": "Your free margin is $50,000 and $50,000 divided by $500,000 is 10%. That means a 10% move against all your positions at once would wipe out the buffer and trigger a margin call or forced exit in any of your strategies. That’s an extreme scenario, since your positions probably won’t all move against you by the same percentage at exactly the same time.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That means a 10% move against all your positions at once would wipe out the buffer and trigger a margin call or forced exit in any of your strategies.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Your free margin is $50,000 and $50,000 divided by $500,000 is 10%. That means a 10% move against all your positions at once would wipe out the buffer and trigger a margin call or forced exit in any of your strategies.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": 1.0,
+      "text": "That means a 10% move against all your positions at once would wipe out the buffer and trigger a margin call or forced exit in any of your strategies."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

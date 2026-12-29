@@ -1,0 +1,52 @@
+{
+  "claim_id": "12cfa0e940fe2a56",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "2caa8b295831fb13",
+  "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+  "published_at": "2026-12-22T10:21:05Z",
+  "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+  "language": "en",
+  "quoted_text": "This means a lot of idle capital thus, the compounding rate is low. Important: This backtest deliberately uses look-ahead bias because we know in advance which stocks will enter the Nasdaq-100. The purpose is to investigate price behavior leading up to index inclusion, not to demonstrate a tradeable strategy. From 1995 until today, we get the following result:",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Important: This backtest deliberately uses look-ahead bias because we know in advance which stocks will enter the Nasdaq-100.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,52 @@
+{
+  "claim_id": "d14d9753576809f3",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "02831a6669a6f985",
+  "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+  "published_at": "2026-10-04T07:30:59Z",
+  "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+  "language": "en",
+  "quoted_text": "How much margin is too much? There’s no universal number and I have no idea what the best margin is for you. On my Darwinex Zero account, I currently use 50% of equity as my peak margin limit. That leaves the other 50% as a buffer for open losses and for margin requirements that rise during increased volatility, which is usually when I'm most exposed. I don’t treat 50% as a universal rule, though.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.1,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -289,6 +289,70 @@ def test_scan_config_excludes_recap_and_prunes(tmp_path: Path):
     assert set(report["by_channel"]) == {"the-rumers"}
 
 
+def test_new_written_source_blog_claim_mapping(tmp_path: Path):
+    data = tmp_path / "data"
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        "channels:\n"
+        "  - name: Quantified Strategies\n"
+        "    channel_id: web-quantifiedstrategies\n"
+        "    slug: quantified-strategies\n"
+        "    lang: en\n"
+        "    tracked: true\n"
+        "    written_only: true\n",
+        encoding="utf-8",
+    )
+    slug = "quantified-strategies"
+    item_id = "abc123def4567890"
+    post_url = "https://quantifiedstrategies.substack.com/p/pullback-rule"
+    published_at = "2026-12-22T10:21:05Z"
+    text = (
+        "A simple pullback rule for SPY on the daily chart. Enter long when price pulls back "
+        "to the 20 EMA and closes above the prior day high. Stop loss is one ATR below the "
+        "entry bar low. Target 1.5R and exit if price closes below the EMA. Risk no more than "
+        "1% of the account per trade. Backtest from 2020-01 to 2024-12 had 85 trades with "
+        "a 55% win rate and a 2.3 multiple."
+    )
+    blog_dir = data / "blog" / slug
+    blog_dir.mkdir(parents=True)
+    item = {
+        "item_id": item_id,
+        "channel_id": "web-quantifiedstrategies",
+        "channel_name": "Quantified Strategies",
+        "channel_slug": slug,
+        "title": "SPY Daily Pullback Rule",
+        "published_at": published_at,
+        "url": post_url,
+        "source_type": "rss",
+        "source_url": "https://quantifiedstrategies.substack.com/feed",
+        "language": "en",
+        "match": "different_content",
+        "fetched_at": "2026-12-29T07:00:00Z",
+        "char_count": len(text),
+        "text": text,
+    }
+    (blog_dir / f"{item_id}.json").write_text(json.dumps(item), encoding="utf-8")
+    index_row = {k: v for k, v in item.items() if k != "text"}
+    (data / "blog" / "index.jsonl").write_text(json.dumps(index_row) + "\n", encoding="utf-8")
+
+    summary = run_extract(
+        source="blog",
+        channel_spec="quantified-strategies",
+        data_dir=data,
+        sources_file=sources,
+        config_path=None,
+        now="2026-12-29T07:30:00Z",
+    )
+    assert summary["counters"]["claims_created"] >= 1
+    rows = load_index(data)
+    assert rows and all(r["channel_slug"] == slug for r in rows)
+    assert all(r["source_type"] == "blog" for r in rows)
+    assert all(r["source_url"] == post_url for r in rows)
+    assert all(r["published_at"] == published_at for r in rows)
+    assert all(r["language"] == "en" for r in rows)
+    assert any(r["testability"] == "testable" for r in rows)
+
+
 def test_review_markdown_lists_needs_human_with_decision_line(tmp_path: Path):
     data = tmp_path / "data"
     channel_dir = data / "youtube" / "transcripts" / "UC_TEST"

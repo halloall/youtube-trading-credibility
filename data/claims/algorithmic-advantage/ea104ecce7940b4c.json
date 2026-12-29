@@ -1,0 +1,53 @@
+{
+  "claim_id": "ea104ecce7940b4c",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "44e1cb41f2f37605",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+  "published_at": "2026-10-27T06:02:00Z",
+  "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+  "language": "en",
+  "quoted_text": "It stands out like a sore thumb really. The scaffolding isn’t zero. In US large caps a random five-stock book inside this framework matched or beat buy-and-hold (MAR 0.15 against 0.11 in the S&P 100, 0.16 against 0.12 in the S&P 500). Equal weight, a regime and a bull-heavy sample do that with no skill at all. So “my momentum model beat the index” isn’t evidence of momentum",
+  "asset_class": "equity",
+  "assets": [
+    "MAR",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "In US large caps a random five-stock book inside this framework matched or beat buy-and-hold (MAR 0.15 against 0.11 in the S&P 100, 0.16 against 0.12 in the S&P 500).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

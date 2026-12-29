@@ -1,7 +1,19 @@
 # Testable claims by channel
 
-Generated: 2026-12-29T05:41:26Z
+Generated: 2026-12-29T07:30:15Z
 Total testable claims: 412
+
+## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 0 testable
+
+No testable claims.
+
+## The Algorithmic Advantage (algorithmic-advantage, web-algoadvantage) - 0 testable
+
+No testable claims.
+
+## HangukQuant Research (hangukquant-research, web-hangukquant) - 0 testable
+
+No testable claims.
 
 ## The Inner Circle Trader (inner-circle-trader, UCtjxa77NqamhVC8atV85Rog) - 0 testable
 
@@ -29,6 +41,14 @@ No testable claims.
 | 682dd0b291123ef6 | BTC | 4h | entry: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶 / stop: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 / target/exit: M 头的目标到这儿也是 M 2 的目标到这然后我们还是去看多明白了所以现阶段的话如果你有这的空单继续持仓如果你认为这个是 |
 | 7fbcd28d7060e30e | CL | 1h | entry: 啊反而是直接跌破然后上一根一小时 K 线是非常坚实啊完成跌破动作这个破位呢怎么样基本上就只试着今天的方向了啊前低这儿极大概率今天会测试重点 啊反而是直接跌破然后上一根一小时 K 线是非常坚实啊完成跌破动作这个破位呢怎么样基本上就只试着今天的方向了啊前低这儿极大概率今天会测试重点 / stop: 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 / target/exit: 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
 | 90d132fdb617a4eb | BTC | 4h | entry: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶 / stop: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 / target/exit: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 |
+
+## PyQuant News (pyquant-news, web-pyquantnews) - 0 testable
+
+No testable claims.
+
+## Quantified Strategies (quantified-strategies, web-quantifiedstrategies) - 0 testable
+
+No testable claims.
 
 ## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 381 testable
 

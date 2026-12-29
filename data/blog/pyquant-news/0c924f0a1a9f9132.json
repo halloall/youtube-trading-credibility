@@ -1,0 +1,16 @@
+{
+  "item_id": "0c924f0a1a9f9132",
+  "channel_id": "web-pyquantnews",
+  "channel_name": "PyQuant News",
+  "channel_slug": "pyquant-news",
+  "title": "PyQuant News: How to download historic tick data for trade surveillance",
+  "published_at": "2024-01-06T00:00:00Z",
+  "url": "https://www.pyquantnews.com/the-pyquant-newsletter/download-historic-tick-data-for-trade-surveillance",
+  "source_type": "sitemap",
+  "source_url": "https://www.pyquantnews.com/sitemap.xml",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T07:27:45Z",
+  "char_count": 1471,
+  "text": "How to download historic tick data for trade surveillance\n\nIn today’s guest post by PyQuant News partner London Stock Exchange Group, we demonstrate how to use Refinitiv’s comprehensive data to help front office traders find trading opportunities.\n\nRefinitiv’s tick history offering provides real-time pricing data from more than 500 trading venues and third-party contributors.\n\nLet’s see how it works!\n\nRefinitiv Tick History provides coverage of complete, timely, and global nanosecond tick data. This enables you to download the data you need when you need it through a single interface.\n\nCoverage goes back as far as 1996 with a standardized naming convention based on RIC symbology that helps lower your data management cost.\n\nCaptured from real-time data feeds, Tick History offers global tick data since 1996 across all asset classes, covering both OTC and exchange-traded instruments from 500+ exchanges and third-party contributor data, the majority available two hours after markets close.\n\nThere are two steps to download tick data covered in the article.\n\nAuthentication\n\nFirst, we need to establish a connection to the Refinitiv Tick History host to get the token using the credential read from the credential file.\n\nExtracting the associated instrument\n\nNext, extract instrument data by sending an on demand extraction request using the received token.\n\nThat’s it!\n\nThe result of the example is a pandas DataFrame with historic tick level data.\n\nNext steps"
+}

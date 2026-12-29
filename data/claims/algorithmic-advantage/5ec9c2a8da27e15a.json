@@ -1,0 +1,60 @@
+{
+  "claim_id": "5ec9c2a8da27e15a",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "01d3ed0c9f6a4e8d",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+  "published_at": "2026-11-23T07:26:56Z",
+  "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+  "language": "en",
+  "quoted_text": "Holding near the high left return flat but deepened bad-year drawdown, and it traded so rarely (20 to 60 trades in 21 years) that the result is fragile. The trailing stop bought 4–11 points of bad-year drawdown for 8–15 points of return a year. Whether one of these dials earns its price in your own implementation is your design decision, as long as you’re confident it isn’t overfitting.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The trailing stop bought 4–11 points of bad-year drawdown for 8–15 points of return a year.",
+  "stop_rule": "The trailing stop bought 4–11 points of bad-year drawdown for 8–15 points of return a year.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Holding near the high left return flat but deepened bad-year drawdown, and it traded so rarely (20 to 60 trades in 21 years) that the result is fragile. The trailing stop bought 4–11 points of bad-year drawdown for 8–15 points of return a year.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 60,
+    "period": null,
+    "raw": [
+      "60 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 11.0,
+      "unit": "points",
+      "text": "The trailing stop bought 4–11 points of bad-year drawdown for 8–15 points of return a year."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

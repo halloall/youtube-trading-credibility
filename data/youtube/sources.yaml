@@ -198,6 +198,86 @@ channels:
         match: none
         fetchable: false
         note: "Paid 知识星球 group and YouTube members only; X @fredzhang23, WeChat, Xiaohongshu and Bilibili mirror videos, no free blog."
+  # ---------------- written-only creators (no YouTube channel) ----------------
+  - name: Quantified Strategies
+    channel_id: web-quantifiedstrategies
+    slug: quantified-strategies
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: rss
+        base_url: https://quantifiedstrategies.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Substack RSS feed for free public strategy posts; paid-only posts are skipped by the paywall check."
+      - type: html_index
+        base_url: https://www.quantifiedstrategies.com/
+        free: free
+        match: different_content
+        fetchable: false
+        note: "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
+  - name: PyQuant News
+    channel_id: web-pyquantnews
+    slug: pyquant-news
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: sitemap
+        base_url: https://www.pyquantnews.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/the-pyquant-newsletter/[^/]+$'
+        note: "Public newsletter posts from the sitemap (173 posts); /feed returns 404."
+      - type: html_index
+        base_url: https://github.com/orgs/pyquantnews/repositories
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/pyquantnews/PyQuant-Newsletter/?$'
+        note: "Public PyQuant-Newsletter code repository README on GitHub; free public code."
+  - name: Algomatic Trading Database
+    channel_id: web-algomatictrading
+    slug: algomatic-trading-database
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: rss
+        base_url: https://algomatictrading.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Substack RSS feed for free public posts; paid-only posts are skipped by the paywall check."
+  - name: The Algorithmic Advantage
+    channel_id: web-algoadvantage
+    slug: algorithmic-advantage
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: rss
+        base_url: https://algoadvantage.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Substack RSS feed for free public posts."
+  - name: HangukQuant Research
+    channel_id: web-hangukquant
+    slug: hangukquant-research
+    lang: en
+    tracked: true
+    written_only: true
+    sources:
+      - type: rss
+        base_url: https://hangukquant.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Substack RSS feed for free public research posts; post links resolve to research.hangukquant.com."
   # ---------------- candidates (data/youtube/candidates.yaml) ----------------
   - name: Algovibes
     channel_id: UC87aeHqMrlR6ED0w2SVi5nw

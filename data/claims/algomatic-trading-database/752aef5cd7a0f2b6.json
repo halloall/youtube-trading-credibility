@@ -1,0 +1,52 @@
+{
+  "claim_id": "752aef5cd7a0f2b6",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "02831a6669a6f985",
+  "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+  "published_at": "2026-10-04T07:30:59Z",
+  "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+  "language": "en",
+  "quoted_text": "It reads the same MT5 Strategy Tester report you’d export anyway. MT5 doesn’t export a history of your positions, but it does export every individual buy and sell, and from those the tool rebuilds exactly what each strategy was holding on every single day of the backtest. It even works out the contract size from your profits, so you don’t need to know that NQ moves $20 per point.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "MT5 doesn’t export a history of your positions, but it does export every individual buy and sell, and from those the tool rebuilds exactly what each strategy was holding on every single day of the backtest.",
+  "exit_rule": "MT5 doesn’t export a history of your positions, but it does export every individual buy and sell, and from those the tool rebuilds exactly what each strategy was holding on every single day of the backtest.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

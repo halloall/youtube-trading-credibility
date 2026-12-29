@@ -1,0 +1,52 @@
+{
+  "claim_id": "082353334313138c",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f93db0285d7a22e1",
+  "source_url": "https://algomatictrading.substack.com/p/your-filter-probably-isnt-working",
+  "published_at": "2026-10-11T07:01:15Z",
+  "title": "Your Filter Probably Isn’t Working",
+  "language": "en",
+  "quoted_text": "Gate 0: Hypothesis Before running a single backtest, write down which environment hurts your system and why the filter should detect it. For example: breakout entries fail in low-volatility chop because the ranges are too tight for price to follow through. That’s a market-based hypothesis. “This filter removes the 2018 drawdown” isn’t.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

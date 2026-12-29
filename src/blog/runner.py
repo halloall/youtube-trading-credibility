@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .extract import (
     extract_article,
+    is_paywalled,
     parse_feed,
     parse_html_index,
     parse_sitemap,
@@ -103,7 +104,7 @@ def fetch_source(
     fetched_at: str,
 ) -> dict:
     """Fetch one source; returns stats {stored, existing, errors, items}."""
-    stats = {"type": source.type, "base_url": source.base_url, "stored": 0, "existing": 0, "errors": 0}
+    stats = {"type": source.type, "base_url": source.base_url, "stored": 0, "existing": 0, "errors": 0, "skipped_paid": 0}
     items = _sort_items(_listing(source, fetcher, channel))
     processed = 0
     for item in items:
@@ -124,6 +125,10 @@ def fetch_source(
                 published_at = item.get("published_at")
             else:
                 page = fetcher.fetch(url)
+                if is_paywalled(page):
+                    stats["skipped_paid"] += 1
+                    processed += 1
+                    continue
                 article = extract_article(page, url)
                 text = str(article.get("text") or "")
                 title = str(article.get("title") or item.get("title") or "")
@@ -175,7 +180,7 @@ def run_fetch(
     known_ids = index_ids(data_dir)
     skipped: list[dict] = []
     per_channel: dict[str, dict] = {}
-    totals = {"stored": 0, "existing": 0, "errors": 0, "sources_fetched": 0, "sources_skipped": 0}
+    totals = {"stored": 0, "existing": 0, "errors": 0, "skipped_paid": 0, "sources_fetched": 0, "sources_skipped": 0}
 
     for channel in channels:
         entry = {
@@ -231,6 +236,7 @@ def run_fetch(
             totals["stored"] += stats["stored"]
             totals["existing"] += stats["existing"]
             totals["errors"] += stats["errors"]
+            totals["skipped_paid"] += stats.get("skipped_paid", 0)
             totals["sources_fetched"] += 1
         per_channel[channel.slug] = entry
 

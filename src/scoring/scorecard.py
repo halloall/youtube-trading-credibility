@@ -216,6 +216,26 @@ def _load_claims_index(root: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
+def _load_written_only_channels(root: Path) -> dict[str, str]:
+    """Return name -> channel_id for configured written-only creators."""
+    path = root / "data" / "youtube" / "sources.yaml"
+    if not path.is_file():
+        return {}
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    out: dict[str, str] = {}
+    for item in data.get("channels") or []:
+        if not isinstance(item, dict) or not item.get("written_only"):
+            continue
+        name = str(item.get("name") or "").strip()
+        channel_id = str(item.get("channel_id") or "").strip()
+        if name and channel_id:
+            out[name] = channel_id
+    return out
+
+
 def _load_spec(root: Path, rel_path: str | None, claim_id: str) -> dict[str, Any] | None:
     path = root / (rel_path or f"specs/{claim_id}.yaml")
     if not path.exists():
@@ -292,6 +312,12 @@ def build_scorecards(
                 ch_id = claim_meta.get("channel_id")
             if ch_id and not channels[name]["channel_id"]:
                 channels[name]["channel_id"] = str(ch_id)
+
+    # Registered written-only creators appear as gray when they have no specs yet.
+    for name, channel_id in _load_written_only_channels(root).items():
+        channels.setdefault(name, {"rows": [], "specs": {}, "channel_id": channel_id})
+        if not channels[name]["channel_id"]:
+            channels[name]["channel_id"] = channel_id
 
     computed_at = datetime.now(timezone.utc)
     computed_on = computed_at.date().isoformat()

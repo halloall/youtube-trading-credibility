@@ -1,0 +1,80 @@
+{
+  "claim_id": "6ddde8a7925dae79",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "01d3ed0c9f6a4e8d",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+  "published_at": "2026-11-23T07:26:56Z",
+  "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+  "language": "en",
+  "quoted_text": "it’s the original scaled down to the same return. For example, if the filter cuts a drawdown from 25% to 20%, but average exposure is 80%, compare it to the plain model at 80% exposure. If the smaller version loses less, the dial bought nothing. It has to clear the noise. Changing nothing but the rebalance day moved one of my books between about 23% and 28% a year over the same thirty years.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If the smaller version loses less, the dial bought nothing.",
+  "exit_rule": "At that setting it beat the plain exit on 2008 drawdown in 99.6% of 240 matched pairs, by about 15 points, while losing on return in every single pair (about 5.7 points a year).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "it’s the original scaled down to the same return. For example, if the filter cuts a drawdown from 25% to 20%, but average exposure is 80%, compare it to the plain model at 80% exposure.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "20%",
+      "80%",
+      "23%",
+      "28%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14599,
+    16993
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Changing nothing but the rebalance day moved one of my books between about 23% and 28% a year over the same thirty years."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 99.6,
+      "unit": "percent",
+      "fraction": null,
+      "text": "At that setting it beat the plain exit on 2008 drawdown in 99.6% of 240 matched pairs, by about 15 points, while losing on return in every single pair (about 5.7 points a year)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

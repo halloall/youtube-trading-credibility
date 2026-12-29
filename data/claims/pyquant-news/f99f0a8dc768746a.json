@@ -1,0 +1,52 @@
+{
+  "claim_id": "f99f0a8dc768746a",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "97957193099e8e56",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/build-and-run-a-backtest-like-the-pros",
+  "published_at": "2022-11-04T00:00:00Z",
+  "title": "PyQuant News: Build and run a backtest like the pros",
+  "language": "en",
+  "quoted_text": "Fund managers report their holdings every month. They don’t want to tell investors they lost money the latest meme stock. So they sell their meme stocks and buy higher quality assets, like bonds. We might be able to take advantage of this effect by buying bonds toward the end of the month and selling them at the beginning. Start by getting data for the bond ETF, TLT.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So they sell their meme stocks and buy higher quality assets, like bonds. We might be able to take advantage of this effect by buying bonds toward the end of the month and selling them at the beginning.",
+  "exit_rule": "So they sell their meme stocks and buy higher quality assets, like bonds. We might be able to take advantage of this effect by buying bonds toward the end of the month and selling them at the beginning.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "4abd4840de581fad",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "0b1f8ef141d83ac1",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-3-why-winners",
+  "published_at": "2026-10-22T08:07:09Z",
+  "title": "The Part Time Trader · Part 3: Why Winners Keep Winning",
+  "language": "en",
+  "quoted_text": "It’s in my nature, and I think it should be in every trader’s. Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.",
+  "exit_rule": "Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It’s in my nature, and I think it should be in every trader’s. Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

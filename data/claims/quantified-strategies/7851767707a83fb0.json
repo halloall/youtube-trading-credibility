@@ -1,0 +1,52 @@
+{
+  "claim_id": "7851767707a83fb0",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "01b9096878635d22",
+  "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+  "published_at": "2026-12-02T09:21:34Z",
+  "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+  "language": "en",
+  "quoted_text": "Can we improve the odds of a short trade by only shorting when the market is in a bearish regime? Let’s find out. Short-selling strategy – trading rules We backtest the following simple trading rules: If today’s close is higher than yesterday’s close, short SPY at the close.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Short-selling strategy – trading rules",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

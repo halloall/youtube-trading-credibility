@@ -51,6 +51,58 @@ channels:
       post: false
     note: "Strategy videos scanned; The Rumers newsletter is market commentary, stored as text only."
 
+  # ---------------- written-only creators: scanned ----------------
+  - name: Quantified Strategies
+    slug: quantified-strategies
+    channel_id: web-quantifiedstrategies
+    scan: true
+    source_types:
+      blog: true
+      video: false
+      telegram: false
+      post: false
+    note: "Written strategy articles and backtests."
+  - name: PyQuant News
+    slug: pyquant-news
+    channel_id: web-pyquantnews
+    scan: true
+    source_types:
+      blog: true
+      video: false
+      telegram: false
+      post: false
+    note: "Written newsletter tutorials and quantitative strategy posts."
+  - name: Algomatic Trading Database
+    slug: algomatic-trading-database
+    channel_id: web-algomatictrading
+    scan: true
+    source_types:
+      blog: true
+      video: false
+      telegram: false
+      post: false
+    note: "Written systematic strategy database posts."
+  - name: The Algorithmic Advantage
+    slug: algorithmic-advantage
+    channel_id: web-algoadvantage
+    scan: true
+    source_types:
+      blog: true
+      video: false
+      telegram: false
+      post: false
+    note: "Written systematic trading research and strategy posts."
+  - name: HangukQuant Research
+    slug: hangukquant-research
+    channel_id: web-hangukquant
+    scan: true
+    source_types:
+      blog: true
+      video: false
+      telegram: false
+      post: false
+    note: "Written quantitative research and trading infrastructure posts."
+
   # ---------------- market recap / news / research: stored, not scanned ----------------
   - name: Brooks Trading Course
     slug: brooks-trading-course

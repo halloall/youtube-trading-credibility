@@ -1,0 +1,61 @@
+{
+  "claim_id": "9901e254afbf1f1a",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "44e1cb41f2f37605",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+  "published_at": "2026-10-27T06:02:00Z",
+  "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+  "language": "en",
+  "quoted_text": "Each figure is a median over the matched cells annual return (ROR) and MAR (annual return divided by maximum drawdown). Remember, random and momentum tests have an advantage over buy and hold just from the market timing mechanism of staying out of bear markets. Source: latest-round random baseline, 2000–2020, in sample. “Bank” is the median over all 34 factors",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "bear market",
+  "entry_rule": "Remember, random and momentum tests have an advantage over buy and hold just from the market timing mechanism of staying out of bear markets.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "“Bank” is the median over all 34 factors"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

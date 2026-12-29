@@ -1,6 +1,6 @@
 # Forward-return scoring
 
-Generated: 2026-12-29T07:21:16+00:00
+Generated: 2026-12-29T07:32:29+00:00
 Price data through: 2026-12-28
 
 **Fees:** No fees or slippage are applied to forward returns.
@@ -19,18 +19,54 @@ A horizon with fewer than **30** scored calls is too small to mean anything. The
 
 ## Input counts
 
-- `claims_total`: 4681
-- `directional_claims`: 1845
-- `directional_with_stored_asset`: 270
-- `directional_without_stored_asset`: 1575
+- `claims_total`: 5025
+- `directional_claims`: 1952
+- `directional_with_stored_asset`: 305
+- `directional_without_stored_asset`: 1647
 - `directional_missing_source_date`: 0
-- `eligible_claims`: 270
-- `eligible_calls`: 306
-- `multi_asset_claims`: 33
-- `scored_calls_by_horizon`: 1w=294, 1m=256, 1q=166, 1y=44
-- `date_source_split`: claim=59, video=247, post=0, none=0 (none = excluded claims with a stored asset but no date source)
+- `eligible_claims`: 305
+- `eligible_calls`: 348
+- `multi_asset_claims`: 39
+- `scored_calls_by_horizon`: 1w=333, 1m=280, 1q=169, 1y=46
+- `date_source_split`: claim=101, video=247, post=0, none=0 (none = excluded claims with a stored asset but no date source)
 
 ## Per channel
+
+### Algomatic Trading Database (7 calls)
+
+| Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 1 week (5 trading days) | 7 | 42.9% | +0.84% | -0.53% | 0 open | **TOO SMALL** — Too small to mean anything: only 7 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 7 | 14.3% | +2.88% | +2.36% | 0 open | **TOO SMALL** — Too small to mean anything: only 7 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 7 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 7 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+
+### PyQuant News (2 calls)
+
+| Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 1 week (5 trading days) | 2 | 50.0% | +0.86% | +0.86% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 2 | 0.0% | -1.84% | -1.84% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 2 | 100.0% | -0.59% | -0.59% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 2 | 100.0% | +6.35% | +6.35% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+
+### Quantified Strategies (18 calls)
+
+| Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 1 week (5 trading days) | 15 | 86.7% | +0.62% | +0.00% | 3 open | **TOO SMALL** — Too small to mean anything: only 15 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 0 | — | — | — | 18 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 18 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 18 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+
+### The Algorithmic Advantage (15 calls)
+
+| Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 1 week (5 trading days) | 15 | 80.0% | +0.65% | +0.00% | 0 open | **TOO SMALL** — Too small to mean anything: only 15 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 15 | 33.3% | -3.37% | -4.18% | 0 open | **TOO SMALL** — Too small to mean anything: only 15 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 1 | 0.0% | -4.36% | -4.36% | 14 open | **TOO SMALL** — Too small to mean anything: only 1 scored call at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 15 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### The Inner Circle Trader (32 calls)
 

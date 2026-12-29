@@ -1,0 +1,62 @@
+{
+  "claim_id": "2c8cf487a47ab9ad",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "aecc18a234a757ff",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-10-building",
+  "published_at": "2026-11-27T07:02:03Z",
+  "title": "# The Part Time Trader · Part 10: Building the Book",
+  "language": "en",
+  "quoted_text": "Across eight factors, six US large-cap universes and the nine declines (1,056 backtests), the same factor at monthly and weekly rotation correlated 0.88–0.99 inside every decline. The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Across eight factors, six US large-cap universes and the nine declines (1,056 backtests), the same factor at monthly and weekly rotation correlated 0.88–0.99 inside every decline. The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 9.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "9%",
+      "19%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

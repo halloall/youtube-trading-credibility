@@ -1,0 +1,61 @@
+{
+  "claim_id": "147057746bc37041",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "7c03ed68fd693c05",
+  "source_url": "https://algomatictrading.substack.com/p/my-systematic-trading-journey-2026",
+  "published_at": "2026-12-20T11:01:54Z",
+  "title": "My Systematic Trading Journey: 2026 in Review and the Road to 2027",
+  "language": "en",
+  "quoted_text": "In practice, when several strategies were in the market at the same time, the account was far more exposed than the individual position sizes suggested. I have since brought my peak margin target down to around 50% and I now use margin utilisation as one of my main measures of overall portfolio exposure.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I have since brought my peak margin target down to around 50% and I now use margin utilisation as one of my main measures of overall portfolio exposure.",
+  "stop_rule": null,
+  "target_rule": "I have since brought my peak margin target down to around 50% and I now use margin utilisation as one of my main measures of overall portfolio exposure.",
+  "risk_rule": "In practice, when several strategies were in the market at the same time, the account was far more exposed than the individual position sizes suggested.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "I have since brought my peak margin target down to around 50% and I now use margin utilisation as one of my main measures of overall portfolio exposure."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

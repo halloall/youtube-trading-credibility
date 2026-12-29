@@ -1,0 +1,52 @@
+{
+  "claim_id": "0899081fdc6ded83",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "2d215978c007ee63",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/evaluate-a-real-trading-strategy-python",
+  "published_at": "2022-07-29T00:00:00Z",
+  "title": "PyQuant News: Evaluate A Real Trading Strategy With Python and Pandas",
+  "language": "en",
+  "quoted_text": "Step 4: Build A Simple Trading Strategy Let’s build a naive strategy to test our hypothesis: Buy and hold TLT during the last week of the month Short and hold TLT during the first week of the month Simple.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy and hold TLT during the last week of the month",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

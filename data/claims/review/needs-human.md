@@ -1,10 +1,2233 @@
 # Claims that need human review
 
-Generated: 2026-12-29T05:41:26Z
-Total needs_human claims: 4269
+Generated: 2026-12-29T07:30:15Z
+Total needs_human claims: 4613
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
+
+## Algomatic Trading Database - 73cfe83fad69091f
+- confidence: 0.5
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Strategy #5, the Simple Momentum Strategy, which I published here last year, trades the Nasdaq 100 CFD on daily bars, long only. It buys when 10-day momentum crosses above zero and exits when the close rises above the high of five days earlier, with ATR-based position sizing.
+
+decision: 
+
+## Algomatic Trading Database - 57cfe0a5d7b2d2ec
+- confidence: 0.45
+- testability: partly_testable
+- assets: LH
+- timeframe: daily
+- quote: Strategy #20: The Reversed Donchian MR System Strategy #21: % Bollinger Trend Dax Daily Strategy #22: SP500 Daily Breakout High10 Strategy #23: The Keltner Breakout System Strategy #24: Short Term LH/LL Breakout
+
+decision: 
+
+## Algomatic Trading Database - 74ddbb9a65ad216e
+- confidence: 0.45
+- testability: partly_testable
+- assets: LH
+- timeframe: daily
+- quote: Strategy #22: SP500 Daily Breakout High10 Strategy #23: The Keltner Breakout System Strategy #24: Short Term LH/LL Breakout Strategy #25: IBS MR Daily What I particularly like about having a growing strategy library is that every new strategy creates new possibilities for portfolio construction.
+
+decision: 
+
+## Algomatic Trading Database - 59e8a56be6858dfd
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: daily
+- quote: If I could only build one strategy in my first year, it would be a simple daily mean reversion strategy on a stock index, such as the S&P 500 or the Nasdaq 100. The idea is easy to explain: in a long-term uptrend, short-term selloffs tend to get bought. You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.
+
+decision: 
+
+## Algomatic Trading Database - c1e535b77694eaea
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Strategy #19: Consumer Staples Rebound Strategy #20: The Reversed Donchian MR System Strategy #21: % Bollinger Trend Dax Daily Strategy #22: SP500 Daily Breakout High10 Strategy #23: The Keltner Breakout System
+
+decision: 
+
+## Algomatic Trading Database - dce7cc0089d66a14
+- confidence: 0.3
+- testability: partly_testable
+- assets: LH
+- timeframe: -
+- quote: If you find a discrepancy, I’d appreciate hearing about it. You can find the MT5 version at the end of the Strategy 24 article here: Strategy #24: Short Term LH/LL Breakout What’s Coming Every strategy going into the DARWIN has already been published here.
+
+decision: 
+
+## Algomatic Trading Database - 0040079a2ddc8721
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Then check for look-ahead bias. Every filter input must have been available when the trading decision was made. Using an unfinished indicator bar, a daily close for an earlier intraday entry or revised economic data can make a filter look much better than it really is. Export both trade lists and identify the candidate signals the filter allows or blocks. You’ll need them for Gate 2.
+
+decision: 
+
+## Algomatic Trading Database - 752aef5cd7a0f2b6
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: It reads the same MT5 Strategy Tester report you’d export anyway. MT5 doesn’t export a history of your positions, but it does export every individual buy and sell, and from those the tool rebuilds exactly what each strategy was holding on every single day of the backtest. It even works out the contract size from your profits, so you don’t need to know that NQ moves $20 per point.
+
+decision: 
+
+## Algomatic Trading Database - b946451c6db60b11
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY, ES, QQQ, NQ
+- timeframe: -
+- quote: It’s one of the most useful metric there is. But it doesn’t answer the margin question, because losing together and being in the market together are two different things. Imagine two strategies that both buy dips in US stock indices, one on the S&P 500 future (ES) and one on the Nasdaq future (NQ). Their exits, stops and filters are different, so their drawdowns might not line up much.
+
+decision: 
+
+## Algomatic Trading Database - 0cc84884f73d62e7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Instead of sizing each trade dynamically, I let Darwinex’s own VaR engine handle the risk scaling of the DARWIN. My target for the account is a maximum drawdown in the range of 10 to 15% and the peak margin limit of around 50% sits on top of that. The DARWIN has been in its calibration phase and live it has returned +7.3% since July with a maximum open drawdown of -10%.
+
+decision: 
+
+## Algomatic Trading Database - 0d9400fce2583773
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: From 2005 to mid-2025, with a 2-point spread, it produced 247 trades, a CAGR of about 5.9 percent and a maximum drawdown of about 21.7 percent. If you read the code closely, you’ll notice something the headline rules don’t mention. There’s a filter in it: the entry only fires if 2-day RSI is below 90. So the question for this example is simple.
+
+decision: 
+
+## Algomatic Trading Database - 147057746bc37041
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In practice, when several strategies were in the market at the same time, the account was far more exposed than the individual position sizes suggested. I have since brought my peak margin target down to around 50% and I now use margin utilisation as one of my main measures of overall portfolio exposure.
+
+decision: 
+
+## Algomatic Trading Database - 1b6bc2024bf1badf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It is perhaps one of the most natural exits for trend-following because it combines two useful ideas: trend persistence and volatility. 2. Moving Average Cross Exit Exit: When price closes back below the moving average defining the trend, commonly something like the 50-period moving average. I also included this exit for MR strategies but it was with a very fast moving average like a 5 or 10.
+
+decision: 
+
+## Algomatic Trading Database - 22124877f6edfec0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That puts it somewhere between a traditional moving-average exit and a volatility-based trailing stop. 6. Donchian Channel Exit Exit: When price closes below a shorter-period Donchian Channel. This is one of the classic trend-following exits.
+
+decision: 
+
+## Algomatic Trading Database - 2569f04f1765a8b2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Once you’re in you face a difficult question: When do you get out? Exit too early and you risk cutting off the handful of large winners that trend-following strategies depend on. Exit too late and a significant part of an open profit can disappear before the trend is finally confirmed as over. This could break the whole edge.
+
+decision: 
+
+## Algomatic Trading Database - 2731074f98d0228e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That brings the total return since I went fully systematic in December 2023 to around +129% after fees and commissions, compared with +72.9% in March. Annualized, that is roughly 32% per year. The biggest pullback in 2026 came after the autumn high and was around -16.8% of account equity. The honest summary is that 2026 was a year of execution, not reinvention.
+
+decision: 
+
+## Algomatic Trading Database - 2e7df8c942477c6c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The idea, sometimes called a “volatility squeeze,” is that periods of contraction can lead to sharp directional moves. A simple example: enter long when price closes above the recent high after ATR has fallen to a multi-month low. The idea is to enter early in a potential volatility expansion, before a larger trend has fully developed.
+
+decision: 
+
+## Algomatic Trading Database - 369d7a6eccc76fa3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Percentage Trailing Stop Exit: When price falls by more than a fixed percentage from the highest close since entry. Exit if price closes 8% below the highest close reached during the trade. That’s it. No ATR.
+
+decision: 
+
+## Algomatic Trading Database - 376e897cb8e5d39b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 2. Donchian Channel Breakout Entry: When price closes above the highest high of the previous X periods. This is the entry half of the classic Turtle Trading system and it pairs naturally with the Donchian exit from the last post (11 Essential Exits for Trend-Following). Buy when price breaks above the X-day high.
+
+decision: 
+
+## Algomatic Trading Database - 42631b32c04ae99e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Instead of waiting for an indicator, you’re watching price structure: a series of higher highs and higher lows confirms an uptrend is underway. As with the exit version, defining what counts as a “significant” swing high is the hard part for a systematic rule and usually requires some kind of lookback window or minimum retracement size. 5.
+
+decision: 
+
+## Algomatic Trading Database - 45be8ebbc2ca2775
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 9. Parabolic SAR Flip Exit: When the Parabolic SAR dots move from below price to above price. Parabolic SAR was specifically designed with trending markets in mind. What makes it unusual is that the exit becomes progressively more aggressive as the trend develops.
+
+decision: 
+
+## Algomatic Trading Database - 481f591cc2f241ad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Exit: When price closes below a shorter-period Donchian Channel. This is one of the classic trend-following exits. For example, exit when price breaks the lowest low of the previous 10 days. The famous Turtle Trading systems used variations of this concept. What makes Donchian exits interesting is how little information they require.
+
+decision: 
+
+## Algomatic Trading Database - 532617a78a8ee703
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It removes trades that rarely have any upside and it leaves the strategy’s big winners alone. Digging into the removed group explains why. Most of them, 81 of 93, exit after a single bar and those average almost exactly zero. The damage comes from the other 12.
+
+decision: 
+
+## Algomatic Trading Database - 582b9d0fefc1c9f1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This can offer a better entry price than buying at fresh highs, but it also means sitting on your hands during strong trends that never pull back far enough to trigger the setup. 7. Volatility Contraction Breakout Entry: When price breaks out following a period of unusually low volatility.
+
+decision: 
+
+## Algomatic Trading Database - 5c0d2bb2796510bd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 7. ADX Falling Below a Threshold Exit: When ADX falls below a predefined level, such as 20. ADX is slightly different from most indicators on this list because it measures trend strength rather than trend direction. A market can still be rising while ADX is falling so instead of waiting for price to actually reverse, an ADX exit attempts to identify when the trend itself is losing strength.
+
+decision: 
+
+## Algomatic Trading Database - 651769a5c19c296d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1. Moving Average Cross Entry: When a fast moving average crosses above a slow moving average. This is probably the most common trend-following entry and for a good reason. For example, buy when the 20-period moving average crosses above the 50-period moving average.
+
+decision: 
+
+## Algomatic Trading Database - 680c05f696f4ec3a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A market can still be rising while ADX is falling so instead of waiting for price to actually reverse, an ADX exit attempts to identify when the trend itself is losing strength. For example, a strategy might stay long while ADX remains above 20 and exit once it falls below that threshold. This can get you out before a major reversal occurs.
+
+decision: 
+
+## Algomatic Trading Database - 76d583f160028d58
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Most of them, 81 of 93, exit after a single bar and those average almost exactly zero. The damage comes from the other 12. When an entry after an overbought burst doesn’t make a new five-day high straight away, there’s no stop in the system and the trade drifts lower for days or weeks before the exit fires. Those 12 trades average −2.8 percent each.
+
+decision: 
+
+## Algomatic Trading Database - 79aeca9f175cc662
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 6. Donchian Channel Exit Exit: When price closes below a shorter-period Donchian Channel. This is one of the classic trend-following exits. For example, exit when price breaks the lowest low of the previous 10 days.
+
+decision: 
+
+## Algomatic Trading Database - 8814c883107b4648
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: ADX is slightly different from most indicators on this list because it measures trend strength rather than trend direction. A market can still be rising while ADX is falling so instead of waiting for price to actually reverse, an ADX exit attempts to identify when the trend itself is losing strength.
+
+decision: 
+
+## Algomatic Trading Database - 8afa0f2a49b613c0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Because SAR accelerates quickly, it tends to enter earlier than moving average crosses, but that speed comes with more false signals in ranging conditions. 4. Breakout Above a Prior Swing High Entry: When price closes above the most recent significant swing high. This mirrors the structure-based exit from the previous post, just applied in reverse.
+
+decision: 
+
+## Algomatic Trading Database - 8c0437659daa0fa8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Moving average crosses are simple and widely used, but that doesn't mean they automatically provide a profitable edge. Their effectiveness depends on multiple things like the market, timeframe and exit rules and even if you probably won’t reach the profitability that these crossovers had 30-40 years ago they can still be effective. 2.
+
+decision: 
+
+## Algomatic Trading Database - 8c64390c097d9cb5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: As a Premium member, you get access to: 25 published systematic trading strategies, covering different markets, timeframes and trading approaches. Complete strategy code, entry and exit rules and parameters, primarily for ProRealTime but now with added MT5 code. Detailed strategy research and backtesting, including the reasoning behind each strategy.
+
+decision: 
+
+## Algomatic Trading Database - 8d2acd85130bd125
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Entry: When price closes above the highest high of the previous X periods. This is the entry half of the classic Turtle Trading system and it pairs naturally with the Donchian exit from the last post (11 Essential Exits for Trend-Following). Buy when price breaks above the X-day high. There’s no lag from averaging, no interpretation required. Either price makes a new high or it doesn’t.
+
+decision: 
+
+## Algomatic Trading Database - 8d844d81889d91cd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Exit: When price closes below a stop based on the current price and a multiple of ATR. The idea is similar to the Chandelier Exit, but the reference point is different. Instead of anchoring the exit to the highest price reached during the trade, the stop is recalculated from current price. For example: Close − (3 × ATR)
+
+decision: 
+
+## Algomatic Trading Database - 9afb2343d2bfc254
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Why? Because capital has an opportunity cost. A position moving sideways for months may technically never violate your trend-following exit, but that doesn’t necessarily mean you want to keep holding it. A maximum holding period creates a simple backstop: If the trade hasn’t worked within X bars, move on.
+
+decision: 
+
+## Algomatic Trading Database - 9ceee622b9894671
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I also included this exit for MR strategies but it was with a very fast moving average like a 5 or 10. If a moving average is being used to define whether a market is trending, it makes sense to use the same indicator to determine when that trend has weakened and this is usually a slow moving average. The advantage is simplicity.
+
+decision: 
+
+## Algomatic Trading Database - 9d9a87bd05f98d2e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Others deliberately give the market more room. Some respond to volatility, some to trend strength and others simply wait for price structure to break. Here are 11 exit techniques for trend-following strategies, built around well-known indicators and price-action concepts. Thanks for reading! Subscribe for free to receive new posts and support my work.
+
+decision: 
+
+## Algomatic Trading Database - a560e5d79358a083
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 11. Percentage Trailing Stop Exit: When price falls by more than a fixed percentage from the highest close since entry. Exit if price closes 8% below the highest close reached during the trade. That’s it.
+
+decision: 
+
+## Algomatic Trading Database - ab5ab43cc4b46394
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Your free margin is $50,000 and $50,000 divided by $500,000 is 10%. That means a 10% move against all your positions at once would wipe out the buffer and trigger a margin call or forced exit in any of your strategies. That’s an extreme scenario, since your positions probably won’t all move against you by the same percentage at exactly the same time.
+
+decision: 
+
+## Algomatic Trading Database - b5a75f5a6c64bf84
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the exit determines how much of a trend you keep, the entry determines which trends you even try to capture. Personally, I tend to spend more time developing and testing exits than entries. But that doesn’t mean the entry is unimportant. A trading strategy needs both. A fast entry can get you into a trend early, but it will also generate more false starts.
+
+decision: 
+
+## Algomatic Trading Database - b94382813afdc9bc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Chandelier Exit Exit: When price closes below the highest high since entry minus a multiple of ATR. The Chandelier Exit anchors the stop to the best price the trade has reached rather than simply following the current close. For a long position, a simplified version looks like: Highest High Since Entry − (ATR × Multiple)
+
+decision: 
+
+## Algomatic Trading Database - bc403da65a5de900
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This entry waits for a temporary retracement within an established uptrend. For example, price is above its 50-period moving average and trending up, then dips down to touch that average before closing higher again. This can offer a better entry price than buying at fresh highs, but it also means sitting on your hands during strong trends that never pull back far enough to trigger the setup.
+
+decision: 
+
+## Algomatic Trading Database - bd617c94413daa49
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Average margin tells you very little, the important metric is peak margin. A portfolio that averages 30% margin but spikes to 120% on one day in 2022 can’t be run, because that one day is the day your orders get rejected or your positions get closed. The 50% line answers whether you can open a position. A second number answers how close you are to being forced out of one.
+
+decision: 
+
+## Algomatic Trading Database - be5181a538f7c396
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A simple example: enter long when price closes above the recent high after ATR has fallen to a multi-month low. The idea is to enter early in a potential volatility expansion, before a larger trend has fully developed. The downside is that low volatility can persist for a long time and not every breakout leads to a sustained directional move.
+
+decision: 
+
+## Algomatic Trading Database - c327ba4bfdb05ff7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 7. Volatility Contraction Breakout Entry: When price breaks out following a period of unusually low volatility. The idea, sometimes called a “volatility squeeze,” is that periods of contraction can lead to sharp directional moves. A simple example: enter long when price closes above the recent high after ATR has fallen to a multi-month low.
+
+decision: 
+
+## Algomatic Trading Database - cbea59b1054e4836
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Subscribe for free to receive new posts and support my work. 1. Chandelier Exit Exit: When price closes below the highest high since entry minus a multiple of ATR. The Chandelier Exit anchors the stop to the best price the trade has reached rather than simply following the current close.
+
+decision: 
+
+## Algomatic Trading Database - d09f000fcac32b61
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How you exit can determine whether you capture the trend or give it back too early. Getting into a trend is only half the problem. Once you’re in you face a difficult question:
+
+decision: 
+
+## Algomatic Trading Database - d1c4dc349423e3f6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1. Chandelier Exit Exit: When price closes below the highest high since entry minus a multiple of ATR. The Chandelier Exit anchors the stop to the best price the trade has reached rather than simply following the current close. For a long position, a simplified version looks like:
+
+decision: 
+
+## Algomatic Trading Database - d307704eec72f656
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A stricter entry might filter out some of that noise, but you risk missing the first part of the move. Neither is necessarily better. The important thing is how the entry works together with the exit. Take a simple Donchian breakout and pair it with a tight trailing stop. Then test the exact same entry with a slower moving average exit.
+
+decision: 
+
+## Algomatic Trading Database - d4ee86e8d5b5bc46
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Exit: When price closes back below the moving average defining the trend, commonly something like the 50-period moving average. I also included this exit for MR strategies but it was with a very fast moving average like a 5 or 10.
+
+decision: 
+
+## Algomatic Trading Database - de34f3c89221d3c0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Their effectiveness depends on multiple things like the market, timeframe and exit rules and even if you probably won’t reach the profitability that these crossovers had 30-40 years ago they can still be effective. 2. Donchian Channel Breakout Entry: When price closes above the highest high of the previous X periods.
+
+decision: 
+
+## Algomatic Trading Database - ea76b11e3902be08
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It’s a stricter condition than a single cross, so entries come later and less often, but each one arrives with more evidence behind it. Entries and Exits Work Together If the exit determines how much of a trend you keep, the entry determines which trends you even try to capture. Personally, I tend to spend more time developing and testing exits than entries.
+
+decision: 
+
+## Algomatic Trading Database - ec7c6679905638d7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 4. ATR Trailing Stop Exit: When price closes below a stop based on the current price and a multiple of ATR. The idea is similar to the Chandelier Exit, but the reference point is different. Instead of anchoring the exit to the highest price reached during the trade, the stop is recalculated from current price.
+
+decision: 
+
+## Algomatic Trading Database - f055c32814815d70
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But that doesn’t mean the entry is unimportant. A trading strategy needs both. A fast entry can get you into a trend early, but it will also generate more false starts. A stricter entry might filter out some of that noise, but you risk missing the first part of the move. Neither is necessarily better.
+
+decision: 
+
+## Algomatic Trading Database - f7c5fccff26f4353
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A trading strategy needs both. A fast entry can get you into a trend early, but it will also generate more false starts. A stricter entry might filter out some of that noise, but you risk missing the first part of the move. Neither is necessarily better. The important thing is how the entry works together with the exit.
+
+decision: 
+
+## Algomatic Trading Database - f99ae8a757944ef0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 10. Structure Break Exit: When price closes below the most recent meaningful swing low. Not every systematic exit needs a traditional indicator. Trend-following ultimately relies on a simple price concept:
+
+decision: 
+
+## Algomatic Trading Database - fd867d594c7347b4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Common, robust and simple ways to get positioned before the trend runs away from you. In the last post, I posted 11 different ways to exit a trend-following strategy. But before you can manage an exit, you need something to enter the trade in the first place. A good trend-following entry doesn’t need to be complex.
+
+decision: 
+
+## Algomatic Trading Database - 000e6c8bfc7b2aef
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Just like on the exit side, SuperTrend produces a clean binary regime using price and ATR. A flip to bullish becomes the entry signal, meaning the same indicator can define both when you get in and when you get out, keeping the system internally consistent.
+
+decision: 
+
+## Algomatic Trading Database - 0076fd3038a7f8f9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Neither is necessarily better. The important thing is how the entry works together with the exit. Take a simple Donchian breakout and pair it with a tight trailing stop. Then test the exact same entry with a slower moving average exit. You might find that the two combinations produce very different results, even though the entry is identical.
+
+decision: 
+
+## Algomatic Trading Database - 026ddb0923b0579e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one. The entry logic becomes the exit logic. This approach is particularly common in systems designed to continuously switch between long and short positions.
+
+decision: 
+
+## Algomatic Trading Database - 03e14cb70b5d1086
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 8. Multi-Moving-Average Alignment Entry: When several moving averages of increasing length are stacked in order. Rather than relying on a single cross, this entry waits for a full alignment, for example the 10, 20, 50 and 100-period moving averages all stacked from shortest to longest.
+
+decision: 
+
+## Algomatic Trading Database - 0715802060a9deec
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 6. Pullback to a Rising Moving Average Entry: When price pulls back to touch a rising moving average, then resumes upward. This entry waits for a temporary retracement within an established uptrend. For example, price is above its 50-period moving average and trending up, then dips down to touch that average before closing higher again.
+
+decision: 
+
+## Algomatic Trading Database - 082353334313138c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Gate 0: Hypothesis Before running a single backtest, write down which environment hurts your system and why the filter should detect it. For example: breakout entries fail in low-volatility chop because the ranges are too tight for price to follow through. That’s a market-based hypothesis. “This filter removes the 2018 drawdown” isn’t.
+
+decision: 
+
+## Algomatic Trading Database - 0e17a6d6ef10d8b8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Gate 1 is mostly a look-ahead check. RSI is calculated on the close of the signal bar and the order goes to market on the next bar, so the filter only uses information available at the time of the decision. Both versions, with and without the RSI condition are re-run in full with the same sizing and spread.
+
+decision: 
+
+## Algomatic Trading Database - 103c8624c023c5e5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 3. Opposite Signal Exit Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one.
+
+decision: 
+
+## Algomatic Trading Database - 10b55f11b471326f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There’s no lag from averaging, no interpretation required. Either price makes a new high or it doesn’t. The downside is that breakouts frequently fail, especially in choppy markets, so this entry tends to work best when combined with a filter for overall trend direction. 3. Parabolic SAR Flip
+
+decision: 
+
+## Algomatic Trading Database - 1fe96af33f5ff726
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 3. Parabolic SAR Flip Entry: When the Parabolic SAR dots move from above price to below price. The same indicator used as an exit in the last post works equally well as an entry trigger. A flip from bearish to bullish can mark the start of a new trend, particularly on higher timeframes where whipsaws are less frequent.
+
+decision: 
+
+## Algomatic Trading Database - 23c1ad58339e3622
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 4. Breakout Above a Prior Swing High Entry: When price closes above the most recent significant swing high. This mirrors the structure-based exit from the previous post, just applied in reverse. Instead of waiting for an indicator, you’re watching price structure: a series of higher highs and higher lows confirms an uptrend is underway.
+
+decision: 
+
+## Algomatic Trading Database - 2cb6261ef6cb4ddd
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The honest summary is that 2026 was a year of execution, not reinvention. I did not suddenly increase risk because things were going well. The volatility-adjusted position sizing I switched to after the 2025 drawdown did exactly what it was supposed to do. It made the bad periods smaller and more boring and boring is underrated. That might be the single most satisfying thing about this year.
+
+decision: 
+
+## Algomatic Trading Database - 2e1ddc38b4882905
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The same indicator used as an exit in the last post works equally well as an entry trigger. A flip from bearish to bullish can mark the start of a new trend, particularly on higher timeframes where whipsaws are less frequent. Because SAR accelerates quickly, it tends to enter earlier than moving average crosses, but that speed comes with more false signals in ranging conditions. 4.
+
+decision: 
+
+## Algomatic Trading Database - 2f343a51f2e13dc3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If you enjoy systematic trading, research and backtests, consider subscribing to Algomatic Trading. And finally, if you’re building your own trend-following system, try taking one entry and testing several of these exits independently. You might be surprised by how much the exit changes the strategy.
+
+decision: 
+
+## Algomatic Trading Database - 312fda526264c905
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Instead of anchoring the exit to the highest price reached during the trade, the stop is recalculated from current price. For example: Close − (3 × ATR) ATR adjusts the exit distance according to market volatility. When volatility is high, the stop gets more room.
+
+decision: 
+
+## Algomatic Trading Database - 31302f087373a7ac
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A good trend-following entry doesn’t need to be complex. In fact, the opposite is often true. Some of the most well-known trend-following systems are built around surprisingly simple ideas like a moving average cross, a new high or a momentum threshold. The challenge isn’t coming up with a complicated entry.
+
+decision: 
+
+## Algomatic Trading Database - 31907a29ebe042d3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And there is always a trade-off. A faster exit can protect open profits, but it will also cut more trends short. A slower exit can capture enormous moves, but you have to accept larger reversals before getting out. Trend-following is particularly unforgiving in this respect and honestly it is one of the reasons I personally have a hard
+
+decision: 
+
+## Algomatic Trading Database - 346b0a478c031d84
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 5. SuperTrend Flip Exit: When the SuperTrend indicator changes from bullish to bearish. SuperTrend combines price with an ATR-based band to create a directional trend indicator. Rather than asking you to interpret several signals at once, it produces a relatively straightforward regime:
+
+decision: 
+
+## Algomatic Trading Database - 39a94b1e03d52fef
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Take a simple Donchian breakout and pair it with a tight trailing stop. Then test the exact same entry with a slower moving average exit. You might find that the two combinations produce very different results, even though the entry is identical. Now reverse that. Keep the exit unchanged and test a few different entries from this post or from your own database.
+
+decision: 
+
+## Algomatic Trading Database - 3acd4076855b5be7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For example: Close − (3 × ATR) ATR adjusts the exit distance according to market volatility. When volatility is high, the stop gets more room. When volatility falls, the distance contracts.
+
+decision: 
+
+## Algomatic Trading Database - 3ce8ba30a6d03a00
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: “This filter removes the 2018 drawdown” isn’t. At the same stage, fix the measure you’ll use and the small range of thresholds you’ll test. If you’re filtering on an ATR percentile, decide now that you’ll try 10, 20 and 30 and nothing else. Then lock away the most recent 25 to 30 percent of your data. You won’t look at it until Gate 4.
+
+decision: 
+
+## Algomatic Trading Database - 4092b57780030792
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Not every exit needs to depend on price. You could simply decide that if a trend has not developed sufficiently after 20, 50 or 100 bars, the trade gets closed. This can be useful as a secondary exit rather than the primary way of capturing profits. Why? Because capital has an opportunity cost.
+
+decision: 
+
+## Algomatic Trading Database - 42b604cc43ab23af
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If you enjoyed this post and want to explore more systematic trading ideas, you’ll find my complete collection of trading strategy articles in the Trading Strategies archive. From mean-reversion and trend-following systems to breakout strategies and portfolio research, this is where I publish all of my strategy content.
+
+decision: 
+
+## Algomatic Trading Database - 47b6a710100fe988
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You are effectively accepting a larger give-back in exchange for giving the trend more time to continue. 3. Opposite Signal Exit Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average.
+
+decision: 
+
+## Algomatic Trading Database - 49b8c45c7a2dad1d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Chandelier Exit anchors the stop to the best price the trade has reached rather than simply following the current close. For a long position, a simplified version looks like: Highest High Since Entry − (ATR × Multiple) As the market makes new highs, the exit moves higher with it. If the market pulls back without making a new high, the stop stays where it is.
+
+decision: 
+
+## Algomatic Trading Database - 53af2e0508761bed
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Bullish or bearish. For a long trend-following strategy, the position can simply remain open while SuperTrend is bullish and close when it flips bearish. Because ATR is part of the calculation, the exit automatically accounts for changes in volatility. That puts it somewhere between a traditional moving-average exit and a volatility-based trailing stop. 6.
+
+decision: 
+
+## Algomatic Trading Database - 670e7853a41ab477
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I backtested the MT5 versions on Darwinex futures data from 2018 to 2026 and the results came out very close to the original ProRealTime tests. That was a relief and also a confirmation that the edges were never platform-specific. Early on with the MT5 portfolio, I allowed peak margin usage of up to 90% of equity. On paper the risk per trade was fine.
+
+decision: 
+
+## Algomatic Trading Database - 6a56d9847f855439
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Strategy #18: The SuperTrend Crossover Strategy 6. Pullback to a Rising Moving Average Entry: When price pulls back to touch a rising moving average, then resumes upward. This entry waits for a temporary retracement within an established uptrend.
+
+decision: 
+
+## Algomatic Trading Database - 6d09a8fb3ad66d68
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Then test the same idea using another reasonable measure. For volatility, replace ATR with standard deviation or Bollinger Band width. For trend, compare a moving average with a regression slope or ADX. Try the filter unchanged on two or three related markets. The results don’t have to be identical, but the effect should be broadly consistent.
+
+decision: 
+
+## Algomatic Trading Database - 73eebe086775ef97
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In fact, the opposite is often true. Some of the most well-known trend-following systems are built around surprisingly simple ideas like a moving average cross, a new high or a momentum threshold. The challenge isn’t coming up with a complicated entry. It’s finding one that works across different markets and timeframes without relying on optimisation.
+
+decision: 
+
+## Algomatic Trading Database - 871aa64e7ea44afa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 5. SuperTrend Flip Entry: When the SuperTrend indicator flips from bearish to bullish. Just like on the exit side, SuperTrend produces a clean binary regime using price and ATR. A flip to bullish becomes the entry signal, meaning the same indicator can define both when you get in and when you get out, keeping the system internally consistent.
+
+decision: 
+
+## Algomatic Trading Database - 8eb834c0ca0b8602
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It’s finding one that works across different markets and timeframes without relying on optimisation. And just like with exits, there is always a trade-off. Here are 8 entry techniques for trend-following strategies, built around some of the same tools we used for exits in the last post. Thanks for reading! Subscribe for free to receive new posts and support my work.
+
+decision: 
+
+## Algomatic Trading Database - 92f9f898fc19740d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Subscribe for free to receive new posts and support my work. 1. Moving Average Cross Entry: When a fast moving average crosses above a slow moving average. This is probably the most common trend-following entry and for a good reason.
+
+decision: 
+
+## Algomatic Trading Database - 97d93d7562d5bdd6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For a long position, a simplified version looks like: Highest High Since Entry − (ATR × Multiple) As the market makes new highs, the exit moves higher with it. If the market pulls back without making a new high, the stop stays where it is. This gives strong trends room to breathe while gradually locking in progress.
+
+decision: 
+
+## Algomatic Trading Database - 9a075430c499b2b5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How Position Sizing Changes Drawdowns One of the simplest ways to control drawdowns is to reduce exposure. Under a simplified fixed-exposure assumption, doubling the position size could increase that drawdown to approximately 30%. Triple the exposure, and it could approach 45%. In practice, compounding, margin requirements and changing position sizes make the relationship less straightforward.
+
+decision: 
+
+## Algomatic Trading Database - bb1117b141ce0cb6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It’s finding strategies you can realistically continue trading when their performance becomes uncomfortable. A 15% maximum drawdown in a backtest doesn’t mean 15% is the worst you’ll experience and a profitable strategy isn’t necessarily worth trading if its position size exposes you to losses you can’t tolerate. The real goal is not to avoid drawdowns.
+
+decision: 
+
+## Algomatic Trading Database - c2a7e1a212c71376
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 8. Time-Based Exit Exit: When the position has been open for more than a predetermined number of bars. Not every exit needs to depend on price. You could simply decide that if a trend has not developed sufficiently after 20, 50 or 100 bars, the trade gets closed.
+
+decision: 
+
+## Algomatic Trading Database - c43bc3d7110d67c7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When volatility is high, the stop gets more room. When volatility falls, the distance contracts. This can make the exit more responsive than a Chandelier-style trail, helping lock in profits sooner. The trade-off is that a temporary slowdown or pullback can also remove you from a trend that eventually continues. 5.
+
+decision: 
+
+## Algomatic Trading Database - c7cda4e58929d04a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Your expectancy, your drawdown profile and your win rate all came from following the rules every time and the trades you are most tempted to skip are often the ones that matter most. Trend-following systems in particular make most of their money from a small number of large winners and those trades usually arrive when entering feels most uncomfortable. There is also a deeper problem.
+
+decision: 
+
+## Algomatic Trading Database - d6090960bda7225b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The trade-off is well known too. Moving average crosses are lagging by construction, so you’re never buying the actual bottom of the move, you’re buying confirmation that a new one has started and sometimes this is way too slow. Moving average crosses are simple and widely used, but that doesn't mean they automatically provide a profitable edge.
+
+decision: 
+
+## Algomatic Trading Database - dec3f27a554ead7c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Gate 5: Robustness The final gate asks whether the filter is a plateau or a peak. If an ATR percentile of 20 works, nearby values such as 16 and 24 should generally work too. Move the threshold by 10–20 percent in both directions and change the lookback by around 25 percent.
+
+decision: 
+
+## Algomatic Trading Database - e5d6b9bd07fb1f7d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Randomly shuffle the allowed and blocked labels thousands of times, keeping the group sizes unchanged. If the actual gap in average trade is larger than 95 percent of the random gaps, that’s evidence of meaningful separation. It’s not proof, since trades can cluster across market regimes and testing many filters increases the chance of finding a lucky result.
+
+decision: 
+
+## Algomatic Trading Database - e762ffda8086b583
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one. The entry logic becomes the exit logic.
+
+decision: 
+
+## Algomatic Trading Database - eb8eaf13c3c0d0a9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The longer the trend survives, the harder it becomes for the position to remain open. That can be useful for locking in gains after an extended move. But the same aggressiveness can also cause the strategy to exit during a sharp but temporary correction. 10. Structure Break
+
+decision: 
+
+## Algomatic Trading Database - f569c808fd3df92f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Entry: When several moving averages of increasing length are stacked in order. Rather than relying on a single cross, this entry waits for a full alignment, for example the 10, 20, 50 and 100-period moving averages all stacked from shortest to longest. This suggests that the trend is consistent across several lookback periods rather than being driven by short-term price movements alone.
+
+decision: 
+
+## Algomatic Trading Database - fba1758c4743e343
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The advantage is obvious: simplicity. The disadvantage is that an 8% move means very different things in different markets. An 8% pullback might be enormous for one asset and perfectly normal for another. Unlike ATR-based exits, a percentage stop does not automatically adjust to volatility. Still, it provides a useful baseline against which more complicated trailing exits can be compared.
+
+decision: 
+
+## Algomatic Trading Database - fbe0b1b82fce3e53
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A relatively slow moving average can keep you invested through plenty of short-term noise. The disadvantage is exactly the same thing. By the time price crosses below the moving average, the market may already have fallen considerably from its peak. You are effectively accepting a larger give-back in exchange for giving the trend more time to continue. 3.
+
+decision: 
+
+## Algomatic Trading Database - fe61e678f5e85357
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Opposite Signal Exit Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one. The entry logic becomes the exit logic.
+
+decision: 
+
+## Algomatic Trading Database - 1cce3246d850d088
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Take exactly the same entry and pair it with some of the exit variants I have described for you in this post and you can end up with some very different strategies. The entry determines which trends you attempt to capture. The exit determines how much of those trends you actually keep.
+
+decision: 
+
+## Algomatic Trading Database - 3a66294e614462f8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's something I think every systematic trader should experiment with. Testing different entry and exit combinations can reveal how robust a strategy really is and whether its performance depends too heavily on a specific set of rules.
+
+decision: 
+
+## Algomatic Trading Database - 77ed7c7534eb38d7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Cut those winners too early and you may fundamentally change the edge. That’s why the question isn’t: Which exit is best? It’s: Which exit best matches the behavior your strategy is trying to capture?
+
+decision: 
+
+## Algomatic Trading Database - 796462e03dfc6bd6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If a market continues producing higher lows, the uptrend remains structurally intact. Once price breaks below an important previous swing low, that structure has changed. This makes swing lows a natural place to trail an exit. The challenge is defining exactly what counts as a “meaningful” swing low. For a discretionary trader, that might be obvious visually.
+
+decision: 
+
+## Algomatic Trading Database - 85d5aeb6245b594f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I’ll explain what exposure is, the four simple ways to measure it, why it matters even if your strategies look well diversified and how I measure it in my own portfolio using MT5 Genesis. First, what is margin? When you buy a futures contract, you don’t pay its full value. You put down a deposit, called margin and the broker lets you control the whole contract with it.
+
+decision: 
+
+## Algomatic Trading Database - 89ab5cdd79c87ae8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Take exactly the same entry and pair it with some of the exit variants I have described for you in this post and you can end up with some very different strategies.
+
+decision: 
+
+## Algomatic Trading Database - 99c370f34295558b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Still, it provides a useful baseline against which more complicated trailing exits can be compared. One of the biggest mistakes in systematic trading is treating the exit as an afterthought, one of my best tips to a new systematic trader would be to start with a very basic entry and spend most of the time on testing how different exits change the characteristics of the strategy.
+
+decision: 
+
+## Algomatic Trading Database - 9a02882e6f1366b1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But it can also remove you from a market that is simply consolidating before the next leg higher. 8. Time-Based Exit Exit: When the position has been open for more than a predetermined number of bars. Not every exit needs to depend on price.
+
+decision: 
+
+## Algomatic Trading Database - 9bc55d6f9bd0c9f4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You might find that the two combinations produce very different results, even though the entry is identical. Now reverse that. Keep the exit unchanged and test a few different entries from this post or from your own database. Look at how the win rate, average trade duration, drawdown and overall performance change. That's something I think every systematic trader should experiment with.
+
+decision: 
+
+## Algomatic Trading Database - 9cb4b16a63b91cb0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Second, it trades often enough to give you a meaningful number of trades to evaluate, without needing intraday data. Third, it teaches you almost everything you need to know: how to define an entry and exit, how stops change the results, why costs matter and how ugly a drawdown can look even on a good strategy. Build the most basic version first, with one entry rule and one exit rule.
+
+decision: 
+
+## Algomatic Trading Database - 9e952b2cbf80db2e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There’s one complication. Blocking a trade can change the entire sequence of future trades, so the two groups aren’t necessarily clean halves of the same backtest. Use a common set of candidate entry signals and consistent assumptions to compare opportunities. This tests signal selection, not the full portfolio effect. One way to check the difference is a permutation test.
+
+decision: 
+
+## Algomatic Trading Database - b1ede41468ee6a7b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You skip a signal because the market feels too volatile. You move a stop a little further because the trade is so close to working. You take profit early because you have given back gains before. You switch a strategy off after three losing trades because something seems different this time. Each of these decisions feels reasonable on its own.
+
+decision: 
+
+## Algomatic Trading Database - b3f34ce8d17cab9d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The idea is easy to explain: in a long-term uptrend, short-term selloffs tend to get bought. You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back. I recommend this as a first strategy for three reasons.
+
+decision: 
+
+## Algomatic Trading Database - cfef290698c0d9fb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That way you don’t get a scary number from two positions that were never actually open at the same time. The only thing you enter yourself is the margin per contract, which you can find in MT5 by right-clicking the symbol in Market Watch and opening Specification. You enter it once and the tool remembers it.
+
+decision: 
+
+## Algomatic Trading Database - d14d9753576809f3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How much margin is too much? There’s no universal number and I have no idea what the best margin is for you. On my Darwinex Zero account, I currently use 50% of equity as my peak margin limit. That leaves the other 50% as a buffer for open losses and for margin requirements that rise during increased volatility, which is usually when I'm most exposed. I don’t treat 50% as a universal rule, though.
+
+decision: 
+
+## Algomatic Trading Database - d486f7c9fe317253
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Take exactly the same entry and pair it with some of the exit variants I have described for you in this post and you can end up with some very different strategies. The entry determines which trends you attempt to capture. The exit determines how much of those trends you actually keep. And there is always a trade-off. A faster exit can protect open profits, but it will also cut more trends short.
+
+decision: 
+
+## Algomatic Trading Database - ff5101fd72118e71
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The exit determines how much of those trends you actually keep. And there is always a trade-off. A faster exit can protect open profits, but it will also cut more trends short. A slower exit can capture enormous moves, but you have to accept larger reversals before getting out.
+
+decision: 
+
+## The Algorithmic Advantage - d515666c043b1bb1
+- confidence: 0.6
+- testability: partly_testable
+- assets: COIN
+- timeframe: weekly
+- quote: This is just an open invite to over-fitting. The rule I took from it: re-run the null on every candidate configuration, not once at the start, and credit an improvement to the factor only if the gap between factor and random grows. The coin toss also answered a question I’d been avoiding: what does the factor actually buy you?
+
+decision: 
+
+## The Algorithmic Advantage - 4af0f7fb52da1846
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it. Monthly had lost less in most of the declines, and a rule designed to detect divergence can’t see a consistent direction.
+
+decision: 
+
+## The Algorithmic Advantage - 2c8cf487a47ab9ad
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Across eight factors, six US large-cap universes and the nine declines (1,056 backtests), the same factor at monthly and weekly rotation correlated 0.88–0.99 inside every decline. The first write-up stopped about there, noting that monthly had lost less than weekly in 2022 (−9% against −19%) and filing it as “a single episode that shouldn’t be relied on.” I didn’t buy it.
+
+decision: 
+
+## The Algorithmic Advantage - 9855b08ecd087fca
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Re-rank the same Nasdaq-100 grid on drawdown in the years the strategy lost money (2000, 2008, 2022), and its best setting jumps to the tightest. At that setting it beat the plain exit on 2008 drawdown in 99.6% of 240 matched pairs, by about 15 points, while losing on return in every single pair (about 5.7 points a year).
+
+decision: 
+
+## The Algorithmic Advantage - 627a3842b1744657
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Source: latest round, Nasdaq-100, S&P 100 and Russell Top 200, both cadences, 2000–2010 vs 2011–2020. Opening the Confirmation Window In the latest round, six models were frozen on the in-sample evidence (three factors at each cadence, plateau regime, no filter, default exit) and tested once on the drawer I’d locked: 2021 to September 2026. The pass rules were written first.
+
+decision: 
+
+## The Algorithmic Advantage - 98effe3719104bb9
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Over 69 years of S&P 500 history, the factor bank’s version came last of fifteen factors. Then the ASX and TSX re-run settled it: in broad universes, level-based scores cut drawdowns by 10–18 points in every era and earned no extra return after 2002. It was a drawdown dial, not an edge: a way to buy a smoother ride at a price, not a source of return. Momentum Buys Whatever Is Leading
+
+decision: 
+
+## The Algorithmic Advantage - 9901e254afbf1f1a
+- confidence: 0.4
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: Each figure is a median over the matched cells annual return (ROR) and MAR (annual return divided by maximum drawdown). Remember, random and momentum tests have an advantage over buy and hold just from the market timing mechanism of staying out of bear markets. Source: latest-round random baseline, 2000–2020, in sample. “Bank” is the median over all 34 factors
+
+decision: 
+
+## The Algorithmic Advantage - a1ca03d497d3582c
+- confidence: 0.4
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: The factor supplies return, not protection. So, where the index trends, the regime isn’t optional. A way to stop buying when the market turns roughly doubled MAR in one broad study and, over 69 years, cut the worst year nearly in half for almost no return. Abroad, where indexes chop, no regime beat simply holding less. Filters and exits are dials around it, each with a price.
+
+decision: 
+
+## The Algorithmic Advantage - e52598254dc0ef57
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ, SPY
+- timeframe: weekly
+- quote: Momentum still beat random in the Nasdaq-100, the S&P 100 and the Russell Top 200 in every cell, at both cadences. The S&P 500 on weekly rotation still didn’t look as good as I’d like. On monthly rotation the S&P 500 moved from “loses” to “mixed” (+1.3 points a year with the regime selling in both arms). Where the bias had been was the drawdown comparison.
+
+decision: 
+
+## The Algorithmic Advantage - f2de86b638f05f95
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Widening the band left return roughly flat but raised expectancy and cut turnover: in an earlier weekly study, doubling it lifted expectancy about 2.2-fold on half the trades. The best width, though, rarely held up out of sample (the in-sample best matched the out-of-sample best in only 7 of 25 universe-and-factor cases), so the lesson I took was “exit loosely”, not “use this width”.
+
+decision: 
+
+## The Algorithmic Advantage - 3ce565f0809d56cc
+- confidence: 0.3
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: The rule I took from it: re-run the null on every candidate configuration, not once at the start, and credit an improvement to the factor only if the gap between factor and random grows. The coin toss also answered a question I’d been avoiding: what does the factor actually buy you? The answer, across all three countries, was a yes to return, but a no to safety.
+
+decision: 
+
+## The Algorithmic Advantage - 40c28a28ac5a8e05
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Cadence doesn’t diversify (the two move together). Monthly is the more defensive cadence in slow declines (and in 2022’s rotation) (it moves together but falls less, because it adds less risk on the way down). Weekly is useful for faster re-entry. At book level, in a four-sleeve research book (not the final three-sleeve one), holding the sleeves fixed and changing only
+
+decision: 
+
+## The Algorithmic Advantage - 9a2546abf68c6148
+- confidence: 0.3
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: All three failures failed the same rule, beating buy-and-hold on MAR, mostly against the S&P 100 total-return index. The window itself was generous: model returns were 28–42% a year against 12–29% in sample, while buy-and-hold MAR rose from about 0.1 to 0.49–0.63, and random books rose too. Absolute performance mostly measured the environment
+
+decision: 
+
+## The Algorithmic Advantage - 9f313bced6eb870d
+- confidence: 0.3
+- testability: partly_testable
+- assets: SHOP
+- timeframe: -
+- quote: Rob’s trend strategy on the S&P isn’t one rule. It’s a bundle of signals: fast, medium and slow trend, carry, and so on. Each one is like a shop, and MVO decides how much say each signal gets in the final buy or sell decision. The trade-off is the same as before: Earnings: how well did each signal do historically?
+
+decision: 
+
+## The Algorithmic Advantage - a665db7cd50cfc1e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Factor: 34 ways of measuring momentum. Market regime: 13 options in this run, index-level filters of a few kinds (trend, absolute momentum, channels, near-the-high), etc. Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation.
+
+decision: 
+
+## The Algorithmic Advantage - becf3d6edb9637c3
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY, MAR
+- timeframe: -
+- quote: Source: long-run S&P 500 study, median of the full grid in each era, modern vs era-appropriate round-trip costs. And over the full 69 years, even at modern commissions, the typical configuration didn’t beat simply holding the S&P 500: only about 41% of the grid beat buy-and-hold on both return and MAR.
+
+decision: 
+
+## The Algorithmic Advantage - d43b74da64b76df9
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation. Hold five names, equal weight, rotate on the rebalance day, sell when a holding drops out of the top eight or leaves the index. It’s a research artefact at this point, not a model.
+
+decision: 
+
+## The Algorithmic Advantage - e1cacea534c57f82
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: In five of my US book’s ten worst drawdowns since 2000, the S&P 500 fell less than 5% while the book fell between 16% and 40%. I’d flagged this as the biggest gap in the research, and prior to all this I went after it with three controls built straight from the mechanism (momentum’s own winners-minus-losers return, breadth among the top-ranked stocks, and the book’s own equity
+
+decision: 
+
+## The Algorithmic Advantage - fd0cab4952a77266
+- confidence: 0.3
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: Here it is for all 34, ranked twice: once by MAR and once by expectancy. The four best factors on MAR (two smoothed RSI blends, a volatility-scaled skip blend and an ATR trend extension) rank 26th to 32nd on expectancy. It works the other way too: the skip-month and raw return factors sit near the bottom on MAR (the classic 12-1 is 34th) and among the leaders on expectancy.
+
+decision: 
+
+## The Algorithmic Advantage - 0127f2e3463c9106
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: The factor that topped MAR earned less than the median factor. Decide what the strategy is for before choosing how to judge it. Volatility adjustment buys smoothness by selling winners early. That can suit a defensive sleeve it’s costly for outlier hunting.
+
+decision: 
+
+## The Algorithmic Advantage - 0720229f81932e38
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: The result can look better, because a handful of names concentrates whatever happened to work. In Australia, at that same $1M floor, the top two hundred names gave a 10-position book plenty to choose from: about 99 eligible names a day in ranks 1–100 and 75 in ranks 101–200. Below that it fell apart: about 9 a day in ranks 201–300 and 5 in ranks 301–500.
+
+decision: 
+
+## The Algorithmic Advantage - 0b051c91e2dfff3c
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: Every model made money, none breached twice its in-sample drawdown, and every model beat the random ranking in every universe. All three failures failed the same rule, beating buy-and-hold on MAR, mostly against the S&P 100 total-return index.
+
+decision: 
+
+## The Algorithmic Advantage - 2e87a252eb314c02
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: they simply bought less into falling markets. (It has a price: at month-end rotation everything waits for the month end, so a regime that turns off mid-month does nothing until then, and a stock that leaves the index can be held for up to a month.) Weekly won the short V-shaped selloffs (2010, 2018 Q4), where faster re-entry helps. So the honest summary has two halves.
+
+decision: 
+
+## The Algorithmic Advantage - 3604fc662371c7d3
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Source: as above, daily underwater curves. Look at the flat stretches in 2001–03 and 2008–09. That’s the book standing aside: no new buying while the market was falling. Hold that thought, because why it has to do that is one of the threads running through the whole series. Source: as above.
+
+decision: 
+
+## The Algorithmic Advantage - 3bd35a48cf36060c
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: Block new entries don’t force exits. Selling on the regime signal lost to simply holding less in 27 of 28 versions. Most stock filters are dials. They trade return for drawdown in a straight line, and MAR can’t see what they cost in the right tail.
+
+decision: 
+
+## The Algorithmic Advantage - 5a0831c27c5a2bd0
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: The plateau choice held. Three of six frozen models confirmed every failure was against a buy-and-hold benchmark in a window that flattered buy-and-hold. Expectancy rankings carried over more strongly than MAR here. Trade shape still needs to earn its place in the account.
+
+decision: 
+
+## The Algorithmic Advantage - 5fe9d36d9d512f17
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR, SPY
+- timeframe: -
+- quote: MAR will happily tell you to keep adding volatility control until the right tail is gone. The long S&P 500 study crossed volatility in the factor with volatility in a filter, giving zero, one or two “doses” of volatility control. Each dose bought some drawdown and cost per-trade edge, every time. By the second dose, MAR had barely moved while expectancy kept falling.
+
+decision: 
+
+## The Algorithmic Advantage - 60dcbf5d4a7f4e35
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Diversification sounds convincing until you measure daily returns inside real declines, which is where a book either earns its keep or doesn’t. So: if several momentum models share an account, what makes them different when it matters? And what does the combination actually buy? Measuring Diversification Where It Counts
+
+decision: 
+
+## The Algorithmic Advantage - 85952756d1c2668f
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: The Robust Choice Against the Curve-Fit Best For each factor, universe and cadence I compared two things on the in-sample years: the robust instance (plateau regime, no filter, default exit) and the curve-fit best (whichever configuration in the grid had the highest MAR).
+
+decision: 
+
+## The Algorithmic Advantage - 8ff801c1035d9e14
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Try it in the research file (members). Map each prediction to a switch before you run anything: the universe-switching lines for breadth a banded entry rule for concentration at the top (you’ll build one in a later post) RankExit and swCadence (Daily file) for holding period FactorSel 1–2 (raw rate of change) against 3–6 (the skip-month family) for the reversal row
+
+decision: 
+
+## The Algorithmic Advantage - 980d4fecdb81a749
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: Why? A volatility-normalised score divides return by volatility. As a winner gets going, its volatility rises, its score falls, and it gets sold. The factor trims its own biggest winners: that buys a smoother equity curve (at least in a backtest), which MAR rewards, and costs the outliers I’m trying to catch.
+
+decision: 
+
+## The Algorithmic Advantage - b7f5c35c14c18445
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Re-run on the ASX and TSX with costs, the cliff at the top held in the ASX 100 and TSX 60 and vanished in the broad universes. For position count, the answer depends on what you’re optimising. Fewer names bought return more bought lower drawdown. In a weekly grid across five US universes, five positions won on return in all five, in both windows, and ten won on drawdown in all five.
+
+decision: 
+
+## The Algorithmic Advantage - b9b6d43fc95fb95d
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Whether one of these dials earns its price in your own implementation is your design decision, as long as you’re confident it isn’t overfitting. Source: latest round, monthly rotation, Nasdaq-100 / S&P 100 / Russell Top 200, 2000–2020. Changes against the standard rotation exit a positive bad-year drawdown figure means a shallower drawdown. I keep trying to be fancy, and it isn’t working.
+
+decision: 
+
+## The Algorithmic Advantage - c875ed4a92211e77
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: It’s a location. Partially, that’s ok, ‘tech stocks go up, buy tech’, but I want to know if the momentum factor is really a return-driver in its own right. So breadth was the kill criterion, declared up front: if strong momentum doesn’t beat weak momentum outside the Nasdaq, in more than one country, there’s no project.
+
+decision: 
+
+## The Algorithmic Advantage - ea104ecce7940b4c
+- confidence: 0.25
+- testability: partly_testable
+- assets: MAR, SPY
+- timeframe: -
+- quote: It stands out like a sore thumb really. The scaffolding isn’t zero. In US large caps a random five-stock book inside this framework matched or beat buy-and-hold (MAR 0.15 against 0.11 in the S&P 100, 0.16 against 0.12 in the S&P 500). Equal weight, a regime and a bull-heavy sample do that with no skill at all. So “my momentum model beat the index” isn’t evidence of momentum
+
+decision: 
+
+## The Algorithmic Advantage - 16b27c2f19f4095c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Sensible risk. Lots of research. After 46 years in markets, John Bollinger still seems remarkably enthusiastic about doing the work. That may be the most useful lesson of all. Hope you enjoy it, and please do Subscribe to the YouTube channel if you do, it really helps!
+
+decision: 
+
+## The Algorithmic Advantage - 18976882f7a35a70
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: His fix is context: judge a drawdown against the regime it happened in, not against one static number. A prop firm’s trailing drawdown is that exact static-cutoff problem, dressed up as risk management. It doesn’t ask whether a pullback is a normal pause in a calm market or the start of something systemic. It just ratchets the floor up and waits for you to touch it.
+
+decision: 
+
+## The Algorithmic Advantage - 2a65a2a19fd1b216
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: On one model, replacing random entries with factor entries added about 16 points a year, and then replacing the random exit with the factor’s exit added about 8 more, largely by holding the big winners longer. Part of a factor’s value lives in the exit it’s used with, so I judge a factor inside the model it will trade in, as well as on its own. A Few Smaller Findings
+
+decision: 
+
+## The Algorithmic Advantage - 4abd4840de581fad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It’s in my nature, and I think it should be in every trader’s. Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.
+
+decision: 
+
+## The Algorithmic Advantage - 538c69a76f5736af
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Momentum Factors, Briefly The lab post gives the formulas: 34 factors in six families (raw return, trend fit, risk-adjusted, path quality, oscillators and ATR-adjusted). Most use a combined three, six and twelve month lookbacks, and most come in two versions: unweighted, and weighted 1x:2x:3x towards the longer lookbacks.
+
+decision: 
+
+## The Algorithmic Advantage - 5ec9c2a8da27e15a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Holding near the high left return flat but deepened bad-year drawdown, and it traded so rarely (20 to 60 trades in 21 years) that the result is fragile. The trailing stop bought 4–11 points of bad-year drawdown for 8–15 points of return a year. Whether one of these dials earns its price in your own implementation is your design decision, as long as you’re confident it isn’t overfitting.
+
+decision: 
+
+## The Algorithmic Advantage - 6ddde8a7925dae79
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: it’s the original scaled down to the same return. For example, if the filter cuts a drawdown from 25% to 20%, but average exposure is 80%, compare it to the plain model at 80% exposure. If the smaller version loses less, the dial bought nothing. It has to clear the noise. Changing nothing but the rebalance day moved one of my books between about 23% and 28% a year over the same thirty years.
+
+decision: 
+
+## The Algorithmic Advantage - 7ab0400fc38231a2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Toby saw the first crack in 1986. The Board of Trade opened a three-hour evening session in the bond pit, a system called Project A. Traders suddenly had somewhere to unload risk overnight, the close-to-open pressure that powered the morning breakout had an escape valve, and follow-through dampened. Not to zero, and not overnight. It just got worse.
+
+decision: 
+
+## The Algorithmic Advantage - d6e2f70c49cc835e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Hang Seng’s fifteen-minute pre-open still produces something close to the clean momentum Toby remembers from the 1990s, which is why he rates the Asian session so highly right now. The idea was never “buy eight ticks above the open.” It was “find where order flow concentrates, and trade the imbalance.” One is a parameter. The other is a research programme.
+
+decision: 
+
+## The Algorithmic Advantage - d9c4ce3d4ba33a17
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: curve), each tried as an entry block and as a forced exit. Every one of them saw the crashes. Every one cost more than it saved: the exit versions cost 7 to 18 points of return a year, because momentum’s crashes and rebounds sit so close together that anything fast enough to dodge one misses the other. FLASH UPDATE NOV 26: This entire series was written prior to October 26.
+
+decision: 
+
+## The Algorithmic Advantage - dcacb5faf45ea99a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The model doesn’t predict once and wait. It buys names entering the top five and keeps them only while they stay near the top, so it keeps re-judging every holding. On one model, replacing random entries with factor entries added about 16 points a year, and then replacing the random exit with the factor’s exit added about 8 more, largely by holding the big winners longer.
+
+decision: 
+
+## The Algorithmic Advantage - ecf9962463fc6dd3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Exits: The Simple One Was Again Hard to Beat My default exit was the rotation ranking itself: at each rebalance, sell anything that has fallen below a rank band (I like a bit of room to move here: a model that buys the top 5 holds a name until it drops below say rank 8).
+
+decision: 
+
+## The Algorithmic Advantage - 14939d271bab1318
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Start with one market and strict rules. Then earn the right to add complexity. The uncomfortable version of all this: the reason Toby is still here at seventy-one, still trading, still winning tennis tournaments in the over-65s, isn’t that he found the opening range breakout. It’s that he was willing to watch it die and keep researching anyway.
+
+decision: 
+
+## The Algorithmic Advantage - 15862adc3deda0b2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Where you trade explains far more than what you rank by: about 68% of the variance against 5%. Coming up: where momentum actually lives. A cap ladder, three countries, a universe where buying the strongest names was the fastest way to lose money, and the prediction from the questions post (strong beats weak, in a sensible decay) put to the test. One number on that report refuses to decay at all.
+
+decision: 
+
+## The Algorithmic Advantage - 2132e387aa601a49
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I’d flagged this as the biggest gap in the research, and prior to all this I went after it with three controls built straight from the mechanism (momentum’s own winners-minus-losers return, breadth among the top-ranked stocks, and the book’s own equity curve), each tried as an entry block and as a forced exit. Every one of them saw the crashes.
+
+decision: 
+
+## The Algorithmic Advantage - 2728d30e4ee1df63
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Complexity is easy to create. Understanding is harder. Bollinger insists that his systems remain simple enough that he can understand intuitively how they should react when markets behave unusually. The same applies to indicators. If you’re using RSI, you should know what RSI actually calculates.
+
+decision: 
+
+## The Algorithmic Advantage - 30f1e6f2ba230729
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Pro Strategies: complete strategy packages rather than isolated trading rules. That means the strategy, supporting research, context and an environment where its implementation and future behaviour can actually be discussed. I wouldn’t want to ‘sell strategies’ outside of a meaningful community and support environment. This is ‘coming soon’ and will land with the price rise.
+
+decision: 
+
+## The Algorithmic Advantage - 31c42d5679fa4d88
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The logic is elegant. Bollinger Bands respond rapidly to changing standard deviation, while Keltner Channels use Average True Range. When the faster-moving Bollinger Bands contract completely inside the Keltner structure, you have an intuitive measure of unusually compressed volatility. I may have used this myself. )
+
+decision: 
+
+## The Algorithmic Advantage - 32650f84032b8996
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Blocking new entries stops adding risk while the ranking handles existing holdings. So everything in my research just blocks entries when the regime shifts. Let the open trades exit naturally. Stock Filters Are Price Dials Stock filters (or ‘gates’) are per-stock rules applied on top of the ranking: e.g.
+
+decision: 
+
+## The Algorithmic Advantage - 3f3dca6dbe668faf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Are prices relatively high or relatively low? More importantly, they adapt using volatility. Bollinger views volatility as one of the core principles of markets, alongside things such as trend and mean reversion. His preferred measures include standard deviation, Average True Range and options-derived implied volatility. One particularly neat idea from the interview combines two of them.
+
+decision: 
+
+## The Algorithmic Advantage - 3f72e3ef3171a435
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: being near a recent high, down over the last few days, less volatile, trending strongly, and so on. Paired against no filter, the latest round’s verdict was blunt: Filters requiring a stock to be above its own moving average did exactly nothing, almost by construction: a top-five momentum stock is nearly always above its average already. ‘Dual momentum’ doesn’t add anything.
+
+decision: 
+
+## The Algorithmic Advantage - 4ae8de033b4cd546
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The humanity of trading will remain in my opinion. The human agent needs to stay intimately connected to the data in a way that the machine never will – the human’s livelihood depends on it. I think that reality will remain an on-going divergence between human and AI capabilities. There’s still no “holy grail” right. Key Takeaways
+
+decision: 
+
+## The Algorithmic Advantage - 4d0aadc39eda84c5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Same parameter, opposite answers under two objectives. It’s the last post’s point again: decide what you want before you read the table. For a momentum model, I think an exit’s main job is to let winners run. Anything that shortens the holding period tends to shorten the edge. Manage risk in other ways.
+
+decision: 
+
+## The Algorithmic Advantage - 4f59a9609ff3ac28
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In the ASX and TSX, liquidating at the regime shift cost 1.5–5 points a year. This was disappointing, but I have to trust the numbers. The mechanism is whipsaw: sell near the low, wait for the regime to recover, miss the rebound. Blocking new entries stops adding risk while the ranking handles existing holdings. So everything in my research just blocks entries when the regime shifts.
+
+decision: 
+
+## The Algorithmic Advantage - 567e9f4a2e270436
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: it doesn’t prove your implementation. Name the mechanism and the counterparty. Momentum’s is a crowd that agrees slowly, paid for by people selling winners too early and chasing late. Know why it hasn’t been arbitraged away. For momentum it’s career risk and capacity, which is also why I’m assuming the concentrated version is the one worth testing.
+
+decision: 
+
+## The Algorithmic Advantage - 6b1e71d7bd876593
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A stock up 800% scores 800%, so in a speculative universe they put the parabolic names first. ATR trend extension, from the trend-fit family, measures something else: how far price sits above its 200-day average, in units of the stock’s average true range (ATR). That’s a level, not the size of a move, so a runaway stock can’t run away with the score.
+
+decision: 
+
+## The Algorithmic Advantage - 6f11e216d6a35b92
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: He wants systems that work year after year. When testing parameters, he’ll look around the chosen value. If a 20-day moving average works but 16, 17, 18, 19, 21, 22, 23 and 24 don’t produce broadly similar behaviour, the system gets thrown out. He doesn’t optimise it. That is a very different research mindset.
+
+decision: 
+
+## The Algorithmic Advantage - 733c029a3589c0ac
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The same applies to indicators. If you’re using RSI, you should know what RSI actually calculates. If you’re using ATR, understand what goes into it. Don’t treat indicators as coloured lines supplied by software. Know the machinery.
+
+decision: 
+
+## The Algorithmic Advantage - 8ee5de8703db8da3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A regime that is finely tuned on drawdown will find the one setting that happened to dodge the sample’s three or four crashes. It may not help out of sample. Should the Regime-Shift Sell? Should the regime sell everything when it turns off, or just stop buying? This is the one I most wanted to work, because selling when the market breaks feels like risk management.
+
+decision: 
+
+## The Algorithmic Advantage - 901d756faf31205c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: His preferred measures include standard deviation, Average True Range and options-derived implied volatility. One particularly neat idea from the interview combines two of them. Wait until both Bollinger Bands contract inside the Keltner Channels, then look for the volatility breakout. The logic is elegant.
+
+decision: 
+
+## The Algorithmic Advantage - 94dd0c69655675c8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It is contextual. Students often borrow structures without noticing. They copy entry logic from one family, exits from another and risk overlays from a third, then wonder why the system feels unstable or incoherent. The issue is not that one component is absurd. It is that the structure no longer matches the nature of the edge.
+
+decision: 
+
+## The Algorithmic Advantage - 979afeaa46b96963
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For a sense of scale, Rob says his own futures trading has averaged “something like 17 or 18% a year”, that top hedge funds are at that level or a little higher, and that 10–20% a year is realistic for most people. His advice: don’t quit your job expecting 50%. If your backtest shows far more than that, the gap is more likely bias than edge. Why deflate a backtest? Because you’ll act on it
+
+decision: 
+
+## The Algorithmic Advantage - a097630b35f0b285
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The firm isn’t testing whether you can trade well. It’s testing whether you can trade its way, and its way exists to protect the firm’s capital pool, not to showcase yours. Unless your strategy happens to fit that specific mould (tight risk, frequent small wins, fast to target) you’re starting the fight already a round down. A Better Deal: Trade As You Are
+
+decision: 
+
+## The Algorithmic Advantage - a3b26bd20e8e0306
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And Toby Crabel is on Substack! Suggest you follow him right now: Toby Crabel is of course the founder of Crabel Capital Management (~$5B AUM) and author of the legendary Day Trading with Short Term Price Patterns and Intraday Breakouts (1990), the book that gave the world the opening range breakout (ORB) and NR4/NR7 patterns.
+
+decision: 
+
+## The Algorithmic Advantage - a4bb5d855028bb2c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I’ve tested it several times. In the latest US book work I tried index-trend exits with buffers from 0% to 15% (envelopes away from the moving average that defined the bear market), on each model and together, against simply holding less (lower exposure). 27 of 28 versions worsened the loss profile (Ulcer Index), and none beat running smaller.
+
+decision: 
+
+## The Algorithmic Advantage - b46e402e9ca68ba8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Just improbable enough that building a plan around it is poor risk management in itself. You have to ‘commercialise’ with some additional business thinking. Enter the Capital Problem You should face trading like any other business: if your own account can’t generate a living, the logic points somewhere else: bigger capital. Two conventional routes exist, and both come with a catch.
+
+decision: 
+
+## The Algorithmic Advantage - c1696b4fc9fcd30b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: ‘Dual momentum’ doesn’t add anything. Proximity trend filters (near a recent high) were roughly neutral, with a small drawdown benefit. Volatility filters and buy-the-dip filters can definitely be useful but were essentially a straight trade: bad-year drawdown 3–16 points shallower for 1.6–5.6 points of return a year. The stricter the filter, the more drawdown it saved and the more return it cost.
+
+decision: 
+
+## The Algorithmic Advantage - cd21027de1734b91
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Its own process. With trend following you have a price event to test. A breakout is a thing that happens, on a bar, to a symbol. You can run it across every stock in a universe and count what happened afterwards, every instance, in every market. Mean reversion patterns are the same.
+
+decision: 
+
+## The Algorithmic Advantage - cdce75cb62c9d891
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The drawdown you sit through is, for a fund, a redemption notice and an awkward call with the board. Pension funds rebalance on a calendar mutual funds face redemptions exactly when they should be buying. Those forced flows don’t just fail to arbitrage the trend they feed it.
+
+decision: 
+
+## The Algorithmic Advantage - cdeea21444091ed4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Introducing True Backtesting - Rob Carver’s blog post: https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html Buy Rob’s book (read about it first here): https://qoppac.blogspot.com/2026/09/not-another-one-my-fifth-book.html
+
+decision: 
+
+## The Algorithmic Advantage - d358fb11feb3da34
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Most of what I added at this stage didn’t add edge. It moved risk around at a price, and the useful question became which price I was willing to pay. The even more interesting output was being confident in what I was left with, given I knew what added complexity was buying me (nothing terribly certain). That confidence in my model is paramount to trading it long enough to pay off!
+
+decision: 
+
+## The Algorithmic Advantage - d38884d4203ea8da
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Bollinger insists that his systems remain simple enough that he can understand intuitively how they should react when markets behave unusually. The same applies to indicators. If you’re using RSI, you should know what RSI actually calculates. If you’re using ATR, understand what goes into it. Don’t treat indicators as coloured lines supplied by software.
+
+decision: 
+
+## The Algorithmic Advantage - e14a1760b49aec67
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In my own book, fully separating two sleeves’ universes lowered decline correlation from 0.75 to 0.64, didn’t really reduce their decline losses that much, and cost about 2.5 points of annual return. I made the same mistake with two entry styles: buy breakouts and buy dips in top-ranked stocks. With only entry differing, they correlated 0.945 and shared 92% of holdings.
+
+decision: 
+
+## The Algorithmic Advantage - e33d1bc91c2878e6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Momentum and trend models live on a few outsized winners, so they need many markets and variants, and they’re judged on how well they find and keep those winners. Mean-reversion models live on avoiding the tail when markets sell off, and they’re judged on very different numbers. Borrowing the other style’s scorecard is an easy way to end up with the wrong model.
+
+decision: 
+
+## The Algorithmic Advantage - f11be2a62cf2f733
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Forecast weights: how much say each variant gets. Forecast scalars: so each variant’s forecast still averages 10 in absolute terms (Rob’s standard scale). The forecast diversification multiplier (FDM): blending imperfectly correlated forecasts shrinks the combined forecast, so the FDM scales it back up to hit the target risk. Volatility: re-estimated continuously for sizing, not just at the refit.
+
+decision: 
+
+## The Algorithmic Advantage - 04d2265663f153a2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It will oblige, and you’ll be poorer for it eventually. Used properly, the intern is a PhD researcher who never sleeps. You hand it a question, not a target. It reads the papers and summarises the method. It writes the Python to interrogate a dataset six ways.
+
+decision: 
+
+## The Algorithmic Advantage - 06a4f896dc222cf2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Four pieces of human wiring drive that slow walk. The disposition effect. People sell winners too early to lock in gains and hold losers to get back to even (Shefrin and Statman, 1985). When enough holders sell a rising stock early, their selling slows its move to fair value, and the drift is what’s left.
+
+decision: 
+
+## The Algorithmic Advantage - 06a7a2250f703059
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There is a way to make trading pay properly. It isn’t the one YouTube keeps selling you, and it probably isn’t the one you’re currently attempting either. In this pod I mixed things up and spoke to a trader without a big fund, a published book, or decades of experience - but that’s what makes it so educational for the rest of us.
+
+decision: 
+
+## The Algorithmic Advantage - 07d3d14d948c8a02
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There’s a reason the trailing-drawdown mechanic bites so hard, and the explanation has nothing to do with prop firms specifically. Samir Varma’s research on stop-losses (The Stop-Loss That Stops Gains) tested the classic cut-your-losses rule against nearly thirty years of market data and found it usually backfires. Samir was on the podcast in Episodes 50 & 51 by the way.
+
+decision: 
+
+## The Algorithmic Advantage - 08188d409b4548ec
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: They don’t three months later they buy back near the top. Or, in quieter weeks, it’s the investor who sold the stock that doubled because “you never go broke taking a profit”, and still holds the one that halved because it’ll come back. That person isn’t a fool. They’re a person with a nervous system.
+
+decision: 
+
+## The Algorithmic Advantage - 28997f84300b45c6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Where Momentum Runs Out Every momentum sleeve owns stocks that have risen. Universe and exit speed can separate some losses they leave a common momentum bet. About half of my book’s worst drawdowns were leadership rotations near index highs, and no timing control I built paid for itself.
+
+decision: 
+
+## The Algorithmic Advantage - 2f1556906d906871
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Stock filter: only add one if its contribution earns the price (or it serves your stated goal). Exit: plain rotation with a loose rank band (again, you can entertain other options if they suit your goals). Position count: how many positions you hold is justified by where the ranking pays, account losses and capital usage goals.
+
+decision: 
+
+## The Algorithmic Advantage - 2fe47cb7011cf6ac
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In the regime and filter cells the random book ran 3–20 points less invested than the factors. So I fixed it in both arms. Filters moved before the ranking (the ranking only sees names that pass, so every slot fills), and the regime was made to sell everything when it turned off, in the real and random books alike. Random’s exposure rose from 75–84% to 99%, with turnover unchanged.
+
+decision: 
+
+## The Algorithmic Advantage - 33f7bb1addaf6345
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: & Titman, S. (1993). “Returns to Buying Winners and Selling Losers.” Journal of Finance, 48(1), 65–91. Lefèvre, E. (1923).
+
+decision: 
+
+## The Algorithmic Advantage - 37bbbe66f6330939
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It’s why momentum has a limited life and ends in reversals. Performance chasing. Money follows past returns into funds, and those funds buy more of what they already own. None of this needs markets to be stupid. It needs them to be made of people.
+
+decision: 
+
+## The Algorithmic Advantage - 3c60f77b7a6fd75f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Managing other people’s money invites a regulatory burden most independent traders have no appetite for: licensing, disclosure, custody, reporting, all before a single dollar gets put to work. Incredibly expensive in most jurisdictions. The other route, and the one most new traders are sold, is a prop firm. Pay a fee, pass an evaluation, trade the firm’s capital.
+
+decision: 
+
+## The Algorithmic Advantage - 3e4753eca01551f3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Still clearly ahead of the index, at honest costs, for the best specification. But five points a year lower than the number I’d have published, and the specification I’d have recommended from the in-sample work falls below buy-and-hold once the costs are real.
+
+decision: 
+
+## The Algorithmic Advantage - 4446f8c4ab73c835
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Each day you blend the signals into one forecast: (0.2 × −1) + (0.25 × +1) + (0.25 × +1) + (0.3 × +1) = +0.6, so you hold +6 contracts. Both options give exactly the same exposure. When 8/32 flips to long, Option B’s forecast moves to +1.0 and you buy 4 contracts. Option A buys 4 contracts too (8/32 goes from −2 to +2), so on a single flip there’s no saving.
+
+decision: 
+
+## The Algorithmic Advantage - 4dc9e2ee6dc1770e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The ladder didn’t flatten, it inverted. The same thing happened in the All Ordinaries, the broadest Australian universe and the one exception the questions post promised to explain. In a universe full of speculative names, buying the highest momentum mostly buys junk. What was I to do with this? Was I comfortable with the idea that this factor only really worked in the US?
+
+decision: 
+
+## The Algorithmic Advantage - 527058a6d8fab008
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Momentum Buys Whatever Is Leading Why would one era matter so much in Australia and Canada? It seemed to me that it was because of what the ranking was buying. Momentum buys whatever the market is led by. In the US, for thirty years, that’s been technology
+
+decision: 
+
+## The Algorithmic Advantage - 61caef0a8e611eb6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Plan for the worst, and diversify. What I did with it I kept a regime that blocks entries only, used the simplest exit with a loose band, and looked for protection in how the book is built rather than in more filters. Coming up: the reckoning.
+
+decision: 
+
+## The Algorithmic Advantage - 70e2836684927408
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Source: latest-round random baseline, 2000–2020, in sample. “Bank” is the median over all 34 factors buy-and-hold is the total-return index. Three things in that table changed how I thought about everything after it. It stands out like a sore thumb really.
+
+decision: 
+
+## The Algorithmic Advantage - 754a0a5c44bbad04
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It seemed right at the time. Later, I pulled the study apart. My two-to-three-point range had mixed controls with different exit rules. Re-run with exits matched, the factor’s edge over random ranged from slightly negative to about +2 points a year, and none of those comparisons was statistically significant. A separate repeat put the factor at the 78th percentile of its random draws.
+
+decision: 
+
+## The Algorithmic Advantage - 7ac6af3ea9f34ef8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Alpha Membership Alpha is where I can share substantially more of my own intellectual property. This is where we really enter the research lab - building with understanding, maintaining, managing. It’s an annual membership, because the value here is intended to compound over time.
+
+decision: 
+
+## The Algorithmic Advantage - 802080e4fa177af5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Delphic Alpha published a good article on prop firms, their ‘challenges’ and rules here. He frames the prop firm challenge as a gambler’s ruin problem, reach a profit target before hitting a drawdown limit, and the theoretical maths already looks tough. Reality is worse, because several structural features stack against you at once:
+
+decision: 
+
+## The Algorithmic Advantage - 893f5f77d7ec8371
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Write the rules down before the run, and date every change you make after it. Build the null before you believe the result. A random ranking on the same machine earned as much as buy-and-hold in US large caps. Match the null on turnover and exposure. A colleague caught my under-invested random book
+
+decision: 
+
+## The Algorithmic Advantage - 9260a906ef7f7198
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The hit rate never tells you the ordering, so simulate the paths. Systematise your weaknesses. Toby knows he’s stubborn, so the exit threshold isn’t his to negotiate with. Decay is structural, not mystical. When an edge fades, name the market-structure change that caused it.
+
+decision: 
+
+## The Algorithmic Advantage - 98a28c230ee27355
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How many ways are there to measure momentum? Rate of change, skip-month returns, regression slopes, volatility-adjusted returns, distance from highs, and so on. If I test all of them and they broadly agree, what does that agreement actually buy me? And if some fail completely while others thrive, what does that tell me?
+
+decision: 
+
+## The Algorithmic Advantage - 9928a487cea909d7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What I’m less sure of Factors seem to have homes, by kind of universe rather than country. A factor seems to earn part of its keep by deciding what to sell. Because the model drops any stock that falls out of the top of the ranking, the factor also acts as the exit, and that exit held big winners longer than a random one.
+
+decision: 
+
+## The Algorithmic Advantage - 9ae4dc5ac64b0ce4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Mean reversion patterns are the same. Relative momentum has no such thing. There’s no entry pattern. Nothing triggers. The entire concept is buy the strongest names, which is a ranking, not a signal.
+
+decision: 
+
+## The Algorithmic Advantage - 9e531ad647132f72
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: & Statman, M. (1985). “The Disposition to Sell Winners Too Early and Ride Losers Too Long.” Journal of Finance, 40(3), 777–790. A note on language: I describe this as strategy research rather than as strategies. These are research artefacts you’d use to investigate the market and inform your own trading, not advice of any kind.
+
+decision: 
+
+## The Algorithmic Advantage - a6a763e31d0d7206
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A factor seems to earn part of its keep by deciding what to sell. Because the model drops any stock that falls out of the top of the ranking, the factor also acts as the exit, and that exit held big winners longer than a random one. I’ve only tested this on one model, adding the entry first and the exit second, so I can’t say how the credit really splits between them.
+
+decision: 
+
+## The Algorithmic Advantage - a77662c4def58628
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: My ‘special sleeve’ correlated only 0.52–0.65 with the other models inside declines. An earlier comparison found my sleeve’s COVID correlation with an otherwise identical standard version fell to about 0.25. What I wanted was a faster-acting exit, and when I found it, it made it possible to control for volatility in a way I couldn’t beforehand. One thing opened up the possibility of another.
+
+decision: 
+
+## The Algorithmic Advantage - aa7994a344ff0349
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I expect this to happen within a month or two. This is still less than the price of a single strategy. I don’t particularly like the traditional model of selling somebody a strategy and waving goodbye. Strategies need context. Traders need to understand what they own, why it should work, where it can fail and how it fits within a broader portfolio.
+
+decision: 
+
+## The Algorithmic Advantage - b13679dbca434a9e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We dig into the why. The more I dug into why, the clearer it became that I’d hired the regime for the wrong job. This post covers what comes after the factor: market regimes (rules that stop new buying when the market looks weak), stock filters and exits. Most of them turned out to be what I now call dials: settings that trade return for drawdown at a roughly fixed price, rather than adding edge.
+
+decision: 
+
+## The Algorithmic Advantage - c7a14757e5c47d61
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: and the market is down 18% in three weeks. Somebody checks their phone, sees another leg down and sells everything. They’ll buy back lower. They don’t three months later they buy back near the top.
+
+decision: 
+
+## The Algorithmic Advantage - d2a32c5aca057c36
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I’ve traded it for years, and I think it’s a good enough strategy. Not a magic one. Online, momentum tends to get sold as a law of nature: buy the strongest stocks, sit back, collect. What I’ve found, over many rounds of this research, is something more modest and more conditional, and I’d rather you heard that from me now than worked it out from my equity curves later.
+
+decision: 
+
+## The Algorithmic Advantage - d301e3867c23d97c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Do the science first the rules present themselves Markets don’t care about your goals: start with the edge, not a target strategy type A slam-dunk result is a warning sign So, for more on my views on getting started with the right foundations (which seem to very much align with Kris’s, check out my Part Time Trader series).
+
+decision: 
+
+## The Algorithmic Advantage - d56e1d41fa17fbe8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This was the test I most expected to pass. My earlier notes said: give each sleeve a different regime, filter and exit, and they’ll fail at different times. From 951 sleeve backtests I assembled about 143,000 offline books (blended from separate backtests, not traded from one account) and compared the shared machinery with different regimes, filters, exits or all three.
+
+decision: 
+
+## The Algorithmic Advantage - d939c2e8bd3bab13
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Because the model drops any stock that falls out of the top of the ranking, the factor also acts as the exit, and that exit held big winners longer than a random one. I’ve only tested this on one model, adding the entry first and the exit second, so I can’t say how the credit really splits between them. Leadership (of factors) rotates between decades.
+
+decision: 
+
+## The Algorithmic Advantage - dbefb72ae8d49941
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That said, you could enforce sector diversification and deploy a more defensive version of momentum if that aligns with your goals! The path to a different return driver is a strategy that makes money for another reason: buying weakness, holding for days and exploiting the choppy conditions that hurt momentum. That’s mean reversion, where the next series starts.
+
+decision: 
+
+## The Algorithmic Advantage - e2d6846a7a28a0cf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The combined/continuous model saves money in two other places: Offsetting trades net out. On days when one variant is buying and another is selling, separate models pay costs on both trades. The combined model trades only the change in the net position, and often that’s nothing. One rounded position instead of four.
+
+decision: 
+
+## The Algorithmic Advantage - eab596bb06942b1a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A sibling trap: a series that starts late. The VIX-versus-VIX3M term structure (shorter- versus longer-term expected volatility) is a popular regime input, but $VIX3M begins in January 2002, and a gate (an entry filter) with no value never passes.
+
+decision: 
+
+## The Algorithmic Advantage - eae4c80046130de4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What are the diversifiers? Does running several models genuinely diversify, or does it just spread one bet thinner? Which components make two models actually different: universe, factor, regime, exit, sizing, rebalance cadence? Nearly every model I’ve ever deployed has been part of a multi-model book, because a single model with a single set of locked parameters doesn’t carry much significance.
+
+decision: 
+
+## The Algorithmic Advantage - f0f915f99594f1b6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So the honest statement is narrower: the model failed its holdout clearly whether the factor survived is unproven. A colleague’s ASX 100 check over 2021–26 found only 16 of 306 combinations beating buy-and-hold, so the weakness looked broader than my machinery. Choosing the few survivors because they survived would spend the holdout again.
+
+decision: 
+
+## HangukQuant Research - 15a1215677ebfc87
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The different impact models fundamentally discuss the philosophy of whether our simulated orders should be treated as additional liquidity, or as liquidity already represented in the observed market data. Queue Position Policies Once the impact policy has produced a synthetic L3 level, the queue policy determines how exogenous reductions change our position. New public liquidity joins the tail.
+
+decision: 
+
+## HangukQuant Research - 61eeb33ba0873279
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The compiler is a small local HTTP service that implements the Loki push API. It decompresses each Snappy-compressed protobuf batch, recovers the original JSON line, filters trace records, base64-decodes the trace, and validates the QET schema and record length. The Loki entry timestamp selects the UTC output day the trace's sid and seqno is used for ordering and idempotence.
+
+decision: 
+
+## HangukQuant Research - aa982a0a35707084
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: T: total physical quantity available to the matcher. The following invariants must hold: For a fully borrowed-impact model, we target: and therefore: Probably confusing, so let’s walk through some interesting cases.
+
+decision: 
+
+## HangukQuant Research - edcc8936cfed403b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Today, we announce the QuantTerminal, which gives a face to Quantpylib’s core features - this will give quant teams an interface and access to end-end applications of the best and most powerful workflows possible in Quantpylib. Target Core features Live, multi-exchange Tick Data Terminal
+
+decision: 
 
 ## The Inner Circle Trader - 0bc4e9016fab0415
 - confidence: 0.65
@@ -15870,6 +18093,879 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Twenty One 浮亏 18 亿美元 基本都在亏 50% 上下 牛市时大家都说"买入并永远持有"，现在算是到了真正考验信仰的时候 最后是被证明有眼光，还是被迫割肉，就看这轮能扛多久了
+
+decision: 
+
+## PyQuant News - 0b7b59ce669b02b0
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT
+- timeframe: daily
+- quote: They don’t want to tell investors they lost money the latest meme stock. So they sell their meme stocks and buy higher quality assets, like bonds. We might be able to take advantage of this effect by buying bonds toward the end of the month and selling them at the beginning. Start by getting data for the bond ETF, TLT. The first takes daily portfolio weights.
+
+decision: 
+
+## PyQuant News - 22a78324623a45eb
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Unfortunately for most people, risk management—and position sizing—is an afterthought. And usually only after their account gets to $0. In today’s newsletter, you will find the optimal position size for the S&P500 using the Kelly criterion. The Kelly criterion is a formula that determines the optimal size for a bet. It’s the position size that maximizes the expected growth rate of an account.
+
+decision: 
+
+## PyQuant News - 82ebfb659653b22d
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: In successful trading systems, however, you can estimate your expected returns by past system returns. If your trading system wins 60% of the time over hundreds (or thousands) of trades, there’s a good chance you’ll continue to win. To show how you can use the Kelly criteria, you’ll find the optimal position size for the S&P500 index. Imports and set up
+
+decision: 
+
+## PyQuant News - 0899081fdc6ded83
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: Step 4: Build A Simple Trading Strategy Let’s build a naive strategy to test our hypothesis: Buy and hold TLT during the last week of the month Short and hold TLT during the first week of the month Simple.
+
+decision: 
+
+## PyQuant News - 0a21320d24b57fae
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: Step 3: Investigate Our Hypothesis We expect there to be positive returns in TLT toward the end of the month. We expect this because we think fund managers buy TLT at the end of the month. We expect there to be negative returns in TLT toward the beginning of the month. This is when fund managers sell their high-quality assets and go back to buying meme stocks.
+
+decision: 
+
+## PyQuant News - 3840a30af1ea32ab
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: The next step is to create an order and send it to IB. This is where the core logic of your algorithm lives. In this case, I keep it simple and just buy 10 shares of AAPL. IB expects the order to be a Python object with buy or sell, quantity, and order type. Because I send a limit order, I set the limit price too.
+
+decision: 
+
+## PyQuant News - 4c3c08283f33a997
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: last_week_less_first_week - the difference between last_week_returns and first_week_returns last_week_less_first_week represents the returns from our naive strategy. It’s basically saying "go long TLT the last week" and "go short TLT the first week". Step 5: Plot Returns Let’s create a naive backtest of our naive strategy to get a feel for the returns.
+
+decision: 
+
+## PyQuant News - 4c53ce192083dc79
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: SciPy’s minimize_scalar function finds the value that minimizes the negative integral. You bound it between 0 and 2 so your smallest bet is 0 and your maximum bet is 2x. This means it’s best to use leverage and buy the S&P500 index on margin. Analyze the results Create the optimal Kelly value through time to see how well it performs against a single share in the S&P500 index.
+
+decision: 
+
+## PyQuant News - eaaad69693798040
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: If that doesn't work, uncomment the last three lines the script. If that doesn't work, investigate based on the log output. Step 4: Buy AAPL To buy a stock, you send information about what you want to buy to IB through the API. The app.placeOrder the method does all the hard work for you.
+
+decision: 
+
+## PyQuant News - f99f0a8dc768746a
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: Fund managers report their holdings every month. They don’t want to tell investors they lost money the latest meme stock. So they sell their meme stocks and buy higher quality assets, like bonds. We might be able to take advantage of this effect by buying bonds toward the end of the month and selling them at the beginning. Start by getting data for the bond ETF, TLT.
+
+decision: 
+
+## PyQuant News - 01881176f48bd342
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: They look for mispricings in the market. Mispricing happens when the market price is different than what a model says the price should be. If the price of an option is $1.50 and the model shows it should be $1.75, a trader would buy the option “cheap” and wait for it to rise to $1.75. Derivatives models use volatility to determine the value.
+
+decision: 
+
+## PyQuant News - 448b2c8821c6f8be
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Finally, move to live execution. Make sure you have a way to control trade volume during the trading day. Build a way to lock in profits or exit all open positions in the case of bad news. Make it easy to retrain the model and update parameters in real-time. Most importantly, give yourself a way to compare the backtest results with the live results.
+
+decision: 
+
+## PyQuant News - bc6a1b8ca6a94430
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The second chart is the signal which oscillates between -1 and 1. In this example, the signal is a cycle model of market prices. I use a naive strategy of entering short when the signal exceeds 0.75 and entering long when the signal goes below -0.75. The last chart shows the position either long (1), short (-1), or flat.
+
+decision: 
+
+## PyQuant News - 09dc30ad46c9774e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Inefficiency #4:Cyclical strategies Non-seasonal cycles are caused by an internal feedback loop from historic prices. When traders target a price they often buy or sell the asset when the price gets "too far" from that target price hoping it will revert back. Or they close winning or losing positions when a trend begins to fade. These effects cause a large number of traders to do the same thing.
+
+decision: 
+
+## PyQuant News - 121f4a5e59525b07
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This function is run at every “bar.” Depending on your data, it might run every minute or day. handle_data is where your strategy logic lives. In today’s example, you will build a simple dual-moving average cross-over strategy. Use the counter to make sure there is enough data to compute the moving averages. If not, skip processing for the day.
+
+decision: 
+
+## PyQuant News - 1776aeb36603430f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Like any professional, traders contemplate the work day after they shut down the trading screens. Unlike other professionals, traders tend to reach similar conclusions about what to do next. This consensus can cause prices to spike or "gap" up or down at the market open when everyone reaches the same conclusion. It's a well-known trader axiom that "gaps tend to fill."
+
+decision: 
+
+## PyQuant News - 17847a447bf218c7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In today’s newsletter, I’m going to show you how to use a factor model to figure out a portfolio’s exposure to those factors. In previous newsletters, you learned how to hedge beta and use principal component analysis to analyze factors. Quants use factors to target specific drivers of returns and manage risk. Diversification is great until the entire market declines in value.
+
+decision: 
+
+## PyQuant News - 37a6526e55ca5fc7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Since the trading system survived the scrutiny of this strategy formation process, you can focus on reducing risk and improving performance. To do this, optimize the strategy's exit criteria. Instead of the simple exit rules you started with during strategy development, try different stops.
+
+decision: 
+
+## PyQuant News - 3edc636f3fa68d01
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A note on downside deviation "Risk" usually refers to the volatility of an asset. That's because the higher the volatility the higher the uncertainty of where the price will be when you want to sell the asset. When most people think of risk, they usually think of how much money they might lose. Downside deviation attempts to capture the "money-losing" part of the asset volatility.
+
+decision: 
+
+## PyQuant News - 44236d40bee829a6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Step 7: Risk and performance analysis Check risk metrics like drawdown, volatility, and VaR. Since active trading takes time, your results should be significantly better than a simple buy-and-hold strategy. Since the trading system survived the scrutiny of this strategy formation process, you can focus on reducing risk and improving performance. To do this, optimize the strategy's exit criteria.
+
+decision: 
+
+## PyQuant News - 55cfb1b9eb8327f1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This consensus can cause prices to spike or "gap" up or down at the market open when everyone reaches the same conclusion. It's a well-known trader axiom that "gaps tend to fill." It's not uncommon for prices to trend in the direction of the gap for a short time. Systems that identify price gaps (e.g. today's open - yesterday's close > X%) enter positions and close them when the gap is filled.
+
+decision: 
+
+## PyQuant News - 6ada47460a5a63ec
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Since the trading system survived the scrutiny of this strategy formation process, you can focus on reducing risk and improving performance. To do this, optimize the strategy's exit criteria. Instead of the simple exit rules you started with during strategy development, try different stops. For example, if you have a winning trade, automatically enter a stop after your break-even point.
+
+decision: 
+
+## PyQuant News - 8f7efcf97f79e441
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: RSI oscillates between 0 and 100. Values above 70 show overbought conditions and values below 30 show oversold conditions. The Moving Average Convergence Divergence (MACD) is a popular technical analysis tool, too. It's used by traders to identify trend reversals, momentum shifts, and trend strength. MACD is based on the difference between two exponential moving averages with different periods.
+
+decision: 
+
+## PyQuant News - 9e40c92c9029a81a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A random price series that appears to be trending can still have zero momentum that you can consistently exploit. That's why traders use filters that detect market regimes. You can use low-pass filters or the Hurst exponent to detect if a market is entering or exiting a trending market regime. Inefficiency #2:Mean reversion strategies
+
+decision: 
+
+## PyQuant News - a870311c27fa4ae6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Inefficiency #1:Trend strategies Price momentum is the tendency for prices to move in the same direction. The classic method of trend following is the moving average cross-over. Since trend following is easy to detect, it's not easy to make money. The problem is that it's difficult to identify a true trend.
+
+decision: 
+
+## PyQuant News - 0357ba8f83374000
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It helps traders focus on specific price movements or trends while ignoring the noisy or random fluctuations in the market. This makes it easier to identify buying or selling opportunities, leading to better decisions and potentially higher profits. Unfortunately, most beginners don't use filters
+
+decision: 
+
+## PyQuant News - 1af6969564356240
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Fund managers report their holdings every month. They don’t want to tell investors they lost money on the latest meme stock. So they sell them before the reporting deadline and buy higher-quality assets, like bonds. You might be able to take advantage of this effect by buying bonds toward the end of the month and selling them at the beginning.
+
+decision: 
+
+## PyQuant News - 2985905080416b83
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the underlying price reaches the barrier, the buyer has a chance to make money. Otherwise, the option expires worthless. Specialized quants sell exotic options, including barrier options, to institutional clients. These clients use barrier options to manage unique risks or speculate on the direction of the underlying.
+
+decision: 
+
+## PyQuant News - 3df7b37b7ba75134
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This means that instead of looping through every day of data, it operates on all the data at once. This allows for testing millions of strategies in a few seconds. This is important when optimizing parameters, entry and exit types, and even the statistical significance of the strategy as a whole. To avoid overfitting, pros use a technique called walk-forward optimization.
+
+decision: 
+
+## PyQuant News - 66dd52cdefb00775
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the price gets "too high" or "too low," it will eventually revert back to the fair value. Strategies that exploit this inefficiency seek to model the fair value and determine when a price has got too low or too high. The system will buy when the price is too low and sell when it returns to fair value. Similarly, it will sell when the price is too high and buy when it returns to fair value.
+
+decision: 
+
+## PyQuant News - 72e686c3e826207c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Inefficiency #3:Statistical arbitrage strategies Strategies can exploit the similarity, and occasional dislocation, of moves between two or more assets. In the most simple case, one asset is bought and the other is sold. The ratio of the purchase and sale is based on the historic relationship between the two assets. One acts as a hedge for the other.
+
+decision: 
+
+## PyQuant News - 780ee3d770e97141
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The value of a call option using the GARCH forecast for volatility is $10.12. The value of a call option using historical volatility is $11.22. If you believe the GARCH model is more accurate than the historical volatility in forecasting volatility, you’d sell this call option.
+
+decision: 
+
+## PyQuant News - 80679fd5f8226766
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In today's issue, I'm going to show you how to build realized volatility cones using Python. The hardest part of options trading is determining if they are cheap or expensive. Whether you buy or sell an option, you're exposed to the volatility of the underlying. That's why it's important to compare volatility to its recent levels. Volatility cones can help you do this.
+
+decision: 
+
+## PyQuant News - 8c17e3f9d22e3a2d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Step 3: Trade signals This step is the "algorithmic" part of algorithmic trading. You need to generate trade signals to tell your system when to buy and sell. The inefficiencies will be weak so the algorithm must be good at distinguishing it from noise (use a filter). Do your best to make the algorithm as simple as possible.
+
+decision: 
+
+## PyQuant News - 90f4e6841073f1c7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Fund managers report their holdings every month. They don’t want to tell investors they lost money on meme stocks. So at the end of the month, they sell low-quality assets and buy high-quality assets, like bonds. We might be able to take advantage of this by buying bonds at the end of the month and selling them at the beginning of the month. Why does this work?
+
+decision: 
+
+## PyQuant News - 93dda57b45209026
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Lamborghini or Ferrari, palm trees or ski chalet, yacht or helicopter? What about path-dependent barrier options? Quants spend a lot of time selling complex derivatives like barrier options to institutional clients. Unfortunately, people like you and me can't trade them. The good news?
+
+decision: 
+
+## PyQuant News - 9f86b66e71fbf9cf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: To do this, optimize the strategy's exit criteria. Instead of the simple exit rules you started with during strategy development, try different stops. For example, if you have a winning trade, automatically enter a stop after your break-even point. The first rule of trading is don't let winners turn into losers. This enforces that rule.
+
+decision: 
+
+## PyQuant News - a60f7c2afbb3668c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The economy helps you know which way to be biased—bullish or bearish. How do you form a view? Buy an analyst report Read “expert” commentary Do what most people do, guess
+
+decision: 
+
+## PyQuant News - c98e13ef2bc26cc2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Be careful when you optimize the parameters. Focus on those that are dependent on the market including things like trade entry and exit points. (Not lookback windows and filter constants.) Most beginners use brute force optimization to find the combination of parameters that existed at the peak profit.
+
+decision: 
+
+## PyQuant News - ded6f537f957eca9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And you don’t need to be a Wall Street trader to use them. Trading, Costs, and Alpha An order book is a list of buy and sell orders, organized by price levels. It includes the total size at each level. The bid-ask spread is the difference between the highest buy order and the lowest sell order.
+
+decision: 
+
+## PyQuant News - fdce300cd550901b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: (In a previous newsletter issue, you learned how to hedge beta to get exposure to alpha.) Quants use factors in trading strategies. First, they isolate the components. Then they buy the stocks with the largest exposure to a factor and sell the stocks with the smallest exposure to a factor. Today you’ll learn how to do this in Python. By reading this issues, you’ll be able to:
+
+decision: 
+
+## Quantified Strategies - 1118c4aee30165e5
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: The average daily trading volume over the last 50 trading days must be higher than 100,000 shares. Buy the stock at the opening price on the first trading day after official index inclusion. Sell at the close of the Nth trading day of the position. We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction.
+
+decision: 
+
+## Quantified Strategies - 4ec3a11cabb0035c
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: As you can see from column 2, all backtests are positive. If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. Here’s the equity curve when you buy 5 days before it gets included: Trading Rules - buy when a stock is included We use the following trading rules:
+
+decision: 
+
+## Quantified Strategies - 9923202e0efc43ef
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ, ES
+- timeframe: daily
+- quote: From 1995 until today, we get the following result: As you can see from column 2, all backtests are positive. If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. Here’s the equity curve when you buy 5 days before it gets included: Trading Rules - buy when a stock is included
+
+decision: 
+
+## Quantified Strategies - a35d814ba5f974b0
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: The share price must be above $5. The average daily trading volume over the previous 50 trading days must be higher than 100,000 shares. Buy the stock at the close N trading days before it enters the index. Sell at the close on the last trading day before official index inclusion. We test entry points ranging from 1 to 21 trading days before inclusion.
+
+decision: 
+
+## Quantified Strategies - c439e3fd426bb635
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Today, the stock becomes a member of the Nasdaq-100 index. The average daily trading volume over the last 50 trading days must be higher than 100,000 shares. Buy the stock at the opening price on the first trading day after official index inclusion. Sell at the close of the Nth trading day of the position.
+
+decision: 
+
+## Quantified Strategies - 4780868ba7dbd38f
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Sell at the close on the last trading day before official index inclusion. We test entry points ranging from 1 to 21 trading days before inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion. We allocate 5% of our equity to each position and include commissions of 0.03% per transaction. This means a lot of idle capital
+
+decision: 
+
+## Quantified Strategies - 9e94d679be19444a
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: We test entry points ranging from 1 to 21 trading days before inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion. We allocate 5% of our equity to each position and include commissions of 0.03% per transaction. This means a lot of idle capital thus, the compounding rate is low.
+
+decision: 
+
+## Quantified Strategies - c92189cd56c7c913
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Buy the stock at the close N trading days before it enters the index. Sell at the close on the last trading day before official index inclusion. We test entry points ranging from 1 to 21 trading days before inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion.
+
+decision: 
+
+## Quantified Strategies - 2eae079963d67140
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Cover the short position at the close of the following trading day. That’s it. We have no stop-loss, profit target, commissions, or additional entry conditions. We use the SPDR S&P 500 ETF (SPY), allocate 100% of our available equity to each trade, and exclude transaction costs. Backtest #1: Short selling without a trend filter
+
+decision: 
+
+## Quantified Strategies - 6bae9d7afad3245d
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY, CL
+- timeframe: -
+- quote: The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. The profit factor for holding a long position on this day is only 0.64.
+
+decision: 
+
+## Quantified Strategies - 8e28d2043b877b9d
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Trading Rules The trading rules are pretty simple: Buy at the close on the first trading day after calendar day 15 in December. Sell at the close on the first trading day in January after calendar day 15. This simple rule has generated strong returns considering the little time you spend invested:
+
+decision: 
+
+## Quantified Strategies - c5579927cb8bf6dd
+- confidence: 0.35
+- testability: partly_testable
+- assets: USDJPY, DXY, SPY
+- timeframe: -
+- quote: The backtest tests long USD/JPY and a version that admits the trade only when the dollar index exceeds its ten-month moving average. Our backtest showed a promising result. The strategy produced a compound annual growth rate of 8.96%, compared with 7.81% for buying and holding the S&P 500. What is the difference between a release date and an observation date?
+
+decision: 
+
+## Quantified Strategies - 01741df7b10e1120
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position. All the other trading rules remain unchanged. We use the 200-day moving average as a simple proxy for the underlying market regime.
+
+decision: 
+
+## Quantified Strategies - 4db352f960f92119
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ, IWM
+- timeframe: -
+- quote: Does combining an individual stock’s trend filter with an overall market trend filter improve short-selling strategies? Does shorting after two or three consecutive higher closes improve performance in bear markets? Are short-selling strategies more profitable during the regular trading session than overnight? Does the same effect exist in other markets, such as the Nasdaq 100 and Russell 2000?
+
+decision: 
+
+## Quantified Strategies - 5e267c8eb4477c11
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Our backtest suggests that restricting short trades to bearish market conditions can help mitigate this problem. This opens up several interesting research opportunities: Should we only short individual stocks when the S&P 500 is below its 200-day moving average? Does combining an individual stock’s trend filter with an overall market trend filter improve short-selling strategies?
+
+decision: 
+
+## Quantified Strategies - 62e0da3e23cb3d5e
+- confidence: 0.3
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: Crude oil futures expiration trading strategy Based on the results above, we backtested the following simple trading rules: We buy USO at the close of the first trading day after WTI crude oil futures expiration. We sell at the close of the following trading day. There are no technical indicators, trend filters, or stop-losses.
+
+decision: 
+
+## Quantified Strategies - 8ccc97fc345a0b8f
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: All the other trading rules remain unchanged. We use the 200-day moving average as a simple proxy for the underlying market regime. When SPY trades below its moving average, we consider the market bearish for the purposes of this backtest. The trading statistics improve considerably:
+
+decision: 
+
+## Quantified Strategies - 8d020e246e99e61c
+- confidence: 0.3
+- testability: partly_testable
+- assets: USDJPY, DXY
+- timeframe: -
+- quote: A currency carry trade combines the exchange-rate move with financing. This is a very popular trade among forex traders, but it carries left-tail risks. The backtest tests long USD/JPY and a version that admits the trade only when the dollar index exceeds its ten-month moving average. Our backtest showed a promising result.
+
+decision: 
+
+## Quantified Strategies - 8e736b297fec6553
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: This opens up several interesting research opportunities: Should we only short individual stocks when the S&P 500 is below its 200-day moving average? Does combining an individual stock’s trend filter with an overall market trend filter improve short-selling strategies? Does shorting after two or three consecutive higher closes improve performance in bear markets?
+
+decision: 
+
+## Quantified Strategies - a0afaf60d271a130
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Shorting an up day without considering the underlying market trend has not been a profitable strategy over the tested period. But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position.
+
+decision: 
+
+## Quantified Strategies - ae620643cfd2c6d9
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: Two years back, we backtested it. What happens to stocks when inflation is high? We looked at the 10-year yield on Treasuries and found out how stocks performed when it crossed above and below a moving average. A decline in bond yields can reflect lower inflation expectations or a worsening growth outlook. We backtested being invested in stocks only when long-term Treasury yields are falling.
+
+decision: 
+
+## Quantified Strategies - dbdfe83fe60e5220
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves. In this article, we backtest a remarkably simple short-selling strategy on the S&P 500 and investigate how a 200-day moving average trend filter influences its performance.
+
+decision: 
+
+## Quantified Strategies - e2b873e5523f91f0
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Instead, the relationship between the average winner and the average loser improves. Both winners and losers are substantially bigger when SPY trades below its 200-day moving average, consistent with the higher volatility often associated with bearish market conditions. Is this a tradable short-selling strategy?
+
+decision: 
+
+## Quantified Strategies - f81bf21ac187ff4f
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: In this article, we backtest a remarkably simple short-selling strategy on the S&P 500 and investigate how a 200-day moving average trend filter influences its performance. The results illustrate why the underlying market regime matters when developing short-selling strategies. Short selling and mean reversion
+
+decision: 
+
+## Quantified Strategies - 12cfa0e940fe2a56
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: This means a lot of idle capital thus, the compounding rate is low. Important: This backtest deliberately uses look-ahead bias because we know in advance which stocks will enter the Nasdaq-100. The purpose is to investigate price behavior leading up to index inclusion, not to demonstrate a tradeable strategy. From 1995 until today, we get the following result:
+
+decision: 
+
+## Quantified Strategies - 39452a039c90ede7
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Why this positive drag? Probably because inclusion attracts attention from investors, and index funds and ETFs tracking the Nasdaq-100 are required to adjust their portfolios accordingly. This creates buying pressure that has little to do with the company’s underlying valuation. In this article, we only look at the Nasdaq-100. Trading rules
+
+decision: 
+
+## Quantified Strategies - 42298b33f22bcbcb
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY, TLT
+- timeframe: -
+- quote: On the first trading day of April, sell GLD and buy SPY. On the first trading day of May, sell SPY and buy TLT. On the first trading day of October, sell TLT and buy SPY. All trades are executed at the opening price in our ETF backtest. The annual portfolio allocation looks like this:
+
+decision: 
+
+## Quantified Strategies - 72f91ca0a4716414
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: we are no experts in the demand and supply of gold, but the World Gold Council mentions two factors: Gold is a popular Lunar New Year gift, and jewellers and other retailers stock up ahead of the holiday. That buying can start as early as November. January may get an additional lift from lower real yields and portfolio rebalancing.
+
+decision: 
+
+## Quantified Strategies - 7851767707a83fb0
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Can we improve the odds of a short trade by only shorting when the market is in a bearish regime? Let’s find out. Short-selling strategy – trading rules We backtest the following simple trading rules: If today’s close is higher than yesterday’s close, short SPY at the close.
+
+decision: 
+
+## Quantified Strategies - 79ab724c751a8fd8
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: We have shown you many strategies like that. However, mean reversion is not necessarily symmetrical. Buying weakness and shorting strength might sound like two sides of the same coin, but the underlying positive drift of the stock market makes them fundamentally different. Can we improve the odds of a short trade by only shorting when the market is in a bearish regime? Let’s find out.
+
+decision: 
+
+## Quantified Strategies - 79c6420275d2aebe
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY, TLT
+- timeframe: -
+- quote: The trading rules are based entirely on the calendar: On the first trading day of January, sell SPY and buy GLD. On the first trading day of April, sell GLD and buy SPY. On the first trading day of May, sell SPY and buy TLT. On the first trading day of October, sell TLT and buy SPY.
+
+decision: 
+
+## Quantified Strategies - 7bfe12f0621eec84
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: The Santa Claus Rally In Stocks We backtested the following trading rules: Buy at the close on the third Friday of December. Sell at the close on the third trading day of January. Since 1960 we get the following equity curve for the S&P 500:
+
+decision: 
+
+## Quantified Strategies - 89ca2ee3f737214d
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Gold’s December–January Rally - Backtest 1971 - Today We backtested the spot price from 1971 (when gold was free from the peg) until today: The upper pane shows the strategy's equity curve (blue line), and the red line shows buy-and-hold. The lower pane shows the drawdowns.
+
+decision: 
+
+## Quantified Strategies - b765dc4e4b65d372
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT, GOLD
+- timeframe: -
+- quote: Seasonality is one of the most fascinating phenomena in the financial markets. Most traders are familiar with the old saying “Sell in May and go away,” but seasonal patterns are not exclusive to the stock market. Treasury bonds, gold, and commodities also exhibit interesting seasonal tendencies.
+
+decision: 
+
+## Quantified Strategies - d29477700d341772
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: We buy when it is included and sell after N days. When do we know a stock gets included? According to the Nasdaq website, for the Nasdaq-100, we normally know which stocks will be included six trading days before they officially enter the index. According to Nasdaq’s official methodology, the annual reconstitution follows this schedule: Selection reference date: The last trading day of November.
+
+decision: 
+
+## Quantified Strategies - d36d22d9b5643a08
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The upper pane shows the strategy's equity curve (blue line), and the red line shows buy-and-hold. The lower pane shows the drawdowns. Obviously, you can’t expect to beat buy and hold by being out of the market about 94% of the time (the strategy is invested around 6% of the time). However, even during gold’s disastrous performance in the 1980s and 90s, this simple seasonal trade held up decently.
+
+decision: 
+
+## Quantified Strategies - e417521dd58c3c5e
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Trading rules We backtest two strategies: We buy delisted stocks N days before it gets included in Nasdaq-100 and We buy when it is included and sell after N days.
+
+decision: 
+
+## Quantified Strategies - fc7427e629ad8d62
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, SPY, TLT
+- timeframe: -
+- quote: GLD: SPDR Gold Shares (gold). The trading rules are based entirely on the calendar: On the first trading day of January, sell SPY and buy GLD. On the first trading day of April, sell GLD and buy SPY. On the first trading day of May, sell SPY and buy TLT.
+
+decision: 
+
+## Quantified Strategies - 6114b9dd160bc741
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: By adding a single trend filter, we have turned a losing strategy into a marginally profitable one before transaction costs. Moreover, we are exposed to the market much less frequently. Short selling in bear markets vs. all market conditions Let’s compare the two backtests side by side:
+
+decision: 
+
+## Quantified Strategies - e19be47c5a041eb9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The first estimate is 2.8%, later revised to 3.1%. The live February decision is to leave the position unchanged. A backtest using the latest database may buy. The error is subtle because neither number is a data-entry mistake. The researcher needs the version that was available at the date of each decision.
+
+decision: 
+
+## Quantified Strategies - 02dec869a49a01e6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Furthermore, a maximum drawdown of more than 30% is substantial given the low annual return. However, the purpose of this backtest is not necessarily to find a profitable standalone trading strategy. We are more interested in understanding when short selling is more likely to work. Sometimes, a failed trading strategy teaches us more than a profitable one.
+
+decision: 
+
+## Quantified Strategies - 12a0e1a4b1e180de
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Sell at the close of the Nth trading day of the position. We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction. Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index.
+
+decision: 
+
+## Quantified Strategies - 18908989178b1804
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One obvious explanation is the long-term upward bias of the stock market. It’s hard to fight this. However, perhaps we can improve our short-selling strategies by being more selective about when we short? Want more strategies with clear trading rules?
+
+decision: 
+
+## Quantified Strategies - 1982801eeda58456
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We are more interested in understanding when short selling is more likely to work. Sometimes, a failed trading strategy teaches us more than a profitable one. Why market regimes matter for short-selling strategies One of the biggest mistakes traders can make is assuming that profitable long strategies can simply be reversed to create profitable short strategies.
+
+decision: 
+
+## Quantified Strategies - 1e8ddf3677d2340d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The live February decision is to leave the position unchanged. A backtest using the latest database may buy. The error is subtle because neither number is a data-entry mistake. The researcher needs the version that was available at the date of each decision. Where that version cannot be recovered, identify the exercise as a test using revised data.
+
+decision: 
+
+## Quantified Strategies - 434e5a0d1e0481ca
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Where that version cannot be recovered, identify the exercise as a test using revised data. What can you own before an announcement? A schedule-based strategy can enter in advance because the date is usually public. A surprise-based strategy requires both the actual release and a consensus estimate recorded before publication.
+
+decision: 
+
+## Quantified Strategies - 59bea1ae03b14d29
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The trading rules Short USO at the close before futures expiration. Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day. Drawbacks of The Strategy
+
+decision: 
+
+## Quantified Strategies - 5b4ea8ad6f1f7211
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Almost all the days are negative, especially until day 15. Buying and holding for 5 days returns the following equity curve: Clearly, just a few huge losers make up most of the losses.
+
+decision: 
+
+## Quantified Strategies - 8307e047d52d8aba
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index. The purpose of the backtest is to determine whether stocks continue to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from index funds and ETFs disappears.
+
+decision: 
+
+## Quantified Strategies - 8a07c8a9c9b3f9b2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction. Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index.
+
+decision: 
+
+## Quantified Strategies - c063f354d213b77f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The same decline in yields can have different causes. Stocks and bonds can both rally if inflation fears ease. Bonds can also rally as equities sell off during a rush to safety. Inspect representative episodes before treating a sign relation as permanent.
+
+decision: 
+
+## Quantified Strategies - c1bebd47ec3ab5f9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Bond yields may rise as traders revise expected policy, or stocks may respond to stronger demand. Imagine a payroll report released before the regular equity opening. An ETF trader entering at 9:30 a.m. gets the opening price after the announcement. A futures trader who reacts at 8:30 faces a faster market, different fills and potentially much wider slippage.
+
+decision: 
+
+## Quantified Strategies - c333885e9ac8d6ee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We backtested a short-selling strategy to see how its results changed when we restricted entries to bear markets. Short selling is difficult. We have developed and backtested hundreds of trading strategies over the years, but finding profitable and robust short-selling strategies has always been considerably more challenging than developing long strategies.
+
+decision: 
+
+## Quantified Strategies - c4ebb4d7c4edd4d9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: List these as distinct positions. Combining their returns in one curve can conceal which implementation was actually possible. How do bond prices and yields enter the same model? Suppose a ten-year yield drops from 4.20% to 4.00%. The change is minus 0.20 percentage points, or minus 20 basis points.
+
+decision: 
+
+## Quantified Strategies - e4a54f5c0c9ba03c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Short selling is difficult. We have developed and backtested hundreds of trading strategies over the years, but finding profitable and robust short-selling strategies has always been considerably more challenging than developing long strategies. This applies to all markets, but specifically the stock market.
+
+decision: 
+
+## Quantified Strategies - ffb6dacab388c6c0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The results illustrate why the underlying market regime matters when developing short-selling strategies. Short selling and mean reversion The stock market has historically exhibited short-term mean reversion, at least since futures trading started for the S&P 50 in 1982.
 
 decision: 
 

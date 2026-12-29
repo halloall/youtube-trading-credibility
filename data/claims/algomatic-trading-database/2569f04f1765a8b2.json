@@ -1,0 +1,61 @@
+{
+  "claim_id": "2569f04f1765a8b2",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "a6d43cf066c0a7e1",
+  "source_url": "https://algomatictrading.substack.com/p/11-essential-exits-for-trend-following",
+  "published_at": "2026-09-13T07:00:36Z",
+  "title": "11 Essential Exits for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "Once you’re in you face a difficult question: When do you get out? Exit too early and you risk cutting off the handful of large winners that trend-following strategies depend on. Exit too late and a significant part of an open profit can disappear before the trend is finally confirmed as over. This could break the whole edge.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Exit too early and you risk cutting off the handful of large winners that trend-following strategies depend on. Exit too late and a significant part of an open profit can disappear before the trend is finally confirmed as over.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Exit too early and you risk cutting off the handful of large winners that trend-following strategies depend on.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Exit too early and you risk cutting off the handful of large winners that trend-following strategies depend on."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

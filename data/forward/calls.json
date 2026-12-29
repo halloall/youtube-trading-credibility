@@ -1,5 +1,155 @@
 [
   {
+    "call_id": "eaaad69693798040:AAPL",
+    "claim_id": "eaaad69693798040",
+    "channel": "PyQuant News",
+    "channel_id": "web-pyquantnews",
+    "title": "PyQuant News: Automate your algo trading with Python and IB",
+    "source_type": "blog",
+    "source_id": "012be84130900bb9",
+    "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/automate-your-algo-trading-with-python-and-ib",
+    "direction": "long",
+    "asset": "AAPL",
+    "claimed_assets": [
+      "AAPL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2022-11-11",
+    "date_source": "claim",
+    "entry_date": "2022-11-14",
+    "entry_price": 148.97000122070312,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2022-11-18",
+        "exit_price": 151.2899932861328,
+        "benchmark_entry_price": 396.6600036621094,
+        "benchmark_exit_price": 396.0299987792969,
+        "raw_return": 0.01557355203342281,
+        "benchmark_return": -0.001588274282751101,
+        "excess_return": 0.01716182631617391,
+        "directional_return": 0.01557355203342281,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2022-12-13",
+        "exit_price": 145.47000122070312,
+        "benchmark_entry_price": 396.6600036621094,
+        "benchmark_exit_price": 401.9700012207031,
+        "raw_return": -0.023494663162515916,
+        "benchmark_return": 0.01338677333124072,
+        "excess_return": -0.036881436493756636,
+        "directional_return": -0.023494663162515916,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2023-02-14",
+        "exit_price": 153.1999969482422,
+        "benchmark_entry_price": 396.6600036621094,
+        "benchmark_exit_price": 412.6400146484375,
+        "raw_return": 0.028394949942117664,
+        "benchmark_return": 0.040286418693074255,
+        "excess_return": -0.01189146875095659,
+        "directional_return": 0.028394949942117664,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "scored",
+        "exit_date": "2023-11-14",
+        "exit_price": 187.44000244140625,
+        "benchmark_entry_price": 396.6600036621094,
+        "benchmark_exit_price": 448.7300109863281,
+        "raw_return": 0.25823992015485575,
+        "benchmark_return": 0.13127113105301635,
+        "excess_return": 0.1269687891018394,
+        "directional_return": 0.25823992015485575,
+        "right": true
+      }
+    }
+  },
+  {
+    "call_id": "4c53ce192083dc79:SPY",
+    "claim_id": "4c53ce192083dc79",
+    "channel": "PyQuant News",
+    "channel_id": "web-pyquantnews",
+    "title": "PyQuant News: Use the Kelly criterion for optimal position sizing",
+    "source_type": "blog",
+    "source_id": "b3905538f1f47de7",
+    "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/use-kelly-criterion-optimal-position-sizing",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2023-02-18",
+    "date_source": "claim",
+    "entry_date": "2023-02-21",
+    "entry_price": 403.05999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2023-02-27",
+        "exit_price": 397.7300109863281,
+        "benchmark_entry_price": 403.05999755859375,
+        "benchmark_exit_price": 397.7300109863281,
+        "raw_return": -0.013223804407657136,
+        "benchmark_return": -0.013223804407657136,
+        "excess_return": 0.0,
+        "directional_return": -0.013223804407657136,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2023-03-21",
+        "exit_price": 398.9100036621094,
+        "benchmark_entry_price": 403.05999755859375,
+        "benchmark_exit_price": 398.9100036621094,
+        "raw_return": -0.010296218730763695,
+        "benchmark_return": -0.010296218730763695,
+        "excess_return": 0.0,
+        "directional_return": -0.010296218730763695,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2023-05-19",
+        "exit_price": 418.6199951171875,
+        "benchmark_entry_price": 403.05999755859375,
+        "benchmark_exit_price": 418.6199951171875,
+        "raw_return": 0.03860466841870558,
+        "benchmark_return": 0.03860466841870558,
+        "excess_return": 0.0,
+        "directional_return": 0.03860466841870558,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "scored",
+        "exit_date": "2024-02-21",
+        "exit_price": 497.2099914550781,
+        "benchmark_entry_price": 403.05999755859375,
+        "benchmark_exit_price": 497.2099914550781,
+        "raw_return": 0.2335880376786772,
+        "benchmark_return": 0.2335880376786772,
+        "excess_return": 0.0,
+        "directional_return": 0.2335880376786772,
+        "right": true
+      }
+    }
+  },
+  {
     "call_id": "b2ee7322988adbf2:MSFT",
     "claim_id": "b2ee7322988adbf2",
     "channel": "The Rumers",
@@ -10267,6 +10417,72 @@
     }
   },
   {
+    "call_id": "c875ed4a92211e77:QQQ",
+    "claim_id": "c875ed4a92211e77",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 2: The Questions Before the Backtest",
+    "source_type": "blog",
+    "source_id": "7146e82049e890c2",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-2-the-questions",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-09-23",
+    "date_source": "claim",
+    "entry_date": "2026-09-24",
+    "entry_price": 735.2899780273438,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-09-30",
+        "exit_price": 739.77001953125,
+        "benchmark_entry_price": 764.0700073242188,
+        "benchmark_exit_price": 762.6300048828125,
+        "raw_return": 0.006092890747573465,
+        "benchmark_return": -0.001884647254312699,
+        "excess_return": 0.007977538001886164,
+        "directional_return": 0.006092890747573465,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-10-22",
+        "exit_price": 704.469970703125,
+        "benchmark_entry_price": 764.0700073242188,
+        "benchmark_exit_price": 763.9600219726562,
+        "raw_return": -0.041915445939986196,
+        "benchmark_return": -0.00014394669403094973,
+        "excess_return": -0.041771499245955246,
+        "directional_return": -0.041915445939986196,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-22",
+        "exit_price": 669.1900024414062,
+        "benchmark_entry_price": 764.0700073242188,
+        "benchmark_exit_price": 728.7000122070312,
+        "raw_return": -0.08989647290348268,
+        "benchmark_return": -0.04629156330982498,
+        "excess_return": -0.043604909593657704,
+        "directional_return": -0.08989647290348268,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
     "call_id": "212e6dc25ff51f40:QQQ",
     "claim_id": "212e6dc25ff51f40",
     "channel": "投机实验室",
@@ -10596,6 +10812,243 @@
         "benchmark_return": -0.022853391364931808,
         "excess_return": -0.0682388231601897,
         "directional_return": -0.0910922145251215,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "b946451c6db60b11:ES",
+    "claim_id": "b946451c6db60b11",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+    "source_type": "blog",
+    "source_id": "02831a6669a6f985",
+    "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+    "direction": "long",
+    "asset": "ES",
+    "claimed_assets": [
+      "SPY",
+      "ES",
+      "QQQ",
+      "NQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-04",
+    "date_source": "claim",
+    "entry_date": "2026-10-05",
+    "entry_price": 64.52999877929688,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-09",
+        "exit_price": 65.7300033569336,
+        "benchmark_entry_price": 769.6900024414062,
+        "benchmark_exit_price": 778.5700073242188,
+        "raw_return": 0.018596073149496517,
+        "benchmark_return": 0.011537118651204548,
+        "excess_return": 0.007058954498291969,
+        "directional_return": 0.018596073149496517,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-02",
+        "exit_price": 69.55000305175781,
+        "benchmark_entry_price": 769.6900024414062,
+        "benchmark_exit_price": 752.0999755859375,
+        "raw_return": 0.07779334212650735,
+        "benchmark_return": -0.022853391364931808,
+        "excess_return": 0.10064673349143916,
+        "directional_return": 0.07779334212650735,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "b946451c6db60b11:QQQ",
+    "claim_id": "b946451c6db60b11",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+    "source_type": "blog",
+    "source_id": "02831a6669a6f985",
+    "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "SPY",
+      "ES",
+      "QQQ",
+      "NQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-04",
+    "date_source": "claim",
+    "entry_date": "2026-10-05",
+    "entry_price": 749.3499755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-09",
+        "exit_price": 751.27001953125,
+        "benchmark_entry_price": 769.6900024414062,
+        "benchmark_exit_price": 778.5700073242188,
+        "raw_return": 0.0025622793192341398,
+        "benchmark_return": 0.011537118651204548,
+        "excess_return": -0.008974839331970408,
+        "directional_return": 0.0025622793192341398,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-02",
+        "exit_price": 681.0900268554688,
+        "benchmark_entry_price": 769.6900024414062,
+        "benchmark_exit_price": 752.0999755859375,
+        "raw_return": -0.0910922145251215,
+        "benchmark_return": -0.022853391364931808,
+        "excess_return": -0.0682388231601897,
+        "directional_return": -0.0910922145251215,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "b946451c6db60b11:SPY",
+    "claim_id": "b946451c6db60b11",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Exposure: The Portfolio Constraint Your Backtest Doesn't Show",
+    "source_type": "blog",
+    "source_id": "02831a6669a6f985",
+    "source_url": "https://algomatictrading.substack.com/p/exposure-the-portfolio-constraint",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY",
+      "ES",
+      "QQQ",
+      "NQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-04",
+    "date_source": "claim",
+    "entry_date": "2026-10-05",
+    "entry_price": 769.6900024414062,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-09",
+        "exit_price": 778.5700073242188,
+        "benchmark_entry_price": 769.6900024414062,
+        "benchmark_exit_price": 778.5700073242188,
+        "raw_return": 0.011537118651204548,
+        "benchmark_return": 0.011537118651204548,
+        "excess_return": 0.0,
+        "directional_return": 0.011537118651204548,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-02",
+        "exit_price": 752.0999755859375,
+        "benchmark_entry_price": 769.6900024414062,
+        "benchmark_exit_price": 752.0999755859375,
+        "raw_return": -0.022853391364931808,
+        "benchmark_return": -0.022853391364931808,
+        "excess_return": 0.0,
+        "directional_return": -0.022853391364931808,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "73cfe83fad69091f:QQQ",
+    "claim_id": "73cfe83fad69091f",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Your Filter Probably Isn’t Working",
+    "source_type": "blog",
+    "source_id": "f93db0285d7a22e1",
+    "source_url": "https://algomatictrading.substack.com/p/your-filter-probably-isnt-working",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-11",
+    "date_source": "claim",
+    "entry_date": "2026-10-12",
+    "entry_price": 749.6900024414062,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-16",
+        "exit_price": 709.7999877929688,
+        "benchmark_entry_price": 778.780029296875,
+        "benchmark_exit_price": 763.25,
+        "raw_return": -0.05320867894534209,
+        "benchmark_return": -0.0199414837472095,
+        "excess_return": -0.03326719519813259,
+        "directional_return": -0.05320867894534209,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-09",
+        "exit_price": 679.3499755859375,
+        "benchmark_entry_price": 778.780029296875,
+        "benchmark_exit_price": 752.6900024414062,
+        "raw_return": -0.09382548336832908,
+        "benchmark_return": -0.03350115035567136,
+        "excess_return": -0.060324333012657716,
+        "directional_return": -0.09382548336832908,
         "right": false
       },
       "1q": {
@@ -14266,6 +14719,350 @@
     }
   },
   {
+    "call_id": "dce7cc0089d66a14:LH",
+    "claim_id": "dce7cc0089d66a14",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Why I'm Putting My Strategies on the Line",
+    "source_type": "blog",
+    "source_id": "7af57506a816363a",
+    "source_url": "https://algomatictrading.substack.com/p/why-im-putting-my-strategies-on-the",
+    "direction": "short",
+    "asset": "LH",
+    "claimed_assets": [
+      "LH"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-25",
+    "date_source": "claim",
+    "entry_date": "2026-10-26",
+    "entry_price": 329.7699890136719,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-30",
+        "exit_price": 361.3900146484375,
+        "benchmark_entry_price": 762.25,
+        "benchmark_exit_price": 755.719970703125,
+        "raw_return": 0.09588509169478932,
+        "benchmark_return": -0.008566781629222642,
+        "excess_return": 0.10445187332401196,
+        "directional_return": -0.09588509169478932,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-23",
+        "exit_price": 372.55999755859375,
+        "benchmark_entry_price": 762.25,
+        "benchmark_exit_price": 722.2899780273438,
+        "raw_return": 0.12975713367036512,
+        "benchmark_return": -0.05242377431637424,
+        "excess_return": 0.18218090798673936,
+        "directional_return": -0.12975713367036512,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "3ce565f0809d56cc:COIN",
+    "claim_id": "3ce565f0809d56cc",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+    "source_type": "blog",
+    "source_id": "44e1cb41f2f37605",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+    "direction": "long",
+    "asset": "COIN",
+    "claimed_assets": [
+      "COIN"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-27",
+    "date_source": "claim",
+    "entry_date": "2026-10-28",
+    "entry_price": 157.16000366210938,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-03",
+        "exit_price": 145.4499969482422,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 754.3499755859375,
+        "raw_return": -0.07451009443244505,
+        "benchmark_return": -0.022140722103116572,
+        "excess_return": -0.05236937232932848,
+        "directional_return": -0.07451009443244505,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 103.72000122070312,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": -0.34003564008754483,
+        "benchmark_return": -0.07094614026985602,
+        "excess_return": -0.2690894998176888,
+        "directional_return": -0.34003564008754483,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "9901e254afbf1f1a:MAR",
+    "claim_id": "9901e254afbf1f1a",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+    "source_type": "blog",
+    "source_id": "44e1cb41f2f37605",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "MAR"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-27",
+    "date_source": "claim",
+    "entry_date": "2026-10-28",
+    "entry_price": 389.75,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-03",
+        "exit_price": 416.3800048828125,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 754.3499755859375,
+        "raw_return": 0.06832586243184724,
+        "benchmark_return": -0.022140722103116572,
+        "excess_return": 0.09046658453496381,
+        "directional_return": 0.06832586243184724,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 415.7699890136719,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": 0.06676071587856791,
+        "benchmark_return": -0.07094614026985602,
+        "excess_return": 0.13770685614842393,
+        "directional_return": 0.06676071587856791,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "d515666c043b1bb1:COIN",
+    "claim_id": "d515666c043b1bb1",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+    "source_type": "blog",
+    "source_id": "44e1cb41f2f37605",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+    "direction": "long",
+    "asset": "COIN",
+    "claimed_assets": [
+      "COIN"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-27",
+    "date_source": "claim",
+    "entry_date": "2026-10-28",
+    "entry_price": 157.16000366210938,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-03",
+        "exit_price": 145.4499969482422,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 754.3499755859375,
+        "raw_return": -0.07451009443244505,
+        "benchmark_return": -0.022140722103116572,
+        "excess_return": -0.05236937232932848,
+        "directional_return": -0.07451009443244505,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 103.72000122070312,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": -0.34003564008754483,
+        "benchmark_return": -0.07094614026985602,
+        "excess_return": -0.2690894998176888,
+        "directional_return": -0.34003564008754483,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "ea104ecce7940b4c:MAR",
+    "claim_id": "ea104ecce7940b4c",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+    "source_type": "blog",
+    "source_id": "44e1cb41f2f37605",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "MAR",
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-27",
+    "date_source": "claim",
+    "entry_date": "2026-10-28",
+    "entry_price": 389.75,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-03",
+        "exit_price": 416.3800048828125,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 754.3499755859375,
+        "raw_return": 0.06832586243184724,
+        "benchmark_return": -0.022140722103116572,
+        "excess_return": 0.09046658453496381,
+        "directional_return": 0.06832586243184724,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 415.7699890136719,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": 0.06676071587856791,
+        "benchmark_return": -0.07094614026985602,
+        "excess_return": 0.13770685614842393,
+        "directional_return": 0.06676071587856791,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "ea104ecce7940b4c:SPY",
+    "claim_id": "ea104ecce7940b4c",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+    "source_type": "blog",
+    "source_id": "44e1cb41f2f37605",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "MAR",
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-27",
+    "date_source": "claim",
+    "entry_date": "2026-10-28",
+    "entry_price": 771.4299926757812,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-03",
+        "exit_price": 754.3499755859375,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 754.3499755859375,
+        "raw_return": -0.022140722103116572,
+        "benchmark_return": -0.022140722103116572,
+        "excess_return": 0.0,
+        "directional_return": -0.022140722103116572,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 716.7000122070312,
+        "benchmark_entry_price": 771.4299926757812,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": -0.07094614026985602,
+        "benchmark_return": -0.07094614026985602,
+        "excess_return": 0.0,
+        "directional_return": -0.07094614026985602,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
     "call_id": "aa5dd366ce4de370:GOOGL",
     "claim_id": "aa5dd366ce4de370",
     "channel": "The Inner Circle Trader",
@@ -16061,6 +16858,63 @@
     }
   },
   {
+    "call_id": "98effe3719104bb9:SPY",
+    "claim_id": "98effe3719104bb9",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 6: Where Momentum Lives",
+    "source_type": "blog",
+    "source_id": "ff0954493204e7e7",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-6-where",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-08",
+    "date_source": "claim",
+    "entry_date": "2026-11-09",
+    "entry_price": 741.9500122070312,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-13",
+        "exit_price": 754.3699951171875,
+        "benchmark_entry_price": 741.9500122070312,
+        "benchmark_exit_price": 754.3699951171875,
+        "raw_return": 0.016739649175570914,
+        "benchmark_return": 0.016739649175570914,
+        "excess_return": 0.0,
+        "directional_return": 0.016739649175570914,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-08",
+        "exit_price": 724.3599853515625,
+        "benchmark_entry_price": 741.9500122070312,
+        "benchmark_exit_price": 724.3599853515625,
+        "raw_return": -0.02370783282709954,
+        "benchmark_return": -0.02370783282709954,
+        "excess_return": 0.0,
+        "directional_return": -0.02370783282709954,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
     "call_id": "8b47d510ec6f989b:AMD",
     "claim_id": "8b47d510ec6f989b",
     "channel": "投机实验室",
@@ -16277,6 +17131,580 @@
         "excess_return": 0.0,
         "directional_return": -0.013654987421938047,
         "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "57cfe0a5d7b2d2ec:LH",
+    "claim_id": "57cfe0a5d7b2d2ec",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Black Friday Week: 40% Off Premium + Inside the Algomatic Trading Database (Nov 2026)",
+    "source_type": "blog",
+    "source_id": "8671e9f45cac21a7",
+    "source_url": "https://algomatictrading.substack.com/p/black-friday-week-40-off-premium",
+    "direction": "short",
+    "asset": "LH",
+    "claimed_assets": [
+      "LH"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-22",
+    "date_source": "claim",
+    "entry_date": "2026-11-23",
+    "entry_price": 368.0400085449219,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-30",
+        "exit_price": 370.44000244140625,
+        "benchmark_entry_price": 724.3300170898438,
+        "benchmark_exit_price": 732.9199829101562,
+        "raw_return": 0.0065210135875524156,
+        "benchmark_return": 0.011859187963553675,
+        "excess_return": -0.005338174376001259,
+        "directional_return": -0.0065210135875524156,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-22",
+        "exit_price": 378.95001220703125,
+        "benchmark_entry_price": 724.3300170898438,
+        "benchmark_exit_price": 728.7000122070312,
+        "raw_return": 0.02964352627107858,
+        "benchmark_return": 0.00603315479695965,
+        "excess_return": 0.02361037147411893,
+        "directional_return": -0.02964352627107858,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "74ddbb9a65ad216e:LH",
+    "claim_id": "74ddbb9a65ad216e",
+    "channel": "Algomatic Trading Database",
+    "channel_id": "web-algomatictrading",
+    "title": "Black Friday Week: 40% Off Premium + Inside the Algomatic Trading Database (Nov 2026)",
+    "source_type": "blog",
+    "source_id": "8671e9f45cac21a7",
+    "source_url": "https://algomatictrading.substack.com/p/black-friday-week-40-off-premium",
+    "direction": "short",
+    "asset": "LH",
+    "claimed_assets": [
+      "LH"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-22",
+    "date_source": "claim",
+    "entry_date": "2026-11-23",
+    "entry_price": 368.0400085449219,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-30",
+        "exit_price": 370.44000244140625,
+        "benchmark_entry_price": 724.3300170898438,
+        "benchmark_exit_price": 732.9199829101562,
+        "raw_return": 0.0065210135875524156,
+        "benchmark_return": 0.011859187963553675,
+        "excess_return": -0.005338174376001259,
+        "directional_return": -0.0065210135875524156,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-22",
+        "exit_price": 378.95001220703125,
+        "benchmark_entry_price": 724.3300170898438,
+        "benchmark_exit_price": 728.7000122070312,
+        "raw_return": 0.02964352627107858,
+        "benchmark_return": 0.00603315479695965,
+        "excess_return": 0.02361037147411893,
+        "directional_return": -0.02964352627107858,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "5fe9d36d9d512f17:MAR",
+    "claim_id": "5fe9d36d9d512f17",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+    "source_type": "blog",
+    "source_id": "01d3ed0c9f6a4e8d",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "MAR",
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-23",
+    "date_source": "claim",
+    "entry_date": "2026-11-24",
+    "entry_price": 413.7900085449219,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-01",
+        "exit_price": 427.6400146484375,
+        "benchmark_entry_price": 715.1500244140625,
+        "benchmark_exit_price": 739.0499877929688,
+        "raw_return": 0.03347109842554841,
+        "benchmark_return": 0.0334195099811232,
+        "excess_return": 5.1588444425210156e-05,
+        "directional_return": 0.03347109842554841,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-23",
+        "exit_price": 399.04998779296875,
+        "benchmark_entry_price": 715.1500244140625,
+        "benchmark_exit_price": 734.4400024414062,
+        "raw_return": -0.03562198324649235,
+        "benchmark_return": 0.02697333058633178,
+        "excess_return": -0.06259531383282413,
+        "directional_return": -0.03562198324649235,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "5fe9d36d9d512f17:SPY",
+    "claim_id": "5fe9d36d9d512f17",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+    "source_type": "blog",
+    "source_id": "01d3ed0c9f6a4e8d",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "MAR",
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-23",
+    "date_source": "claim",
+    "entry_date": "2026-11-24",
+    "entry_price": 715.1500244140625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-01",
+        "exit_price": 739.0499877929688,
+        "benchmark_entry_price": 715.1500244140625,
+        "benchmark_exit_price": 739.0499877929688,
+        "raw_return": 0.0334195099811232,
+        "benchmark_return": 0.0334195099811232,
+        "excess_return": 0.0,
+        "directional_return": 0.0334195099811232,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-23",
+        "exit_price": 734.4400024414062,
+        "benchmark_entry_price": 715.1500244140625,
+        "benchmark_exit_price": 734.4400024414062,
+        "raw_return": 0.02697333058633178,
+        "benchmark_return": 0.02697333058633178,
+        "excess_return": 0.0,
+        "directional_return": 0.02697333058633178,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "b9b6d43fc95fb95d:QQQ",
+    "claim_id": "b9b6d43fc95fb95d",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+    "source_type": "blog",
+    "source_id": "01d3ed0c9f6a4e8d",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-23",
+    "date_source": "claim",
+    "entry_date": "2026-11-24",
+    "entry_price": 640.0399780273438,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-01",
+        "exit_price": 670.010009765625,
+        "benchmark_entry_price": 715.1500244140625,
+        "benchmark_exit_price": 739.0499877929688,
+        "raw_return": 0.046825249620580545,
+        "benchmark_return": 0.0334195099811232,
+        "excess_return": 0.013405739639457348,
+        "directional_return": 0.046825249620580545,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-23",
+        "exit_price": 677.260009765625,
+        "benchmark_entry_price": 715.1500244140625,
+        "benchmark_exit_price": 734.4400024414062,
+        "raw_return": 0.058152667045887396,
+        "benchmark_return": 0.02697333058633178,
+        "excess_return": 0.031179336459555618,
+        "directional_return": 0.058152667045887396,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "0b051c91e2dfff3c:MAR",
+    "claim_id": "0b051c91e2dfff3c",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 9: The Reckoning",
+    "source_type": "blog",
+    "source_id": "50a1bea7a54c4170",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "MAR"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-25",
+    "date_source": "claim",
+    "entry_date": "2026-11-27",
+    "entry_price": 416.44000244140625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-03",
+        "exit_price": 424.04998779296875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 739.1799926757812,
+        "raw_return": 0.018273905741399643,
+        "benchmark_return": 0.01835065659084001,
+        "excess_return": -7.67508494403657e-05,
+        "directional_return": 0.018273905741399643,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-28",
+        "exit_price": 406.1199951171875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 738.5800170898438,
+        "raw_return": -0.024781498568141935,
+        "benchmark_return": 0.017524084527294148,
+        "excess_return": -0.04230558309543608,
+        "directional_return": -0.024781498568141935,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "5a0831c27c5a2bd0:MAR",
+    "claim_id": "5a0831c27c5a2bd0",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 9: The Reckoning",
+    "source_type": "blog",
+    "source_id": "50a1bea7a54c4170",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "MAR"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-25",
+    "date_source": "claim",
+    "entry_date": "2026-11-27",
+    "entry_price": 416.44000244140625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-03",
+        "exit_price": 424.04998779296875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 739.1799926757812,
+        "raw_return": 0.018273905741399643,
+        "benchmark_return": 0.01835065659084001,
+        "excess_return": -7.67508494403657e-05,
+        "directional_return": 0.018273905741399643,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-28",
+        "exit_price": 406.1199951171875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 738.5800170898438,
+        "raw_return": -0.024781498568141935,
+        "benchmark_return": 0.017524084527294148,
+        "excess_return": -0.04230558309543608,
+        "directional_return": -0.024781498568141935,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "9a2546abf68c6148:MAR",
+    "claim_id": "9a2546abf68c6148",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 9: The Reckoning",
+    "source_type": "blog",
+    "source_id": "50a1bea7a54c4170",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "MAR"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-25",
+    "date_source": "claim",
+    "entry_date": "2026-11-27",
+    "entry_price": 416.44000244140625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-03",
+        "exit_price": 424.04998779296875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 739.1799926757812,
+        "raw_return": 0.018273905741399643,
+        "benchmark_return": 0.01835065659084001,
+        "excess_return": -7.67508494403657e-05,
+        "directional_return": 0.018273905741399643,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-28",
+        "exit_price": 406.1199951171875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 738.5800170898438,
+        "raw_return": -0.024781498568141935,
+        "benchmark_return": 0.017524084527294148,
+        "excess_return": -0.04230558309543608,
+        "directional_return": -0.024781498568141935,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "becf3d6edb9637c3:MAR",
+    "claim_id": "becf3d6edb9637c3",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 9: The Reckoning",
+    "source_type": "blog",
+    "source_id": "50a1bea7a54c4170",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+    "direction": "long",
+    "asset": "MAR",
+    "claimed_assets": [
+      "SPY",
+      "MAR"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-25",
+    "date_source": "claim",
+    "entry_date": "2026-11-27",
+    "entry_price": 416.44000244140625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-03",
+        "exit_price": 424.04998779296875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 739.1799926757812,
+        "raw_return": 0.018273905741399643,
+        "benchmark_return": 0.01835065659084001,
+        "excess_return": -7.67508494403657e-05,
+        "directional_return": 0.018273905741399643,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-28",
+        "exit_price": 406.1199951171875,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 738.5800170898438,
+        "raw_return": -0.024781498568141935,
+        "benchmark_return": 0.017524084527294148,
+        "excess_return": -0.04230558309543608,
+        "directional_return": -0.024781498568141935,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "becf3d6edb9637c3:SPY",
+    "claim_id": "becf3d6edb9637c3",
+    "channel": "The Algorithmic Advantage",
+    "channel_id": "web-algoadvantage",
+    "title": "The Part Time Trader · Part 9: The Reckoning",
+    "source_type": "blog",
+    "source_id": "50a1bea7a54c4170",
+    "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY",
+      "MAR"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-25",
+    "date_source": "claim",
+    "entry_date": "2026-11-27",
+    "entry_price": 725.8599853515625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-03",
+        "exit_price": 739.1799926757812,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 739.1799926757812,
+        "raw_return": 0.01835065659084001,
+        "benchmark_return": 0.01835065659084001,
+        "excess_return": 0.0,
+        "directional_return": 0.01835065659084001,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-28",
+        "exit_price": 738.5800170898438,
+        "benchmark_entry_price": 725.8599853515625,
+        "benchmark_exit_price": 738.5800170898438,
+        "raw_return": 0.017524084527294148,
+        "benchmark_return": 0.017524084527294148,
+        "excess_return": 0.0,
+        "directional_return": 0.017524084527294148,
+        "right": true
       },
       "1q": {
         "trading_days": 63,
@@ -16593,6 +18021,583 @@
         "benchmark_return": -0.005124140732723714,
         "excess_return": 0.0,
         "directional_return": 0.005124140732723714,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "01741df7b10e1120:SPY",
+    "claim_id": "01741df7b10e1120",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "2eae079963d67140:SPY",
+    "claim_id": "2eae079963d67140",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "4db352f960f92119:QQQ",
+    "claim_id": "4db352f960f92119",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ",
+      "IWM"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 663.530029296875,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 653.6900024414062,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.014829813905929745,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": -0.0034398591057489547,
+        "directional_return": 0.014829813905929745,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "5e267c8eb4477c11:SPY",
+    "claim_id": "5e267c8eb4477c11",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "7851767707a83fb0:SPY",
+    "claim_id": "7851767707a83fb0",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "79ab724c751a8fd8:COIN",
+    "claim_id": "79ab724c751a8fd8",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "COIN",
+    "claimed_assets": [
+      "COIN"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 97.94999694824219,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 107.38999938964844,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": 0.09637572981645359,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.10776568461663438,
+        "directional_return": -0.09637572981645359,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "8ccc97fc345a0b8f:SPY",
+    "claim_id": "8ccc97fc345a0b8f",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "8e736b297fec6553:SPY",
+    "claim_id": "8e736b297fec6553",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "a0afaf60d271a130:SPY",
+    "claim_id": "a0afaf60d271a130",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "dbdfe83fe60e5220:SPY",
+    "claim_id": "dbdfe83fe60e5220",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "e2b873e5523f91f0:SPY",
+    "claim_id": "e2b873e5523f91f0",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "f81bf21ac187ff4f:SPY",
+    "claim_id": "f81bf21ac187ff4f",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
+    "source_type": "blog",
+    "source_id": "01b9096878635d22",
+    "source_url": "https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in",
+    "direction": "short",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-02",
+    "date_source": "claim",
+    "entry_date": "2026-12-03",
+    "entry_price": 733.0999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-09",
+        "exit_price": 724.75,
+        "benchmark_entry_price": 733.0999755859375,
+        "benchmark_exit_price": 724.75,
+        "raw_return": -0.01138995480018079,
+        "benchmark_return": -0.01138995480018079,
+        "excess_return": 0.0,
+        "directional_return": 0.01138995480018079,
         "right": true
       },
       "1m": {
@@ -17946,6 +19951,56 @@
     }
   },
   {
+    "call_id": "c5579927cb8bf6dd:SPY",
+    "claim_id": "c5579927cb8bf6dd",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "8 Macro Trading Signals for Stocks, Bonds and Currencies",
+    "source_type": "blog",
+    "source_id": "efe82e94d5da8c56",
+    "source_url": "https://quantifiedstrategies.substack.com/p/macro-trading-signals-for-stocks-bonds-and-currencies",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "USDJPY",
+      "DXY",
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-09",
+    "date_source": "claim",
+    "entry_date": "2026-12-10",
+    "entry_price": 717.9600219726562,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-16",
+        "exit_price": 696.1500244140625,
+        "benchmark_entry_price": 717.9600219726562,
+        "benchmark_exit_price": 696.1500244140625,
+        "raw_return": -0.030377732591111317,
+        "benchmark_return": -0.030377732591111317,
+        "excess_return": 0.0,
+        "directional_return": -0.030377732591111317,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
     "call_id": "36cdc124a40575dd:BTC-USD",
     "claim_id": "36cdc124a40575dd",
     "channel": "投机实验室",
@@ -18316,6 +20371,223 @@
         "excess_return": 0.0,
         "directional_return": 0.05944127617894712,
         "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "6bae9d7afad3245d:CL",
+    "claim_id": "6bae9d7afad3245d",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+    "source_type": "blog",
+    "source_id": "a82ff0a70a5009c0",
+    "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+    "direction": "long",
+    "asset": "CL",
+    "claimed_assets": [
+      "SPY",
+      "CL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-17",
+    "date_source": "claim",
+    "entry_date": "2026-12-18",
+    "entry_price": 94.30999755859375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-24",
+        "exit_price": 96.30999755859375,
+        "benchmark_entry_price": 716.969970703125,
+        "benchmark_exit_price": 740.22998046875,
+        "raw_return": 0.021206659439869213,
+        "benchmark_return": 0.03244209759972816,
+        "excess_return": -0.011235438159858946,
+        "directional_return": 0.021206659439869213,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "6bae9d7afad3245d:SPY",
+    "claim_id": "6bae9d7afad3245d",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+    "source_type": "blog",
+    "source_id": "a82ff0a70a5009c0",
+    "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY",
+      "CL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-17",
+    "date_source": "claim",
+    "entry_date": "2026-12-18",
+    "entry_price": 716.969970703125,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-24",
+        "exit_price": 740.22998046875,
+        "benchmark_entry_price": 716.969970703125,
+        "benchmark_exit_price": 740.22998046875,
+        "raw_return": 0.03244209759972816,
+        "benchmark_return": 0.03244209759972816,
+        "excess_return": 0.0,
+        "directional_return": 0.03244209759972816,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "4ec3a11cabb0035c:QQQ",
+    "claim_id": "4ec3a11cabb0035c",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+    "source_type": "blog",
+    "source_id": "2caa8b295831fb13",
+    "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-22",
+    "date_source": "claim",
+    "entry_date": "2026-12-23",
+    "entry_price": 668.0,
+    "status": "open",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "open"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "9923202e0efc43ef:ES",
+    "claim_id": "9923202e0efc43ef",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+    "source_type": "blog",
+    "source_id": "2caa8b295831fb13",
+    "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+    "direction": "long",
+    "asset": "ES",
+    "claimed_assets": [
+      "QQQ",
+      "ES"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-22",
+    "date_source": "claim",
+    "entry_date": "2026-12-23",
+    "entry_price": 69.04000091552734,
+    "status": "open",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "open"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    }
+  },
+  {
+    "call_id": "9923202e0efc43ef:QQQ",
+    "claim_id": "9923202e0efc43ef",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "What Happens to Stocks When They Are Added to the Nasdaq-100?",
+    "source_type": "blog",
+    "source_id": "2caa8b295831fb13",
+    "source_url": "https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ",
+      "ES"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-22",
+    "date_source": "claim",
+    "entry_date": "2026-12-23",
+    "entry_price": 668.0,
+    "status": "open",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "open"
       },
       "1m": {
         "trading_days": 21,

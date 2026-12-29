@@ -272,6 +272,36 @@ def test_golden_small_input_known_output(tmp_path: Path):
     assert "| Empty Channel | UCempty | 0 | 0 | — | gray |" in md
 
 
+def test_written_only_channel_without_specs_is_gray(tmp_path: Path):
+    specs = [
+        _spec("a111111111111111", source_url="https://example.com/a", rule_value=1.1, channel_id="UCg"),
+    ]
+    rows = [
+        _row("a111111111111111", trades=100, profit_factor=2.0, total_return=0.5, max_drawdown=0.0, percentile=1.0, oos_return=0.5),
+    ]
+    root = _make_root(tmp_path, specs, rows, {"a111111111111111": "UCg"})
+    youtube_dir = root / "data" / "youtube"
+    youtube_dir.mkdir(parents=True)
+    (youtube_dir / "sources.yaml").write_text(
+        "channels:\n"
+        "  - name: Quantified Strategies\n"
+        "    channel_id: web-quantifiedstrategies\n"
+        "    slug: quantified-strategies\n"
+        "    lang: en\n"
+        "    tracked: true\n"
+        "    written_only: true\n",
+        encoding="utf-8",
+    )
+    index = build_scorecards(root, dry_run=True)
+    ch = next(c for c in index["channels"] if c["name"] == "Quantified Strategies")
+    assert ch["channel_id"] == "web-quantifiedstrategies"
+    assert ch["tested_claims"] == 0
+    assert ch["total_trades"] == 0
+    assert ch["score"] is None
+    assert ch["band"] == "gray"
+    assert "too small a sample" in ch["reason"]
+
+
 def test_cli_dry_run_and_min_claims(tmp_path: Path, capsys):
     specs = [
         _spec("e111111111111111", source_url="https://example.com/e1", rule_value=1.1, channel_id="UCe"),

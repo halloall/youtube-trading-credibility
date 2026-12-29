@@ -1,0 +1,56 @@
+{
+  "claim_id": "fd0cab4952a77266",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "f69884950cae8121",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-7-thirty",
+  "published_at": "2026-11-16T03:44:50Z",
+  "title": "The Part Time Trader · Part 7: Thirty-Four Ways to Measure the Same Thing",
+  "language": "en",
+  "quoted_text": "Here it is for all 34, ranked twice: once by MAR and once by expectancy. The four best factors on MAR (two smoothed RSI blends, a volatility-scaled skip blend and an ATR trend extension) rank 26th to 32nd on expectancy. It works the other way too: the skip-month and raw return factors sit near the bottom on MAR (the classic 12-1 is 34th) and among the leaders on expectancy.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "atr",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

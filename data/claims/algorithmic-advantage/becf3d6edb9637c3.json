@@ -1,0 +1,55 @@
+{
+  "claim_id": "becf3d6edb9637c3",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "50a1bea7a54c4170",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+  "published_at": "2026-11-25T08:02:58Z",
+  "title": "The Part Time Trader · Part 9: The Reckoning",
+  "language": "en",
+  "quoted_text": "Source: long-run S&P 500 study, median of the full grid in each era, modern vs era-appropriate round-trip costs. And over the full 69 years, even at modern commissions, the typical configuration didn’t beat simply holding the S&P 500: only about 41% of the grid beat buy-and-hold on both return and MAR.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And over the full 69 years, even at modern commissions, the typical configuration didn’t beat simply holding the S&P 500: only about 41% of the grid beat buy-and-hold on both return and MAR.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "And over the full 69 years, even at modern commissions, the typical configuration didn’t beat simply holding the S&P 500: only about 41% of the grid beat buy-and-hold on both return and MAR.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "And over the full 69 years, even at modern commissions, the typical configuration didn’t beat simply holding the S&P 500: only about 41% of the grid beat buy-and-hold on both return and MAR.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "41%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

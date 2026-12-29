@@ -1,0 +1,65 @@
+{
+  "claim_id": "6bae9d7afad3245d",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a82ff0a70a5009c0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+  "published_at": "2026-12-17T10:34:34Z",
+  "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+  "language": "en",
+  "quoted_text": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. The profit factor for holding a long position on this day is only 0.64.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "CL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+  "exit_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.15,
+    "multiple": null,
+    "trade_count": 248,
+    "period": null,
+    "raw": [
+      "0.15%",
+      "248 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

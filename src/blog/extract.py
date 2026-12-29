@@ -216,6 +216,22 @@ def _blocks_text(node) -> str:
     return _clean_ws(node.text_content())
 
 
+def is_paywalled(html_text: str) -> bool:
+    """True when page metadata marks the post as paid/subscriber-only."""
+    if not html_text:
+        return False
+    return bool(
+        re.search(
+            r'"isAccessibleForFree"\s*:\s*false\b|'
+            r'"audience"\s*:\s*"only_paid"|'
+            r'<meta[^>]+(?:name|property)=["\'](?:article:content_tier|content_tier)["\'][^>]*'
+            r'content=["\'](?:locked|paid)["\']',
+            html_text,
+            re.I,
+        )
+    )
+
+
 def extract_article(html_text: str, url: str = "") -> dict:
     """Readability-style main text extraction: title, date, URL and clean text."""
     if not html_text or not html_text.strip():

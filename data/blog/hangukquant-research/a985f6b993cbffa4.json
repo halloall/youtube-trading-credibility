@@ -1,0 +1,16 @@
+{
+  "item_id": "a985f6b993cbffa4",
+  "channel_id": "web-hangukquant",
+  "channel_name": "HangukQuant Research",
+  "channel_slug": "hangukquant-research",
+  "title": "Tick Data Session Replay in QuantTerminal",
+  "published_at": "2026-08-10T15:02:21Z",
+  "url": "https://www.research.hangukquant.com/p/tick-data-session-replay-in-quantterminal",
+  "source_type": "rss",
+  "source_url": "https://hangukquant.substack.com/feed",
+  "language": "en",
+  "match": "different_content",
+  "fetched_at": "2026-12-29T07:27:45Z",
+  "char_count": 1255,
+  "text": "A couple of weeks ago, we introduced the QuantTerminal, equipped with multi-exchange live tick data views.\n\nIntroduce, the QuantTerminal\n\nWe also discussed how can you natively manage your own tick data lake with Quantpylib:\n\nManage Your Quantitative Tick Data Lake with Quantpylib\n\nThis is the architecture that supports exchange replay fidelity - from when the exchange processed data, to when it dispatched (TX) it, to when you received (RX) it, giving you critical observability into your own trading stack’s processing back-pressure and latency figures.\n\nThere is no substitute for high grade fidelity replay for latency-sensitive analytics involved in quantitative trading - public data simply does not make the cut.\n\nToday, we release the ability to perform session-replay on your own tick data lake in the QuantTerminal.\n\nObtain your access pass here.\n\nTerminal access pass cost increases in 1 week. More on the terminal here.\nNext release will have\n\nprivate orders, positions, fills display on live exchanges\n\nprivate orders, positions, fills replay on tick data with your own trace files.\n\nNext post on the blog discusses the architecture and technical details to designing a high fidelity tick data backtest - soon to be released on quantpylib!"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "ea76b11e3902be08",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "825c246b1cec4d91",
+  "source_url": "https://algomatictrading.substack.com/p/8-simple-entry-signals-for-trend",
+  "published_at": "2026-09-20T07:01:30Z",
+  "title": "8 Simple Entry Signals for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "It’s a stricter condition than a single cross, so entries come later and less often, but each one arrives with more evidence behind it. Entries and Exits Work Together If the exit determines how much of a trend you keep, the entry determines which trends you even try to capture. Personally, I tend to spend more time developing and testing exits than entries.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If the exit determines how much of a trend you keep, the entry determines which trends you even try to capture.",
+  "exit_rule": "If the exit determines how much of a trend you keep, the entry determines which trends you even try to capture.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the exit determines how much of a trend you keep, the entry determines which trends you even try to capture."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

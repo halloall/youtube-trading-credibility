@@ -1,0 +1,55 @@
+{
+  "claim_id": "9a2546abf68c6148",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "50a1bea7a54c4170",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+  "published_at": "2026-11-25T08:02:58Z",
+  "title": "The Part Time Trader · Part 9: The Reckoning",
+  "language": "en",
+  "quoted_text": "All three failures failed the same rule, beating buy-and-hold on MAR, mostly against the S&P 100 total-return index. The window itself was generous: model returns were 28–42% a year against 12–29% in sample, while buy-and-hold MAR rose from about 0.1 to 0.49–0.63, and random books rose too. Absolute performance mostly measured the environment",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "All three failures failed the same rule, beating buy-and-hold on MAR, mostly against the S&P 100 total-return index. The window itself was generous: model returns were 28–42% a year against 12–29% in sample, while buy-and-hold MAR rose from about 0.1 to 0.49–0.63, and random books rose too.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "All three failures failed the same rule, beating buy-and-hold on MAR, mostly against the S&P 100 total-return index. The window itself was generous: model returns were 28–42% a year against 12–29% in sample, while buy-and-hold MAR rose from about 0.1 to 0.49–0.63, and random books rose too.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 42.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "42%",
+      "29%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
