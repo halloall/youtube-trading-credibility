@@ -31,6 +31,12 @@ INDICATOR_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("MACD", re.compile(rf"{_EN}MACD{_EN_END}", re.I)),
     ("STOCH_RSI", re.compile(rf"{_EN}Stoch(?:astic)?\s*RSI{_EN_END}|随机\s*RSI", re.I)),
     ("RSI", re.compile(rf"{_EN}RSI{_EN_END}", re.I)),
+    ("WILLIAMS_R", re.compile(
+        rf"{_EN}Williams\s*%?\s*R{_EN_END}|{_EN}Williams\s+Percent\s+Range{_EN_END}|"
+        r"威廉姆斯?\s*%?\s*R|威廉指标",
+        re.I,
+    )),
+    ("LINREG", re.compile(rf"{_EN}linear\s+regression\s+slope{_EN_END}|{_EN}linreg{_EN_END}|线性回归斜率", re.I)),
     ("ADX", re.compile(rf"{_EN}ADX{_EN_END}", re.I)),
     ("ATR", re.compile(rf"{_EN}ATR{_EN_END}", re.I)),
     ("EMA", re.compile(rf"{_EN}EMA{_EN_END}|exponential\s+moving\s+average(?:s)?|指数移动平均线", re.I)),
@@ -87,7 +93,8 @@ COMPARISON_BELOW_RE = re.compile(
 )
 COMPARISON_RE = re.compile(f"(?:{COMPARISON_ABOVE_RE.pattern})|(?:{COMPARISON_BELOW_RE.pattern})", re.I)
 TRIGGER_RE = re.compile(
-    r"\b(?:when|if|before|after|once|whenever|on|upon|confirm(?:s|ed|ation)?|pullback|pull\s+back|"
+    r"\b(?:when|if|before|after|once|whenever|on|upon|"
+    r"confirm(?:s|ed|ation)?|pullback|pull\s+back|"
     r"retest|bounce|test(?:s|ed)?|touch(?:es|ed)?|reach(?:es|ed)?|approach(?:es|ed)?)\b|"
     r"当|如果|一旦|在|回踩|回抽|回调|反弹|确认|收在|收盘|形成|出现|接近|触及|达到|涨到|跌到|守住|失守|等到",
     re.I,
@@ -106,6 +113,9 @@ ENTRY_ACTION_RE = re.compile(
 PROSE_ENTRY_ACTION_RE = re.compile(
     r"(?<![\w-])(?:buy|buys|buying|bought)(?![\w-])(?!\s+stops?\b)(?!\s*(?:and|or|/)\s*sell\b)|"
     r"(?<![\w-])(?:enter|enters|entering|go\s+long|go\s+short|goes\s+(?:long|short)|sell\s+short|"
+    r"signals?\s+(?:a\s+)?purchase|"
+    r"invest(?:s|ed|ing)?\s+at\s+(?:the\s+)?(?:close|open)|"
+    r"entry\s+is\s+at\s+(?:the\s+)?close\s+when|"
     r"open(?:s|ed)?\s+(?:a\s+)?(?:long|short|position)|"
     r"initiat(?:e|es|ed)\s+(?:a\s+)?(?:long|short)(?:\s+position)?|"
     r"long\s+entry|short\s+entry|buy\s+signal|sell\s+signal)\b|"
@@ -141,9 +151,7 @@ PROSE_EXIT_ACTION_RE = re.compile(
     r"(?<![\w-])(?:exit|exits|exiting|exited|sells|close(?:s|d)?\s+(?:the\s+)?(?:both\s+|all\s+)?(?:position|trade|trades|positions)|"
     r"close(?:s|d)?\s+(?:both|all)\s+(?:trades?|positions?)|"
     r"sell\s+signal|cover(?:s|ed|ing)?\s+(?:the\s+)?(?:short\s+)?(?:position|trade)?|"
-    r"sells\s+(?:half|all|part|some|them|it|the\s+(?:position|rest|long\s+position)|into|"
-    r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
-    r"when|if|once|after)|sell(?:ing)?\s+(?:half|all|part|some|the\s+(?:position|rest|long\s+position)|into|"
+    r"sell(?:s|ing)?\s+(?:half|all|part|some|them|it|the\s+(?:position|rest|long\s+position)|into|"
     r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
     r"when|if|once|after)|hold(?:ing)?\s+(?:until|for|through)|"
     r"trail(?:ing)?\s+stop\s+(?:to|up|below|above)|move\s+(?:the\s+)?stop)\b|"
@@ -262,16 +270,20 @@ def _nearby_period(sentence: str, start: int, end: int, name: str) -> float | No
 
 
 def _nearby_value(sentence: str, start: int, end: int) -> float | None:
-    suffix = sentence[end:min(len(sentence), end + 24)]
+    suffix = sentence[end:min(len(sentence), end + 32)]
     m = re.match(
-        rf"\s*(?:is\s+|stays?\s+|remains?\s+)?"
+        rf"\s*(?:(?:is|stays?|remains?|closes?|cross(?:es)?)\s+)?"
         rf"(?:above|over|greater\s+than|higher\s+than|below|under|less\s+than|lower\s+than|"
-        rf">|<|高于|低于|超过|站上|跌破)\s*({_NUM})",
+        rf">|<|高于|低于|超过|站上|跌破)\s*([-−]?{_NUM})",
         suffix,
         re.I,
     )
     if m:
-        return _parse_num(m.group(1))
+        token = m.group(1)
+        sign = -1.0 if token[0] in "-−" else 1.0
+        raw = token[1:] if token[0] in "-−" else token
+        value = _parse_num(raw)
+        return sign * value if value is not None else None
     return None
 
 
@@ -318,9 +330,27 @@ def _target_level_re(prose: bool) -> re.Pattern[str]:
     return PROSE_TARGET_LEVEL_RE if prose else TARGET_LEVEL_RE
 
 
+def _entry_action_present(sentence: str, prose: bool = False) -> bool:
+    for match in _entry_action_re(prose).finditer(sentence):
+        token = match.group(0).strip().lower()
+        if token in ("short", "shorts", "shorted"):
+            tail = sentence[match.start():]
+            if re.match(
+                r"short\s+(?:lookback|period|term|timeframe|time\s+frame|window|"
+                r"moving|average|sma|ema|volatility|squeeze)\b",
+                tail,
+                re.I,
+            ):
+                continue
+        return True
+    return False
+
+
 def _entry_eligible(sentence: str, prose: bool = False) -> bool:
     """A stop/target/exit sentence must not create entry-condition blocks."""
-    if _entry_action_re(prose).search(sentence):
+    if re.search(r"\bafter\s+entry\b|\bsell(?:s|ing)?\s+at\s+(?:the\s+)?next\s+open\b", sentence, re.I):
+        return False
+    if _entry_action_present(sentence, prose):
         return True
     if (
         STOP_KEYWORD_RE.search(sentence)
@@ -336,7 +366,7 @@ def _entry_clause(sentence: str, prose: bool = False) -> str:
     if not prose:
         return sentence
     m = re.search(
-        r"(?:,\s*|\s+)(?:and\s+)?(?:exits?|sells?|sell\s+signal|exit\s+signal|"
+        r"(?:,\s*|\s+)(?:and\s+)?(?:exits?|sell(?:s|ing)?|sell\s+signal|exit\s+signal|"
         r"close(?:s|d)?\s+(?:the\s+|both\s+|all\s+)?(?:position|trade|trades|positions))\b",
         sentence,
         re.I,
@@ -345,9 +375,49 @@ def _entry_clause(sentence: str, prose: bool = False) -> str:
         return sentence[:m.start()].strip()
     return sentence
 
+
+def _exit_clause(sentence: str) -> str:
+    """Use only the exit part when one sentence states entry and exit together."""
+    if re.match(r"^\s*entry\b", sentence, re.I):
+        m = re.search(r"(?:,\s*|\s+and\s+)(exit\b.*)$", sentence, re.I)
+        if m:
+            return sentence[m.start(1):].strip()
+    m = re.search(r"\bentry\b.*?\b(?:and\s+)?(exit\b.*)$", sentence, re.I)
+    if m:
+        return sentence[m.start(1):].strip()
+    m = re.search(
+        r"\b(?:buy(?:s|ing)?|invest(?:s|ing|ed)?)\b.*?\b((?:and\s+)?sell(?:s|ing)?)\b",
+        sentence,
+        re.I,
+    )
+    if m:
+        return sentence[m.start(1):].strip()
+    return sentence
+
 def _has_condition_content(sentence: str, prose: bool = False) -> bool:
     sentence = _entry_clause(sentence, prose)
+    if re.match(r"^\s*(?:suppose|imagine|say)\b", sentence, re.I):
+        return False
+    if re.search(r"\b(?:a\s+)?reading\s+(?:below|above|under|over)\s+[-−]?\d", sentence, re.I) and not INDICATOR_RE.search(sentence):
+        return False
     if INDICATOR_RE.search(sentence):
+        if re.search(r"Williams\s*%?\s*R|Williams\s+Percent\s+Range", sentence, re.I) and not (
+            COMPARISON_RE.search(sentence)
+        ):
+            pass
+        else:
+            return True
+    if PRICE_TERM_RE.search(sentence) and re.search(
+        r"\b(?:at|on)\s+(?:the\s+)?(?:(?:last|first|next|second|third|fourth|fifth|final)\s+)?"
+        r"(?:close|open)\s+(?:on|of)\b",
+        sentence,
+        re.I,
+    ) and re.search(
+        r"\b(?:month|week|options|expiration|expiry|calendar\s+day|"
+        r"january|february|march|april|may|june|july|august|september|october|november|december)\b",
+        sentence,
+        re.I,
+    ):
         return True
     if prose and re.search(r"\b(?:short|long)[- ]term\s+average(?:s)?\b", sentence, re.I):
         return True
@@ -409,7 +479,19 @@ def _exit_sentences(sentences: list[str], prose: bool = False) -> list[str]:
     for s in sentences:
         if _NEGATED_RISK_RE.search(s):
             continue
-        if _exit_action_re(prose).search(s) and _target_level_re(prose).search(s):
+        cutler_next_open = bool(
+            prose
+            and re.search(r"\bsell(?:s|ing)?\s+at\s+(?:the\s+)?next\s+open\b", s, re.I)
+            and re.search(
+                r"\bclose\s+above\s+(?:the\s+)?(?:preceding|previous|prior)\s+close\b",
+                s,
+                re.I,
+            )
+        )
+        if (
+            _exit_action_re(prose).search(s)
+            and _target_level_re(prose).search(s)
+        ) or cutler_next_open:
             out.append(s)
     return out
 
@@ -441,27 +523,78 @@ def _normalise_entry_blocks(sentences: list[str], has_entry: bool, prose: bool =
             "text": " ".join(text.split())[:500],
         }
 
+    def has_condition(index: int, sentence: str) -> bool:
+        if _has_condition_content(sentence, prose):
+            return True
+        if index > 0 and re.search(
+            r"\b(?:a\s+)?reading\s+(?:below|above|under|over)\s+[-−]?\d", sentence, re.I
+        ):
+            return bool(INDICATOR_RE.search(sentences[index - 1]))
+        return False
+
     preferred = [
         s for s in sentences
-        if _entry_eligible(s, prose) and _has_condition_content(s, prose) and _entry_action_re(prose).search(s)
+        if has_condition(sentences.index(s), s)
+        and _entry_eligible(s, prose)
+        and _entry_action_present(s, prose)
     ]
     block_sentences = preferred or [
-        s for s in sentences if _entry_eligible(s, prose) and _has_condition_content(s, prose)
+        s for s in sentences
+        if _entry_eligible(s, prose) and has_condition(sentences.index(s), s)
     ]
     for sentence in block_sentences:
         s = " ".join(_entry_clause(sentence, prose).split())
+        # A reading below/above N refers back to the indicator named in the
+        # previous sentence (e.g. "calculate three-day Cutler RSI ... A reading
+        # below 10 signals a purchase at the following open.").
+        reading = re.search(
+            r"\b(?:a\s+)?reading\s+(below|above|under|over)\s+([-−]?\d+(?:\.\d+)?)",
+            s,
+            re.I,
+        )
+        orig_idx = sentences.index(sentence) if sentence in sentences else -1
+        prev_sentence = sentences[orig_idx - 1] if orig_idx > 0 else ""
+        if reading and prev_sentence:
+            prev_ctx = " ".join(_entry_clause(prev_sentence, prose).split())
+            if INDICATOR_RE.search(prev_ctx):
+                ind_name, period = _nearest_indicator(prev_ctx)
+                if period is None:
+                    pm = re.search(
+                        r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)[- ]day\b",
+                        prev_ctx,
+                        re.I,
+                    )
+                    if pm:
+                        words = {
+                            "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+                            "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                        }
+                        token = pm.group(1).lower()
+                        period = float(words[token]) if token in words else _parse_num(token)
+                if ind_name:
+                    op = "below" if reading.group(1).lower() in ("below", "under") else "above"
+                    value = _parse_num(reading.group(2).replace("−", "-"))
+                    add(base("indicator_condition", ind_name, op, period, value, s))
+                    continue
+        # Linear-regression slope hook.
+        if re.search(r"linear\s+regression(?:\s+slope)?|linreg|线性回归", s, re.I):
+            period_match = re.search(r"(\d+)\s*[- ]?(?:period|bar|day)?\s*linear\s+regression", s, re.I)
+            period_val = _parse_num(period_match.group(1)) if period_match else None
+            add(base("linreg_hook", "LINREG", None, period_val, None, s))
         # Divergence blocks (MACD/RSI + divergence).
         if re.search(r"背离|divergence", s, re.I):
             ind_name, period = _nearest_indicator(s)
             if ind_name is None and re.search(r"(?<![A-Za-z0-9])MACD(?![A-Za-z0-9])", s, re.I):
                 ind_name = "MACD"
             add(base("divergence", ind_name, _nearby_operator(s, 0, len(s)), period, None, s))
-        # Breakout / breakdown blocks.
-        if re.search(r"\b(?:breakout|breakdown|breaks?\s+(?:above|below|out))\b|突破|跌破|站上|站下", s, re.I):
-            op = "breaks_below" if re.search(r"breakdown|breaks?\s+below|跌破|站下", s, re.I) else "breaks_above"
-            ind_name, period = _nearest_indicator(s)
+        # Breakout / breakdown blocks. A "step-by-step breakdown" heading is
+        # not a price breakdown.
+        break_s = re.sub(r"step[- ]by[- ]step\s+breakdown", "", s, flags=re.I)
+        if re.search(r"\b(?:breakout|breakdown|breaks?\s+(?:above|below|out))\b|突破|跌破|站上|站下", break_s, re.I):
+            op = "breaks_below" if re.search(r"breakdown|breaks?\s+below|跌破|站下", break_s, re.I) else "breaks_above"
+            ind_name, period = _nearest_indicator(break_s)
             if ind_name is None:
-                ind_name = _nearest_price_term(s)
+                ind_name = _nearest_price_term(break_s)
             add(base("breakout", ind_name, op, period, None, s))
         # Pullback / retest blocks.
         if re.search(r"\b(?:pullback|pull\s+back|retest|bounces?|dips?|down\s+days?|tests?|touches?|reaches?|approaches?)\b|回踩|回抽|回调|下跌|回调", s, re.I):
@@ -470,7 +603,7 @@ def _normalise_entry_blocks(sentences: list[str], has_entry: bool, prose: bool =
             add(base("pullback", ind_name, op, period, None, s))
         # Indicator comparisons and crosses.
         for name, pat in INDICATOR_PATTERNS:
-            if name in ("DIVERGENCE", "BREAKOUT", "CROSS", "VOLUME", "OPENING_RANGE", "FIBONACCI"):
+            if name in ("DIVERGENCE", "BREAKOUT", "CROSS", "VOLUME", "OPENING_RANGE", "FIBONACCI", "LINREG"):
                 continue
             for m in pat.finditer(s):
                 op = _nearby_operator(s, m.start(), m.end())
@@ -501,7 +634,14 @@ def _normalise_entry_blocks(sentences: list[str], has_entry: bool, prose: bool =
     if not blocks:
         # Explicit condition exists in the window; keep a generic block with the
         # condition sentence rather than guessing an indicator.
-        cond_sentence = next((s for s in sentences if _has_condition_content(s, prose)), sentences[0] if sentences else "")
+        cond_sentence = next(
+            (
+                s
+                for s in sentences
+                if _entry_action_present(s, prose) and _has_condition_content(s, prose)
+            ),
+            None,
+        ) or next((s for s in sentences if _has_condition_content(s, prose)), sentences[0] if sentences else "")
         if cond_sentence:
             add(base("generic", None, None, None, None, " ".join(cond_sentence.split())))
     return blocks or None
@@ -597,6 +737,8 @@ def _normalise_target(
         return None
     is_exit_only = not target_sentences and bool(exit_sentences)
     sentence = " ".join((target_sentences or exit_sentences)[0].split())
+    if is_exit_only:
+        sentence = _exit_clause(sentence)
     op = None
     if COMPARISON_BELOW_RE.search(sentence):
         op = "below"
@@ -667,13 +809,27 @@ def _normalise_target(
     # Price level / indicator target.
     ind_name, period = _nearest_indicator(sentence)
     term = _nearest_price_term(sentence)
+    if re.search(
+        r"\bclose\s+above\s+(?:the\s+)?(?:preceding|previous|prior)\s+close\b",
+        sentence,
+        re.I,
+    ):
+        ind_name = "close"
+        term = "close"
+        op = "above"
     if is_exit_only:
+        exit_value: float | None = None
+        if ind_name is not None:
+            ind_pat = next((pat for name, pat in INDICATOR_PATTERNS if name == ind_name), None)
+            match = ind_pat.search(sentence) if ind_pat is not None else None
+            if match is not None:
+                exit_value = _nearby_value(sentence, match.start(), match.end())
         return {
             "block": "exit_condition",
             "indicator": ind_name or term,
             "operator": op,
             "period": period,
-            "value": None,
+            "value": exit_value,
             "unit": "price" if (ind_name or term) else None,
             "fraction": fraction,
             "text": sentence[:500],
@@ -703,9 +859,18 @@ def _normalise_target(
 
 def analyze_rule_sentences(sentences: list[str], prose: bool = False) -> dict[str, Any]:
     """Detect the three rule parts and normalise them; no guessing."""
-    entry_sentences = [s for s in sentences if _entry_action_re(prose).search(s)]
+    entry_sentences = [s for s in sentences if _entry_action_present(s, prose)]
+    def condition_at(index: int, sentence: str) -> bool:
+        if _has_condition_content(sentence, prose):
+            return True
+        return bool(
+            index > 0
+            and re.search(r"\b(?:a\s+)?reading\s+(?:below|above|under|over)\s+[-−]?\d", sentence, re.I)
+            and INDICATOR_RE.search(sentences[index - 1])
+        )
+
     condition_present = any(
-        _has_condition_content(s, prose) for s in sentences if _entry_eligible(s, prose)
+        condition_at(i, s) for i, s in enumerate(sentences) if _entry_eligible(s, prose)
     )
     has_entry = bool(entry_sentences) and condition_present
     entry_rule = " ".join(" ".join(s.split()) for s in entry_sentences[:2]) if entry_sentences else None

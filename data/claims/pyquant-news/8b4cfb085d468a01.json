@@ -36,6 +36,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -47,7 +48,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "This consensus can cause prices to spike or \"gap\" up or down at the market open when everyone reaches the same conclusion."
+        "text": "today's open - yesterday's close > X%) enter positions and close them when the gap is filled."
       }
     ],
     "stop_rule": null,

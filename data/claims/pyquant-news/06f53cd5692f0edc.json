@@ -38,6 +38,7 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -49,7 +50,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "We gather factor data before trading starts, rebalance our portfolio at the end of each month, and execute trades to achieve our target allocations."
+        "text": "The algorithm aims to go long on stocks with low mean reversion scores and short those with high scores."
       }
     ],
     "stop_rule": null,

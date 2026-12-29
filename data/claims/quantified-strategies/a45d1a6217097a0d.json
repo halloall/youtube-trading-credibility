@@ -33,6 +33,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": "post_header",
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -41,8 +42,8 @@
     "stop_rule": null,
     "target_rule": null
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
   "confidence": 0.25,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

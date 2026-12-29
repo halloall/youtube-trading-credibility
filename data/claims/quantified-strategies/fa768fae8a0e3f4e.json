@@ -1,0 +1,53 @@
+{
+  "claim_id": "fa768fae8a0e3f4e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "28e4936f5a05cb54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq",
+  "published_at": "2026-10-01T07:19:05Z",
+  "title": "We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best",
+  "language": "en",
+  "quoted_text": "That naturally raises the question: What happens if we wait until the next day’s open? So we tested that too. The signal and exit rules remained unchanged. Only the entry price changed. The result: Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Only the entry price changed. Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry.",
+  "exit_rule": "The signal and exit rules remained unchanged.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

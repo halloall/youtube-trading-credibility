@@ -43,6 +43,7 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -51,10 +52,10 @@
       {
         "block": "crossover",
         "indicator": "MA",
-        "operator": "cross_above",
+        "operator": "cross_below",
         "period": null,
         "value": null,
-        "text": "Imagine a strategy that goes long when a fast moving average crosses above a slow moving average."
+        "text": "By the time price crosses below the moving average, the market may already have fallen considerably from its peak."
       }
     ],
     "stop_rule": {

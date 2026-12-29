@@ -35,6 +35,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "XYZ",
     "timeframe": null,
@@ -50,11 +51,20 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "and sell it at $70, netting a $15 profit per share (minus the $5 premium)."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, exit or stop.",
-  "confidence": 0.4,
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -36,6 +36,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "TLT",
     "timeframe": null,
@@ -44,13 +45,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
-      "fraction": 1.0,
-      "text": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset."
+      "unit": null,
+      "fraction": null,
+      "text": "exit signals for both long and short positions on each asset."
     }
   },
   "testability": "partly_testable",

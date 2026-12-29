@@ -1,0 +1,56 @@
+{
+  "claim_id": "c6c097309c365fd0",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "Volatility contraction within a trend study 16. Classic IBS plus RSI IBS measures the close within the current day’s range, while RSI summarizes recent moves across sessions. Both can flag weakness, but they describe different parts of the move. Test each signal alone and then together to see whether requiring both improves the average trade enough to justify fewer opportunities.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

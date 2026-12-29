@@ -45,6 +45,7 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": null,
@@ -62,13 +63,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "close",
+      "indicator": "open",
       "operator": null,
       "period": null,
       "value": null,
       "unit": "price",
       "fraction": null,
-      "text": "Our strategy involves buying the close if today is the third lower close in a row and selling at the open the next day."
+      "text": "and selling at the open the next day."
     }
   },
   "testability": "partly_testable",

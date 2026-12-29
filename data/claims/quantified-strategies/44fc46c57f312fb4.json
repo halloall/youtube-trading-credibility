@@ -43,6 +43,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": null,
@@ -60,8 +61,8 @@
       "text": "Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition.",
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

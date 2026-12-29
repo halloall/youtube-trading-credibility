@@ -1,0 +1,66 @@
+{
+  "claim_id": "6e5075a28278fafb",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a9f1acac795c2e87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "published_at": "2026-11-12T20:56:00Z",
+  "title": "4 QQQ trading strategies (Backtested with Settings)",
+  "language": "en",
+  "quoted_text": "If that first candidate fails either check, skip the day. From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP. If that exit never triggers, close the trade at the regular session close.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP.",
+  "exit_rule": "From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP. If that exit never triggers, close the trade at the regular session close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP. If that exit never triggers, close the trade at the regular session close.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.025%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 0.025,
+      "unit": "percent",
+      "fraction": null,
+      "text": "exit at the next bar’s open following a close at least 0.025% above VWAP."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

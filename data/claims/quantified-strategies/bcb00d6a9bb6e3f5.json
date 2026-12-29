@@ -35,6 +35,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": null,
@@ -52,8 +53,8 @@
       "text": "Our backtest covers 28 years."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition.",
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

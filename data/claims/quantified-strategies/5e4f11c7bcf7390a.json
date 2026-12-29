@@ -43,6 +43,7 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "weekly",
@@ -60,13 +61,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "close",
+      "indicator": "price",
       "operator": null,
       "period": null,
       "value": null,
       "unit": "price",
       "fraction": null,
-      "text": "By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today."
+      "text": "and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today."
     }
   },
   "testability": "testable",

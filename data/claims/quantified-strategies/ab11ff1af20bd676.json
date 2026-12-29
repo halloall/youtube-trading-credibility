@@ -1,0 +1,55 @@
+{
+  "claim_id": "ab11ff1af20bd676",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9e5afb6e1abd8cf8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/iwm-trading-strategies",
+  "published_at": "2026-08-19T20:22:00Z",
+  "title": "3 IWM Trading Strategies for the Russell 2000 ETF",
+  "language": "en",
+  "quoted_text": "The curve climbed particularly quickly around 2020 and 2021. The flatter stretch afterward is also part of the record. What an average overnight return can hide Consider a hypothetical $10,000 position. An average gain of 0.31% corresponds to $31. An additional ten basis points of round-trip friction would consume $10 of that amount. This is a sensitivity calculation.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "An average gain of 0.31% corresponds to $31.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "What an average overnight return can hide An average gain of 0.31% corresponds to $31.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.31,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.31%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

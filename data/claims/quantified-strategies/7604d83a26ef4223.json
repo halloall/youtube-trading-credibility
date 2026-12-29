@@ -40,6 +40,7 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -57,13 +58,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "range",
+      "indicator": "close",
       "operator": "above",
       "period": null,
       "value": null,
       "unit": "price",
       "fraction": null,
-      "text": "You buy that tight range and, again, you sell when the close ends higher than yesterday’s high."
+      "text": "sell when the close ends higher than yesterday’s high."
     }
   },
   "testability": "partly_testable",

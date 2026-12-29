@@ -1,0 +1,53 @@
+{
+  "claim_id": "eaf3df4c7e20689d",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "471f9b6aef729e4d",
+  "source_url": "https://algomatictrading.substack.com/p/inside-the-portfolio-may-2026",
+  "published_at": "2026-05-31T07:31:22Z",
+  "title": "Inside the Portfolio - May 2026",
+  "language": "en",
+  "quoted_text": "For now, that risk still appears manageable, though it remains something I continue monitoring closely. From a behavioral perspective, May was easier than most months. Short holding periods, limited drawdown pressure and a high realized win rate naturally reduce psychological friction. But these periods can also create a false sense of stability if interpreted incorrectly.",
+  "asset_class": "equity",
+  "assets": [
+    "FTSE"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "For now, that risk still appears manageable, though it remains something I continue monitoring closely.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "FTSE",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

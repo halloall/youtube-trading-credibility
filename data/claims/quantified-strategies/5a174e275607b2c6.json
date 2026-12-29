@@ -39,6 +39,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
@@ -47,10 +48,10 @@
       {
         "block": "price_action",
         "indicator": null,
-        "operator": "above",
+        "operator": "below",
         "period": null,
         "value": null,
-        "text": "QQQ (Nasdaq 100): A simple strategy buying at an IBS below 0.1 and selling above 0.9 yielded an average gain per trade of 0.9% with a 70% win ratio."
+        "text": "QQQ (Nasdaq 100): A simple strategy buying at an IBS below 0.1"
       }
     ],
     "stop_rule": null,

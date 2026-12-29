@@ -39,15 +39,16 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
         "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
@@ -62,7 +63,7 @@
       "value": 0.15,
       "unit": "percent",
       "fraction": null,
-      "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
+      "text": "and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
     }
   },
   "testability": "testable",

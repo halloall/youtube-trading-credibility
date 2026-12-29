@@ -80,6 +80,7 @@ ENTRY_RE = re.compile(
 )
 PROSE_ENTRY_RE = re.compile(
     r"\b(?:buy|buys|buying|enter|enters|entering|entry|go long|go short|goes long|goes short|"
+    r"signals? (?:a )?purchase|"
     r"open(?:s|ed)? (?:a )?(?:long|short|position)|"
     r"long entry|short entry|buy signal|sell signal)\b|"
     r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|进场做多|进场做空|买入点",
@@ -827,6 +828,25 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
     has_tf = bool(claim.get("timeframe"))
     normalised = claim.get("rules_normalised") or {}
     has_entry = bool(normalised.get("entry_blocks"))
+    if has_entry:
+        entry_blocks = list(normalised.get("entry_blocks") or [])
+        if (
+            entry_blocks
+            and all(b.get("block") == "linreg_hook" for b in entry_blocks)
+            and re.search(r"\bboth conditions\b", str(claim.get("quoted_text") or ""), re.I)
+        ):
+            quote = str(claim.get("quoted_text") or "")
+            complete_linreg = bool(
+                re.search(
+                    r"linear\s+regression\s+slope[^.]*\b(?:higher|lower|above|below)\b|"
+                    r"\b(?:close|price)\b[^.]*\b(?:lower|below)\s+than\s+(?:the\s+)?open\b|"
+                    r"\bred\s+candle\b|\bdown\s+day\b",
+                    quote,
+                    re.I,
+                )
+            )
+            if not complete_linreg:
+                has_entry = False
     has_stop = bool(normalised.get("stop_rule"))
     has_target_or_exit = bool(normalised.get("target_rule"))
     has_risk = bool(claim.get("risk_rule"))
@@ -860,7 +880,29 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
             reason = "No asset and no timeframe named; cannot map the rule to market data."
             confidence = round(max(0.0, min(1.0, score)), 2)
             return confidence, testability, reason
-        if has_entry and has_exit_or_stop and has_asset and has_tf:
+        quote = str(claim.get("quoted_text") or "")
+        performance_summary = bool(
+            re.search(r"\brecorded\s+\d[\d,]*\s+trades?\b|\bprofit\s+factor\b", quote, re.I)
+        )
+        explicit_threshold = bool(
+            re.search(
+                r"\b(?:below|above|under|over|crosses?|greater|less|at\s+least|at\s+most)\s+(?:than\s+)?-?\d",
+                quote,
+                re.I,
+            )
+        )
+        actionable = bool(
+            re.search(
+                r"\b(?:enter|enters|buy|buys|sell|sells|short|shorts|long|longs|exit|exits|cover|covers|purchase|purchases)\s+"
+                r"(?:at|when|after)\b|\bcloses?\s+(?:below|above|under|over)\b|\bcrosses?\s+(?:above|below)\b",
+                quote,
+                re.I,
+            )
+        )
+        if performance_summary and not explicit_threshold and not has_stop and not actionable:
+            testability = "not_testable"
+            reason = "Reports backtest performance only; it states no executable rule."
+        elif has_entry and has_exit_or_stop and has_asset and has_tf:
             testability = "testable"
             reason = "Names an explicit entry condition, exit or stop, asset and timeframe."
         else:
@@ -910,7 +952,13 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
 def _direction_from_entry(entry_rule: str | None, fallback: str | None) -> str | None:
     text = entry_rule or ""
     long_hit = bool(
-        re.search(r"(?<![\w-])(?:buy|buys)|go(?:es)?\s+long|买入|买进|做多|多头|long\s+entry|initiate\s+a\s+long", text, re.I)
+        re.search(
+            r"(?<![\w-])(?:buy|buys|purchase|purchases|purchased|invest|invests|invested)|"
+            r"go(?:es)?\s+long|买入|买进|做多|多头|long\s+entry|initiate\s+a\s+long|"
+            r"\bwhen\s+we\s+sell\b",
+            text,
+            re.I,
+        )
     )
     short_hit = bool(
         re.search(
@@ -953,6 +1001,76 @@ def _find_quote_span(source_text: str, quoted_text: str) -> tuple[int, int] | No
     if pos == -1:
         return None
     return positions[pos], positions[pos + len(q_stream) - 1] + 1
+
+
+def _timeframe_token(value: str) -> str | None:
+    """Read a canonical timeframe from a short labelled value or title."""
+    text = str(value or "")
+    checks: list[tuple[str, str]] = [
+        ("15m", r"\b15\s*[- ]?(?:min(?:ute)?s?|m)\b"),
+        ("5m", r"\b5\s*[- ]?(?:min(?:ute)?s?|m)\b"),
+        ("1m", r"\b1\s*[- ]?(?:min(?:ute)?s?|m)\b"),
+        ("4h", r"\b4\s*[- ]?(?:h(?:our)?s?|hours?)\b"),
+        ("1h", r"\b1\s*[- ]?(?:h(?:our)?s?|hours?)\b"),
+        ("daily", r"\b(?:daily|day\s+chart|daily\s+bars?)\b"),
+        ("weekly", r"\bweekly\b"),
+    ]
+    for tf, pattern in checks:
+        if re.search(pattern, text, re.I):
+            return tf
+    return None
+
+
+def detect_post_header_fields(
+    title: str | None,
+    source_text: str | None,
+    quoted_text: str,
+) -> tuple[list[str], str | None, str | None]:
+    """Read asset/timeframe only from a post title or labelled section."""
+    text = str(source_text or "")
+    quote_span = _find_quote_span(text, quoted_text) if text else None
+
+    def distance(pos: int) -> int:
+        if quote_span is None:
+            return pos
+        start, end = quote_span
+        if start <= pos <= end:
+            return 0
+        return start - pos if pos < start else pos - end
+
+    labelled_tf: list[tuple[int, str]] = []
+    labelled_assets: list[tuple[int, list[str], str | None]] = []
+    for match in re.finditer(
+        r"(?im)(?:^|\n)\s*(?:time\s*frame|timeframe)\s*[:\-]\s*([^\n]{1,80})",
+        text,
+    ):
+        tf = _timeframe_token(match.group(1))
+        if tf:
+            labelled_tf.append((match.start(), tf))
+    for match in re.finditer(
+        r"(?im)(?:^|\n)\s*(?:market|instrument|asset|symbol)\s*[:\-]\s*([^\n]{1,120})",
+        text,
+    ):
+        assets, asset_class = detect_assets(match.group(1))
+        if not assets and re.search(r"\bFTSE\s*(?:100)?\b", match.group(1), re.I):
+            assets, asset_class = ["FTSE"], "equity"
+        if assets:
+            labelled_assets.append((match.start(), assets, asset_class))
+
+    timeframe = min(labelled_tf, key=lambda item: distance(item[0]))[1] if labelled_tf else None
+    assets: list[str] = []
+    asset_class: str | None = None
+    if labelled_assets:
+        _, assets, asset_class = min(labelled_assets, key=lambda item: distance(item[0]))
+    if not timeframe and not assets and title:
+        title_assets, title_class = detect_assets(title)
+        if title_assets:
+            assets, asset_class = title_assets, title_class
+        # A title that talks about comparing timeframes ("Best Timeframe ...") is
+        # not itself a statement of one timeframe.
+        if not re.search(r"\btimeframes?\b", title, re.I):
+            timeframe = _timeframe_token(title)
+    return assets, asset_class, timeframe
 
 
 def _merge_from_context(
@@ -1073,6 +1191,20 @@ def _claim_from_window(
                     after_end if after_used else quote_end,
                 ]
 
+    field_source: str | None = None
+    header_assets, header_class, header_tf = detect_post_header_fields(
+        meta.get("title"), source_text, quoted_text
+    )
+    if not assets and header_assets:
+        assets = header_assets
+        asset_class = asset_class or header_class
+        field_source = "post_header"
+    if timeframe is None and header_tf:
+        timeframe = header_tf
+        field_source = "post_header"
+    if field_source is None and header_tf and timeframe == header_tf:
+        field_source = "post_header"
+
     fields = _classify_rule_fields(window_sentences, analysis, prose=prose)
     for part in filled_parts:
         if part == "stop" and analysis.get("stop_rule"):
@@ -1131,6 +1263,7 @@ def _claim_from_window(
         "filled_from_context": filled_from_context,
         "context_fill_range": context_fill_range,
         "context_fill_parts": filled_parts,
+        "field_source": field_source,
         "rules_normalised": rules_normalised,
         "testability": "partly_testable",
         "testability_reason": "",

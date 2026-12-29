@@ -33,26 +33,18 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "For example, when the market experiences a sharp selloff, this might initially be driven by positive feedback loops, where panic selling causes further price drops, leading to more selling."
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.1,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

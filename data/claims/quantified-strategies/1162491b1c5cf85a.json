@@ -43,19 +43,12 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "below",
-        "period": 200.0,
-        "value": null,
-        "text": "Backtest #2: Short selling below the 200-day moving average"
-      },
       {
         "block": "indicator_condition",
         "indicator": "MA",

@@ -57,17 +57,28 @@
     },
     "source_type": {
       "type": "string",
-      "enum": ["video", "blog", "telegram", "post"]
+      "enum": [
+        "video",
+        "blog",
+        "telegram",
+        "post"
+      ]
     },
     "source_id": {
       "type": "string",
       "minLength": 1
     },
     "source_url": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "published_at": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     },
     "title": {
@@ -82,64 +93,156 @@
       "minLength": 1
     },
     "asset_class": {
-      "type": ["string", "null"],
-      "enum": ["crypto", "equity", "etf", "futures", "fx", null]
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "crypto",
+        "equity",
+        "etf",
+        "futures",
+        "fx",
+        null
+      ]
     },
     "assets": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1},
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "timeframe": {
-      "type": ["string", "null"],
-      "enum": ["1m", "5m", "15m", "1h", "4h", "daily", "weekly", null]
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "1m",
+        "5m",
+        "15m",
+        "1h",
+        "4h",
+        "daily",
+        "weekly",
+        null
+      ]
     },
     "direction": {
-      "type": ["string", "null"],
-      "enum": ["long", "short", "both", "neutral", null]
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "long",
+        "short",
+        "both",
+        "neutral",
+        null
+      ]
     },
     "regime": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "entry_rule": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "exit_rule": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "stop_rule": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "target_rule": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "risk_rule": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "filters": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1},
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "costs_mentioned": {
       "type": "boolean"
     },
     "claimed_result": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "claimed_numbers": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["win_rate_pct", "return_pct", "multiple", "trade_count", "period", "raw"],
+      "required": [
+        "win_rate_pct",
+        "return_pct",
+        "multiple",
+        "trade_count",
+        "period",
+        "raw"
+      ],
       "properties": {
-        "win_rate_pct": {"type": ["number", "null"]},
-        "return_pct": {"type": ["number", "null"]},
-        "multiple": {"type": ["number", "null"]},
-        "trade_count": {"type": ["integer", "null"]},
-        "period": {"type": ["string", "null"]},
+        "win_rate_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "return_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "multiple": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "trade_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "raw": {
           "type": "array",
-          "items": {"type": "string"}
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -147,8 +250,14 @@
       "type": "boolean"
     },
     "context_fill_range": {
-      "type": ["array", "null"],
-      "items": {"type": "integer", "minimum": 0},
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
       "minItems": 2,
       "maxItems": 2
     },
@@ -156,80 +265,302 @@
       "type": "array",
       "items": {
         "type": "string",
-        "enum": ["entry_condition", "stop", "target", "exit", "target_or_exit", "asset", "timeframe"]
+        "enum": [
+          "entry_condition",
+          "stop",
+          "target",
+          "exit",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ]
       },
       "uniqueItems": true
+    },
+    "field_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "post_header",
+        null
+      ],
+      "description": "Set to post_header when asset or timeframe was read from the post title or a labelled section."
     },
     "rules_normalised": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["asset", "timeframe", "direction", "entry_blocks", "stop_rule", "target_rule"],
+      "required": [
+        "asset",
+        "timeframe",
+        "direction",
+        "entry_blocks",
+        "stop_rule",
+        "target_rule"
+      ],
       "properties": {
-        "asset": {"type": ["string", "null"]},
+        "asset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "timeframe": {
-          "type": ["string", "null"],
-          "enum": ["1m", "5m", "15m", "1h", "4h", "daily", "weekly", null]
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "1m",
+            "5m",
+            "15m",
+            "1h",
+            "4h",
+            "daily",
+            "weekly",
+            null
+          ]
         },
         "direction": {
-          "type": ["string", "null"],
-          "enum": ["long", "short", "both", "neutral", null]
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "long",
+            "short",
+            "both",
+            "neutral",
+            null
+          ]
         },
         "entry_blocks": {
-          "type": ["array", "null"],
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["block", "indicator", "operator", "period", "value", "text"],
+            "required": [
+              "block",
+              "indicator",
+              "operator",
+              "period",
+              "value",
+              "text"
+            ],
             "properties": {
               "block": {
                 "type": "string",
-                "enum": ["indicator_condition", "crossover", "divergence", "breakout", "pullback", "price_action", "generic"]
+                "enum": [
+                  "indicator_condition",
+                  "crossover",
+                  "divergence",
+                  "breakout",
+                  "pullback",
+                  "price_action",
+                  "generic",
+                  "linreg_hook"
+                ]
               },
-              "indicator": {"type": ["string", "null"]},
-              "operator": {"type": ["string", "null"]},
-              "period": {"type": ["number", "null"]},
-              "value": {"type": ["number", "null"]},
-              "text": {"type": "string", "minLength": 1}
+              "indicator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "operator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "period": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         },
         "stop_rule": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "additionalProperties": false,
-          "required": ["block", "indicator", "operator", "period", "value", "unit", "text"],
-          "properties": {
-            "block": {"type": "string", "enum": ["percentage", "atr", "indicator", "price_level"]},
-            "indicator": {"type": ["string", "null"]},
-            "operator": {"type": ["string", "null"], "enum": ["above", "below", null]},
-            "period": {"type": ["number", "null"]},
-            "value": {"type": ["number", "null"]},
-            "unit": {"type": ["string", "null"], "enum": ["price", "percent", "atr", "points", null]},
-            "text": {"type": "string", "minLength": 1}
-          }
-        },
-        "target_rule": {
-          "type": ["object", "null"],
-          "additionalProperties": false,
-          "required": ["block", "indicator", "operator", "period", "value", "unit", "fraction", "text"],
+          "required": [
+            "block",
+            "indicator",
+            "operator",
+            "period",
+            "value",
+            "unit",
+            "text"
+          ],
           "properties": {
             "block": {
               "type": "string",
-              "enum": ["r_multiple", "percentage", "price_level", "indicator", "exit_condition"]
+              "enum": [
+                "percentage",
+                "atr",
+                "indicator",
+                "price_level"
+              ]
             },
-            "indicator": {"type": ["string", "null"]},
-            "operator": {"type": ["string", "null"], "enum": ["above", "below", null]},
-            "period": {"type": ["number", "null"]},
-            "value": {"type": ["number", "null"]},
-            "unit": {"type": ["string", "null"], "enum": ["price", "percent", "r", "points", null]},
-            "fraction": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-            "text": {"type": "string", "minLength": 1}
+            "indicator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "operator": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "above",
+                "below",
+                null
+              ]
+            },
+            "period": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "price",
+                "percent",
+                "atr",
+                "points",
+                null
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "target_rule": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "block",
+            "indicator",
+            "operator",
+            "period",
+            "value",
+            "unit",
+            "fraction",
+            "text"
+          ],
+          "properties": {
+            "block": {
+              "type": "string",
+              "enum": [
+                "r_multiple",
+                "percentage",
+                "price_level",
+                "indicator",
+                "exit_condition"
+              ]
+            },
+            "indicator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "operator": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "above",
+                "below",
+                null
+              ]
+            },
+            "period": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "price",
+                "percent",
+                "r",
+                "points",
+                null
+              ]
+            },
+            "fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       }
     },
     "testability": {
       "type": "string",
-      "enum": ["testable", "partly_testable", "not_testable"]
+      "enum": [
+        "testable",
+        "partly_testable",
+        "not_testable"
+      ]
     },
     "testability_reason": {
       "type": "string"
@@ -241,7 +572,10 @@
     },
     "extractor": {
       "type": "string",
-      "enum": ["rule_based", "llm"]
+      "enum": [
+        "rule_based",
+        "llm"
+      ]
     },
     "extractor_version": {
       "type": "string",
@@ -249,7 +583,12 @@
     },
     "review": {
       "type": "string",
-      "enum": ["pending", "accepted", "rejected", "needs_human"]
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected",
+        "needs_human"
+      ]
     }
   }
 }

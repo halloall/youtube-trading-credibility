@@ -1,0 +1,53 @@
+{
+  "claim_id": "0875a2ac1ffd30d9",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6db27042d10066c0",
+  "source_url": "https://algomatictrading.substack.com/p/escape-discretionary-trading-automate",
+  "published_at": "2025-05-01T10:55:09Z",
+  "title": "Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins",
+  "language": "en",
+  "quoted_text": "You miss the entry. Or, you're in a profitable trade, but anxiety takes over. \"What if it reverses?\" you worry. You exit early, leaving potential profits on the table. These scenarios are all too common in the world of discretionary trading. Emotion leads to error. Inconsistency kills performance.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You miss the entry.",
+  "exit_rule": "You exit early, leaving potential profits on the table.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

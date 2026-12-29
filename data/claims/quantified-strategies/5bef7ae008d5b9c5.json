@@ -42,15 +42,16 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "breakout",
         "indicator": null,
-        "operator": null,
+        "operator": "breaks_above",
         "period": null,
         "value": null,
         "text": "Bitcoin upper-band breakout backtest."

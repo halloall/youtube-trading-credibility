@@ -8,7 +8,7 @@
   "published_at": "2026-12-02T09:21:34Z",
   "title": "Does Short Selling Work Better in Bear Markets? A Backtest",
   "language": "en",
-  "quoted_text": "The sample size is substantial, with more than 4,300 trades. Shorting an up day without considering the underlying market trend has not been a profitable strategy over the tested period. But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule:",
+  "quoted_text": "Shorting an up day without considering the underlying market trend has not been a profitable strategy over the tested period. But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position.",
   "asset_class": "etf",
   "assets": [
     "SPY"
@@ -26,27 +26,25 @@
     "trend"
   ],
   "costs_mentioned": false,
-  "claimed_result": "The sample size is substantial, with more than 4,300 trades. Shorting an up day without considering the underlying market trend has not been a profitable strategy over the tested period.",
+  "claimed_result": null,
   "claimed_numbers": {
     "win_rate_pct": null,
     "return_pct": null,
     "multiple": null,
-    "trade_count": 300,
+    "trade_count": null,
     "period": null,
-    "raw": [
-      "300 trades"
-    ]
+    "raw": []
   },
   "filled_from_context": true,
   "context_fill_range": [
-    1512,
-    3867
+    1573,
+    3953
   ],
   "context_fill_parts": [
-    "asset",
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -58,7 +56,7 @@
         "operator": "below",
         "period": 200.0,
         "value": null,
-        "text": "Backtest #2: Short selling below the 200-day moving average"
+        "text": "SPY must close below its 200-day moving average before we initiate a short position."
       }
     ],
     "stop_rule": null,
@@ -75,7 +73,7 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "confidence": 0.8,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "pending"

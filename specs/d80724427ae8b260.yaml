@@ -1,0 +1,64 @@
+claim_id: d80724427ae8b260
+channel: Quantified Strategies
+title: Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)
+source_url: https://quantifiedstrategies.substack.com/p/williams-r-trading-strategy-williams-203
+source_type: blog
+published_at: '2024-08-21T10:46:14Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: williams_r
+  basis: 'Cluster representative rule: Entry is at the close when the Williams %R is below -90 Plain default 14-period Williams
+    %R because the claim gives no period.'
+  period: 14
+  op: <
+  value: -90.0
+exit:
+- block: prev_high_exit
+  basis: 'Cluster representative target rule: exit, when we sell, is when today''s close is higher than yesterday''s high
+    or when the Williams %R closes above -30. Plain default 14-period Williams %R exit because the claim gives no period.
+    Sell when today''s close is above yesterday''s high.'
+  lookback: 1
+- block: williams_r_exit
+  basis: 'Cluster representative target rule: exit, when we sell, is when today''s close is higher than yesterday''s high
+    or when the Williams %R closes above -30. Plain default 14-period Williams %R exit because the claim gives no period.
+    Sell when Williams %R closes above the stated threshold.'
+  period: 14
+  op: '>'
+  value: -30.0
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: exit, when we sell, is when today''s close is higher than yesterday''s high
+    or when the Williams %R closes above -30. Plain default 14-period Williams %R exit because the claim gives no period.
+    Exit is set by the stated rule; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2024-08-21.'
+- Williams %R period not stated; plain default 14 used in basis.
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Williams %R exit period not stated; plain default 14 used in basis.

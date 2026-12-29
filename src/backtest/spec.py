@@ -81,6 +81,7 @@ ALLOWED_EXIT_BLOCKS = (
     "macd_cross_exit",
     "ma_cross_exit",
     "prev_high_exit",
+    "prev_close_exit",
     "williams_r_exit",
     "bollinger_exit",
     "typical_price_exit",
@@ -624,8 +625,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"exit[{idx}].period must be >= 2")
             _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
             _require(_is_number(block.get("value")), f"exit[{idx}].value must be a number")
-        if block.get("block") == "prev_high_exit":
-            _require(_is_int(block.get("lookback", 1)) and block.get("lookback", 1) >= 1, f"exit[{idx}].lookback must be a positive integer")
+        if block.get("block") in ("prev_high_exit", "prev_close_exit"):
+            _require(_is_int(block.get("lookback", dflt.PREV_CLOSE_LOOKBACK)) and block.get("lookback", dflt.PREV_CLOSE_LOOKBACK) >= 1, f"exit[{idx}].lookback must be a positive integer")
         if block.get("block") == "typical_price_exit":
             _require(block.get("relation", "above") in ("above", "below"), f"exit[{idx}].relation must be above or below")
         if block.get("block") == "session_end_exit":

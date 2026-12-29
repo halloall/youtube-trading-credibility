@@ -40,6 +40,7 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -57,13 +58,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "SMA",
+      "indicator": null,
       "operator": "below",
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Buy when the short-term SMA crosses above the long-term SMA (bullish crossover) and sell when it crosses below (bearish crossover):"
+      "text": "and sell when it crosses below (bearish crossover):"
     }
   },
   "testability": "partly_testable",

@@ -1,0 +1,53 @@
+{
+  "claim_id": "029dcd23ad07a540",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "471f9b6aef729e4d",
+  "source_url": "https://algomatictrading.substack.com/p/inside-the-portfolio-may-2026",
+  "published_at": "2026-05-31T07:31:22Z",
+  "title": "Inside the Portfolio - May 2026",
+  "language": "en",
+  "quoted_text": "May was relatively quiet from an activity perspective, though not necessarily from a portfolio perspective. The number of trades remained low and most of the realized activity came in short bursts rather than through continuous participation.",
+  "asset_class": "equity",
+  "assets": [
+    "FTSE"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "FTSE",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

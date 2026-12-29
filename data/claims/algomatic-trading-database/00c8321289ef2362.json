@@ -1,0 +1,53 @@
+{
+  "claim_id": "00c8321289ef2362",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "64390861d10c3887",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-7-the-ultimate-gold-portfolio",
+  "published_at": "2026-04-19T07:02:52Z",
+  "title": "Portfolio #7: The Ultimate Gold Portfolio + Anniversary Sale",
+  "language": "en",
+  "quoted_text": "Upcoming Strategy (4H) A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend. It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price. How They Complement Each Other",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend. It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price.",
+  "exit_rule": "It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

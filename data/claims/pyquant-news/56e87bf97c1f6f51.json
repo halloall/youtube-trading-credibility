@@ -33,6 +33,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -50,13 +51,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "price",
+      "indicator": null,
       "operator": "below",
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Maybe you buy when a short-term average price crosses above a long-term average, and sell when it crosses below."
+      "text": "and sell when it crosses below."
     }
   },
   "testability": "not_testable",

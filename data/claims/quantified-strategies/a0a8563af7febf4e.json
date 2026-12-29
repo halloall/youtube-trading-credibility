@@ -44,18 +44,19 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
         "period": null,
         "value": null,
-        "text": "If you already use short RSI, compare the signals on the same dates to understand what Williams %R adds."
+        "text": "Williams %R compares the close with the high-to-low range over a recent lookback."
       }
     ],
     "stop_rule": null,

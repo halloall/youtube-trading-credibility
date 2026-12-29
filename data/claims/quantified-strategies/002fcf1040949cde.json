@@ -1,0 +1,61 @@
+{
+  "claim_id": "002fcf1040949cde",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a9f1acac795c2e87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "published_at": "2026-11-12T20:56:00Z",
+  "title": "4 QQQ trading strategies (Backtested with Settings)",
+  "language": "en",
+  "quoted_text": "This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness. The exponential moving average (EMA) adds a trend filter. The rolling volume-weighted average price (VWAP) sets a minimum discount against a recent price benchmark. At the daily close, check all three conditions:",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "ema",
+    "vwap",
+    "moving_average",
+    "pullback",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

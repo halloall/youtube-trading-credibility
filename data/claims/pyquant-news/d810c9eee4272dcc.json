@@ -42,6 +42,7 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "AAPL",
     "timeframe": null,
@@ -59,13 +60,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "MA",
+      "indicator": null,
       "operator": "below",
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "A moving average crossover strategy involves buying when a short-term moving average crosses above a long-term moving average and selling when it crosses below."
+      "text": "and selling when it crosses below."
     }
   },
   "testability": "partly_testable",

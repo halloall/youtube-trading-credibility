@@ -1505,6 +1505,13 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
             prior[lookback:] = ctx["high"][:-lookback]
         finite = np.isfinite(c) & np.isfinite(prior)
         return finite & (c > prior)
+    if kind == "prev_close_exit":
+        lookback = int(block.get("lookback", dflt.PREV_CLOSE_LOOKBACK))
+        prior = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            prior[lookback:] = c[:-lookback]
+        finite = np.isfinite(c) & np.isfinite(prior)
+        return finite & (c > prior)
     if kind == "williams_r_exit":
         wr = _williams_r(ctx["high"], ctx["low"], c, int(block.get("period", 14)))
         return _compare(wr, str(block["op"]), float(block["value"]))
@@ -1660,6 +1667,11 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "sequential_legs_exit",
         )
     )
+    ctx["exit_next_open_masks"] = [
+        (str(b.get("block")), _rule_exit_mask(b, ctx))
+        for b in spec["exit"]
+        if b.get("block") == "prev_close_exit"
+    ]
     seq_block = _sequential_block(spec)
     ctx["sequential"] = _prepare_sequential(ctx, seq_block) if seq_block is not None else None
     stop = spec["stop"]
@@ -2526,8 +2538,18 @@ def simulate_context(
                 position = pos
                 active_bar = True
 
-        # 2) Manage an open position during this bar: stop first (conservative),
-        # then target ladder, then close-in-profit / end-of-window.
+        # 2) Manage an open position during this bar: next-open exits from a
+        # previous close condition, then stop first (conservative), then target
+        # ladder, then close-in-profit / end-of-window.
+        if position is not None:
+            pos = position
+            for event_name, event_mask in ctx.get("exit_next_open_masks") or []:
+                if i > pos["entry_bar"] and i > 0 and bool(event_mask[i - 1]):
+                    active_bar = True
+                    exit_leg(pos, i, pos["remaining_size"], float(o[i]), event_name)
+                    close_position(pos, i)
+                    position = None
+                    break
         if position is not None:
             active_bar = True
             pos = position

@@ -35,6 +35,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -46,7 +47,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "plt.plot(data['SMA_50'], label='50-Day SMA', color='purple')"
+        "text": "plt.plot(data[data['Position_SMA'] == 1].index, data['SMA_20'][data['Position_SMA'] == 1], '^', markersize=10, color='green', lw=0, label='Buy Signal')"
       }
     ],
     "stop_rule": null,

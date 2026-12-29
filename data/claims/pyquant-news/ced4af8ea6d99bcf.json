@@ -36,6 +36,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -53,13 +54,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "SMA",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "For example, you could create a strategy that buys when both the SMA and MACD signals indicate a buy, and sells when both indicate a sell."
+      "text": "and sells when both indicate a sell."
     }
   },
   "testability": "not_testable",

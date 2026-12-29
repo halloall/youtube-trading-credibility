@@ -47,6 +47,7 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "weekly",
@@ -72,13 +73,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain."
+      "text": "exit can give back some of the gain."
     }
   },
   "testability": "testable",

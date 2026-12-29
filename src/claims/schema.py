@@ -44,6 +44,7 @@ CLAIM_FIELDS = (
     "filled_from_context",
     "context_fill_range",
     "context_fill_parts",
+    "field_source",
     "rules_normalised",
     "testability",
     "testability_reason",

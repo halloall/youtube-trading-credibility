@@ -35,11 +35,21 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We backtest buying at the close of August and selling at the close of September:"
+      }
+    ],
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
@@ -49,12 +59,12 @@
       "value": null,
       "unit": "price",
       "fraction": null,
-      "text": "We backtest buying at the close of August and selling at the close of September:"
+      "text": "and selling at the close of September:"
     }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition.",
-  "confidence": 0.4,
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -45,6 +45,7 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "AAPL",
     "timeframe": "daily",
@@ -63,12 +64,12 @@
     "target_rule": {
       "block": "exit_condition",
       "indicator": "MA",
-      "operator": "below",
+      "operator": "above",
       "period": 30.0,
       "value": null,
       "unit": "price",
       "fraction": null,
-      "text": "The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average."
+      "text": "and selling when the price is above its 30-day moving average."
     }
   },
   "testability": "testable",

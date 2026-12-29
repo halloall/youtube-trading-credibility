@@ -1,5 +1,27 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
+## One-field-short prose pass (2026-12-29): 9 new testable claims, 7 new specs, 3 ready specs run
+
+`data/backtest/summary.json`: **146 specs** = **72 done**, **5 no signal**, **69 blocked**, **0 not run**. Multiple-testing count: **72**. Re-extracted the five `web-*` channels with the widened prose patterns, re-clustered with the unchanged 14-day dedup (673 -> **676 testable claims**, 319 -> **325 clusters**), built specs for the **7 new complete untested clusters** from these channels (3 ready, 4 blocked), and reran all 72 ready specs through `scripts/backtest/run_all.py` (exit 0). Blocked totals: **62 rule**, **4 indicator**, **3 both**, **0 data-only** (was 59/3/3/0). No scoring threshold, band, per-channel cap, rule-text matching or dedup threshold changed; no new price data or paid/API calls. Five-channel testable claims: 162 -> **169** (+9 new testable records, 2 old performance-summary records reclassified `not_testable`; QS 112 -> 115, Algomatic 22 -> 26, PyQuant 26, Algorithmic Advantage 2, Hanguk 0).
+
+### New engine block and tests
+
+- `prev_close_exit` in `src/backtest/engine.py` with named constant `PREV_CLOSE_LOOKBACK = 1` in `src/backtest/defaults.py` and spec validation in `src/backtest/spec.py`: exits at the next bar's open when the previous bar's close is above the preceding close (Cutler rule). Tests: `tests/test_backtest_extra_blocks.py` (prev_close exit), `tests/test_backtest_event_blocks.py` (calendar month-end), and 5 new prose tests in `tests/claims/test_blog_prose.py`.
+
+### New specs and results
+
+| Spec id | Channel | Asset / timeframe | Trades | Win rate | Profit factor | Return | Max DD | Random pctl | IS / OOS |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `3e5764b3d4ffed5d` | Quantified Strategies | QQQ / 1d | 177 | 37.85% | 0.856 | -10.01% | 23.67% | 60.5% | -11.72% / +1.94% |
+| `d80724427ae8b260` | Quantified Strategies | SPY / 1d | 544 | 22.79% | 1.001 | +0.15% | 34.35% | 88.0% | -11.39% / +13.02% |
+| `5ee894fef00f3bb8` | Quantified Strategies | SPY / 1d | 397 | 31.99% | 0.603 | -41.13% | 42.85% | 10.0% | -32.05% / -13.36% |
+
+All three ready specs are counted (>= 20 trades) and use the documented default signal-bar extreme stop. New blocked specs: `ea5f0ca4c3070e77` (Algomatic FTSE, indicator RSI divergence unsupported), `41af7ed9e8b73882` (QS OPEX, generic calendar-week rule has no exact executable entry), `60ed419f58f29bf4` (PyQuant template prose, generic rule only), `9fd477726b3fa164` (QS QQQ, generic entry mention). The Algomatic linear-regression claims (`c075675a2ccc8c49`, `4563b15bebdf10db`) merged into the already-tested cluster `cl_09ec45767055` (existing spec `72f7f1619a73a26d`), so no duplicate spec was built. `2386e01ae331dfd9`/`d8208a17211fa391` performance summaries are `not_testable`; old summary spec `992699b95352972a` stays as a blocked file.
+
+### Scorecards, site and queue
+
+Scorecards rebuilt: Quantified Strategies black **19.17** (27 tested claims, 8,167 trades; was 19.15 / 24 / 7,049); others unchanged (Algorithmic Advantage gray 58.13 1/196, PyQuant black 31.23 7/3,528, Algomatic gray 24.39 2/807, Rumers black 14.53 3/870, 罗尼 black 6.95 3/2,353, 投机 black 2.21 20/25,739, Hanguk gray 0/0). Forward bands rebuilt and unchanged (9 channels). Site rebuilt: **106 pages**, 25 channels, **63 tested claims**, **41,660 trades**, 72 tested-rule rows, 79 rule cards. Queue (`docs/test-priority.md`): 325 clusters = 320 eligible, 179 waiting (176 投机实验室 + 3 罗尼交易指南), 138 covered, 3 held back black-band repeats, 5 incomplete; credible written channels have 0 waiting.
+
 ## Free written-archive mining pass (2026-12-29): 65 free posts fetched, 111 new claims, 1 new Keltner spec tested
 
 `data/backtest/summary.json`: **139 specs** = **69 done**, **5 no signal**, **65 blocked**, **0 not run**. Multiple-testing count: **69**. This pass mined the free archives of the five `web-*` written channels, fetched 65 missing free posts, re-ran the committed claim extractor, clustering and 14-day dedup, added the Keltner entry and typical-price exit blocks with tests, and ran all 69 ready specs through `scripts/backtest/run_all.py` (exit 0). No scoring threshold, band, per-channel cap or rule-text matching changed. Blocked totals remain **59 rule**, **3 indicator**, **3 both**, **0 data-only**. No new price series or paid data was added.

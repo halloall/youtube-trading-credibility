@@ -49,6 +49,7 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -72,7 +73,7 @@
       "value": 0.025,
       "unit": "percent",
       "fraction": null,
-      "text": "From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP."
+      "text": "exit at the next bar’s open following a close at least 0.025% above VWAP."
     }
   },
   "testability": "testable",

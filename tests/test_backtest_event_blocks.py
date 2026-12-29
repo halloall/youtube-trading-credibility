@@ -178,3 +178,14 @@ def test_resolver_prefers_daily_file_and_maps_gold_to_gld():
     assert make_specs._resolve_market("SPY", "daily", ROOT)[:3] == ("SPY", "yahoo", "1d")
     assert make_specs._resolve_market("GOLD", "daily", ROOT)[:3] == ("GLD", "yahoo", "1d")
     assert make_specs._resolve_market("USO", "daily", ROOT)[:3] == ("USO", "yahoo", "1d")
+
+
+def test_calendar_parser_handles_month_end_and_month_any():
+    assert make_specs._parse_calendar_rule(
+        "If we invest at the close on the second last trading of the month and sell at the close of the last trading day.",
+        mode="entry",
+    ) == {"rule": "nth_last_trading_day", "month": "any", "nth": 2}
+    assert make_specs._parse_calendar_rule(
+        "and sell at the close of the last trading day of the month.",
+        mode="exit",
+    ) == {"rule": "nth_last_trading_day", "month": "any", "nth": 1}

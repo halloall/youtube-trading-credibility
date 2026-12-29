@@ -1,0 +1,55 @@
+{
+  "claim_id": "e5fa4d225a43e28e",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ea8eca2e706eb98e",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/pairs-trading-guide-s-p-500-stocks",
+  "published_at": "2026-03-30T03:49:10Z",
+  "title": "PyQuant News: Pairs Trading Guide for S&P 500 Stocks",
+  "language": "en",
+  "quoted_text": "Identify Potential Pairs: Start by finding two stocks with a strong historical correlation. Use statistical tools like Pearson correlation coefficients and cointegration tests. Analyze Divergence: Monitor the price spread between the two stocks. Significant deviations from the historical mean spread signal potential trading opportunities.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-29T20:01:25+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2026-12-29T21:00:19+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -35,10 +35,10 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 ## Totals
 
-- Clusters total: 319
-- Clusters eligible (complete rule): 314
+- Clusters total: 325
+- Clusters eligible (complete rule): 320
 - Clusters waiting for a spec: 179
-- Clusters already covered by an existing spec (same cluster): 132
+- Clusters already covered by an existing spec (same cluster): 138
 - **Specs skipped because the creator has a black band and the idea repeats:** 3
 - Incomplete clusters (not eligible): 5
 
@@ -52,10 +52,10 @@ Skipped now because the creator has a black band and the idea repeats: **3**.
 
 | Creator | Credible? | Backtest band | Tested claims | Forward red? | Tier | Clusters | Eligible | Waiting | Held back (black repeat) | Already tested cluster | Incomplete |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Algomatic Trading Database | yes | gray | 2 | yes | 0 | 12 | 10 | 0 | 0 | 10 | 2 |
+| Algomatic Trading Database | yes | gray | 2 | yes | 0 | 13 | 11 | 0 | 0 | 11 | 2 |
 | The Algorithmic Advantage | yes | gray | 1 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
-| PyQuant News | yes | black | 7 | yes | 0 | 15 | 14 | 0 | 0 | 14 | 1 |
-| Quantified Strategies | yes | black | 24 | yes | 0 | 56 | 54 | 0 | 0 | 54 | 2 |
+| PyQuant News | yes | black | 7 | yes | 0 | 16 | 15 | 0 | 0 | 15 | 1 |
+| Quantified Strategies | yes | black | 27 | yes | 0 | 60 | 58 | 0 | 0 | 58 | 2 |
 | The Rumers | yes | black | 3 | yes | 0 | 9 | 9 | 0 | 0 | 9 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
 | 罗尼交易指南 | no | black | 3 | no | 2 | 15 | 15 | 3 | 0 | 12 | 0 |

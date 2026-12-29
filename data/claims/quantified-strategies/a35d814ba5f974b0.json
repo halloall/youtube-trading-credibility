@@ -42,6 +42,7 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -53,7 +54,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "The share price must be above $5."
+        "text": "Buy the stock at the close N trading days before it enters the index."
       }
     ],
     "stop_rule": null,

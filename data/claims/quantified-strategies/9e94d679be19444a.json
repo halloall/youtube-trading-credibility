@@ -43,6 +43,7 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -60,13 +61,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "open",
+      "indicator": "close",
       "operator": null,
       "period": null,
       "value": null,
       "unit": "price",
       "fraction": null,
-      "text": "For the one-day test, we buy at the open and sell at the close on the day before inclusion."
+      "text": "and sell at the close on the day before inclusion."
     }
   },
   "testability": "testable",

@@ -40,11 +40,20 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "RSI",
+        "operator": "cross_above",
+        "period": null,
+        "value": 30.0,
+        "text": "Buy when RSI crosses above 30 from below (oversold)"
+      },
       {
         "block": "crossover",
         "indicator": "RSI",
@@ -60,10 +69,10 @@
       "indicator": "RSI",
       "operator": "below",
       "period": null,
-      "value": null,
+      "value": 70.0,
       "unit": "price",
       "fraction": null,
-      "text": "Buy when RSI crosses above 30 from below (oversold) and sell when RSI crosses below 70 from above (overbought)."
+      "text": "and sell when RSI crosses below 70 from above (overbought)."
     }
   },
   "testability": "partly_testable",

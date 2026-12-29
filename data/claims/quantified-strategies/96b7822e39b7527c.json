@@ -1,0 +1,55 @@
+{
+  "claim_id": "96b7822e39b7527c",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "28e4936f5a05cb54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq",
+  "published_at": "2026-10-01T07:19:05Z",
+  "title": "We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best",
+  "language": "en",
+  "quoted_text": "But this was not true for every stock. Apple is the most notable exception. Its profit factor increased from: 3.08 buying at the close to: 3.36 buying at the next open The strongest next-open results among stocks with at least 100 trades were:",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "3.08 buying at the close 3.36 buying at the next open",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Its profit factor increased from: The strongest next-open results among stocks with at least 100 trades were:",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 100,
+    "period": null,
+    "raw": [
+      "100 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

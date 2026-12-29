@@ -43,6 +43,7 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -60,13 +61,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves."
+      "text": "exit rules, indicator settings, and equity curves."
     }
   },
   "testability": "testable",

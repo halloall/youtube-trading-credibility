@@ -42,6 +42,7 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -67,13 +68,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "RSI",
-      "operator": "below",
-      "period": 2.0,
+      "indicator": null,
+      "operator": "above",
+      "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80."
+      "text": "and sell when it crosses above 80."
     }
   },
   "testability": "testable",

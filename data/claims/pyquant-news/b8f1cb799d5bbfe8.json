@@ -33,6 +33,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -41,13 +42,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": "price",
       "operator": null,
       "period": null,
       "value": null,
       "unit": "price",
-      "fraction": 1.0,
-      "text": "All parameters of a strategy affect the result but only a few determine entry and exit dependent on the market price."
+      "fraction": null,
+      "text": "exit dependent on the market price."
     }
   },
   "testability": "not_testable",

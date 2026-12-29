@@ -1,0 +1,55 @@
+{
+  "claim_id": "1c2ba57e06216782",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6db27042d10066c0",
+  "source_url": "https://algomatictrading.substack.com/p/escape-discretionary-trading-automate",
+  "published_at": "2025-05-01T10:55:09Z",
+  "title": "Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins",
+  "language": "en",
+  "quoted_text": "By following this rule, it allows us traders to sleep a lot better Remember this strategy is a starting point. Consider optimizing the MACD and Hull MA periods for other markets or timeframes. Feel free to try other exit conditions. Want more algorithmic trading strategies? Join Algomatic Trading for new strategies every month. FULL CODE BELOW (ProRealTime):",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Feel free to try other exit conditions.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

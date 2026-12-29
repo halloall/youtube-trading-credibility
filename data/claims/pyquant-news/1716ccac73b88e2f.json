@@ -35,6 +35,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -46,19 +47,19 @@
         "operator": "cross_above",
         "period": null,
         "value": null,
-        "text": "First, we define a moving average crossover strategy, which involves buying when a short-term moving average crosses above a long-term moving average and selling when the opposite occurs."
+        "text": "First, we define a moving average crossover strategy, which involves buying when a short-term moving average crosses above a long-term moving average"
       }
     ],
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "MA",
-      "operator": "above",
+      "indicator": null,
+      "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "First, we define a moving average crossover strategy, which involves buying when a short-term moving average crosses above a long-term moving average and selling when the opposite occurs."
+      "text": "and selling when the opposite occurs."
     }
   },
   "testability": "not_testable",

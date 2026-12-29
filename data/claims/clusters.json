@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T19:50:11+00:00",
+  "generated_at": "2026-12-29T20:59:52+00:00",
   "source": "data/claims/index.jsonl",
-  "testable_claims": 669,
-  "cluster_count": 319,
+  "testable_claims": 676,
+  "cluster_count": 325,
   "thresholds": {
     "shingle_size": 3,
     "shingle_jaccard": 0.55,
@@ -24,9 +24,9 @@
     "algomatic-trading-database": {
       "channel": "Algomatic Trading Database",
       "channel_id": "web-algomatictrading",
-      "testable_claims": 22,
-      "clusters": 12,
-      "repeated_clusters": 6,
+      "testable_claims": 26,
+      "clusters": 13,
+      "repeated_clusters": 8,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
     },
@@ -52,7 +52,7 @@
       "channel": "PyQuant News",
       "channel_id": "web-pyquantnews",
       "testable_claims": 26,
-      "clusters": 15,
+      "clusters": 16,
       "repeated_clusters": 6,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
@@ -60,8 +60,8 @@
     "quantified-strategies": {
       "channel": "Quantified Strategies",
       "channel_id": "web-quantifiedstrategies",
-      "testable_claims": 112,
-      "clusters": 56,
+      "testable_claims": 115,
+      "clusters": 60,
       "repeated_clusters": 24,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
@@ -162,6 +162,7 @@
           "target_or_exit",
           "asset"
         ],
+        "field_source": "post_header",
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -321,6 +322,7 @@
           "target_or_exit",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "daily",
@@ -377,6 +379,120 @@
             "unit": null,
             "fraction": null,
             "text": "Step 2: Set Exit Conditions"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "algomatic-trading-database"
+      }
+    },
+    {
+      "cluster_id": "cl_09ec45767055",
+      "channel": "Algomatic Trading Database",
+      "channel_slug": "algomatic-trading-database",
+      "channel_id": "web-algomatictrading",
+      "representative_claim_id": "c075675a2ccc8c49",
+      "repeat_count": 3,
+      "member_claim_ids": [
+        "4563b15bebdf10db",
+        "72f7f1619a73a26d",
+        "c075675a2ccc8c49"
+      ],
+      "idea_key": "idea_d0ff516008c9",
+      "latest_date": "2025-05-28",
+      "date": "2025-05-28",
+      "newest_claim_id": "c075675a2ccc8c49",
+      "source_videos": [
+        "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy"
+      ],
+      "source_video_count": 1,
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. Exit the trade when the price closes above 5-period moving average.",
+      "completeness": 18,
+      "quote_length": 355,
+      "representative": {
+        "claim_id": "c075675a2ccc8c49",
+        "channel": "Algomatic Trading Database",
+        "channel_id": "web-algomatictrading",
+        "source_type": "blog",
+        "source_id": "8cd2d77446ebc0bc",
+        "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
+        "published_at": "2025-05-28T10:30:53Z",
+        "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+        "language": "en",
+        "quoted_text": "Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position. Exit variants: Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price.",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Entry: If both conditions are met, enter a long position.",
+        "exit_rule": "Exit variants: Exit the trade when the price closes above 5-period moving average.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "moving_average"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          69,
+          2429
+        ],
+        "context_fill_parts": [
+          "asset"
+        ],
+        "field_source": "post_header",
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "linreg_hook",
+              "indicator": "LINREG",
+              "operator": null,
+              "period": 3.0,
+              "value": null,
+              "text": "Look for a specific pattern in the 3-period linear regression slope."
+            },
+            {
+              "block": "pullback",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Ensure the current day's close is lower than the open, indicating a potential down day."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "MA",
+            "operator": "above",
+            "period": 5.0,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Exit the trade when the price closes above 5-period moving average."
           }
         },
         "testability": "testable",
@@ -462,6 +578,7 @@
           "target_or_exit",
           "asset"
         ],
+        "field_source": "post_header",
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -603,6 +720,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": "post_header",
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -656,6 +774,131 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "algomatic-trading-database"
+      }
+    },
+    {
+      "cluster_id": "cl_99c48e5810b0",
+      "channel": "Algomatic Trading Database",
+      "channel_slug": "algomatic-trading-database",
+      "channel_id": "web-algomatictrading",
+      "representative_claim_id": "ea5f0ca4c3070e77",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "a265da77929f591d",
+        "ea5f0ca4c3070e77"
+      ],
+      "idea_key": "idea_8cee74cd4fa2",
+      "latest_date": "2025-05-16",
+      "date": "2025-05-16",
+      "newest_claim_id": "ea5f0ca4c3070e77",
+      "source_videos": [
+        "https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse"
+      ],
+      "source_video_count": 1,
+      "asset": "FTSE",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "An opposing RSI Divergence signal appears. An opposing RSI Divergence signal appears. 5% stop-loss for long positions. This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator.",
+      "completeness": 22,
+      "quote_length": 336,
+      "representative": {
+        "claim_id": "ea5f0ca4c3070e77",
+        "channel": "Algomatic Trading Database",
+        "channel_id": "web-algomatictrading",
+        "source_type": "blog",
+        "source_id": "ad0cada53a5fb199",
+        "source_url": "https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse",
+        "published_at": "2025-05-16T12:03:04Z",
+        "title": "Strategy #3: Beat the FTSE 100 with 4 Simple Rules?",
+        "language": "en",
+        "quoted_text": "An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course, any strategy is just theory until it faces historical data.",
+        "asset_class": "equity",
+        "assets": [
+          "FTSE"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. 2.5% stop-loss for short positions.",
+        "exit_rule": "This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator.",
+        "stop_rule": "Stop-Loss: 5% stop-loss for long positions.",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "rsi",
+          "divergence"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "5% stop-loss for long positions. 2.5% stop-loss for short positions.",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "5%",
+            "2.5%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          486,
+          2826
+        ],
+        "context_fill_parts": [
+          "timeframe"
+        ],
+        "field_source": "post_header",
+        "rules_normalised": {
+          "asset": "FTSE",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "divergence",
+              "indicator": "RSI",
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "An opposing RSI Divergence signal appears."
+            },
+            {
+              "block": "indicator_condition",
+              "indicator": "RSI",
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "An opposing RSI Divergence signal appears."
+            }
+          ],
+          "stop_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 5.0,
+            "unit": "percent",
+            "text": "5% stop-loss for long positions."
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "RSI",
+            "operator": null,
+            "period": 1.0,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.9,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -734,6 +977,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "NQ",
           "timeframe": "daily",
@@ -846,6 +1090,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": "post_header",
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -954,6 +1199,7 @@
           "target_or_exit",
           "asset"
         ],
+        "field_source": "post_header",
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -1093,6 +1339,7 @@
           "stop",
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "DOW",
           "timeframe": "weekly",
@@ -1190,6 +1437,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -1235,7 +1483,7 @@
       "member_claim_ids": [
         "59e8a56be6858dfd"
       ],
-      "idea_key": "idea_adb3793ebe2a",
+      "idea_key": "idea_51fdd9996996",
       "latest_date": "2026-12-13",
       "date": "2026-12-13",
       "newest_claim_id": "59e8a56be6858dfd",
@@ -1246,7 +1494,7 @@
       "asset": "SPY",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.",
+      "rule_text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back.",
       "completeness": 11,
       "quote_length": 382,
       "representative": {
@@ -1287,6 +1535,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -1304,13 +1553,13 @@
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "close",
+            "indicator": "price",
             "operator": null,
             "period": null,
             "value": null,
             "unit": "price",
             "fraction": null,
-            "text": "You buy after a few down days or when the close is near the bottom of the day’s range, and you sell when the price bounces back."
+            "text": "sell when the price bounces back."
           }
         },
         "testability": "testable",
@@ -1332,7 +1581,7 @@
       "member_claim_ids": [
         "8fa4366805a035b1"
       ],
-      "idea_key": "idea_d8801a7b6b09",
+      "idea_key": "idea_8455d5d6acac",
       "latest_date": "2025-12-22",
       "date": "2025-12-22",
       "newest_claim_id": "8fa4366805a035b1",
@@ -1343,8 +1592,8 @@
       "asset": "GOLD",
       "timeframe": "daily",
       "direction": null,
-      "rule_text": "Detect momentum exhaustion before price snaps back. Multiple exit variants (trend-based & price-based)",
-      "completeness": 10,
+      "rule_text": "Identify a “hook” in the linear regression slope Multiple exit variants (trend-based & price-based)",
+      "completeness": 11,
       "quote_length": 250,
       "representative": {
         "claim_id": "8fa4366805a035b1",
@@ -1392,18 +1641,19 @@
           "asset",
           "timeframe"
         ],
+        "field_source": "post_header",
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "daily",
           "direction": null,
           "entry_blocks": [
             {
-              "block": "generic",
-              "indicator": null,
+              "block": "linreg_hook",
+              "indicator": "LINREG",
               "operator": null,
               "period": null,
               "value": null,
-              "text": "Detect momentum exhaustion before price snaps back."
+              "text": "Identify a “hook” in the linear regression slope"
             }
           ],
           "stop_rule": null,
@@ -1421,110 +1671,6 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.75,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "algomatic-trading-database"
-      }
-    },
-    {
-      "cluster_id": "cl_fdf3833f8918",
-      "channel": "Algomatic Trading Database",
-      "channel_slug": "algomatic-trading-database",
-      "channel_id": "web-algomatictrading",
-      "representative_claim_id": "72f7f1619a73a26d",
-      "repeat_count": 1,
-      "member_claim_ids": [
-        "72f7f1619a73a26d"
-      ],
-      "idea_key": "idea_348af25ea391",
-      "latest_date": "2025-05-28",
-      "date": "2025-05-28",
-      "newest_claim_id": "72f7f1619a73a26d",
-      "source_videos": [
-        "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy"
-      ],
-      "source_video_count": 1,
-      "asset": "QQQ",
-      "timeframe": "daily",
-      "direction": "long",
-      "rule_text": "Add this entry filter on top: the current day's candle is red. I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100.",
-      "completeness": 9,
-      "quote_length": 359,
-      "representative": {
-        "claim_id": "72f7f1619a73a26d",
-        "channel": "Algomatic Trading Database",
-        "channel_id": "web-algomatictrading",
-        "source_type": "blog",
-        "source_id": "8cd2d77446ebc0bc",
-        "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
-        "published_at": "2025-05-28T10:30:53Z",
-        "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
-        "language": "en",
-        "quoted_text": "The current day's linear regression slope is higher than yesterday's. Yesterday's linear regression slope is lower than the day before yesterday 's. 3. Add this entry filter on top: the current day's candle is red. 4. If all the above conditions are met, enter a long position at market. You can use this extra parameter but in my opinion, it’s not necessary:",
-        "asset_class": "etf",
-        "assets": [
-          "QQQ"
-        ],
-        "timeframe": "daily",
-        "direction": "long",
-        "regime": null,
-        "entry_rule": "Add this entry filter on top: the current day's candle is red. If all the above conditions are met, enter a long position at market.",
-        "exit_rule": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100. Exit the trade when the price closes above 5-period moving average.",
-        "stop_rule": null,
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [],
-        "costs_mentioned": false,
-        "claimed_result": null,
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": []
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          694,
-          3056
-        ],
-        "context_fill_parts": [
-          "timeframe",
-          "exit",
-          "target_or_exit",
-          "asset"
-        ],
-        "rules_normalised": {
-          "asset": "QQQ",
-          "timeframe": "daily",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "generic",
-              "indicator": null,
-              "operator": null,
-              "period": null,
-              "value": null,
-              "text": "Add this entry filter on top: the current day's candle is red."
-            }
-          ],
-          "stop_rule": null,
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": null,
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": null,
-            "fraction": null,
-            "text": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100."
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.7,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -1594,6 +1740,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -1690,6 +1837,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -3613,6 +3761,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "AAPL",
           "timeframe": "daily",
@@ -3684,7 +3833,7 @@
         "1f8dcaf0f4b7d1c0",
         "c41f24d6be0f8d32"
       ],
-      "idea_key": "idea_e9d305692d70",
+      "idea_key": "idea_8efab7ce788f",
       "latest_date": "2026-03-30",
       "date": "2026-03-30",
       "newest_claim_id": "c41f24d6be0f8d32",
@@ -3695,8 +3844,8 @@
       "asset": "AAPL",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average. The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average. The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average.",
-      "completeness": 22,
+      "rule_text": "The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average.",
+      "completeness": 16,
       "quote_length": 323,
       "representative": {
         "claim_id": "1f8dcaf0f4b7d1c0",
@@ -3742,6 +3891,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "AAPL",
           "timeframe": "daily",
@@ -3753,27 +3903,19 @@
               "operator": "below",
               "period": 30.0,
               "value": null,
-              "text": "The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average."
-            },
-            {
-              "block": "indicator_condition",
-              "indicator": "MA",
-              "operator": "above",
-              "period": 30.0,
-              "value": null,
-              "text": "The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average."
+              "text": "The strategy involves buying a stock when its price is below its 30-day moving average"
             }
           ],
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
             "indicator": "MA",
-            "operator": "below",
+            "operator": "above",
             "period": 30.0,
             "value": null,
             "unit": "price",
             "fraction": null,
-            "text": "The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average."
+            "text": "and selling when the price is above its 30-day moving average."
           }
         },
         "testability": "testable",
@@ -3786,104 +3928,101 @@
       }
     },
     {
-      "cluster_id": "cl_05600d771530",
+      "cluster_id": "cl_d436286fd4b2",
       "channel": "PyQuant News",
       "channel_slug": "pyquant-news",
       "channel_id": "web-pyquantnews",
-      "representative_claim_id": "e7c0dd3354c26112",
-      "repeat_count": 3,
+      "representative_claim_id": "318537e983c70a24",
+      "repeat_count": 2,
       "member_claim_ids": [
-        "60ed419f58f29bf4",
-        "87b1d8fd9b58ec79",
-        "e7c0dd3354c26112"
+        "318537e983c70a24",
+        "4f30b1fca4af0e6b"
       ],
-      "idea_key": "idea_4fa27e49031a",
-      "latest_date": "2025-08-23",
-      "date": "2025-08-23",
-      "newest_claim_id": "e7c0dd3354c26112",
+      "idea_key": "idea_5bc6ff69ed86",
+      "latest_date": "2026-03-30",
+      "date": "2026-03-30",
+      "newest_claim_id": "4f30b1fca4af0e6b",
       "source_videos": [
-        "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits"
+        "https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data"
       ],
       "source_video_count": 1,
-      "asset": "TLT",
+      "asset": "BTC",
       "timeframe": "daily",
-      "direction": "short",
-      "rule_text": "This cell fills in our templates for when we will close out long and short trades. This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset.",
+      "direction": "long",
+      "rule_text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
       "completeness": 12,
-      "quote_length": 323,
+      "quote_length": 392,
       "representative": {
-        "claim_id": "e7c0dd3354c26112",
+        "claim_id": "318537e983c70a24",
         "channel": "PyQuant News",
         "channel_id": "web-pyquantnews",
         "source_type": "blog",
-        "source_id": "7f74b2e916b723b3",
-        "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits",
-        "published_at": "2025-08-23T00:00:00Z",
-        "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+        "source_id": "ed5a05fba2144364",
+        "source_url": "https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data",
+        "published_at": "2026-03-30T03:37:34Z",
+        "title": "PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data",
         "language": "en",
-        "quoted_text": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset. This cell fills in our trading signal templates: opening long and short trades at the planned times. This cell fills in our templates for when we will close out long and short trades.",
-        "asset_class": "etf",
+        "quoted_text": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below. Backtesting this strategy on Bitcoin data from 2015 to 2020 shows a cumulative return of 150%, with a Sharpe ratio of 1.2.",
+        "asset_class": "crypto",
         "assets": [
-          "TLT",
-          "SPY"
+          "BTC"
         ],
         "timeframe": "daily",
         "direction": "both",
         "regime": null,
-        "entry_rule": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset.",
-        "exit_rule": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset.",
+        "entry_rule": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
+        "exit_rule": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
         "stop_rule": null,
         "target_rule": null,
         "risk_rule": null,
-        "filters": [],
+        "filters": [
+          "moving_average"
+        ],
         "costs_mentioned": false,
-        "claimed_result": null,
+        "claimed_result": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. Backtesting this strategy on Bitcoin data from 2015 to 2020 shows a cumulative return of 150%, with a Sharpe ratio of 1.2.",
         "claimed_numbers": {
           "win_rate_pct": null,
-          "return_pct": null,
+          "return_pct": 150.0,
           "multiple": null,
           "trade_count": null,
           "period": null,
-          "raw": []
+          "raw": [
+            "150%"
+          ]
         },
-        "filled_from_context": true,
-        "context_fill_range": [
-          2411,
-          4735
-        ],
-        "context_fill_parts": [
-          "asset",
-          "timeframe"
-        ],
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
-          "asset": "TLT",
+          "asset": "BTC",
           "timeframe": "daily",
-          "direction": "short",
+          "direction": "long",
           "entry_blocks": [
             {
-              "block": "generic",
-              "indicator": null,
-              "operator": null,
+              "block": "crossover",
+              "indicator": "MA",
+              "operator": "cross_above",
               "period": null,
               "value": null,
-              "text": "This cell fills in our templates for when we will close out long and short trades."
+              "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a"
             }
           ],
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "entry",
-            "operator": null,
+            "indicator": null,
+            "operator": "below",
             "period": null,
             "value": null,
-            "unit": "price",
-            "fraction": 1.0,
-            "text": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset."
+            "unit": null,
+            "fraction": null,
+            "text": "sell signal is generated when it crosses below."
           }
         },
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.7,
+        "confidence": 0.8,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -3901,7 +4040,7 @@
         "99f40652e5f09068",
         "da08cc56fd3b8ff1"
       ],
-      "idea_key": "idea_8d2226cbd611",
+      "idea_key": "idea_358a827df279",
       "latest_date": "2026-04-04",
       "date": "2026-04-04",
       "newest_claim_id": "da08cc56fd3b8ff1",
@@ -3912,8 +4051,8 @@
       "asset": "AAPL",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below. The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below. The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below.",
-      "completeness": 19,
+      "rule_text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below.",
+      "completeness": 12,
       "quote_length": 359,
       "representative": {
         "claim_id": "99f40652e5f09068",
@@ -3960,6 +4099,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "AAPL",
           "timeframe": "daily",
@@ -3971,133 +4111,24 @@
               "operator": "cross_above",
               "period": null,
               "value": null,
-              "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below."
-            },
-            {
-              "block": "crossover",
-              "indicator": "SMA",
-              "operator": "cross_below",
-              "period": null,
-              "value": null,
-              "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below."
+              "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA"
             }
           ],
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "SMA",
+            "indicator": null,
             "operator": "below",
             "period": null,
             "value": null,
-            "unit": "price",
+            "unit": null,
             "fraction": null,
-            "text": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below."
+            "text": "and selling when it crosses below."
           }
         },
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.75,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "pyquant-news"
-      }
-    },
-    {
-      "cluster_id": "cl_d436286fd4b2",
-      "channel": "PyQuant News",
-      "channel_slug": "pyquant-news",
-      "channel_id": "web-pyquantnews",
-      "representative_claim_id": "318537e983c70a24",
-      "repeat_count": 2,
-      "member_claim_ids": [
-        "318537e983c70a24",
-        "4f30b1fca4af0e6b"
-      ],
-      "idea_key": "idea_162ed7d0481e",
-      "latest_date": "2026-03-30",
-      "date": "2026-03-30",
-      "newest_claim_id": "4f30b1fca4af0e6b",
-      "source_videos": [
-        "https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data"
-      ],
-      "source_video_count": 1,
-      "asset": "BTC",
-      "timeframe": "daily",
-      "direction": "long",
-      "rule_text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
-      "completeness": 14,
-      "quote_length": 392,
-      "representative": {
-        "claim_id": "318537e983c70a24",
-        "channel": "PyQuant News",
-        "channel_id": "web-pyquantnews",
-        "source_type": "blog",
-        "source_id": "ed5a05fba2144364",
-        "source_url": "https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data",
-        "published_at": "2026-03-30T03:37:34Z",
-        "title": "PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data",
-        "language": "en",
-        "quoted_text": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below. Backtesting this strategy on Bitcoin data from 2015 to 2020 shows a cumulative return of 150%, with a Sharpe ratio of 1.2.",
-        "asset_class": "crypto",
-        "assets": [
-          "BTC"
-        ],
-        "timeframe": "daily",
-        "direction": "both",
-        "regime": null,
-        "entry_rule": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
-        "exit_rule": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below.",
-        "stop_rule": null,
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [
-          "moving_average"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": "In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. Backtesting this strategy on Bitcoin data from 2015 to 2020 shows a cumulative return of 150%, with a Sharpe ratio of 1.2.",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": 150.0,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": [
-            "150%"
-          ]
-        },
-        "filled_from_context": false,
-        "context_fill_range": null,
-        "context_fill_parts": [],
-        "rules_normalised": {
-          "asset": "BTC",
-          "timeframe": "daily",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "crossover",
-              "indicator": "MA",
-              "operator": "cross_above",
-              "period": null,
-              "value": null,
-              "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a"
-            }
-          ],
-          "stop_rule": null,
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "MA",
-            "operator": "below",
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.8,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -4115,7 +4146,7 @@
         "c0db376fafd2b387",
         "e6e8d17e140af61c"
       ],
-      "idea_key": "idea_dce0cd4b46a0",
+      "idea_key": "idea_ece1171e43e8",
       "latest_date": "2026-03-30",
       "date": "2026-03-30",
       "newest_claim_id": "e6e8d17e140af61c",
@@ -4126,7 +4157,7 @@
       "asset": "TLT",
       "timeframe": "daily",
       "direction": "both",
-      "rule_text": "At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT. At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT.",
+      "rule_text": "At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts. At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT.",
       "completeness": 11,
       "quote_length": 393,
       "representative": {
@@ -4167,6 +4198,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "TLT",
           "timeframe": "daily",
@@ -4178,7 +4210,7 @@
               "operator": null,
               "period": null,
               "value": null,
-              "text": "At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT."
+              "text": "At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts."
             }
           ],
           "stop_rule": null,
@@ -4191,6 +4223,111 @@
             "unit": "price",
             "fraction": null,
             "text": "At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "pyquant-news"
+      }
+    },
+    {
+      "cluster_id": "cl_1b68c17af3e9",
+      "channel": "PyQuant News",
+      "channel_slug": "pyquant-news",
+      "channel_id": "web-pyquantnews",
+      "representative_claim_id": "60ed419f58f29bf4",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "60ed419f58f29bf4",
+        "87b1d8fd9b58ec79"
+      ],
+      "idea_key": "idea_04c1fd47f0ac",
+      "latest_date": "2025-08-23",
+      "date": "2025-08-23",
+      "newest_claim_id": "87b1d8fd9b58ec79",
+      "source_videos": [
+        "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits"
+      ],
+      "source_video_count": 1,
+      "asset": "TLT",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "This cell fills in our templates for when we will close out long and short trades. All our trading signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits on both tickers and both long and short directions.",
+      "completeness": 10,
+      "quote_length": 398,
+      "representative": {
+        "claim_id": "60ed419f58f29bf4",
+        "channel": "PyQuant News",
+        "channel_id": "web-pyquantnews",
+        "source_type": "blog",
+        "source_id": "7f74b2e916b723b3",
+        "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits",
+        "published_at": "2025-08-23T00:00:00Z",
+        "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+        "language": "en",
+        "quoted_text": "This cell fills in our templates for when we will close out long and short trades. This cell organizes all trading signals into a clear table, making further analysis more straightforward. All our trading signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits on both tickers and both long and short directions. This is the input that vectorbt expects.",
+        "asset_class": "etf",
+        "assets": [
+          "TLT",
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "This cell fills in our templates for when we will close out long and short trades. All our trading signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits on both tickers and both long and short directions.",
+        "exit_rule": "All our trading signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits on both tickers and both long and short directions.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          2654,
+          5046
+        ],
+        "context_fill_parts": [
+          "asset",
+          "timeframe"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "TLT",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "This cell fills in our templates for when we will close out long and short trades."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": 1.0,
+            "text": "All our trading signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits on both tickers and both long and short directions."
           }
         },
         "testability": "testable",
@@ -4272,6 +4409,7 @@
           "target_or_exit",
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -4325,7 +4463,7 @@
       "member_claim_ids": [
         "3ace55e26575b86a"
       ],
-      "idea_key": "idea_7e2a7e33fc0e",
+      "idea_key": "idea_d11cd5b69462",
       "latest_date": "2026-03-30",
       "date": "2026-03-30",
       "newest_claim_id": "3ace55e26575b86a",
@@ -4336,8 +4474,8 @@
       "asset": "AAPL",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average and sell when it crosses below.",
-      "completeness": 19,
+      "rule_text": "For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average and sell when it crosses below.",
+      "completeness": 17,
       "quote_length": 351,
       "representative": {
         "claim_id": "3ace55e26575b86a",
@@ -4384,6 +4522,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "AAPL",
           "timeframe": "daily",
@@ -4409,13 +4548,13 @@
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "SMA",
+            "indicator": null,
             "operator": "below",
             "period": null,
             "value": null,
-            "unit": "price",
+            "unit": null,
             "fraction": null,
-            "text": "For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average and sell when it crosses below."
+            "text": "and sell when it crosses below."
           }
         },
         "testability": "testable",
@@ -4496,6 +4635,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "1h",
@@ -4606,6 +4746,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -4710,6 +4851,7 @@
           "stop",
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "TSLA",
           "timeframe": "1h",
@@ -4806,6 +4948,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -4909,6 +5052,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "AAPL",
           "timeframe": "daily",
@@ -5015,6 +5159,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "1h",
@@ -5122,6 +5267,7 @@
           "timeframe",
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "MSFT",
           "timeframe": "daily",
@@ -5158,12 +5304,116 @@
       }
     },
     {
-      "cluster_id": "cl_bbec2c7ccdac",
+      "cluster_id": "cl_06114fcec4a0",
+      "channel": "PyQuant News",
+      "channel_slug": "pyquant-news",
+      "channel_id": "web-pyquantnews",
+      "representative_claim_id": "e7c0dd3354c26112",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "e7c0dd3354c26112"
+      ],
+      "idea_key": "idea_dff9721472be",
+      "latest_date": "2025-08-23",
+      "date": "2025-08-23",
+      "newest_claim_id": "e7c0dd3354c26112",
+      "source_videos": [
+        "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits"
+      ],
+      "source_video_count": 1,
+      "asset": "TLT",
+      "timeframe": "daily",
+      "direction": "short",
+      "rule_text": "This cell fills in our templates for when we will close out long and short trades. exit signals for both long and short positions on each asset.",
+      "completeness": 9,
+      "quote_length": 323,
+      "representative": {
+        "claim_id": "e7c0dd3354c26112",
+        "channel": "PyQuant News",
+        "channel_id": "web-pyquantnews",
+        "source_type": "blog",
+        "source_id": "7f74b2e916b723b3",
+        "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits",
+        "published_at": "2025-08-23T00:00:00Z",
+        "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+        "language": "en",
+        "quoted_text": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset. This cell fills in our trading signal templates: opening long and short trades at the planned times. This cell fills in our templates for when we will close out long and short trades.",
+        "asset_class": "etf",
+        "assets": [
+          "TLT",
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset.",
+        "exit_rule": "This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions on each asset.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          2411,
+          4735
+        ],
+        "context_fill_parts": [
+          "asset",
+          "timeframe"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "TLT",
+          "timeframe": "daily",
+          "direction": "short",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "This cell fills in our templates for when we will close out long and short trades."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "exit signals for both long and short positions on each asset."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "pyquant-news"
+      }
+    },
+    {
+      "cluster_id": "cl_1b6fff81a878",
       "channel": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
       "channel_id": "web-quantifiedstrategies",
       "representative_claim_id": "1d4909dc59397bb2",
-      "repeat_count": 9,
+      "repeat_count": 8,
       "member_claim_ids": [
         "1d4909dc59397bb2",
         "24079844098813ae",
@@ -5172,7 +5422,6 @@
         "42afae44046413c2",
         "8bbbfa544d11d34a",
         "9f0f91ea1eff81ac",
-        "9fd477726b3fa164",
         "ed1eb955eaef95ce"
       ],
       "idea_key": "idea_285c744e782f",
@@ -5241,6 +5490,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -5368,6 +5618,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -5475,6 +5726,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -5585,6 +5837,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -5634,7 +5887,7 @@
         "87699d90fd0fb1e7",
         "c7f82bf75c01585e"
       ],
-      "idea_key": "idea_9c93e492354a",
+      "idea_key": "idea_23254057244a",
       "latest_date": "2026-12-02",
       "date": "2026-12-02",
       "newest_claim_id": "c7f82bf75c01585e",
@@ -5645,8 +5898,8 @@
       "asset": "SPY",
       "timeframe": "daily",
       "direction": "short",
-      "rule_text": "Backtest #2: Short selling below the 200-day moving average SPY must close below its 200-day moving average before we initiate a short position. Cover the short position at the close of the following trading day.",
-      "completeness": 20,
+      "rule_text": "SPY must close below its 200-day moving average before we initiate a short position. Cover the short position at the close of the following trading day.",
+      "completeness": 14,
       "quote_length": 383,
       "representative": {
         "claim_id": "1162491b1c5cf85a",
@@ -5693,19 +5946,12 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
           "direction": "short",
           "entry_blocks": [
-            {
-              "block": "indicator_condition",
-              "indicator": "MA",
-              "operator": "below",
-              "period": 200.0,
-              "value": null,
-              "text": "Backtest #2: Short selling below the 200-day moving average"
-            },
             {
               "block": "indicator_condition",
               "indicator": "MA",
@@ -5810,6 +6056,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -5909,6 +6156,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -6016,6 +6264,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "daily",
@@ -6140,6 +6389,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "daily",
@@ -6255,6 +6505,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -6369,6 +6620,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "1m",
@@ -6414,134 +6666,6 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.9,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "quantified-strategies"
-      }
-    },
-    {
-      "cluster_id": "cl_321ceeaa7cc3",
-      "channel": "Quantified Strategies",
-      "channel_slug": "quantified-strategies",
-      "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "992699b95352972a",
-      "repeat_count": 2,
-      "member_claim_ids": [
-        "5e16aa299fcd1a25",
-        "992699b95352972a"
-      ],
-      "idea_key": "idea_8a3e4d779029",
-      "latest_date": "2026-03-05",
-      "date": "2026-03-05",
-      "newest_claim_id": "992699b95352972a",
-      "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/etf-trading-strategies"
-      ],
-      "source_video_count": 1,
-      "asset": "QQQ",
-      "timeframe": "daily",
-      "direction": "short",
-      "rule_text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. A higher close can trigger an exit even if the position is still losing money.",
-      "completeness": 20,
-      "quote_length": 340,
-      "representative": {
-        "claim_id": "992699b95352972a",
-        "channel": "Quantified Strategies",
-        "channel_id": "web-quantifiedstrategies",
-        "source_type": "blog",
-        "source_id": "a952af9f48533d09",
-        "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
-        "published_at": "2026-03-05T14:06:00Z",
-        "title": "146 ETF Trading Strategies (Settings And Rules)",
-        "language": "en",
-        "quoted_text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified.",
-        "asset_class": "etf",
-        "assets": [
-          "QQQ"
-        ],
-        "timeframe": "daily",
-        "direction": "short",
-        "regime": null,
-        "entry_rule": "A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified.",
-        "exit_rule": "A higher close can trigger an exit even if the position is still losing money.",
-        "stop_rule": null,
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [
-          "rsi",
-          "pullback",
-          "volume",
-          "trend"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions.",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": 215,
-          "period": null,
-          "raw": [
-            "0.06%",
-            "215 trades"
-          ]
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          1353,
-          3693
-        ],
-        "context_fill_parts": [
-          "exit",
-          "target_or_exit",
-          "asset"
-        ],
-        "rules_normalised": {
-          "asset": "QQQ",
-          "timeframe": "daily",
-          "direction": "short",
-          "entry_blocks": [
-            {
-              "block": "pullback",
-              "indicator": "RSI",
-              "operator": null,
-              "period": null,
-              "value": null,
-              "text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs."
-            },
-            {
-              "block": "indicator_condition",
-              "indicator": "RSI",
-              "operator": null,
-              "period": null,
-              "value": null,
-              "text": "A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs."
-            },
-            {
-              "block": "indicator_condition",
-              "indicator": "RSI",
-              "operator": null,
-              "period": null,
-              "value": null,
-              "text": "A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions."
-            }
-          ],
-          "stop_rule": null,
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "close",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "A higher close can trigger an exit even if the position is still losing money."
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.8,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -6617,6 +6741,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -6661,6 +6786,119 @@
       }
     },
     {
+      "cluster_id": "cl_2fe533d5a962",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "bb98d46fa212b651",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "55609cfcf04cb1ca",
+        "bb98d46fa212b651"
+      ],
+      "idea_key": "idea_6f3797adc02a",
+      "latest_date": "2026-05-18",
+      "date": "2026-05-18",
+      "newest_claim_id": "bb98d46fa212b651",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/trading-strategies"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Buy SPY when the two-day RSI crosses below 10 Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80.",
+      "completeness": 18,
+      "quote_length": 379,
+      "representative": {
+        "claim_id": "bb98d46fa212b651",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "6638bddf6852aca2",
+        "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+        "published_at": "2026-05-18T10:00:00Z",
+        "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+        "language": "en",
+        "quoted_text": "2. Mean reversion Mean reversion starts with the idea that some unusually sharp moves partly reverse. A short lookback on the Relative Strength Index, or RSI, gives traders one way to measure that short-term weakness. SPY RSI(2) backtest. Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80. The archive uses closing prices for both entries and exits.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80.",
+        "exit_rule": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80. The archive uses closing prices for both entries and exits.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "rsi"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1858,
+          4238
+        ],
+        "context_fill_parts": [
+          "timeframe"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "crossover",
+              "indicator": "RSI",
+              "operator": "cross_below",
+              "period": null,
+              "value": 10.0,
+              "text": "Buy SPY when the two-day RSI crosses below 10"
+            },
+            {
+              "block": "crossover",
+              "indicator": "RSI",
+              "operator": "cross_below",
+              "period": null,
+              "value": null,
+              "text": "Buy SPY when the two-day RSI crosses below 10"
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "and sell when it crosses above 80."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
       "cluster_id": "cl_5d14b6d491c1",
       "channel": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
@@ -6671,7 +6909,7 @@
         "1247869344578033",
         "b5ef2243a76d7b93"
       ],
-      "idea_key": "idea_c9b3f27923fc",
+      "idea_key": "idea_923ba6193abc",
       "latest_date": "2026-02-23",
       "date": "2026-02-23",
       "newest_claim_id": "b5ef2243a76d7b93",
@@ -6682,7 +6920,7 @@
       "asset": "SPY",
       "timeframe": "daily",
       "direction": "both",
-      "rule_text": "Entry Signals: A long position is taken when the price breaks above the Upper Boundary, signaling strong buying pressure. A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity. Stop Loss: The Volume Weighted Average Price (VWAP) serves as a protective stop.",
+      "rule_text": "Entry Signals: A long position is taken when the price breaks above the Upper Boundary, signaling strong buying pressure. A short position is entered when the price drops below the Lower Boundary, signaling unusual Stop Loss: The Volume Weighted Average Price (VWAP) serves as a protective stop.",
       "completeness": 18,
       "quote_length": 376,
       "representative": {
@@ -6731,6 +6969,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -6750,7 +6989,7 @@
               "operator": "below",
               "period": null,
               "value": null,
-              "text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity."
+              "text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual"
             }
           ],
           "stop_rule": {
@@ -6774,101 +7013,96 @@
       }
     },
     {
-      "cluster_id": "cl_4bac5c4dcd6a",
+      "cluster_id": "cl_e30f89f371a9",
       "channel": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
       "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "6402cb3dff051450",
+      "representative_claim_id": "3e5764b3d4ffed5d",
       "repeat_count": 2,
       "member_claim_ids": [
-        "55609cfcf04cb1ca",
-        "6402cb3dff051450"
+        "3e5764b3d4ffed5d",
+        "8e081a0c5922ecc6"
       ],
-      "idea_key": "idea_e98e89a2eb46",
-      "latest_date": "2026-05-18",
-      "date": "2026-05-18",
-      "newest_claim_id": "6402cb3dff051450",
+      "idea_key": "idea_f667f7269edf",
+      "latest_date": "2026-03-05",
+      "date": "2026-03-05",
+      "newest_claim_id": "8e081a0c5922ecc6",
       "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/trading-strategies"
+        "https://quantifiedstrategies.substack.com/p/etf-trading-strategies"
       ],
       "source_video_count": 1,
-      "asset": "SPY",
+      "asset": "QQQ",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "Using monthly closes, enter long when the index crosses above its 10-month moving average. Exit when the monthly close is below the average.",
-      "completeness": 15,
-      "quote_length": 384,
+      "rule_text": "A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open.",
+      "completeness": 16,
+      "quote_length": 389,
       "representative": {
-        "claim_id": "6402cb3dff051450",
+        "claim_id": "3e5764b3d4ffed5d",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
         "source_type": "blog",
-        "source_id": "6638bddf6852aca2",
-        "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
-        "published_at": "2026-05-18T10:00:00Z",
-        "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+        "source_id": "a952af9f48533d09",
+        "source_url": "https://quantifiedstrategies.substack.com/p/etf-trading-strategies",
+        "published_at": "2026-03-05T14:06:00Z",
+        "title": "146 ETF Trading Strategies (Settings And Rules)",
         "language": "en",
-        "quoted_text": "Moving averages give you a consistent way to decide whether price is still above or below a longer-term reference point. S&P 500 backtest. Using monthly closes, enter long when the index crosses above its 10-month moving average. Exit when the monthly close is below the average. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+        "quoted_text": "One publicly available rule to reproduce. For the Cutler reversal, calculate three-day Cutler RSI from QQQ daily closes. A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money. ETF rotation and multi-asset allocation",
         "asset_class": "etf",
         "assets": [
-          "SPY"
+          "QQQ"
         ],
         "timeframe": "daily",
-        "direction": "long",
+        "direction": "short",
         "regime": null,
-        "entry_rule": "Using monthly closes, enter long when the index crosses above its 10-month moving average. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
-        "exit_rule": "Exit when the monthly close is below the average.",
+        "entry_rule": "A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open.",
+        "exit_rule": "After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money.",
         "stop_rule": null,
         "target_rule": null,
         "risk_rule": null,
         "filters": [
-          "moving_average"
+          "rsi"
         ],
         "costs_mentioned": false,
-        "claimed_result": "S&P 500 backtest. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+        "claimed_result": "A reading below 10 signals a purchase at the following open. A higher close can trigger an exit even if the position is still losing money.",
         "claimed_numbers": {
           "win_rate_pct": null,
-          "return_pct": 6.56,
+          "return_pct": null,
           "multiple": null,
-          "trade_count": null,
+          "trade_count": 10,
           "period": null,
           "raw": [
-            "6.56%",
-            "7.16%"
+            "10 signals"
           ]
         },
-        "filled_from_context": true,
-        "context_fill_range": [
-          1159,
-          3543
-        ],
-        "context_fill_parts": [
-          "timeframe"
-        ],
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
-          "asset": "SPY",
+          "asset": "QQQ",
           "timeframe": "daily",
           "direction": "long",
           "entry_blocks": [
             {
-              "block": "crossover",
-              "indicator": "MA",
-              "operator": "cross_above",
-              "period": 10.0,
-              "value": null,
-              "text": "Using monthly closes, enter long when the index crosses above its 10-month moving average."
+              "block": "indicator_condition",
+              "indicator": "RSI",
+              "operator": "below",
+              "period": 3.0,
+              "value": 10.0,
+              "text": "A reading below 10 signals a purchase at the following open."
             }
           ],
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
             "indicator": "close",
-            "operator": "below",
+            "operator": "above",
             "period": null,
             "value": null,
             "unit": "price",
             "fraction": null,
-            "text": "Exit when the monthly close is below the average."
+            "text": "After entry, wait for a daily close above the preceding close and sell at the next open."
           }
         },
         "testability": "testable",
@@ -6891,7 +7125,7 @@
         "1d1923f7bbd3860d",
         "cbc040232b8f111b"
       ],
-      "idea_key": "idea_f21fc9156314",
+      "idea_key": "idea_100bcc99d115",
       "latest_date": "2026-03-12",
       "date": "2026-03-12",
       "newest_claim_id": "cbc040232b8f111b",
@@ -6902,7 +7136,7 @@
       "asset": "QQQ",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually. However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride.",
+      "rule_text": "A standard 2-day RSI strategy (buying below 10 However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride.",
       "completeness": 14,
       "quote_length": 375,
       "representative": {
@@ -6955,6 +7189,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -6966,7 +7201,7 @@
               "operator": null,
               "period": 2.0,
               "value": null,
-              "text": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually."
+              "text": "A standard 2-day RSI strategy (buying below 10"
             }
           ],
           "stop_rule": null,
@@ -7001,7 +7236,7 @@
         "1f566cb1bc01b34c",
         "26d5c0d8ef27f1b8"
       ],
-      "idea_key": "idea_d8af64964189",
+      "idea_key": "idea_6dc3008f70b3",
       "latest_date": "2026-03-12",
       "date": "2026-03-12",
       "newest_claim_id": "26d5c0d8ef27f1b8",
@@ -7012,7 +7247,7 @@
       "asset": "GOLD",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually. However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride.",
+      "rule_text": "A standard 2-day RSI strategy (buying below 10 However, using the “QS Exit”, selling when the close is higher than yesterday’s high, provides a much smoother ride.",
       "completeness": 14,
       "quote_length": 360,
       "representative": {
@@ -7064,6 +7299,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "daily",
@@ -7075,7 +7311,7 @@
               "operator": null,
               "period": 2.0,
               "value": null,
-              "text": "A standard 2-day RSI strategy (buying below 10 and selling above 80) yields roughly 9% annually."
+              "text": "A standard 2-day RSI strategy (buying below 10"
             }
           ],
           "stop_rule": null,
@@ -7171,6 +7407,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -7277,6 +7514,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -7384,6 +7622,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -7491,6 +7730,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "ES",
           "timeframe": "daily",
@@ -7593,6 +7833,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "daily",
@@ -7639,7 +7880,7 @@
         "1964df721b64778a",
         "50d7f47efbca0cd0"
       ],
-      "idea_key": "idea_d6d31d26905d",
+      "idea_key": "idea_2db0c90e3db3",
       "latest_date": "2026-01-01",
       "date": "2026-01-01",
       "newest_claim_id": "50d7f47efbca0cd0",
@@ -7650,7 +7891,7 @@
       "asset": "TLT",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "TLT weekday pullback with a previous-high exit QQQ session low with previous-high exit",
+      "rule_text": "This TLT trade buys bond weakness on an eligible weekday and waits for a recovery relative to the previous high. QQQ session low with previous-high exit",
       "completeness": 11,
       "quote_length": 381,
       "representative": {
@@ -7699,6 +7940,7 @@
           "target_or_exit",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "TLT",
           "timeframe": "daily",
@@ -7710,7 +7952,7 @@
               "operator": null,
               "period": null,
               "value": null,
-              "text": "TLT weekday pullback with a previous-high exit"
+              "text": "This TLT trade buys bond weakness on an eligible weekday and waits for a recovery relative to the previous high."
             }
           ],
           "stop_rule": null,
@@ -7799,6 +8041,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "USO",
           "timeframe": "daily",
@@ -7828,117 +8071,6 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.8,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "quantified-strategies"
-      }
-    },
-    {
-      "cluster_id": "cl_5c1a47cba7a8",
-      "channel": "Quantified Strategies",
-      "channel_slug": "quantified-strategies",
-      "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "fd06d3e616e2bb2a",
-      "repeat_count": 1,
-      "member_claim_ids": [
-        "fd06d3e616e2bb2a"
-      ],
-      "idea_key": "idea_89b8acc9a6ff",
-      "latest_date": "2026-09-30",
-      "date": "2026-09-30",
-      "newest_claim_id": "fd06d3e616e2bb2a",
-      "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested"
-      ],
-      "source_video_count": 1,
-      "asset": "SPY",
-      "timeframe": "daily",
-      "direction": "long",
-      "rule_text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10 We used a very simple trading rule: We buy when RSI(2) crosses below 10 We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80.",
-      "completeness": 21,
-      "quote_length": 277,
-      "representative": {
-        "claim_id": "fd06d3e616e2bb2a",
-        "channel": "Quantified Strategies",
-        "channel_id": "web-quantifiedstrategies",
-        "source_type": "blog",
-        "source_id": "d9fefab6145557b1",
-        "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
-        "published_at": "2026-09-30T07:18:18Z",
-        "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
-        "language": "en",
-        "quoted_text": "The result was more interesting than we expected. Trading Rules We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80. The RSI Timeframes We Tested We started with SPY 1-minute data covering July 1998 through September 2026.",
-        "asset_class": "etf",
-        "assets": [
-          "SPY"
-        ],
-        "timeframe": "daily",
-        "direction": "both",
-        "regime": null,
-        "entry_rule": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80.",
-        "exit_rule": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80.",
-        "stop_rule": null,
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [
-          "rsi"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": null,
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": []
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          0,
-          2215
-        ],
-        "context_fill_parts": [
-          "timeframe"
-        ],
-        "rules_normalised": {
-          "asset": "SPY",
-          "timeframe": "daily",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "indicator_condition",
-              "indicator": "RSI",
-              "operator": null,
-              "period": 2.0,
-              "value": null,
-              "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10"
-            },
-            {
-              "block": "crossover",
-              "indicator": "RSI",
-              "operator": "cross_below",
-              "period": 2.0,
-              "value": null,
-              "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10"
-            }
-          ],
-          "stop_rule": null,
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "RSI",
-            "operator": "below",
-            "period": 2.0,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80."
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -8017,6 +8149,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "1m",
@@ -8061,40 +8194,40 @@
       }
     },
     {
-      "cluster_id": "cl_2aa7f132116c",
+      "cluster_id": "cl_5c1a47cba7a8",
       "channel": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
       "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "bb98d46fa212b651",
+      "representative_claim_id": "fd06d3e616e2bb2a",
       "repeat_count": 1,
       "member_claim_ids": [
-        "bb98d46fa212b651"
+        "fd06d3e616e2bb2a"
       ],
-      "idea_key": "idea_7c941e6889db",
-      "latest_date": "2026-05-18",
-      "date": "2026-05-18",
-      "newest_claim_id": "bb98d46fa212b651",
+      "idea_key": "idea_7b1ef14a3675",
+      "latest_date": "2026-09-30",
+      "date": "2026-09-30",
+      "newest_claim_id": "fd06d3e616e2bb2a",
       "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/trading-strategies"
+        "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested"
       ],
       "source_video_count": 1,
       "asset": "SPY",
       "timeframe": "daily",
-      "direction": "both",
-      "rule_text": "A short lookback on the Relative Strength Index, or RSI, gives traders one way to measure that short-term weakness. Buy SPY when the two-day RSI crosses below 10 Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80.",
+      "direction": "long",
+      "rule_text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10 We used a very simple trading rule: We buy when RSI(2) crosses below 10 and sell when it crosses above 80.",
       "completeness": 18,
-      "quote_length": 379,
+      "quote_length": 277,
       "representative": {
-        "claim_id": "bb98d46fa212b651",
+        "claim_id": "fd06d3e616e2bb2a",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
         "source_type": "blog",
-        "source_id": "6638bddf6852aca2",
-        "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
-        "published_at": "2026-05-18T10:00:00Z",
-        "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
+        "source_id": "d9fefab6145557b1",
+        "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+        "published_at": "2026-09-30T07:18:18Z",
+        "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
         "language": "en",
-        "quoted_text": "2. Mean reversion Mean reversion starts with the idea that some unusually sharp moves partly reverse. A short lookback on the Relative Strength Index, or RSI, gives traders one way to measure that short-term weakness. SPY RSI(2) backtest. Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80. The archive uses closing prices for both entries and exits.",
+        "quoted_text": "The result was more interesting than we expected. Trading Rules We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80. The RSI Timeframes We Tested We started with SPY 1-minute data covering July 1998 through September 2026.",
         "asset_class": "etf",
         "assets": [
           "SPY"
@@ -8102,8 +8235,8 @@
         "timeframe": "daily",
         "direction": "both",
         "regime": null,
-        "entry_rule": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80.",
-        "exit_rule": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80. The archive uses closing prices for both entries and exits.",
+        "entry_rule": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80.",
+        "exit_rule": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80.",
         "stop_rule": null,
         "target_rule": null,
         "risk_rule": null,
@@ -8122,160 +8255,45 @@
         },
         "filled_from_context": true,
         "context_fill_range": [
-          1858,
-          4238
+          0,
+          2215
         ],
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
-          "direction": "both",
+          "direction": "long",
           "entry_blocks": [
             {
               "block": "indicator_condition",
               "indicator": "RSI",
               "operator": null,
-              "period": null,
+              "period": 2.0,
               "value": null,
-              "text": "A short lookback on the Relative Strength Index, or RSI, gives traders one way to measure that short-term weakness."
+              "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10"
             },
             {
               "block": "crossover",
               "indicator": "RSI",
               "operator": "cross_below",
-              "period": null,
+              "period": 2.0,
               "value": null,
-              "text": "Buy SPY when the two-day RSI crosses below 10"
+              "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10"
             }
           ],
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "RSI",
-            "operator": "below",
+            "indicator": null,
+            "operator": "above",
             "period": null,
             "value": null,
-            "unit": "price",
+            "unit": null,
             "fraction": null,
-            "text": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80."
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.75,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "quantified-strategies"
-      }
-    },
-    {
-      "cluster_id": "cl_a786706dda36",
-      "channel": "Quantified Strategies",
-      "channel_slug": "quantified-strategies",
-      "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "368b44bc7323a92d",
-      "repeat_count": 1,
-      "member_claim_ids": [
-        "368b44bc7323a92d"
-      ],
-      "idea_key": "idea_43dedf4f10f8",
-      "latest_date": "2026-05-13",
-      "date": "2026-05-13",
-      "newest_claim_id": "368b44bc7323a92d",
-      "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/stock-trading-strategies"
-      ],
-      "source_video_count": 1,
-      "asset": "QQQ",
-      "timeframe": "weekly",
-      "direction": "long",
-      "rule_text": "A share price of $48 against a $50 high is 4% below its peak. A $48 stock that once traded at $80 is 40% below. The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain.",
-      "completeness": 17,
-      "quote_length": 383,
-      "representative": {
-        "claim_id": "368b44bc7323a92d",
-        "channel": "Quantified Strategies",
-        "channel_id": "web-quantifiedstrategies",
-        "source_type": "blog",
-        "source_id": "22d5193d66be0c4a",
-        "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
-        "published_at": "2026-05-13T13:16:00Z",
-        "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
-        "language": "en",
-        "quoted_text": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain. Individual-stock trend-following study. 9. Buying near a 52-week high Rank a stock by how close it is to its own high of the past year. A share price of $48 against a $50 high is 4% below its peak. A $48 stock that once traded at $80 is 40% below.",
-        "asset_class": "etf",
-        "assets": [
-          "QQQ",
-          "SPY"
-        ],
-        "timeframe": "weekly",
-        "direction": null,
-        "regime": null,
-        "entry_rule": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain. Buying near a 52-week high",
-        "exit_rule": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain.",
-        "stop_rule": null,
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [
-          "trend"
-        ],
-        "costs_mentioned": false,
-        "claimed_result": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain. A share price of $48 against a $50 high is 4% below its peak.",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": null,
-          "multiple": null,
-          "trade_count": null,
-          "period": null,
-          "raw": [
-            "4%",
-            "40%"
-          ]
-        },
-        "filled_from_context": true,
-        "context_fill_range": [
-          2771,
-          5155
-        ],
-        "context_fill_parts": [
-          "asset",
-          "timeframe"
-        ],
-        "rules_normalised": {
-          "asset": "QQQ",
-          "timeframe": "weekly",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "price_action",
-              "indicator": "price",
-              "operator": "below",
-              "period": null,
-              "value": null,
-              "text": "A share price of $48 against a $50 high is 4% below its peak."
-            },
-            {
-              "block": "price_action",
-              "indicator": null,
-              "operator": "below",
-              "period": null,
-              "value": null,
-              "text": "A $48 stock that once traded at $80 is 40% below."
-            }
-          ],
-          "stop_rule": null,
-          "target_rule": {
-            "block": "exit_condition",
-            "indicator": "entry",
-            "operator": null,
-            "period": null,
-            "value": null,
-            "unit": "price",
-            "fraction": null,
-            "text": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain."
+            "text": "and sell when it crosses above 80."
           }
         },
         "testability": "testable",
@@ -8357,6 +8375,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "1m",
@@ -8470,6 +8489,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -8507,6 +8527,103 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_9c60463a04c5",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "d80724427ae8b260",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "d80724427ae8b260"
+      ],
+      "idea_key": "idea_961c5830049e",
+      "latest_date": "2024-08-21",
+      "date": "2024-08-21",
+      "newest_claim_id": "d80724427ae8b260",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/williams-r-trading-strategy-williams-203"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Entry is at the close when the Williams %R is below -90 exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30.",
+      "completeness": 16,
+      "quote_length": 377,
+      "representative": {
+        "claim_id": "d80724427ae8b260",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "5ebaada0e9796209",
+        "source_url": "https://quantifiedstrategies.substack.com/p/williams-r-trading-strategy-williams-203",
+        "published_at": "2024-08-21T10:46:14Z",
+        "title": "Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)",
+        "language": "en",
+        "quoted_text": "We backtest the Williams %R trading strategy on the S&P 500 (SPY) and we make the following trading rules: Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30. By using optimization we get, perhaps as expected, the best results on short lookback periods.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "regime": null,
+        "entry_rule": "Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30.",
+        "exit_rule": "Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "indicator_condition",
+              "indicator": "WILLIAMS_R",
+              "operator": "below",
+              "period": null,
+              "value": -90.0,
+              "text": "Entry is at the close when the Williams %R is below -90"
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "WILLIAMS_R",
+            "operator": "above",
+            "period": null,
+            "value": -30.0,
+            "unit": "price",
+            "fraction": null,
+            "text": "exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -8586,6 +8703,7 @@
           "target_or_exit",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -8622,100 +8740,218 @@
       }
     },
     {
-      "cluster_id": "cl_285f400c6809",
+      "cluster_id": "cl_e0ea4f953bc0",
       "channel": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
       "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "fd12780896a2a9cc",
+      "representative_claim_id": "6402cb3dff051450",
       "repeat_count": 1,
       "member_claim_ids": [
-        "fd12780896a2a9cc"
+        "6402cb3dff051450"
       ],
-      "idea_key": "idea_fae9adaa38c0",
-      "latest_date": "2026-09-30",
-      "date": "2026-09-30",
-      "newest_claim_id": "fd12780896a2a9cc",
+      "idea_key": "idea_e98e89a2eb46",
+      "latest_date": "2026-05-18",
+      "date": "2026-05-18",
+      "newest_claim_id": "6402cb3dff051450",
       "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested"
+        "https://quantifiedstrategies.substack.com/p/trading-strategies"
       ],
       "source_video_count": 1,
       "asset": "SPY",
-      "timeframe": "weekly",
-      "direction": "both",
-      "rule_text": "The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80.",
-      "completeness": 14,
-      "quote_length": 388,
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Using monthly closes, enter long when the index crosses above its 10-month moving average. Exit when the monthly close is below the average.",
+      "completeness": 15,
+      "quote_length": 384,
       "representative": {
-        "claim_id": "fd12780896a2a9cc",
+        "claim_id": "6402cb3dff051450",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
         "source_type": "blog",
-        "source_id": "d9fefab6145557b1",
-        "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
-        "published_at": "2026-09-30T07:18:18Z",
-        "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+        "source_id": "6638bddf6852aca2",
+        "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies",
+        "published_at": "2026-05-18T10:00:00Z",
+        "title": "Trading Strategies: 10 Types, How They Work, and When They Fail",
         "language": "en",
-        "quoted_text": "The important point is that we changed the timeframe, not the strategy. That allows us to ask a much cleaner question: If the RSI logic stays the same, how much does the chart timeframe matter? The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based exit throughout, and does not overlap positions. No stop-loss was used.",
+        "quoted_text": "Moving averages give you a consistent way to decide whether price is still above or below a longer-term reference point. S&P 500 backtest. Using monthly closes, enter long when the index crosses above its 10-month moving average. Exit when the monthly close is below the average. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
         "asset_class": "etf",
         "assets": [
           "SPY"
         ],
-        "timeframe": "weekly",
-        "direction": "both",
+        "timeframe": "daily",
+        "direction": "long",
         "regime": null,
-        "entry_rule": "The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based exit throughout, and does not overlap positions.",
-        "exit_rule": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80. We started with SPY 1-minute data covering July 1998 through September 2026.",
+        "entry_rule": "Using monthly closes, enter long when the index crosses above its 10-month moving average. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+        "exit_rule": "Exit when the monthly close is below the average.",
         "stop_rule": null,
         "target_rule": null,
         "risk_rule": null,
         "filters": [
-          "rsi"
+          "moving_average"
         ],
         "costs_mentioned": false,
-        "claimed_result": null,
+        "claimed_result": "S&P 500 backtest. Starting in 1960, the test returned 6.56% annualized versus 7.16% for buy and hold, excluding dividends.",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": 6.56,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "6.56%",
+            "7.16%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          1159,
+          3543
+        ],
+        "context_fill_parts": [
+          "timeframe"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "crossover",
+              "indicator": "MA",
+              "operator": "cross_above",
+              "period": 10.0,
+              "value": null,
+              "text": "Using monthly closes, enter long when the index crosses above its 10-month moving average."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Exit when the monthly close is below the average."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_a786706dda36",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "368b44bc7323a92d",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "368b44bc7323a92d"
+      ],
+      "idea_key": "idea_1ed6a9103338",
+      "latest_date": "2026-05-13",
+      "date": "2026-05-13",
+      "newest_claim_id": "368b44bc7323a92d",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/stock-trading-strategies"
+      ],
+      "source_video_count": 1,
+      "asset": "QQQ",
+      "timeframe": "weekly",
+      "direction": "long",
+      "rule_text": "A share price of $48 against a $50 high is 4% below its peak. A $48 stock that once traded at $80 is 40% below. exit can give back some of the gain.",
+      "completeness": 15,
+      "quote_length": 383,
+      "representative": {
+        "claim_id": "368b44bc7323a92d",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "22d5193d66be0c4a",
+        "source_url": "https://quantifiedstrategies.substack.com/p/stock-trading-strategies",
+        "published_at": "2026-05-13T13:16:00Z",
+        "title": "19 Stock Trading Strategies for Pullbacks and Breakouts",
+        "language": "en",
+        "quoted_text": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain. Individual-stock trend-following study. 9. Buying near a 52-week high Rank a stock by how close it is to its own high of the past year. A share price of $48 against a $50 high is 4% below its peak. A $48 stock that once traded at $80 is 40% below.",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ",
+          "SPY"
+        ],
+        "timeframe": "weekly",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain. Buying near a 52-week high",
+        "exit_rule": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "trend"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "The trade-off shows up at both ends: the entry misses the first part of a rally, and a trend-based exit can give back some of the gain. A share price of $48 against a $50 high is 4% below its peak.",
         "claimed_numbers": {
           "win_rate_pct": null,
           "return_pct": null,
           "multiple": null,
           "trade_count": null,
           "period": null,
-          "raw": []
+          "raw": [
+            "4%",
+            "40%"
+          ]
         },
         "filled_from_context": true,
         "context_fill_range": [
-          746,
-          3137
+          2771,
+          5155
         ],
         "context_fill_parts": [
-          "timeframe",
-          "exit",
-          "target_or_exit",
-          "asset"
+          "asset",
+          "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
-          "asset": "SPY",
+          "asset": "QQQ",
           "timeframe": "weekly",
-          "direction": "both",
+          "direction": "long",
           "entry_blocks": [
             {
-              "block": "indicator_condition",
-              "indicator": "RSI",
-              "operator": null,
+              "block": "price_action",
+              "indicator": "price",
+              "operator": "below",
               "period": null,
               "value": null,
-              "text": "The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based"
+              "text": "A share price of $48 against a $50 high is 4% below its peak."
+            },
+            {
+              "block": "price_action",
+              "indicator": null,
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "A $48 stock that once traded at $80 is 40% below."
             }
           ],
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "RSI",
-            "operator": "below",
-            "period": 2.0,
+            "indicator": null,
+            "operator": null,
+            "period": null,
             "value": null,
-            "unit": "price",
+            "unit": null,
             "fraction": null,
-            "text": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80."
+            "text": "exit can give back some of the gain."
           }
         },
         "testability": "testable",
@@ -8797,6 +9033,7 @@
           "target_or_exit",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "daily",
@@ -8829,106 +9066,6 @@
             "unit": null,
             "fraction": null,
             "text": "These 12 crypto trading strategies cover Bitcoin breakouts, calendar trades and two versions of a trend system tested across ten coins."
-          }
-        },
-        "testability": "testable",
-        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-        "confidence": 0.75,
-        "extractor": "rule_based",
-        "extractor_version": "rules-v2",
-        "review": "pending",
-        "channel_slug": "quantified-strategies"
-      }
-    },
-    {
-      "cluster_id": "cl_0cb454751b5c",
-      "channel": "Quantified Strategies",
-      "channel_slug": "quantified-strategies",
-      "channel_id": "web-quantifiedstrategies",
-      "representative_claim_id": "f96f6f1403e3a74a",
-      "repeat_count": 1,
-      "member_claim_ids": [
-        "f96f6f1403e3a74a"
-      ],
-      "idea_key": "idea_53202b380866",
-      "latest_date": "2026-12-17",
-      "date": "2026-12-17",
-      "newest_claim_id": "f96f6f1403e3a74a",
-      "source_videos": [
-        "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso"
-      ],
-      "source_video_count": 1,
-      "asset": "SPY",
-      "timeframe": "daily",
-      "direction": "long",
-      "rule_text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
-      "completeness": 14,
-      "quote_length": 323,
-      "representative": {
-        "claim_id": "f96f6f1403e3a74a",
-        "channel": "Quantified Strategies",
-        "channel_id": "web-quantifiedstrategies",
-        "source_type": "blog",
-        "source_id": "a82ff0a70a5009c0",
-        "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
-        "published_at": "2026-12-17T10:34:34Z",
-        "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
-        "language": "en",
-        "quoted_text": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. The profit factor for holding a long position on this day is only 0.64.",
-        "asset_class": "etf",
-        "assets": [
-          "SPY",
-          "CL"
-        ],
-        "timeframe": "daily",
-        "direction": "long",
-        "regime": null,
-        "entry_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
-        "exit_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
-        "stop_rule": null,
-        "target_rule": null,
-        "risk_rule": null,
-        "filters": [],
-        "costs_mentioned": false,
-        "claimed_result": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
-        "claimed_numbers": {
-          "win_rate_pct": null,
-          "return_pct": 0.15,
-          "multiple": null,
-          "trade_count": 248,
-          "period": null,
-          "raw": [
-            "0.15%",
-            "248 trades"
-          ]
-        },
-        "filled_from_context": false,
-        "context_fill_range": null,
-        "context_fill_parts": [],
-        "rules_normalised": {
-          "asset": "SPY",
-          "timeframe": "daily",
-          "direction": "long",
-          "entry_blocks": [
-            {
-              "block": "price_action",
-              "indicator": "close",
-              "operator": "above",
-              "period": null,
-              "value": null,
-              "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
-            }
-          ],
-          "stop_rule": null,
-          "target_rule": {
-            "block": "percentage",
-            "indicator": null,
-            "operator": "above",
-            "period": null,
-            "value": 0.15,
-            "unit": "percent",
-            "fraction": null,
-            "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
           }
         },
         "testability": "testable",
@@ -9010,6 +9147,7 @@
           "target_or_exit",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "daily",
@@ -9125,6 +9263,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "daily",
@@ -9233,6 +9372,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -9278,7 +9418,7 @@
       "member_claim_ids": [
         "f63337e73d146b44"
       ],
-      "idea_key": "idea_586fc4989fb7",
+      "idea_key": "idea_5f6d16239336",
       "latest_date": "2026-02-23",
       "date": "2026-02-23",
       "newest_claim_id": "f63337e73d146b44",
@@ -9289,7 +9429,7 @@
       "asset": "SPY",
       "timeframe": "daily",
       "direction": "short",
-      "rule_text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity. Stop Loss: The Volume Weighted Average Price (VWAP) serves as a protective stop.",
+      "rule_text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual Stop Loss: The Volume Weighted Average Price (VWAP) serves as a protective stop.",
       "completeness": 13,
       "quote_length": 305,
       "representative": {
@@ -9337,6 +9477,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -9348,7 +9489,7 @@
               "operator": "below",
               "period": null,
               "value": null,
-              "text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual selling activity."
+              "text": "A short position is entered when the price drops below the Lower Boundary, signaling unusual"
             }
           ],
           "stop_rule": {
@@ -9438,6 +9579,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -9538,6 +9680,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -9646,6 +9789,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "daily",
@@ -9675,6 +9819,204 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.8,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_0cb454751b5c",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "f96f6f1403e3a74a",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "f96f6f1403e3a74a"
+      ],
+      "idea_key": "idea_c420fd6d0472",
+      "latest_date": "2026-12-17",
+      "date": "2026-12-17",
+      "newest_claim_id": "f96f6f1403e3a74a",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+      "completeness": 12,
+      "quote_length": 323,
+      "representative": {
+        "claim_id": "f96f6f1403e3a74a",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "a82ff0a70a5009c0",
+        "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+        "published_at": "2026-12-17T10:34:34Z",
+        "title": "A 24-Hour Trading Strategy in USO (#CL - WTI)",
+        "language": "en",
+        "quoted_text": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades. The profit factor for holding a long position on this day is only 0.64.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY",
+          "CL"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+        "exit_rule": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": "The table below summarizes the average returns on the three most interesting trading days: Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades.",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": 0.15,
+          "multiple": null,
+          "trade_count": 248,
+          "period": null,
+          "raw": [
+            "0.15%",
+            "248 trades"
+          ]
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Buying SPY at the close before crude oil futures expiration and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": "above",
+            "period": null,
+            "value": 0.15,
+            "unit": "percent",
+            "fraction": null,
+            "text": "and selling at the close on expiration day has resulted in an average loss of 0.15% over 248 trades."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_d51bb898b392",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "5ee894fef00f3bb8",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "5ee894fef00f3bb8"
+      ],
+      "idea_key": "idea_748f4df39f13",
+      "latest_date": "2024-09-02",
+      "date": "2024-09-02",
+      "newest_claim_id": "5ee894fef00f3bb8",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/last-trading-day-of-the-month-trading"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below. and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below.",
+      "completeness": 12,
+      "quote_length": 310,
+      "representative": {
+        "claim_id": "5ee894fef00f3bb8",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "559628fb7d8f86c5",
+        "source_url": "https://quantifiedstrategies.substack.com/p/last-trading-day-of-the-month-trading",
+        "published_at": "2024-09-02T18:16:07Z",
+        "title": "Last Trading Day Of The Month Trading Strategy (Seasonality)",
+        "language": "en",
+        "quoted_text": "These two are often different when the last calendar day is either on a weekend or holiday. If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "regime": null,
+        "entry_rule": "If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below.",
+        "exit_rule": "If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -9748,6 +10090,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "CL",
           "timeframe": "daily",
@@ -9793,7 +10136,7 @@
       "member_claim_ids": [
         "5e4f11c7bcf7390a"
       ],
-      "idea_key": "idea_af2cd70854c5",
+      "idea_key": "idea_42435f235ab2",
       "latest_date": "2026-03-12",
       "date": "2026-03-12",
       "newest_claim_id": "5e4f11c7bcf7390a",
@@ -9804,7 +10147,7 @@
       "asset": "GOLD",
       "timeframe": "weekly",
       "direction": "long",
-      "rule_text": "This seasonal strategy exploits a specific weekly pattern: when the market closes lower on a Monday than Friday’s low, it often “turns around” on Tuesday. By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today.",
+      "rule_text": "This seasonal strategy exploits a specific weekly pattern: when the market closes lower on a Monday than Friday’s low, it often “turns around” on Tuesday. and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today.",
       "completeness": 11,
       "quote_length": 400,
       "representative": {
@@ -9852,6 +10195,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "GOLD",
           "timeframe": "weekly",
@@ -9869,13 +10213,120 @@
           "stop_rule": null,
           "target_rule": {
             "block": "exit_condition",
-            "indicator": "close",
+            "indicator": "price",
             "operator": null,
             "period": null,
             "value": null,
             "unit": "price",
             "fraction": null,
-            "text": "By buying the Monday close and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today."
+            "text": "and selling when the price exceeds the previous day’s high (or after four days), a $100,000 investment in 1993 would be worth $800,000 today."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_285f400c6809",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "fd12780896a2a9cc",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "fd12780896a2a9cc"
+      ],
+      "idea_key": "idea_e8e5781b21c6",
+      "latest_date": "2026-09-30",
+      "date": "2026-09-30",
+      "newest_claim_id": "fd12780896a2a9cc",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "weekly",
+      "direction": "both",
+      "rule_text": "The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based and sell when it crosses above 80.",
+      "completeness": 11,
+      "quote_length": 388,
+      "representative": {
+        "claim_id": "fd12780896a2a9cc",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "d9fefab6145557b1",
+        "source_url": "https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested",
+        "published_at": "2026-09-30T07:18:18Z",
+        "title": "Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly",
+        "language": "en",
+        "quoted_text": "The important point is that we changed the timeframe, not the strategy. That allows us to ask a much cleaner question: If the RSI logic stays the same, how much does the chart timeframe matter? The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based exit throughout, and does not overlap positions. No stop-loss was used.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "weekly",
+        "direction": "both",
+        "regime": null,
+        "entry_rule": "The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based exit throughout, and does not overlap positions.",
+        "exit_rule": "We used a very simple trading rule: We buy when RSI(2) crosses below 10, and sell when it crosses above 80. We started with SPY 1-minute data covering July 1998 through September 2026.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "rsi"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          746,
+          3137
+        ],
+        "context_fill_parts": [
+          "timeframe",
+          "exit",
+          "target_or_exit",
+          "asset"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "weekly",
+          "direction": "both",
+          "entry_blocks": [
+            {
+              "block": "indicator_condition",
+              "indicator": "RSI",
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "The backtest is long-only, enters on the following bar after a qualifying RSI signal, uses the same short-term price-based"
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "and sell when it crosses above 80."
           }
         },
         "testability": "testable",
@@ -9957,6 +10408,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -10059,6 +10511,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "daily",
@@ -10104,7 +10557,7 @@
       "member_claim_ids": [
         "8079c398e6e3c308"
       ],
-      "idea_key": "idea_175fbeb526ac",
+      "idea_key": "idea_e1fc7d0a8ab0",
       "latest_date": "2026-01-01",
       "date": "2026-01-01",
       "newest_claim_id": "8079c398e6e3c308",
@@ -10115,7 +10568,7 @@
       "asset": "SPY",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "SPY pullback after making a new high QQQ low close within the session range, followed by a high-IBS exit",
+      "rule_text": "That sequence distinguishes buying weakness after recent strength from buying every market decline. QQQ low close within the session range, followed by a high-IBS exit",
       "completeness": 11,
       "quote_length": 361,
       "representative": {
@@ -10166,6 +10619,7 @@
           "exit",
           "target_or_exit"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -10177,7 +10631,7 @@
               "operator": null,
               "period": null,
               "value": null,
-              "text": "SPY pullback after making a new high"
+              "text": "That sequence distinguishes buying weakness after recent strength from buying every market decline."
             }
           ],
           "stop_rule": null,
@@ -10270,6 +10724,7 @@
         "context_fill_parts": [
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "TLT",
           "timeframe": "daily",
@@ -10299,6 +10754,108 @@
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_9b92f7c05e15",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "41af7ed9e8b73882",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "41af7ed9e8b73882"
+      ],
+      "idea_key": "idea_d14f18fe926b",
+      "latest_date": "2026-03-20",
+      "date": "2026-03-20",
+      "newest_claim_id": "41af7ed9e8b73882",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "weekly",
+      "direction": "long",
+      "rule_text": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day. and selling them at the close of the expiration day.",
+      "completeness": 11,
+      "quote_length": 360,
+      "representative": {
+        "claim_id": "41af7ed9e8b73882",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "a669599f09ff1f4f",
+        "source_url": "https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2",
+        "published_at": "2026-03-20T10:26:16Z",
+        "title": "The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas",
+        "language": "en",
+        "quoted_text": "Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration, often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day. Backtesting this strategy has revealed several key insights:",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "weekly",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.",
+        "exit_rule": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          58,
+          2418
+        ],
+        "context_fill_parts": [
+          "timeframe"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "weekly",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "and selling them at the close of the expiration day."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.7,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -10366,6 +10923,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -10411,7 +10969,7 @@
       "member_claim_ids": [
         "02ed90d7d29b6c2f"
       ],
-      "idea_key": "idea_dbc65d3997dc",
+      "idea_key": "idea_10dc36401e7f",
       "latest_date": "2026-08-19",
       "date": "2026-08-19",
       "newest_claim_id": "02ed90d7d29b6c2f",
@@ -10422,7 +10980,7 @@
       "asset": "IWM",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "The original test buys at the close of the first trading day after June 23 The original test buys at the close of the first trading day after June 23 and sells at the close of the first trading day in July.",
+      "rule_text": "The original test buys at the close of the first trading day after June 23 and sells at the close of the first trading day in July.",
       "completeness": 11,
       "quote_length": 351,
       "representative": {
@@ -10462,6 +11020,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "IWM",
           "timeframe": "daily",
@@ -10485,7 +11044,7 @@
             "value": null,
             "unit": "price",
             "fraction": null,
-            "text": "The original test buys at the close of the first trading day after June 23 and sells at the close of the first trading day in July."
+            "text": "and sells at the close of the first trading day in July."
           }
         },
         "testability": "testable",
@@ -10561,6 +11120,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "CL",
           "timeframe": "daily",
@@ -10665,6 +11225,7 @@
         "context_fill_parts": [
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -10769,6 +11330,7 @@
           "asset",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "SPY",
           "timeframe": "daily",
@@ -10874,6 +11436,7 @@
           "target_or_exit",
           "timeframe"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "BTC",
           "timeframe": "daily",
@@ -10919,7 +11482,7 @@
       "member_claim_ids": [
         "87b46f83d5bd132c"
       ],
-      "idea_key": "idea_fba06d2d1c8e",
+      "idea_key": "idea_d53628edb624",
       "latest_date": "2026-12-22",
       "date": "2026-12-22",
       "newest_claim_id": "87b46f83d5bd132c",
@@ -10930,7 +11493,7 @@
       "asset": "QQQ",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index. Buying and holding for 5 days returns the following equity curve:",
+      "rule_text": "The purpose of the backtest is to determine whether stocks continue to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from index funds and ETFs disappears. Buying and holding for 5 days returns the following equity curve:",
       "completeness": 9,
       "quote_length": 400,
       "representative": {
@@ -10978,6 +11541,7 @@
           "timeframe",
           "asset"
         ],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -10989,7 +11553,7 @@
               "operator": null,
               "period": null,
               "value": null,
-              "text": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index."
+              "text": "The purpose of the backtest is to determine whether stocks continue to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from index funds and ETFs disappears."
             }
           ],
           "stop_rule": null,
@@ -11023,7 +11587,7 @@
       "member_claim_ids": [
         "981f993b53252bfe"
       ],
-      "idea_key": "idea_659857fcf537",
+      "idea_key": "idea_8202e7b9109f",
       "latest_date": "2026-12-22",
       "date": "2026-12-22",
       "newest_claim_id": "981f993b53252bfe",
@@ -11034,7 +11598,7 @@
       "asset": "QQQ",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "We buy when it is included and sell after N days. We buy when it is included and sell after N days.",
+      "rule_text": "We buy when it is included and sell after N days. and sell after N days.",
       "completeness": 9,
       "quote_length": 398,
       "representative": {
@@ -11074,6 +11638,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -11097,12 +11662,117 @@
             "value": null,
             "unit": null,
             "fraction": null,
-            "text": "We buy when it is included and sell after N days."
+            "text": "and sell after N days."
           }
         },
         "testability": "testable",
         "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
         "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "quantified-strategies"
+      }
+    },
+    {
+      "cluster_id": "cl_f0b1ab929d93",
+      "channel": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "channel_id": "web-quantifiedstrategies",
+      "representative_claim_id": "9fd477726b3fa164",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "9fd477726b3fa164"
+      ],
+      "idea_key": "idea_641da4004f1e",
+      "latest_date": "2026-11-12",
+      "date": "2026-11-12",
+      "newest_claim_id": "9fd477726b3fa164",
+      "source_videos": [
+        "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies"
+      ],
+      "source_video_count": 1,
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "The other required QQQ to close at a meaningful discount to its recent volume-weighted average price. exit rules, indicator settings, and equity curves.",
+      "completeness": 9,
+      "quote_length": 384,
+      "representative": {
+        "claim_id": "9fd477726b3fa164",
+        "channel": "Quantified Strategies",
+        "channel_id": "web-quantifiedstrategies",
+        "source_type": "blog",
+        "source_id": "a9f1acac795c2e87",
+        "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+        "published_at": "2026-11-12T20:56:00Z",
+        "title": "4 QQQ trading strategies (Backtested with Settings)",
+        "language": "en",
+        "quoted_text": "The other required QQQ to close at a meaningful discount to its recent volume-weighted average price. The result is an example of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules, exit rules, indicator settings and equity curves. The first two buy weakness on daily bars. The third looks for an intraday rebound.",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "The result is an example of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules, exit rules, indicator settings and equity curves.",
+        "exit_rule": "Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "volume"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          0,
+          1730
+        ],
+        "context_fill_parts": [
+          "exit",
+          "target_or_exit"
+        ],
+        "field_source": null,
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "The other required QQQ to close at a meaningful discount to its recent volume-weighted average price."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "exit rules, indicator settings, and equity curves."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "confidence": 0.75,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
         "review": "pending",
@@ -11119,7 +11789,7 @@
       "member_claim_ids": [
         "5f20080ff1a1c2b7"
       ],
-      "idea_key": "idea_aadef7fade04",
+      "idea_key": "idea_1bd38d5a6eae",
       "latest_date": "2026-12-22",
       "date": "2026-12-22",
       "newest_claim_id": "5f20080ff1a1c2b7",
@@ -11130,7 +11800,7 @@
       "asset": "QQQ",
       "timeframe": "daily",
       "direction": "long",
-      "rule_text": "We buy delisted stocks N days before it gets included in Nasdaq-100 We buy when it is included and sell after N days.",
+      "rule_text": "We buy delisted stocks N days before it gets included in Nasdaq-100 and sell after N days.",
       "completeness": 9,
       "quote_length": 251,
       "representative": {
@@ -11170,6 +11840,7 @@
         "filled_from_context": false,
         "context_fill_range": null,
         "context_fill_parts": [],
+        "field_source": null,
         "rules_normalised": {
           "asset": "QQQ",
           "timeframe": "daily",
@@ -11193,7 +11864,7 @@
             "value": null,
             "unit": null,
             "fraction": null,
-            "text": "We buy when it is included and sell after N days."
+            "text": "and sell after N days."
           }
         },
         "testability": "testable",

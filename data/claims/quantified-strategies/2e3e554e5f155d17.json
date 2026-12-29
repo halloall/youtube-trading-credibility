@@ -1,0 +1,77 @@
+{
+  "claim_id": "2e3e554e5f155d17",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "28e4936f5a05cb54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq",
+  "published_at": "2026-10-01T07:19:05Z",
+  "title": "We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best",
+  "language": "en",
+  "quoted_text": "Why Might Such a Simple Strategy Work? Williams %R is essentially measuring where the current close sits relative to the recent high-low range. With a very short two-day lookback, a reading below -90 identifies an unusually weak short-term close. The strategy is therefore behaving much more like a short-term mean-reversion strategy than a conventional long-term oscillator system.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "With a very short two-day lookback, a reading below -90 identifies an unusually weak short-term close.",
+  "exit_rule": "It is attempting to buy short-term weakness and exit after price rebounds.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4098,
+    6482
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "WILLIAMS_R",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "With a very short two-day lookback, a reading below -90 identifies an unusually weak short-term close."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It is attempting to buy short-term weakness and exit after price rebounds."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

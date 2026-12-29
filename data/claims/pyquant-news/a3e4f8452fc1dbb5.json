@@ -42,6 +42,7 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -59,13 +60,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "MA",
-      "operator": "below",
+      "indicator": null,
+      "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Crossovers, where a short-term MA crosses above or below a long-term MA, can signal potential entry or exit points."
+      "text": "exit points."
     }
   },
   "testability": "partly_testable",

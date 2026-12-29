@@ -45,11 +45,20 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "RSI",
+        "operator": "cross_below",
+        "period": null,
+        "value": 10.0,
+        "text": "Buy SPY when the two-day RSI crosses below 10"
+      },
       {
         "block": "crossover",
         "indicator": "RSI",
@@ -62,13 +71,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "RSI",
-      "operator": "below",
+      "indicator": null,
+      "operator": "above",
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Buy SPY when the two-day RSI crosses below 10 and sell when it crosses above 80."
+      "text": "and sell when it crosses above 80."
     }
   },
   "testability": "testable",

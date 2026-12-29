@@ -37,6 +37,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -45,13 +46,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "VWAP",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "VWAP can also act as a dynamic support or resistance level in your automated entry/exit logic."
+      "text": "exit logic."
     }
   },
   "testability": "not_testable",

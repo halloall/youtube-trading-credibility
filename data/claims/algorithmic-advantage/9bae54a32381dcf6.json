@@ -37,18 +37,27 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "pullback",
         "indicator": null,
-        "operator": "breaks_above",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "Without fresh buying or selling pressure, the likelihood of a breakout increases."
+        "text": "As a price tests a level repeatedly, the orders that previously held the level get absorbed, weakening its strength."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "This erosion of strength is why relying on over-tested support or resistance levels can lead to failed trades."
       }
     ],
     "stop_rule": null,

@@ -247,3 +247,90 @@ def test_four_writer_fixture_posts_one_testable_one_not() -> None:
         assert any(c["testability"] == "testable" for c in pos_claims), channel
         neg_claims = extract_claims(negative, meta)
         assert not any(c["testability"] == "testable" for c in neg_claims), channel
+
+
+def test_williams_r_rule_sentence_and_post_header_timeframe() -> None:
+    text = (
+        "Timeframe: Daily\n"
+        "First background sentence. Second background sentence. Third background sentence. "
+        "We backtest the Williams %R trading strategy on the S&P 500 (SPY) and we make "
+        "the following trading rules: Entry is at the close when the Williams %R is below "
+        "-90 and exit, when we sell, is when today's close is higher than yesterday's high "
+        "or when the Williams %R closes above -30."
+    )
+    claims = extract_claims(text, _meta())
+    testable = [c for c in claims if c["testability"] == "testable"]
+    assert testable
+    claim = testable[0]
+    assert claim["assets"] == ["SPY"]
+    assert claim["timeframe"] == "daily"
+    assert claim["field_source"] == "post_header"
+    rn = claim["rules_normalised"]
+    assert rn["direction"] == "long"
+    block = rn["entry_blocks"][0]
+    assert block["indicator"] == "WILLIAMS_R"
+    assert block["operator"] == "below"
+    assert block["value"] == -90.0
+    assert rn["target_rule"]["indicator"] == "WILLIAMS_R"
+    assert rn["target_rule"]["value"] == -30.0
+
+
+def test_cutler_rsi_purchase_and_preceding_close_exit() -> None:
+    text = (
+        "For the Cutler reversal, calculate three-day Cutler RSI from QQQ daily closes. "
+        "A reading below 10 signals a purchase at the following open. After entry, wait "
+        "for a daily close above the preceding close and sell at the next open."
+    )
+    claims = extract_claims(text, _meta())
+    testable = [c for c in claims if c["testability"] == "testable"]
+    assert testable
+    claim = testable[0]
+    rn = claim["rules_normalised"]
+    assert rn["direction"] == "long"
+    assert rn["entry_blocks"][0]["indicator"] == "RSI"
+    assert rn["entry_blocks"][0]["period"] == 3.0
+    assert rn["entry_blocks"][0]["operator"] == "below"
+    assert rn["entry_blocks"][0]["value"] == 10.0
+    assert rn["target_rule"]["indicator"] == "close"
+    assert rn["target_rule"]["operator"] == "above"
+    assert "preceding close" in rn["target_rule"]["text"]
+
+
+def test_last_trading_day_invest_sentence_and_calendar_keys() -> None:
+    text = (
+        "If we invest at the close on the second last trading of the month and sell at "
+        "the close of the last trading day (sell at the close of the month), we get the "
+        "compounded return in the S&P 500 as shown in the image below."
+    )
+    claims = extract_claims(text, _meta())
+    testable = [c for c in claims if c["testability"] == "testable"]
+    assert testable
+    claim = testable[0]
+    assert claim["assets"] == ["SPY"]
+    assert claim["timeframe"] == "daily"
+    assert claim["rules_normalised"]["direction"] == "long"
+    assert claim["rules_normalised"]["entry_blocks"][0]["block"] == "generic"
+
+
+def test_labelled_market_and_timeframe_fill_header_fields() -> None:
+    text = (
+        "Market: FTSE100 (FTSE)\n"
+        "Timeframe: Daily\n"
+        "Entry: Buy when RSI crosses above 30. Exit: Sell when RSI crosses below 70."
+    )
+    claims = extract_claims(text, {**_meta(), "title": "Strategy example"})
+    assert claims
+    claim = next(c for c in claims if c["testability"] == "testable")
+    assert claim["assets"] == ["FTSE"]
+    assert claim["timeframe"] == "daily"
+    assert claim["field_source"] == "post_header"
+
+
+def test_williams_mention_without_threshold_stays_partly_testable() -> None:
+    text = (
+        "On the daily chart we studied SPY and Williams %R research. "
+        "For this test, we used the short two-day lookback that had performed strongly."
+    )
+    claims = extract_claims(text, _meta())
+    assert claims
+    assert all(c["testability"] != "testable" for c in claims)

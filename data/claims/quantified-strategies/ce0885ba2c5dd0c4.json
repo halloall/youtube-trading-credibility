@@ -33,6 +33,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -50,13 +51,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "price",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
-      "fraction": 1.0,
-      "text": "Before taking a small historical gain at face value, price all four orders: buying and selling the long position, then selling and buying back the short."
+      "unit": null,
+      "fraction": null,
+      "text": "and selling the long position, then selling and buying back the short."
     }
   },
   "testability": "not_testable",

@@ -40,6 +40,7 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -65,13 +66,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "MACD",
+      "indicator": null,
       "operator": "below",
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Buy when the MACD line crosses above the signal line (bullish signal) and sell when it crosses below (bearish signal):"
+      "text": "and sell when it crosses below (bearish signal):"
     }
   },
   "testability": "partly_testable",

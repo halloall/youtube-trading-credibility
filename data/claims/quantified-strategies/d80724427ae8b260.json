@@ -35,27 +35,37 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
-    "direction": "short",
-    "entry_blocks": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "WILLIAMS_R",
+        "operator": "below",
+        "period": null,
+        "value": -90.0,
+        "text": "Entry is at the close when the Williams %R is below -90"
+      }
+    ],
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
-      "operator": "below",
+      "indicator": "WILLIAMS_R",
+      "operator": "above",
       "period": null,
-      "value": null,
+      "value": -30.0,
       "unit": "price",
       "fraction": null,
-      "text": "Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30."
+      "text": "exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition.",
-  "confidence": 0.55,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

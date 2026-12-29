@@ -43,18 +43,27 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": "post_header",
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
-        "indicator": null,
+        "block": "linreg_hook",
+        "indicator": "LINREG",
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Add this entry filter on top: the current day's candle is red."
+        "text": "The current day's linear regression slope is higher than yesterday's."
+      },
+      {
+        "block": "linreg_hook",
+        "indicator": "LINREG",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Yesterday's linear regression slope is lower than the day before yesterday 's."
       }
     ],
     "stop_rule": null,

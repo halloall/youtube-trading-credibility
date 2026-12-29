@@ -43,6 +43,7 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "AAPL",
     "timeframe": "daily",
@@ -68,13 +69,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "SMA",
+      "indicator": null,
       "operator": "below",
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "For example, implement a simple moving average crossover strategy, where you buy when a short-term moving average crosses above a long-term moving average and sell when it crosses below."
+      "text": "and sell when it crosses below."
     }
   },
   "testability": "testable",

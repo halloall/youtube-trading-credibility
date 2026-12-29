@@ -43,6 +43,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -51,8 +52,8 @@
     "stop_rule": null,
     "target_rule": null
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, exit or stop.",
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
   "confidence": 0.5,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

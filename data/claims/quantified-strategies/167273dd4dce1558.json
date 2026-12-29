@@ -38,6 +38,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
@@ -46,13 +47,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
-      "operator": "below",
+      "indicator": null,
+      "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Using Williams %R(2), an entry below -90, and the same exit logic across every stock, the answer in our test was:"
+      "text": "exit logic across every stock, the answer in our test was:"
     }
   },
   "testability": "partly_testable",

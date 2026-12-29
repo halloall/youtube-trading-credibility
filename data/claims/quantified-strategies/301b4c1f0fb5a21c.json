@@ -37,6 +37,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -45,17 +46,17 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves."
+      "text": "exit rules, indicator settings, and equity curves."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition.",
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

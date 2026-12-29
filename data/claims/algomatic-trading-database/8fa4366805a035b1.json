@@ -44,18 +44,19 @@
     "asset",
     "timeframe"
   ],
+  "field_source": "post_header",
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "generic",
-        "indicator": null,
+        "block": "linreg_hook",
+        "indicator": "LINREG",
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Detect momentum exhaustion before price snaps back."
+        "text": "Identify a “hook” in the linear regression slope"
       }
     ],
     "stop_rule": null,

@@ -42,6 +42,7 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -53,7 +54,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Whether it stayed unfilled all day is known only at the close, even if the opening gap was visible immediately."
+        "text": "The short trade depends on the failure becoming observable after the open."
       }
     ],
     "stop_rule": null,

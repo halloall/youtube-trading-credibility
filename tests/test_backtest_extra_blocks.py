@@ -231,3 +231,23 @@ def test_opening_range_breakout_and_session_end_exit():
     assert sig[1] and not sig[0] and not sig[2]
     end_mask = dict(ctx["exit_event_masks"])["session_end_exit"]
     assert end_mask.tolist() == [False, False, False, True, False, True]
+
+
+def test_prev_close_exit_fires_and_executes_at_next_open():
+    from backtest import defaults as dflt
+
+    assert dflt.PREV_CLOSE_LOOKBACK == 1
+    closes = [10.0, 10.0, 11.0, 11.0, 9.0]
+    ctx = engine.prepare_context(
+        _df(closes),
+        _spec([{"block": "always"}], [{"block": "prev_close_exit", "lookback": 1}]),
+    )
+    masks = dict(ctx["exit_next_open_masks"])
+    assert "prev_close_exit" in masks
+    assert masks["prev_close_exit"].tolist() == [False, False, True, False, False]
+    # First entry at bar 1 open; the bar-2 close above bar-1 close exits at bar 3 open.
+    result = engine.simulate_context(ctx, start_idx=1, end_idx=5)
+    assert result["trades"]
+    trade = result["trades"][0]
+    assert trade["exit_reason"] == "prev_close_exit"
+    assert trade["exit_bar"] == 3

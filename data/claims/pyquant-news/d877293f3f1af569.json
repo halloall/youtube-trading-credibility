@@ -35,17 +35,27 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "XYZ",
     "timeframe": null,
     "direction": "short",
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the stock price drops to $40, you can sell it at $50, netting a profit of $5 per share after accounting for the premium."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
-  "confidence": 0.25,
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

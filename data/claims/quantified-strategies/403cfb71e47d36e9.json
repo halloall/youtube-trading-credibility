@@ -1,0 +1,57 @@
+{
+  "claim_id": "403cfb71e47d36e9",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "That makes it easy to ask whether Tuesday actually behaves differently from other sessions after a drop. The study reported 212 trades, a 56% win rate and a 0.3% average gain. Compare it with a similar trade on other weekdays to see what the Monday filter adds. Turnaround Tuesday entry and backtest 36. Wednesday turnaround after Tuesday weakness",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Turnaround Tuesday entry and backtest",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The study reported 212 trades, a 56% win rate and a 0.3% average gain. Compare it with a similar trade on other weekdays to see what the Monday filter adds.",
+  "claimed_numbers": {
+    "win_rate_pct": 56.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 212,
+    "period": null,
+    "raw": [
+      "56%",
+      "0.3%",
+      "212 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

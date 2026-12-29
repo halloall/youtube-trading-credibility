@@ -42,18 +42,27 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
-        "indicator": null,
+        "block": "pullback",
+        "indicator": "MA",
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend."
+        "text": "You could define the uptrend as a close above a specified moving average and the pullback as two consecutive lower closes."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "You could define the uptrend as a close above a specified moving average and the pullback as two consecutive lower closes."
       }
     ],
     "stop_rule": null,

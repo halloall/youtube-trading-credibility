@@ -1,0 +1,55 @@
+{
+  "claim_id": "399846d754ecc768",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "8cd2d77446ebc0bc",
+  "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
+  "published_at": "2025-05-28T10:30:53Z",
+  "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+  "language": "en",
+  "quoted_text": "Also, I want to try this strategy on some NQ futures to see how it performs. Here it is on NQ Futures: As you can see this strategy works with multiple different exits and on multiple indices, feel free to try some more combinations and let me know if you find anything interesting. ProRealTime Code Here's the ProRealTime code with added ATR based dynamic sizing:",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "As you can see this strategy works with multiple different exits and on multiple indices, feel free to try some more combinations and let me know if you find anything interesting.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

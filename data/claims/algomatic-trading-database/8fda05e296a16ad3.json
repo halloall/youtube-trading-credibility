@@ -1,0 +1,58 @@
+{
+  "claim_id": "8fda05e296a16ad3",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "64390861d10c3887",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-7-the-ultimate-gold-portfolio",
+  "published_at": "2026-04-19T07:02:52Z",
+  "title": "Portfolio #7: The Ultimate Gold Portfolio + Anniversary Sale",
+  "language": "en",
+  "quoted_text": "What stands out with this portfolio is how smooth the combined equity curve becomes compared to individual systems even if they all are trading just one asset. You’ll notice clear regime rotation between these strategies: Trending periods → breakout and trend systems dominate Choppy/volatile periods → mean-reversion takes over Transitional phases → pullback systems fill the gap",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "Trending",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

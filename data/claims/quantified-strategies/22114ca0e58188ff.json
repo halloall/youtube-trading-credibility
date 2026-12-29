@@ -40,6 +40,7 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -51,7 +52,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "SPY can keep falling after the entry."
+        "text": "A backtest that buys at the closing price also assumes a fill at a price known for certain only once the session ends."
       }
     ],
     "stop_rule": null,

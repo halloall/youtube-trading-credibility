@@ -40,6 +40,7 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "TLT",
     "timeframe": null,
@@ -51,7 +52,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "The strategy closes the long position if the current day is no longer within the last week of the month."
+        "text": "The strategy closes the short position if the current day is no longer within the first week of the month."
       }
     ],
     "stop_rule": null,

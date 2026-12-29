@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:01:00+00:00",
+  "generated_at": "2026-12-29T20:55:21+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -21,10 +21,10 @@
     "interpretation"
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
-  "count": 139,
-  "done_count": 69,
+  "count": 146,
+  "done_count": 72,
   "no_signal_count": 5,
-  "blocked_count": 65,
+  "blocked_count": 69,
   "not_run_count": 0,
   "specs": [
     {
@@ -70,7 +70,7 @@
       "walk_forward_oos_trades": 380,
       "result_json": "data/backtest/1f8dcaf0f4b7d1c0.json",
       "result_md": "docs/strategies/1f8dcaf0f4b7d1c0.md",
-      "generated_at": "2026-12-29T19:59:17+00:00"
+      "generated_at": "2026-12-29T20:53:38+00:00"
     },
     {
       "claim_id": "35f79339ad39c787",
@@ -117,7 +117,7 @@
       "walk_forward_oos_trades": 114,
       "result_json": "data/backtest/35f79339ad39c787.json",
       "result_md": "docs/strategies/35f79339ad39c787.md",
-      "generated_at": "2026-12-29T19:59:22+00:00"
+      "generated_at": "2026-12-29T20:53:44+00:00"
     },
     {
       "claim_id": "7be39b3ee9ba48ff",
@@ -166,7 +166,7 @@
       "walk_forward_oos_trades": 85,
       "result_json": "data/backtest/7be39b3ee9ba48ff.json",
       "result_md": "docs/strategies/7be39b3ee9ba48ff.md",
-      "generated_at": "2026-12-29T20:00:15+00:00"
+      "generated_at": "2026-12-29T20:54:35+00:00"
     },
     {
       "claim_id": "93f4fb89a10d5b58",
@@ -208,7 +208,7 @@
       "walk_forward_oos_trades": 48,
       "result_json": "data/backtest/93f4fb89a10d5b58.json",
       "result_md": "docs/strategies/93f4fb89a10d5b58.md",
-      "generated_at": "2026-12-29T20:00:31+00:00"
+      "generated_at": "2026-12-29T20:54:52+00:00"
     },
     {
       "claim_id": "90d132fdb617a4eb",
@@ -250,7 +250,7 @@
       "walk_forward_oos_trades": 153,
       "result_json": "data/backtest/90d132fdb617a4eb.json",
       "result_md": "docs/strategies/90d132fdb617a4eb.md",
-      "generated_at": "2026-12-29T20:00:17+00:00"
+      "generated_at": "2026-12-29T20:54:37+00:00"
     },
     {
       "claim_id": "02c4ae01b95ce445",
@@ -295,7 +295,7 @@
       "walk_forward_oos_trades": 158,
       "result_json": "data/backtest/02c4ae01b95ce445.json",
       "result_md": "docs/strategies/02c4ae01b95ce445.md",
-      "generated_at": "2026-12-29T19:58:51+00:00"
+      "generated_at": "2026-12-29T20:53:14+00:00"
     },
     {
       "claim_id": "c2b4d90956af2376",
@@ -337,7 +337,7 @@
       "walk_forward_oos_trades": 30,
       "result_json": "data/backtest/c2b4d90956af2376.json",
       "result_md": "docs/strategies/c2b4d90956af2376.md",
-      "generated_at": "2026-12-29T20:00:42+00:00"
+      "generated_at": "2026-12-29T20:55:02+00:00"
     },
     {
       "claim_id": "7388f86b6412614c",
@@ -384,7 +384,7 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/7388f86b6412614c.json",
       "result_md": "docs/strategies/7388f86b6412614c.md",
-      "generated_at": "2026-12-29T20:00:13+00:00"
+      "generated_at": "2026-12-29T20:54:33+00:00"
     },
     {
       "claim_id": "943188fcdb64b070",
@@ -426,7 +426,7 @@
       "walk_forward_oos_trades": 74,
       "result_json": "data/backtest/943188fcdb64b070.json",
       "result_md": "docs/strategies/943188fcdb64b070.md",
-      "generated_at": "2026-12-29T20:00:32+00:00"
+      "generated_at": "2026-12-29T20:54:53+00:00"
     },
     {
       "claim_id": "ccef35102b853e9f",
@@ -468,7 +468,7 @@
       "walk_forward_oos_trades": 150,
       "result_json": "data/backtest/ccef35102b853e9f.json",
       "result_md": "docs/strategies/ccef35102b853e9f.md",
-      "generated_at": "2026-12-29T20:00:50+00:00"
+      "generated_at": "2026-12-29T20:55:10+00:00"
     },
     {
       "claim_id": "3ace55e26575b86a",
@@ -517,7 +517,49 @@
       "walk_forward_oos_trades": 7,
       "result_json": "data/backtest/3ace55e26575b86a.json",
       "result_md": "docs/strategies/3ace55e26575b86a.md",
-      "generated_at": "2026-12-29T19:59:23+00:00"
+      "generated_at": "2026-12-29T20:53:45+00:00"
+    },
+    {
+      "claim_id": "d80724427ae8b260",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 611,
+      "signals_rejected": 46,
+      "trades": 544,
+      "win_rate": 0.22794117647058823,
+      "profit_factor": 1.0006632424438595,
+      "total_return": 0.0015000109571738918,
+      "max_drawdown": 0.34349756545355853,
+      "random_control_percentile": 0.88,
+      "in_sample_return": -0.11386388463187891,
+      "out_of_sample_return": 0.13018755650324287,
+      "status": "done",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)",
+      "spec_path": "specs/d80724427ae8b260.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 124,
+      "expectancy_R": -0.15001359049300525,
+      "avg_hold_bars": 1.2904411764705883,
+      "exposure": 0.1239456419868791,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.3036054258526787,
+      "walk_forward_is_trades": 375,
+      "walk_forward_oos_trades": 169,
+      "result_json": "data/backtest/d80724427ae8b260.json",
+      "result_md": "docs/strategies/d80724427ae8b260.md",
+      "generated_at": "2026-12-29T20:55:11+00:00"
     },
     {
       "claim_id": "4848ec3bd05ff6d4",
@@ -559,7 +601,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/4848ec3bd05ff6d4.json",
       "result_md": "docs/strategies/4848ec3bd05ff6d4.md",
-      "generated_at": "2026-12-29T19:59:29+00:00"
+      "generated_at": "2026-12-29T20:53:51+00:00"
     },
     {
       "claim_id": "709048237771f867",
@@ -607,7 +649,7 @@
       "walk_forward_oos_trades": 12,
       "result_json": "data/backtest/709048237771f867.json",
       "result_md": "docs/strategies/709048237771f867.md",
-      "generated_at": "2026-12-29T20:00:11+00:00"
+      "generated_at": "2026-12-29T20:54:31+00:00"
     },
     {
       "claim_id": "6402cb3dff051450",
@@ -652,7 +694,7 @@
       "walk_forward_oos_trades": 10,
       "result_json": "data/backtest/6402cb3dff051450.json",
       "result_md": "docs/strategies/6402cb3dff051450.md",
-      "generated_at": "2026-12-29T20:00:07+00:00"
+      "generated_at": "2026-12-29T20:54:27+00:00"
     },
     {
       "claim_id": "44180427e6edbc57",
@@ -694,7 +736,7 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/44180427e6edbc57.json",
       "result_md": "docs/strategies/44180427e6edbc57.md",
-      "generated_at": "2026-12-29T19:59:24+00:00"
+      "generated_at": "2026-12-29T20:53:46+00:00"
     },
     {
       "claim_id": "6c1d84ff8f2ff1fb",
@@ -736,7 +778,7 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/6c1d84ff8f2ff1fb.json",
       "result_md": "docs/strategies/6c1d84ff8f2ff1fb.md",
-      "generated_at": "2026-12-29T20:00:09+00:00"
+      "generated_at": "2026-12-29T20:54:29+00:00"
     },
     {
       "claim_id": "16de0bd7621a1d1e",
@@ -778,7 +820,7 @@
       "walk_forward_oos_trades": 144,
       "result_json": "data/backtest/16de0bd7621a1d1e.json",
       "result_md": "docs/strategies/16de0bd7621a1d1e.md",
-      "generated_at": "2026-12-29T19:59:13+00:00"
+      "generated_at": "2026-12-29T20:53:34+00:00"
     },
     {
       "claim_id": "526f7564a50744c0",
@@ -820,7 +862,7 @@
       "walk_forward_oos_trades": 7,
       "result_json": "data/backtest/526f7564a50744c0.json",
       "result_md": "docs/strategies/526f7564a50744c0.md",
-      "generated_at": "2026-12-29T19:59:29+00:00"
+      "generated_at": "2026-12-29T20:53:51+00:00"
     },
     {
       "claim_id": "84c78c47223708f7",
@@ -865,7 +907,7 @@
       "walk_forward_oos_trades": 21,
       "result_json": "data/backtest/84c78c47223708f7.json",
       "result_md": "docs/strategies/84c78c47223708f7.md",
-      "generated_at": "2026-12-29T20:00:16+00:00"
+      "generated_at": "2026-12-29T20:54:36+00:00"
     },
     {
       "claim_id": "242f92a1d357b3f2",
@@ -907,7 +949,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/242f92a1d357b3f2.json",
       "result_md": "docs/strategies/242f92a1d357b3f2.md",
-      "generated_at": "2026-12-29T19:59:17+00:00"
+      "generated_at": "2026-12-29T20:53:39+00:00"
     },
     {
       "claim_id": "447493867ff60685",
@@ -949,7 +991,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/447493867ff60685.json",
       "result_md": "docs/strategies/447493867ff60685.md",
-      "generated_at": "2026-12-29T19:59:24+00:00"
+      "generated_at": "2026-12-29T20:53:46+00:00"
     },
     {
       "claim_id": "0ab8021fcb04eb4d",
@@ -991,7 +1033,7 @@
       "walk_forward_oos_trades": 340,
       "result_json": "data/backtest/0ab8021fcb04eb4d.json",
       "result_md": "docs/strategies/0ab8021fcb04eb4d.md",
-      "generated_at": "2026-12-29T19:58:55+00:00"
+      "generated_at": "2026-12-29T20:53:17+00:00"
     },
     {
       "claim_id": "740e62e5d7ea3d59",
@@ -1036,7 +1078,7 @@
       "walk_forward_oos_trades": 49,
       "result_json": "data/backtest/740e62e5d7ea3d59.json",
       "result_md": "docs/strategies/740e62e5d7ea3d59.md",
-      "generated_at": "2026-12-29T20:00:13+00:00"
+      "generated_at": "2026-12-29T20:54:33+00:00"
     },
     {
       "claim_id": "1b3648078f29bd3e",
@@ -1078,7 +1120,7 @@
       "walk_forward_oos_trades": 11,
       "result_json": "data/backtest/1b3648078f29bd3e.json",
       "result_md": "docs/strategies/1b3648078f29bd3e.md",
-      "generated_at": "2026-12-29T19:59:13+00:00"
+      "generated_at": "2026-12-29T20:53:35+00:00"
     },
     {
       "claim_id": "a5db66a995619ea6",
@@ -1120,7 +1162,7 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/a5db66a995619ea6.json",
       "result_md": "docs/strategies/a5db66a995619ea6.md",
-      "generated_at": "2026-12-29T20:00:36+00:00"
+      "generated_at": "2026-12-29T20:54:58+00:00"
     },
     {
       "claim_id": "f4e64b9a6d77dce8",
@@ -1162,7 +1204,7 @@
       "walk_forward_oos_trades": 15,
       "result_json": "data/backtest/f4e64b9a6d77dce8.json",
       "result_md": "docs/strategies/f4e64b9a6d77dce8.md",
-      "generated_at": "2026-12-29T20:00:54+00:00"
+      "generated_at": "2026-12-29T20:55:15+00:00"
     },
     {
       "claim_id": "1d4909dc59397bb2",
@@ -1206,7 +1248,7 @@
       "walk_forward_oos_trades": 101,
       "result_json": "data/backtest/1d4909dc59397bb2.json",
       "result_md": "docs/strategies/1d4909dc59397bb2.md",
-      "generated_at": "2026-12-29T19:59:14+00:00"
+      "generated_at": "2026-12-29T20:53:36+00:00"
     },
     {
       "claim_id": "fd12780896a2a9cc",
@@ -1251,7 +1293,7 @@
       "walk_forward_oos_trades": 17,
       "result_json": "data/backtest/fd12780896a2a9cc.json",
       "result_md": "docs/strategies/fd12780896a2a9cc.md",
-      "generated_at": "2026-12-29T20:00:57+00:00"
+      "generated_at": "2026-12-29T20:55:18+00:00"
     },
     {
       "claim_id": "5e4f11c7bcf7390a",
@@ -1297,7 +1339,49 @@
       "walk_forward_oos_trades": 97,
       "result_json": "data/backtest/5e4f11c7bcf7390a.json",
       "result_md": "docs/strategies/5e4f11c7bcf7390a.md",
-      "generated_at": "2026-12-29T19:59:30+00:00"
+      "generated_at": "2026-12-29T20:53:52+00:00"
+    },
+    {
+      "claim_id": "3e5764b3d4ffed5d",
+      "channel": "Quantified Strategies",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 246,
+      "signals_rejected": 59,
+      "trades": 177,
+      "win_rate": 0.3785310734463277,
+      "profit_factor": 0.8557279495640788,
+      "total_return": -0.100061691472346,
+      "max_drawdown": 0.2367353585012857,
+      "random_control_percentile": 0.605,
+      "in_sample_return": -0.11718573767765594,
+      "out_of_sample_return": 0.01939711096223462,
+      "status": "done",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "146 ETF Trading Strategies (Settings And Rules)",
+      "spec_path": "specs/3e5764b3d4ffed5d.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 67,
+      "expectancy_R": -0.288943882784963,
+      "avg_hold_bars": 1.5480225988700564,
+      "exposure": 0.03917643694595367,
+      "benchmark_return": 12.264790953724477,
+      "benchmark_max_drawdown": 0.8298192521255741,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.15597094052477262,
+      "walk_forward_is_trades": 129,
+      "walk_forward_oos_trades": 48,
+      "result_json": "data/backtest/3e5764b3d4ffed5d.json",
+      "result_md": "docs/strategies/3e5764b3d4ffed5d.md",
+      "generated_at": "2026-12-29T20:53:46+00:00"
     },
     {
       "claim_id": "06844373f85010dc",
@@ -1345,7 +1429,7 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/06844373f85010dc.json",
       "result_md": "docs/strategies/06844373f85010dc.md",
-      "generated_at": "2026-12-29T19:58:52+00:00"
+      "generated_at": "2026-12-29T20:53:14+00:00"
     },
     {
       "claim_id": "9d140ae408cb2c8f",
@@ -1391,7 +1475,7 @@
       "walk_forward_oos_trades": 115,
       "result_json": "data/backtest/9d140ae408cb2c8f.json",
       "result_md": "docs/strategies/9d140ae408cb2c8f.md",
-      "generated_at": "2026-12-29T20:00:35+00:00"
+      "generated_at": "2026-12-29T20:54:56+00:00"
     },
     {
       "claim_id": "38c841fa9b3a680e",
@@ -1439,7 +1523,7 @@
       "walk_forward_oos_trades": 38,
       "result_json": "data/backtest/38c841fa9b3a680e.json",
       "result_md": "docs/strategies/38c841fa9b3a680e.md",
-      "generated_at": "2026-12-29T19:59:23+00:00"
+      "generated_at": "2026-12-29T20:53:45+00:00"
     },
     {
       "claim_id": "76c09414158d2a6f",
@@ -1486,7 +1570,7 @@
       "walk_forward_oos_trades": 105,
       "result_json": "data/backtest/76c09414158d2a6f.json",
       "result_md": "docs/strategies/76c09414158d2a6f.md",
-      "generated_at": "2026-12-29T20:00:14+00:00"
+      "generated_at": "2026-12-29T20:54:34+00:00"
     },
     {
       "claim_id": "c495056adf96b2e5",
@@ -1531,7 +1615,7 @@
       "walk_forward_oos_trades": 214,
       "result_json": "data/backtest/c495056adf96b2e5.json",
       "result_md": "docs/strategies/c495056adf96b2e5.md",
-      "generated_at": "2026-12-29T20:00:43+00:00"
+      "generated_at": "2026-12-29T20:55:04+00:00"
     },
     {
       "claim_id": "c6efdd89a6679b01",
@@ -1578,7 +1662,7 @@
       "walk_forward_oos_trades": 105,
       "result_json": "data/backtest/c6efdd89a6679b01.json",
       "result_md": "docs/strategies/c6efdd89a6679b01.md",
-      "generated_at": "2026-12-29T20:00:44+00:00"
+      "generated_at": "2026-12-29T20:55:05+00:00"
     },
     {
       "claim_id": "72f7f1619a73a26d",
@@ -1624,7 +1708,7 @@
       "walk_forward_oos_trades": 128,
       "result_json": "data/backtest/72f7f1619a73a26d.json",
       "result_md": "docs/strategies/72f7f1619a73a26d.md",
-      "generated_at": "2026-12-29T20:00:12+00:00"
+      "generated_at": "2026-12-29T20:54:32+00:00"
     },
     {
       "claim_id": "bb98d46fa212b651",
@@ -1668,7 +1752,7 @@
       "walk_forward_oos_trades": 141,
       "result_json": "data/backtest/bb98d46fa212b651.json",
       "result_md": "docs/strategies/bb98d46fa212b651.md",
-      "generated_at": "2026-12-29T20:00:39+00:00"
+      "generated_at": "2026-12-29T20:55:00+00:00"
     },
     {
       "claim_id": "bc70096a4b6f2493",
@@ -1713,7 +1797,7 @@
       "walk_forward_oos_trades": 3,
       "result_json": "data/backtest/bc70096a4b6f2493.json",
       "result_md": "docs/strategies/bc70096a4b6f2493.md",
-      "generated_at": "2026-12-29T20:00:39+00:00"
+      "generated_at": "2026-12-29T20:55:00+00:00"
     },
     {
       "claim_id": "7d2de03051f4a2d0",
@@ -1758,7 +1842,7 @@
       "walk_forward_oos_trades": 24,
       "result_json": "data/backtest/7d2de03051f4a2d0.json",
       "result_md": "docs/strategies/7d2de03051f4a2d0.md",
-      "generated_at": "2026-12-29T20:00:15+00:00"
+      "generated_at": "2026-12-29T20:54:36+00:00"
     },
     {
       "claim_id": "8779212a84a2c555",
@@ -1805,7 +1889,7 @@
       "walk_forward_oos_trades": 46,
       "result_json": "data/backtest/8779212a84a2c555.json",
       "result_md": "docs/strategies/8779212a84a2c555.md",
-      "generated_at": "2026-12-29T20:00:16+00:00"
+      "generated_at": "2026-12-29T20:54:36+00:00"
     },
     {
       "claim_id": "1162491b1c5cf85a",
@@ -1847,7 +1931,7 @@
       "walk_forward_oos_trades": 239,
       "result_json": "data/backtest/1162491b1c5cf85a.json",
       "result_md": "docs/strategies/1162491b1c5cf85a.md",
-      "generated_at": "2026-12-29T19:59:11+00:00"
+      "generated_at": "2026-12-29T20:53:33+00:00"
     },
     {
       "claim_id": "0ea51420353dde27",
@@ -1889,7 +1973,7 @@
       "walk_forward_oos_trades": 957,
       "result_json": "data/backtest/0ea51420353dde27.json",
       "result_md": "docs/strategies/0ea51420353dde27.md",
-      "generated_at": "2026-12-29T19:59:08+00:00"
+      "generated_at": "2026-12-29T20:53:29+00:00"
     },
     {
       "claim_id": "df5415f05762e4e7",
@@ -1931,7 +2015,7 @@
       "walk_forward_oos_trades": 382,
       "result_json": "data/backtest/df5415f05762e4e7.json",
       "result_md": "docs/strategies/df5415f05762e4e7.md",
-      "generated_at": "2026-12-29T20:00:53+00:00"
+      "generated_at": "2026-12-29T20:55:14+00:00"
     },
     {
       "claim_id": "cbc040232b8f111b",
@@ -1976,7 +2060,7 @@
       "walk_forward_oos_trades": 150,
       "result_json": "data/backtest/cbc040232b8f111b.json",
       "result_md": "docs/strategies/cbc040232b8f111b.md",
-      "generated_at": "2026-12-29T20:00:49+00:00"
+      "generated_at": "2026-12-29T20:55:09+00:00"
     },
     {
       "claim_id": "2aa9e63198d017e3",
@@ -2018,7 +2102,7 @@
       "walk_forward_oos_trades": 33,
       "result_json": "data/backtest/2aa9e63198d017e3.json",
       "result_md": "docs/strategies/2aa9e63198d017e3.md",
-      "generated_at": "2026-12-29T19:59:19+00:00"
+      "generated_at": "2026-12-29T20:53:42+00:00"
     },
     {
       "claim_id": "59e8a56be6858dfd",
@@ -2060,7 +2144,7 @@
       "walk_forward_oos_trades": 1,
       "result_json": "data/backtest/59e8a56be6858dfd.json",
       "result_md": "docs/strategies/59e8a56be6858dfd.md",
-      "generated_at": "2026-12-29T19:59:29+00:00"
+      "generated_at": "2026-12-29T20:53:51+00:00"
     },
     {
       "claim_id": "02ed90d7d29b6c2f",
@@ -2104,7 +2188,7 @@
       "walk_forward_oos_trades": 8,
       "result_json": "data/backtest/02ed90d7d29b6c2f.json",
       "result_md": "docs/strategies/02ed90d7d29b6c2f.md",
-      "generated_at": "2026-12-29T19:58:52+00:00"
+      "generated_at": "2026-12-29T20:53:14+00:00"
     },
     {
       "claim_id": "2e947d69150d8010",
@@ -2149,7 +2233,7 @@
       "walk_forward_oos_trades": 24,
       "result_json": "data/backtest/2e947d69150d8010.json",
       "result_md": "docs/strategies/2e947d69150d8010.md",
-      "generated_at": "2026-12-29T19:59:20+00:00"
+      "generated_at": "2026-12-29T20:53:42+00:00"
     },
     {
       "claim_id": "cab3112311184766",
@@ -2191,7 +2275,7 @@
       "walk_forward_oos_trades": 172,
       "result_json": "data/backtest/cab3112311184766.json",
       "result_md": "docs/strategies/cab3112311184766.md",
-      "generated_at": "2026-12-29T20:00:48+00:00"
+      "generated_at": "2026-12-29T20:55:08+00:00"
     },
     {
       "claim_id": "f5f88f2fee09ca7b",
@@ -2237,7 +2321,7 @@
       "walk_forward_oos_trades": 38,
       "result_json": "data/backtest/f5f88f2fee09ca7b.json",
       "result_md": "docs/strategies/f5f88f2fee09ca7b.md",
-      "generated_at": "2026-12-29T20:00:54+00:00"
+      "generated_at": "2026-12-29T20:55:16+00:00"
     },
     {
       "claim_id": "fd06d3e616e2bb2a",
@@ -2282,7 +2366,7 @@
       "walk_forward_oos_trades": 123,
       "result_json": "data/backtest/fd06d3e616e2bb2a.json",
       "result_md": "docs/strategies/fd06d3e616e2bb2a.md",
-      "generated_at": "2026-12-29T20:00:56+00:00"
+      "generated_at": "2026-12-29T20:55:18+00:00"
     },
     {
       "claim_id": "26d5c0d8ef27f1b8",
@@ -2327,7 +2411,7 @@
       "walk_forward_oos_trades": 116,
       "result_json": "data/backtest/26d5c0d8ef27f1b8.json",
       "result_md": "docs/strategies/26d5c0d8ef27f1b8.md",
-      "generated_at": "2026-12-29T19:59:18+00:00"
+      "generated_at": "2026-12-29T20:53:40+00:00"
     },
     {
       "claim_id": "9c5f8d684510157a",
@@ -2371,7 +2455,7 @@
       "walk_forward_oos_trades": 122,
       "result_json": "data/backtest/9c5f8d684510157a.json",
       "result_md": "docs/strategies/9c5f8d684510157a.md",
-      "generated_at": "2026-12-29T20:00:34+00:00"
+      "generated_at": "2026-12-29T20:54:55+00:00"
     },
     {
       "claim_id": "6d2989961b8af214",
@@ -2420,7 +2504,7 @@
       "walk_forward_oos_trades": 204,
       "result_json": "data/backtest/6d2989961b8af214.json",
       "result_md": "docs/strategies/6d2989961b8af214.md",
-      "generated_at": "2026-12-29T20:00:11+00:00"
+      "generated_at": "2026-12-29T20:54:31+00:00"
     },
     {
       "claim_id": "46fa43b22ad6b20d",
@@ -2471,7 +2555,7 @@
       "walk_forward_oos_trades": 26,
       "result_json": "data/backtest/46fa43b22ad6b20d.json",
       "result_md": "docs/strategies/46fa43b22ad6b20d.md",
-      "generated_at": "2026-12-29T19:59:29+00:00"
+      "generated_at": "2026-12-29T20:53:51+00:00"
     },
     {
       "claim_id": "e51a061daccde2a2",
@@ -2513,7 +2597,7 @@
       "walk_forward_oos_trades": 11,
       "result_json": "data/backtest/e51a061daccde2a2.json",
       "result_md": "docs/strategies/e51a061daccde2a2.md",
-      "generated_at": "2026-12-29T20:00:53+00:00"
+      "generated_at": "2026-12-29T20:55:15+00:00"
     },
     {
       "claim_id": "45e03c54e4d4f62c",
@@ -2555,7 +2639,7 @@
       "walk_forward_oos_trades": 190,
       "result_json": "data/backtest/45e03c54e4d4f62c.json",
       "result_md": "docs/strategies/45e03c54e4d4f62c.md",
-      "generated_at": "2026-12-29T19:59:26+00:00"
+      "generated_at": "2026-12-29T20:53:48+00:00"
     },
     {
       "claim_id": "3036b5f78d82e0a8",
@@ -2597,7 +2681,7 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/3036b5f78d82e0a8.json",
       "result_md": "docs/strategies/3036b5f78d82e0a8.md",
-      "generated_at": "2026-12-29T19:59:21+00:00"
+      "generated_at": "2026-12-29T20:53:43+00:00"
     },
     {
       "claim_id": "c0db376fafd2b387",
@@ -2639,7 +2723,7 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/c0db376fafd2b387.json",
       "result_md": "docs/strategies/c0db376fafd2b387.md",
-      "generated_at": "2026-12-29T20:00:41+00:00"
+      "generated_at": "2026-12-29T20:55:02+00:00"
     },
     {
       "claim_id": "095734a56b55dcf5",
@@ -2686,7 +2770,7 @@
       "walk_forward_oos_trades": 50,
       "result_json": "data/backtest/095734a56b55dcf5.json",
       "result_md": "docs/strategies/095734a56b55dcf5.md",
-      "generated_at": "2026-12-29T19:58:53+00:00"
+      "generated_at": "2026-12-29T20:53:15+00:00"
     },
     {
       "claim_id": "c89b981149f808b9",
@@ -2732,7 +2816,7 @@
       "walk_forward_oos_trades": 254,
       "result_json": "data/backtest/c89b981149f808b9.json",
       "result_md": "docs/strategies/c89b981149f808b9.md",
-      "generated_at": "2026-12-29T20:00:46+00:00"
+      "generated_at": "2026-12-29T20:55:06+00:00"
     },
     {
       "claim_id": "9b3a1574f91f43b8",
@@ -2778,7 +2862,49 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/9b3a1574f91f43b8.json",
       "result_md": "docs/strategies/9b3a1574f91f43b8.md",
-      "generated_at": "2026-12-29T20:00:33+00:00"
+      "generated_at": "2026-12-29T20:54:54+00:00"
+    },
+    {
+      "claim_id": "5ee894fef00f3bb8",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 407,
+      "signals_rejected": 10,
+      "trades": 397,
+      "win_rate": 0.3198992443324937,
+      "profit_factor": 0.6029873581880888,
+      "total_return": -0.4112668716371978,
+      "max_drawdown": 0.4284846160633788,
+      "random_control_percentile": 0.1,
+      "in_sample_return": -0.3205070661876771,
+      "out_of_sample_return": -0.1335699032811266,
+      "status": "done",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "Last Trading Day Of The Month Trading Strategy (Seasonality)",
+      "spec_path": "specs/5ee894fef00f3bb8.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 127,
+      "expectancy_R": -0.5004731186169808,
+      "avg_hold_bars": 1.0,
+      "exposure": 0.09301780693533271,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.2532871233573087,
+      "walk_forward_is_trades": 276,
+      "walk_forward_oos_trades": 121,
+      "result_json": "data/backtest/5ee894fef00f3bb8.json",
+      "result_md": "docs/strategies/5ee894fef00f3bb8.md",
+      "generated_at": "2026-12-29T20:53:53+00:00"
     },
     {
       "claim_id": "318537e983c70a24",
@@ -2827,7 +2953,7 @@
       "walk_forward_oos_trades": 3,
       "result_json": "data/backtest/318537e983c70a24.json",
       "result_md": "docs/strategies/318537e983c70a24.md",
-      "generated_at": "2026-12-29T19:59:21+00:00"
+      "generated_at": "2026-12-29T20:53:43+00:00"
     },
     {
       "claim_id": "67fe9990807db390",
@@ -2875,7 +3001,7 @@
       "walk_forward_oos_trades": 139,
       "result_json": "data/backtest/67fe9990807db390.json",
       "result_md": "docs/strategies/67fe9990807db390.md",
-      "generated_at": "2026-12-29T20:00:08+00:00"
+      "generated_at": "2026-12-29T20:54:28+00:00"
     },
     {
       "claim_id": "ac6a588f1f217c38",
@@ -2922,7 +3048,7 @@
       "walk_forward_oos_trades": 149,
       "result_json": "data/backtest/ac6a588f1f217c38.json",
       "result_md": "docs/strategies/ac6a588f1f217c38.md",
-      "generated_at": "2026-12-29T20:00:37+00:00"
+      "generated_at": "2026-12-29T20:54:59+00:00"
     },
     {
       "claim_id": "c00eaa4cf140ac2b",
@@ -2968,7 +3094,7 @@
       "walk_forward_oos_trades": 101,
       "result_json": "data/backtest/c00eaa4cf140ac2b.json",
       "result_md": "docs/strategies/c00eaa4cf140ac2b.md",
-      "generated_at": "2026-12-29T20:00:40+00:00"
+      "generated_at": "2026-12-29T20:55:01+00:00"
     },
     {
       "claim_id": "f96f6f1403e3a74a",
@@ -3010,7 +3136,7 @@
       "walk_forward_oos_trades": 122,
       "result_json": "data/backtest/f96f6f1403e3a74a.json",
       "result_md": "docs/strategies/f96f6f1403e3a74a.md",
-      "generated_at": "2026-12-29T20:00:55+00:00"
+      "generated_at": "2026-12-29T20:55:17+00:00"
     },
     {
       "claim_id": "609b561528766b13",
@@ -3057,7 +3183,7 @@
       "walk_forward_oos_trades": 3242,
       "result_json": "data/backtest/609b561528766b13.json",
       "result_md": "docs/strategies/609b561528766b13.md",
-      "generated_at": "2026-12-29T20:00:04+00:00"
+      "generated_at": "2026-12-29T20:54:24+00:00"
     },
     {
       "claim_id": "934503589fb9492a",
@@ -3105,7 +3231,7 @@
       "walk_forward_oos_trades": 1287,
       "result_json": "data/backtest/934503589fb9492a.json",
       "result_md": "docs/strategies/934503589fb9492a.md",
-      "generated_at": "2026-12-29T20:00:30+00:00"
+      "generated_at": "2026-12-29T20:54:50+00:00"
     },
     {
       "claim_id": "36b0616e442cdbe1",
@@ -3858,6 +3984,34 @@
       "blocked_reason": "Entry uses a discretionary OTE/Fibonacci retracement model (0.2 and 0.5 ratio references) without the swing anchors, confirmation trigger or numeric stop/target definition; a 20-bar breakout and 2R target would guess the rule."
     },
     {
+      "claim_id": "41af7ed9e8b73882",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "weekly",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas",
+      "spec_path": "specs/41af7ed9e8b73882.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
+    },
+    {
       "claim_id": "4285d4e62ac719ae",
       "channel": "Quantified Strategies",
       "asset": "CL",
@@ -4052,6 +4206,34 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Quote is the pre-inclusion strategy on constituent/delisted stocks (buy N days before inclusion) and does not state a single N (the article tests 1..21 days); a historical Nasdaq-100 additions calendar with a source per row and daily bars for added/delisted constituents are not stored (the article uses Norgate data), so the spec stays blocked."
+    },
+    {
+      "claim_id": "60ed419f58f29bf4",
+      "channel": "PyQuant News",
+      "asset": "TLT",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+      "spec_path": "specs/60ed419f58f29bf4.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
     },
     {
       "claim_id": "6bfc9527805424f0",
@@ -4531,6 +4713,34 @@
       "venue": null,
       "side": null,
       "blocked_reason": "Quote gives RSI overbought at 70 near previous-high resistance but no RSI period, no numeric entry trigger, no stop distance and no timeframe; the short target is only “previous low”."
+    },
+    {
+      "claim_id": "9fd477726b3fa164",
+      "channel": "Quantified Strategies",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": "rule",
+      "needed_data": null,
+      "title": "4 QQQ trading strategies (Backtested with Settings)",
+      "spec_path": "specs/9fd477726b3fa164.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
     },
     {
       "claim_id": "9ff1a89390a267ad",
@@ -5039,6 +5249,34 @@
       "blocked_reason": "Quote only recalls buying a breakout at previous-high resistance early in the speaker's career; it gives no executable entry trigger, exit or timeframe, so stored IWM 1h data does not make this rule testable."
     },
     {
+      "claim_id": "ea5f0ca4c3070e77",
+      "channel": "Algomatic Trading Database",
+      "asset": "FTSE",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": null,
+      "signals_rejected": null,
+      "trades": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "total_return": null,
+      "max_drawdown": null,
+      "random_control_percentile": null,
+      "in_sample_return": null,
+      "out_of_sample_return": null,
+      "status": "blocked",
+      "interpretation": "literal",
+      "defaults": {},
+      "blocker": "indicator",
+      "needed_data": null,
+      "title": "Strategy #3: Beat the FTSE 100 with 4 Simple Rules?",
+      "spec_path": "specs/ea5f0ca4c3070e77.yaml",
+      "venue": null,
+      "side": null,
+      "blocked_reason": "Rule needs indicator(s) the existing backtest engine does not support: RSI."
+    },
+    {
       "claim_id": "f0d296ec90d2c781",
       "channel": "Quantified Strategies",
       "asset": "BTC-USD",
@@ -5366,6 +5604,17 @@
       "needed_data": null
     },
     {
+      "claim_id": "41af7ed9e8b73882",
+      "asset": "SPY",
+      "timeframe": "weekly",
+      "spec_path": "specs/41af7ed9e8b73882.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
+      "needed_data": null
+    },
+    {
       "claim_id": "4285d4e62ac719ae",
       "asset": "CL",
       "timeframe": "1d",
@@ -5440,6 +5689,17 @@
       "direction_source": "quoted",
       "blocker": "rule",
       "blocked_reason": "Quote is the pre-inclusion strategy on constituent/delisted stocks (buy N days before inclusion) and does not state a single N (the article tests 1..21 days); a historical Nasdaq-100 additions calendar with a source per row and daily bars for added/delisted constituents are not stored (the article uses Norgate data), so the spec stays blocked.",
+      "needed_data": null
+    },
+    {
+      "claim_id": "60ed419f58f29bf4",
+      "asset": "TLT",
+      "timeframe": "1d",
+      "spec_path": "specs/60ed419f58f29bf4.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
       "needed_data": null
     },
     {
@@ -5630,6 +5890,17 @@
       "direction_source": "quoted",
       "blocker": "rule",
       "blocked_reason": "Quote gives RSI overbought at 70 near previous-high resistance but no RSI period, no numeric entry trigger, no stop distance and no timeframe; the short target is only “previous low”.",
+      "needed_data": null
+    },
+    {
+      "claim_id": "9fd477726b3fa164",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "spec_path": "specs/9fd477726b3fa164.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "rule",
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
       "needed_data": null
     },
     {
@@ -5830,6 +6101,17 @@
       "direction_source": "quoted",
       "blocker": "rule",
       "blocked_reason": "Quote only recalls buying a breakout at previous-high resistance early in the speaker's career; it gives no executable entry trigger, exit or timeframe, so stored IWM 1h data does not make this rule testable.",
+      "needed_data": null
+    },
+    {
+      "claim_id": "ea5f0ca4c3070e77",
+      "asset": "FTSE",
+      "timeframe": "1d",
+      "spec_path": "specs/ea5f0ca4c3070e77.yaml",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "blocker": "indicator",
+      "blocked_reason": "Rule needs indicator(s) the existing backtest engine does not support: RSI.",
       "needed_data": null
     },
     {

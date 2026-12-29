@@ -44,8 +44,10 @@ NAMED_INDICATORS = {
     "SUPPORT_RESISTANCE",
     "DIVERGENCE",
     "CROSS",
+    "WILLIAMS_R",
+    "LINREG",
 }
-ENTRY_SUPPORTED = {"ADX", "STOCH_RSI", "MACD", "EMA", "SMA", "MA", "RSI", "SUPPORT_RESISTANCE", "CROSS"}
+ENTRY_SUPPORTED = {"ADX", "STOCH_RSI", "MACD", "EMA", "SMA", "MA", "RSI", "SUPPORT_RESISTANCE", "CROSS", "WILLIAMS_R", "LINREG"}
 TIMEFRAME_MAP = {
     "1m": "1m",
     "5m": "5m",
@@ -180,7 +182,7 @@ def _unsupported_indicator_names(rn: dict[str, Any]) -> list[str]:
         unsupported.add(stop_ind)
     target = rn.get("target_rule") or {}
     target_ind = str(target.get("indicator") or "").strip().upper()
-    if str(target.get("block") or "").lower() == "exit_condition" and target_ind in ("EMA", "SMA", "MA"):
+    if str(target.get("block") or "").lower() == "exit_condition" and target_ind in ("EMA", "SMA", "MA", "WILLIAMS_R"):
         pass
     elif target_ind in NAMED_INDICATORS:
         unsupported.add(target_ind)
@@ -286,19 +288,35 @@ WEEKDAY_WORDS = {
 }
 
 
-def _parse_calendar_rule(text: str) -> dict[str, Any] | None:
+def _parse_calendar_rule(text: str, mode: str = "entry") -> dict[str, Any] | None:
     """Read simple prose calendar rules into reusable calendar block fields."""
     lower = " ".join(str(text or "").lower().split())
-    month = None
+    month: int | str | None = None
     for name, number in MONTH_WORDS.items():
         if re.search(rf"\b{name}\b", lower):
             month = number
             break
+    if month is None and re.search(r"\b(?:of|each|every|the)\s+(?:calendar\s+)?month\b", lower):
+        month = "any"
     if month is None:
         return None
     m = re.search(r"first\s+trading\s+day\b.*?after\s+calendar\s+day\s+(\d{1,2})", lower)
     if m:
         return {"rule": "first_trading_day_after", "month": month, "day": int(m.group(1))}
+    if month == "any":
+        if mode == "entry":
+            m = re.search(r"\bsecond\s+last\s+trading(?:\s+day)?\b|\bsecond[- ]to[- ]last\s+trading(?:\s+day)?\b", lower)
+            if m:
+                return {"rule": "nth_last_trading_day", "month": month, "nth": 2}
+        m = re.search(r"\blast\s+trading\s+(?:day|session)\b", lower)
+        if m:
+            return {"rule": "nth_last_trading_day", "month": month, "nth": 1}
+        m = re.search(r"\blast\s+close\s+of\s+the\s+month\b", lower)
+        if m:
+            return {"rule": "nth_last_trading_day", "month": month, "nth": 1}
+        m = re.search(r"\bfirst\s+(?:trading\s+day|close)\s+of\s+the\s+(?:next|following)\s+month\b", lower)
+        if m:
+            return {"rule": "nth_trading_day", "month": month, "nth": 1}
     m = re.search(r"\b(" + "|".join(ORDINAL_WORDS) + r")\s+trading\s+day\b", lower)
     if m:
         return {"rule": "nth_trading_day", "month": month, "nth": ORDINAL_WORDS[m.group(1)]}
@@ -395,7 +413,7 @@ def _map_entry_blocks(
                         }
                     )
                     continue
-            cal = _parse_calendar_rule(text)
+            cal = _parse_calendar_rule(text, mode="entry")
             if cal is not None:
                 add(
                     {
@@ -428,7 +446,26 @@ def _map_entry_blocks(
                 }
             )
             continue
+        if kind == "linreg_hook":
+            period = _as_int(raw_block.get("period")) or 3
+            red = bool(re.search(r"\b(?:red|close\s+is\s+lower\s+than\s+the\s+open|down\s+day)\b", lower))
+            add(
+                {
+                    "block": "linreg_hook",
+                    "basis": basis,
+                    "period": period,
+                    "require_red": red,
+                }
+            )
+            continue
         if kind == "pullback":
+            if any(b.get("block") == "linreg_hook" for b in blocks) and re.search(
+                r"\b(?:red|close\s+is\s+lower\s+than\s+the\s+open|down\s+day)\b", lower
+            ):
+                for b in blocks:
+                    if b.get("block") == "linreg_hook":
+                        b["require_red"] = True
+                continue
             if "均线" in text or "ma" in lower or "ema" in lower:
                 periods = _parse_periods(text)
                 period = periods[-1] if periods else 20
@@ -494,6 +531,30 @@ def _map_entry_blocks(
                     }
                 )
                 continue
+            if ind == "WILLIAMS_R":
+                value = _as_number(raw_block.get("value"))
+                if value is None:
+                    raise SpecBlock("rule", "Williams %R threshold is missing from the claim.")
+                if op in ABOVE_OPS or op in ("above", "over", "cross_above"):
+                    spec_op = ">"
+                elif op in BELOW_OPS or op in ("below", "under", "cross_below"):
+                    spec_op = "<"
+                else:
+                    raise SpecBlock("rule", f"Williams %R comparison operator is not clear ({op or 'missing'}).")
+                period = _as_int(raw_block.get("period")) or 14
+                if _as_int(raw_block.get("period")) is None:
+                    notes.append("Williams %R period not stated; plain default 14 used in basis.")
+                    basis = basis + " Plain default 14-period Williams %R because the claim gives no period."
+                add(
+                    {
+                        "block": "williams_r",
+                        "basis": basis,
+                        "period": period,
+                        "op": spec_op,
+                        "value": value,
+                    }
+                )
+                continue
             if ind == "RSI":
                 if "背离" in text or "diverg" in lower:
                     notes.append("RSI divergence mention ignored because it has no numeric threshold.")
@@ -518,7 +579,11 @@ def _map_entry_blocks(
                     notes.append("RSI threshold was not numeric; plain default 30/70 used in basis.")
                     basis = basis + " Plain default RSI 30/70 threshold because the claim gives no number."
                 spec_op = "<" if op in BELOW_OPS else ">"
-                add({"block": "rsi_threshold", "basis": basis, "period": 14, "op": spec_op, "value": threshold})
+                rsi_period = _as_int(raw_block.get("period")) or 14
+                if _as_int(raw_block.get("period")) is None:
+                    notes.append("RSI period not stated; plain default 14 used in basis.")
+                    basis = basis + " Plain default 14-period RSI because the claim gives no period."
+                add({"block": "rsi_threshold", "basis": basis, "period": rsi_period, "op": spec_op, "value": threshold})
                 continue
             if ind in ("EMA", "MA", "SMA"):
                 add(_map_ma_block(ind_name=ind, op=op, text=text, side=side, basis=basis, notes=notes))
@@ -771,7 +836,21 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
                 "rule",
                 "Rule has two sequential legs (short then long) with different entry and exit times; the engine supports one position and one exit rule per spec.",
             )
-        cal = _parse_calendar_rule(text)
+        if re.search(
+            r"\bclose\s+above\s+(?:the\s+)?(?:preceding|previous|prior)\s+close\b",
+            lower,
+        ):
+            return (
+                {"block": "none", "basis": basis + " Previous-close exit is modeled as an exit block; no price target."},
+                [
+                    {
+                        "block": "prev_close_exit",
+                        "basis": basis + " Daily close is above the preceding close; sell at the next open.",
+                        "lookback": 1,
+                    }
+                ],
+            )
+        cal = _parse_calendar_rule(text, mode="exit")
         if cal is not None:
             return (
                 {"block": "none", "basis": basis + " Calendar exit is modeled as an exit block; no price target."},
@@ -806,6 +885,42 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
                         "bars": 1,
                     }
                 ],
+            )
+        if ind == "williams_r":
+            value = _as_number(target.get("value"))
+            if value is None:
+                raise SpecBlock("rule", "Williams %R exit threshold is missing from the claim.")
+            if op in ABOVE_OPS or op in ("above", "over"):
+                spec_op = ">"
+            elif op in BELOW_OPS or op in ("below", "under"):
+                spec_op = "<"
+            else:
+                raise SpecBlock("rule", f"Williams %R exit operator is not clear ({op or 'missing'}).")
+            period = _as_int(target.get("period")) or 14
+            if _as_int(target.get("period")) is None:
+                notes.append("Williams %R exit period not stated; plain default 14 used in basis.")
+                basis = basis + " Plain default 14-period Williams %R exit because the claim gives no period."
+            exits: list[dict[str, Any]] = []
+            if re.search(r"\b(?:yesterday'?s|prior|previous)\s+high\b|\bhigher\s+than\s+yesterday'?s\s+high\b", lower):
+                exits.append(
+                    {
+                        "block": "prev_high_exit",
+                        "basis": basis + " Sell when today's close is above yesterday's high.",
+                        "lookback": 1,
+                    }
+                )
+            exits.append(
+                {
+                    "block": "williams_r_exit",
+                    "basis": basis + " Sell when Williams %R closes above the stated threshold.",
+                    "period": period,
+                    "op": spec_op,
+                    "value": value,
+                }
+            )
+            return (
+                {"block": "none", "basis": basis + " Exit is set by the stated rule; no fixed price target."},
+                exits,
             )
         if ind in ("ema", "sma", "ma"):
             periods = _parse_periods(text)

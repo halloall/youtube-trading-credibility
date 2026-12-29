@@ -1,0 +1,59 @@
+{
+  "claim_id": "00b416ad7941270e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "a9f1acac795c2e87",
+  "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "published_at": "2026-11-12T20:56:00Z",
+  "title": "4 QQQ trading strategies (Backtested with Settings)",
+  "language": "en",
+  "quoted_text": "The VWAP here resets each session, while the first strategy uses a 10-day rolling VWAP. Start with yesterday’s daily bar. RSI(5) must be below 35 and the close must be in the bottom 20% of yesterday’s high-low range. From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "0.10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

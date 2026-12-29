@@ -39,6 +39,7 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
   "rules_normalised": {
     "asset": "TLT",
     "timeframe": null,
@@ -47,13 +48,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
+      "unit": null,
       "fraction": null,
-      "text": "Put the individual entry and exit dates next to an unfiltered trend rule and inspect which trades disappeared."
+      "text": "exit dates next to an unfiltered trend rule and inspect which trades disappeared."
     }
   },
   "testability": "partly_testable",

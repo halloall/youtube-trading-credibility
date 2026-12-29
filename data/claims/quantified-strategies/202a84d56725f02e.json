@@ -43,6 +43,7 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
@@ -69,8 +70,8 @@
       "text": "It is attempting to buy short-term weakness and exit after price rebounds."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

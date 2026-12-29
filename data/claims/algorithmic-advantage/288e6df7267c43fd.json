@@ -1,0 +1,53 @@
+{
+  "claim_id": "288e6df7267c43fd",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "44e1cb41f2f37605",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-5-half",
+  "published_at": "2026-10-27T06:02:00Z",
+  "title": "The Part Time Trader · Part 5: Half a Million Backtests & a Coin Flip",
+  "language": "en",
+  "quoted_text": "It was picking harder-falling names. Canada was the exception: there a two-model book beat all 60 random draws on drawdown too, with a construction that sold everything when the regime turned off. When I tried that construction on a US monthly model, it didn’t reproduce the effect: selection beat random on return in every cell and on drawdown in none.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

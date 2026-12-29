@@ -39,6 +39,7 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -56,13 +57,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": "entry",
+      "indicator": null,
       "operator": null,
       "period": null,
       "value": null,
-      "unit": "price",
-      "fraction": 1.0,
-      "text": "Record all entry, exit, sizing, and execution assumptions before reviewing the results."
+      "unit": null,
+      "fraction": null,
+      "text": "exit, sizing, and execution assumptions before reviewing the results."
     }
   },
   "testability": "not_testable",

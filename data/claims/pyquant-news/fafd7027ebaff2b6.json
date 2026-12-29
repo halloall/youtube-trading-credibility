@@ -43,6 +43,7 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "AAPL",
     "timeframe": "daily",
@@ -54,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "df['Long_MA'] = df['Close'].rolling(window=long_window).mean()"
+        "text": "plt.plot(df['Short_MA'], label=f'Short {short_window}-Day MA')"
       }
     ],
     "stop_rule": null,

@@ -1,10 +1,19 @@
 # Claims that need human review
 
-Generated: 2026-12-29T19:50:05Z
-Total needs_human claims: 8069
+Generated: 2026-12-29T20:58:45Z
+Total needs_human claims: 8072
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
+
+## Algomatic Trading Database - 15603970a3cb9b23
+- confidence: 0.75
+- testability: partly_testable
+- assets: FTSE
+- timeframe: daily
+- quote: This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course, any strategy is just theory until it faces historical data. Here's a summary of my backtesting setup and results:
+
+decision: 
 
 ## Algomatic Trading Database - 12ea0ee0258d2a8b
 - confidence: 0.65
@@ -42,6 +51,33 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 2bc9eb25b43468a6
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: The MACD line above zero establishes the overall bullish bias. The histogram "hook" pinpoints short-term positive momentum. The Hull MA validates the recent price action. These are all clear, objective entry signals. No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically
+
+decision: 
+
+## Algomatic Trading Database - 42ed65d49bd073e3
+- confidence: 0.6
+- testability: partly_testable
+- assets: ES, QQQ
+- timeframe: daily
+- quote: If both conditions are met, enter a long position. Exit variants: Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price. The strategy is built on identifying a "hook" in the 3-period linear regression slope. So how do we define a hook? Here's a step-by-step breakdown:
+
+decision: 
+
+## Algomatic Trading Database - 5bd8e98c027272b1
+- confidence: 0.6
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: daily
+- quote: Multiple exit variants (trend-based & price-based) Works across indices and exits Very low market exposure Flexible exit logic Easy to adapt and expand Great building block for portfolios This strategy teaches an important lesson:
+
+decision: 
+
 ## Algomatic Trading Database - 81be4613890f57aa
 - confidence: 0.6
 - testability: partly_testable
@@ -60,6 +96,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - a28167e80c407e91
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Finding a simple, reliable, and easy to understand strategy is the key. Strategy Overview This strategy focuses on capturing short-term pullbacks using a "hook" formation identified by the linear regression slope. I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100. Here's the core strategy Entry:
+
+decision: 
+
 ## Algomatic Trading Database - abcc8704c031fec1
 - confidence: 0.6
 - testability: partly_testable
@@ -69,12 +114,48 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - af956d514d98ed97
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand
+
+decision: 
+
 ## Algomatic Trading Database - bc52bccfe3b0a197
 - confidence: 0.6
 - testability: partly_testable
 - assets: GOLD
 - timeframe: daily
 - quote: Exploits overbought/oversold conditions and benefits from intraday volatility. Strategy #1: MACD Hook (Daily) A momentum-based pullback system. Enters trends after temporary weakness, capturing continuation moves rather than breakouts. Upcoming Strategy (4H) A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend.
+
+decision: 
+
+## Algomatic Trading Database - bd9a3d41c8d81835
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand Don't blindly trade this strategy.
+
+decision: 
+
+## Algomatic Trading Database - be094bf006f38ff7
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand Don't blindly trade this strategy.
+
+decision: 
+
+## Algomatic Trading Database - cee2920552c71d86
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue.
 
 decision: 
 
@@ -105,21 +186,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 3de71ee97ba73609
+## Algomatic Trading Database - 7642d74b9f37cc95
 - confidence: 0.55
 - testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position. Exit variants: Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price.
-
-decision: 
-
-## Algomatic Trading Database - 626e53e92afd4859
-- confidence: 0.55
-- testability: partly_testable
-- assets: ES, QQQ
-- timeframe: -
-- quote: If both conditions are met, enter a long position. Exit variants: Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price. The strategy is built on identifying a "hook" in the 3-period linear regression slope. So how do we define a hook? Here's a step-by-step breakdown:
+- assets: FTSE
+- timeframe: daily
+- quote: Why Simplicity Matters: The 4-Rule Approach As you maybe know already, I'm a firm believer in keeping things simple. This strategy uses just four rules: two for entry, one for exit, and a stop-loss. No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies, you should really subscribe!
 
 decision: 
 
@@ -150,6 +222,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 98ec2c5cfaabc1f0
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: The Hull MA validates the recent price action. These are all clear, objective entry signals. No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR
+
+decision: 
+
 ## Algomatic Trading Database - a989547869b1e8bc
 - confidence: 0.55
 - testability: partly_testable
@@ -159,30 +240,30 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - b76ab72686eb093f
+## Algomatic Trading Database - e77a29f0d951b73a
 - confidence: 0.55
 - testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course, any strategy is just theory until it faces historical data.
+- assets: MAR, DD
+- timeframe: 1h
+- quote: This means neither system over-bets during high-volatility regimes. Risk stays proportional to market conditions, not fixed to a single number. Portfolio Performance (2006–2025) Based on combined backtested results across both systems and all instruments, using 2% risk per trade (with added ATR sizing) and a €20,000 base portfolio. CAGR: 8.3% MAR Ratio (CAGR / Max DD): 0.9 Max Drawdown: -9.2%
 
 decision: 
 
-## Algomatic Trading Database - cd46ccd4dcbe11fa
-- confidence: 0.55
+## Algomatic Trading Database - 63eb22bfdba63913
+- confidence: 0.5
 - testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position. Exit variants: Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price.
+- assets: GOLD
+- timeframe: daily
+- quote: This strategy removes discretion entirely by turning a simple MACD concept into a fully rules-based system. Core idea Trade gold only when momentum is aligned Use a MACD “hook” to capture trend continuation Predefined exits remove emotional decision-making ATR-based sizing keeps risk consistent Why it matters
 
 decision: 
 
-## Algomatic Trading Database - fec30444380621bb
-- confidence: 0.55
+## Algomatic Trading Database - 7e4682f0a8b5b71b
+- confidence: 0.5
 - testability: partly_testable
-- assets: -
+- assets: FTSE
 - timeframe: daily
-- quote: Exit (Long or Short): An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say
+- quote: Don't risk real capital until you're confident in your understanding and implementation. Finally The RSI Divergence Strategy offers a simple, rules-based approach to trading the FTSE 100. While backtesting shows promise, remember that real-world trading involves complexities not captured in historical data.
 
 decision: 
 
@@ -231,21 +312,21 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 0d22698c3419437f
-- confidence: 0.45
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand
-
-decision: 
-
 ## Algomatic Trading Database - 25b7918603d9abec
 - confidence: 0.45
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
 - quote: Strategy #7: A Mean-Reversion Gold System Using Stochastic Extremes Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins Upcoming Strategy: Internal Bar Strength - buying short-term dips Disclaimer: I am not a financial advisor and I don’t recommend you to trade my strategies. This article is for informational and educational purposes only.
+
+decision: 
+
+## Algomatic Trading Database - 267346ca68560d5a
+- confidence: 0.45
+- testability: partly_testable
+- assets: FTSE
+- timeframe: daily
+- quote: The FTSE's range-bound nature requires a different approach. That's why I started exploring mean-reversion strategies tailored to the FTSE's personality. The result? The RSI Divergence Strategy – a simple yet surprisingly effective system that I've been testing. Why Simplicity Matters: The 4-Rule Approach As you maybe know already, I'm a firm believer in keeping things simple.
 
 decision: 
 
@@ -285,21 +366,21 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 3516ce457464df88
-- confidence: 0.45
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand Don't blindly trade this strategy.
-
-decision: 
-
 ## Algomatic Trading Database - 35822b61aaec69d0
 - confidence: 0.45
 - testability: partly_testable
 - assets: QQQ
 - timeframe: daily
 - quote: Why It Works Capturing Momentum Short-term strength in Nasdaq often persists a 10-day window is long enough to dodge noise, short enough to respond quickly. Low Parameter Count = Low Curve-Fit Risk One look-back period and one exit rule leave little room for accidental overfitting. Backtest Setup
+
+decision: 
+
+## Algomatic Trading Database - 399846d754ecc768
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Also, I want to try this strategy on some NQ futures to see how it performs. Here it is on NQ Futures: As you can see this strategy works with multiple different exits and on multiple indices, feel free to try some more combinations and let me know if you find anything interesting. ProRealTime Code Here's the ProRealTime code with added ATR based dynamic sizing:
 
 decision: 
 
@@ -318,15 +399,6 @@ decision:
 - assets: QQQ, GOLD
 - timeframe: daily
 - quote: SP500 | Mean Reversion | Released May 2025 #5 Simple 10-day Momentum Nasdaq | Momentum | Released June 2025 #6 Connors RSI Pullback System Equity Indices | Mean Reversion | Released July 2025 #7 Stochastic Extremes on Gold Gold | Mean Reversion | Released August 2025
-
-decision: 
-
-## Algomatic Trading Database - 5222020564a57ac6
-- confidence: 0.45
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue.
 
 decision: 
 
@@ -402,15 +474,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 74fbf776616e9e93
-- confidence: 0.45
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling. Step 3: Backtest and Understand Don't blindly trade this strategy.
-
-decision: 
-
 ## Algomatic Trading Database - 78f515d20fdccd37
 - confidence: 0.45
 - testability: partly_testable
@@ -447,6 +510,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - a089ae2fb2765996
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: Enters trends after temporary weakness, capturing continuation moves rather than breakouts. Upcoming Strategy (4H) A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend. It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price. How They Complement Each Other
+
+decision: 
+
 ## Algomatic Trading Database - a161e274051d8f47
 - confidence: 0.45
 - testability: partly_testable
@@ -474,12 +546,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - c6b5e786d7933ecb
+## Algomatic Trading Database - c249c1cec1218d31
 - confidence: 0.45
 - testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: Finding a simple, reliable, and easy to understand strategy is the key. Strategy Overview This strategy focuses on capturing short-term pullbacks using a "hook" formation identified by the linear regression slope. I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100. Here's the core strategy Entry:
+- assets: FTSE
+- timeframe: daily
+- quote: Discover a straightforward mean-reversion strategy that leverages RSI divergence to potentially profit from the FTSE 100's unique market dynamics. Is Your US Strategy Failing on the FTSE? It's Not Just You. The FTSE 100.
 
 decision: 
 
@@ -510,6 +582,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - eaf3df4c7e20689d
+- confidence: 0.45
+- testability: partly_testable
+- assets: FTSE
+- timeframe: 1h
+- quote: For now, that risk still appears manageable, though it remains something I continue monitoring closely. From a behavioral perspective, May was easier than most months. Short holding periods, limited drawdown pressure and a high realized win rate naturally reduce psychological friction. But these periods can also create a false sense of stability if interpreted incorrectly.
+
+decision: 
+
 ## Algomatic Trading Database - f9de24c9b6102164
 - confidence: 0.45
 - testability: partly_testable
@@ -519,21 +600,30 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - fd9eedb4de7ccf9c
-- confidence: 0.45
+## Algomatic Trading Database - 00c8321289ef2362
+- confidence: 0.4
 - testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: The MACD line above zero establishes the overall bullish bias. The histogram "hook" pinpoints short-term positive momentum. The Hull MA validates the recent price action. These are all clear, objective entry signals. No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically
+- assets: GOLD
+- timeframe: 4h
+- quote: Upcoming Strategy (4H) A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend. It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price. How They Complement Each Other
 
 decision: 
 
-## Algomatic Trading Database - 2d62a5ec4f2e75c2
+## Algomatic Trading Database - 029dcd23ad07a540
 - confidence: 0.4
 - testability: partly_testable
-- assets: MAR, DD
-- timeframe: -
-- quote: This means neither system over-bets during high-volatility regimes. Risk stays proportional to market conditions, not fixed to a single number. Portfolio Performance (2006–2025) Based on combined backtested results across both systems and all instruments, using 2% risk per trade (with added ATR sizing) and a €20,000 base portfolio. CAGR: 8.3% MAR Ratio (CAGR / Max DD): 0.9 Max Drawdown: -9.2%
+- assets: FTSE
+- timeframe: 1h
+- quote: May was relatively quiet from an activity perspective, though not necessarily from a portfolio perspective. The number of trades remained low and most of the realized activity came in short bursts rather than through continuous participation.
+
+decision: 
+
+## Algomatic Trading Database - 32f26beee3450a42
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Clear, testable rules If you’ve ever wondered why Nasdaq strategies don’t translate to European indices, this explains it. Free. Long/short. Full backtest & code included. Strategy #4 US500 Strategy Using Linear Regression
 
 decision: 
 
@@ -591,21 +681,21 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - bc3509459572aa8c
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: The Hull MA validates the recent price action. These are all clear, objective entry signals. No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR
-
-decision: 
-
 ## Algomatic Trading Database - cbff2d0a6632319b
 - confidence: 0.4
 - testability: partly_testable
 - assets: QQQ
 - timeframe: daily
 - quote: Emotional panic: 10–20 % drops in days trigger bottom‑selling. The Strategy: One Annual Rebalance Allocation 67 % BTAL – market‑neutral, short‑beta exposure 33 % TQQQ – 3× leveraged Nasdaq exposure Once a year, first trading day of January I restore those weights. Five minutes, done.
+
+decision: 
+
+## Algomatic Trading Database - ce057c95b379bd32
+- confidence: 0.4
+- testability: partly_testable
+- assets: FTSE
+- timeframe: daily
+- quote: Total time in the market: 35.45% Average time in the market: 7 days, 21 hours CAGR (10,000 € starting capital): 4.99% Also, I find the short side to be particularly strong in this strategy: Disclaimer: Past performance is not indicative of future results. This strategy is presented for informational and educational purposes only. ProRealTime Code
 
 decision: 
 
@@ -627,21 +717,21 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - f34724bd3bd4d3a4
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: daily
+- quote: This strategy teaches an important lesson: You don’t need exotic indicators, just the right logic. Free. Multiple exits. Multi-market tested. Why I Made These Free These three strategies represent core behaviors:
+
+decision: 
+
 ## Algomatic Trading Database - fe598d1d4ce0be1c
 - confidence: 0.4
 - testability: partly_testable
 - assets: MAR
 - timeframe: -
 - quote: If it does, diversification is doing real work. Produce a long-term MAR ratio (annualised return ÷ max drawdown) that justifies live capital allocation. For me, this means a target of 1.0+ MAR for the portfolio. This isn’t just a performance target, it’s a design constraint.
-
-decision: 
-
-## Algomatic Trading Database - 12b055e475530bfb
-- confidence: 0.35
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: This strategy removes discretion entirely by turning a simple MACD concept into a fully rules-based system. Core idea Trade gold only when momentum is aligned Use a MACD “hook” to capture trend continuation Predefined exits remove emotional decision-making ATR-based sizing keeps risk consistent Why it matters
 
 decision: 
 
@@ -726,6 +816,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 00c7d10bb44320c1
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: The goal isn’t to present a finished product, but to demonstrate how much diversification can be created from small variations of the same edge. It also wouldn’t take much to make this portfolio genuinely tradable, a few commodities and trend-following strategies like the Strategy #8: Donchian Channel Breakout could make this portfolio really good. Portfolio Behavior in Practice
+
+decision: 
+
 ## Algomatic Trading Database - 0a889ca17f3edb5f
 - confidence: 0.3
 - testability: partly_testable
@@ -741,6 +840,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: The most effective ways to genuinely reduce correlation: trade different strategy types (mean-reversion vs trend-following vs breakout), trade different markets (equities vs commodities vs fixed income), trade different timeframes (intraday vs daily vs weekly), and mix long-biased and short-biased logic.
+
+decision: 
+
+## Algomatic Trading Database - 135301c9cc8b16e1
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the short-term trend. The MACD line above zero establishes the overall bullish bias. The histogram "hook" pinpoints short-term positive momentum. The Hull MA validates the recent price action. These are all clear, objective entry signals.
 
 decision: 
 
@@ -762,12 +870,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 1fd289fcb1c4f69e
+## Algomatic Trading Database - 1c2ba57e06216782
 - confidence: 0.3
 - testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: Enters trends after temporary weakness, capturing continuation moves rather than breakouts. Upcoming Strategy (4H) A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend. It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price. How They Complement Each Other
+- assets: GOLD
+- timeframe: -
+- quote: By following this rule, it allows us traders to sleep a lot better Remember this strategy is a starting point. Consider optimizing the MACD and Hull MA periods for other markets or timeframes. Feel free to try other exit conditions. Want more algorithmic trading strategies? Join Algomatic Trading for new strategies every month. FULL CODE BELOW (ProRealTime):
 
 decision: 
 
@@ -789,6 +897,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 3017e27a50bf09ed
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Portfolio Logic The Turnaround Tuesday phenomenon is well-documented in quantitative research: equity indices have a statistically meaningful tendency to reverse upward early in the week, particularly after a weak Monday or a multi-day pullback. The edge is rooted in institutional rebalancing flows, short-covering, and mean-reversion tendencies in broadly oversold conditions.
+
+decision: 
+
 ## Algomatic Trading Database - 30ab02d0dfff611f
 - confidence: 0.3
 - testability: partly_testable
@@ -804,6 +921,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: It’s an timing system designed to catch micro-trends during a specific window of the trading day, flattening exposure before market close. It adds higher-frequency diversification and keeps the portfolio active even when daily setups are quiet. Together, these systems cover four distinct edges: Mean reversion, momentum, behavioral exhaustion, and intraday trend.
+
+decision: 
+
+## Algomatic Trading Database - 33f7b51b6fc1899e
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: When trend-following struggles in choppy markets, Strategy #7 and the unreleased strategy step in and captures mean-reverting moves. When mean-reversion gets run over by strong trends, Strategies #17 and #8 take over. When breakouts are late, Strategy #1 captures earlier trend continuation entries. Each system has weaknesses but together, they cover each other’s blind spots. Why It Works 1.
 
 decision: 
 
@@ -830,7 +956,7 @@ decision:
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
-- quote: It allows you to backtest your ideas, optimize your strategies, and execute trades with discipline. Even a simple indicator like the MACD can become incredibly powerful when automated and combined with well-defined filters. One such filter is the MACD "hook", when the MACD histogram changes direction after a pullback. Want to know something crazy? Gold often trends strongly.
+- quote: Algorithmic trading uses rules to remove emotions and guesswork. It allows you to backtest your ideas, optimize your strategies, and execute trades with discipline. Even a simple indicator like the MACD can become incredibly powerful when automated and combined with well-defined filters. One such filter is the MACD "hook", when the MACD histogram changes direction after a pullback.
 
 decision: 
 
@@ -843,12 +969,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 5b698553fcdcf985
+## Algomatic Trading Database - 5c12070d4518a8cc
 - confidence: 0.3
 - testability: partly_testable
-- assets: NQ
+- assets: GOLD
 - timeframe: -
-- quote: Also, I want to try this strategy on some NQ futures to see how it performs. Here it is on NQ Futures: As you can see this strategy works with multiple different exits and on multiple indices, feel free to try some more combinations and let me know if you find anything interesting. ProRealTime Code Here's the ProRealTime code with added ATR based dynamic sizing:
+- quote: Step 3: Backtest and Understand Don't blindly trade this strategy. Backtest it yourself and understand the strategy before you even think about trading this live. Step 4: Risk Management (Position Sizing): Always use proper risk management. This includes correct position sizing. Never risk more than you can afford to lose.
 
 decision: 
 
@@ -870,12 +996,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 69a75d713dfc4bbc
+## Algomatic Trading Database - 6b4709cdbe41abc4
 - confidence: 0.3
 - testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Timeframe: Daily Most US-focused strategies fail on the FTSE. This one doesn’t. Instead of chasing trends, this strategy exploits range-bound behavior using RSI divergence and just four rules. Use RSI divergence to spot exhaustion Trade with the FTSE’s natural mean-reverting behavior Simple MA filters define directional bias
+- assets: QQQ
+- timeframe: -
+- quote: Volatility drag on TQQQ Leveraged ETFs pay you when the index trends, but path‑dependence penalises whipsaws. Higher‑frequency rebalancing forces you to rebuy TQQQ after every mini‑pullback, compounding decay. Bottom line: in this specific pairing, patience beats tinkering.
 
 decision: 
 
@@ -897,6 +1023,24 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 85bc10b112c9d6c2
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Why It Works This strategy aims to capitalize on mean reversion through momentum exhaustion. The linear regression slope helps identify short-term trends, and the "hook" formation detects when the move has lost momentum and may likely pullback. The ATR-based bands provide a dynamic framework for profit exit and stopping out when the market moves against the position.
+
+decision: 
+
+## Algomatic Trading Database - 89abbae03534ad18
+- confidence: 0.3
+- testability: partly_testable
+- assets: MAR
+- timeframe: -
+- quote: Unsustainable Strategies: Systems that look good on paper but crumble under real market conditions. Emotional Rollercoasters: Large drawdowns that lead to panic selling or abandoning perfectly good strategies. Misleading Comparisons: Evaluating two strategies solely on CAGR, ignoring that one might have taken a 70% drawdown to achieve those returns, while the other had a small 10% dip.
+
+decision: 
+
 ## Algomatic Trading Database - 8eb5b4b814c3aa00
 - confidence: 0.3
 - testability: partly_testable
@@ -912,6 +1056,15 @@ decision:
 - assets: GOLD, CL
 - timeframe: -
 - quote: A Diversified Approach to Commodity Trading Most traders diversify by buying more stocks. But diversification inside the same asset class doesn’t reduce risk, it multiplies it. Real diversification happens across markets that don’t care about each other. This portfolio brings together five commodity markets: Silver, Gold, Cocoa, Orange Juice, and Crude Oil.
+
+decision: 
+
+## Algomatic Trading Database - 8fda05e296a16ad3
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: What stands out with this portfolio is how smooth the combined equity curve becomes compared to individual systems even if they all are trading just one asset. You’ll notice clear regime rotation between these strategies: Trending periods → breakout and trend systems dominate Choppy/volatile periods → mean-reversion takes over Transitional phases → pullback systems fill the gap
 
 decision: 
 
@@ -996,6 +1149,24 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 0061c20d29c7a9bc
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: Takeaways The same edge is worth running twice if the timeframe and entry logic are distinct enough, two systems sharing an underlying idea can still be meaningfully uncorrelated. Multi-instrument exposure is free diversification, running a Tuesday reversal strategy across 5 indices costs nothing extra and dramatically improves the opportunity set.
+
+decision: 
+
+## Algomatic Trading Database - 0875a2ac1ffd30d9
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: You miss the entry. Or, you're in a profitable trade, but anxiety takes over. "What if it reverses?" you worry. You exit early, leaving potential profits on the table. These scenarios are all too common in the world of discretionary trading. Emotion leads to error. Inconsistency kills performance.
+
+decision: 
+
 ## Algomatic Trading Database - 1e046c0718d4943a
 - confidence: 0.25
 - testability: partly_testable
@@ -1020,6 +1191,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: Why It Works Anti‑beta hedge – BTAL spikes when high‑beta names crash. Leverage efficiency – 33 % TQQQ equates to ~99 % Nasdaq exposure while BTAL hedges downside. Execution simplicity – It’s simple, therefore easy to follow. Comparing Rotation Frequency: Annual vs.
+
+decision: 
+
+## Algomatic Trading Database - 2eec544cdbcd5df8
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: You see a bullish signal, but fear creeps in. "What if it's a fakeout?" you think. You hesitate. You miss the entry. Or, you're in a profitable trade, but anxiety takes over. "What if it reverses?" you worry. You exit early, leaving potential profits on the table.
 
 decision: 
 
@@ -1050,21 +1230,21 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 8f7edced113721c4
-- confidence: 0.25
-- testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: Clear, testable rules If you’ve ever wondered why Nasdaq strategies don’t translate to European indices, this explains it. Free. Long/short. Full backtest & code included. Strategy #4 US500 Strategy Using Linear Regression
-
-decision: 
-
 ## Algomatic Trading Database - a1f605321aa8983d
 - confidence: 0.25
 - testability: partly_testable
 - assets: MAR
 - timeframe: -
 - quote: When you combine them, look at how the drawdowns overlap, not just the returns. Two strategies with great results can still lose money in the same months and double your worst drawdown. My free Portfolio Building Series covers how to measure this properly, using drawdown correlation, the MAR ratio and expectancy. Finally, write everything down.
+
+decision: 
+
+## Algomatic Trading Database - ad573d92b3dae80c
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The problem is that all three of those approaches are psychologically difficult, really hard to consistently execute and often poorly timed. This is where systematic trading changes the game. Instead of guessing: You enter on defined signals You size positions based on volatility You let multiple systems manage exposure dynamically And importantly:
 
 decision: 
 
@@ -1095,24 +1275,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - ccd931a2ac734927
-- confidence: 0.25
-- testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: Upcoming Strategy (4H) A short-term mean-reversion system that buys sharp dips using IBS readings within an established uptrend. It enters during short-term weakness and exits using a volatility-based trailing stop, capturing quick snapbacks in price. How They Complement Each Other
-
-decision: 
-
-## Algomatic Trading Database - d8971cbb8988f429
-- confidence: 0.25
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Total time in the market: 35.45% Average time in the market: 7 days, 21 hours CAGR (10,000 € starting capital): 4.99% Also, I find the short side to be particularly strong in this strategy: Disclaimer: Past performance is not indicative of future results. This strategy is presented for informational and educational purposes only. ProRealTime Code
-
-decision: 
-
 ## Algomatic Trading Database - ee5fc9231e4ad51b
 - confidence: 0.25
 - testability: partly_testable
@@ -1137,15 +1299,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Instead of sizing each trade dynamically, I let Darwinex’s own VaR engine handle the risk scaling of the DARWIN. My target for the account is a maximum drawdown in the range of 10 to 15% and the peak margin limit of around 50% sits on top of that. The DARWIN has been in its calibration phase and live it has returned +7.3% since July with a maximum open drawdown of -10%.
-
-decision: 
-
-## Algomatic Trading Database - 0d3bbf778ae89f29
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Multiple exit variants (trend-based & price-based) Works across indices and exits Very low market exposure Flexible exit logic Easy to adapt and expand Great building block for portfolios This strategy teaches an important lesson:
 
 decision: 
 
@@ -1209,15 +1362,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 2. Moving Average Cross Exit Exit: When price closes back below the moving average defining the trend, commonly something like the 50-period moving average. I also included this exit for MR strategies but it was with a very fast moving average like a 5 or 10.
-
-decision: 
-
-## Algomatic Trading Database - 1d2570fa6d5ecd02
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course, any strategy is just theory until it faces historical data. Here's a summary of my backtesting setup and results:
 
 decision: 
 
@@ -1518,15 +1662,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 5c126cff3bc7e66b
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one. The entry logic becomes the exit logic. This approach is particularly common in systems designed to continuously switch between long and short positions.
-
-decision: 
-
 ## Algomatic Trading Database - 5cc71587d6d916a9
 - confidence: 0.2
 - testability: not_testable
@@ -1653,15 +1788,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 80fa2f6623b3c16f
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Why Simplicity Matters: The 4-Rule Approach As you maybe know already, I'm a firm believer in keeping things simple. This strategy uses just four rules: two for entry, one for exit, and a stop-loss. No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies, you should really subscribe!
-
-decision: 
-
 ## Algomatic Trading Database - 8425235e2d1ebd15
 - confidence: 0.2
 - testability: not_testable
@@ -1734,30 +1860,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 92c7ac6eb17baa71
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Don't risk real capital until you're confident in your understanding and implementation. Finally The RSI Divergence Strategy offers a simple, rules-based approach to trading the FTSE 100. While backtesting shows promise, remember that real-world trading involves complexities not captured in historical data.
-
-decision: 
-
 ## Algomatic Trading Database - 95d264623450597d
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: It’s finding one that works across different markets and timeframes without relying on optimisation. And just like with exits, there is always a trade-off. Here are 8 entry techniques for trend-following strategies, built around some of the same tools we used for exits in the last post. Thanks for reading! Subscribe for free to receive new posts and support my work.
-
-decision: 
-
-## Algomatic Trading Database - 9931ae4ce48c0847
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Identify a “hook” in the linear regression slope Enter after controlled pullbacks Multiple exit variants (trend-based & price-based) Works across indices and exits Very low market exposure Flexible exit logic Easy to adapt and expand
 
 decision: 
 
@@ -1794,15 +1902,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Emotionally, this feels absurd. The market looks broken. Every instinct says wait for confirmation. The strategy buys anyway. Why? Because most short-term selloffs are driven by temporary emotional imbalances, not permanent changes in value. This imbalance is exactly what mean-reversion strategies aim to profit from.
-
-decision: 
-
-## Algomatic Trading Database - b5700024684900f1
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: 3. Opposite Signal Exit Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one.
 
 decision: 
 
@@ -2220,6 +2319,15 @@ decision:
 
 decision: 
 
+## Algomatic Trading Database - 1b6c6ebea39bab37
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one. The entry logic becomes the exit logic. This approach is particularly common in systems designed to continuously switch between long and short positions.
+
+decision: 
+
 ## Algomatic Trading Database - 1fa3ebb2b15b8bae
 - confidence: 0.15
 - testability: not_testable
@@ -2289,15 +2397,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And there is always a trade-off. A faster exit can protect open profits, but it will also cut more trends short. A slower exit can capture enormous moves, but you have to accept larger reversals before getting out. Trend-following is particularly unforgiving in this respect and honestly it is one of the reasons I personally have a hard
-
-decision: 
-
-## Algomatic Trading Database - 32320a99d7b799dc
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: By following this rule, it allows us traders to sleep a lot better Remember this strategy is a starting point. Consider optimizing the MACD and Hull MA periods for other markets or timeframes. Feel free to try other exit conditions. Want more algorithmic trading strategies? Join Algomatic Trading for new strategies every month. FULL CODE BELOW (ProRealTime):
 
 decision: 
 
@@ -2391,15 +2490,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 46bd03a63baf0e95
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: For now, that risk still appears manageable, though it remains something I continue monitoring closely. From a behavioral perspective, May was easier than most months. Short holding periods, limited drawdown pressure and a high realized win rate naturally reduce psychological friction. But these periods can also create a false sense of stability if interpreted incorrectly.
-
-decision: 
-
 ## Algomatic Trading Database - 4bfee8de62979a65
 - confidence: 0.15
 - testability: not_testable
@@ -2436,30 +2526,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 5a10f48524f33228
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Algorithmic trading uses rules to remove emotions and guesswork. It allows you to backtest your ideas, optimize your strategies, and execute trades with discipline. Even a simple indicator like the MACD can become incredibly powerful when automated and combined with well-defined filters. One such filter is the MACD "hook", when the MACD histogram changes direction after a pullback.
-
-decision: 
-
 ## Algomatic Trading Database - 5c8b6aea35b24b3b
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: An increasing OBV confirms an uptrend, suggesting volume is supporting higher prices. A decreasing OBV confirms a downtrend, suggesting volume is supporting lower prices. To enhance trend identification, you can use a moving average of the OBV. 11. Trend Lines and Channels
-
-decision: 
-
-## Algomatic Trading Database - 628272c79d68b35b
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Why It Works This strategy aims to capitalize on mean reversion through momentum exhaustion. The linear regression slope helps identify short-term trends, and the "hook" formation detects when the move has lost momentum and may likely pullback. The ATR-based bands provide a dynamic framework for profit exit and stopping out when the market moves against the position.
 
 decision: 
 
@@ -2478,6 +2550,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: For backtesting simplicity (a key principle I have at Algomatic), using a few, well-chosen MAs is often best. Usage: Consider the price above a moving average as bullish, and below as bearish. This is a simple, effective filter for trend-following systems. If a moving average slopes upwards, it indicates a bullish trend
+
+decision: 
+
+## Algomatic Trading Database - 66f9f0d7cf71a4d1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one. The entry logic becomes the exit logic.
 
 decision: 
 
@@ -2643,15 +2724,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 943a35f1c4b9aab3
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Step 3: Backtest and Understand Don't blindly trade this strategy. Backtest it yourself and understand the strategy before you even think about trading this live. Step 4: Risk Management (Position Sizing): Always use proper risk management. This includes correct position sizing. Never risk more than you can afford to lose.
-
-decision: 
-
 ## Algomatic Trading Database - 96088fb6d2237ab9
 - confidence: 0.15
 - testability: not_testable
@@ -2679,30 +2751,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 9b8b8f5d69c886f7
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Unsustainable Strategies: Systems that look good on paper but crumble under real market conditions. Emotional Rollercoasters: Large drawdowns that lead to panic selling or abandoning perfectly good strategies. Misleading Comparisons: Evaluating two strategies solely on CAGR, ignoring that one might have taken a 70% drawdown to achieve those returns, while the other had a small 10% dip.
-
-decision: 
-
 ## Algomatic Trading Database - 9d3cf9b654732ed6
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Thanks for reading! Subscribe for free to receive a strategy and support my work. In this post, I will walk you through 12 essential entry strategies for mean-reversion trades. I created this post as a collection of different signals to be able to create more variety in my strategies and I think you could find this useful as well. Understanding Mean-Reversion
-
-decision: 
-
-## Algomatic Trading Database - 9fa158c77563f9f4
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Volatility drag on TQQQ Leveraged ETFs pay you when the index trends, but path‑dependence penalises whipsaws. Higher‑frequency rebalancing forces you to rebuy TQQQ after every mini‑pullback, compounding decay. Bottom line: in this specific pairing, patience beats tinkering.
 
 decision: 
 
@@ -2721,15 +2775,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The idea is similar to the Chandelier Exit, but the reference point is different. Instead of anchoring the exit to the highest price reached during the trade, the stop is recalculated from current price. For example: Close − (3 × ATR) ATR adjusts the exit distance according to market volatility. When volatility is high, the stop gets more room. When volatility falls, the distance contracts.
-
-decision: 
-
-## Algomatic Trading Database - a7735a64992f748d
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Portfolio Logic The Turnaround Tuesday phenomenon is well-documented in quantitative research: equity indices have a statistically meaningful tendency to reverse upward early in the week, particularly after a weak Monday or a multi-day pullback. The edge is rooted in institutional rebalancing flows, short-covering, and mean-reversion tendencies in broadly oversold conditions.
 
 decision: 
 
@@ -2868,15 +2913,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - d407ab02427c8690
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The FTSE's range-bound nature requires a different approach. That's why I started exploring mean-reversion strategies tailored to the FTSE's personality. The result? The RSI Divergence Strategy – a simple yet surprisingly effective system that I've been testing. Why Simplicity Matters: The 4-Rule Approach As you maybe know already, I'm a firm believer in keeping things simple.
-
-decision: 
-
 ## Algomatic Trading Database - dec3f27a554ead7c
 - confidence: 0.15
 - testability: not_testable
@@ -2901,15 +2937,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Combinations: Combine filters (Bollinger Bandwidth with ATR) for more unique signals. Regime Analysis: Use volatility filters to define distinct market regimes and then backtest your strategies within those specific regimes. For example, back test your trend-following strategy only during high-volatility, trending periods identified by ATR or Donchian Channels. Takeaways & Next Steps
-
-decision: 
-
-## Algomatic Trading Database - e173917ee5b782f4
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Discover a straightforward mean-reversion strategy that leverages RSI divergence to potentially profit from the FTSE 100's unique market dynamics. Is Your US Strategy Failing on the FTSE? It's Not Just You. The FTSE 100.
 
 decision: 
 
@@ -2940,12 +2967,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - e6af9d32128b3bcd
+## Algomatic Trading Database - e7ce1a787ad2cac4
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
-- quote: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the short-term trend. The MACD line above zero establishes the overall bullish bias. The histogram "hook" pinpoints short-term positive momentum. The Hull MA validates the recent price action. These are all clear, objective entry signals.
+- quote: 3. Opposite Signal Exit Exit: When the original entry condition reverses. Imagine a strategy that goes long when a fast moving average crosses above a slow moving average. Instead of developing an entirely separate exit, you could simply wait until the fast moving average crosses back below the slow one.
 
 decision: 
 
@@ -3021,15 +3048,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - ff749983acb8ec12
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: What stands out with this portfolio is how smooth the combined equity curve becomes compared to individual systems even if they all are trading just one asset. You’ll notice clear regime rotation between these strategies: Trending periods → breakout and trend systems dominate Choppy/volatile periods → mean-reversion takes over Transitional phases → pullback systems fill the gap
-
-decision: 
-
 ## Algomatic Trading Database - 008d82d64dc0dc65
 - confidence: 0.1
 - testability: not_testable
@@ -3045,15 +3063,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: What Drives Correlation, And How to Reduce It Two strategies tend to be highly correlated when they share similar logic, similar markets, or similar time horizons. The most common mistake is building slight variations of the same strategy, tweaking an entry rule here, adjusting a filter there, and thinking that counts as diversification. It doesn’t.
-
-decision: 
-
-## Algomatic Trading Database - 0b74b62e52048c4c
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Takeaways The same edge is worth running twice if the timeframe and entry logic are distinct enough, two systems sharing an underlying idea can still be meaningfully uncorrelated. Multi-instrument exposure is free diversification, running a Tuesday reversal strategy across 5 indices costs nothing extra and dramatically improves the opportunity set.
 
 decision: 
 
@@ -3129,30 +3138,12 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - 397ec811cc793386
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The problem is that all three of those approaches are psychologically difficult, really hard to consistently execute and often poorly timed. This is where systematic trading changes the game. Instead of guessing: You enter on defined signals You size positions based on volatility You let multiple systems manage exposure dynamically And importantly:
-
-decision: 
-
 ## Algomatic Trading Database - 3a66294e614462f8
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: That's something I think every systematic trader should experiment with. Testing different entry and exit combinations can reveal how robust a strategy really is and whether its performance depends too heavily on a specific set of rules.
-
-decision: 
-
-## Algomatic Trading Database - 3f889d47cbb40672
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: You see a bullish signal, but fear creeps in. "What if it's a fakeout?" you think. You hesitate. You miss the entry. Or, you're in a profitable trade, but anxiety takes over. "What if it reverses?" you worry. You exit early, leaving potential profits on the table.
 
 decision: 
 
@@ -3327,15 +3318,6 @@ decision:
 
 decision: 
 
-## Algomatic Trading Database - aacfe26e271a84a8
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: This strategy teaches an important lesson: You don’t need exotic indicators, just the right logic. Free. Multiple exits. Multi-market tested. Why I Made These Free These three strategies represent core behaviors:
-
-decision: 
-
 ## Algomatic Trading Database - b1ede41468ee6a7b
 - confidence: 0.1
 - testability: not_testable
@@ -3351,15 +3333,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If you're already a Premium member, the MT5 code is already available on the updated strategy posts. Here is a list of all updated strategies: Strategy 15: A Simple Short System That Profits From Bear Market Rallies (Premium) Price increase coming August 30th A heads-up: Premium is currently €399/year and that goes up to €499/year on August 30th.
-
-decision: 
-
-## Algomatic Trading Database - c1152f0467ae8df8
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: You miss the entry. Or, you're in a profitable trade, but anxiety takes over. "What if it reverses?" you worry. You exit early, leaving potential profits on the table. These scenarios are all too common in the world of discretionary trading. Emotion leads to error. Inconsistency kills performance.
 
 decision: 
 
@@ -3570,6 +3543,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 27db5280f8f800ce
+- confidence: 0.45
+- testability: partly_testable
+- assets: COIN
+- timeframe: weekly
+- quote: Factor: 34 ways of measuring momentum. Market regime: 13 options in this run, index-level filters of a few kinds (trend, absolute momentum, channels, near-the-high), etc. Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation.
+
+decision: 
+
 ## The Algorithmic Advantage - 2c8cf487a47ab9ad
 - confidence: 0.45
 - testability: partly_testable
@@ -3621,6 +3603,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: Re-rank the same Nasdaq-100 grid on drawdown in the years the strategy lost money (2000, 2008, 2022), and its best setting jumps to the tightest. At that setting it beat the plain exit on 2008 drawdown in 99.6% of 240 matched pairs, by about 15 points, while losing on return in every single pair (about 5.7 points a year).
+
+decision: 
+
+## The Algorithmic Advantage - c6c6cf75adfa2500
+- confidence: 0.45
+- testability: partly_testable
+- assets: COIN
+- timeframe: weekly
+- quote: Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation. Hold five names, equal weight, rotate on the rebalance day, sell when a holding drops out of the top eight or leaves the index. It’s a research artefact at this point, not a model.
 
 decision: 
 
@@ -3813,6 +3804,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 5ec6e784a3aaed58
+- confidence: 0.3
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: Most “improvements” are machinery. Re-run the null on every new configuration a random book often improves just as much. The factor buys return, not protection. Defence has to come from somewhere else. Where you trade explains far more than what you rank by: about 68% of the variance against 5%. Coming up: where momentum actually lives.
+
+decision: 
+
 ## The Algorithmic Advantage - 69ae9fee51b3a0f8
 - confidence: 0.3
 - testability: partly_testable
@@ -3828,6 +3828,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: A stock up 800% scores 800%, so in a speculative universe they put the parabolic names first. ATR trend extension, from the trend-fit family, measures something else: how far price sits above its 200-day average, in units of the stock’s average true range (ATR). That’s a level, not the size of a move, so a runaway stock can’t run away with the score.
+
+decision: 
+
+## The Algorithmic Advantage - 953d57e426bbc2e0
+- confidence: 0.3
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: Where you trade explains far more than what you rank by: about 68% of the variance against 5%. Coming up: where momentum actually lives. A cap ladder, three countries, a universe where buying the strongest names was the fastest way to lose money, and the prediction from the questions post (strong beats weak, in a sensible decay) put to the test. One number on that report refuses to decay at all.
 
 decision: 
 
@@ -3849,15 +3858,6 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - a665db7cd50cfc1e
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: Factor: 34 ways of measuring momentum. Market regime: 13 options in this run, index-level filters of a few kinds (trend, absolute momentum, channels, near-the-high), etc. Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation.
-
-decision: 
-
 ## The Algorithmic Advantage - becf3d6edb9637c3
 - confidence: 0.3
 - testability: partly_testable
@@ -3873,15 +3873,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: With lookbacks of up to about a year (256 days) there are 256 × 256 ≈ 65,000 possible pairs, and “just pick one of those, well, is kind of ridiculous”. Instead he uses a short grid with the slow average four times the fast one: 2/8, 4/16, 8/32, 16/64, 32/128, 64/256. That gives six variants, each weighted rather than one picked:
-
-decision: 
-
-## The Algorithmic Advantage - d43b74da64b76df9
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: Stock filter (gate): 21 options, per-stock filters of a few kinds (own trend, proximity to highs, buy-the-dip, volatility relative to the stock’s own history, etc). Cadence: weekly or monthly rotation. Hold five names, equal weight, rotate on the rebalance day, sell when a holding drops out of the top eight or leaves the index. It’s a research artefact at this point, not a model.
 
 decision: 
 
@@ -3957,12 +3948,39 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 13ef2978628aa593
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: When I tried that construction on a US monthly model, it didn’t reproduce the effect: selection beat random on return in every cell and on drawdown in none. So, as a working rule: expect the factor to supply the return, and the machinery (regime, exits, position count, sizing) to supply any protection. A better factor is unlikely to give you a smaller drawdown.
+
+decision: 
+
 ## The Algorithmic Advantage - 176c0e2f5e3c9d9a
 - confidence: 0.25
 - testability: partly_testable
 - assets: ES
 - timeframe: -
 - quote: Jegadeesh, N. & Titman, S. (1993). “Returns to Buying Winners and Selling Losers.” Journal of Finance, 48(1), 65–91. Lefèvre, E. (1923). Reminiscences of a Stock Operator.
+
+decision: 
+
+## The Algorithmic Advantage - 17d8518eb7341846
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: In the regime and filter cells the random book ran 3–20 points less invested than the factors. So I fixed it in both arms. Filters moved before the ranking (the ranking only sees names that pass, so every slot fills), and the regime was made to sell everything when it turned off, in the real and random books alike. Random’s exposure rose from 75–84% to 99%, with turnover unchanged.
+
+decision: 
+
+## The Algorithmic Advantage - 288e6df7267c43fd
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: It was picking harder-falling names. Canada was the exception: there a two-model book beat all 60 random draws on drawdown too, with a construction that sold everything when the regime turned off. When I tried that construction on a US monthly model, it didn’t reproduce the effect: selection beat random on return in every cell and on drawdown in none.
 
 decision: 
 
@@ -3975,12 +3993,39 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 315bd21166e0a6eb
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: It certainly isn’t a defence. The Claim I Wrote Down, and How It Fared In the questions post I published a short list of claims for this round, each with a pass condition written before the data that would judge it. The first one was this: The ranking carries information, not just the scaffolding.
+
+decision: 
+
 ## The Algorithmic Advantage - 3604fc662371c7d3
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: on average about 72% invested. Source: as above, daily underwater curves. Look at the flat stretches in 2001–03 and 2008–09. That’s the book standing aside: no new buying while the market was falling. Hold that thought, because why it has to do that is one of the threads running through the whole series. Source: as above. 2026 runs to 8 October.
+
+decision: 
+
+## The Algorithmic Advantage - 475d781ba0bf5ad5
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: In this research file a stock filter is applied after ranking. If the third-ranked name fails the filter, that slot stays in cash. And the regime only blocks new buys it never sells. Put those together and a random book can sit with empty slots that a real factor, whose top names tend to pass the filters, fills.
+
+decision: 
+
+## The Algorithmic Advantage - 4e3cf8133fe67b05
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: Count your evidence honestly. Write the rules down before the run, and date every change you make after it. Build the null before you believe the result. A random ranking on the same machine earned as much as buy-and-hold in US large caps. Match the null on turnover and exposure. A colleague caught my under-invested random book the verdicts held, but the drawdown comparisons had flattered random.
 
 decision: 
 
@@ -4218,15 +4263,6 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - 0123e18050b61e02
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: For example, when the market experiences a sharp selloff, this might initially be driven by positive feedback loops, where panic selling causes further price drops, leading to more selling. However, negative feedback loops kick in as investors recognize the opportunity to buy undervalued assets, bringing liquidity back into the market and stabilizing prices.
-
-decision: 
-
 ## The Algorithmic Advantage - 0d7ae33e7a6001cf
 - confidence: 0.2
 - testability: not_testable
@@ -4371,15 +4407,6 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - 4abd4840de581fad
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: It’s in my nature, and I think it should be in every trader’s. Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.
-
-decision: 
-
 ## The Algorithmic Advantage - 4c9ae201cae61542
 - confidence: 0.2
 - testability: not_testable
@@ -4458,15 +4485,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It seemed right at the time. Later, I pulled the study apart. My two-to-three-point range had mixed controls with different exit rules. Re-run with exits matched, the factor’s edge over random ranged from slightly negative to about +2 points a year, and none of those comparisons was statistically significant. A separate repeat put the factor at the 78th percentile of its random draws.
-
-decision: 
-
-## The Algorithmic Advantage - 6cffb077ed2b797b
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: This process is what allows complexity to form from simplicity. Consider a market as a system: At its most abstract, it’s a collection of traders, strategies, and assets, with no inherent structure. But as market participants interact—buying and selling, responding to information—symmetry is broken. Different assets, strategies, and behaviors emerge, each defined by their own boundaries.
 
 decision: 
 
@@ -4839,15 +4857,6 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - 15862adc3deda0b2
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Where you trade explains far more than what you rank by: about 68% of the variance against 5%. Coming up: where momentum actually lives. A cap ladder, three countries, a universe where buying the strongest names was the fastest way to lose money, and the prediction from the questions post (strong beats weak, in a sensible decay) put to the test. One number on that report refuses to decay at all.
-
-decision: 
-
 ## The Algorithmic Advantage - 1af66ffae6285dd2
 - confidence: 0.15
 - testability: not_testable
@@ -4974,6 +4983,15 @@ decision:
 
 decision: 
 
+## The Algorithmic Advantage - 4abd4840de581fad
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It’s in my nature, and I think it should be in every trader’s. Jegadeesh and Titman (1993) established it for US stocks: buying the past three-to-twelve-month winners and selling the losers earned roughly 1% a month over the following year.
+
+decision: 
+
 ## The Algorithmic Advantage - 4ae8de033b4cd546
 - confidence: 0.15
 - testability: not_testable
@@ -5088,15 +5106,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Risk management and diversification are critical components of Rich's trading strategy. He discusses the importance of positive skew in trade distributions and the necessity of cutting losses short while letting profits run. His method involves extensive diversification across various markets and systems, adapting to the medium to long-term trends that characterize these fractal market structures.
-
-decision: 
-
-## The Algorithmic Advantage - 5d24bba79404e061
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Most “improvements” are machinery. Re-run the null on every new configuration a random book often improves just as much. The factor buys return, not protection. Defence has to come from somewhere else. Where you trade explains far more than what you rank by: about 68% of the variance against 5%. Coming up: where momentum actually lives.
 
 decision: 
 
@@ -5694,12 +5703,12 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - 04a6b24ffc3f3409
+## The Algorithmic Advantage - 0123e18050b61e02
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
-- quote: When I tried that construction on a US monthly model, it didn’t reproduce the effect: selection beat random on return in every cell and on drawdown in none. So, as a working rule: expect the factor to supply the return, and the machinery (regime, exits, position count, sizing) to supply any protection. A better factor is unlikely to give you a smaller drawdown.
+- quote: For example, when the market experiences a sharp selloff, this might initially be driven by positive feedback loops, where panic selling causes further price drops, leading to more selling. However, negative feedback loops kick in as investors recognize the opportunity to buy undervalued assets, bringing liquidity back into the market and stabilizing prices.
 
 decision: 
 
@@ -5856,15 +5865,6 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - 2fe47cb7011cf6ac
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: In the regime and filter cells the random book ran 3–20 points less invested than the factors. So I fixed it in both arms. Filters moved before the ranking (the ranking only sees names that pass, so every slot fills), and the regime was made to sell everything when it turned off, in the real and random books alike. Random’s exposure rose from 75–84% to 99%, with turnover unchanged.
-
-decision: 
-
 ## The Algorithmic Advantage - 336851d0a1c9cf5d
 - confidence: 0.1
 - testability: not_testable
@@ -6000,15 +6000,6 @@ decision:
 
 decision: 
 
-## The Algorithmic Advantage - 567ebe3ea1879498
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: In this research file a stock filter is applied after ranking. If the third-ranked name fails the filter, that slot stays in cash. And the regime only blocks new buys it never sells. Put those together and a random book can sit with empty slots that a real factor, whose top names tend to pass the filters, fills.
-
-decision: 
-
 ## The Algorithmic Advantage - 5ba4ca1ca78c9161
 - confidence: 0.1
 - testability: not_testable
@@ -6051,6 +6042,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So here they are. It’s 2:47 a.m. and the market is down 18% in three weeks. Somebody checks their phone, sees another leg down and sells everything. They’ll buy back lower. They don’t three months later they buy back near the top.
+
+decision: 
+
+## The Algorithmic Advantage - 6cffb077ed2b797b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This process is what allows complexity to form from simplicity. Consider a market as a system: At its most abstract, it’s a collection of traders, strategies, and assets, with no inherent structure. But as market participants interact—buying and selling, responding to information—symmetry is broken. Different assets, strategies, and behaviors emerge, each defined by their own boundaries.
 
 decision: 
 
@@ -6123,15 +6123,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A backtest can tell you what happened. It can’t tell you why. A why buys clarity, confidence and a sense of causation where the numbers can never tell the whole story, because it’s a story about human behaviour and an unknown future. An answer to ‘why are you getting paid?’ is what you can call an ‘edge’, as Kris Longmore Edge Alchemy said in my recent interview with him.
-
-decision: 
-
-## The Algorithmic Advantage - 893f5f77d7ec8371
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Count your evidence honestly. Write the rules down before the run, and date every change you make after it. Build the null before you believe the result. A random ranking on the same machine earned as much as buy-and-hold in US large caps. Match the null on turnover and exposure. A colleague caught my under-invested random book the verdicts held, but the drawdown comparisons had flattered random.
 
 decision: 
 
@@ -6684,6 +6675,15 @@ decision:
 
 decision: 
 
+## HangukQuant Research - 56f527412afd90c8
+- confidence: 0.45
+- testability: partly_testable
+- assets: ALL
+- timeframe: daily
+- quote: Building a No Code Quantitative Backtest Engine for Machine Trading (with Python) to test for a 20/50 day moving average crossover trend following strategy, all it took was to write ‘mac_20/50(close)’, and let our quant engine unravel the logic, with very little room for error, which means
+
+decision: 
+
 ## HangukQuant Research - 6da02618d1f2b424
 - confidence: 0.45
 - testability: partly_testable
@@ -6699,6 +6699,15 @@ decision:
 - assets: -
 - timeframe: 1m
 - quote: We already added the loki connection in the previous post. Run your docker service. Let’s enter Grafana hosted locally: http://localhost:3000/ and then go to Explore. Under filename, we can go for example.log, set the query range to the past hour:
+
+decision: 
+
+## HangukQuant Research - 7af8e795bada6d19
+- confidence: 0.4
+- testability: partly_testable
+- assets: ALL
+- timeframe: -
+- quote: Make it work then can it be better? Here, we will just make it work. Simple - one contract, simple rule, just compute the pnl of a short ATM straddle on 3x notional exposure moderately close to expiry. Enough talk let’s get dirty. Our option data reference for this post is https://historicaloptiondata.com/ ‘s L2 ALLSPX - we are unaffiliated with them.
 
 decision: 
 
@@ -6747,15 +6756,6 @@ decision:
 
 decision: 
 
-## HangukQuant Research - d0cf5ed23b4d7bfb
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Building a No Code Quantitative Backtest Engine for Machine Trading (with Python) to test for a 20/50 day moving average crossover trend following strategy, all it took was to write ‘mac_20/50(close)’, and let our quant engine unravel the logic, with very little room for error, which means
-
-decision: 
-
 ## HangukQuant Research - e0c4f87887624619
 - confidence: 0.3
 - testability: partly_testable
@@ -6780,6 +6780,15 @@ decision:
 - assets: -
 - timeframe: 1m
 - quote: Welcome to Mathematics, Finance and Their Babies. Here’s a short story: 2 Years, 1M PnL and Life as a Solo Crypto Quant Join a community of more than 9000 quants. Private Quant Repo Access request:
+
+decision: 
+
+## HangukQuant Research - 8b8cf65ffc756897
+- confidence: 0.25
+- testability: partly_testable
+- assets: ALL
+- timeframe: -
+- quote: But on a more important note, the code here is not particularly flexible, and is also highly efficient. But we will stop here for now - in the next post, we will try selling straddles on single stock equities, to make it clear what would be the common code features when faced with different data structures and rules.
 
 decision: 
 
@@ -6816,24 +6825,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This is kind of painful, and obviously, preferably automated. Also, if you need to get things on in size, you would repeat the same price and order-book analysis, except perhaps with a VWAP price on the taker side instead as to whether you should enter into the trade. We then start to reduce our books with the same exact trade, in opposite logic when the return is no longer there.
-
-decision: 
-
-## HangukQuant Research - 11b186f5d1352cc5
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Let's propose a fair price model using this TI figures. The model we choose should be determined by the average holding period - obviously if we are buying and selling out the position within one-second, the price in sixty seconds is less relevant.
-
-decision: 
-
-## HangukQuant Research - 11b803be1e1ee369
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Make it work then can it be better? Here, we will just make it work. Simple - one contract, simple rule, just compute the pnl of a short ATM straddle on 3x notional exposure moderately close to expiry. Enough talk let’s get dirty. Our option data reference for this post is https://historicaloptiondata.com/ ‘s L2 ALLSPX - we are unaffiliated with them.
 
 decision: 
 
@@ -6999,6 +6990,15 @@ decision:
 
 decision: 
 
+## HangukQuant Research - 11b186f5d1352cc5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's propose a fair price model using this TI figures. The model we choose should be determined by the average holding period - obviously if we are buying and selling out the position within one-second, the price in sixty seconds is less relevant.
+
+decision: 
+
 ## HangukQuant Research - 11cd0ca20f1d48c6
 - confidence: 0.1
 - testability: not_testable
@@ -7158,15 +7158,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Once the maker order is filled, the taker hedge incurs (linear or quadratic) price impact. The size cap is placed to reduce price impact. The min order size is a function of the target size, a lower aggression bound to accumulate inventory. Anything in between is dynamic
-
-decision: 
-
-## HangukQuant Research - 70414e87985eebb4
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: But on a more important note, the code here is not particularly flexible, and is also highly efficient. But we will stop here for now - in the next post, we will try selling straddles on single stock equities, to make it clear what would be the common code features when faced with different data structures and rules.
 
 decision: 
 
@@ -30363,6 +30354,15 @@ decision:
 
 decision: 
 
+## PyQuant News - 1d3d45bea032cb76
+- confidence: 0.55
+- testability: partly_testable
+- assets: XYZ
+- timeframe: -
+- quote: Assume an investor purchases a call option for Company XYZ with a strike price of $50, expiring in three months, for a premium of $5. If, at expiration, XYZ's stock price is $70, the investor can exercise the option to buy the stock at $50 and sell it at $70, netting a $15 profit per share (minus the $5 premium).
+
+decision: 
+
 ## PyQuant News - 1d6b81a7d7ca0d32
 - confidence: 0.55
 - testability: partly_testable
@@ -30441,6 +30441,15 @@ decision:
 - assets: SPY
 - timeframe: daily
 - quote: Don't stop with one chart and one setting. Test the rule on other stocks, then change the inputs. Try a 30-day average instead of 20, or require a larger price move before entering. If the strategy only works with one specific set of inputs on one specific ticker, it probably won't work going forward.
+
+decision: 
+
+## PyQuant News - 41373ff82582c964
+- confidence: 0.55
+- testability: partly_testable
+- assets: XYZ
+- timeframe: -
+- quote: This strategy is inherently bullish, meaning it profits when the underlying asset's price increases. How Long Calls Work When an investor buys a call option, they pay a premium for the right to buy the underlying stock at the strike price. If the stock's price rises above the strike price, the call option becomes profitable.
 
 decision: 
 
@@ -31146,15 +31155,6 @@ decision:
 
 decision: 
 
-## PyQuant News - 1d3d45bea032cb76
-- confidence: 0.4
-- testability: partly_testable
-- assets: XYZ
-- timeframe: -
-- quote: Assume an investor purchases a call option for Company XYZ with a strike price of $50, expiring in three months, for a premium of $5. If, at expiration, XYZ's stock price is $70, the investor can exercise the option to buy the stock at $50 and sell it at $70, netting a $15 profit per share (minus the $5 premium).
-
-decision: 
-
 ## PyQuant News - 24609e4bda9b4edc
 - confidence: 0.4
 - testability: partly_testable
@@ -31206,24 +31206,6 @@ decision:
 - assets: TLT
 - timeframe: -
 - quote: The last step closes the open positions. The strategy closes the long position if the current day is no longer within the last week of the month. The strategy closes the short position if the current day is no longer within the first week of the month. Now, run the backtest. The first step is to create a backtesting engine (Backtrader calls it Cerebro).
-
-decision: 
-
-## PyQuant News - 42655efce49c37b8
-- confidence: 0.4
-- testability: partly_testable
-- assets: XYZ
-- timeframe: -
-- quote: This strategy is inherently bullish, meaning it profits when the underlying asset's price increases. How Long Calls Work When an investor buys a call option, they pay a premium for the right to buy the underlying stock at the strike price. If the stock's price rises above the strike price, the call option becomes profitable.
-
-decision: 
-
-## PyQuant News - 48dece8e5ddf7355
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: When it crosses below, you sell. The idea is that the short average reacts faster to price changes, so a crossover suggests that the overall direction of prices is shifting. For other strategy patterns, the guide on creating and backtesting strategies with backtrader covers several variations. Install Backtrader Backtrader works with Python 3.6 and above.
 
 decision: 
 
@@ -31569,6 +31551,15 @@ decision:
 
 decision: 
 
+## PyQuant News - d877293f3f1af569
+- confidence: 0.4
+- testability: partly_testable
+- assets: XYZ
+- timeframe: -
+- quote: Expiration Date: The date by which you must exercise the option. Example Suppose you purchase a put option for Company XYZ with a strike price of $50 and a premium of $5. If the stock price drops to $40, you can sell it at $50, netting a profit of $5 per share after accounting for the premium. Pros and Cons Pros: High potential for profit if the asset's price declines significantly.
+
+decision: 
+
 ## PyQuant News - dbc17da3c41d63ea
 - confidence: 0.4
 - testability: partly_testable
@@ -31728,6 +31719,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: Case Study 3: Arbitrage Strategy An arbitrage strategy exploits price differences between different exchanges. For example, if Bitcoin is priced at $50,000 on Exchange A and $50,500 on Exchange B, a trader can buy on Exchange A and sell on Exchange B to lock in a risk-free profit. Backtesting this strategy on data from 2018 to 2021 shows a cumulative return of 100%, with minimal risk.
+
+decision: 
+
+## PyQuant News - 003b8542822aa869
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Risk quant analysts build models that estimate how much a collection of investments could lose in a bad week. Pricing quant analysts calculate the fair value of financial contracts like options (contracts that give you the right to buy or sell something at a set price). The common skill across all these roles is the ability to pull data, clean it, and run statistical analysis.
 
 decision: 
 
@@ -31911,6 +31911,15 @@ decision:
 
 decision: 
 
+## PyQuant News - a1725f2ac6aa53c6
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Scalping involves making multiple trades throughout the day to take advantage of small price movements. This strategy requires discipline, quick decision-making, and effective risk management. For example, a trader might buy a call option in the morning and sell it within a few hours once a small profit is realized. Straddle and Strangle
+
+decision: 
+
 ## PyQuant News - b2861186489534ad
 - confidence: 0.3
 - testability: partly_testable
@@ -31962,6 +31971,24 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: Pairs trading is a market-neutral strategy that sophisticated investors use to capitalize on temporary discrepancies in the relative values of two correlated stocks. By buying one stock and shorting another, investors manage risk and aim for profit. This guide will explore pairs trading within the S&P 500, offering insights for both novice and seasoned investors.
+
+decision: 
+
+## PyQuant News - d7e92af924d9f1e1
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: RSI oscillates between 0 and 100. Values above 70 show overbought conditions and values below 30 show oversold conditions. The Moving Average Convergence Divergence (MACD) is a popular technical analysis tool, too. It's used by traders to identify trend reversals, momentum shifts, and trend strength. MACD is based on the difference between two exponential moving averages with different periods.
+
+decision: 
+
+## PyQuant News - e5fa4d225a43e28e
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Identify Potential Pairs: Start by finding two stocks with a strong historical correlation. Use statistical tools like Pearson correlation coefficients and cointegration tests. Analyze Divergence: Monitor the price spread between the two stocks. Significant deviations from the historical mean spread signal potential trading opportunities.
 
 decision: 
 
@@ -32190,6 +32217,15 @@ decision:
 
 decision: 
 
+## PyQuant News - 441679a06201abdc
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Iron Condor An iron condor is a neutral options strategy that involves selling a lower strike put, buying a higher strike put, selling a higher strike call, and buying a higher strike call, all with the same expiration date. This strategy aims to profit from low volatility and the passage of time.
+
+decision: 
+
 ## PyQuant News - 449e39d818cb2088
 - confidence: 0.25
 - testability: partly_testable
@@ -32241,6 +32277,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: You do this once to "backfill" the historic data. Then you schedule the script to run every trading day after the market close to capture that day's data going forward. There are a lot of references to schedule a Python job on Mac and Windows so I won't cover it in detail here. Here are two that will work: Bonus: Query the SQLite database with pandas in a Jupyter Notebook
+
+decision: 
+
+## PyQuant News - 539ee7744174b7ff
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It's one of the most common errors in this kind of strategy test. Evaluating the strategy Now we compare the momentum strategy to simply holding the stock the entire time, an approach called buy-and-hold (you buy once and never sell). Keep in mind that this toy example ignores trading costs, bid-ask spreads, and taxes.
 
 decision: 
 
@@ -32433,6 +32478,15 @@ decision:
 
 decision: 
 
+## PyQuant News - a4596716e1b42493
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This article shows you what that work actually looks like, with a complete worked example you can run yourself. What a Quant Analyst Actually Does The job title "quant analyst" covers a wide range of roles, but they share a common thread. A quant analyst takes financial questions and turns them into problems that data and math can solve.
+
+decision: 
+
 ## PyQuant News - a89f744bec40913f
 - confidence: 0.25
 - testability: partly_testable
@@ -32514,12 +32568,30 @@ decision:
 
 decision: 
 
+## PyQuant News - b79b2813fef0e913
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: And analyzing financial statements is boring. Unfortunately for people like me, it's important to get fundamental analysis right. Otherwise, investors buy overpriced assets and lose money. Legendary investors like Warren Buffet famously used to spend hours reading quarterly reports. I don’t know about you, but I think that sounds terrible.
+
+decision: 
+
 ## PyQuant News - b8101a50a0be1906
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: We’ll use the excellent Riskfolio-Lib to do the heavy lifting. We create a portfolio object using our returns data. We set parameters for the portfolio, including allowing short positions, setting upper bounds for short and long positions, and specifying a budget constraint. We also set a maximum daily standard deviation.
+
+decision: 
+
+## PyQuant News - b8d05488a9b104d8
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: Finally, download the data, apply the selected indicator, and create the chart and data table. That's it! Now to run the app, enter the command at your terminal window in the same directory as the script you created. In a few seconds, your browser window will open and your app will launch! This app only touches on what you can do with Streamlit.
 
 decision: 
 
@@ -32604,15 +32676,6 @@ decision:
 
 decision: 
 
-## PyQuant News - d877293f3f1af569
-- confidence: 0.25
-- testability: partly_testable
-- assets: XYZ
-- timeframe: -
-- quote: Expiration Date: The date by which you must exercise the option. Example Suppose you purchase a put option for Company XYZ with a strike price of $50 and a premium of $5. If the stock price drops to $40, you can sell it at $50, netting a profit of $5 per share after accounting for the premium. Pros and Cons Pros: High potential for profit if the asset's price declines significantly.
-
-decision: 
-
 ## PyQuant News - dc3e9e44f85baea3
 - confidence: 0.25
 - testability: partly_testable
@@ -32646,6 +32709,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: First, install the Alpaca SDK (software development kit): Then run this script. It reads your last 30 days of filled orders and estimates the SEC and FINRA charges on each sell order. It does not pull official posted fees from a brokerage ledger. For exact totals, always check your account statements.
+
+decision: 
+
+## PyQuant News - e3475eb43f58d069
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Keep in mind that this toy example ignores trading costs, bid-ask spreads, and taxes. The reported performance is only a rough first pass, not something you'd trade on directly. The numbers show whether the momentum rule earned more than buy-and-hold and whether the ride was smoother. The chart shows you when the rule helped and when it hurt.
 
 decision: 
 
@@ -32748,12 +32820,30 @@ decision:
 
 decision: 
 
+## PyQuant News - f33adcb1c6bbc98e
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: For example, a trader might buy a call option in the morning and sell it within a few hours once a small profit is realized. Straddle and Strangle These strategies involve buying both a call and a put option with the same expiration date but different strike prices. They are particularly useful in volatile markets where significant price movements are expected, but the direction is uncertain.
+
+decision: 
+
 ## PyQuant News - f346ae08a1f5d788
 - confidence: 0.25
 - testability: partly_testable
 - assets: QQQ
 - timeframe: -
 - quote: These changes will let you use AlphaLens to assess the performance of the alpha factor. Start with the imports. Define two constants, N_LONGS and N_SHORTS, which will be the number of securities the strategy will go long and short in the portfolio. After the imports, load the Zipline extension and download data. You'll need a free API from Nasdaq Data Link, which you can get here.
+
+decision: 
+
+## PyQuant News - f772a58739ca9dba
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: He took some time off and started again. Instead of relying on his instincts like the first time, he used technical analysis to get an edge. I watched as he put levels into his spreadsheet, drew lines on the chart, and religiously bought at sold when the charts told him to. Eddie always seemed to make money. “Hey Eddie, what are those levels you always trade?” I asked one day.
 
 decision: 
 
@@ -32781,6 +32871,15 @@ decision:
 - assets: MSFT, AAPL
 - timeframe: -
 - quote: Trade Execution: Believing that the price spread will revert to its historical mean, purchase MSFT shares (undervalued) and short AAPL shares (overvalued). Monitoring and Exit: Monitor the spread closely. As the spread narrows and reverts to its historical mean, exit the trade to lock in a profit.
+
+decision: 
+
+## PyQuant News - fac80fa76bf18630
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: This strategy aims to profit from low volatility and the passage of time. Covered Calls A covered call strategy involves holding a long position in the underlying asset and selling a call option on the same asset.
 
 decision: 
 
@@ -33006,15 +33105,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Expectancy helps traders understand the potential risk and reward of their strategies. By knowing the average outcome per trade, traders can set appropriate stop-loss and take-profit levels. For instance, if your expectancy is $40 per trade, you can set a stop-loss at $40 to maintain a balanced risk-reward ratio. Trading Strategy Evaluation
-
-decision: 
-
-## PyQuant News - 1e46e37ed4161397
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: A Sharpe ratio above 1.0 is generally considered reasonable. Below 0.5 suggests the returns probably aren’t worth the volatility. A strategy that earns more money is not automatically better if it takes much larger losses along the way or only worked during one short period. Look at these three numbers together before drawing conclusions. QuantConnect Backtesting Mistakes to Avoid
 
 decision: 
 
@@ -34737,15 +34827,6 @@ decision:
 
 decision: 
 
-## PyQuant News - 56b90655bc5eb8c3
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Risk quant analysts build models that estimate how much a collection of investments could lose in a bad week. Pricing quant analysts calculate the fair value of financial contracts like options (contracts that give you the right to buy or sell something at a set price). The common skill across all these roles is the ability to pull data, clean it, and run statistical analysis.
-
-decision: 
-
 ## PyQuant News - 57797230594ecb33
 - confidence: 0.15
 - testability: not_testable
@@ -35214,15 +35295,6 @@ decision:
 
 decision: 
 
-## PyQuant News - 8f7efcf97f79e441
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: RSI oscillates between 0 and 100. Values above 70 show overbought conditions and values below 30 show oversold conditions. The Moving Average Convergence Divergence (MACD) is a popular technical analysis tool, too. It's used by traders to identify trend reversals, momentum shifts, and trend strength. MACD is based on the difference between two exponential moving averages with different periods.
-
-decision: 
-
 ## PyQuant News - 92ae7b97083e6b86
 - confidence: 0.15
 - testability: not_testable
@@ -35580,15 +35652,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Rho: Measures sensitivity to changes in interest rates. Advanced Risk Management Strategies Spread Strategies Spread strategies involve simultaneously buying and selling options with different strike prices and/or expiration dates. These strategies can limit potential losses while still allowing for profits. Popular Spread Strategies
-
-decision: 
-
-## PyQuant News - c75ec59a3f3e37d0
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Scalping involves making multiple trades throughout the day to take advantage of small price movements. This strategy requires discipline, quick decision-making, and effective risk management. For example, a trader might buy a call option in the morning and sell it within a few hours once a small profit is realized. Straddle and Strangle
 
 decision: 
 
@@ -36375,6 +36438,15 @@ decision:
 
 decision: 
 
+## PyQuant News - 200de9699c1c283c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When it crosses below, you sell. The idea is that the short average reacts faster to price changes, so a crossover suggests that the overall direction of prices is shifting. For other strategy patterns, the guide on creating and backtesting strategies with backtrader covers several variations. Install Backtrader Backtrader works with Python 3.6 and above.
+
+decision: 
+
 ## PyQuant News - 211ef4239d5796c0
 - confidence: 0.1
 - testability: not_testable
@@ -37140,15 +37212,6 @@ decision:
 
 decision: 
 
-## PyQuant News - 6816d861495f58a2
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: And analyzing financial statements is boring. Unfortunately for people like me, it's important to get fundamental analysis right. Otherwise, investors buy overpriced assets and lose money. Legendary investors like Warren Buffet famously used to spend hours reading quarterly reports. I don’t know about you, but I think that sounds terrible.
-
-decision: 
-
 ## PyQuant News - 6863f4d019d7cf15
 - confidence: 0.1
 - testability: not_testable
@@ -37347,15 +37410,6 @@ decision:
 
 decision: 
 
-## PyQuant News - 799f80929a5fe28f
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Keep in mind that this toy example ignores trading costs, bid-ask spreads, and taxes. The reported performance is only a rough first pass, not something you'd trade on directly. The numbers show whether the momentum rule earned more than buy-and-hold and whether the ride was smoother. The chart shows you when the rule helped and when it hurt.
-
-decision: 
-
 ## PyQuant News - 7b8710292c9e5cb4
 - confidence: 0.1
 - testability: not_testable
@@ -37509,15 +37563,6 @@ decision:
 
 decision: 
 
-## PyQuant News - 8ac01f4133eeb3fd
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Finally, download the data, apply the selected indicator, and create the chart and data table. That's it! Now to run the app, enter the command at your terminal window in the same directory as the script you created. In a few seconds, your browser window will open and your app will launch! This app only touches on what you can do with Streamlit.
-
-decision: 
-
 ## PyQuant News - 8c17e3f9d22e3a2d
 - confidence: 0.1
 - testability: not_testable
@@ -37533,15 +37578,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: One of the key challenges is identifying and capitalizing on upward trends while mitigating risks. Implementing options strategies such as long calls, bull call spreads, and covered calls can be instrumental in achieving these goals.
-
-decision: 
-
-## PyQuant News - 8e4529071159dd3b
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: This strategy aims to profit from low volatility and the passage of time. Covered Calls A covered call strategy involves holding a long position in the underlying asset and selling a call option on the same asset.
 
 decision: 
 
@@ -37785,15 +37821,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Backtrader's architecture includes several core elements: Cerebro Engine: The heart of Backtrader, running the backtest. Data Feeds: Sources of historical stock data fed into the Cerebro engine. Strategy: The logic and rules for buying and selling actions. Indicators: Technical analysis tools that inform trading decisions. Analyzers: Tools to evaluate strategy performance.
-
-decision: 
-
-## PyQuant News - 9f2f252cf5814229
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: It's one of the most common errors in this kind of strategy test. Evaluating the strategy Now we compare the momentum strategy to simply holding the stock the entire time, an approach called buy-and-hold (you buy once and never sell). Keep in mind that this toy example ignores trading costs, bid-ask spreads, and taxes.
 
 decision: 
 
@@ -38454,15 +38481,6 @@ decision:
 
 decision: 
 
-## PyQuant News - e37e34c191a74f47
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Iron Condor An iron condor is a neutral options strategy that involves selling a lower strike put, buying a higher strike put, selling a higher strike call, and buying a higher strike call, all with the same expiration date. This strategy aims to profit from low volatility and the passage of time.
-
-decision: 
-
 ## PyQuant News - e4769fa0a80926f5
 - confidence: 0.1
 - testability: not_testable
@@ -38589,15 +38607,6 @@ decision:
 
 decision: 
 
-## PyQuant News - f9bee0dd0d43926c
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: For example, a trader might buy a call option in the morning and sell it within a few hours once a small profit is realized. Straddle and Strangle These strategies involve buying both a call and a put option with the same expiration date but different strike prices. They are particularly useful in volatile markets where significant price movements are expected, but the direction is uncertain.
-
-decision: 
-
 ## PyQuant News - fb228e92619c9a37
 - confidence: 0.1
 - testability: not_testable
@@ -38661,6 +38670,24 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 2386e01ae331dfd9
+- confidence: 0.8
+- testability: not_testable
+- assets: QQQ
+- timeframe: daily
+- quote: A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified.
+
+decision: 
+
+## Quantified Strategies - d8208a17211fa391
+- confidence: 0.8
+- testability: not_testable
+- assets: QQQ
+- timeframe: daily
+- quote: A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified. The different cost assumptions matter when comparing the figures.
+
+decision: 
+
 ## Quantified Strategies - 6bafacb87ddfdaad
 - confidence: 0.75
 - testability: partly_testable
@@ -38672,7 +38699,7 @@ decision:
 
 ## Quantified Strategies - cc73c0632478325e
 - confidence: 0.7
-- testability: partly_testable
+- testability: not_testable
 - assets: TLT, GOLD, GLD, SPY
 - timeframe: daily
 - quote: Its 45 trades won 51% of the time and the maximum drawdown was 11%. NZD/CAD price and RSI study. 36. AUD/NZD short with RSI and price context AUD/NZD uses recent RSI weakness within a longer price context to sell Australian dollars against New Zealand dollars. From 2004, the test recorded 63 trades averaging 0.45%. AUD/NZD short with RSI and price context study.
@@ -38681,19 +38708,10 @@ decision:
 
 ## Quantified Strategies - 2028cf062d59fbcf
 - confidence: 0.65
-- testability: partly_testable
+- testability: not_testable
 - assets: TLT, GOLD, GLD, SPY
 - timeframe: daily
 - quote: NZD/CAD price and RSI study. 36. AUD/NZD short with RSI and price context AUD/NZD uses recent RSI weakness within a longer price context to sell Australian dollars against New Zealand dollars. From 2004, the test recorded 63 trades averaging 0.45%. AUD/NZD short with RSI and price context study. 37.
-
-decision: 
-
-## Quantified Strategies - 4e69a37b1efa66f3
-- confidence: 0.65
-- testability: partly_testable
-- assets: QQQ
-- timeframe: daily
-- quote: One publicly available rule to reproduce. For the Cutler reversal, calculate three-day Cutler RSI from QQQ daily closes. A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money. ETF rotation and multi-asset allocation
 
 decision: 
 
@@ -38762,7 +38780,7 @@ decision:
 
 ## Quantified Strategies - d1a86373e07551b0
 - confidence: 0.65
-- testability: partly_testable
+- testability: not_testable
 - assets: TLT
 - timeframe: daily
 - quote: AUD/NZD short with RSI and price context AUD/NZD uses recent RSI weakness within a longer price context to sell Australian dollars against New Zealand dollars. From 2004, the test recorded 63 trades averaging 0.45%. AUD/NZD short with RSI and price context study. 37. XLU/TLT ratio RSI with bond-volatility filter Here, RSI is applied to relative performance between utilities and long Treasuries.
@@ -38825,7 +38843,7 @@ decision:
 
 ## Quantified Strategies - 166a3f9050fbd36f
 - confidence: 0.6
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: daily
 - quote: Three down closes with a one-session hold Count consecutive lower closes in SPY, then measure the following session. The test recorded 714 trades averaging 0.26%. A few cents of execution cost matter on a trade this short. Three down closes with a one-session hold study. This strategy is easy to execute. SPY after three down closes.
@@ -38870,7 +38888,7 @@ decision:
 
 ## Quantified Strategies - 26e72341e0fc1ba8
 - confidence: 0.6
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: daily
 - quote: A stock closes at its lowest price in a chosen window. What happens if you buy that weakness? Our S&P 500 stock test recorded 3,194 trades averaging 0.65%. Some of those signals came from different stocks selling off together. Ten purchases on the same bad afternoon tell you less about the next selloff than ten purchases months apart. Rolling-low test on S&P 500 stocks. 3.
@@ -38897,7 +38915,7 @@ decision:
 
 ## Quantified Strategies - 301b4c1f0fb5a21c
 - confidence: 0.6
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: daily
 - quote: Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves. Four ways to trade the same ETF Two filters took a daily QQQ RSI backtest from a 2.19 to a 3.54 profit factor. What did they screen out?
@@ -39372,15 +39390,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 006fec40e23d029d
-- confidence: 0.55
-- testability: partly_testable
-- assets: USO
-- timeframe: -
-- quote: It was simply a large five-day decline. That entry family produced a median profit factor of approximately: 1.55 across the qualified ETF and exit combinations. Other strong approaches included: large declines below a short moving average four consecutive declining closes
-
-decision: 
-
 ## Quantified Strategies - 0509597f93346440
 - confidence: 0.55
 - testability: partly_testable
@@ -39464,7 +39473,7 @@ decision:
 
 ## Quantified Strategies - 202a84d56725f02e
 - confidence: 0.55
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ, PLTR
 - timeframe: -
 - quote: What happens if we wait until the next day’s open? So we tested that too. The signal and exit rules remained unchanged. Only the entry price changed. The result: Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry. So, in aggregate, buying at the close was stronger.
@@ -39516,6 +39525,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 2e3e554e5f155d17
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Why Might Such a Simple Strategy Work? Williams %R is essentially measuring where the current close sits relative to the recent high-low range. With a very short two-day lookback, a reading below -90 identifies an unusually weak short-term close. The strategy is therefore behaving much more like a short-term mean-reversion strategy than a conventional long-term oscillator system.
+
+decision: 
+
 ## Quantified Strategies - 315c9eb485b221e1
 - confidence: 0.55
 - testability: partly_testable
@@ -39543,12 +39561,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 41af7ed9e8b73882
+## Quantified Strategies - 391d937982707f07
 - confidence: 0.55
 - testability: partly_testable
-- assets: SPY
-- timeframe: weekly
-- quote: Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration, often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day. Backtesting this strategy has revealed several key insights:
+- assets: QQQ
+- timeframe: daily
+- quote: Almost all the days are negative, especially until day 15. Buying and holding for 5 days returns the following equity curve: Clearly, just a few huge losers make up most of the losses.
 
 decision: 
 
@@ -39563,7 +39581,7 @@ decision:
 
 ## Quantified Strategies - 44fc46c57f312fb4
 - confidence: 0.55
-- testability: partly_testable
+- testability: not_testable
 - assets: GOLD
 - timeframe: -
 - quote: Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004. Trades averaged 4.9%, 51% won, and the largest peak-to-trough decline was 18%. Monthly Donchian breakout study. Monthly Donchian breakouts. The portfolio gained 7.5% annually from the 2004 start and experienced an 18% maximum drawdown.
@@ -39590,7 +39608,7 @@ decision:
 
 ## Quantified Strategies - 4bbdb6fafce5d74e
 - confidence: 0.55
-- testability: partly_testable
+- testability: not_testable
 - assets: GOLD
 - timeframe: -
 - quote: A Donchian channel marks the extremes of a recent price range. A move beyond the range signals that a trend may be starting. Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004. Trades averaged 4.9%, 51% won, and the largest peak-to-trough decline was 18%. Monthly Donchian breakout study.
@@ -39714,21 +39732,21 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 647c82d8bb531ff2
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Once the rumor is resolved, lower option prices may accurately reflect a quieter business. Cross-Section of Option Returns and Volatility. For a replication, keep the purchased and sold portfolios on separate lines. If all the profit comes from selling the least liquid contracts, a slightly worse sale price can change the conclusion. Also record how much collateral the short side ties up.
-
-decision: 
-
 ## Quantified Strategies - 67731c13de1bb46d
 - confidence: 0.55
 - testability: partly_testable
 - assets: BTC
 - timeframe: daily
 - quote: Long-only Turtle baseline in the same study. Could you get the price in the backtest? If an order needs the final daily close to qualify, try entering at the next available quote. Allow for the fee and the bid–ask spread on both entry and exit. For a short, specify whether you borrow Bitcoin or trade a perpetual futures contract.
+
+decision: 
+
+## Quantified Strategies - 6b1349407bff08de
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Sell at the close of the Nth trading day of the position. We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction. Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index.
 
 decision: 
 
@@ -39894,15 +39912,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 96a2b7584b7fe4f2
-- confidence: 0.55
-- testability: partly_testable
-- assets: GOLD
-- timeframe: daily
-- quote: You can do better by looking at the following strategies: Gold Trading Strategies Gold trading strategies focus on buying and selling gold and gold-related instruments to profit from price movements. Gold strategies are often used for diversification, hedging, or capturing short- and long-term opportunities in precious metals markets. Gold trading strategies tend to break down.
-
-decision: 
-
 ## Quantified Strategies - 9bacc26c8082f1fd
 - confidence: 0.55
 - testability: partly_testable
@@ -39957,12 +39966,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - ab00b25c7f7119d5
+## Quantified Strategies - b202847c0225a7d8
 - confidence: 0.55
 - testability: partly_testable
-- assets: USO
+- assets: SPY
 - timeframe: -
-- quote: 1.55 across the qualified ETF and exit combinations. Other strong approaches included: large declines below a short moving average four consecutive declining closes large short-term percentage declines RSI weakness while the ETF remained above a long-term trend filter
+- quote: hashtag#fills: 59 hashtag#wins: 37 Avg: 0.220 The equity curve for all trades going long, if low, is in the last hour, and going short, if high, is in the last hour, which looks like the image shown below.
 
 decision: 
 
@@ -40056,21 +40065,21 @@ decision:
 
 decision: 
 
+## Quantified Strategies - d3c4edd35c514d5e
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Buying on the close gives approximately the same results. However, drawdowns are a lot bigger. So using this approach you don’t get paid for holding overnight (from yesterday’s close). The equity curve for all trades going long if low is in the last hour and going short if high is in the last hour looks like the image shown below.
+
+decision: 
+
 ## Quantified Strategies - d43947485c8d5ec8
 - confidence: 0.55
 - testability: partly_testable
 - assets: BTC
 - timeframe: daily
 - quote: Could you get the price in the backtest? If an order needs the final daily close to qualify, try entering at the next available quote. Allow for the fee and the bid–ask spread on both entry and exit. For a short, specify whether you borrow Bitcoin or trade a perpetual futures contract. Borrow costs and funding payments differ, and a Bitcoin spot chart includes neither.
-
-decision: 
-
-## Quantified Strategies - d48f263c79e8ee99
-- confidence: 0.55
-- testability: partly_testable
-- assets: SPY
-- timeframe: daily
-- quote: These two are often different when the last calendar day is either on a weekend or holiday. If we invest at the close on the second last trading of the month and sell at the close of the last trading day (sell at the close of the month), we get the compounded return in the S&P 500 as shown in the image below.
 
 decision: 
 
@@ -40083,30 +40092,21 @@ decision:
 
 decision: 
 
-## Quantified Strategies - d80724427ae8b260
-- confidence: 0.55
-- testability: partly_testable
-- assets: SPY
-- timeframe: daily
-- quote: We backtest the Williams %R trading strategy on the S&P 500 (SPY) and we make the following trading rules: Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30. By using optimization we get, perhaps as expected, the best results on short lookback periods.
-
-decision: 
-
-## Quantified Strategies - d8edcda2b59c10e0
-- confidence: 0.55
-- testability: partly_testable
-- assets: BTC
-- timeframe: daily
-- quote: This is the long trade the lower-band short has a separate curve and a very different outcome. 2. Lower-band Bitcoin short The same study also tested selling Bitcoin short after a downside break and buying it back as the price recovered. The compounded curve was poor.
-
-decision: 
-
 ## Quantified Strategies - d991985e5df2bb73
 - confidence: 0.55
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: Its counterpart, the Death Cross, occurs when the 50-day SMA falls below the 200-day SMA, signaling a potential bear market. Below you see the Golden Cross’ performance from 1960 until today (excluding dividends): The annual return is 6.9% compared to 7.4% for buy and hold. However, you are invested at only 70%, so the risk-adjusted return is 9.88%.
+
+decision: 
+
+## Quantified Strategies - df551e4b64e5fb07
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: But how bad is it? Let’s look at some data: September Is The Worst Month For Stocks We backtest buying at the close of August and selling at the close of September: Strategy Type: Seasonal. Market: S&P 500 cash index (no dividends included), 1960 - today. Performance
 
 decision: 
 
@@ -40146,12 +40146,21 @@ decision:
 
 decision: 
 
+## Quantified Strategies - e718571ece9e4b4b
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: We try to find something tradeable out of these simple numbers but it’s not easy. However, the “boring” buying on weakness and selling on strength seems to work pretty well. Entry is at the open next day and exit is at 1130 the same day (only day trades). Buying on the close gives approximately the same results. However, drawdowns are a lot bigger.
+
+decision: 
+
 ## Quantified Strategies - eaf4ef70b0834099
 - confidence: 0.55
 - testability: partly_testable
 - assets: IWM
 - timeframe: daily
-- quote: July’s first trading day works the same way. The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1. You could have written both dates on a calendar before the year began. The rule never asks whether IWM looks oversold that afternoon or whether the June rally has already started.
+- quote: If June 23 is a Monday, the first eligible close is Tuesday’s. If it falls on a Friday, you wait until the next trading session. July’s first trading day works the same way. The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1. You could have written both dates on a calendar before the year began.
 
 decision: 
 
@@ -40247,7 +40256,7 @@ decision:
 
 ## Quantified Strategies - 1a4d868a13a7584d
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY, USDJPY
 - timeframe: -
 - quote: With so few trades, one extended move can materially change the results. NZD/CAD study and sensitivity test. 2. AUD/NZD reversal short This time the trade sells the Australian dollar and buys the New Zealand dollar. Our price and RSI conditions look for grounds to fade relative strength in AUD. From 2004, the test recorded 63 trades averaging 0.45%, with 54% winners.
@@ -40274,7 +40283,7 @@ decision:
 
 ## Quantified Strategies - 3c8e901daf28719a
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: BTC
 - timeframe: daily
 - quote: Treat those synthetic values as signals and use actual tradable prices to calculate a fill. Heikin-Ashi trend setup study. 51. Bitcoin highest-closing-price breakout Bitcoin breaks a previous closing-price high. The published test recorded 257 trades lasting about three days on average. A spike that fades before the daily cutoff may never qualify.
@@ -40283,7 +40292,7 @@ decision:
 
 ## Quantified Strategies - 3d3e1f94c289887d
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: GOLD, SPY
 - timeframe: -
 - quote: The last group includes currency pairs, gold and volatility signals. Fast RSI and stock pullbacks 1. Two-period RSI pullback with a previous-high exit The SPY setup buys short-term weakness and looks for a recovery above a previous high. The backtest from 1993 to 2023 recorded 470 trades averaging 0.57%, with 75% winners and a 23% maximum drawdown.
@@ -40310,7 +40319,7 @@ decision:
 
 ## Quantified Strategies - 6fbcf9625be7fa02
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: GOLD
 - timeframe: -
 - quote: Portfolio, intraday and hybrid studies follow. Breakouts and new highs 1. Monthly Donchian breakout A Donchian channel marks the extremes of a recent price range. A move beyond the range signals that a trend may be starting. Our monthly test across six exchange-traded funds (ETFs), covering stocks, gold, Treasuries and commodities, recorded 78 trades from 2004.
@@ -40337,7 +40346,7 @@ decision:
 
 ## Quantified Strategies - 833a87399ead4f05
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: BTC
 - timeframe: daily
 - quote: Bitcoin breaks a previous closing-price high. The published test recorded 257 trades lasting about three days on average. A spike that fades before the daily cutoff may never qualify. Bitcoin highest-closing-price breakout study. 52. Modified Turtle breakout The modified Turtle study requires a channel breakout and adds a long-term trend filter.
@@ -40364,7 +40373,7 @@ decision:
 
 ## Quantified Strategies - b1ef9fe6b131f5bf
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: Fast RSI and stock pullbacks 1. Two-period RSI pullback with a previous-high exit The SPY setup buys short-term weakness and looks for a recovery above a previous high. The backtest from 1993 to 2023 recorded 470 trades averaging 0.57%, with 75% winners and a 23% maximum drawdown. Two-period RSI pullback with a previous-high exit study.
@@ -40380,15 +40389,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - ba778bdeb48fbb42
-- confidence: 0.5
-- testability: partly_testable
-- assets: QQQ
-- timeframe: daily
-- quote: See all four QQQ backtests and their equity curves. One publicly available rule to reproduce. For the Cutler reversal, calculate three-day Cutler RSI from QQQ daily closes. A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open.
-
-decision: 
-
 ## Quantified Strategies - c5579927cb8bf6dd
 - confidence: 0.5
 - testability: partly_testable
@@ -40400,7 +40400,7 @@ decision:
 
 ## Quantified Strategies - da4c1ca3336c0e20
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: daily
 - quote: Worked example: three ways to trade QQQ The same ticker makes it easier to see what changes when you change the rule. A daily RSI pullback with trend and volume-weighted price filters recorded 215 trades and a 3.54 profit factor before costs. A simpler Cutler RSI reversal recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions.
@@ -40454,10 +40454,28 @@ decision:
 
 ## Quantified Strategies - ff85b87e859703d1
 - confidence: 0.5
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: The SPY setup buys short-term weakness and looks for a recovery above a previous high. The backtest from 1993 to 2023 recorded 470 trades averaging 0.57%, with 75% winners and a 23% maximum drawdown. Two-period RSI pullback with a previous-high exit study. The two-period SPY RSI test from 1993 to the 2023 write-up averaged 0.57% per trade. The reported maximum drawdown was 23%.
+
+decision: 
+
+## Quantified Strategies - 002fcf1040949cde
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness. The exponential moving average (EMA) adds a trend filter. The rolling volume-weighted average price (VWAP) sets a minimum discount against a recent price benchmark. At the daily close, check all three conditions:
+
+decision: 
+
+## Quantified Strategies - 00b416ad7941270e
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: The VWAP here resets each session, while the first strategy uses a 10-day rolling VWAP. Start with yesterday’s daily bar. RSI(5) must be below 35 and the close must be in the bottom 20% of yesterday’s high-low range. From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high.
 
 decision: 
 
@@ -40506,6 +40524,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 0aa21e53775d69f2
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: What Is An Overnight Trading Strategy? An overnight trading strategy holds from the close until the next open or close. Technically, it includes both the overnight gap and the next trading session if you hold until the next close. This article focuses from close to close. What makes this interesting is the well-documented tendency for equity returns to cluster outside regular trading hours.
+
+decision: 
+
 ## Quantified Strategies - 0eb408a4209f9b78
 - confidence: 0.45
 - testability: partly_testable
@@ -40533,15 +40560,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 12670ee89573832a
-- confidence: 0.45
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money. ETF rotation and multi-asset allocation Rotation asks which fund to hold at a scheduled review.
-
-decision: 
-
 ## Quantified Strategies - 12c38ab7f2c40980
 - confidence: 0.45
 - testability: partly_testable
@@ -40562,7 +40580,7 @@ decision:
 
 ## Quantified Strategies - 14d51901eb1d09e8
 - confidence: 0.45
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: daily
 - quote: And there was another surprise buried inside the results. The highest profit factor did not necessarily identify the best RSI level. That distinction matters! The RSI Test We wanted to isolate one variable: the RSI oversold threshold. The basic test used: SPY daily data
@@ -40647,6 +40665,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: Connors two-period RSI A very short RSI emphasizes the last few price changes. It can reach an extreme after a brief decline inside a longer advance. That sensitivity makes next-session entry prices important to the result. Connors two-period RSI study. 23. Connors R3
+
+decision: 
+
+## Quantified Strategies - 2f53c45540080f69
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: A reading below 10 signals a purchase at the following open. After entry, wait for a daily close above the preceding close and sell at the next open. A higher close can trigger an exit even if the position is still losing money. ETF rotation and multi-asset allocation Rotation asks which fund to hold at a scheduled review.
 
 decision: 
 
@@ -40830,6 +40857,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 6e5075a28278fafb
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: If that first candidate fails either check, skip the day. From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP. If that exit never triggers, close the trade at the regular session close.
+
+decision: 
+
 ## Quantified Strategies - 6e68ae49a6828650
 - confidence: 0.45
 - testability: partly_testable
@@ -40893,12 +40929,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 807e5000b380eead
+## Quantified Strategies - 809eb162a0bc79da
 - confidence: 0.45
 - testability: partly_testable
-- assets: SPY
-- timeframe: -
-- quote: The rule requires a reading above 3%. The first estimate is 2.8%, later revised to 3.1%. The live February decision is to leave the position unchanged. A backtest using the latest database may buy. The error is subtle because neither number is a data-entry mistake. The researcher needs the version that was available at the date of each decision.
+- assets: QQQ
+- timeframe: daily
+- quote: The chart header shows March 1999 to September 2026. 2. Three-day Cutler RSI reversal The second strategy strips the daily setup down to a single entry indicator. Cutler RSI uses simple moving averages of price gains and losses. Wilder’s traditional RSI smooths those inputs differently. The two versions can reach oversold levels on different days even with the same lookback period.
 
 decision: 
 
@@ -40926,6 +40962,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: If you reproduce it, compare the signal close and the next open, since a small difference in entry price can matter at that scale. Swing strategy 3 and equity curve 6. Commodity Channel Index pullback The Commodity Channel Index measures how far price has moved from its recent average. Here the idea is to buy unusual weakness and look for a recovery.
+
+decision: 
+
+## Quantified Strategies - 86023969886f5677
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Internal Bar Strength, or IBS, expresses that closing location as a number. The exit allows the trade to end on a rebound or a time limit. That gives you a way to see whether the rebound usually comes quickly or needs several sessions. Monday IBS pullback study 13. Mean-reversion band and IBS A dip below a range-based band tells you price has moved unusually far.
 
 decision: 
 
@@ -41084,7 +41129,7 @@ decision:
 
 ## Quantified Strategies - a55b4f61d4c57793
 - confidence: 0.45
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: daily
 - quote: Two filters took a daily QQQ RSI backtest from a 2.19 to a 3.54 profit factor. What did they screen out? One filter rejected oversold signals when the 100-day moving average had lost ground over five sessions. The other required QQQ to close at a meaningful discount to its recent volume-weighted average price. The result is an example of how much the context around an entry can change a backtest.
@@ -41478,15 +41523,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 03c19db8ba49cae3
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Entry is at the close when the Williams %R is below -90 and exit, when we sell, is when today's close is higher than yesterday's high or when the Williams %R closes above -30. By using optimization we get, perhaps as expected, the best results on short lookback periods. We used a minimum lookback period of two days and a maximum of 25 days.
-
-decision: 
-
 ## Quantified Strategies - 0eff5d2db4f14221
 - confidence: 0.4
 - testability: partly_testable
@@ -41561,7 +41597,7 @@ decision:
 
 ## Quantified Strategies - 35a327ff1c6d305b
 - confidence: 0.4
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: -
 - quote: Triple RSI stock study. 5. Nasdaq RSI portfolio with five slots This separate Nasdaq RSI test allowed at most five open positions. It recorded 1,321 trades averaging 1.1%, with 16% market exposure and a 17% maximum drawdown. The five-position limit matters when reproducing it. A spreadsheet that takes every signal regardless of cash or available slots tests a different portfolio.
@@ -41577,9 +41613,27 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 3bbefc25b1e90403
+## Quantified Strategies - 370f0f770b6b5814
+- confidence: 0.4
+- testability: not_testable
+- assets: QQQ
+- timeframe: -
+- quote: Hold one position at a time. The backtest recorded 215 trades and a 3.54 profit factor before costs, compared with 2.19 for the RSI baseline. The EMA rule compares the average with its own earlier level. The closing price can therefore be below the EMA and still pass that condition. Likewise, the VWAP rule requires a full 1% discount. A close that sits just below rolling VWAP is insufficient.
+
+decision: 
+
+## Quantified Strategies - 3b1c0d2ae5308ac6
 - confidence: 0.4
 - testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: The strategy is therefore behaving much more like a short-term mean-reversion strategy than a conventional long-term oscillator system. It is attempting to buy short-term weakness and exit after price rebounds. This interpretation also helps explain why the strategy behaves differently across stocks.
+
+decision: 
+
+## Quantified Strategies - 3bbefc25b1e90403
+- confidence: 0.4
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: This SPY study gives a deeper setback more time to play out. Its published backtest recorded 128 trades and 5% market exposure, useful context for judging the opportunity frequency. 35. Low-risk pullback study. Examine the drawdown behind the strategy’s name. Read “low risk” as a question to investigate.
@@ -41694,21 +41748,21 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 61467dcb1ca28542
+## Quantified Strategies - 62326272cf6dbe81
 - confidence: 0.4
 - testability: partly_testable
-- assets: EURUSD
-- timeframe: -
-- quote: A dollar of trading costs was enough to turn the average trade into a loss. Scalping is very hard. You’re looking for a small move over seconds or minutes, and the spread between the buying and selling price can take a good part of it. Still, some scalping trading strategies are worth studying. We picked four papers because each asks a different question.
+- assets: SPY
+- timeframe: daily
+- quote: Doji near the session low study 32. Three-pattern candlestick system This test combines bearish engulfing, three outside down and bullish harami as alternative signals, then applies an exit rule to the resulting trades. Daily and weekly bars produce different opportunities. Look at the number of trades as well as the return before deciding which timeframe tells you more.
 
 decision: 
 
-## Quantified Strategies - 6c254934c5db69e8
+## Quantified Strategies - 6ce756d5e18a9b8f
 - confidence: 0.4
 - testability: partly_testable
-- assets: -
+- assets: QQQ
 - timeframe: daily
-- quote: Sell at the close of the Nth trading day of the position. We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction. Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index.
+- quote: We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction. Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index.
 
 decision: 
 
@@ -41718,15 +41772,6 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: Monday weak-close rebound Internal Bar Strength measures where a session closed between its high and low. Here it distinguishes weak finishes from other Mondays. A time exit limits how long a position can wait for a rebound. Monday weak-close rebound study. 8. Nasdaq Monday and Tuesday trade
-
-decision: 
-
-## Quantified Strategies - 747aef8e011a08bb
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: If June 23 is a Monday, the first eligible close is Tuesday’s. If it falls on a Friday, you wait until the next trading session. July’s first trading day works the same way. The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1. You could have written both dates on a calendar before the year began.
 
 decision: 
 
@@ -41754,6 +41799,15 @@ decision:
 - assets: QQQ
 - timeframe: daily
 - quote: The result is an example of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules, exit rules, indicator settings and equity curves. The first two buy weakness on daily bars. The third looks for an intraday rebound. The fourth shorts QQQ on a fixed day of the month.
+
+decision: 
+
+## Quantified Strategies - 8023042cb4ba7fb7
+- confidence: 0.4
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: Think about what you actually own during that holding period. Say the fund closes at $200 and opens the next morning at $198. A trader holding 50 shares has lost $100 before taking the scheduled exit, even if small caps recover by lunchtime. That recovery belongs to whoever owns the shares after the open.
 
 decision: 
 
@@ -41795,7 +41849,7 @@ decision:
 
 ## Quantified Strategies - 921bc87e19d6de29
 - confidence: 0.4
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: CAGR 3.57% Max drawdown 19.1% It also handled trading costs much better than the shorter intraday timeframes. And when we increased the RSI lookback, its profit factor improved considerably. There is one technical issue with 240-minute SPY bars. A normal US stock-market session contains 390 minutes. That does not divide evenly into 240-minute periods.
@@ -41921,7 +41975,7 @@ decision:
 
 ## Quantified Strategies - bcb00d6a9bb6e3f5
 - confidence: 0.4
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: 30. SPY afternoon continuation This SPY strategy uses five-minute bars to identify strong early-afternoon moves and trades in the direction of that strength into the close. Our backtest covers 28 years. Adding about $0.03 per share in round-trip friction reduced profit factor from 3.72 to about 3.46. SPY afternoon continuation study. 31.
@@ -41973,15 +42027,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - df551e4b64e5fb07
-- confidence: 0.4
-- testability: partly_testable
-- assets: SPY
-- timeframe: -
-- quote: But how bad is it? Let’s look at some data: September Is The Worst Month For Stocks We backtest buying at the close of August and selling at the close of September: Strategy Type: Seasonal. Market: S&P 500 cash index (no dividends included), 1960 - today. Performance
-
-decision: 
-
 ## Quantified Strategies - e0c6438a2d34767d
 - confidence: 0.4
 - testability: partly_testable
@@ -42009,6 +42054,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - e8b5eb2631b75077
+- confidence: 0.4
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: Keep the cash assumption identical across the comparison, and make room for signals that arrive on the same day. Of the three, June is the easiest to check independently. The overnight study gives us a way to investigate opening gaps, while the short study raises the more demanding question of when it pays to lean against small caps. We’d keep separate trade lists for all three.
+
+decision: 
+
 ## Quantified Strategies - ef7fc653fdfd7ac9
 - confidence: 0.4
 - testability: partly_testable
@@ -42018,18 +42072,9 @@ decision:
 
 decision: 
 
-## Quantified Strategies - f03d7d02f6ef010a
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Almost all the days are negative, especially until day 15. Buying and holding for 5 days returns the following equity curve: Clearly, just a few huge losers make up most of the losses.
-
-decision: 
-
 ## Quantified Strategies - f1c15ef8a7dce6fc
 - confidence: 0.4
-- testability: partly_testable
+- testability: not_testable
 - assets: CL
 - timeframe: -
 - quote: Monday IBS rebound study. Sector, futures and volatility setups 51. Crude oil futures pullback The crude oil test buys weakness within a broader trend in the CL futures contract. It recorded 209 trades and a 67.5% win rate. Contract size matters when translating a move in oil prices into dollars at risk.
@@ -42090,9 +42135,18 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 0d64bf58c7560d84
+## Quantified Strategies - 034824190c9a97ee
 - confidence: 0.35
 - testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The sample size is substantial, with more than 4,300 trades. Shorting an up day without considering the underlying market trend has not been a profitable strategy over the tested period. But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule:
+
+decision: 
+
+## Quantified Strategies - 0d64bf58c7560d84
+- confidence: 0.35
+- testability: not_testable
 - assets: QQQ
 - timeframe: -
 - quote: A calendar short on the third Friday produced 322 trades and a 1.7 profit factor, with costs unspecified. The different cost assumptions matter when comparing the figures. Filtered QQQ pullback, March 1999 to September 2026. The horizontal axis counts trades, so a month without a trade takes up no space. See all four QQQ backtests and their equity curves.
@@ -42101,7 +42155,7 @@ decision:
 
 ## Quantified Strategies - 0fc24408101157de
 - confidence: 0.35
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY, QQQ
 - timeframe: -
 - quote: 44. SPY internal bar strength and RSI. A close near today’s low tells you little about the previous week. Combining range position with momentum lets the study distinguish one weak finish from sustained selling. 45. QQQ RSI, EMA and rolling VWAP. The public comparison reports a profit factor of 3.54 before costs across 215 trades.
@@ -42114,6 +42168,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: SPY DeMarker reversal study. Weak closes, bands and volume 30. Stochastic pullback in an uptrend A moving average establishes the direction of SPY’s trend. The stochastic oscillator locates the close within its recent range and times the dip. Across 195 trades, the study reported a 0.6% average gain and a 14% maximum drawdown.
+
+decision: 
+
+## Quantified Strategies - 29153eb006866a4f
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Modified Turtle rules and crypto-basket results. 12. Long-only Turtle breakout Khan also tested the simpler long-only System 2 on the crypto basket, removing the moving-average filter and extra overlays. It returned 54.9% annualized in that test, with a 40.6% maximum drawdown.
 
 decision: 
 
@@ -42146,7 +42209,7 @@ decision:
 
 ## Quantified Strategies - 355e8be889c1de14
 - confidence: 0.35
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: 36. Seasonally filtered SPY rebound A calendar window determines when a dip in the S&P 500 ETF is eligible. Price weakness supplies the actual entry. The combined strategy recorded 288 trades averaging 0.9%, with a 16% maximum drawdown and 11% time in the market. Seasonally filtered SPY rebound study. Historical results, not a forecast.
@@ -42173,7 +42236,7 @@ decision:
 
 ## Quantified Strategies - 3c0c8ca1c15b00e7
 - confidence: 0.35
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: -
 - quote: An expansion condition asks whether a Nasdaq pullback arrived during unusually large swings rather than ordinary day-to-day noise. Nasdaq-100 range expansion and pullback study. 56. FXI narrow-range pullback FXI holds large Chinese stocks. This setup looks for a session with a narrow trading range that ends near its low. The backtest recorded 153 trades with an average gain of 0.5%.
@@ -42279,12 +42342,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 8e67fa8f42964525
+- confidence: 0.35
+- testability: not_testable
+- assets: QQQ
+- timeframe: -
+- quote: The backtest recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. That is the largest sample of the four tests. If you compare this with the filtered RSI strategy, remember that both the signal and the exit differ. Trade count alone cannot tell you how much of the difference comes from the indicators or the exits.
+
+decision: 
+
 ## Quantified Strategies - aac484eb41252e8d
 - confidence: 0.35
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: That adjustment changes the trigger even when the moving average is flat. Keltner channel study. 5. S&P 500 Bollinger breakout Bollinger Bands use price variability to determine the distance from a moving average. A long-lookback S&P 500 test beginning in 1960 recorded 58 trades and 5.7% annualized growth excluding dividends. Its largest decline from a previous peak was 30%.
+
+decision: 
+
+## Quantified Strategies - ab11ff1af20bd676
+- confidence: 0.35
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: The curve climbed particularly quickly around 2020 and 2021. The flatter stretch afterward is also part of the record. What an average overnight return can hide Consider a hypothetical $10,000 position. An average gain of 0.31% corresponds to $31. An additional ten basis points of round-trip friction would consume $10 of that amount. This is a sensitivity calculation.
 
 decision: 
 
@@ -42299,10 +42380,19 @@ decision:
 
 ## Quantified Strategies - b02319e4eb8a474b
 - confidence: 0.35
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: A deeper setback can take longer to resolve than an ordinary dip. The published SPY study recorded 128 trades and spent about 5% of the test invested. 24. Stochastic pullback in an uptrend. A stochastic reading locates the close within its recent range. An ETF can sit near the bottom of that range while its longer trend still rises. 25.
+
+decision: 
+
+## Quantified Strategies - ba29de6df3baf2ee
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: The EMA rule compares the average with its own earlier level. The closing price can therefore be below the EMA and still pass that condition. Likewise, the VWAP rule requires a full 1% discount. A close that sits just below rolling VWAP is insufficient. The improvement tells us what happened with these settings in the historical test. It leaves open whether nearby thresholds behave similarly.
 
 decision: 
 
@@ -42326,7 +42416,7 @@ decision:
 
 ## Quantified Strategies - c3badd1c622a8151
 - confidence: 0.35
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: A long-lookback S&P 500 test beginning in 1960 recorded 58 trades and 5.7% annualized growth excluding dividends. Its largest decline from a previous peak was 30%. S&P 500 Bollinger breakout study. The S&P 500 Bollinger breakout test recorded 58 trades from 1960. The reported 5.7% annualized growth excludes dividends, and the maximum drawdown was 30%.
@@ -42459,12 +42549,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 0c14e6ebc9e499a3
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Two down closes into Monday study 15. Volatility contraction within a trend A narrow session in an uptrend can give you a defined entry condition without having to guess when the next large move will occur. The original setup pairs the contraction with a price-based exit. Try comparing narrow sessions inside and outside a rising trend to see how much the trend requirement changes the result.
+
+decision: 
+
 ## Quantified Strategies - 0f25fed90e8f1896
 - confidence: 0.3
 - testability: partly_testable
 - assets: SPY
 - timeframe: -
 - quote: We originally considered a 480-minute timeframe, but removed it because a regular SPY trading session contains only 390 minutes. For the baseline test, we used RSI(2) with the same mean-reversion logic on every timeframe. The important point is that we changed the timeframe, not the strategy.
+
+decision: 
+
+## Quantified Strategies - 111c64fe0ad3252d
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: R3 research and equity curve 9. Larry Connors’ Double Seven Double Seven uses recent highs and lows to turn a pullback and its recovery into price-based signals. For someone used to RSI, it offers a straightforward comparison. You can see how much changes when you define weakness by a rolling price extreme and let a new high help determine when to exit. Double Seven research and equity curve
 
 decision: 
 
@@ -42492,6 +42600,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: RSI of Bollinger-band width with a price breakout Compute RSI on Bollinger-band width instead of the instrument’s price. It describes changes in volatility compression the subsequent price breakout establishes direction. RSI of Bollinger-band width with a price breakout study. 42. QQQ oversold day reversal with a seasonal filter
+
+decision: 
+
+## Quantified Strategies - 1293b059582f5ca0
+- confidence: 0.3
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: Two systems now want exposure to the same ETF through the same opening gap. Taking both at full size would double that part of your position. Or suppose the short signal arrives during the June holding window. Holding equal long and short positions would largely cancel the price exposure while leaving you with trading costs.
 
 decision: 
 
@@ -42537,15 +42654,6 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: It helps isolate whether requiring a rising trend improves the raw RSI pullback. QQQ RSI pullback with EMA slope as its sole additional filter study. 30. QQQ RSI pullback with rolling VWAP as its sole additional filter The companion QQQ variant (compared to strategy #29) adds only rolling VWAP. Price relative to a volume-weighted reference can select a different set of pullbacks from EMA slope.
-
-decision: 
-
-## Quantified Strategies - 2319caf2a11016f2
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: The chart header shows March 1999 to September 2026. 2. Three-day Cutler RSI reversal The second strategy strips the daily setup down to a single entry indicator. Cutler RSI uses simple moving averages of price gains and losses. Wilder’s traditional RSI smooths those inputs differently. The two versions can reach oversold levels on different days even with the same lookback period.
 
 decision: 
 
@@ -42675,6 +42783,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 31b4c27a72f777c5
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 1. RSI, EMA and rolling VWAP pullback This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness. The exponential moving average (EMA) adds a trend filter.
+
+decision: 
+
 ## Quantified Strategies - 33993a44d255f9b6
 - confidence: 0.3
 - testability: partly_testable
@@ -42771,6 +42888,24 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: A bullish harami places a smaller candle body inside the preceding body. The five-day RSI requirement allows only examples with the specified recent momentum. Bullish harami with a five-day RSI filter study. Calendar and cross-market RSI 34. SPX seasonal RSI/ROC The S&P 500 seasonal setup combines RSI with rate of change, the percentage move over a lookback.
+
+decision: 
+
+## Quantified Strategies - 4034e40cf2db955a
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: That difference shows how much of the rebound can occur before the next opening bell. Rules, results and original equity curve 2. Normalized RSI pullback An RSI reading that looks ordinary in one market can be unusually low in another. This setup measures RSI against its own recent range to find weakness relative to recent conditions.
+
+decision: 
+
+## Quantified Strategies - 403cfb71e47d36e9
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: That makes it easy to ask whether Tuesday actually behaves differently from other sessions after a drop. The study reported 212 trades, a 56% win rate and a 0.3% average gain. Compare it with a similar trade on other weekdays to see what the Monday filter adds. Turnaround Tuesday entry and backtest 36. Wednesday turnaround after Tuesday weakness
 
 decision: 
 
@@ -42902,7 +43037,7 @@ decision:
 
 ## Quantified Strategies - 575e60fa920cfaba
 - confidence: 0.3
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: -
 - quote: Calendar-day stock trade Here the calendar decides when a Nasdaq stock is held. The test, starting in 2000, recorded 800 trades averaging 0.65%. Before trying to reproduce it, check the entry and exit against an exchange calendar. A month ending on a Saturday has no Saturday closing auction. Calendar-day strategy for individual stocks. Pairs trading and stock selection
@@ -42933,15 +43068,6 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: We use the SPDR S&P 500 ETF (SPY), allocate 100% of our available equity to each trade, and exclude transaction costs. Backtest #1: Short selling without a trend filter Our first backtest shorts SPY after an up day, irrespective of the underlying market trend. The trading statistics are as follows: As we can see, the results are poor.
-
-decision: 
-
-## Quantified Strategies - 57dfc6d8d7e16f00
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness. The exponential moving average (EMA) adds a trend filter. The rolling volume-weighted average price (VWAP) sets a minimum discount against a recent price benchmark. At the daily close, check all three conditions:
 
 decision: 
 
@@ -43260,6 +43386,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 8b9bdab2655e2e2f
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: RSI(5) must be below 35 and the close must be in the bottom 20% of yesterday’s high-low range. From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high.
+
+decision: 
+
 ## Quantified Strategies - 8c763640756b4395
 - confidence: 0.3
 - testability: partly_testable
@@ -43275,15 +43410,6 @@ decision:
 - assets: USDJPY, DXY
 - timeframe: -
 - quote: A currency carry trade combines the exchange-rate move with financing. This is a very popular trade among forex traders, but it carries left-tail risks. The backtest tests long USD/JPY and a version that admits the trade only when the dollar index exceeds its ten-month moving average. Our backtest showed a promising result.
-
-decision: 
-
-## Quantified Strategies - 8e67fa8f42964525
-- confidence: 0.3
-- testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: That is the largest sample of the four tests. If you compare this with the filtered RSI strategy, remember that both the signal and the exit differ. Trade count alone cannot tell you how much of the difference comes from the indicators or the exits. Portfolio equity over time for the three-day Cutler RSI reversal on QQQ. 3.
 
 decision: 
 
@@ -43305,6 +43431,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 916783749350285b
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Test each signal alone and then together to see whether requiring both improves the average trade enough to justify fewer opportunities. Classic IBS plus RSI study 17. Connors %B pullback Bollinger %B expresses the close’s position relative to the Bollinger Bands. Connors’ approach uses an unusually weak reading as a potential entry.
+
+decision: 
+
 ## Quantified Strategies - 936e07337a3fa43e
 - confidence: 0.3
 - testability: partly_testable
@@ -43323,12 +43458,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 9472c9d1a14239e8
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves. 1. RSI, EMA and rolling VWAP pullback This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness.
+
+decision: 
+
 ## Quantified Strategies - 952430095b9f5a6f
 - confidence: 0.3
 - testability: partly_testable
 - assets: IWM
 - timeframe: -
 - quote: The largest historical drawdown was around 11%, compared with roughly 2% in the overnight study. That last pair of numbers would matter to us if we were deciding how much capital to allocate. In these samples the short trade had the larger average gain and the deeper drawdown. See the short IWM swing study. IWM short swing strategy.
+
+decision: 
+
+## Quantified Strategies - 96b7822e39b7527c
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: But this was not true for every stock. Apple is the most notable exception. Its profit factor increased from: 3.08 buying at the close to: 3.36 buying at the next open The strongest next-open results among stocks with at least 100 trades were:
 
 decision: 
 
@@ -43433,7 +43586,7 @@ decision:
 
 ## Quantified Strategies - a16f2dae35fe7840
 - confidence: 0.3
-- testability: partly_testable
+- testability: not_testable
 - assets: -
 - timeframe: daily
 - quote: Its profit factor increased as the RSI lookback became longer: 1.33 → 1.69 → 2.10 That deserves separate research. What If RSI(2) < 10 Was Just a Lucky Parameter? This is one of the easiest ways to fool yourself with backtests. Find a parameter that works unusually well and declare victory. So we changed the Daily RSI(2) entry threshold.
@@ -43491,6 +43644,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 69. Price compression. Clustering prices can precede an expansion in either direction. Measure the distance between the eventual entry and exit, since a large daily range need not translate into a winning trade. 70. Mean reversion with trend confirmation. An ETF can be weak over a few days and strong over several months.
+
+decision: 
+
+## Quantified Strategies - a994380eb9154446
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX). A simple strategy of buying at the close and selling at the next open shows: average gain per trade: about 0.11% However, because GDX has a relatively low price and trading costs matter, the edge is likely too small to trade profitably.
 
 decision: 
 
@@ -43593,15 +43755,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - bc2debac52416576
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: The VWAP here resets each session, while the first strategy uses a 10-day rolling VWAP. Start with yesterday’s daily bar. RSI(5) must be below 35 and the close must be in the bottom 20% of yesterday’s high-low range. From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high.
-
-decision: 
-
 ## Quantified Strategies - bc9f22c624b7a992
 - confidence: 0.3
 - testability: partly_testable
@@ -43656,12 +43809,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - c6c097309c365fd0
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Volatility contraction within a trend study 16. Classic IBS plus RSI IBS measures the close within the current day’s range, while RSI summarizes recent moves across sessions. Both can flag weakness, but they describe different parts of the move. Test each signal alone and then together to see whether requiring both improves the average trade enough to justify fewer opportunities.
+
+decision: 
+
 ## Quantified Strategies - c6e2956ea068b78b
 - confidence: 0.3
 - testability: partly_testable
 - assets: SPY
 - timeframe: -
 - quote: We chose a next-open entry so the test never needs to guess whether a limit order filled the instant SPY touched the midpoint. The test answers what happened to a trader who observed the retest and then acted. When flat and without a pending setup, accept the first eligible bullish or bearish gap. Mark its midpoint at the close of candle three.
+
+decision: 
+
+## Quantified Strategies - c6f0b76ebfda1be4
+- confidence: 0.3
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: Low exposure alone tells you very little about whether those trades helped during your worst week. Could you combine the three strategies? Imagine the June position is open and the overnight strategy also signals a buy. Two systems now want exposure to the same ETF through the same opening gap. Taking both at full size would double that part of your position.
 
 decision: 
 
@@ -43730,7 +43901,7 @@ decision:
 
 ## Quantified Strategies - ceaddb162a841b7d
 - confidence: 0.3
-- testability: partly_testable
+- testability: not_testable
 - assets: -
 - timeframe: daily
 - quote: Profit factor 3.48 The exact optimum changed depending on the exit. But the broader conclusion survived. The strongest thresholds repeatedly clustered well below RSI 30. That is more convincing than finding one isolated optimized number. What Happens If We Remove the 200-Day Moving Average? The 200-day moving average filter was another possible source of bias.
@@ -43748,7 +43919,7 @@ decision:
 
 ## Quantified Strategies - d125604742c51011
 - confidence: 0.3
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY
 - timeframe: -
 - quote: 2. Rolling price low A stock closes at its lowest price in a chosen window. What happens if you buy that weakness? Our S&P 500 stock test recorded 3,194 trades averaging 0.65%. Some of those signals came from different stocks selling off together. Ten purchases on the same bad afternoon tell you less about the next selloff than ten purchases months apart.
@@ -43800,6 +43971,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - d8eec981ddb063b7
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Pay attention to how the source handles interruptions, such as a flat close between two declining sessions. Multiple days up and down study 20. Keltner Channel pullback Keltner Channels use average true range to adjust the width of the envelope around price. The study describes a six-day setting and an ATR multiplier.
+
+decision: 
+
 ## Quantified Strategies - ddfe7136e7fc669c
 - confidence: 0.3
 - testability: partly_testable
@@ -43833,6 +44013,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: 5. QQQ morning gap momentum The morning momentum setup studies the other outcome. Buyers keep pushing after the opening gap. A trader evaluating this idea needs to measure how much of the move remains after the signal. A chart can show an impressive morning gain even when little of it was available to a strategy that waited for confirmation.
+
+decision: 
+
+## Quantified Strategies - e6ac376a2f96baea
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: The timestamps must refer to bar closes. The day’s high-low range must end at the signal bar, and each earlier close must be compared with VWAP as it stood on that earlier bar. Using the completed day’s range or end-of-day VWAP during signal selection would give the backtest information that a trader did not have at the time.
 
 decision: 
 
@@ -43944,6 +44133,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - f94056fdeede7fc6
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: The source also notes that performance weakened later in the sample. Highest-closing-price momentum test. 4. Donchian breakout after low ADX A Donchian channel marks the highest high and lowest low in a lookback window. Our version waits for an upside break after ADX, a measure of trend strength, has been low. The idea is to catch a trend near its beginning.
+
+decision: 
+
 ## Quantified Strategies - fc07fc9e05ac75c8
 - confidence: 0.3
 - testability: partly_testable
@@ -44007,6 +44205,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 06aa9633a4dce9ee
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: We deliberately kept the rules simple. Williams %R normally oscillates between 0 and -100. Lower readings indicate that price is near the bottom of its recent trading range. For this test, we used the short two-day lookback that had performed strongly in our earlier Williams %R research. The rules were: Indicator: Williams %R(2) Entry:
+
+decision: 
+
 ## Quantified Strategies - 09ab937d79155a89
 - confidence: 0.25
 - testability: partly_testable
@@ -44043,6 +44250,24 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 0dc6908dde52eabd
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: You can do better by looking at the following strategies: Gold Trading Strategies Gold trading strategies focus on buying and selling gold and gold-related instruments to profit from price movements. Gold strategies are often used for diversification, hedging, or capturing short- and long-term opportunities in precious metals markets. Gold trading strategies tend to break down.
+
+decision: 
+
+## Quantified Strategies - 0ed95e65311657b5
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: This is the long trade the lower-band short has a separate curve and a very different outcome. 2. Lower-band Bitcoin short The same study also tested selling Bitcoin short after a downside break and buying it back as the price recovered. The compounded curve was poor.
+
+decision: 
+
 ## Quantified Strategies - 12cfa0e940fe2a56
 - confidence: 0.25
 - testability: partly_testable
@@ -44058,6 +44283,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: Financing, borrow, and dividend adjustment of the signal were outside the model. Final-half-hour rule · Average per trade Always long SPY, before costs · −0.68 basis points Long or short following the morning signal, before costs · −0.41 basis points Signal rule after 3 basis points round trip · −3.41 basis points Signal rule after 8 basis points round trip · −8.41 basis points
+
+decision: 
+
+## Quantified Strategies - 1ab1140d052ba286
+- confidence: 0.25
+- testability: not_testable
+- assets: QQQ
+- timeframe: -
+- quote: Only the entry price changed. The result: Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry. So, in aggregate, buying at the close was stronger. But this was not true for every stock. Apple is the most notable exception. Its profit factor increased from:
 
 decision: 
 
@@ -44133,21 +44367,21 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 30f29239e3be2e88
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: A short position also has its own accounting. You need access to borrowed shares, the borrowing cost may change, and holding through an ex-dividend date can create a payment owed to the lender. A sharp rally can force a much worse exit than the one you expected. We’d want those items recorded before comparing short-strategy results with the returns from owning the ETF.
+
+decision: 
+
 ## Quantified Strategies - 39452a039c90ede7
 - confidence: 0.25
 - testability: partly_testable
 - assets: QQQ
 - timeframe: -
 - quote: Why this positive drag? Probably because inclusion attracts attention from investors, and index funds and ETFs tracking the Nasdaq-100 are required to adjust their portfolios accordingly. This creates buying pressure that has little to do with the company’s underlying valuation. In this article, we only look at the Nasdaq-100. Trading rules
-
-decision: 
-
-## Quantified Strategies - 3ad2ebc38ce762d2
-- confidence: 0.25
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: We test holding periods from 1 to 21 trading days, allocate 5% of our equity to each position, and include commissions of 0.03% per transaction. Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index.
 
 decision: 
 
@@ -44234,7 +44468,7 @@ decision:
 
 ## Quantified Strategies - 5db01607ef85b53a
 - confidence: 0.25
-- testability: partly_testable
+- testability: not_testable
 - assets: QQQ
 - timeframe: -
 - quote: That would help establish whether the result was specific to the tested calendar slot. The existing backtest gives the outcome for the third-Friday rule and does not establish what caused it. Portfolio equity over time for the third-Friday QQQ short. How to compare these QQQ backtests Profit factor divides the aggregate gains from winning trades by the aggregate losses from losing trades.
@@ -44279,7 +44513,7 @@ decision:
 
 ## Quantified Strategies - 6776c761b2d6fc3e
 - confidence: 0.25
-- testability: partly_testable
+- testability: not_testable
 - assets: SPY, QQQ
 - timeframe: -
 - quote: So SPY demonstrated a broad mean-reversion tendency. But QQQ’s short-term reversals were historically stronger. This fits the broader pattern we found among growth and technology ETFs. We also compared the different entry families. The strongest overall was not a sophisticated indicator. It was simply a large five-day decline. That entry family produced a median profit factor of approximately:
@@ -44301,15 +44535,6 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: Best for stock market patterns explained with historical data. @quantifiedstrategies Is a dip a good time to buy? Our Instagram post on buying dips in QQQ tests that idea on a fund that tracks the Nasdaq-100.
-
-decision: 
-
-## Quantified Strategies - 6d32c9dae40a3a3a
-- confidence: 0.25
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Doji near the session low study 32. Three-pattern candlestick system This test combines bearish engulfing, three outside down and bullish harami as alternative signals, then applies an exit rule to the resulting trades. Daily and weekly bars produce different opportunities. Look at the number of trades as well as the return before deciding which timeframe tells you more.
 
 decision: 
 
@@ -44358,6 +44583,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 7ac06fc6e0092fb3
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Narrow Range NR7 flags the narrowest high-to-low range among seven sessions. It tells you that the market has compressed, leaving direction and trade timing to the remaining rules. Comparing the published exit with a fixed holding period can help explain where the historical result came from. Narrow Range 7 study Overnight, calendar and event trades 34.
+
+decision: 
+
 ## Quantified Strategies - 7b7f0159f27e3339
 - confidence: 0.25
 - testability: partly_testable
@@ -44385,6 +44619,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 833d6ebce64e27a3
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Rubber Band Strategy study 23. Choppiness Index setup The Choppiness Index describes how much price has moved back and forth relative to the ground it covered. A reading that suggests choppy conditions can help frame whether you want to test a short-term reversal. This is a very underrated indicator, in our opinion.
+
+decision: 
+
 ## Quantified Strategies - 851c347a84f80938
 - confidence: 0.25
 - testability: partly_testable
@@ -44400,6 +44643,24 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: Gold’s December–January Rally - Backtest 1971 - Today We backtested the spot price from 1971 (when gold was free from the peg) until today: The upper pane shows the strategy's equity curve (blue line), and the red line shows buy-and-hold. The lower pane shows the drawdowns.
+
+decision: 
+
+## Quantified Strategies - 8ba9587c9fb141ab
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: As activity picks up again, prices often adjust upward. The result is a subtle — but persistent — pattern in returns. Important: this does NOT mean Mondays always rise. Short time periods can look very different. Sometimes other days lead. Markets adapt and evolve. However, across long datasets, early-week strength keeps reappearing.
+
+decision: 
+
+## Quantified Strategies - 91436ae7d3358c33
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: Its purpose in a portfolio, and the patience it asks of the trader, are different from those of a strategy that earns small amounts regularly. A short position also has its own accounting. You need access to borrowed shares, the borrowing cost may change, and holding through an ex-dividend date can create a payment owed to the lender.
 
 decision: 
 
@@ -44466,6 +44727,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 9ad43be8f6d670ba
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Figures are from the linked backtests. The guide includes published backtests and setups to test further. Follow the individual studies for entry and exit details, test assumptions and equity curves where available. Their execution assumptions and test windows can differ.
+
+decision: 
+
 ## Quantified Strategies - 9d02ac205d242569
 - confidence: 0.25
 - testability: partly_testable
@@ -44513,10 +44783,28 @@ decision:
 
 ## Quantified Strategies - a45d1a6217097a0d
 - confidence: 0.25
-- testability: partly_testable
+- testability: not_testable
 - assets: -
 - timeframe: daily
 - quote: Let’s first test by using daily bars. The optimization returns the following results for those simulations with a profit factor of 3.5 and less (those with a higher profit factor have very few trades): The first column shows the number of days, and the second and third columns show the entry and exit levels. We can see from the table that the best results are more frequent around 3-5 days.
+
+decision: 
+
+## Quantified Strategies - a4742a828c2f2d3b
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: The Choppiness Index describes how much price has moved back and forth relative to the ground it covered. A reading that suggests choppy conditions can help frame whether you want to test a short-term reversal. This is a very underrated indicator, in our opinion. Use the source’s entry and exit to keep the strategy separate from the indicator itself. Choppiness Index setup study 24.
+
+decision: 
+
+## Quantified Strategies - a6c775e1decca996
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: The distinction shows up immediately in the first strategy, where the headline statistics and the ETF result come from different samples. Looking for more ETF setups with entry and exit rules? Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves.
 
 decision: 
 
@@ -44535,6 +44823,15 @@ decision:
 - assets: GLD, USO, CL
 - timeframe: -
 - quote: A short position also requires realistic borrowing and execution assumptions when turning a backtest into a trade. 97. GLD intraday long. The companion long study asks a different question from the short. Compare their signal dates and returns before assuming that reversing one rule reproduces the other. 98. USO overnight crude oil.
+
+decision: 
+
+## Quantified Strategies - aefc8f4d55e04355
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: On its own, it is probably not tradable after costs. However, it can potentially be improved with filters. For example, one experimental strategy we are testing: Buy at the close Sell at the next open Use a few simple filters (including a seasonal component) Results from testing:
 
 decision: 
 
@@ -44619,6 +44916,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - c06d4e3f0dcbdc77
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: You’ll see immediately whether you could sit through several disappointing summers while waiting for the average to reassert itself. One reason to be cautious is the small number of independent Junes. Moving the entry a day earlier and getting a similar result would be reassuring, but it wouldn’t give us another 38 independent observations. Those trades would largely overlap.
+
+decision: 
+
 ## Quantified Strategies - c0ec63fc55ee783c
 - confidence: 0.25
 - testability: partly_testable
@@ -44691,12 +44997,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - d726802ee3e3307e
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: If a decision depends on the final closing print, when would the order have been sent? A test that uses the closing auction should establish that the information needed for the signal was available before the order deadline. Moving the entry to the next morning changes the question completely. By then the entire overnight move has taken place. 3.
+
+decision: 
+
 ## Quantified Strategies - e2d072fc4bdff8b0
 - confidence: 0.25
 - testability: partly_testable
 - assets: SPY
 - timeframe: -
 - quote: SPY long when NAAIM exposure falls below its average NAAIM measures active managers’ reported equity exposure. A reading below its own average is the input here. The trade buys SPY, so the survey publication time determines when an order is possible. SPY long when NAAIM exposure falls below its average study. 47. SPY long when NAAIM exposure rises above its average
+
+decision: 
+
+## Quantified Strategies - e68f37ee06507715
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: If you joined the strategy shortly after a strong run, your experience could have been years of waiting followed by a handful of consequential trades. In a retest, we’d mark every entry on the price chart and measure how much of the total profit came during the strongest two periods. A strategy that earns most of its money during market stress can still be useful.
 
 decision: 
 
@@ -44727,6 +45051,33 @@ decision:
 
 decision: 
 
+## Quantified Strategies - fa768fae8a0e3f4e
+- confidence: 0.25
+- testability: not_testable
+- assets: QQQ
+- timeframe: -
+- quote: That naturally raises the question: What happens if we wait until the next day’s open? So we tested that too. The signal and exit rules remained unchanged. Only the entry price changed. The result: Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry.
+
+decision: 
+
+## Quantified Strategies - fb27db8c1b61ad4f
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: A Monday return only makes sense once you know what time Monday began and ended on the price feed. Use one exchange, one clock and the same definition of a close throughout a test. Looking for more crypto setups with entry and exit rules? Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves.
+
+decision: 
+
+## Quantified Strategies - ff6c7583cf3b195c
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: Decide ahead of time whether to net the positions or give each strategy a separate capital allocation. Either choice will affect the portfolio result. Finally, decide what happens to unused cash before comparing annual returns with buy and hold. A strategy invested for a few days a year leaves a lot of capital idle.
+
+decision: 
+
 ## Quantified Strategies - 01fb219c21ad0268
 - confidence: 0.2
 - testability: not_testable
@@ -44742,15 +45093,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: One stock breakout strategy won just 49% of its trades. How did it still earn 18% a year in our backtest? The 39 setups range from monthly portfolio decisions to trades that finish the same afternoon. The 39 entries below span slow market timing, stock selection and trades that last only hours.
-
-decision: 
-
-## Quantified Strategies - 0b1dfd11808c504a
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Keep the cash assumption identical across the comparison, and make room for signals that arrive on the same day. Of the three, June is the easiest to check independently. The overnight study gives us a way to investigate opening gaps, while the short study raises the more demanding question of when it pays to lean against small caps. We’d keep separate trade lists for all three.
 
 decision: 
 
@@ -44790,15 +45132,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 12bcbb754059c25d
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: We try to find something tradeable out of these simple numbers but it’s not easy. However, the “boring” buying on weakness and selling on strength seems to work pretty well. Entry is at the open next day and exit is at 1130 the same day (only day trades). Buying on the close gives approximately the same results. However, drawdowns are a lot bigger.
-
-decision: 
-
 ## Quantified Strategies - 15209808cd080cb2
 - confidence: 0.2
 - testability: not_testable
@@ -44832,15 +45165,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Profit factor 2.77 241 trades Profit factor 2.54 Exit when RSI(2) rises above 70 The results became even stronger. 205 trades Profit factor 3.51
-
-decision: 
-
-## Quantified Strategies - 1af9a0f0816c7e9e
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Want entry and exit rules you can test yourself? Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves. A worked example using an ETF pullback Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend.
 
 decision: 
 
@@ -44943,30 +45267,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 305056aeb725479f
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The exact definitions varied, but the purpose was the same. We wanted many different ways of asking: Has this ETF fallen far enough, fast enough, that a short-term rebound becomes historically more likely? We also tested four different exit approaches: rebound above the previous day’s high close above a short moving average RSI recovery
-
-decision: 
-
 ## Quantified Strategies - 30f530d712aca9db
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Exit after a short-term rebound No overlapping positions Everything remained the same except the RSI threshold. That means RSI below 1 was one backtest. RSI below 2 was another. Then 3, 4, 5, and so on until RSI below 50. In total, we examined 50 different definitions of “oversold.”
-
-decision: 
-
-## Quantified Strategies - 31b9fdc5b22411fb
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Modified Turtle rules and crypto-basket results. 12. Long-only Turtle breakout Khan also tested the simpler long-only System 2 on the crypto basket, removing the moving-average filter and extra overlays. It returned 54.9% annualized in that test, with a 40.6% maximum drawdown.
 
 decision: 
 
@@ -45195,15 +45501,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 647d021a160f7c9f
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The backtest recorded 454 trades and a 2.1 profit factor after 0.06% round-trip commissions. That is the largest sample of the four tests. If you compare this with the filtered RSI strategy, remember that both the signal and the exit differ. Trade count alone cannot tell you how much of the difference comes from the indicators or the exits.
-
-decision: 
-
 ## Quantified Strategies - 64b206bc084f46ae
 - confidence: 0.2
 - testability: not_testable
@@ -45228,15 +45525,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Connors three-day high/low method study. 23. Connors multiple up/down days Count repeated up or down sessions to identify a short stretch of persistent buying or selling. The exit in the original test determines how much of any rebound is captured. Connors multiple up/down days study. 24.
-
-decision: 
-
-## Quantified Strategies - 6e5397282985d2a4
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: What Is An Overnight Trading Strategy? An overnight trading strategy holds from the close until the next open or close. Technically, it includes both the overnight gap and the next trading session if you hold until the next close. This article focuses from close to close. What makes this interesting is the well-documented tendency for equity returns to cluster outside regular trading hours.
 
 decision: 
 
@@ -45348,30 +45636,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 8b504c3c267ad931
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The EMA rule compares the average with its own earlier level. The closing price can therefore be below the EMA and still pass that condition. Likewise, the VWAP rule requires a full 1% discount. A close that sits just below rolling VWAP is insufficient. The improvement tells us what happened with these settings in the historical test. It leaves open whether nearby thresholds behave similarly.
-
-decision: 
-
 ## Quantified Strategies - 8e8474673270eb49
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 27. Seven-day closing low above the long-term average, with a higher-close exit A seven-day closing low supplies the entry within the long-term uptrend. The higher-close exit is distinct from the Double Seven rule that waits for a rolling closing high. Seven-day closing low above the long-term average, with a higher-close exit study. Breakouts and intraday filters 28.
-
-decision: 
-
-## Quantified Strategies - 8f32bc3bd6d0c0d7
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Buying on the close gives approximately the same results. However, drawdowns are a lot bigger. So using this approach you don’t get paid for holding overnight (from yesterday’s close). The equity curve for all trades going long if low is in the last hour and going short if high is in the last hour looks like the image shown below.
 
 decision: 
 
@@ -45390,15 +45660,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Understanding Index Option Returns. What happens if my put is assigned? If you sold one standard $95 stock put, assignment means buying 100 shares for $9,500. You keep the premium you received. American-style stock options can be exercised before expiration, so the cash may be needed sooner than you expect.
-
-decision: 
-
-## Quantified Strategies - 93a4688d3d9337bc
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Why Might Such a Simple Strategy Work? Williams %R is essentially measuring where the current close sits relative to the recent high-low range. With a very short two-day lookback, a reading below -90 identifies an unusually weak short-term close. The strategy is therefore behaving much more like a short-term mean-reversion strategy than a conventional long-term oscillator system.
 
 decision: 
 
@@ -45600,15 +45861,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - b49ea73de6301368
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Think about what you actually own during that holding period. Say the fund closes at $200 and opens the next morning at $198. A trader holding 50 shares has lost $100 before taking the scheduled exit, even if small caps recover by lunchtime. That recovery belongs to whoever owns the shares after the open.
-
-decision: 
-
 ## Quantified Strategies - b60cb604ddbde0bf
 - confidence: 0.2
 - testability: not_testable
@@ -45618,39 +45870,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - b6ceb176a2704578
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: If that first candidate fails either check, skip the day. From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP. If that exit never triggers, close the trade at the regular session close.
-
-decision: 
-
 ## Quantified Strategies - b6f2720f5b0be605
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: A recent study titled “A Century of Profitable Industry Trends”, authored by Carlo Zarattini and Gary Antonacci, shows that a simple industry-based trend-following system (buy on breakouts, exit on trailing stops, and weight positions by volatility) delivered roughly 18 % annualized returns since 1926 with strong risk-adjusted results (48 different industries). Want more trading strategies?
-
-decision: 
-
-## Quantified Strategies - b74dcb8baf25f4e4
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The strategy is therefore behaving much more like a short-term mean-reversion strategy than a conventional long-term oscillator system. It is attempting to buy short-term weakness and exit after price rebounds. This interpretation also helps explain why the strategy behaves differently across stocks.
-
-decision: 
-
-## Quantified Strategies - bac3b1390028b4c5
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The curve climbed particularly quickly around 2020 and 2021. The flatter stretch afterward is also part of the record. What an average overnight return can hide Consider a hypothetical $10,000 position. An average gain of 0.31% corresponds to $31. An additional ten basis points of round-trip friction would consume $10 of that amount. This is a sensitivity calculation.
 
 decision: 
 
@@ -45762,15 +45987,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - d3e11b94e6d60f1f
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: hashtag#fills: 59 hashtag#wins: 37 Avg: 0.220 The equity curve for all trades going long, if low, is in the last hour, and going short, if high, is in the last hour, which looks like the image shown below.
-
-decision: 
-
 ## Quantified Strategies - d4fba9a1dfae6857
 - confidence: 0.2
 - testability: not_testable
@@ -45786,15 +46002,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Michael Harris tested a simple monthly trend-following strategy using two different datasets: one that ignored delisted stocks and one that included them. The strategy rules were simple: Buy at the open of the next month if the monthly close is above the 12-month moving average. Sell at the open of the next month if the monthly close is below the 12-month moving average.
-
-decision: 
-
-## Quantified Strategies - d9a551aa22996f39
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Hold one position at a time. The backtest recorded 215 trades and a 3.54 profit factor before costs, compared with 2.19 for the RSI baseline. The EMA rule compares the average with its own earlier level. The closing price can therefore be below the EMA and still pass that condition. Likewise, the VWAP rule requires a full 1% discount. A close that sits just below rolling VWAP is insufficient.
 
 decision: 
 
@@ -45849,15 +46056,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Santa-Clara and Saretto on margin calls. 3. Buy a protective put for a defined period If you own shares and need a minimum sale price on a particular date, a protective put is a close fit. Buy a put covering the shares and choose an expiration that spans the period you care about.
-
-decision: 
-
-## Quantified Strategies - e6c19afb7a3ec154
-- confidence: 0.2
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Internal Bar Strength, or IBS, expresses that closing location as a number. The exit allows the trade to end on a rebound or a time limit. That gives you a way to see whether the rebound usually comes quickly or needs several sessions. Monday IBS pullback study 13. Mean-reversion band and IBS A dip below a range-based band tells you price has moved unusually far.
 
 decision: 
 
@@ -45960,15 +46158,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 01bd984274555aed
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX). A simple strategy of buying at the close and selling at the next open shows: average gain per trade: about 0.11% However, because GDX has a relatively low price and trading costs matter, the edge is likely too small to trade profitably.
-
-decision: 
-
 ## Quantified Strategies - 046165068ae23fb8
 - confidence: 0.15
 - testability: not_testable
@@ -46014,30 +46203,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 1437cd6918c108e0
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Pay attention to how the source handles interruptions, such as a flat close between two declining sessions. Multiple days up and down study 20. Keltner Channel pullback Keltner Channels use average true range to adjust the width of the envelope around price. The study describes a six-day setting and an ATR multiplier.
-
-decision: 
-
 ## Quantified Strategies - 1d033728f772e051
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: But the data suggests something different. An overbought market is often a strong market experiencing temporary friction, not the start of a collapse. When traders aggressively short strength, they often fight underlying momentum. Small pullbacks may occur, but sustained downtrends are far less reliable than expected. What Overbought Really Tells Us
-
-decision: 
-
-## Quantified Strategies - 1ee2023213ca45d2
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: RSI range momentum study 26. RSI oversold threshold research What happens if you test several oversold RSI thresholds rather than choosing one in advance? The answer can show whether an idea works across neighboring settings or depends on a narrow choice. Use the comparison to pick a specification for further testing, then evaluate it on a separate period. RSI oversold threshold research study
 
 decision: 
 
@@ -46104,6 +46275,15 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 27442cc2bd9cdde0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It was simply a large five-day decline. That entry family produced a median profit factor of approximately: 1.55 across the qualified ETF and exit combinations. Other strong approaches included: large declines below a short moving average four consecutive declining closes
+
+decision: 
+
 ## Quantified Strategies - 289e0c25d194705d
 - confidence: 0.15
 - testability: not_testable
@@ -46137,6 +46317,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A low RSI reading can coincide with the early stages of a much bigger decline. When looking at this kind of backtest, pay attention to how the exit behaves during a prolonged selloff. 3. Breakout trading A breakout strategy acts when price moves beyond a defined boundary. In an opening range breakout, the boundary comes from prices early in the trading session.
+
+decision: 
+
+## Quantified Strategies - 31b9fdc5b22411fb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 6. Turtle breakout in spot FX Bilal Khan’s Turtle research applies a long breakout to several asset classes, including spot currency proxies. It waits for strength above a long-term average and sizes positions for volatility. The price quote matters: a long breakout in dollars per foreign currency expresses the opposite currency exposure from a long breakout in foreign currency per dollar.
 
 decision: 
 
@@ -46227,6 +46416,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Suppose an ETF rises from $90 to $110 over several months, then slips to $104 in a week. A trend follower might still hold because the longer advance is intact. A mean reversion trader might first become interested at $104 because of the recent drop. Both could own the same ETF for different reasons and sell it on different days. Historical results, not a forecast.
+
+decision: 
+
+## Quantified Strategies - 4c1ef7fcbb247073
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Has this ETF fallen far enough, fast enough, that a short-term rebound becomes historically more likely? We also tested four different exit approaches: rebound above the previous day’s high close above a short moving average RSI recovery fixed five-bar exit The important point is that the same framework was applied to every ETF.
 
 decision: 
 
@@ -46347,24 +46545,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 678e5b3ce9306c1c
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: 1. RSI, EMA and rolling VWAP pullback This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness. The exponential moving average (EMA) adds a trend filter.
-
-decision: 
-
-## Quantified Strategies - 6849653624b1844f
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: 7. RSI pullback with two moving averages Two moving averages give this setup a way to identify the broader trend and the shorter pullback. RSI then helps decide whether the dip is deep enough to act on. The original test entered at the next open and spent about 8% of the time invested. Pay particular attention to how the time limit is counted if you reproduce the results.
-
-decision: 
-
 ## Quantified Strategies - 6964d4e9bf8e3293
 - confidence: 0.15
 - testability: not_testable
@@ -46428,21 +46608,21 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 7df717f22a069fd5
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves. 1. RSI, EMA and rolling VWAP pullback This strategy looks for a sharp pullback while the longer-term trend is still rising. The three-day relative strength index (RSI) measures short-term weakness.
-
-decision: 
-
 ## Quantified Strategies - 7e16e0deafb643d0
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: It also leaves months when no position is open. Dollar trend filter in the carry study. 6. Turtle breakout in spot FX Bilal Khan’s Turtle research applies a long breakout to several asset classes, including spot currency proxies. It waits for strength above a long-term average and sizes positions for volatility.
+
+decision: 
+
+## Quantified Strategies - 7f2c277eccee5c0e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: large declines below a short moving average four consecutive declining closes large short-term percentage declines RSI weakness while the ETF remained above a long-term trend filter Traditional oscillators also worked reasonably well. But the strongest result was essentially: Price has fallen unusually hard over a few days.
 
 decision: 
 
@@ -46509,12 +46689,30 @@ decision:
 
 decision: 
 
+## Quantified Strategies - 8a68125ee270cb58
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The exact definitions varied, but the purpose was the same. We wanted many different ways of asking: Has this ETF fallen far enough, fast enough, that a short-term rebound becomes historically more likely? We also tested four different exit approaches: rebound above the previous day’s high close above a short moving average RSI recovery
+
+decision: 
+
 ## Quantified Strategies - 8c26cd0287881e17
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 8. RSI drop entry A rapid fall from a high starting point can qualify differently from an RSI that has stayed low for several sessions. RSI drop entry study. 9. Classic Connors two-period RSI Connors’ classic two-period approach seeks brief oversold conditions inside a broader uptrend.
+
+decision: 
+
+## Quantified Strategies - 8cb92b5fd2f16c9f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: rebound above the previous day’s high close above a short moving average RSI recovery fixed five-bar exit The important point is that the same framework was applied to every ETF. Suppose ETF A has one strategy with a profit factor of 4.0. That sounds fantastic.
 
 decision: 
 
@@ -46578,15 +46776,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A low RSI during a powerful downtrend can represent a different setup from the same reading after several quiet sessions. Combined RSI and ADX setup study. 24. MACD and RSI entry MACD tracks the difference between moving averages. Pairing it with RSI gives a momentum backdrop and a shorter entry condition. Both are calculated from price, so agreement need not mean independent evidence.
-
-decision: 
-
-## Quantified Strategies - a15cb236b05180c2
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: That makes it easy to ask whether Tuesday actually behaves differently from other sessions after a drop. The study reported 212 trades, a 56% win rate and a 0.3% average gain. Compare it with a similar trade on other weekdays to see what the Monday filter adds. Turnaround Tuesday entry and backtest 36. Wednesday turnaround after Tuesday weakness
 
 decision: 
 
@@ -46721,25 +46910,16 @@ decision:
 - testability: not_testable
 - assets: -
 - timeframe: -
-- quote: Two systems now want exposure to the same ETF through the same opening gap. Taking both at full size would double that part of your position. Or suppose the short signal arrives during the June holding window. Holding equal long and short positions would largely cancel the price exposure while leaving you with trading costs.
+- quote: Take three consecutive five-minute candles. A bullish fair value gap forms when the third candle’s low exceeds the first candle’s high. A bearish fair value gap forms when the third candle’s high is below the first candle’s low. Use the wicks and wait for the third candle to close. The middle candle may have traded through the zone.
 
 decision: 
 
-## Quantified Strategies - bb6cdf50457114db
+## Quantified Strategies - bc7221a92c1ba5a6
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
-- quote: Volatility contraction within a trend study 16. Classic IBS plus RSI IBS measures the close within the current day’s range, while RSI summarizes recent moves across sessions. Both can flag weakness, but they describe different parts of the move. Test each signal alone and then together to see whether requiring both improves the average trade enough to justify fewer opportunities.
-
-decision: 
-
-## Quantified Strategies - bc0cd8fe53eafd13
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Test each signal alone and then together to see whether requiring both improves the average trade enough to justify fewer opportunities. Classic IBS plus RSI study 17. Connors %B pullback Bollinger %B expresses the close’s position relative to the Bollinger Bands. Connors’ approach uses an unusually weak reading as a potential entry.
+- quote: 1.55 across the qualified ETF and exit combinations. Other strong approaches included: large declines below a short moving average four consecutive declining closes large short-term percentage declines RSI weakness while the ETF remained above a long-term trend filter
 
 decision: 
 
@@ -46842,15 +47022,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - ce75a23b80bd93c2
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Two down closes into Monday study 15. Volatility contraction within a trend A narrow session in an uptrend can give you a defined entry condition without having to guess when the next large move will occur. The original setup pairs the contraction with a price-based exit. Try comparing narrow sessions inside and outside a rising trend to see how much the trend requirement changes the result.
-
-decision: 
-
 ## Quantified Strategies - cf300bc6ca3f2f6d
 - confidence: 0.15
 - testability: not_testable
@@ -46905,12 +47076,21 @@ decision:
 
 decision: 
 
-## Quantified Strategies - e0c6406e4e480153
+## Quantified Strategies - e19be47c5a041eb9
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
-- quote: The timestamps must refer to bar closes. The day’s high-low range must end at the signal bar, and each earlier close must be compared with VWAP as it stood on that earlier bar. Using the completed day’s range or end-of-day VWAP during signal selection would give the backtest information that a trader did not have at the time.
+- quote: The rule requires a reading above 3%. The first estimate is 2.8%, later revised to 3.1%. The live February decision is to leave the position unchanged. A backtest using the latest database may buy. The error is subtle because neither number is a data-entry mistake. The researcher needs the version that was available at the date of each decision.
+
+decision: 
+
+## Quantified Strategies - e2eabce5d3f3ea94
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Want entry and exit rules you can test yourself? Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves. A worked example using an ETF pullback Imagine a Facebook post says to buy a broad-market ETF after a drop during an uptrend.
 
 decision: 
 
@@ -46938,15 +47118,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Connors %B pullback with long-term trend filter Bollinger %B locates price within its volatility bands. Connors’ approach uses that short-term weakness within a longer-term trend, giving the band and the trend average different jobs. Connors %B pullback with long-term trend filter study. 22. Stochastic pullback with adaptive moving average and VWAP
-
-decision: 
-
-## Quantified Strategies - eadaab67b3147f1b
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: RSI(5) must be below 35 and the close must be in the bottom 20% of yesterday’s high-low range. From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high.
 
 decision: 
 
@@ -47004,15 +47175,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - f51f6db62ee3c5df
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: R3 research and equity curve 9. Larry Connors’ Double Seven Double Seven uses recent highs and lows to turn a pullback and its recovery into price-based signals. For someone used to RSI, it offers a straightforward comparison. You can see how much changes when you define weakness by a rolling price extreme and let a new high help determine when to exit. Double Seven research and equity curve
-
-decision: 
-
 ## Quantified Strategies - f5720894c8e82a17
 - confidence: 0.15
 - testability: not_testable
@@ -47037,24 +47199,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The fast moving average is sshortyer than the slow one. Bearish Crossover: Occurs when the fast moving average crosses below the slow moving average, indicating weakening momentum and a possible downtrend. Commonly used combinations include the 9/21 EMA for short-term trading, the 20/50 SMA for swing trades, and the 50/200 SMA for long-term trend following.
-
-decision: 
-
-## Quantified Strategies - facc6a44140a3eed
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Low exposure alone tells you very little about whether those trades helped during your worst week. Could you combine the three strategies? Imagine the June position is open and the overnight strategy also signals a buy. Two systems now want exposure to the same ETF through the same opening gap. Taking both at full size would double that part of your position.
-
-decision: 
-
-## Quantified Strategies - fc2f7d2de36da442
-- confidence: 0.15
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: But this was not true for every stock. Apple is the most notable exception. Its profit factor increased from: 3.08 buying at the close to: 3.36 buying at the next open The strongest next-open results among stocks with at least 100 trades were:
 
 decision: 
 
@@ -47175,15 +47319,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 127ca29989af3e92
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: On its own, it is probably not tradable after costs. However, it can potentially be improved with filters. For example, one experimental strategy we are testing: Buy at the close Sell at the next open Use a few simple filters (including a seasonal component) Results from testing:
-
-decision: 
-
 ## Quantified Strategies - 14cc4e5ed1dfb09a
 - confidence: 0.1
 - testability: not_testable
@@ -47238,15 +47373,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 1cb02a1d6a817d9d
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: That naturally raises the question: What happens if we wait until the next day’s open? So we tested that too. The signal and exit rules remained unchanged. Only the entry price changed. The result: Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry.
-
-decision: 
-
 ## Quantified Strategies - 1e2feb6ad6d27bcf
 - confidence: 0.1
 - testability: not_testable
@@ -47289,15 +47415,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Andrew Swanscott’s interview with Dave Bergstrom on strategy validation is a good introduction to this account. They discuss how to tell whether an entry signal loses its edge as time passes. It is a more revealing question than simply asking which exit produced the highest return. Take one entry rule and compare what happens one, three, five and ten sessions later.
-
-decision: 
-
-## Quantified Strategies - 2c0de7aec1d9cbde
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Decide ahead of time whether to net the positions or give each strategy a separate capital allocation. Either choice will affect the portfolio result. Finally, decide what happens to unused cash before comparing annual returns with buy and hold. A strategy invested for a few days a year leaves a lot of capital idle.
 
 decision: 
 
@@ -47361,15 +47478,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It may only create anxiety and tempt you to interfere. A position can move against you during the day and still close exactly as the strategy expects. But if you monitor every small movement, you may exit before the original rules have had time to work. Decide when your strategy actually requires attention. Some strategies need continuous monitoring.
-
-decision: 
-
-## Quantified Strategies - 397803fe82cd0aad
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The Choppiness Index describes how much price has moved back and forth relative to the ground it covered. A reading that suggests choppy conditions can help frame whether you want to test a short-term reversal. This is a very underrated indicator, in our opinion. Use the source’s entry and exit to keep the strategy separate from the indicator itself. Choppiness Index setup study 24.
 
 decision: 
 
@@ -47454,15 +47562,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 52acc420b5362a06
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: The distinction shows up immediately in the first strategy, where the headline statistics and the ETF result come from different samples. Looking for more ETF setups with entry and exit rules? Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves.
-
-decision: 
-
 ## Quantified Strategies - 55d3cdc18320e20f
 - confidence: 0.1
 - testability: not_testable
@@ -47499,21 +47598,21 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 582905b0e7af09ca
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Narrow Range NR7 flags the narrowest high-to-low range among seven sessions. It tells you that the market has compressed, leaving direction and trade timing to the remaining rules. Comparing the published exit with a fixed holding period can help explain where the historical result came from. Narrow Range 7 study Overnight, calendar and event trades 34.
-
-decision: 
-
 ## Quantified Strategies - 590669a40c410c15
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 1. Sell a covered call on shares you own A call gives its buyer the right to buy at a specified price, called the strike. A covered call pairs the sale of that right with ownership of the underlying shares. A common monthly rule is to sell a call with a strike near the current market price, hold it to expiration, and repeat.
+
+decision: 
+
+## Quantified Strategies - 59385d215d023ec4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Once the rumor is resolved, lower option prices may accurately reflect a quieter business. Cross-Section of Option Returns and Volatility. For a replication, keep the purchased and sold portfolios on separate lines. If all the profit comes from selling the least liquid contracts, a slightly worse sale price can change the conclusion. Also record how much collateral the short side ties up.
 
 decision: 
 
@@ -47535,15 +47634,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 5a81664c3761e23b
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: If you joined the strategy shortly after a strong run, your experience could have been years of waiting followed by a handful of consequential trades. In a retest, we’d mark every entry on the price chart and measure how much of the total profit came during the strongest two periods. A strategy that earns most of its money during market stress can still be useful.
-
-decision: 
-
 ## Quantified Strategies - 5dde5010c4967ee7
 - confidence: 0.1
 - testability: not_testable
@@ -47562,15 +47652,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 60928cb65d825529
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: We deliberately kept the rules simple. Williams %R normally oscillates between 0 and -100. Lower readings indicate that price is near the bottom of its recent trading range. For this test, we used the short two-day lookback that had performed strongly in our earlier Williams %R research. The rules were: Indicator: Williams %R(2) Entry:
-
-decision: 
-
 ## Quantified Strategies - 61dd9c8ad97613c4
 - confidence: 0.1
 - testability: not_testable
@@ -47586,6 +47667,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: For a single long ETF, include buy and hold with the same dividend treatment. For rotation, also compare against a fixed mix. For an intraday trade, an entry delayed by one bar is a practical sensitivity check. Can two ETF strategies diversify each other? Look at what both held during their worst months.
+
+decision: 
+
+## Quantified Strategies - 6440ff5ebbd7d0ca
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A dollar of trading costs was enough to turn the average trade into a loss. Scalping is very hard. You’re looking for a small move over seconds or minutes, and the spread between the buying and selling price can take a good part of it. Still, some scalping trading strategies are worth studying. We picked four papers because each asks a different question.
 
 decision: 
 
@@ -47658,15 +47748,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Which means, by definition, there’s no edge. No predictive power. No consistent way to beat the market. Simons didn’t buy it. Not because of ideology, but because of data. He believed that hidden inside market noise were small, subtle patterns, anomalies, that could be discovered, measured, and exploited. Tiny edges.
-
-decision: 
-
-## Quantified Strategies - 71638e9b38655032
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: A Monday return only makes sense once you know what time Monday began and ended on the price feed. Use one exchange, one clock and the same definition of a close throughout a test. Looking for more crypto setups with entry and exit rules? Paid subscribers get access to hundreds of strategy ideas and research articles, including backtests with entry rules, exit rules, and equity curves.
 
 decision: 
 
@@ -47832,15 +47913,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - 94bd70ff4c60f0f7
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Only the entry price changed. The result: Only 23 of the 101 stocks actually produced a higher profit factor using the next-open entry. So, in aggregate, buying at the close was stronger. But this was not true for every stock. Apple is the most notable exception. Its profit factor increased from:
-
-decision: 
-
 ## Quantified Strategies - 98c89bf34f7438e5
 - confidence: 0.1
 - testability: not_testable
@@ -47892,15 +47964,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It lets you ask how much of a smoother ride you could have obtained simply by owning fewer shares. Israelov and Nielsen’s covered-call analysis. 2. Sell an out-of-the-money put with cash set aside A put gives its buyer the right to sell at the strike. Suppose a stock trades at $100 and you sell a $95 put for $2, setting aside enough cash to buy the shares if assigned.
-
-decision: 
-
-## Quantified Strategies - a1c48a969f1a107c
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Figures are from the linked backtests. The guide includes published backtests and setups to test further. Follow the individual studies for entry and exit details, test assumptions and equity curves where available. Their execution assumptions and test windows can differ.
 
 decision: 
 
@@ -47985,30 +48048,12 @@ decision:
 
 decision: 
 
-## Quantified Strategies - b15e15a2ac6bfa42
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: If a decision depends on the final closing print, when would the order have been sent? A test that uses the closing auction should establish that the information needed for the signal was available before the order deadline. Moving the entry to the next morning changes the question completely. By then the entire overnight move has taken place. 3.
-
-decision: 
-
 ## Quantified Strategies - b24ed1723163c0ac
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: The years from 2010 until 2022 have been a very long bullish cycle that was fueled by money printing, quantitative easing, and in some parts of the world even negative nominal interest rates. This is unlikely to continue endlessly, as 2022 proved. Step 2: Trade both from the long and short side If you’re a stock trader, you probably know why short-selling is difficult.
-
-decision: 
-
-## Quantified Strategies - b379d4238b5aea29
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: You’ll see immediately whether you could sit through several disappointing summers while waiting for the average to reassert itself. One reason to be cautious is the small number of independent Junes. Moving the entry a day earlier and getting a similar result would be reassuring, but it wouldn’t give us another 38 independent observations. Those trades would largely overlap.
 
 decision: 
 
@@ -48372,15 +48417,6 @@ decision:
 
 decision: 
 
-## Quantified Strategies - e9bd34f83c2d2a96
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: A short position also has its own accounting. You need access to borrowed shares, the borrowing cost may change, and holding through an ex-dividend date can create a payment owed to the lender. A sharp rally can force a much worse exit than the one you expected. We’d want those items recorded before comparing short-strategy results with the returns from owning the ETF.
-
-decision: 
-
 ## Quantified Strategies - e9fa998418529f3b
 - confidence: 0.1
 - testability: not_testable
@@ -48423,15 +48459,6 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Cross-market signals and portfolio selection 23. VIX futures exposure This entry trades a derivative tied to volatility. Futures with different expirations have different prices. Contract selection, settlement and the cost or benefit of rolling a position can change the outcome even when the spot index ends near its starting level. VIX futures exposure study.
-
-decision: 
-
-## Quantified Strategies - eb63d0a71979b6c9
-- confidence: 0.1
-- testability: not_testable
-- assets: -
-- timeframe: -
-- quote: Rubber Band Strategy study 23. Choppiness Index setup The Choppiness Index describes how much price has moved back and forth relative to the ground it covered. A reading that suggests choppy conditions can help frame whether you want to test a short-term reversal. This is a very underrated indicator, in our opinion.
 
 decision: 
 

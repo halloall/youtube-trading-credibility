@@ -40,27 +40,37 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
+        "block": "generic",
         "indicator": null,
-        "operator": "above",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration, often called OPEX week."
+        "text": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day."
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "and selling them at the close of the expiration day."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: exit or stop.",
-  "confidence": 0.55,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

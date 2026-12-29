@@ -95,3 +95,6 @@ SEQUENTIAL_TIME_EXIT_MAX_BARS = 250
 
 KELTNER_ATR_METHOD = "sma"
 """Keltner bands use ATR over the same stated period; simple average true range matches the repo convention when the post does not name the ATR method."""
+
+PREV_CLOSE_LOOKBACK = 1
+"""A stated preceding-close exit compares today's close with the close one bar earlier."""

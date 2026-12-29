@@ -42,11 +42,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "RSI",
+        "operator": "cross_below",
+        "period": null,
+        "value": 10.0,
+        "text": "Buy after two-period RSI crosses below 10, enter on the next bar"
+      },
       {
         "block": "crossover",
         "indicator": "RSI",
@@ -62,7 +71,7 @@
       "indicator": "RSI",
       "operator": "below",
       "period": null,
-      "value": null,
+      "value": 10.0,
       "unit": "price",
       "fraction": null,
       "text": "Buy after two-period RSI crosses below 10, enter on the next bar, and exit on a recovery signal when RSI crosses above 80."

@@ -43,6 +43,7 @@
     "timeframe",
     "asset"
   ],
+  "field_source": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -54,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because we trade after the stock has officially entered the index."
+        "text": "The purpose of the backtest is to determine whether stocks continue to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from index funds and ETFs disappears."
       }
     ],
     "stop_rule": null,
