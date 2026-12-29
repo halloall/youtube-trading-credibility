@@ -1,0 +1,61 @@
+{
+  "claim_id": "df855e6890d47bac",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "HRCwZPlBATQ",
+  "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
+  "published_at": null,
+  "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
+  "language": "zh-Hans",
+  "quoted_text": "中速的404指标也要在20以下 当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单 这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单",
+  "exit_rule": "这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+  "stop_rule": "并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住",
+  "target_rule": null,
+  "risk_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

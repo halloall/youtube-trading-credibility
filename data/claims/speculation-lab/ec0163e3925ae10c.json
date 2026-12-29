@@ -1,0 +1,61 @@
+{
+  "claim_id": "ec0163e3925ae10c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "flnFMPBigII",
+  "source_url": "https://www.youtube.com/watch?v=flnFMPBigII",
+  "published_at": "2026-12-07T03:34:56Z",
+  "title": "把3万美元做到了300多万美元的日本宝妈Choruko，！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！",
+  "language": "zh-Hans",
+  "quoted_text": "倍数填2和3 这样上下就各有两条线 股票跌破下轨以后 可能会贴着下轨一路往下走 所以不急着接 要等价格重新回到下轨上面 一分钟涂上买单也涌进来 就说明可能要掉头 才会开始买 所以先买100股 等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线 到了这里卖不卖 要看大盘 大盘弱就先卖 大盘强就接着拿 股价也跟着跌 就马上全部卖掉",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线",
+  "stop_rule": null,
+  "target_rule": "等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线",
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": 25.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

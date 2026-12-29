@@ -1,0 +1,73 @@
+{
+  "claim_id": "c1d0dcab0b6b0f64",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "9-aQjLuIbCo",
+  "source_url": "https://www.youtube.com/watch?v=9-aQjLuIbCo",
+  "published_at": null,
+  "title": "10月7日-比特币跌破84000之后，多头还能不能快速翻身？",
+  "language": "zh-Hans",
+  "quoted_text": "对吧 然后后面这里的新的低点的台上 在加速上让我们需要去修正一根趋势线 甚至到这儿你想要修正也行啊 还能修正一根趋势线啊 但是这样的修正意义不大 在上一次测试之后就直接跌破啊 所以这个不用去理他了 呃现在要等的就是 比如说价格据凶下凑来测试趋势线 然后我们再去做多 或者说它是一个横盘的情况 据凶右边走 然后再去做多 明白了 然后这一段同样 你可以拉出一个飞波的回调线 目前这里是50%回调位 往下走一点 如果斜率再稍微放缓一点 可能就是测试61.8这样的一个位置 等一等 到位置了 再去动手",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "呃现在要等的就是 比如说价格据凶下凑来测试趋势线 然后我们再去做多 或者说它是一个横盘的情况 据凶右边走 然后再去做多 明白了 然后这一段同样 你可以拉出一个飞波的回调线 目前这里是50%回调位",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "还能修正一根趋势线啊 但是这样的修正意义不大 在上一次测试之后就直接跌破啊 所以这个不用去理他了 据凶右边走 然后再去做多 明白了 然后这一段同样 你可以拉出一个飞波的回调线 目前这里是50%回调位",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "50%",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    331,
+    1988
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "还能修正一根趋势线啊 但是这样的修正意义不大 在上一次测试之后就直接跌破啊 所以这个不用去理他了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

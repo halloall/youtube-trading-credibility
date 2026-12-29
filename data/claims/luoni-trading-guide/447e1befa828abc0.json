@@ -1,0 +1,94 @@
+{
+  "claim_id": "447e1befa828abc0",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "EF7i0c-UG1o",
+  "source_url": "https://www.youtube.com/watch?v=EF7i0c-UG1o",
+  "published_at": null,
+  "title": "11月23日-比特币从支撑位反弹6500点，周线收阳的关键看什么？",
+  "language": "zh-Hans",
+  "quoted_text": "收益跟小银小阳线在这个地方 继续横盘就挺好 好吧 需要再还几周 也就是说如果周线时候小银小阳线在这一片活动的话 比如说小周期 小石头级别你可以看到上方这个交易密集区的阻力带 以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会 然后如果往上也是有一些小做空的机会 想要强势反弹 目前还不够长 所以你就保持一个短线的去建交易就行了 明白了 这是本周 比较比较中心思想操作思路 没有破之前 你就不要觉得它会跌破之类的 这个地方要破",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": "横盘",
+  "entry_rule": "以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会 然后如果往上也是有一些小做空的机会 想要强势反弹 目前还不够长 所以你就保持一个短线的去建交易就行了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1598
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "weekly",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "需要再还几周 也就是说如果周线时候小银小阳线在这一片活动的话 比如说小周期 小石头级别你可以看到上方这个交易密集区的阻力带"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "明白了 这是本周 比较比较中心思想操作思路 没有破之前 你就不要觉得它会跌破之类的 这个地方要破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

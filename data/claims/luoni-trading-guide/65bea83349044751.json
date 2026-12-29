@@ -1,0 +1,79 @@
+{
+  "claim_id": "65bea83349044751",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "9-aQjLuIbCo",
+  "source_url": "https://www.youtube.com/watch?v=9-aQjLuIbCo",
+  "published_at": null,
+  "title": "10月7日-比特币跌破84000之后，多头还能不能快速翻身？",
+  "language": "zh-Hans",
+  "quoted_text": "但是并不影响现在的多头格局 这个高清楚 我们尽量还是保持找支撑做多的一个思路 来再看一下Ethi访 被比特币是直接带下来对吧 现在Ethi是完成了修正之后的驱逆线的点破 以及上面的一个正当区间的跌破 这个音线力度还挺大的 目前测试到前期50%的回调位之后 现在稍微有个小小的回抽 但这个地方 目前的音线力度有点大 我不太确定能不能直接上去 所以建议大家再耐心的等一下 等它回调到61.8吋 去接更稳妥一些 听明白了 当然你这样的一个情况 现在不要去追空 下面支撑重重追空的话空间比较小",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "但是并不影响现在的多头格局 这个高清楚 我们尽量还是保持找支撑做多的一个思路 来再看一下Ethi访",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1576
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "被比特币是直接带下来对吧 现在Ethi是完成了修正之后的驱逆线的点破 以及上面的一个正当区间的跌破"
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "去接更稳妥一些 听明白了 当然你这样的一个情况 现在不要去追空 下面支撑重重追空的话空间比较小"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "ce08459aba09356b",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "stEFqHf0oHs",
+  "source_url": "https://www.youtube.com/watch?v=stEFqHf0oHs",
+  "published_at": "2026-11-30T04:10:59Z",
+  "title": "老恶魔谈中线交易和滚仓，23天从17万做到6000万，超过85%胜率，过了7天又赚了980万，这家伙在GTA6里我都觉得不真实。",
+  "language": "zh-Hans",
+  "quoted_text": "一直亏到本金的一半 这时候大概率是方向错了 中线比开高倍 做短线风险更小 希望值更高 每次大挥车以后 也能很快赚回来 靠的就是中线单 每一单开完 要先想止损放在哪 中线的止损有两种方法 一种是放在最近3到5天 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2% 有这种心态才拿得住几倍的服营 止损最怕悠悠欲欲 该砍不砍 一直改止损价 定好的止损 哪怕事后发现止错了",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "靠的就是中线单 每一单开完 要先想止损放在哪 中线的止损有两种方法 一种是放在最近3到5天 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2%",
+  "target_rule": null,
+  "risk_rule": "做短线风险更小 希望值更高 每次大挥车以后 也能很快赚回来 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2%",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "一直亏到本金的一半 这时候大概率是方向错了 中线比开高倍 做短线风险更小 希望值更高 每次大挥车以后 也能很快赚回来",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "靠的就是中线单 每一单开完 要先想止损放在哪 中线的止损有两种方法 一种是放在最近3到5天"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "c181ca3e97b6c3f8",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "6dzxufwE5Ro",
+  "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+  "published_at": null,
+  "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+  "language": "zh-Hans",
+  "quoted_text": "就继续下跌创出新低 我们也需要跟随调整斐波纳期的低点 空担的入场位置必须在0.5到0.705这个溢价区间 入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "就继续下跌创出新低 我们也需要跟随调整斐波纳期的低点 空担的入场位置必须在0.5到0.705这个溢价区间 入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场",
+  "exit_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "stop_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "risk_rule": "剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    317,
+    2194
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

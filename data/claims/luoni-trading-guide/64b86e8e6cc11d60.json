@@ -1,0 +1,78 @@
+{
+  "claim_id": "64b86e8e6cc11d60",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "fPvJBFrXBZk",
+  "source_url": "https://www.youtube.com/watch?v=fPvJBFrXBZk",
+  "published_at": null,
+  "title": "10月1日-比特币盘整不是没行情，越是这种磨人的时候越要管住手。",
+  "language": "zh-Hans",
+  "quoted_text": "测试你可能就能进场 好吧 再往下就留11.8 反正就这两个位置 大多数的产品 在这两个位置都会有一些比较明显的反转的行情 好 继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位 当然这里有可能会被跌破 往下还是一样 61.8",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "测试你可能就能进场 好吧 再往下就留11.8 反正就这两个位置 大多数的产品 在这两个位置都会有一些比较明显的反转的行情 继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位",
+  "exit_rule": "继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位",
+  "stop_rule": null,
+  "target_rule": "继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2002
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "当然这里有可能会被跌破 往下还是一样"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

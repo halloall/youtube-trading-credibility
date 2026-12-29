@@ -1,0 +1,97 @@
+{
+  "claim_id": "36756310ad557a4a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "EtIAqiguRHs",
+  "source_url": "https://www.youtube.com/watch?v=EtIAqiguRHs",
+  "published_at": null,
+  "title": "10月2日-今夜非农出炉，黄金和比特币谁会先迎大波动？",
+  "language": "zh-Hans",
+  "quoted_text": "你们都可以去尝试 再看一下这个原用 这更简单了 对吧 整体区日线我们都画了 因为这个位置跌破的时候 说了不要去追空对不对 下方空间有线啊 这趋势线就是你做多的位置 现在浮音可以继续持藏 当然这个地方你也可以看到 一根三角趋势线的压制 所以你看到这回调了 然后这个地方呢 你可以认为啊 今天会被压住 继续在这调整 看明白了 想要继续重新回上去 可能会测试一下 再发力 重点关注这个高点突破 在网上看直接就奔向前高了 这是原有目前的状态 整体依然偏多找支撑去做做就行了 好了",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "BALL",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "说了不要去追空对不对 下方空间有线啊 这趋势线就是你做多的位置 现在浮音可以继续持藏 当然这个地方你也可以看到",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    344,
+    1650
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "你们都可以去尝试 再看一下这个原用 这更简单了 对吧 整体区日线我们都画了 因为这个位置跌破的时候"
+      },
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "说了不要去追空对不对 下方空间有线啊 这趋势线就是你做多的位置 现在浮音可以继续持藏 当然这个地方你也可以看到"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "看明白了 想要继续重新回上去 可能会测试一下 再发力 重点关注这个高点突破 在网上看直接就奔向前高了"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "看明白了 想要继续重新回上去 可能会测试一下 再发力 重点关注这个高点突破 在网上看直接就奔向前高了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "f5bafc97a9fd556b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Zm9Q0NDRxoY",
+  "source_url": "https://www.youtube.com/watch?v=Zm9Q0NDRxoY",
+  "published_at": null,
+  "title": "ICT Opening Range Theory \\ 1st Presented FVG Logic",
+  "language": "en",
+  "quoted_text": "Everything else is 30 minutes before. Okay? So the market runs up, creates a high and then one more time rallies and takes out that buy side that's created there. So this is engineered liquidity and then we have a shift in market structure below that swing low right there. This gap right there, this entire thing here, that has to be incorporated with this low because it's tethered to that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So the market runs up, creates a high and then one more time rallies and takes out that buy side that's created there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So this is engineered liquidity and then we have a shift in market structure below that swing low right there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

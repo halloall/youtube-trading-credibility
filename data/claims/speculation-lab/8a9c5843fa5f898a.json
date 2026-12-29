@@ -1,0 +1,74 @@
+{
+  "claim_id": "8a9c5843fa5f898a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "946sFU0XHCc",
+  "source_url": "https://www.youtube.com/watch?v=946sFU0XHCc",
+  "published_at": "2026-12-09T08:48:36Z",
+  "title": "半神MACD三背离这么用胜率极高，那么用就会亏钱！！4小时图上4年多出了4次三背离全赚，放到15分钟图，算上手续费等于把本金亏光了3遍，止损该放多远也一起讲完！！",
+  "language": "zh-Hans",
+  "quoted_text": "仰着少亏一点 结果价格随便晃一下 就被扫出去了 扫完它 又往你想的方向走 跟ATR管的就是止损该放多远 它算的是最近14根K线 平均每根上下晃了多少 只看波动不管涨跌 比如4小时的ATR是2000美元 你的止损只放500 被扫出去是早晚的事 我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个",
+  "exit_rule": null,
+  "stop_rule": "又往你想的方向走 跟ATR管的就是止损该放多远 它算的是最近14根K线 平均每根上下晃了多少 只看波动不管涨跌 比如4小时的ATR是2000美元 你的止损只放500 被扫出去是早晚的事",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1052
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "又往你想的方向走 跟ATR管的就是止损该放多远 它算的是最近14根K线 平均每根上下晃了多少"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

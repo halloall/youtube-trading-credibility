@@ -1,0 +1,61 @@
+{
+  "claim_id": "558825dd258f4fbf",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "946sFU0XHCc",
+  "source_url": "https://www.youtube.com/watch?v=946sFU0XHCc",
+  "published_at": "2026-12-09T08:48:36Z",
+  "title": "半神MACD三背离这么用胜率极高，那么用就会亏钱！！4小时图上4年多出了4次三背离全赚，放到15分钟图，算上手续费等于把本金亏光了3遍，止损该放多远也一起讲完！！",
+  "language": "zh-Hans",
+  "quoted_text": "1到2个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个 还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1% 仓位就得少1.4还多 所以照着半神MACD做 还是用它自带那条线比较好 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "1到2个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1%",
+  "target_rule": null,
+  "risk_rule": "止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1% 仓位就得少1.4还多 所以照着半神MACD做 还是用它自带那条线比较好 回测也都是按那条算的",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 3.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "三倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "1到2个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

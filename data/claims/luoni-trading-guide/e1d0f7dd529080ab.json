@@ -1,0 +1,79 @@
+{
+  "claim_id": "e1d0f7dd529080ab",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "AUWFbIsHCtU",
+  "source_url": "https://www.youtube.com/watch?v=AUWFbIsHCtU",
+  "published_at": null,
+  "title": "9月15日-比特币从支撑位涨超2000点，接下来该怎么操作？",
+  "language": "zh-Hans",
+  "quoted_text": "明白了 还是相对偏空 之前这个趋势线往上尝试突破好一次 可能全部回来了 然后整体来讲 这就个高点还是依然往下走 所以依然还是相对偏空 对于没上车的想要再去进场做多的 我更建议你等他再叠一点 来到这一波的61.8毁条位 再去考虑进场 好吧 再看一下白银一样 色尔知称位称着 这跟弹银线跟昨天一样 跟黄金一样 对下来撑住 然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "所以依然还是相对偏空 对于没上车的想要再去进场做多的 我更建议你等他再叠一点 来到这一波的61.8毁条位 再去考虑进场 好吧 再看一下白银一样 色尔知称位称着 这跟弹银线跟昨天一样 跟黄金一样",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "明白了 还是相对偏空 之前这个趋势线往上尝试突破好一次 可能全部回来了 然后整体来讲 这就个高点还是依然往下走 然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    741,
+    2164
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "明白了 还是相对偏空 之前这个趋势线往上尝试突破好一次 可能全部回来了 然后整体来讲 这就个高点还是依然往下走"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

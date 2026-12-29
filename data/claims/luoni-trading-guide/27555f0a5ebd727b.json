@@ -1,0 +1,69 @@
+{
+  "claim_id": "27555f0a5ebd727b",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "edsFYVvQgfg",
+  "source_url": "https://www.youtube.com/watch?v=edsFYVvQgfg",
+  "published_at": "2026-12-15T02:46:10Z",
+  "title": "12月15日-比特币震荡不止，42000美元能否进场做多？",
+  "language": "zh-Hans",
+  "quoted_text": "不等于你现在可以先去做个空 有很多小可爱们就喜欢在这 老实说了 要跌下来我先空一下多少再多 不要去空 听明白了 第一空间有限第二盈亏比很差 第三它可以不掉下来直接上去 所以不要干这个事情 这是风险极大的事情 来到这再去做多 这才是低风险的 好不好 你如果有上面的空单 你持仓日可以的 但是现在不要往里去追控 等下面关键位置到了 再去进城做多 来看一下TRX产品经常是跟着整个市场反正来 最近整个市场我下桌或者震荡 它乔米密的日线图在往上涨 这个产品的周线图级别 这里的一个关键支撑位",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "这是风险极大的事情 来到这再去做多 这才是低风险的 好不好 你如果有上面的空单 你持仓日可以的 但是现在不要往里去追控 等下面关键位置到了 再去进城做多 来看一下TRX产品经常是跟着整个市场反正来",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "这是风险极大的事情 来到这再去做多 这才是低风险的 好不好 你如果有上面的空单 你持仓日可以的",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1830
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "但是现在不要往里去追控 等下面关键位置到了 再去进城做多 来看一下TRX产品经常是跟着整个市场反正来"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

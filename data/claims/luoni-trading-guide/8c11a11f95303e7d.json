@@ -1,0 +1,67 @@
+{
+  "claim_id": "8c11a11f95303e7d",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "edsFYVvQgfg",
+  "source_url": "https://www.youtube.com/watch?v=edsFYVvQgfg",
+  "published_at": "2026-12-15T02:46:10Z",
+  "title": "12月15日-比特币震荡不止，42000美元能否进场做多？",
+  "language": "zh-Hans",
+  "quoted_text": "然后你的止损一定是按照它去看 往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了 当然所有的止损统一都必须最少是这里 好吧 等等看今天下来有没有一些反弹的机会 这个地方不要着急去做多 限价不要着急多 和空都不要紧 等再往下探一下 如果这个时候再去伴随 比如说NRSI KDE 到时候下来说有一些超卖的动作",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "等等看今天下来有没有一些反弹的机会 这个地方不要着急去做多 限价不要着急多",
+  "exit_rule": null,
+  "stop_rule": "然后你的止损一定是按照它去看 当然所有的止损统一都必须最少是这里 好吧",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    526,
+    2048
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

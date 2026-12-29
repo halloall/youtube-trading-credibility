@@ -1,0 +1,66 @@
+{
+  "claim_id": "6e72cd41225287ef",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rXgEMIJ1fQg",
+  "source_url": "https://www.youtube.com/watch?v=rXgEMIJ1fQg",
+  "published_at": null,
+  "title": "From Vision To Execution",
+  "language": "en",
+  "quoted_text": "Time then price. But it's always drawing to one of two things. Sellside side or buy side liquidity or it's running for a premium inefficiency above price or inefficiency below price. That's the only things that can happen folks unless a geopolitical event comes out and the market takes off and then there it is. So, let's look at the afternoon.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Sellside side or buy side liquidity or it's running for a premium inefficiency above price or inefficiency below price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    34351,
+    36696
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Sellside side or buy side liquidity or it's running for a premium inefficiency above price or inefficiency below price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

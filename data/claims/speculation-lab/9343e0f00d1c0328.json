@@ -1,0 +1,80 @@
+{
+  "claim_id": "9343e0f00d1c0328",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "flnFMPBigII",
+  "source_url": "https://www.youtube.com/watch?v=flnFMPBigII",
+  "published_at": "2026-12-07T03:34:56Z",
+  "title": "把3万美元做到了300多万美元的日本宝妈Choruko，！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！",
+  "language": "zh-Hans",
+  "quoted_text": "他最喜欢的是全中股 也就是在日经指数里分量大的股票 第二步是等恐慌 这一步决定能不能下重仓 美国看的是CNN的恐惧贪婪指数 分数越低 说明大家越害怕 要等他跌破20 日本看的是日经波动率指数 也就是日本的恐慌指数 数字越大 说明大家越慌 要等他超过50 两个都到了 才能大笔买进 两个同时到位的时候非常少 十几年里也就五次左右 可能一整年都等不来一次 没等到信号的时候 他也会挑单独跌过头的大公司买 但只用平常的仓位 已经涨上去的不能追 第三步是找买点 具体到每一只股票看的是25日军线和布林代",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "也就是日本的恐慌指数 数字越大 说明大家越慌 要等他超过50 两个都到了 才能大笔买进 两个同时到位的时候非常少",
+  "exit_rule": "等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线 反过来,要是有好消息,价格一路冲到三倍的上轨, 说明涨得太急了,就先卖掉一部分",
+  "stop_rule": null,
+  "target_rule": "等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线",
+  "risk_rule": "但只用平常的仓位 已经涨上去的不能追 第三步是找买点 具体到每一只股票看的是25日军线和布林代",
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "十几年里也就五次左右 可能一整年都等不来一次 没等到信号的时候 他也会挑单独跌过头的大公司买",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 5,
+    "period": null,
+    "raw": [
+      "五次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1149
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "美国看的是CNN的恐惧贪婪指数 分数越低 说明大家越害怕 要等他跌破20 日本看的是日经波动率指数"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": 25.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

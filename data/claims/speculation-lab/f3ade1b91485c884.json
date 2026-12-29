@@ -1,0 +1,64 @@
+{
+  "claim_id": "f3ade1b91485c884",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "h7lUd34GKX4",
+  "source_url": "https://www.youtube.com/watch?v=h7lUd34GKX4",
+  "published_at": "2026-12-14T03:04:27Z",
+  "title": "11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远 比特币一天里高低差个4% 很正常 在打到止损之前 碰上一天收盘比买价高 太容易了 代价是赚的时候赚的少",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距",
+  "exit_rule": "换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远",
+  "stop_rule": "比特币一天里高低差个4% 很正常 在打到止损之前",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远",
+  "claimed_numbers": {
+    "win_rate_pct": 80.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%",
+      "75%",
+      "4%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4.0,
+      "unit": "percent",
+      "text": "比特币一天里高低差个4% 很正常 在打到止损之前"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

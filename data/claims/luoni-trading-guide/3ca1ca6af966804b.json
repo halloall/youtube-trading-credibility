@@ -1,0 +1,80 @@
+{
+  "claim_id": "3ca1ca6af966804b",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "AUWFbIsHCtU",
+  "source_url": "https://www.youtube.com/watch?v=AUWFbIsHCtU",
+  "published_at": null,
+  "title": "9月15日-比特币从支撑位涨超2000点，接下来该怎么操作？",
+  "language": "zh-Hans",
+  "quoted_text": "我们随机应变就行了 不用一根筋死闹筋 你每一个进场都一定是控制好仓位的 对不对 都一定是带好直损的 这就是前提啊 所以说直损不可怕 明白了 损了就损了 下一个地方找位置继续做就行了 把之前亏损的再转回来就可以了 再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊 目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做 对我们在下面已经做了五十次了 然后4小时级别和1小时级别 那暂时在走这样的一个正当下行的次序",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "我们随机应变就行了 不用一根筋死闹筋 你每一个进场都一定是控制好仓位的 对不对 都一定是带好直损的 再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "我们随机应变就行了 不用一根筋死闹筋 你每一个进场都一定是控制好仓位的 对不对 都一定是带好直损的",
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这就是前提啊 所以说直损不可怕 明白了 损了就损了 下一个地方找位置继续做就行了 把之前亏损的再转回来就可以了 目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 50,
+    "period": null,
+    "raw": [
+      "38.2%",
+      "做了五十次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2164
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

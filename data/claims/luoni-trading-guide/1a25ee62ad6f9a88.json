@@ -1,0 +1,91 @@
+{
+  "claim_id": "1a25ee62ad6f9a88",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "iQueuGOA_mA",
+  "source_url": "https://www.youtube.com/watch?v=iQueuGOA_mA",
+  "published_at": null,
+  "title": "10月5日-比特币假期横盘调整，4小时形态透露出什么信号？",
+  "language": "zh-Hans",
+  "quoted_text": "日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6% 看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了 你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些 如果跌破怎么办 不用怕 也不要去追空38.2 然后下面50 然后在下面就是1.8 逐步的找位置继续去做多就行了 就这么简单 听明白了 我每天帮你们把交易计划做好 你们要做的就是严格的去执行 就行了 带好这损空超营的仓位",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "横盘",
+  "entry_rule": "看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了 你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上",
+  "risk_rule": "就这么简单 听明白了 我每天帮你们把交易计划做好 你们要做的就是严格的去执行 就行了 带好这损空超营的仓位",
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6% 看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    66,
+    1898
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些"
+      },
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "如果跌破怎么办 不用怕 也不要去追空38.2 然后下面50 然后在下面就是1.8 逐步的找位置继续去做多就行了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

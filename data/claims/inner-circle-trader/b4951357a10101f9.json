@@ -1,0 +1,64 @@
+{
+  "claim_id": "b4951357a10101f9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "zyKAPNk_prA",
+  "source_url": "https://www.youtube.com/watch?v=zyKAPNk_prA",
+  "published_at": null,
+  "title": "How Do I Engage Markets When I Don't Have An Initial Bias?",
+  "language": "en",
+  "quoted_text": "Look at the bodies staying in the upper half. The market rallies up, comes back down, touches the gradient level, rallies up, drops back down in, trades higher, and eventually takes out the buy side above these relative equal highs. Now, sounds great, right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The market rallies up, comes back down, touches the gradient level, rallies up, drops back down in, trades higher, and eventually takes out the buy side above these relative equal highs.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6150,
+    8408
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The market rallies up, comes back down, touches the gradient level, rallies up, drops back down in, trades higher, and eventually takes out the buy side above these relative equal highs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

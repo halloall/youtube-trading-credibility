@@ -1,0 +1,69 @@
+{
+  "claim_id": "789ca463ef11caae",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "AUWFbIsHCtU",
+  "source_url": "https://www.youtube.com/watch?v=AUWFbIsHCtU",
+  "published_at": null,
+  "title": "9月15日-比特币从支撑位涨超2000点，接下来该怎么操作？",
+  "language": "zh-Hans",
+  "quoted_text": "对下来撑住 然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破 还是大要线重新顶起来 在这的话你有很多次的支撑位 短线做多的机会 最后再来看一下 原由这一波又纯送了吧 我们昨天已经明确给大家位置了 短线这里 抓个1比1比2",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "还是大要线重新顶起来 在这的话你有很多次的支撑位 短线做多的机会 最后再来看一下",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    894,
+    2164
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

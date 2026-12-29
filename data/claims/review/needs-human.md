@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-29T07:30:15Z
-Total needs_human claims: 4613
+Generated: 2026-12-29T07:36:22Z
+Total needs_human claims: 5040
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -2247,6 +2247,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 0a181db771f06bd7
+- confidence: 0.6
+- testability: partly_testable
+- assets: DXY
+- timeframe: daily
+- quote: And then we have this inversion fair value gap with the volume imbalance the market started to rally up. Took out the buy side in here and worked inside of this sell side of balance buy side efficiency which is graded. You can see that the upper quadrant was pierced by the bodies and then on Friday we had a little bit of retracement back down into a volume imbalance.
+
+decision: 
+
+## The Inner Circle Trader - 1fe3a26e270a1cc3
+- confidence: 0.6
+- testability: partly_testable
+- assets: PM
+- timeframe: daily
+- quote: So that way you know I'm a big fish eater and I guess uh they had something in there. They didn't get cooked properly. So we have a buy side liquidity pull here on an intermediate term basis and then we have sell side resting right below here and then we have this new week opening gap. I graded that. So, we've had a couple attempts to trade higher in here.
+
+decision: 
+
 ## The Inner Circle Trader - 4ed08afa63a6151e
 - confidence: 0.6
 - testability: partly_testable
@@ -2265,12 +2283,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 644ce049d5b9629f
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: So, we want to see that offer no real resistance to the upside. We want to see it cut right through that like a hot knife through butter. And then we want to see it really aggressively run above this minor buy side. So, this is where your focus should be for right now. This long up close candle.
+
+decision: 
+
 ## The Inner Circle Trader - 69a707c1580558ea
 - confidence: 0.6
 - testability: partly_testable
 - assets: ES
 - timeframe: daily
 - quote: Instead of just simply submitting to it and do it the right way, okay? So, this displacement in form of a sell side imbalance buy side inefficiency, this candlestick breaks through this swing low. When there's an S&P divergence, higher high here versus ES, and we'll look at ES in a moment.
+
+decision: 
+
+## The Inner Circle Trader - 6a2cf6dd9df398b4
+- confidence: 0.6
+- testability: partly_testable
+- assets: ETH
+- timeframe: daily
+- quote: even that's this candlestick's high. Okay. So it's pre over here previous looking at it the bodies are stopping rate of consequent encroachment right here and we're above buy side on this swing high here deep retracement. It trades down into what I tell you Thursday's regular trading hours opening price. So that was the high of the opening range gap on Thursday October 2nd.
 
 decision: 
 
@@ -2283,6 +2319,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 7abe84306337da5b
+- confidence: 0.6
+- testability: partly_testable
+- assets: NQ, QQQ
+- timeframe: daily
+- quote: That doesn't mean I'm always going to go with that, but I'm I'm using it for that purpose. So, that way I can see where there's a volume imbalance and whatnot. So, long-term on the daily time frame, buy side is up here and sell side is here. And watch this guy. He's got his eye on you.
+
+decision: 
+
+## The Inner Circle Trader - 86d3735e26b85599
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: previous day's high down goes that's how gold topped do it took out the previous day's high false breakout dropped down a lot. And if you bought up there and held on to that, man, you got murdered. You got murdered. So when I post these types of things, okay, I don't want to come back and say, "See how smart I was?" I want to be able to
+
+decision: 
+
 ## The Inner Circle Trader - 886bd3e32bbbb2c0
 - confidence: 0.6
 - testability: partly_testable
@@ -2292,12 +2346,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9716a197e6ea8ec7
+- confidence: 0.6
+- testability: partly_testable
+- assets: TSLA
+- timeframe: daily
+- quote: They came over and I was teaching them how to read price action and whatnot. And I've done a couple things each day showing them consistently every single day even during the holiday volume stuff going in and nailing it. You getting near the highs and near the lows and vice versa buying and selling. And I'm trying to get him to learn how to trade.
+
+decision: 
+
 ## The Inner Circle Trader - 9b6b69efc4f30924
 - confidence: 0.6
 - testability: partly_testable
 - assets: COIN
 - timeframe: daily
 - quote: We try to run out outside of it again, quickly snatched right back inside, hit the daily volume imbalance high, lower quadrant, starts to displace sell side, and then finally selling down here after hitting consequent encroachment of the daily buy side imbalance sell side inefficiency in the form of that suspension block.
+
+decision: 
+
+## The Inner Circle Trader - aef56adf6582273d
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: There we go. That's what we're looking for. We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry. Just as a loss covering. So, this green shaded area here, that is the daily chart's suspension block, which is a buy side imbalance, sell side inefficiency within volume imbalance at the top and the bottom of it.
 
 decision: 
 
@@ -2328,6 +2400,33 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - e3ebaa5d51862e3e
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry. Just as a loss covering. So, this green shaded area here, that is the daily chart's suspension block, which is a buy side imbalance, sell side inefficiency within volume imbalance at the top and the bottom of it. So, we want to see that offer no real resistance to the upside.
+
+decision: 
+
+## The Inner Circle Trader - ea4a64013c46183b
+- confidence: 0.6
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: out here then all the Johnny come lately pile in saying well we always knew it was going to go higher and we're going to buy out on a breakout and they're thinking, you know, they're they're buying strength, but they're chasing where's their stop loss going to be in all that price run.
+
+decision: 
+
+## The Inner Circle Trader - ec514dcbe8a22a7c
+- confidence: 0.6
+- testability: partly_testable
+- assets: DXY
+- timeframe: daily
+- quote: Ran up. Sell side is resting below here. And buy side is here. I want to see if the dollar index can trade and retest its old daily low and that would open the the opportunity for cable to run or pound dollar to run back and challenge this high. It can very well just trade above this old high here and then fail inside this gap.
+
+decision: 
+
 ## The Inner Circle Trader - f2312d629c22a155
 - confidence: 0.6
 - testability: partly_testable
@@ -2343,6 +2442,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: It can deliver to target in the first hour, but generally you want to give yourself at least the the willingness to hold during 12:30 to 1:30. But in this case, it went right down to it handsomely here. Got real close to take that sell side here and then one more time worked its way right back on up to June 1st daily high but not before creating a minor buy side liquidity pool there. Sweeps it.
+
+decision: 
+
+## The Inner Circle Trader - 91b0f0cdde66a789
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: And if it can take out this high here on a closing basis, then I'll roll the stop up to just below here. I like to see it really make a strong showing above this this minor short-term high. So, that would be a minor buy side liquidity pool. There's like Bella was. You give her a bone, she tears it up real quick.
 
 decision: 
 
@@ -2400,6 +2508,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 0c237914d0ed71c6
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: When you're looking for directional runs that are high probability, low resistance, low resistance liquidity runs, not high resistance liquidity runs. Low resistance liquidity runs always have an opposing run in direction before it happens. Meaning, if you're bearish, there has to be some measure of buy side taken before you enter the trade. You have to have that. In this case, we see it here.
+
+decision: 
+
 ## The Inner Circle Trader - 0d8212862db1b635
 - confidence: 0.45
 - testability: partly_testable
@@ -2436,12 +2553,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 21699f02e3667f1a
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers. They're buying on breakouts. They're buying strength. They think it's going to go to the moon. All this is it's going to the moon.
+
+decision: 
+
 ## The Inner Circle Trader - 229ab9136a2058f1
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: I got four contracts on immediate rebounds on this wick. So, let's see if we get any kind of discount sensitivity off of that to the upside, clear this candlestick's high. If it does, then I'm going to run the stop loss right to the low of the daily volume balance. >> And we're going to have higher. It's cool.
+
+decision: 
+
+## The Inner Circle Trader - 28e45f5d439157c4
+- confidence: 0.45
+- testability: partly_testable
+- assets: ES
+- timeframe: daily
+- quote: And that daily suspension block turn inversion fair gap that's bearish. That's the midpoint of that. So we get a SMT divergence. This is ES. Okay.
 
 decision: 
 
@@ -2487,6 +2622,24 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: And then the market behaved by going lower, trapping people short. One more time for anyone that wanted to use that low as a breakout go short. Okay, and smart money would buy those initial sell stops. And then it rallies up, goes back above on this candlestick it qualifies and confirms this candlestick to this candlestick right here.
+
+decision: 
+
+## The Inner Circle Trader - 4db3672a49c7cd7b
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Anything above those closing prices, smart money is putting in shorts. They're selling. They're selling to the public. They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers. They're buying on breakouts.
+
+decision: 
+
+## The Inner Circle Trader - 51e825663b8c02e0
+- confidence: 0.45
+- testability: partly_testable
+- assets: PM
+- timeframe: -
+- quote: And that's what you see the anchor to, okay? The candlestick low here 25,177 and 1/2. So that is your buy side imbalance sell side inefficiency with a volume imbalance at the low, okay? So here if this was bullish, one would expect it to trade down into and go higher. Not at this time of day.
 
 decision: 
 
@@ -2544,6 +2697,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 6536926799e50f8e
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Just like Bitcoin, it's going to the moon. It's going to the moon. doesn't market trades right back above right in here above buy side here and taps October 8th 2025's closing price after just a hair pierce above And then it happens inversion fairway. I got small little invol um volume and bounce in here. You'll check your price to see it.
+
+decision: 
+
+## The Inner Circle Trader - 6639a50f06f76ca0
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: They're selling. They're selling to the public. They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers. They're buying on breakouts. They're buying strength.
+
+decision: 
+
 ## The Inner Circle Trader - 6ccbfd02408637c9
 - confidence: 0.45
 - testability: partly_testable
@@ -2553,12 +2724,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 6d28a4d799e3cf71
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: you know consequent encroachment equilibrium ideas and how the daily candles form like we're seeing here all of this was done on the actual high candle after it took the previous day's high out that's what you're seeing you know a run above the previous day's high down goes that's how gold topped do it took out the previous day's high false breakout dropped down a lot.
+
+decision: 
+
 ## The Inner Circle Trader - 6e89965e8a6dfa73
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: 5m
 - quote: And I'll get to that in a couple more minutes, but eventually getting down to here. All right. So, if we stretch this out and that's the new week opening gap in here, we have another suspension block. It's a buy and balance sellside sign efficiency with a very small volume of balance at the high and very small volume of balance at the low.
+
+decision: 
+
+## The Inner Circle Trader - 70698a5d6c5985b7
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: consequent encroachment lower quadrant and then the low. This portion here of that blue box is being shown right down here. The buy side equity pool here is this blue line right there. So that way we can track everything. Thursday regular trading hours opening range gap lower quadrant.
 
 decision: 
 
@@ -2577,6 +2766,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So it looks like they may be coming down one more time for another run on that low and then rip it back into the opening range gap. I'm far below that low, this lower quadrant on the the daily buy side imbalance sell side efficiency. If we can leave this partly open like that, that'd be perfect for a potential inversion fair value gap once it goes a little bit lower if it wants to do that.
+
+decision: 
+
+## The Inner Circle Trader - 767ab46ebb6d315f
+- confidence: 0.45
+- testability: partly_testable
+- assets: DXY
+- timeframe: daily
+- quote: I want to see if the dollar index can trade and retest its old daily low and that would open the the opportunity for cable to run or pound dollar to run back and challenge this high. It can very well just trade above this old high here and then fail inside this gap.
 
 decision: 
 
@@ -2622,6 +2820,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: 1-hour buy side imbalance sell side inefficiency. If you've watched the last few lectures and commentary, you know what that buy side imbalance sell side buy side imbalance sell side inefficiency is. So, we moved back into Monday's regular trading hours opening range gap as I see we would likely do overnight going into this morning's session.
+
+decision: 
+
+## The Inner Circle Trader - 911259817ea38cb0
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: So, the market trades up into optimal trading trade. So, if you was just a standard flagship pattern trader that my channel was really based on in the beginning back in 2012, uh that uh that pattern is here in and of itself. We have an inversion fair value gap which is this buy side of balance sell efficiency. We we break below it leave it here and then come back in.
 
 decision: 
 
@@ -2769,6 +2976,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b6618cdf15a772e2
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: They're selling to the public. They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers. They're buying on breakouts. They're buying strength. They think it's going to go to the moon.
+
+decision: 
+
 ## The Inner Circle Trader - c3a0a8b951ff3ecb
 - confidence: 0.45
 - testability: partly_testable
@@ -2886,12 +3102,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ee98b20adb435b5a
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: So, here's where we're at. inversion fair gap macro 1050 1110 trading at the closing prices third stage of smart money shorting at all-time high and one more tap into that buy side and it carines lower and back into that Thursday those Thursday levels we trade down below consequent encroachment of Thursday October 2nd 2025's opening range gap it wicks through it twice.
+
+decision: 
+
 ## The Inner Circle Trader - f03b532c63edeb4f
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: And it just so happens to be very close proximity to the high of the inversion fair value gap. And then the market behaved by going lower, trapping people short. One more time for anyone that wanted to use that low as a breakout go short. Okay, and smart money would buy those initial sell stops.
+
+decision: 
+
+## The Inner Circle Trader - f202c66d95814bc4
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: Gives it one more kiss here and then runs aggressively down to the sell side. Notice that the mechanics are simply this. the run for the buy side. When you're looking for directional runs that are high probability, low resistance, low resistance liquidity runs, not high resistance liquidity runs. Low resistance liquidity runs always have an opposing run in direction before it happens.
 
 decision: 
 
@@ -2937,6 +3171,15 @@ decision:
 - assets: -
 - timeframe: 1h
 - quote: Um The reason why it's important is number one, it's an hourly chart. And it's part of an old swing low in price action on the hourly chart. And if you look at that Wednesday noon Eastern time buy side imbalance sell side inefficiency, as you see in these prices here. >> [sighs] >> It's the most obvious little reference point than not just simply looking at old lows broken become resistance.
+
+decision: 
+
+## The Inner Circle Trader - fdb83225f7c04a20
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: But now watch what happens. I want you to pay attention to the daily chart over here. We have a buy sign on a balance sell efficiency volume of bounce toward the discount end of that bissy and it's candlesticks low as the high graded. Here's the upper quadrant. consequent encroachment lower quadrant and then the low.
 
 decision: 
 
@@ -3048,6 +3291,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 59b81f99a31ecd95
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Uh Nasdaq isn't much better, but it's a little bit better, okay? So, the same thing, I like these lows here for the first half of the year as a as a target. Uh it's just overall, I think we're in heavy distribution.
+
+decision: 
+
 ## The Inner Circle Trader - 65d3ee2e627eae4a
 - confidence: 0.4
 - testability: partly_testable
@@ -3075,6 +3327,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 6e72cd41225287ef
+- confidence: 0.4
+- testability: partly_testable
+- assets: PM
+- timeframe: -
+- quote: Time then price. But it's always drawing to one of two things. Sellside side or buy side liquidity or it's running for a premium inefficiency above price or inefficiency below price. That's the only things that can happen folks unless a geopolitical event comes out and the market takes off and then there it is. So, let's look at the afternoon.
+
+decision: 
+
+## The Inner Circle Trader - 72bee57a4787e640
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: So, there's discount sensitivity. It rallies above previous high here. So what's above that buy side? So they're selling into that. They're selling into that.
+
+decision: 
+
 ## The Inner Circle Trader - 778c2cb0445cac80
 - confidence: 0.4
 - testability: partly_testable
@@ -3093,6 +3363,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 7d3b9a05e4c503b9
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: I didn't do it here for you, but you want to take this high down to that low and duplicate that range and project it up and you'll get pretty much this area in here. Okay. So, I'll uh Larry Williams target shooter ideas from his old classic 4H 4VHs tape futures millionaires confidential trading course I think is what it was. I always butcher the name of it up. It's old age folks.
+
+decision: 
+
 ## The Inner Circle Trader - 7f6c1db2f79e0f64
 - confidence: 0.4
 - testability: partly_testable
@@ -3108,6 +3387,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Where is it jagged? Here. So, take out the high, go to buy side, and then because we've been going up all day long, it's going to come off the high of the day and then settle lower than the high. That's the anticipation. So, we're going to be looking for a rally up above these highs.
+
+decision: 
+
+## The Inner Circle Trader - 82a11c64d18fbd4c
+- confidence: 0.4
+- testability: partly_testable
+- assets: DXY
+- timeframe: daily
+- quote: Took out the sell side. Ran up. Sell side is resting below here. And buy side is here. I want to see if the dollar index can trade and retest its old daily low and that would open the the opportunity for cable to run or pound dollar to run back and challenge this high.
 
 decision: 
 
@@ -3207,6 +3495,15 @@ decision:
 - assets: QQQ
 - timeframe: daily
 - quote: A gang, how are you? All right, so we're looking at the daily chart for Nasdaq 100 delivery. And if you've been keeping tabs on me, I've been [clears throat] telling you that we were likely to draw down into this buy-side imbalance, sell-side inefficiency. So, we'll look at that added to the chart here. So, notice this area is just slightly grayed out.
+
+decision: 
+
+## The Inner Circle Trader - b4951357a10101f9
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: Look at the bodies staying in the upper half. The market rallies up, comes back down, touches the gradient level, rallies up, drops back down in, trades higher, and eventually takes out the buy side above these relative equal highs. Now, sounds great, right?
 
 decision: 
 
@@ -3318,6 +3615,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 02a85511c2b2d051
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Okay. And we have a volume of balance there. trades up into before it gives up the ghost inversion fair value gap right here as well. Trading at its consequent encroachment halfway point breaks comes right back up into a volume of balance trades lower quadrant perfect delivery and trades down to volume balance on the daily chart right there. So all in all just a really good technical uh Friday.
+
+decision: 
+
 ## The Inner Circle Trader - 05e5b32eac28e883
 - confidence: 0.3
 - testability: partly_testable
@@ -3414,6 +3720,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: It never got there. So, my son got to watch his dad not do too well with the NQ today. But I wanted to see it trade below that and come back up and use it as an inversion fair value gap. I would have sold short six contracts there and broke lower and then anything in here that would have created another PD array. You know, it just moved too quickly for me.
+
+decision: 
+
+## The Inner Circle Trader - 27229b13c34f046e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: We hit it here, return back into it, break away from the consequent encroachment of that daily cibby, which is this candlestick's low, this candlestick's high. There's that 25,0630 level there. And we break, we come back to trading hours, opening range gap high or opening price at uh 9:30 Eastern time. Trade through it, come right back up, hits it. This is how you see it as a short.
 
 decision: 
 
@@ -3633,6 +3948,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - adaee997b55d50e8
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ, ES
+- timeframe: -
+- quote: It's the high because what I'm doing is I'm comparing relative price action with the highs of NQ here with the relative highs formed at the same time in ES. Okay, same delivery contract month ESH2026 on Trading View. Okay, so you have your divergence there which is a qualifier. It is not a selection tool. It is not a timing tool.
+
+decision: 
+
 ## The Inner Circle Trader - b1fd1cc9a7d4cdf3
 - confidence: 0.3
 - testability: partly_testable
@@ -3741,6 +4065,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - fbc57c48ac1b40b5
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: Okay, you can see the 1 hour gap down here. Here look at the bodies respecting consequent encouragement and then market reaching up into this measure of buy side and here is the new week opening gap and the high and low of it. You can see we just ripped right on through that.
+
+decision: 
+
 ## The Inner Circle Trader - fc1772b5525aad98
 - confidence: 0.3
 - testability: partly_testable
@@ -3828,6 +4161,15 @@ decision:
 - assets: -
 - timeframe: 1h
 - quote: So consequent, even though we wick through it, that's this is manual intervention. That's them going in there running against anyone that's short. It went right back up to that low of that 60 minute or 1 hour bounce sell sign efficiency from last Wednesday noon. Now I want to see it over the next few candles here really accelerate down taking out that low there.
+
+decision: 
+
+## The Inner Circle Trader - 16a3a9a484345ee7
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: I'm using this indicator and this school of thought and I use this guy because he wrote books about this or this person made this or this person won a contest using this or therefore it must validate it and it doesn't hold water." Like I said, you can flip a coin buy and heads short on tails if you use sound money management and don't overleverage or overtrade. you can make money.
 
 decision: 
 
@@ -3930,6 +4272,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 341631c05e3c871f
+- confidence: 0.25
+- testability: partly_testable
+- assets: PM
+- timeframe: -
+- quote: Then comes back up for a return back into that 1-minute discount wick. That's good coaching. Uses that and trades back down and revisits that 15-minute buy-side balance sell-side inefficiency. >> [sighs and gasps] >> These gradient levels look at the PM session and look at the Asian session, how it's utilizing these levels here, and you'll find that uh pretty interesting, I'm sure.
+
+decision: 
+
 ## The Inner Circle Trader - 3522b2f34e28f921
 - confidence: 0.25
 - testability: partly_testable
@@ -3945,6 +4296,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So this is the drawing liquidity up here. This is why I told you on the 7th of June, actually before that, but on June 7th, that was the last point of analysis and I broke away from you for a little while and left you to watch the daily chart. And we cleared the minor buy side. We cleared consequent encroachment, which is midpoint, which we'll show you real quick. Just rough it.
+
+decision: 
+
+## The Inner Circle Trader - 39b8aaa3c5f85488
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The market rallies up, stops dead in its tracks, looks like a big bull flag, and then it's not a bull flag. Okay? And then we have a sell side bounce side efficiency. We hit it here, return back into it, break away from the consequent encroachment of that daily cibby, which is this candlestick's low, this candlestick's high. There's that 25,0630 level there.
 
 decision: 
 
@@ -4083,6 +4443,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 5a29f327200aeb67
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: Still sticking with the continuous contract. That's that suspension block here shown on the hourly chart. And the sell side's here. The buy side just been annotated over here. But the same price level.
+
+decision: 
+
 ## The Inner Circle Trader - 5a862235f697359b
 - confidence: 0.25
 - testability: partly_testable
@@ -4098,6 +4467,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: It like for instance, when money was telling me, "Hey, um do you trade You ought to buy Bitcoin. It's going up. And I said right away, went on Twitter, I said, um if you're long Bitcoin, sell it. You sell this It's not going to go to 20,000 now. It's definitely going to drop cuz my wife, who knows nothing about trading, thinks it's a video game.
+
+decision: 
+
+## The Inner Circle Trader - 5dd86845a938f31e
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: The same thing happened to Bitcoin. Yeah, it's going to go to a million and it fell short of 127,000, which I I think was interesting cuz I said would not go any higher than that. And we sold off on that. Uh silver I said the same thing. And I'm not going to try to sit here and say, you know, attaboy Michael.
 
 decision: 
 
@@ -4146,12 +4524,39 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 6c29ea8fbc875665
+- confidence: 0.25
+- testability: partly_testable
+- assets: DXY
+- timeframe: -
+- quote: Then, it quickly gave up the ghost there, which is obviously the opposite of what we just saw on the dollar index. We've taken the sell side here, ran out, took that buy side, and now again, kind of like in in similar vein with the exploration to a a retest of the low on the dollar, uh I I think that we might see a challenge up to get into this high again.
+
+decision: 
+
+## The Inner Circle Trader - 701f13fa027a7d82
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: You can see how they used that so far for today. And then we are drop down into an hourly chart. And we have buy side here, sell side, which was taken right below there. Just a small little drop down into a bullish fair value got traded right to the top of that. And notice it didn't get to the upper quadrant of that daily wick as it indicated here.
+
+decision: 
+
 ## The Inner Circle Trader - 71ce42a601b5dd03
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: And then we break a little bit lower. Right back up to the locked in right above consequent quotient. Again, the shaded pink area is last Thursday's daily sibi, sell-side imbalance buy-side inefficiency. We're in the premium side of it. And then we should see a strong displacement lower, and we get that here.
+
+decision: 
+
+## The Inner Circle Trader - 7419d3849f81cee7
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: resting here and I don't have it highlighting the actual price but we'll just call it uh 25,455 it's it's a a good approximation So that's where the daily buy side I'm sorry sell side and the buy side on the daily boundaries would be up here. So around 25 825ish or something to that effect.
 
 decision: 
 
@@ -4179,6 +4584,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So, it's it's trying to explore key levels and you can't get any more you know key then inside this inefficiency on the daily chart. And we have a nice little low right here. So, this will be labeled sell side. Minor sell side liquidity. >> bread and more.
+
+decision: 
+
+## The Inner Circle Trader - 7b0efd35583e0467
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Half of this range here that's this blue line here. So up here, upper quadrant, that's reasonable because it would be going below that low. If there sell side below that, try to reach to the upper quadrant of that daily suspension block. It hits it and look what it does. It hits it and slices through it.
 
 decision: 
 
@@ -4260,6 +4674,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: All right. Here's the euro dollar daily chart. And as you can see we had buy side taken there. Trade up into an inefficiency there. Sold off.
+
+decision: 
+
+## The Inner Circle Trader - 8a246cc0e9a5bf83
+- confidence: 0.25
+- testability: partly_testable
+- assets: DXY
+- timeframe: -
+- quote: We traded up into it here, traded a little bit deeper into the retracement of this run. Then we broke lower, consolidated, and then we had a sell-off during the morning session for dollar index. Euro dollar still in this ugly range in here.
 
 decision: 
 
@@ -4467,6 +4890,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: It's definitely going to drop cuz my wife, who knows nothing about trading, thinks it's a video game. She asked me if I was buying Bitcoin and told me I should buy it. So, if she, knowing nothing, if she's now saying it's time to buy Bitcoin, this is before it went to 20,000 the first time. Immediately, that was the top. That day was the top and it went lower from there, all the way down to 3,000.
+
+decision: 
+
+## The Inner Circle Trader - bf5479c8760c14ba
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: And it's not the case. Okay? When the markets enter capitulation like it did in here for gold and silver um it was over. I I told you that they would pull a Hunt brother type thing like they did in 1980 and you can see that pretty much is what they did.
 
 decision: 
 
@@ -4803,6 +5235,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 023d88ae3910f32e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, there's a lot of reasons to anticipate price action in here. So, if we can get into this wick and trade up into say the the consequent encroachment or anything below that, it may act as a key level. Now, if we include that with buy side so, if we're looking for a turtle soup type scenario let's go into a 1-minute time frame. And we'll go right to the time I already have set for us.
+
+decision: 
+
+## The Inner Circle Trader - 0252deb8952dd26e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, just give me a second here. It's good enough for a right work. And we'll stop loss right below this candlestick's low. Okay? And this is the CV that I'm using as an inversion fair value gap.
+
+decision: 
+
 ## The Inner Circle Trader - 02737ea071f8473f
 - confidence: 0.2
 - testability: not_testable
@@ -4836,6 +5286,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: You don't need to have any kind of look inside the candle and look at raw numbers of many people executed around a particular price level cuz that's not indicative of future results. Okay, so um the market creates this buy side and balance sell side inefficiency after creating a close above that wick after doing the damage down here. So, we have two things changing the direction.
+
+decision: 
+
+## The Inner Circle Trader - 04fea914ef5a64e0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay? That's what I'm watching for. If we take out this high, then I'll roll the stop loss up to just below this candlestick's low to to minimize the open risk that's in the position right now. So, they used the wick here, there. And now we want to see it accelerate and have long stretched out up close candles start to ensue on a run to this high here.
 
 decision: 
 
@@ -4884,12 +5343,39 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 0b3a80f8cd645f70
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So that's the next order of business. So the short-term high has been taken. So now I can roll the stop loss up just below this low. So now I'm risking less than it would cost for you to order a pizza for home delivery. And potential profit that we're going to aim for is getting back up to today's intraday high.
+
+decision: 
+
+## The Inner Circle Trader - 0d78b9a07ef1f9dc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You see that's actually occurring right there. Going up, hitting it, and I had this little bit of a whipsaw type thing here. Stop loss set right above that high, in case you're wondering. Lower, create a little sibi, trade back into that, and then this kept drifting lower and lower and lower. Um eventually getting down below that relative equal low.
+
+decision: 
+
 ## The Inner Circle Trader - 0f1fc12693e50910
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Okay. And it's in the direction of the terminus or target I outlined for us to be observing which is that 101.977 level right here because we've had a nice run and we only had one down closed candle since the series of that move off of that inversion fair value got there. This is the only down close candle we had.
+
+decision: 
+
+## The Inner Circle Trader - 0f77d111fdee1f41
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So everything at that price and above, smart money is looking for PD arrays to get short on. They're running out old highs, selling into that. They're selling into that. They're building large portions because they have to act like a commercial trader does in commodities. They enter early.
 
 decision: 
 
@@ -4908,6 +5394,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So hypothetically we booked 55 to 60 handles from that volume imbalance, and that was the premise that we were watching price action under. >> Okay, so that little high right there, that was taken there. I'm going to stop loss at that 29,412. That would That would lock in about 30 handles from a hypothetical entry up there for tape reading purposes. So if it were to go there, that's fine.
+
+decision: 
+
+## The Inner Circle Trader - 10812f99022a74d4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Honey do lists, okay? I'm not exempt from it. So, I wanted to keep the stop loss above the high up here. I didn't want to do anything with it and just let it go and try to get an attempt to get down to event horizon and then roll the stop just above this pool of liquidity and then maybe see if I can get that or get stopped out, still in close proximity to 24 892 and a half.
 
 decision: 
 
@@ -4935,6 +5430,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Not that there won't be or is an absence of a manipulation in the future market. There is. But if you know what you're doing and you know what you're looking for, your stop loss can be managed in a way where it can get real close to getting to it. But it's not like, oh, look at this. Here's here's his here's his stop or her stop.
+
+decision: 
+
+## The Inner Circle Trader - 15bd8f670c38aab5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But the market breaks lower, trades down into that suspension block high here, which is the high of this volume of balance. Hits it there perfectly, rallies back up, finds the low here of that old inefficiency here, which is a buy side of balance, sell sign efficiency with the volume imbalance at the discount level, low end of it.
 
 decision: 
 
@@ -5199,6 +5703,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 336b66ac781466a6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, now I'm going to take it one step further. This imbalance here, it's the first candle in the opening range. If it's bearish and it's a buy side balance, sell sign efficiency. This will act as 90% of the time and listen to that rate. Okay?
+
+decision: 
+
 ## The Inner Circle Trader - 33d1540b91f39fb3
 - confidence: 0.2
 - testability: not_testable
@@ -5268,6 +5781,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: We're inside that uh fair value gap we're going to see event horizon, which is again the halfway point between the 1-hour minor by side liquidity pool and then the old high here. Half of that's this. So, we're going to see Stop loss will put below the low there. Have a little bit of a cushion. So, now we want to see this operate under the premise that it's reversing.
+
+decision: 
+
+## The Inner Circle Trader - 39e30d6498f21411
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And because it doesn't show any willingness to get down there quickly quickly rather, I'm expecting this thing to uh rip my face off to the upside. And I have 10 contracts on and my stop loss is, you know, barring some kind of a hillbilly candle coming in here. I would be okay normally, but I just it just looks like, in other words, I'm hearing the Jaws music theme.
 
 decision: 
 
@@ -5604,6 +6126,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 66ba2a263afc4445
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It it was a nice little rally all the way up in here and overnight here's your lows. So cast forth a vision. If it's running quickly up to that level and it proves to you it doesn't want to stay there, it starts to sell off. And then we're entering the time of day when we're looking for the opening range, 9:30 in the morning, Eastern time to 10:00.
+
+decision: 
+
 ## The Inner Circle Trader - 680550805198ae0f
 - confidence: 0.2
 - testability: not_testable
@@ -5712,6 +6243,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 76c4f18e5719b4c7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So that portion that's the upper portion of that sell sign bounce by sign efficiency add one more order underneath there leave me 20 on and then the take profit at 805 but that um sellside sign bounce by side efficiency in a perfect world it'll stay below that consequent encroachment and there's a a wick that touched that consequent encroachment level now my my eye
+
+decision: 
+
 ## The Inner Circle Trader - 771d3413fd6e3615
 - confidence: 0.2
 - testability: not_testable
@@ -5781,6 +6321,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So I wouldn't be surprised to see it go down in the next couple candles to get down into new week opening gap high for this week. Any position that would still be open the stop loss could rest right just above that high now. And if you had enough on to warrant doing so below that low here would have been wonderful to take a a partial off.
+
+decision: 
+
+## The Inner Circle Trader - 7fc73f87d36841b1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's what this is here. Okay? But, I want you to take a look at how this buy side was taken ahead of the 1:30 close on New York lunch. That's not random. Okay?
 
 decision: 
 
@@ -5910,6 +6459,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 8be7f1bb5fec1417
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1-minute contract a 1-minute time frame on the March delivery contract. It's not continuous now. So the market rallies up, breaks lower, and trades below the original low here or consolidation down into that 15-minute buy side imbalance sell side inefficiency. Beautiful delivery here, and it vaults higher to challenge the old highs in here. So, we had a discount wick, measure that.
+
+decision: 
+
 ## The Inner Circle Trader - 8c225db568ea807d
 - confidence: 0.2
 - testability: not_testable
@@ -5934,6 +6492,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Because this 8:30 high is where the economic calendar was implemented to send price lower to build in a bearish narrative. So, I'm fading that here. So, this is minor buy side because it's below the low that will be targeted. Let us have a way and I know some of you guys like to watch Okay, and that's forgot to put the minor. minor buy side top left And then the line will be blue.
+
+decision: 
+
+## The Inner Circle Trader - 8e4c5126989a1d3f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So cast forth a vision. If it's running quickly up to that level and it proves to you it doesn't want to stay there, it starts to sell off. And then we're entering the time of day when we're looking for the opening range, 9:30 in the morning, Eastern time to 10:00. We're looking for that first presented fair value gap. That's that right there.
 
 decision: 
 
@@ -6144,6 +6711,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - a4ecc1b6d0c23de3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Like that. That's what we're looking for. So, I'm going to I'm going to sell half the position there. Roll the stop under. TradingView cuz it's it's demo.
+
+decision: 
+
 ## The Inner Circle Trader - a4f497b21136ad4b
 - confidence: 0.2
 - testability: not_testable
@@ -6180,12 +6756,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - a7da3c852e0c2ef4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's bearish. Why? Buy side's been taken. It starts the opening range of 30 minutes. It's an imbalance and price rolls back over top of it.
+
+decision: 
+
 ## The Inner Circle Trader - a82079d1efed4603
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Okay? So, what we're doing is is we're studying the chain of custody from one PD array to the next. We're not studying buying and selling pressure. We're not selling studying the idea of how many orders and how many mean volume increases or decreases at a specific price inside of a specific defined range of of candles. Okay?
+
+decision: 
+
+## The Inner Circle Trader - a91f2470db7c723c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It's It's not all the time but it's enough to get under my skin and make me not real happy about trying to use it. And when we're trading with the micro S&P it is $5 per handle. So $5 per handle and let's assume we have a target for $1,000 for 4 weeks. Okay, so 4 weeks of trading only one micro contract.
 
 decision: 
 
@@ -6378,6 +6972,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - bc45411847910e3d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I know why it does that. So, as long as it stays out of there, um, I'd like to say stay heavy. So that portion that's the upper portion of that sell sign bounce by sign efficiency add one more order underneath there leave me 20 on and then the take profit at 805 but that um sellside sign bounce by side efficiency in a perfect world it'll
+
+decision: 
+
 ## The Inner Circle Trader - bc865e0285dfae82
 - confidence: 0.2
 - testability: not_testable
@@ -6411,6 +7014,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And then once it starts going down, while we're bearish now, we're looking for lower prices cuz we're shorting the new week opening gap. Once we close down below it here, it returns back to original characteristic. Okay, and its first utilization was it's a down close candle fair value gap. And two, those are usually when bearish, used as an opportunity to go into and then go short.
+
+decision: 
+
+## The Inner Circle Trader - c3ed71085a72dd4c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Everything above this closing price, anything above that price is going to be chased by what? Retail. But when they're buying it, smart money is selling to them as they buy. So at this point here and above to this candlestick here, all this is where smart money is accumulating swing trading perspective that kind like like a duration of time, not a day trade.
 
 decision: 
 
@@ -6456,6 +7068,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I'll give me a little little bit more. Candlestick low here. And we're going to target 8:30s. Like So, what you just watched happen is I missed the opportunity to get in here on this one. I wanted to see this candle drop down a little bit lower and get inside what would be viewed as this.
+
+decision: 
+
+## The Inner Circle Trader - ca0b694b2f2515dd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And this is one of those lectures today. Why wouldn't I look at that gap right there and call that the first presented fair gap? Because if you take a look at that swing low right there after we taken buyside as we're entering the opening range. We took buyside and then it displaces. So that fair value gap here hasn't even taken out that low.
 
 decision: 
 
@@ -6528,6 +7149,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Okay, so just think for a moment. I teach my students to do this. If we were to assume we were part of the shorts here, okay, say you was one that went short and you have your stop loss just above that high. How safe are you feeling right now? where we're at right now.
+
+decision: 
+
+## The Inner Circle Trader - d1e30b6f3c5e95f8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The original stop has to be below that low right there. So, buying it here, stop loss down there. It's a little, you know, it's a little wider than you're probably used to because you want like really really small stop losses and they're kind of hard to pull off right now with the level of volatility you have like lots of back and forth sharing the previous candles ranges.
 
 decision: 
 
@@ -6618,6 +7248,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And then the high here can't even touch the upper quadrant. So failure to touch there, failure to leave a body and touch it there, and failure to put a body at the consequent croachment, and then running buy side there right off of the opening at 9:30, which is just straight parabolically going higher.
+
+decision: 
+
+## The Inner Circle Trader - e0d6137076a56e64
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What? Let me say let me say it again. The PDA that it sold off from my content my concept that turning point because that's not that's not support and resistance. What is that? It's the first presented fair value gap that formed after 9:30 and it's in the direction that the plot is sell side's going to be the target.
 
 decision: 
 
@@ -6765,6 +7404,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - f5bafc97a9fd556b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Everything else is 30 minutes before. Okay? So the market runs up, creates a high and then one more time rallies and takes out that buy side that's created there. So this is engineered liquidity and then we have a shift in market structure below that swing low right there. This gap right there, this entire thing here, that has to be incorporated with this low because it's tethered to that.
+
+decision: 
+
 ## The Inner Circle Trader - f5f7be2a3e86628b
 - confidence: 0.2
 - testability: not_testable
@@ -6825,6 +7473,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: [laughter] So, we have the market reaching to the high of that and then we close outside of it. So, we had confirmation that we're probably going to go lower. We're entering a seasonal tendency where in the last week or so of August, it can be that early. And I told you that we were going to use this reference point here, including the volume and balance down here up to that.
+
+decision: 
+
+## The Inner Circle Trader - fa64b527b24da86b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And you see it traded below it. Then added one more there cuz we're inside of this gap. Okay, so if you look inside that gap here to here don't worry about the color, it's just for me to highlight this here's me exiting at the low of it. So, I'm getting the best case scenario exit on a partial. And then, I had this low annotated.
 
 decision: 
 
@@ -6918,6 +7575,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 018b522955d8567b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What liquidity? What's it going to look for? You got to go back and consider at 10:00 start going through here is a sell side liquidity pool. There's a sell side liquidity pool and it's part of first instance of a fair value gap, which is that darker red line. And you have this as well.
+
+decision: 
+
 ## The Inner Circle Trader - 01c3fed77b4e4f4a
 - confidence: 0.15
 - testability: not_testable
@@ -7008,6 +7674,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 06f75e95b288e861
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Trades down into this old order flow there. Price back inside of Tuesday's regular trading hours opening range gap. I told you to monitor that today, and also keep your eye on 24,892 sell side. Okay? So, price trades up here.
+
+decision: 
+
+## The Inner Circle Trader - 070630619921ccf2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: No, no bones about that. If you're brand new, if you're inexperienced, haven't spent a whole lot of time learning how to trade inside the range. If you don't know the mechanics of uh my trading hours opening range gap theory, which is not what everybody else talks about, I don't use a opening range breakout strategy. You know, that's that's all chasing price. I'm not interested in that.
+
+decision: 
+
 ## The Inner Circle Trader - 0817a50370ab0f0b
 - confidence: 0.15
 - testability: not_testable
@@ -7041,6 +7725,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The that we spent so much time in here. Treat this like a big trading range, okay? I'm not a breakout trader, but when this finally leaves it, it's going to be a lot of energy that follows behind it and that'll propel down to at least half gap. >> Well, it should be very strong, long black stretched out candles to the downside. That's what I expect to see.
+
+decision: 
+
+## The Inner Circle Trader - 0a0b11221ed6c761
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And you're going to be best served by going in and looking for these types of imbalances when they first form. Notice there's no fair value gap here until that after it took that high. So this PD array is first presented fair value gap after turtle soup. Now this can be done on the buy side. This is a sell side.
 
 decision: 
 
@@ -7188,12 +7881,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 16a7ea30f2c94afd
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, that's a relative equal low. So, you can see that that's obviously a standout. That's your sell side liquidity. We have the displacement here. So that's the first percent of fair value gap after 930 and the market uses it here and here.
+
+decision: 
+
 ## The Inner Circle Trader - 16f2fa5c8c503040
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: So we have sell side here. Look how we we fell out of it after taking that minor buy side here. So you have minor buy side. Now you can do this one of two ways. When you have like very very small levels of liquidity, like this one here, I like to just do short little trend lines of it.
+
+decision: 
+
+## The Inner Circle Trader - 18004afee1e1edb0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay, what I outlined last night came to fruition. Okay, I showed you levels. I showed you entry points. I showed you draws on liquidity. I told you new week opening gap would be the next area when we were trading right here.
 
 decision: 
 
@@ -7296,6 +8007,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 1f505bd27589ff17
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay? I could care less if you like me. But this is a breakaway gap because it's taking out this high and then we are entering discovery. That means it's going to discover how much it can move and still allow traders to keep buying it. That's not buying pressure.
+
+decision: 
+
 ## The Inner Circle Trader - 1f513918718617d5
 - confidence: 0.15
 - testability: not_testable
@@ -7395,6 +8115,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 25cda29b86740748
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I don't want to see it like st like stagger or like spend too much time around that high the Monday's regular trading hours open range gap high at 840. I want to see it kind of really just go through that a lot. the sell side of bounce that just formed out of that bearish fair value. I'm looking at consequent encroachment of that. The wick lowest reaching wick was perfect road.
+
+decision: 
+
 ## The Inner Circle Trader - 25d6a19ef0c123de
 - confidence: 0.15
 - testability: not_testable
@@ -7419,6 +8148,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It's blending two things. Number one, this level was a bearish fair value gap here. Then when we crossed over it there, this changes its first utilization to now inversion fair value gap. So, it's going to support price if the market's bullish. I don't know, you tell me.
+
+decision: 
+
+## The Inner Circle Trader - 28241cd3da90d38a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Why? Because it's going to go up here, this short-term high forms right at 9:42. And now we're going to be entering that gap here, which is is going to offer discount sensitivity first. Hits it here, rallies, comes back up into this buy side imbalance sell side inefficiency. So this is reclaimed bullish fair value gap there.
 
 decision: 
 
@@ -7575,6 +8313,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 32b36c622555484c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, it should be viewed as what? Continuation. But I'm looking for indications that smart money will fade into that and start selling it distribution here inside this cibby volume and balance. I'm a balance.
+
+decision: 
+
+## The Inner Circle Trader - 32e978a01af97eb6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But you have to know the plot. The plot is is running for sellside. And the sell size determined by overnight lows. So those lows are like that big magnet. and you're casting forth a vision that you're looking for this plot to pan out with Oscar-winning performances by very specific candlesticks at very specific times in the storytelling during the macro trades up to the low of the fair gap.
+
+decision: 
+
 ## The Inner Circle Trader - 33250fecad80fdc5
 - confidence: 0.15
 - testability: not_testable
@@ -7674,6 +8430,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 3add65ab6cf0c75d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When the buy side's taken, you look for the inefficiency right before the liquidity's taken. That's how you're picking it. You're not picking the fair value gap right before that one cuz it's one slightly one candle before that one I highlighted. You're picking the one that's formed right before the liquidity's taken. Because it's part of a complex reversal, part of a macro time.
+
+decision: 
+
 ## The Inner Circle Trader - 3af3159824318fa9
 - confidence: 0.15
 - testability: not_testable
@@ -7701,6 +8466,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 3bffd16ea638b6e0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So what's above that buy side? So they're selling into that. They're selling into that. We come back down into that October 6 closing price. Then we have a gap opening higher.
+
+decision: 
+
 ## The Inner Circle Trader - 3c44483a90fce917
 - confidence: 0.15
 - testability: not_testable
@@ -7719,6 +8493,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 3f4391d9587faa2b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay, a liquidity void is when there's no trading at all. That's an actual gap. There's no buying and selling in there. That's a liquidity void. There's been no liquidity offered at all.
+
+decision: 
+
 ## The Inner Circle Trader - 3f839e7b4452252f
 - confidence: 0.15
 - testability: not_testable
@@ -7734,6 +8517,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I think there'll be a strong rip higher tearing through this high, this high, this high, and quickly quickly getting up to here. They've been entice traders going short. They tripped all kinds of breakout artists to the downside. Anyone that's long has had their stop losses here, they've been ripped out of their position. So, we're expecting it to to ramp up.
+
+decision: 
+
+## The Inner Circle Trader - 43158ba962077f7d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: all turtle soup is in Linda Rash's smart money book or smart money street money not smart money street smarts that's her book okay with Linda and uh Larry Connor's uh co-writing it together. But that turtle soup pattern is simply just using a 20-day high and low because the turtle traders use a 20-day high and low breakout. So, it was a long-term trend following model.
+
+decision: 
+
+## The Inner Circle Trader - 4329fe789404d442
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All right, look at this guy looking at you. I know you got to keep your eye on them. Sellside imbalance buy side inefficiency. The market creates the fair value gap. When this candle closes, it trades up into it here.
 
 decision: 
 
@@ -7851,6 +8652,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, standard bullish fair value gap. This is reclaimed cuz it went below here. And then we have this sell-side imbalance buy-side inefficiency with the volume imbalance there. Usually, that's bearish, but look what it did. It failed to take out that low.
+
+decision: 
+
+## The Inner Circle Trader - 4c1d7bfb91d4fb98
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, we had this nice gap down here, and then looking at relatively smooth lows that I shared yesterday on X. Um I felt it was likely to get below this low because of this big gap down. This here was going to be my target for today. >> [laughter] >> I was going to I was going to put another short on, but it is what it is. Let's go into uh 1-minute chart.
 
 decision: 
 
@@ -8079,6 +8889,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 5ed8b2f99c2500a0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It was real thin lines and if you look at the posts I did on X, you'll see that these were just simply too thin uh trend line rays. And these are the two darker ones that were in the video. Then we have another buy side imbalance sell side inefficiency that should act as inversion as well. Why? Because it's going to go up here, this short-term high forms right at 9:42.
+
+decision: 
+
 ## The Inner Circle Trader - 5f94e7196016238f
 - confidence: 0.15
 - testability: not_testable
@@ -8094,6 +8913,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, it's bearish. So, order flow is bearish. That means a bullish buy-side imbalance sell-side inefficiency should act as an inversion. Fair value gap, it does so here, and then we work lower. And then right here on that Friday, that's the last candlestick we saw here.
+
+decision: 
+
+## The Inner Circle Trader - 60d3473fce86b9ff
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay. So buy and bounce sell efficiency deep discount relative to that low up to the high. It's traded down into that and then we opened new week here trade up into the gap traded lower rallied up and here's where we at the price action at the time of this recording 15-minut time frame zoomed in.
+
+decision: 
+
+## The Inner Circle Trader - 62058d2830ac9df1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I wanted to see it go down to at least event horizon between the next pool of liquidity here and here. I wanted to see that. But, you watch me close the trade out and it's trading right here at near the low of Tuesday's regular trading hours opening range gap. Okay? After that, them's the breaks.
 
 decision: 
 
@@ -8130,6 +8967,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If they if they don't I'm telling you, if they don't build this up and fortify it, I swear I'm leaving TradingView and I'm going to NinjaTrader. Okay. Now, it just finally did the stop loss. Okay, now it's closed me. So, the fills inside this fair value gap that we're going to see it reclaim, which is bearish.
+
+decision: 
+
+## The Inner Circle Trader - 632f7af7d1f0633e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You can see that. And then I went long right there. So, what I'm looking for is I'm wanting the buy side is resting above the pre-market session highs. And then this high up here, which is overnight relative equal highs. So, this orange box up here is first presented for everybody gap from Friday.
 
 decision: 
 
@@ -8277,6 +9123,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 695c19ac10cf978e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, look at the bodies respecting it here and here. You don't think there's no algorithm? >> [sighs] >> Trades up, hits the high of the here creates a buy side imbalance sell side inefficiency which will later become an inversion fair value gap. On my phone, I had these drawn as two lines, okay?
+
+decision: 
+
 ## The Inner Circle Trader - 6a5a45409445e72d
 - confidence: 0.15
 - testability: not_testable
@@ -8412,6 +9267,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 712faf51e99acaf0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So it would need to do very quick rejection of that. It's already spending too many candles inside that cibby to give a institutional order for entry drill. So when there's multiple candles like that and hasn't dropped off, that's indicative of wanting to go back to at least consequent encouragement of the cibby or in this case there's a inversion fair value gap just above us.
+
+decision: 
+
 ## The Inner Circle Trader - 7257bb74627667e4
 - confidence: 0.15
 - testability: not_testable
@@ -8427,6 +9291,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It's not to say that it can't go lower, it just means that because of that huge gap, I'm more inclined to anticipate that the buys would be more likely to yield a surprising victory and an an exaggerated run in my favor than versus trying to go short on a day with such a large gap.
+
+decision: 
+
+## The Inner Circle Trader - 72e17cc339252766
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Well, howdy folks, how are you? So, we're going to be looking at um a run to the buy side. And I'm using this portion of price action as an inversion fair value gap. So, just give me a second here.
 
 decision: 
 
@@ -8502,6 +9375,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 7b6f532f5b6075f7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And since then, we've just been just meandering back inside of Tuesday's regular trading hours opening range gap. So, I was not able to take this. I was commuting back to the house, and the sell side below here just it was so obvious. So many So many lows there just kept uh presenting itself. And if you look at price like this, okay?
+
+decision: 
+
 ## The Inner Circle Trader - 7c663682e8b6c471
 - confidence: 0.15
 - testability: not_testable
@@ -8535,6 +9417,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, there's your first presented fair value gap. It's first utilization is what? Sell side delivery. So, it's going to be used if we're bearish. We've been bearish.
+
+decision: 
+
+## The Inner Circle Trader - 7eaedfb18d9a00df
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: be able to trade down this uh 795 in that fair value gap in white. I would have done a better job of uh running long and trying to short it here cuz I could have took the same idea here. I wanted to see it rally up and then fall short of all-time highs and then look for a short and then go long again. That was my intentions to go today. like I I wanted to do several things.
 
 decision: 
 
@@ -8664,6 +9555,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 8bc7d81564dd97d4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All right. So, you can see how right in here we hit that 15-minute buy-side imbalance sell-side inefficiency that would lend itself to becoming a bearish inversion fair value gap. So, it trades to it here.
+
+decision: 
+
 ## The Inner Circle Trader - 8c1afaea7f4b4ba5
 - confidence: 0.15
 - testability: not_testable
@@ -8682,6 +9582,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 8c827eb30cd141ba
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, I already outlined in this lecture what this is, okay? It's yesterday's New York lunch when they ran buy side. When the buy side's taken, you look for the inefficiency right before the liquidity's taken. That's how you're picking it. You're not picking the fair value gap right before that one cuz it's one slightly one candle before that one I highlighted.
+
+decision: 
+
 ## The Inner Circle Trader - 8cbb550c2d8335a2
 - confidence: 0.15
 - testability: not_testable
@@ -8697,6 +9606,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: All of this in here becomes like a foot like a foothold to go higher. Trades higher. Buy side liquidity. And full gap closure there. Okay?
+
+decision: 
+
+## The Inner Circle Trader - 8da083dc0d219f61
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I didn't say I invented a gap opening. I didn't say that. I just created a language how you can take advantage of it and trade precision entries and exits and scale in build your positions larger trail your stop loss appropriately and properly. That's what I promise to teach. Nobody else does that.
 
 decision: 
 
@@ -8724,6 +9642,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Did we gap higher or gap lower? Find the mid gap. There's your there's your your target. Aim for that. You might miss it.
+
+decision: 
+
+## The Inner Circle Trader - 90c69e2c189c9196
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Right. So we're going to put one there and there. So now I've layered a nice canopy of buy limit orders. So, if this thing starts to drop off, which right now we're inside of a bullish fair gap, I think that's going to be inverted to allow for lower prices. But I don't like that wick we just touched the consequent cartridge to the civvy.
 
 decision: 
 
@@ -8769,6 +9696,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: You know what that means. So, it's the it's the beginning of the new macro. Selling short here inversion fair value gap, it breaks down, and we get into this gap here. If it's bullish, it's a should support price, and it doesn't. What's it doing?
+
+decision: 
+
+## The Inner Circle Trader - 935793302a4d40e6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This level right here, that level is this right here. That's encouragement of this discount wick. On that level we have an old buy side balance sell sign efficiency. We have a breaker low high lower low right on side right on that level as well. And then we have the reclaimed fair value gap there and breaker.
 
 decision: 
 
@@ -8835,6 +9771,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 984bc3ca6170c56c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hint, hint, nudge, nudge. And then we rally up. We have a B mount sell sign deficiency after a breakaway gap. Okay, so we have a breakaway gap, fair value gap, it trades down into it, sends it higher, a measuring gap, rally up and institutional orderflow entry drill inside the measuring gap and a B side of balance outside efficiency there on top of that
+
+decision: 
+
 ## The Inner Circle Trader - 98969cfc42f0afd5
 - confidence: 0.15
 - testability: not_testable
@@ -8898,6 +9843,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9b5a58ccfa190a3a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And then we create another volume imbalance, which once it traded down into this volume imbalance, came right back up into that, tried several times to make a a run above it, failed, dropped lower. And this volume imbalance, if it gives up the ghost on a closing basis, not only am I looking for this sell side as a draw,
+
+decision: 
+
 ## The Inner Circle Trader - 9d0ef09f65978b9c
 - confidence: 0.15
 - testability: not_testable
@@ -8931,6 +9885,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And then you're met with this gap here, which while price is bullish, it should show you something intraday, an area where you can go long in this, which send price higher. Well, now we're trading below here. So that qualifies that if the market was going to go lower all through here, then we can use this as an inversion fair value gap. Intraday, you'll see shorts in here.
+
+decision: 
+
+## The Inner Circle Trader - 9fcec29c49943f16
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And then we have the reclaimed fair value gap there and breaker. And then look at the price here. It's if you grade the buy side balance outside efficiency look at the low tapping right there. And look what the bodies are showing you. They're staying in the upper half, but only wicking down, allowing you what?
 
 decision: 
 
@@ -9066,6 +10029,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: My stop is way up here. So, you say, "Well, what happens if it goes up here and stops you out?" You could have got out with Yeah, you're always going to have that. There's always going to be somebody that's going to come and critique you after the fact, but they're not selling the high of the day. I am. You can't capture the full range unless you risk the trade holding for the full range.
+
+decision: 
+
+## The Inner Circle Trader - ab19912988eaa17b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Shorting. Hits it here. This buy side imbalance sell side inefficiency is now changing its characteristic to inversion fair value gap. It dumps aggressively into first instance of a fair value gap. Look at the bodies respecting it.
 
 decision: 
 
@@ -9249,6 +10221,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b5a8e645a8ead5cf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here's stage two and stage three. Anything above those closing prices, smart money is putting in shorts. They're selling. They're selling to the public. They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers.
+
+decision: 
+
 ## The Inner Circle Trader - b5d404cdbbc9ecdd
 - confidence: 0.15
 - testability: not_testable
@@ -9258,12 +10239,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b720846d46a57515
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This old cibby is a reclaimed fair value gap. It's being utilized here. But notice it only starts to displace lower when we enter the macro time that supposedly doesn't exist. I see your comments, guys. They're very amusing, too, by the way.
+
+decision: 
+
 ## The Inner Circle Trader - b729450c485a3ffe
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: And we'll go in here and give it a little little bit more detail here, okay? So this inefficiency, I'll counsel you to go and look at the previous video prior to this one and this will make sense to you, okay? Here at 9:30 we have a displacement lower, so that's a sell side imbalance buy side inefficiency. I'm not treating that as first presented fair value gap.
+
+decision: 
+
+## The Inner Circle Trader - b7d84dcc9d4660a7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's why I'm teaching you and have taught you for years to look for the low to have the slightly higher low to the right. If it looks like this, chances are it's going to have a deeper retracement. It wants an efficiency premium or it wants a buy side liquidity pool. price runs up into these lows, I'm sorry, these highs and fails to even get back to this old fair value gap.
 
 decision: 
 
@@ -9339,12 +10338,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - be86c4ee989b07b4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Then we have a gap opening higher. We rally above previous high. Then we sell off. Small little civian here. Sells off and trades down into what?
+
+decision: 
+
 ## The Inner Circle Trader - bf3d7bb71d7ec5a9
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: This makes it a little bit harder to read. We took a a low out there, but it's very shallow. This was an inefficiency right before that buy side was taken there. So right now, if were to open for regular trading hours, say that the candlestick we're in right now was the opening, would this be a gap down or a gap higher?
+
+decision: 
+
+## The Inner Circle Trader - c0e5a050a8606d76
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And when these runs are occurring, there's lots of manipulation in that. And you're going to be best served by going in and looking for these types of imbalances when they first form. Notice there's no fair value gap here until that after it took that high. So this PD array is first presented fair value gap after turtle soup. Now this can be done on the buy side.
 
 decision: 
 
@@ -9471,6 +10488,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Remember I took that and put it over to the left. There it is. There's the buy side. That's what it looked like in the chart this morning when I'm trading it live. But we also have this gap from Friday, which is the first presented fair value gap.
+
+decision: 
+
+## The Inner Circle Trader - cce6f08186b6c5a9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A breakaway gap clearing this high. Now when you see these types of things you'll see Yahoo say, "Well, this is the fairway gap that I'm really interested in." Let me tell you something. If these form after you have a a breakout of price action during a consolidation, I never want to see these traded back into if it has the willingness to come back down into that and fill that in.
 
 decision: 
 
@@ -9636,6 +10662,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - d51864b764a90ec5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Yep, and it moves lower. And then you have smart money reversal, low-risk short. First stage distribution, second stage redistribution, there's your unicorn price run, bang, takes off, and trades down to that random 15-minute by-side imbalance sell-side inefficiency. Then comes back up for a return back into that 1-minute discount wick. That's good coaching.
+
+decision: 
+
 ## The Inner Circle Trader - d67c62d651105bf2
 - confidence: 0.15
 - testability: not_testable
@@ -9714,6 +10749,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, 420 in this area is that. And it's met with two two lows here. So, I don't know if it's going to be a a straight shot right up into it, if it's going to be a gap fill. We have some formidable lows here from I mean, look at look at how this is booking. I mean, it's pretty it's pretty thick.
+
+decision: 
+
+## The Inner Circle Trader - db3349c116cd580d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, we had this nice gap down here, and then looking at relatively smooth lows that I shared yesterday on X. Um I felt it was likely to get below this low because of this big gap down. This here was going to be my target for today.
 
 decision: 
 
@@ -9933,6 +10977,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ef4cd65bddbac366
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And then all the excuse, all the blame, all the well, that's the reason why that retail can see it. And that helps them sleep at night knowing that their trend lines didn't work or their moving average crossovers didn't work anymore or their divergences or their indicators didn't avail them a win. It didn't communicate any clarity to them.
+
+decision: 
+
 ## The Inner Circle Trader - ef6510e9c9a683ba
 - confidence: 0.15
 - testability: not_testable
@@ -9975,6 +11028,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Highly, highly precise. And then you can simply just use the low that wick because it shouldn't go below consequent encouragement. And you frame your risk between this candlestick's low of that wick to whatever your entry would be in the upper half to consequent encroachment. that wick. So it would look like this.
+
+decision: 
+
+## The Inner Circle Trader - f1545b71c29e3881
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I thought I had recording going and I didn't, so buying the uh Monday first presented for everybody gap. What if this is the first day of days of different people than what I'm used to and then Monday come up and break. Jesus.
 
 decision: 
 
@@ -10059,6 +11121,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - f7b797038bbaabf0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Is this during the macro time? No. And then we have this buy side here. When it ran above that now we ran this buy side and then entering the macro time we're above the original buy side, so it's two stages of buy side liquidity. We can use this up close candle right here as a bearish fair value gap.
+
+decision: 
+
 ## The Inner Circle Trader - f827636e092f5243
 - confidence: 0.15
 - testability: not_testable
@@ -10137,6 +11208,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I want to see if you can get above that cuz it got real close to it here. And it gave like a like a a move like it wanted to go lower. So, anyone that's already short in here that has a stop loss there, they might get they're going to get banged. And then then another drop below this area here could act as inversion fair value gap.
+
+decision: 
+
+## The Inner Circle Trader - fa071df1e1c1e0db
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It didn't cost you anything. You're just watching it for free here. But you're looking for the first presented fair value gap after a turtle suit sell-off or sellside liquidity raid and runs higher. So having these on your chart again you can collect these in a workspace on trading view or whatever your platform is or you can be old school like me. I just simply write down.
 
 decision: 
 
@@ -10221,6 +11301,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ff6bdb41c6f3cb84
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Just relax. The market trades lower, but this was the first consecutive fair value gap of the morning here. Okay, it's this by-side imbalance sell-side inefficiency, which turns into an inversion fair value gap. So, it hits lower quadrant low and then moves lower. So, there's your first consecutive fair value gap.
+
+decision: 
+
 ## The Inner Circle Trader - 001a6da8b986d20e
 - confidence: 0.1
 - testability: not_testable
@@ -10302,6 +11391,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 033f5e6b4d02ab66
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This wick right here inside this portion of the range right there. This while we were trading up to it, this is a premium array. Okay, before we even consider taking the buy side we have to consider this is a potential area to look for a tradeable format for a a trade. Even though it's a strong bull market I'm going to give you the details as to what I used.
+
+decision: 
+
 ## The Inner Circle Trader - 035c862bb77a6b32
 - confidence: 0.1
 - testability: not_testable
@@ -10362,6 +11460,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: That's pairing of orders with existing pending orders below that low. What type of orders would that be? Sell side liquidity. That means anyone that's long, it's long term and they keep a trailing stop loss. I would never do that.
+
+decision: 
+
+## The Inner Circle Trader - 053de552745c6892
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here's your breakaway SIVBI. Trades up into it there. Or you want to call it the model 2022 buy-side shift in market structure model 2022. Wow, this works on a 15-second chart. Yep, and it moves lower.
 
 decision: 
 
@@ -10545,6 +11652,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 09cae3a3ad74ea7a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It could it could trade up into that In a perfect world, it would drop heavy right here and not even come back up any higher. I'd like to see that denying the highs coming back for sell size. So, in my mind, I'm thinking if I was long and I rolled my stop to 8:30, would I feel safe here?
+
+decision: 
+
 ## The Inner Circle Trader - 09f8badbec281a04
 - confidence: 0.1
 - testability: not_testable
@@ -10605,6 +11721,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, in your charts, you want to be able to split that in half, find the consequent encroachment level. You can see that the wicks and the bodies were simply approving that there was no interest in it going higher. So, that's not That's not selling pressure. That's not abated um buying pressure.
+
+decision: 
+
+## The Inner Circle Trader - 0c339e5ae4e001fb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Uh do we get there and and fail above here or just roll over? That remains to be seen. Near-term sell-side liquidity rests here. Buy side is here. Uh I could make a case for both sides.
 
 decision: 
 
@@ -10680,6 +11805,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 0ed4197d61410b7f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But the veteran students knows exactly what that implies. But now you're learning how to use it. We enter another time period where price reaches up into that old cibby. And because I'm not trading supply and demand as the folks out there use it, I'm cutting through candles. I'm going back to that one.
+
+decision: 
+
 ## The Inner Circle Trader - 0f8824aef5453983
 - confidence: 0.1
 - testability: not_testable
@@ -10713,6 +11847,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Today is August 31st, 2026. And I kind of like walk you through a new week, a new month. Uh we're entering the seasonal tendency months where market price delivery gets a whole lot better, gets very clean. Um it's just a lot of economic drivers come into the marketplace because of the holidays, end of year spending. So, it's going to be uh in my opinion a whole lot better in terms of price action.
+
+decision: 
+
+## The Inner Circle Trader - 1128e84607f5c940
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, if that would have happened, you would have saw that, you know, I would have been stopped out up here, which you've seen excusions do that sometimes with me. And then I went long and now I'm using the market maker buy model. So, I went long here and then rallied up, traded down.
 
 decision: 
 
@@ -10914,12 +12057,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 1711c1f7ee4098bd
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But, I had to close it and show me I showed you on rather X I logged in. X posted the video of me closing the position saying, you know, I can't manage it right now. You can see where my stop loss was. You can see where the levels were, what I was aiming for. I had a limit order down here and I'm telling you how I would have managed it.
+
+decision: 
+
 ## The Inner Circle Trader - 171265d56ac42232
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: And you want to kind of give yourself a little reward by holding on to the trade idea longer each time you participate. And don't be afraid of the getting stopped out portion because you're going to learn by holding on what signatures, what characteristics that are are being shown to you while price is going towards your your target.
+
+decision: 
+
+## The Inner Circle Trader - 17148ee6dffd8a79
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: shorts at all-time highs at the end of the week when the government shut down and all this stuff is coalesing at the same time Trump says, "I'm reinstating 100% tariffs on China." There's the perfect excuse. There's a perfect excuse that buying and selling and random acts of chaos, nobody should expect to be able to time the market. It's a wonderful plot. that would make a wonderful TV movie.
 
 decision: 
 
@@ -10986,6 +12147,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 191f2d03ba7eb0c6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Inefficiency. Okay. So you can see right away that that is a valuable candidate potential candidate for a high probability discount PD array in the form of a buy center balance sell sign efficiency or bissy and the market trades down to consequent encroachment. Look at the bodies staying in the upper half.
+
+decision: 
+
 ## The Inner Circle Trader - 1970ee1d5bfa18b0
 - confidence: 0.1
 - testability: not_testable
@@ -11031,6 +12201,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 1a93192f8736e20c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, this is an algorithmic price delivery. It's not buying pressure. Just as much as it's not selling pressure to drove it down. This individual candlestick, now look at look at the data up here, okay? We're going to be looking at the closing price, which is this right there on this candlestick.
+
+decision: 
+
 ## The Inner Circle Trader - 1a96aee9b2aeaa27
 - confidence: 0.1
 - testability: not_testable
@@ -11046,6 +12225,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Let's run over into silver. As you would expect, silver's doing similar things here. We have this sell-side liquidity pool. So if we can see continuation on the downside, there's our next objective. It's basically 58, we'll [clears throat] call it.
+
+decision: 
+
+## The Inner Circle Trader - 1a9e65dc16ab5146
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, that way you can watch the whole thing from beginning to end. So, for if you're just watching this for the first time, you're thinking this is cherry picked, this is all hindsight discussion. You actually see the whole thing from the beginning to end, every entry, every everything. Okay?
 
 decision: 
 
@@ -11073,6 +12261,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: See that? So if we go and look at what price did, it traded lower, lower, lower, and finally bang, right there. I want to get out at the low of the sell side plus a tick. That's what I'm looking to do. I'm trying to get out above.
+
+decision: 
+
+## The Inner Circle Trader - 1b48d14a1ed069b1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay. So, now we're going to go to the next slide. Here's that same sell side here. Okay. Now, at 7:00 in the morning, go back to 6:30.
 
 decision: 
 
@@ -11136,6 +12333,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And before it gets there, you're already predicting You're already predicting a retracement deeper in the range, which is nice because this next new leg here is going to have what resting below it? People that went in and went long, they're going to have sell stops right there. So shorts that can short from up here have willing sellers at a lower price.
+
+decision: 
+
+## The Inner Circle Trader - 1ea969f3f8f9ea8b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's go into uh 1-minute chart. This took place this morning. Rather aggressive sell-off. And if you look at what Actually, let's go through a 15-minute timeframe. See these relatively equal lows here?
 
 decision: 
 
@@ -11238,6 +12444,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 21ba969a5b67b511
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I don't think that's possible. Okay. So, the minor sell side is taken here. And I want you to take a look how price we're zoomed in again here, but moved over so you can see the ending run. this dive down in here, this last little piece of the run that takes us down into that overnight low.
+
+decision: 
+
 ## The Inner Circle Trader - 2205818967c1fc16
 - confidence: 0.1
 - testability: not_testable
@@ -11307,6 +12522,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Okay, I'm going to invite you all to hold that view for a moment. Now some of you it's not going to be hard for you to do that because you already believe that. You think it's buying and selling pressure. And while that's cute and very amusing to me, I want you to think about what I'm about to show you, okay?
+
+decision: 
+
+## The Inner Circle Trader - 2427c9e322c8aa7a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's not random. Okay? So, this run on buy side liquidity prior to that happening go right into this candlestick right there. That is a buy side imbalance sell side inefficiency right before the liquidity was taken during New York lunch. So, this is an algorithmic price delivery.
 
 decision: 
 
@@ -11388,6 +12612,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And I'll put the stop right here. And all I'm going to be doing is looking for it to run down to take another stab at that low. And then I'm going to try to reverse and go long and look for this buy side here. So, sell side is the draw. Where's my stop?
+
+decision: 
+
+## The Inner Circle Trader - 26dca70bb53df6c3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Number one, you're not entitled to know anything from me in advance. I'm out here doing this because I like to do it. I'm not selling you anything. I'm not a course seller, okay? I'm not collecting any money from you.
 
 decision: 
 
@@ -11679,6 +12912,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 315745062ec70edd
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But if you're never looking for it, it goes under the radar. And that's why every Tom Dick and Harry and Jane Doe educator never noticed it before because they don't believe there's a central algorithm that runs everything. They believe it's buying and selling pressures. Therefore, it must be random. It's a randomly evenly distributed random act of chaos of buying and selling.
+
+decision: 
+
 ## The Inner Circle Trader - 31b893282d8beb56
 - confidence: 0.1
 - testability: not_testable
@@ -11832,12 +13074,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 382bdb67778f0998
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That that's that's my point of failure. If if it starts putting a body above that, I I'm going to look to peel something else off. So far, it's a nice little market maker sell model selling short at the smart money reversal. Yeah, I think they're going to go back up inside that already. Got Let me draw it out to inversion in the making.
+
+decision: 
+
 ## The Inner Circle Trader - 39c54e18a704275b
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Well, before we get there, we got to cut through the chaff. Oh, right there. Sell something. You like that? Only the highest form of production around here.
+
+decision: 
+
+## The Inner Circle Trader - 39d16db7f6f07575
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We break lower and shift in market structure there and a retracement up. So you can see the 79% 62% retracement respectively. That's optimal trade entry. Uh very minimum it's got to go above the low to high. It's got to go to 50% or higher for it to be in a premium market.
 
 decision: 
 
@@ -11883,6 +13143,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Bullish. Well, it snaps up. Then we get this buy side imbalance sell side efficiency here. One single candle. Cuz it's anchored to the lowest auction.
+
+decision: 
+
+## The Inner Circle Trader - 3cada65ac8a965ee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I want you to learn it properly. The market sells off from here. Where should it sell off to? sell side here and then you want to see speed. If it can get below these lows, if it can speed up and start having elongated candlesticks to the downside, then you know it's likely to do what?
+
+decision: 
+
+## The Inner Circle Trader - 3cd5c4f8537060ee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Uh, the first book will drop in June of 2026. I will give you information on the website so that way you can get your little hands on that if you want it. Don't buy it, by the way. So, today is January 1st, 2026, and this lecture is going to be referring to from vision to execution, simplifying your process.
 
 decision: 
 
@@ -11964,6 +13242,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Good night, folks. Mhm. So, we have I noticed a sell side here that it didn't take. I'm going to use this here as inversion to go long. Just going to see if I can get that little dip down in there.
+
+decision: 
+
+## The Inner Circle Trader - 3e0418fcd7d1752b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: See how many candles are inside there? even though we went to the high of it, but because we're seeing so many candles staying in this thing and not trading down to the sell side, that to me is indicative of something's something's not right. So, if it's not right, and to be right would be taking those relative equal lows out at 26,804.
 
 decision: 
 
@@ -12102,6 +13389,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 4286430aaf747495
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And then study the third, the fourth, fifth, you know, so on until we made this high up here. Notice how it was used all in this area here. And you're going to see that there's a lot of wonderful confirmations, setups, stop-loss management ideas that could have been utilized and implemented. Lots of scalps, lots of wonderful scalps. And I teased even while I was away that look at this.
+
+decision: 
+
 ## The Inner Circle Trader - 42ec30d44c0daccf
 - confidence: 0.1
 - testability: not_testable
@@ -12135,6 +13431,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Okay, it's not just that. There's mechanisms that are used in algorithms that will turn on buy programs for that algorithm once it takes those levels out. Vice versa, when relative equal lows or a single low is taken out, it's not just simply going down there to take the sell side liquidity or sell stops. That's not what's going on in its entirety.
+
+decision: 
+
+## The Inner Circle Trader - 44bb9df72aca7683
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I'm not interested in that. I want to know what I'm looking for and then key off of a very specific price level and I'm trading against the direction of where the market's going to go. So, if I'm bearish, I want to sell short when the market's going up into some kind of inefficiency, some kind of a premium array or take out an old high. Okay?
 
 decision: 
 
@@ -12435,6 +13740,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 4fbf43a741417fe7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It need not okay for the guys out there trying to teach. You don't even know what you're doing yet. But I understand you got to get your ad revenue and sell your courses. But the uh the candlestick need not be a inefficiency. In other words, it need not have any one single pass with the candlestick.
+
+decision: 
+
 ## The Inner Circle Trader - 5026337b7dc6f0fe
 - confidence: 0.1
 - testability: not_testable
@@ -12552,12 +13866,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 53cbdcf9e431aa92
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I did where I basically called the low, how it was forming, showed you the liquidity that was available, showed you exactly when all the sell side was absorbed, and then the market was going to be permitted to trade higher, and even told you it could create all-time new all-time highs.
+
+decision: 
+
 ## The Inner Circle Trader - 53d23587961c8316
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: I don't care. Every trade you enter into isn't guaranteed and you shouldn't demand that it always goes to your target. Your target's just your best case scenario. And if you don't have a way of getting paid before it gets there to the terminus, the last bit of what it is you expect to see, it's going to be very hard for you to be profitable in the first part of your career.
+
+decision: 
+
+## The Inner Circle Trader - 545314580c791d7d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's Phil. See how fast they snatched it up out of there? So, there's a minor sell side. And see, there you go. Just don't take the stop.
 
 decision: 
 
@@ -12639,6 +13971,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, as it went into that, then I added the lines portion of the the position I wanted to assume. And then we break lower aggressively. We take out minor sell side. I took partial there. And then back up into consequent encroachment there, and I added those two contracts I took off below here.
+
+decision: 
+
+## The Inner Circle Trader - 56e95a0e25ecf202
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So this candle's what's being highlighted. It's the ICT suspension block. It's another form of buy and bounce sellside efficiency. It is not underscore not a quote unquote liquidity void. Okay, a liquidity void is when there's no trading at all.
 
 decision: 
 
@@ -12732,6 +14073,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 5883c06bc5fab37a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: seconds to the opening bell. If it drops down and stops me out, then I'll wait until 10:00 to trade. Minor buy sides uh been tagged. We want to see follow through. We don't want to see it just touch it like that, though.
+
+decision: 
+
 ## The Inner Circle Trader - 589ac889293eb54d
 - confidence: 0.1
 - testability: not_testable
@@ -12756,6 +14106,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Uh so far today it found its way up into 808. That's a birthday number for me. So that right there is the the wizard tree that I used to time that entry. And we'll go in here and give it a little little bit more detail here, okay? So this inefficiency, I'll counsel you to go and look at the previous video prior to this one and this will make sense to you, okay?
+
+decision: 
+
+## The Inner Circle Trader - 593a3953666f8ce5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In a rarity, when it affords it, it'll give you one more distribution to take out the original consolidation to a level I told you it was going to go to. Now, I already outlined in this lecture what this is, okay? It's yesterday's New York lunch when they ran buy side. When the buy side's taken, you look for the inefficiency right before the liquidity's taken. That's how you're picking it.
 
 decision: 
 
@@ -12837,6 +14196,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It's going to hold them down. Hold what down? The buying pressure. [laughter] Think about that now, Jack, okay? Think about that.
+
+decision: 
+
+## The Inner Circle Trader - 5bd224050fd2d89b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We had buy side taken. It's simple. They've raided buy side. They've left sell side intact. All part of a larger draw on liquidity that's being pulled lower across all the higher time frames.
 
 decision: 
 
@@ -12999,6 +14367,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Halfway is always always a really good general rule of thumb. Take a partial, uh be mindful that you may want to adjust your stop loss. When it gets to to event horizon, it's an event on the horizon that you must make a decision about where your stop loss is now going to be adjusted to, and are you going to take partials?
+
+decision: 
+
+## The Inner Circle Trader - 60d9e3b9b1c6bb6f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hindsight, anybody can do that part, right? So, what I want to show you now is I'm going to take off that blue box and I want you to think about what you see here. You see right there market maker buy model zoomed in original consolidation. First stage distribution second stage distribution down right into that discount by side balance outside efficiency rallies up.
 
 decision: 
 
@@ -13227,6 +14604,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 690e0c9262d7c9f9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It's simple. They've raided buy side. They've left sell side intact. All part of a larger draw on liquidity that's being pulled lower across all the higher time frames. So if that's the case, we can now look at now here's the caveat for New York.
+
+decision: 
+
 ## The Inner Circle Trader - 693424c40162246d
 - confidence: 0.1
 - testability: not_testable
@@ -13308,6 +14694,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 6c3d95e3990094a6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I always butcher the name of it up. It's old age folks. But uh anyway the buy side balance sell side efficiency here almost complete closure we have a inversion fair that's not noted and it's traded down to its low here rallies up then the consequent encroachment accumulates once more and then starts
+
+decision: 
+
 ## The Inner Circle Trader - 6c79fccaeabf0cec
 - confidence: 0.1
 - testability: not_testable
@@ -13359,6 +14754,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: didn't go there, but I would have banked if I if I get stopped out here with one more, it's still profit. If it gets me out here on a limit, it's still profit. And then I'll have one left to either take the full stop out, which I won't move anymore, or it gets down to the limit order. So it doesn't matter to me now. Like I care less.
+
+decision: 
+
+## The Inner Circle Trader - 6df392e40aeb1c71
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Uh don't I don't think that's, you know, something that people should waste time. You can clearly see I'm using the platform to type in think that 8:30 low or those relative equal lows. I think I'm going to put something as I exit there. That's uh about the equivalent of three minis on not having 30 micros. See, let's do fives.
 
 decision: 
 
@@ -13515,6 +14919,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 717a92d5f14a326e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You see that right in here. There's accumulation, second stage, reaccumulation, but in the upper half from this high down to that low, it's still trading at equilibrium. It trades down into that and then rips higher, attacking that buy side. Notice the bodies here. See how they're all more or less converging around the same level?
+
+decision: 
+
 ## The Inner Circle Trader - 71b49ecaee3ad787
 - confidence: 0.1
 - testability: not_testable
@@ -13584,6 +14997,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I was talking I touched this area here. It was really me this trying to talk about that and that high. So there's buy side trail to that. They stabbed up there and got it and then broke lure and I don't know if you hear but Piper is snoring like a lumberjack. Good gracious.
+
+decision: 
+
+## The Inner Circle Trader - 7467e79231b03762
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: and I'm not repackaging anything else but that's the excuse that you know they're trying to put out there that I'm repackaging something else and it's simply not the case I want you to think about how what I just said about here you when you have a turtle soup selloff off buy side taken. It starts to sell off. You don't need this to be a market reversal.
+
+decision: 
+
+## The Inner Circle Trader - 750aa18eebe226d2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Why why is that likely to be a draw? Okay, we'll look at that in a moment. But the market does in fact trade higher, runs up with a huge swing, gives up the ghost, goes lower, market maker sell model down into the 15-minute buy side imbalance sell side inefficiency. And why did I highlight this? Why didn't it go to to the low?
 
 decision: 
 
@@ -13668,6 +15099,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 76c21216df525a8d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: No, the logic is simply what I'm teaching you here. There has to be some kind of basis as to why that imbalance should be used. And it's because we have shifted market structure lower after buy side taken. See how all the things I've taught cumulatively over years and years and years. I've given you small pieces of it.
+
+decision: 
+
 ## The Inner Circle Trader - 778aa96f89c6fc2a
 - confidence: 0.1
 - testability: not_testable
@@ -13683,6 +15123,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And that's sweet how this rolled that right in there like an ad. I'm like a natural. So, the stop loss would have to be just above there. So, stop would be something like this. Okay?
+
+decision: 
+
+## The Inner Circle Trader - 77b94eab1276ae8a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So while these candlesticks in the range that we have here, this is actually nice. It's almost like normal market conditions, I just don't trust it. [laughter] So we're at consequent corrosion of the buy side balance sell side and efficiency. Kind of keep my eyes on the candlestick as it's breathing. There's there's like little telltale signs like that right there.
 
 decision: 
 
@@ -13749,6 +15198,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 7aa96ae06f6f4d2b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If it were bullish and it wanted to take out those relative highs and take the alltime high out, it should just run straight up from here. But because I'm bearish and I think they're going to come down for the sell side because they didn't run anything before they ran from 7:45 Eastern time all the way up to falling short of the all-time high at 26,901 3/4.
+
+decision: 
+
 ## The Inner Circle Trader - 7abc9c57e0389a14
 - confidence: 0.1
 - testability: not_testable
@@ -13764,6 +15222,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If you understand how the markets book price, they can't change these things, folks. It's it literally would undermine the whole the whole thing. Like the markets have to promote people's interest to buy and sell. So they're not going to wreck all that. They have a perfect little casino thing going on.
+
+decision: 
+
+## The Inner Circle Trader - 7afd954fceab63b1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What took place? 6:30. We had buy side taken. It's simple. They've raided buy side.
 
 decision: 
 
@@ -13974,6 +15441,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 80988c81a41e9c1f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I should have just marketed it out when it was sitting down here instead of putting the motor in. It's good enough. regarding that sell side at 805. Let's see if it can sell off here a little bit. Come on.
+
+decision: 
+
 ## The Inner Circle Trader - 80e8889c91876215
 - confidence: 0.1
 - testability: not_testable
@@ -13989,6 +15465,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: That's that's my logic, folks. Nobody else teaches that. There's a whole lot of people out there teaching it now because they see me using it and I've proven the concept works and I'm putting trades out that a lot of you can't even imagine entering at levels you can't even imagine and using stop loss management that none of you can even imagine. But that comes because of authorship.
+
+decision: 
+
+## The Inner Circle Trader - 8185c1c733ea3925
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Lower stuff. the the candlesticks. So if I'm if I'm correct, the sell side of bounce by side efficiency here, if it trades to the upside of that the wick on the up close candle right before it, um the that wick's consequent encroachment, I'm eyeballing that. It could it could trade up into that In a perfect world, it would drop heavy right here and not even come back up any higher.
 
 decision: 
 
@@ -14016,6 +15501,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Um we're being measured about what it is that we're looking for, what we're trying to do, what we're trying to accomplish. And now since we've done this, we went more time lower. Uh my interest is now does it want to reject this because now we have a minor buy side here. If you hear my wife in the background, she's decided to audition for cooking show.
+
+decision: 
+
+## The Inner Circle Trader - 82b2bf656445aa13
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: These things are calculated. They're predetermined, predestined. And when you look at how smart money was selling above these highs here and above this candlestick's closing price here and here and above this candlestick's closing price here and here and above this candlestick's closing price here and here and
 
 decision: 
 
@@ -14073,6 +15567,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 842e71024996c747
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay? And when I was a 20-year-old, when I was first learning about the markets, I thought that it was possible to do it. I thought Larry Williams was selling the high tick and buying the bottom tick all the time. He was my hero. I figured that's how he did it.
+
+decision: 
+
 ## The Inner Circle Trader - 845ebbbe79312100
 - confidence: 0.1
 - testability: not_testable
@@ -14118,6 +15621,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 853d3f76db15ee1c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And it's not just doing it once in a while. Right now, the internet's a buzz. Oh, where did this sell off come from? Nobody saw this coming. Oh, a gasp.
+
+decision: 
+
 ## The Inner Circle Trader - 857c0aa4fc24f432
 - confidence: 0.1
 - testability: not_testable
@@ -14145,6 +15657,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 863edd72e0425398
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But because I'm trying to use a little bit of experience that's on my on my side. I'm going to reach for the things like I teach. So, we probably made this morning session low here and while they have taken this buy side there I believe that this high is still reasonable and it could still go lower if it's going to be a lower closed day. That doesn't change that.
+
+decision: 
+
 ## The Inner Circle Trader - 8651e6918fc9e124
 - confidence: 0.1
 - testability: not_testable
@@ -14169,6 +15690,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I want them to leave because those are the people that are never going to get it, even with the five-minute trader versions that people sell through learning from me and then going out there and creating their little, you know, sub communities and then talk smack about me and and try to, you know, make you feel like you're part of the in-crowd that's found their way
+
+decision: 
+
+## The Inner Circle Trader - 872e36c10fac286d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay, and then we'll scrub back a little bit. Okay. So, we have buy side here buy side here and then we ran up one more time. The key takeaway is the time. So, if we look at it 9:50 and 10 your macro.
 
 decision: 
 
@@ -14649,6 +16179,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9539d1cd438dc5c3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let me connect up a little bit. Okay? So, my entry is right there on that opening price. Ta-da! It's not market replay.
+
+decision: 
+
 ## The Inner Circle Trader - 957998a15ed3bef0
 - confidence: 0.1
 - testability: not_testable
@@ -14664,6 +16203,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: These clean highs. These clean highs. Working towards buy side up here. 3400 uh let's see 3100. 7500.
+
+decision: 
+
+## The Inner Circle Trader - 95ca4ff122d9a977
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: They're selling into that. They're building large portions because they have to act like a commercial trader does in commodities. They enter early. When big positions are uh sought after, they start putting in positions early. Where do they and how do they do that?
 
 decision: 
 
@@ -14754,6 +16302,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It didn't I was dragging it. Whoop, let me get this off here. I don't want to sell. Look, it's going to fill me on the sell side. Okay.
+
+decision: 
+
+## The Inner Circle Trader - 98c75c2ba8a2eb4f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And when you understand the science, when you blend them together, all you're doing is waiting for that to agree with time. Time time. When this market turns here, it's entering a macro. This at this price, the opening price at 9:30. It's during a macro.
 
 decision: 
 
@@ -14874,6 +16431,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9d27da3cc897eb19
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And then what you want to do is look at the reference points that I teach with my PD arrays within the context of the narrative. Meaning what did it do at 6:30? Well, at 6:30 it took buy side. It's pulled down into sell side and it left this sellside liquidity pool.
+
+decision: 
+
 ## The Inner Circle Trader - 9d5d39f2e03fddc0
 - confidence: 0.1
 - testability: not_testable
@@ -14892,12 +16458,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9dd258c7cb0a48ac
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's not me. I'm not asking for your money. I am writing books, but I'm also telling you don't buy them cuz it's all on this YouTube channel. It's just for people that want to have it in print form. You know, some people just simply want it like that.
+
+decision: 
+
 ## The Inner Circle Trader - 9dee0f367377fddc
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: But the bailouts always tend to happen for them, but you can't get a bailout. >> [laughter] >> You can't get a bailout. So, we're looking for how we trade here and this big sell-off in here. You know, if we get below here do we get back up into this? Maybe.
+
+decision: 
+
+## The Inner Circle Trader - 9e077f86b3a682e8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I don't want to see all of that cibby give up the entire range. I want to see the upper portion of that. Ideally, if it wants to take sell side, it'll leave the upper portion of that big black sellside of balance by 10 efficiency open. But with those wicks, it makes it it's it's a little hard. Let me scrunch this up a little bit so you can see the relative equal lows.
 
 decision: 
 
@@ -14952,6 +16536,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Top left. And we'll make it bigger so that we can see. So that's the buy side liquidity. Okay, so we have relatively equal highs. So we know for certain that this is likely to trade up there.
+
+decision: 
+
+## The Inner Circle Trader - 9f9c65defd2d478f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: First run is here. So you cast forth a vision time for the market to run where lower. What's the nearby sell side? There. Where's it been drawing to?
 
 decision: 
 
@@ -15024,6 +16617,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: But I had so many things on my chart and the time it takes for me to annotate these things, I would miss being able to put, you know, new positions on or building this position larger put that like, which is what I did here. Okay? So, we traded above the buy side right in there and on the way down I'm catching that. And then we break lower. We have a suspension block here that's bearish.
+
+decision: 
+
+## The Inner Circle Trader - a1dc2c2fa0bb3d15
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Israel, I think that we'll see our markets trade down here. Uh that that's what I'm focusing on in on the first half of the year. Like that's my that's my target. Now, does that mean it's going to go right from here and go down there? Yeah, it could.
 
 decision: 
 
@@ -15153,6 +16755,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - a5439be4a79abe5d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, we have one, two, three stages of smart money shorting. They're staging their short positions. As the market's going higher, they're feeding that buy liquidity to the people that want to chase price higher. They keep Oh, it's going to keep going higher. You can see what they're doing with the candlestick wicks.
+
+decision: 
+
 ## The Inner Circle Trader - a5a0b07ea5e02adb
 - confidence: 0.1
 - testability: not_testable
@@ -15186,6 +16797,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Here, you can see the market hits it and I was trying to pull my my limit order while I was talking to my son. I was going to take one off at just below event horizon at a limit order sitting there and then I dragged the take profit I was aiming for putting it right up to here.
+
+decision: 
+
+## The Inner Circle Trader - a6a3f0162f2c9f22
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We can trade to the order block. I try not to overthink it to be honest with you. I just I think that they're going to go for that sell side at 805. 830 looks good, too. All right.
 
 decision: 
 
@@ -15312,6 +16932,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Okay? And we break aggressively lower. We have another octant right below the consequent encroachment of May fifth's by side of balance sell side inefficiency. And nothing in here that we can utilize and now I'm going to look for areas that take partial profits. So as we get closer to this, I teach students to try to run down equity.
+
+decision: 
+
+## The Inner Circle Trader - abfd99bccdb02343
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, we are approaching the 10:00 hour. So, using 9:50 10:10 macro. Um after a series of many up close days and if you go back to the live streams that I was doing in here um once it makes its low and takes out the sell side we were aiming for, it could then violently run right back up. And I used those words quickly to go for the relative equal highs back here.
 
 decision: 
 
@@ -15465,6 +17094,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So in here we have this drop down. That's a sell side imbalance, buy side inefficiency and they trade right back up into it here and they accumulate more shorts and it takes out that low. So every time it creates a new low I like to do things like this and you see it many times in my executions.
+
+decision: 
+
+## The Inner Circle Trader - af967e552f3313e8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's move out of the way. Just thickening this up and annotate it. Miner sell side liquidity. Yep. All right.
 
 decision: 
 
@@ -15630,6 +17268,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b46586f743c082e2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What makes them relative equal? The one to the right is slightly higher than the one to the left. So this is a strong candidate for a raid on that sell side algorithmically. That's how your eye is supposed to identify it. Okay.
+
+decision: 
+
 ## The Inner Circle Trader - b4703ca8506a7d97
 - confidence: 0.1
 - testability: not_testable
@@ -15783,6 +17430,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b8a2f9587325dc67
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Uh, not on a limit order. So, one of the things I taught is if I have a limit order and I'm near the end of a price run where I think it's been reaching for and it's close to my target, but I I see my order not get filled, I I just just to appease the discomfort that I'm feeling and just to remove that the wrestling matches inside my head that I know by experience I should do it And if I feel like
+
+decision: 
+
 ## The Inner Circle Trader - b8aab28c72ecbba7
 - confidence: 0.1
 - testability: not_testable
@@ -15810,6 +17466,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ba069977fc9b914d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The body stops dead in its tracks below it. It's allowed to wick a little bit above it and then it comes right back down. Gives it one more kiss here and then runs aggressively down to the sell side. Notice that the mechanics are simply this. the run for the buy side.
+
+decision: 
+
+## The Inner Circle Trader - ba575826d606db29
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So October 2nd, 2025, this price is what's being indicated, which now appears here on this chart. So everything at that price and above, smart money is looking for PD arrays to get short on. They're running out old highs, selling into that. They're selling into that. They're building large portions because they have to act like a commercial trader does in commodities.
+
+decision: 
+
 ## The Inner Circle Trader - ba5a78d79e4bd986
 - confidence: 0.1
 - testability: not_testable
@@ -15828,6 +17502,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - bb6bc88f014ae2dc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The orientation is when price was down here, I was expecting price to drop into it. And if you watch the older recordings, you'll see I mentioned over here and above all these buy side eventually once we get higher that it would consider that area and it it did.
+
+decision: 
+
 ## The Inner Circle Trader - bc1f3625d83e7683
 - confidence: 0.1
 - testability: not_testable
@@ -15843,6 +17526,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: That's what I'm using. Okay? So, doesn't this form a buy side imbalance sell side inefficiency after 9:00? Sure, it does. But now we have to look at where it is in deference to these levels.
+
+decision: 
+
+## The Inner Circle Trader - bceaa8ceec0a492b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Money's it's fleeting. You get it, you got it, you spend it, it's gone. But for all you out there that are selling and marketing and trying to make a name for yourself, you want legacy. You want legendary status. I don't want it.
 
 decision: 
 
@@ -15906,6 +17598,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, this looks a little toppy in here for me. It could come back down and take out those wicks just underneath my stop loss, so never never never want to pull the stop back. I've secured a payday, so I've worked for this position, and I don't want to do it on a charity basis, so I got to keep the stop where it's at.
+
+decision: 
+
+## The Inner Circle Trader - c07a50c2babbb1fc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And we'll get rid of that middle line cuz it's bothersome for me. I said anything during this time is a good opportunity to hunt the setup. Well, we have buy side liquidity pool there. Is this during the macro time? No.
 
 decision: 
 
@@ -16071,12 +17772,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - c4beed5fb04b2098
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It'll be no doubt. I know if I went on Twitter and screenshot this and posted where my stop loss would be in one candle, it would go up there and run right through it. Without a doubt, it would happen.
+
+decision: 
+
 ## The Inner Circle Trader - c53320979bce7596
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: So, because it went straight from opening at 9:30, we're part of a market maker sell model, it's likely to go lower, but not take out the original consolidation of my market maker sell model. and it's going to stop down here in a deep discount but not take the sell side liquidity. So when I first started teaching market maker models it can go up to go down and clear the original consolidation.
+
+decision: 
+
+## The Inner Circle Trader - c54a3487758da34f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, while it was trying to trade down into it, uh market it in. And also notice the Let me see if I can get this to brighten up a little bit. Sometimes when I shoot these videos on X, they're not as crisp and can't really see the I'll just do a grab the stop loss. The uh the wicks don't appear so easily in the playbacks on X. So, hopefully it'll be more clear now.
 
 decision: 
 
@@ -16131,6 +17850,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It's bullish and it's going to use that level. Then it rallies up from there to take out anyone that shorted with a stop-loss right there and came back for good measure to take out these highs with this run. And it went right up into the inefficiency that's over here part of the dealing range from here to there at that moment.
+
+decision: 
+
+## The Inner Circle Trader - c8181185579a2847
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And I was talking and the microphone wasn't on. I I've done this a lot, but uh I had to restart it and then do the uh the microphone and make sure it was picking me up. So, long story short, uh I was looking for this entry here. There's a wick down here. I was feeding the girls, so I had my phone with me and I I went long on the very next candle there.
 
 decision: 
 
@@ -16278,6 +18006,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - cc03d01f85ff7ede
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Meaning what did it do at 6:30? Well, at 6:30 it took buy side. It's pulled down into sell side and it left this sellside liquidity pool. But all these buy side liquidity pools here, here, here was rated air, we broke lower, these relative lows were taken and then we traded right back up. Did that high take out that high?
+
+decision: 
+
 ## The Inner Circle Trader - cc1b373992d10d77
 - confidence: 0.1
 - testability: not_testable
@@ -16293,6 +18030,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: We want to see the bodies stay below half of this wick in here. So notice what I've done today. Because I'm not 100% sold on the idea where the perfect entry is, I'm exploring. I'm trying to get a feel for what it wants to do because we're Monday. We have a huge enormous amount of volatility coming in on Tuesday and Wednesday.
+
+decision: 
+
+## The Inner Circle Trader - cc753105ceb52d13
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: stopped down from uh 9:05. And so I believe that we'll fill Billy that proverbial market maker that everybody says doesn't exist. Selling short inside of that last suspension block. It's a bullish up close candle and I'm I'm interested in seeing this thing break down aggressively. We can trade to the order block.
 
 decision: 
 
@@ -16332,6 +18078,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - cd47f4389e2bbcec
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It's just this is me getting in sync. Okay? So, these are the levels I'm watching and what I'm looking for as it pertains to inefficiencies, buy side, sell side, and the range that we're trading within. I favor presently another run lower. But, if I'm proven wrong, then obviously, you know, we'll take another look at it.
+
+decision: 
+
 ## The Inner Circle Trader - cd491dab21edf283
 - confidence: 0.1
 - testability: not_testable
@@ -16347,6 +18102,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So I want to start like trying to trim some of this off and just simply use these levels here. Once it gets to it, treat it just like it's a sell side imbalance I'm sorry, sell side liquidity.
+
+decision: 
+
+## The Inner Circle Trader - cd8d1da0330a5d20
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay. So here we have this portion here at this candlesticks closing price and anything above it they're going to be utilizing premium arrays and selling short above old highs because they have deep pockets because they are essentially agents of the market where they're literally privy to certain things. They don't have to have the same concerns that you have to have.
 
 decision: 
 
@@ -16383,6 +18147,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I'm I'm at the range. I'm aiming down range. And this is where I'm going to get the the best target hit. But, I want to be able to take something home. I want to take the assailant down.
+
+decision: 
+
+## The Inner Circle Trader - ceb6487fc3ab4f86
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Much in the same vein, we're looking at the pound dollar. We had a high here. Took out the sell side. Ran up. Sell side is resting below here.
 
 decision: 
 
@@ -16629,6 +18402,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - d5573300482154fc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I I haven't read anybody's books. I get excerpts and things that people purchased from these writers that are pariting me, but they're not even doing a good enough job of doing it correctly and they're twisting it and and trying to make it something of their own and they're putting my name on their book cuz it's a draw. It's going to make people want to buy it. Just don't do that, folks. Okay?
+
+decision: 
+
 ## The Inner Circle Trader - d5cd88eedb6bf254
 - confidence: 0.1
 - testability: not_testable
@@ -16764,6 +18546,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - d9d0d656703b9703
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That is a buy side imbalance sell side inefficiency right before the liquidity was taken during New York lunch. So, this is an algorithmic price delivery. It's not buying pressure. Just as much as it's not selling pressure to drove it down. This individual candlestick, now look at look at the data up here, okay?
+
+decision: 
+
 ## The Inner Circle Trader - d9debbf32122ae02
 - confidence: 0.1
 - testability: not_testable
@@ -16773,12 +18564,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - d9ea477a05bb8c5d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay. So that is this. You can see that's where my exit was there. So there's a little bit of practice today. This obvious was demo.
+
+decision: 
+
 ## The Inner Circle Trader - da3f24c91a8cecf7
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: >> [laughter] >> The perils of live executions. So, it basically gave me very close to either horizon. I wanted to take one off there, and then move my take profit there. So, um that was user error on my part. I was trying to drag it up.
+
+decision: 
+
+## The Inner Circle Trader - da4f059ba6494127
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It can't muster up the strength to get into a run to make a higher all-time high. And we've had three stages of smart money shorting. This price that is too far to the left is the old buy side. It trades above it here. That's your first indication that we laid down a body and a closing price at a all-time high.
 
 decision: 
 
@@ -16899,6 +18708,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - df8763c7d256c3b4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay? So, price trades up here. There's that inefficiency from yesterday's lunch New York lunch 2-hour window the buy side was tagged and and rated. There was a two price points I told you to be mindful of. And it runs up into it.
+
+decision: 
+
 ## The Inner Circle Trader - df9a6d32c306f47c
 - confidence: 0.1
 - testability: not_testable
@@ -16998,6 +18816,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - e3abc836ccba816e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: by 6:30 and get a feel for what the market was done. What does that look like and what do I mean by that? Well, just be mindful that this is the low with sell side and we had this retracement here. What just took place buy side buy side with this run up in here. Okay.
+
+decision: 
+
 ## The Inner Circle Trader - e3caeab2c5858101
 - confidence: 0.1
 - testability: not_testable
@@ -17040,6 +18867,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And then we worked higher. And then once we broke this high, it went right into an efficient buy model. Or buy program rather. What is that? It stays in very short little candle ranges, but just keeps building higher and higher.
+
+decision: 
+
+## The Inner Circle Trader - e4a7acaebe2a31b1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: John Murphy would love to see this highlighted on social media it's a perfect bearish penant they occur sometimes you know sometimes they're there breaks lower and then just fizzles out into the low going into the close of today. Now, why did this run up here like that and then sell off? What makes that happen?
 
 decision: 
 
@@ -17124,6 +18960,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - e744e28972ae22c5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So the recording wasn't possible and the idea of trading down into that level there and then I wanted to see does it repel price there. Do this inefficiency here on a one minute chart for March delivery. get the consequent encroachment level and you'll see it trades right to there and my exit price is right to the tick on the consequent encroachment level. That's what that price is.
+
+decision: 
+
 ## The Inner Circle Trader - e7a3f8c831372a34
 - confidence: 0.1
 - testability: not_testable
@@ -17184,6 +19029,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: are available to them for sellers that they can buy from because if you're short here to get out of their short position, what do they have to do as smart money? They have to buy it back. And they get the difference between the entry at a high price and the low price and the short position's profitable in that regard.
+
+decision: 
+
+## The Inner Circle Trader - ea58f3fcc216bdfb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So the market drops aggressively after taking that low out and then clears the AM session regulatory hours low and just dives lower moving forward and offering the remainder of the day. You can see inversion fair got us used the consequent encouragement there sells off fair got there used that sell off consolidation
 
 decision: 
 
@@ -17373,6 +19227,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: You don't have the experience of recognizing it. That's what it does. So, when you move your stop loss and you lock in some measure of profit, if you just watch the live streamers and and some of my students still have this little bit of a an issue, if they move their stop loss and it starts to go towards their stop,
+
+decision: 
+
+## The Inner Circle Trader - ef2d4cf69de09618
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You can see where the levels were, what I was aiming for. I had a limit order down here and I'm telling you how I would have managed it. And it wasn't until it got back up into this buy side and efficiency. Now, post New York lunch, again, same thing here. Here is 1:30 Eastern time.
 
 decision: 
 
@@ -17646,6 +19509,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - f6d804eb86e56b62
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay? You're you're you're not using the correct vocabulary. But it hits it beautifully here and it starts drawing down to the sell side here down to the uh consequent encroachment of the higher time frame ranges that we graded and then created a sellside liquidity pool here and now we're entering another time window. It's the what? The New York open kill zone.
+
+decision: 
+
 ## The Inner Circle Trader - f6e631559e575fa8
 - confidence: 0.1
 - testability: not_testable
@@ -17781,6 +19653,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - f95f59df0b9f85b1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Market trades up. It's all out of bed. three stages of smart money selling above an all-time high indicated by failure by the body's not making any headway above consequent encouragement. If it would have been above it then we might have to make a higher high but it's not. And I taught you this.
+
+decision: 
+
 ## The Inner Circle Trader - f9994f753e3bf0a5
 - confidence: 0.1
 - testability: not_testable
@@ -17844,6 +19725,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - fba600f5f9caca72
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We have a higher close price than the previous one. See that? So now above that price and higher up to here, Smart Money is looking for PDAs, old highs to sell into when it goes above it or trading back up into premium arrays. They're selling short inside that area. And then finally, we have this closing price here.
+
+decision: 
+
 ## The Inner Circle Trader - fbb4aadf12c0029d
 - confidence: 0.1
 - testability: not_testable
@@ -17859,6 +19749,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: um you watched me do a trade and I executed on it and I highlighted and brought your attention to this buy side of balance sell side of efficiency and I have a lecture that talks about why I chose that so I won't take your time out with that but we we drew down into that consequent encouragement I took some profits there and got stopped on the final single contract
+
+decision: 
+
+## The Inner Circle Trader - fd378aadf7f9cf27
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And it dug into this inefficiency that's shaded in blue. So if it's going to trade down lower, we have to consider this wick before we even consider this low being taken out and trading to consequent corrosion of this pos balance sell sign efficiency. And yes, that's why this is titled ICT advanced liquidity concepts.
 
 decision: 
 
@@ -17898,6 +19797,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - fe173c686a646c7b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There's not one algorithm that runs everything with the same tentacles and everything at the same time. But every instrument is ran algorithmically and it's ran by a price engine that is completely and utterly controlling price. And the illusion is you think buying and selling pressure causes these fluctuations to move price higher and lower. It's not.
+
+decision: 
+
 ## The Inner Circle Trader - ff189895d3079103
 - confidence: 0.1
 - testability: not_testable
@@ -17916,12 +19824,345 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ff504c2841ce9931
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: >> [laughter] >> I I was looking at I woke up and I felt like the Lord told me show the chart. And there it was. So, there's your entry. And then there's the close of that. It's actually not showing that arrow.
+
+decision: 
+
+## 罗尼交易指南 - 1a25ee62ad6f9a88
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6% 看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了 你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些 如果跌破怎么办 不用怕 也不要去追空38.2 然后下面50 然后在下面就是1.8 逐步的找位置继续去做多就行了 就这么简单 听明白了 我每天帮你们把交易计划做好 你们要做的就是严格的去执行 就行了 带好这损空超营的仓位
+
+decision: 
+
+## 罗尼交易指南 - 403a17151899fc0f
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 确定了这个直线之后 这两个地方不是你的进场位 当然这个地方也能进 这是水平支撑的位置进行 然后就是这里的一次 对吧 现在复营继续持舱 然后短线的日内短线就是前高阻力带这一些短空 你在这就能抓到这根影线 整体方向上来看这个地方大概就是要被突破的 或者是回来调整调整然后再突破 基本上还是保持多多思路 没有其他选项 听明白了 即便是这跌破尽量不追空 你要做的就是等它跌到这儿 继续去做多 听懂了不 没听懂一定多看几遍 再来看一下Near这个产品 这我们可就太舒服了 一路上从这儿走多多多多多多上去
+
+decision: 
+
+## 罗尼交易指南 - 443e3ff914af1ef4
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了 你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些 如果跌破怎么办 不用怕 也不要去追空38.2 然后下面50 然后在下面就是1.8 逐步的找位置继续去做多就行了 就这么简单 听明白了 我每天帮你们把交易计划做好 你们要做的就是严格的去执行 就行了 带好这损空超营的仓位 再看黄金 黄金最近一直在横盘 没有太多的动静 这里还来回扫来扫去的 周围的飞龙也是上下乱串
+
+decision: 
+
+## 罗尼交易指南 - 5edabfe3ba15f6dc
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 大概率本周不会有特别大的波动 除非一些什么基本面事件的影响 OK 再来看一台和比特币一模一样 整体上还是延着趋势线正当上行 你要做的依然还是考虑 先在区间正当调整 然后就是大阳线突破 继续看多就好 好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了 没接到的也不用担心 有可能会再给你一次 再给你一次会更深一点 你去更低一点去接就好了 整体方向BCH最近还是一个相对偏正当上行 我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片
+
+decision: 
+
+## 罗尼交易指南 - 8e568846951e8e25
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 短期的目标给那时候前高嘛 前高破了就再往上看 线阶段就继续往上看前高就行了 来再看一下ETC 这个产品今天群里有人问 目前来讲价格正在测试这个关键支撑位 上一次是在这里 对吧 一个标准的回彩动作 现在又来采第二次 这当然是一些短多的交易机会 然后这个地方我们可以去拉一个费波的回调线 你会发现价格基本上是来到了50%的回调位 就这一片区 这一片区 来到这测试的时候 比如说下一次稍微更深一点 测试你可能就能进场 好吧 再往下就留11.8 反正就这两个位置 大多数的产品 在这两个位置都会有一些比较明显的反转的行情
+
+decision: 
+
+## 罗尼交易指南 - 97e0644acf615bcb
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 一个标准的回彩动作 现在又来采第二次 这当然是一些短多的交易机会 然后这个地方我们可以去拉一个费波的回调线 你会发现价格基本上是来到了50%的回调位 就这一片区 这一片区 来到这测试的时候 比如说下一次稍微更深一点 测试你可能就能进场 好吧 再往下就留11.8 反正就这两个位置 大多数的产品 在这两个位置都会有一些比较明显的反转的行情 好 继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位
+
+decision: 
+
+## 罗尼交易指南 - 9b7cbbdd583bfe8b
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 这个产品今天群里有人问 目前来讲价格正在测试这个关键支撑位 上一次是在这里 对吧 一个标准的回彩动作 现在又来采第二次 这当然是一些短多的交易机会 然后这个地方我们可以去拉一个费波的回调线 你会发现价格基本上是来到了50%的回调位 就这一片区 这一片区 来到这测试的时候 比如说下一次稍微更深一点 测试你可能就能进场 好吧 再往下就留11.8 反正就这两个位置 大多数的产品 在这两个位置都会有一些比较明显的反转的行情 好
+
+decision: 
+
+## 罗尼交易指南 - bf9aaf600946f5a7
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片 交易密集去这里 下一个BnB同样最近在日线图级别已经基本完成空转多 最近还是一个非常漂亮的正当上行 4L级别沿着趋日线正当上行 你要做的就是测试趋日线去做多 就非常简单了 对吧 趋日线有两个低点 确定了这个直线之后 这两个地方不是你的进场位 当然这个地方也能进 这是水平支撑的位置进行 然后就是这里的一次 对吧 现在复营继续持舱 然后短线的日内短线就是前高阻力带这一些短空 你在这就能抓到这根影线
+
+decision: 
+
+## 罗尼交易指南 - c3b13ee333c62b70
+- confidence: 0.8
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑 找到关键的位置再去做多 明白了 尽量不追空 如果这冲上去的话 短期会在这调整 我再冲上去就可以去追多了 你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上 每天坚持打卡 有问题 评论区去提问 在咱们群里的朋友 群里随时提问 然后再看原油 原油险阶段就在这调整吧 这个我上一次已经说了
+
+decision: 
+
+## 罗尼交易指南 - c9df38e411fb0191
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 看到没 逐步的力度地界 所以本周很有可能也是收阳线 但是收一个小小的养现 或者说小音线 或者说十字形 大概率本周不会有特别大的波动 除非一些什么基本面事件的影响 OK 再来看一台和比特币一模一样 整体上还是延着趋势线正当上行 你要做的依然还是考虑 先在区间正当调整 然后就是大阳线突破 继续看多就好 好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了 没接到的也不用担心 有可能会再给你一次 再给你一次会更深一点 你去更低一点去接就好了 整体方向BCH最近还是一个相对偏正当上行
+
+decision: 
+
+## 罗尼交易指南 - ca5aeb67d673df69
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 交易密集去这里 下一个BnB同样最近在日线图级别已经基本完成空转多 最近还是一个非常漂亮的正当上行 4L级别沿着趋日线正当上行 你要做的就是测试趋日线去做多 就非常简单了 对吧 趋日线有两个低点 确定了这个直线之后 这两个地方不是你的进场位 当然这个地方也能进 这是水平支撑的位置进行 然后就是这里的一次 对吧 现在复营继续持舱 然后短线的日内短线就是前高阻力带这一些短空 你在这就能抓到这根影线 整体方向上来看这个地方大概就是要被突破的 或者是回来调整调整然后再突破 基本上还是保持多多思路
+
+decision: 
+
+## 罗尼交易指南 - d79749c6b0df7319
+- confidence: 0.8
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了 没接到的也不用担心 有可能会再给你一次 再给你一次会更深一点 你去更低一点去接就好了 整体方向BCH最近还是一个相对偏正当上行 我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片 交易密集去这里 下一个BnB同样最近在日线图级别已经基本完成空转多 最近还是一个非常漂亮的正当上行 4L级别沿着趋日线正当上行 你要做的就是测试趋日线去做多 就非常简单了 对吧 趋日线有两个低点
+
+decision: 
+
+## 罗尼交易指南 - 57c899c4924ff87a
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 然后小周期也是一样在这个区间去看震荡 听明白了 其他的不用多说 我每天讲的都是四小时即日前的大方向上面给你们订明白 关键位置都会交代清楚 新朋友刚刷到的点点关注 有人好问题评论区随时问 在咱们社区内部的有问题群里之前还透过问就行 再看一下RPCH 这个机会我们给了很久了 神明支撑 对吧 这里的关键位置 这波回调下来在这 考虑做多 这个极限位置你是接得到的 现在复营局持舱 可以拿一拿 然后害怕的 就是怕的其实就是这个阻力位 对吧 害怕的利润回土这种情况 你就可以先落袋 短期有可能会在这挣到 留一点层位吧 看看如果有一个人要先冲上去
+
+decision: 
+
+## 罗尼交易指南 - 642934b6d6fc92f6
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: weekly
+- quote: 考虑做多 这个极限位置你是接得到的 现在复营局持舱 可以拿一拿 然后害怕的 就是怕的其实就是这个阻力位 对吧 害怕的利润回土这种情况 你就可以先落袋 短期有可能会在这挣到 留一点层位吧 看看如果有一个人要先冲上去 你可以局持舱一下 持舱拿到什么地方呢 很简单 我们从这一波拉一个肥胖大气的回调线 现在是B23的6压程 上面第一个位置就是38.2 这个转换位 第二个位置就是这个小高点50% 好吧 如果能来到这些位置你就落带 顺便反手做个控 再看一下LightB 同样关键的位置早就给你们了 纯送行情 这里的多单附近就继续持舱
+
+decision: 
+
+## 罗尼交易指南 - 71fcc0b049093d13
+- confidence: 0.75
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 大概率本周的比特币就是收一个小信心了 或者说小阳线小K线没所谓 总之未来的几周都极有可能持续在这儿横着 这也是我们非常想看到的一个情况 等到12月中旬我们在法理 好不了 来继续往下说了 再看一下一台坊 一台坊目前的一个情况跟比特币一模一样 只称为还是称这日线图水平之称 我们在这上一次做多 下一次如果再来你就继续在这多就行了 然后小周期也是一样在这个区间去看震荡 听明白了 其他的不用多说 我每天讲的都是四小时即日前的大方向上面给你们订明白 关键位置都会交代清楚 新朋友刚刷到的点点关注 有人好问题评论区随时问 在咱们社区内部的有问题群里之前还透过问就行
+
+decision: 
+
+## 罗尼交易指南 - 8f7c395a33402898
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: weekly
+- quote: 关键位置都会交代清楚 新朋友刚刷到的点点关注 有人好问题评论区随时问 在咱们社区内部的有问题群里之前还透过问就行 再看一下RPCH 这个机会我们给了很久了 神明支撑 对吧 这里的关键位置 这波回调下来在这 考虑做多 这个极限位置你是接得到的 现在复营局持舱 可以拿一拿 然后害怕的 就是怕的其实就是这个阻力位 对吧 害怕的利润回土这种情况 你就可以先落袋 短期有可能会在这挣到 留一点层位吧 看看如果有一个人要先冲上去 你可以局持舱一下 持舱拿到什么地方呢 很简单 我们从这一波拉一个肥胖大气的回调线 现在是B23的6压程
+
+decision: 
+
+## 罗尼交易指南 - 940b1c85197f2d12
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 对吧 现在复营继续持舱 然后短线的日内短线就是前高阻力带这一些短空 你在这就能抓到这根影线 整体方向上来看这个地方大概就是要被突破的 或者是回来调整调整然后再突破 基本上还是保持多多思路 没有其他选项 听明白了 即便是这跌破尽量不追空 你要做的就是等它跌到这儿 继续去做多 听懂了不 没听懂一定多看几遍 再来看一下Near这个产品 这我们可就太舒服了 一路上从这儿走多多多多多多上去 日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6%
+
+decision: 
+
+## 罗尼交易指南 - ac3aa5e55b271abe
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 没有其他选项 听明白了 即便是这跌破尽量不追空 你要做的就是等它跌到这儿 继续去做多 听懂了不 没听懂一定多看几遍 再来看一下Near这个产品 这我们可就太舒服了 一路上从这儿走多多多多多多上去 日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6% 看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了 你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些
+
+decision: 
+
+## 罗尼交易指南 - b3cae8805603a6d4
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 无论它向右边横盘调整也好 还是回来 测试我们下面的50和61.8 两个位置 无论怎么样走 我们始终还是保持一个看多的思路 然后4小时级别 这个地方有人说 能不能去修正一根曲直线 当然可以 如果你这么修正去看的话 那就是测试趋势线的时候 也是你可以去进场的位置 你明白了 总之现在依然是偏多 这样的横盘恰恰说明了 这个空头的力度是不够的 来再看一下HIP 这个我不说了 昨天前天已经都给你们位置了 对吧 该进场就进场做好计划 剩下的就是考你的执行力了 每天我都在帮你们做教一计划 只需要点上关注 每天坚持打个卡 对吧
+
+decision: 
+
+## 罗尼交易指南 - b4420dcdad8697b1
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 很有可能就会借数据往下砸 听明白了 这个到时候我们飞龙当天再说吧 再看一下悠悠 悠悠标准动作看到没 测试区域是否反弹几个 然后特意跟大家抢掉这里的跌破 不要去追空 下方空间是比较有限的 还是稍微忍耐一下 然后现阶段的这个地方可能会多次测试 甚至是跌破 不用太在意 跌破之后也是不太建议追空 等到下面这儿去做多会好一点 听明白了 然后真正的想要开启多头 可能需要在网上把这测试 回来重来再往上看 然后再去碰牵高 再往上突破 这样的一个流程 没看懂的多看几遍 多看几遍 我还看不懂 你就算拉倒吧 咱们可能没什么缘分了
+
+decision: 
+
+## 罗尼交易指南 - bef1c8118ce85ddb
+- confidence: 0.75
+- testability: partly_testable
+- assets: CL
+- timeframe: 4h
+- quote: 你会发现价格就在四小时级别布林带 区间里面去调整 线阶段就是依然看震荡调整 但整体上这一段还是相对偏空一点点的 有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑 找到关键的位置再去做多 明白了 尽量不追空 如果这冲上去的话 短期会在这调整 我再冲上去就可以去追多了 你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上 每天坚持打卡 有问题 评论区去提问 在咱们群里的朋友 群里随时提问 然后再看原油
+
+decision: 
+
+## 罗尼交易指南 - faa8e1b4f8f034ed
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 没听懂一定多看几遍 再来看一下Near这个产品 这我们可就太舒服了 一路上从这儿走多多多多多多上去 日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6% 看到买多次测试的一些做多的机会 现在短期认为价格在高位 这个箱体里面去做一个横盘调整就行了 你要做的就是 试试支撑 做多上面做留位做空 然后整体上还是偏多 所以底部做多 肯定比上面做空更有信心一些 如果跌破怎么办 不用怕 也不要去追空38.2 然后下面50 然后在下面就是1.8 逐步的找位置继续去做多就行了
+
+decision: 
+
+## 罗尼交易指南 - ff03435931ee88ca
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 然后现阶段的这个地方可能会多次测试 甚至是跌破 不用太在意 跌破之后也是不太建议追空 等到下面这儿去做多会好一点 听明白了 然后真正的想要开启多头 可能需要在网上把这测试 回来重来再往上看 然后再去碰牵高 再往上突破 这样的一个流程 没看懂的多看几遍 多看几遍 我还看不懂 你就算拉倒吧 咱们可能没什么缘分了 然后小时务交流也是 随时欢迎大家来找我 好了 那今天我们的陆续策略就这么多东西 我是王岭 我们明天见 拜拜
+
+decision: 
+
+## 罗尼交易指南 - ff4b14cfb93fdcc6
+- confidence: 0.75
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 对你的交易白还无一历 来先看一下比特币 BB线阶段的一个状态 我们之前是从这里到这里 我们拉了一个飞波对吧 目前是价格回彩到38.2 然后急速拉长 这一段你可以重新去拉一个回调 比如说直接从底部拉到顶部 目前你会看到这一波 如果继续下行回调测试事 正好是测试2.6的位置 之前飞驳的用法怎么社群也讲过 极速拉升区就在这 如果测试到这真的发力 可能就是一个非常快的一个动作了 当然在这一个小区间内 从这你也可以看得到 这一波回调下来正好50%附近 所以这个地方是一个非常适合我们做多的位置
+
+decision: 
+
+## 罗尼交易指南 - 3ca1ca6af966804b
+- confidence: 0.7
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 我们随机应变就行了 不用一根筋死闹筋 你每一个进场都一定是控制好仓位的 对不对 都一定是带好直损的 这就是前提啊 所以说直损不可怕 明白了 损了就损了 下一个地方找位置继续做就行了 把之前亏损的再转回来就可以了 再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊 目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做 对我们在下面已经做了五十次了 然后4小时级别和1小时级别 那暂时在走这样的一个正当下行的次序
+
+decision: 
+
+## 罗尼交易指南 - 64b86e8e6cc11d60
+- confidence: 0.7
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 测试你可能就能进场 好吧 再往下就留11.8 反正就这两个位置 大多数的产品 在这两个位置都会有一些比较明显的反转的行情 好 继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位 当然这里有可能会被跌破 往下还是一样 61.8
+
+decision: 
+
+## 罗尼交易指南 - 27555f0a5ebd727b
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 不等于你现在可以先去做个空 有很多小可爱们就喜欢在这 老实说了 要跌下来我先空一下多少再多 不要去空 听明白了 第一空间有限第二盈亏比很差 第三它可以不掉下来直接上去 所以不要干这个事情 这是风险极大的事情 来到这再去做多 这才是低风险的 好不好 你如果有上面的空单 你持仓日可以的 但是现在不要往里去追控 等下面关键位置到了 再去进城做多 来看一下TRX产品经常是跟着整个市场反正来 最近整个市场我下桌或者震荡 它乔米密的日线图在往上涨 这个产品的周线图级别 这里的一个关键支撑位
+
+decision: 
+
+## 罗尼交易指南 - 311e7f5e770329f0
+- confidence: 0.65
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 这个地方在小级别 比如说小石图 其实是可以修正一根下上趋势线 对吧 有可能今天会挣得更窄 会在这挣 那当然再来一次这里 你又能再去做一个小断夺 一旦有幸来到这 对吧 这个阻力带和趋势线 双重压制的位置 你到时候在这可以继续再去扩 回了吧 要四小二级别 我们昨天视频也讲了这个地方如果跌破之后 你要做的就是下面支撑位去做多了 就这么简单 好吧 教育没那么难 然后还在外部徘徊的朋友们 专业时间 我们社区门槛相当的低 其实相当于是零门槛了 本来就非常低 再加上各种福利活动的回馈 而且是终身的社区 随时你都是 可以加入
+
+decision: 
+
+## 罗尼交易指南 - 5f1019e7fd8c2d66
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 这就是前提啊 所以说直损不可怕 明白了 损了就损了 下一个地方找位置继续做就行了 把之前亏损的再转回来就可以了 再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊 目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做 对我们在下面已经做了五十次了 然后4小时级别和1小时级别 那暂时在走这样的一个正当下行的次序 是那就是非常健康的一件事情 来到这儿 对吧 去做 然后1小时级别 那有人说这里能不能去看一个正当下行通道
+
+decision: 
+
+## 罗尼交易指南 - 8be74aa9b28ce516
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 来先看一下比特币 4小时1小时依然是在这样的区间内区正当调整 你要做的永远都是区间的下轨 只成为去做多上轨阻力位做空 昨天我们这里的机会继续持舱又转前了 现在看来比特币好像又要回调的意思 不用管他这么会跳 你要做的就是来了 你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段 从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办 建议来到最少50% 或者说再往下来到61.8% 两个位置 再去考虑解读 好吧其他就不用管他了 然后网上突破是最好的 这是我们最想看到的突破完成直接追
+
+decision: 
+
 ## 罗尼交易指南 - a0570f6d7d2cdf46
 - confidence: 0.65
 - testability: partly_testable
 - assets: ETH, BTC
 - timeframe: 1h
 - quote: 看一个上方的小区间的一小时震其实这个地方反而是可以适合做小短多的那我就这样极大概率上可能是撑不住啊很 有可能会继续往下走然后如果继续往下走的话目标怎么看左边这几个地点 12 34 往下看就行了明白了眼睛往左边看啊这几个地点的位置逐个去往下看当然最有效的就只有一个啊最近有效的就是一 个也就是认为价格在这个区间调整也就是认为价格在这个区间的调整这一波掉下来第一目标你可以只看到这里东西 回了吧这是以太坊啊随着比特币一起在这里走然后再看一下售四小时级别之前的一个前期低点完成跌破啊在这儿第 一次跌破回踩往下走对吧然后第二次回踩在这儿同时测试了这个下降趋势线然后好景不长啊然后好紧不长啊稍微回
+
+decision: 
+
+## 罗尼交易指南 - a77ea52433f022ce
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段 从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办 建议来到最少50% 或者说再往下来到61.8% 两个位置 再去考虑解读 好吧其他就不用管他了 然后网上突破是最好的 这是我们最想看到的突破完成直接追 如果回彩继续往上上车就行了 再看一代网同样的道理 水平之声还在这震荡 你看这里昨天又搞了一下 对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过
+
+decision: 
+
+## 罗尼交易指南 - c1d0dcab0b6b0f64
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 对吧 然后后面这里的新的低点的台上 在加速上让我们需要去修正一根趋势线 甚至到这儿你想要修正也行啊 还能修正一根趋势线啊 但是这样的修正意义不大 在上一次测试之后就直接跌破啊 所以这个不用去理他了 呃现在要等的就是 比如说价格据凶下凑来测试趋势线 然后我们再去做多 或者说它是一个横盘的情况 据凶右边走 然后再去做多 明白了 然后这一段同样 你可以拉出一个飞波的回调线 目前这里是50%回调位 往下走一点 如果斜率再稍微放缓一点 可能就是测试61.8这样的一个位置 等一等 到位置了 再去动手
+
+decision: 
+
+## 罗尼交易指南 - cf879f6d96706c55
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 跟大家讲一下 然后另可在日线图级别 有一个空转多的一个走势 来到38.2回条位之后 现在开始往下走 然后这一段已经是一个震荡上行 4L级别我们已经看一个震荡走波了 线阶段正在测试前期高点 这里的一个标准的支撑阻力转换 对吧 就是第一次这已经有一些进场的机会了啊 然后这个4小时级别可以去画一个趋势线啊 那第一个趋势线应该是这样去画 对吧 然后后面这里的新的低点的台上 在加速上让我们需要去修正一根趋势线 甚至到这儿你想要修正也行啊 还能修正一根趋势线啊 但是这样的修正意义不大 在上一次测试之后就直接跌破啊 所以这个不用去理他了
+
+decision: 
+
+## 罗尼交易指南 - e1d0f7dd529080ab
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 明白了 还是相对偏空 之前这个趋势线往上尝试突破好一次 可能全部回来了 然后整体来讲 这就个高点还是依然往下走 所以依然还是相对偏空 对于没上车的想要再去进场做多的 我更建议你等他再叠一点 来到这一波的61.8毁条位 再去考虑进场 好吧 再看一下白银一样 色尔知称位称着 这跟弹银线跟昨天一样 跟黄金一样 对下来撑住 然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破
+
+decision: 
+
+## 罗尼交易指南 - e7e0debe0ddbe23e
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: Hello 大家好我是Rony 我们今天来看一下这几个产品 今天有很多重点注意事项 建议完整观看 来先看一下比特币 4小时1小时依然是在这样的区间内区正当调整 你要做的永远都是区间的下轨 只成为去做多上轨阻力位做空 昨天我们这里的机会继续持舱又转前了 现在看来比特币好像又要回调的意思 不用管他这么会跳 你要做的就是来了 你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段 从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办 建议来到最少50% 或者说再往下来到61.8%
+
+decision: 
+
+## 罗尼交易指南 - ff2addc9a22879b7
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 然后收回来一个小小的影线 如果今天这一根能收出一根阳线啊 把它给吞掉或者说完全一样 这种状态 那基本上还是认为他依然会继续横盘 明白了啊 但是从4小时现在的结构来看 虽然是横盘震荡 但是还是相对偏空一点点的 明白了 还是相对偏空 之前这个趋势线往上尝试突破好一次 可能全部回来了 然后整体来讲 这就个高点还是依然往下走 所以依然还是相对偏空 对于没上车的想要再去进场做多的 我更建议你等他再叠一点 来到这一波的61.8毁条位 再去考虑进场 好吧 再看一下白银一样 色尔知称位称着 这跟弹银线跟昨天一样 跟黄金一样
 
 decision: 
 
@@ -17943,12 +20184,345 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 0e3de35795f45a60
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: 需要再还几周 也就是说如果周线时候小银小阳线在这一片活动的话 比如说小周期 小石头级别你可以看到上方这个交易密集区的阻力带 以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会 然后如果往上也是有一些小做空的机会 想要强势反弹 目前还不够长 所以你就保持一个短线的去建交易就行了 明白了 这是本周 比较比较中心思想操作思路 没有破之前 你就不要觉得它会跌破之类的 这个地方要破 就需要周线突的这样的打阴线 你再认为跌破 否则没出现 就别想这个事儿 再看一代同样的道理 正在测试前级地点
+
+decision: 
+
+## 罗尼交易指南 - 0f7465e59bc116c5
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 有点转多的迹象了 然后线接团在四二级别走了一个 稍微的重高之后的正当下行回落 重点关注这里 这个支撑阻力转换 然后一级 这个商商区支线的一个 双重支撑位置 好吧现在去等 等他来这儿 然后 清场就行 就明白了 然后前期这个高点 短期你可以认为这一片 横盘整理 如果钱够这儿 晚上再突破 那就继续往上看 再看一下狗币 现在群里有人来点布 这好久没讲他了 在日线突破四小时的区域线被突破之后 我们在这回彩做多回彩做多 然后现在这个上上区域线 四小时级别的我们继续拉出来 两个电我们确定了区域线
+
+decision: 
+
+## 罗尼交易指南 - 36756310ad557a4a
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC, BALL, GOLD
+- timeframe: daily
+- quote: 你们都可以去尝试 再看一下这个原用 这更简单了 对吧 整体区日线我们都画了 因为这个位置跌破的时候 说了不要去追空对不对 下方空间有线啊 这趋势线就是你做多的位置 现在浮音可以继续持藏 当然这个地方你也可以看到 一根三角趋势线的压制 所以你看到这回调了 然后这个地方呢 你可以认为啊 今天会被压住 继续在这调整 看明白了 想要继续重新回上去 可能会测试一下 再发力 重点关注这个高点突破 在网上看直接就奔向前高了 这是原有目前的状态 整体依然偏多找支撑去做做就行了 好了
+
+decision: 
+
+## 罗尼交易指南 - 37ee98be8125faa0
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 可以稍微挂低一点 看看能不能接到一根针 好吧 这个一个小技巧啊 对于这个产品来讲 经常会有那么几根针 差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线 价格现在在网上反弹 对吧 你要去做空的位置 找38.25 161.8 这几个位置能测试 你再去做一些小空 听明白了其他的 目前没有交易聚会了 来继续看一下黄金 我们今天呢 昨天如期下行
+
+decision: 
+
+## 罗尼交易指南 - 3826ec2fa0489aeb
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 来自看来特别同样 水平支撑 对吧日线图级别的支撑位还是蛮准的 关键支撑有多单的话 你现在的支损就必须避开这根影像往下放 这是我之前教你 不放支损的方式 你稍微会放一点 这个影像也不会扫掉你 现在如果没进场了 想进场的这个影像就是你的参考点往下放 好吧 能接受再去做啊 时成为没破之前就别猜他会跌破 你永远做的都是 时成为的多啊 好
+
+decision: 
+
+## 罗尼交易指南 - 3954d5e44be0e178
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 清场就行 就明白了 然后前期这个高点 短期你可以认为这一片 横盘整理 如果钱够这儿 晚上再突破 那就继续往上看 再看一下狗币 现在群里有人来点布 这好久没讲他了 在日线突破四小时的区域线被突破之后 我们在这回彩做多回彩做多 然后现在这个上上区域线 四小时级别的我们继续拉出来 两个电我们确定了区域线 现在价格快要来测试了 你也可以在这里去拉个飞波 目前价格正在61.8的位置上 这里也是有错停留 最好的就是横盘过来 对吧 测试我们去看多 或者是影线往下扎一下 扎到吸收点是更深的位置 然后再翻摊
+
+decision: 
+
+## 罗尼交易指南 - 3b0694b5c2ceba58
+- confidence: 0.6
+- testability: partly_testable
+- assets: BALL, GOLD
+- timeframe: 4h
+- quote: 说了不要去追空对不对 下方空间有线啊 这趋势线就是你做多的位置 现在浮音可以继续持藏 当然这个地方你也可以看到 一根三角趋势线的压制 所以你看到这回调了 然后这个地方呢 你可以认为啊 今天会被压住 继续在这调整 看明白了 想要继续重新回上去 可能会测试一下 再发力 重点关注这个高点突破 在网上看直接就奔向前高了 这是原有目前的状态 整体依然偏多找支撑去做做就行了 好了 以上就是今天罗尼的策略全部的内容 还是国庆假期依然祝大家国庆节快乐 好好出去玩
+
+decision: 
+
+## 罗尼交易指南 - 3fdd40ab0031f5dd
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: 4h
+- quote: 现在价格快要来测试了 你也可以在这里去拉个飞波 目前价格正在61.8的位置上 这里也是有错停留 最好的就是横盘过来 对吧 测试我们去看多 或者是影线往下扎一下 扎到吸收点是更深的位置 然后再翻摊 那总之狗币线阶段就是 考虑这个趋势线以及水平支撑位 这一片区做多的计划 你的支损就最少在这 听明白了 不要贴在这 贴在这就是纯送 一定要往下放 好吧 然后我们继续再看一下红金 红金昨天晚上小周期 来了一根打印线的一个闪崩 小石头级别 完成了这个地点的跌破 这个地点跌破之后很多人在问能不能追空
+
+decision: 
+
+## 罗尼交易指南 - 447e1befa828abc0
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: 收益跟小银小阳线在这个地方 继续横盘就挺好 好吧 需要再还几周 也就是说如果周线时候小银小阳线在这一片活动的话 比如说小周期 小石头级别你可以看到上方这个交易密集区的阻力带 以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会 然后如果往上也是有一些小做空的机会 想要强势反弹 目前还不够长 所以你就保持一个短线的去建交易就行了 明白了 这是本周 比较比较中心思想操作思路 没有破之前 你就不要觉得它会跌破之类的 这个地方要破
+
+decision: 
+
+## 罗尼交易指南 - 4d8ccba02a0261c9
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: weekly
+- quote: 就需要周线突的这样的打阴线 你再认为跌破 否则没出现 就别想这个事儿 再看一代同样的道理 正在测试前级地点 这个我就删一删 前低测试水平支撑位 这儿翻弹 对吧 那这个地方同样 这是极小概率实现 对吧 那大概率实现是什么 就是在这儿调整 所以本周依然围绕这个支撑位去做 频繁的一些小参微的短线座做多 听明白了 这要测试 你就可以去做了 再看一下UNI UNI的话正好测试了 这我们也是早就给你们的 这个区域线早早画出来 每天坚持打卡 好吧 新老朋友啊 关注点上坚持打卡 每天都会有一些财富密码
+
+decision: 
+
+## 罗尼交易指南 - 4e63b2007e69bae0
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: Hello 大家好我是Rony 我们今天来看一下这几个产品 今天有很多重点注意事项 建议完整观看 来先看一下比特币 4小时1小时依然是在这样的区间内区正当调整 你要做的永远都是区间的下轨 只成为去做多上轨阻力位做空 昨天我们这里的机会继续持舱又转前了 现在看来比特币好像又要回调的意思 不用管他这么会跳 你要做的就是来了 你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段
+
+decision: 
+
+## 罗尼交易指南 - 4fec32d347f6fbb8
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 我们昨天已经说过了大概率会正当下行 然后前期地点很快测试到 很有可能就是今天啊 然后这个位置注意一下啊 这里和这里离得过于近了 也就是这一片 看到没啊 其实都是一个支撑位 那大家怎么进场呢 我建议你啊 如果你只想做一笔的话啊 稍微挂低一点 可以挂这两个地点中间的一些位置 对吧 然后你的止损一定是按照它去看
+
+decision: 
+
+## 罗尼交易指南 - 57f82bd03d7193fa
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 其实都是一个支撑位 那大家怎么进场呢 我建议你啊 如果你只想做一笔的话啊 稍微挂低一点 可以挂这两个地点中间的一些位置 对吧 然后你的止损一定是按照它去看 往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了 当然所有的止损统一都必须最少是这里 好吧
+
+decision: 
+
+## 罗尼交易指南 - 5db81d03d3937eb2
+- confidence: 0.6
+- testability: partly_testable
+- assets: ETH
+- timeframe: daily
+- quote: 你能参与的只有这儿的多和这儿的空 其他的地方我们尽量不碰 然后去等一等 稍微调整 然后再给一些方向 我再看一下以太坊 同样的道理 虽然是级别 日线图级别 都是先去低点水平支撑站 这个位置测试 我们再去考虑做多 非常标准的一个位置 现在要去等 你不要因为我画了一个测试 你就先去做个空 就明白了 我们缝低做多不等于你可以先做空啊 在看AVE啊 这个今天怎么群里有人来点播啊 呃之前的双生趋势线完成跌破 啊然后价格延着4小时的这根 下降趋势线啊你可以延长过来 继续震荡下行 呃线阶段呢这个地方没有办法去判定
+
+decision: 
+
+## 罗尼交易指南 - 65bea83349044751
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 但是并不影响现在的多头格局 这个高清楚 我们尽量还是保持找支撑做多的一个思路 来再看一下Ethi访 被比特币是直接带下来对吧 现在Ethi是完成了修正之后的驱逆线的点破 以及上面的一个正当区间的跌破 这个音线力度还挺大的 目前测试到前期50%的回调位之后 现在稍微有个小小的回抽 但这个地方 目前的音线力度有点大 我不太确定能不能直接上去 所以建议大家再耐心的等一下 等它回调到61.8吋 去接更稳妥一些 听明白了 当然你这样的一个情况 现在不要去追空 下面支撑重重追空的话空间比较小
+
+decision: 
+
+## 罗尼交易指南 - 68577555414b31ee
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 大家看一下红金 又掉下来了 把那天晚上发力的基本上全部抽回来 这一波前一天晚上涨了1300点 昨天一天又掉回来1400多点 总之现在局部的在这看正当调整 这个区建我也给到大家了 继续看正当调整就行了 然后昨天我也说过 小周期如果你想看作这里是一个WD的突破回彩 那你能参与到只有这个地方 小周期 这儿的小小的短度 但很下然市场不买账 这个景线位 对吧 直接跌破 那现在这就不用考虑了 就是认为这个区建正当 下一步的操作就非常簡單了 就這個地方的做多了 回了吧 那上去也是一樣 找著做空 沒有別的 沒有別的
+
+decision: 
+
+## 罗尼交易指南 - 6910dfa3644413ab
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 龙头的BnBokB两家平台B 相当于你在股市买券商股一样 长期来看基本是稳定收益的 耐心持有 好吧 长期顶头不用太多的考虑价格 这是我们以前去给大家的一个顶头 去建我们从200开始一路跌一路每20美金去买买买买买最低买在60 就一直去我们耐心买入顶头持有就行了 这没什么好说了 再看看etc etc这一波打的级别的热线头 我们拉了个肺部那些回调线 价格在测试23.6回调位 也是前期高点这的时候现在被压制 这个地方没有出现大洋线冲上去 如果大洋线冲上去 你是直接追多的 反而是测试之后回调 回調我們從這一段拉了一個費幫大企回調線
+
+decision: 
+
+## 罗尼交易指南 - 694a5582ad052f22
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 往下走一点 如果斜率再稍微放缓一点 可能就是测试61.8这样的一个位置 等一等 到位置了 再去动手 再看一下 黄金非常标志了 这个就吃得太爽了 小石头级别前期地点这的多单 对不对 然后昨天晚上我们还直播间跟大家讲了 这个地方要去指引立场 然后这里我们修正的曲折线 其实价格给了两次 经常做空的机会 非常标志 现在有空担浮应 继续持舱 那你下一个目标就又是底部之城 到这之后继续空担指引 短期继续可以去做多 回了吧 传送 黄金这就是太标准了 只要你稍微提高一点执行力 就其他的就做说了 再看一下原有这一波有反弹上去
+
+decision: 
+
+## 罗尼交易指南 - 6c9fbbc59ab0407e
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC, BALL, GOLD
+- timeframe: daily
+- quote: 数据公布之前 飞龙一向如此 直接横盘调整到数据公布之后 然后来一根往上还是往下 我们之前也在区里面教过大家减签策略 你们都可以去尝试 再看一下这个原用 这更简单了 对吧 整体区日线我们都画了 因为这个位置跌破的时候 说了不要去追空对不对 下方空间有线啊 这趋势线就是你做多的位置 现在浮音可以继续持藏 当然这个地方你也可以看到 一根三角趋势线的压制 所以你看到这回调了 然后这个地方呢 你可以认为啊 今天会被压住 继续在这调整 看明白了 想要继续重新回上去 可能会测试一下 再发力 重点关注这个高点突破 在网上看直接就奔向前高了
+
+decision: 
+
+## 罗尼交易指南 - 6ce3f0d043343420
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 我们有一些小小的做多的空间 明白了啊 现在要等 正当区间的一个交易方法 我再说一次啊 我们把这个区间直接一分为二 然后二分为四 来啊 你要做的呢 就是在上方这片区域去做空 在下方去做多 明白了啊 这里空这里多 然后呢 区间中部这一片尽量是不去交易 因为这里比较随机震荡 也就是下一根拾音式一样比较随机 不随机的在哪 这在这 对不对 大概就往下走 在这 大概令我上走 听明白了 这震荡区间的最简单有效的交易方法 所以我请你关注手 好不好 再看一台访同样的道理
+
+decision: 
+
+## 罗尼交易指南 - 73b2a55531c93fd1
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: 但整体方向不变 还是往上看对吧 测试 抢高之后这里蹦蹦蹦 可以继续以这个为参考 继续去做一些小短空 然后完成突破 你就继续往上看 就这么简单啊 来再看一下 Near这个产品整体方向还是一样 这一波力度非常强 对吧 我们在这画一个扩展线 你会发现 第二个已经突破了161.8的扩展位 或者说你认为这被压制 在这调整都行 整体上我们从这一波又画了一个回调线 现在23.6成住 这如果成住就这样调整 如果它掉下来 底下几个位置 就计业就行了 回了吧 主动能在这儿 所以你要做的就是回调 照支撑去做多 就思路
+
+decision: 
+
+## 罗尼交易指南 - 789ca463ef11caae
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 对下来撑住 然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破 还是大要线重新顶起来 在这的话你有很多次的支撑位 短线做多的机会 最后再来看一下 原由这一波又纯送了吧 我们昨天已经明确给大家位置了 短线这里 抓个1比1比2
+
+decision: 
+
+## 罗尼交易指南 - 7ecd0db3edd9a38d
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC, GOLD
+- timeframe: 4h
+- quote: 对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过 网上扎了一下 你如果是关注的收盘价 你就会看到这根完整的形态 而不是在它运行过程当中看到一根打烊线 就认为它突破重进去 这是一个非常危险的行为 一定要等收线 你看收成这个样子 其实是相对利空的 明白了 也就是说阻力位这里 这个通道 这个正当横盘的通道上归 你在这依然是可以考虑做空的 然后重点关注一下 在小一点周期你们看着可能明确一点 最近这几个小低点的关系看到没 其实是有一路往上爬的这个意思在这里
+
+decision: 
+
+## 罗尼交易指南 - 82cbdfbfbc5e4ee7
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 将来收盘收回到趋势线上方 然后再往上走 那如果这种急速下跌出现的话 那你就不要着急 在这去做多啊 可以稍微挂低一点 看看能不能接到一根针 好吧 这个一个小技巧啊 对于这个产品来讲 经常会有那么几根针 差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线 价格现在在网上反弹 对吧 你要去做空的位置 找38.25 161.8 这几个位置能测试 你再去做一些小空 听明白了其他的 目前没有交易聚会了 来继续看一下黄金 我们今天呢
+
+decision: 
+
+## 罗尼交易指南 - 84aa2b117d3498f9
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 建议大家最近还是去看一个震荡调整 但是现在这个小级别 这样的一个节奏是有一点点要继续下行的意思 在这个4L级别很快就会出交易机会 也就是等下各来测试前地附近 来到这儿 我们有一些小小的做多的空间 明白了啊 现在要等 正当区间的一个交易方法 我再说一次啊 我们把这个区间直接一分为二 然后二分为四 来啊 你要做的呢 就是在上方这片区域去做空 在下方去做多 明白了啊 这里空这里多 然后呢 区间中部这一片尽量是不去交易
+
+decision: 
+
+## 罗尼交易指南 - 89caa63670ccf8fd
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 还是相对偏空一点 昨天这一根可以认为是跌破 如果重新再下来 比如说再一次把这个影线都补掉了 掉下来 那这种动作出现 基本上就极大该绿生 才可要持续往下走了 要来到我们最希望看到的底部制成为了 来到这之后我们再去做多大 明白了 好 最后看下原油 原油最近就在这整档调整 沿着这个曲直线也是整档下吸引 你要做的就是测试曲直线做空 我们昨天已经说过了 这影线已经扎到了 对了 今天还可以再来一次 如果再给你
+
+decision: 
+
 ## 罗尼交易指南 - 8a9a4c1eea147c4a
 - confidence: 0.6
 - testability: partly_testable
 - assets: ETH
 - timeframe: weekly
 - quote: 这里不太可能会直接冲起来然后周线图级别时间上也还不够然后周线图好吧这个地方还需要横几根当然现在来看本 周这根阳线力度还可以还没收线大概率都是这样的小 K 线往右边走就行了继续看一下以太坊没有变化这个以太坊我们昨天小时多级别给了机会非常轻松啊上升趋势线这的 多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回 落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在 这个地方到时候再去进场结果还是非常准啊测试到引线但是有一个点就比较那个什么了比较考验了就是你在这挂了
+
+decision: 
+
+## 罗尼交易指南 - 93517aae1bc65de6
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL
+- timeframe: 4h
+- quote: 啊然后价格延着4小时的这根 下降趋势线啊你可以延长过来 继续震荡下行 呃线阶段呢这个地方没有办法去判定 还有没有空间啊 总之拘捕这看好像是力度稍微减弱一点啊 但是日线图级别还有一点点空间 就是前期这个地点 这一片其实是一个稍微强一点的支撑位 如果价格来了 你只有一个选项 就是在这去做多 上方你有孔单浮营 就可以继续持藏一下 好吧 重量关注一下 四条级别前期地点 日线四条是都是这个位置 也是一个小短线的多 因为你要知道最近的方向在相对偏空 在做这种逆施的时候一定是清仓短线快跑的 再看一下Near啊
+
+decision: 
+
+## 罗尼交易指南 - 99ed85553ca95f97
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 不确定啊今天晚上飞农 看看有没有可能去立空煤制 然后去立多一下这些飞煤 当然我最希望的还是它继续横盘 继续横盘 和和和和和和到这再去上涨会更好一点 线阶段这个走势也说明了 这波空头会调非常的无力 所以总体上我们还是以日线图为基转 前期高点完成突破 最终还是要往上去看就行了 整体还是以缝地做多位思路 然后一带访一模一样 这个趋势线往这一摆你就知道了 水平支撑趋势线双重支撑位 测试 我们考虑去做多就行了 然后下一个档就是直接把它突破 突破之后就继续往上看耐心持藏 尤其是比特币和一带访的 现货持藏大户
+
+decision: 
+
+## 罗尼交易指南 - aaaf369dbefaf722
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 在这 大概令我上走 听明白了 这震荡区间的最简单有效的交易方法 所以我请你关注手 好不好 再看一台访同样的道理 412级别还在这震荡 昨天音线断下来 现在短期动能还是相对片空一点点 但是依然不建议你去追空 这里非常的随机 来到前提关键的位置再去做多吧 好 再看一下Near这个产品 这个产品我今天拉出来是快到一些交易机会了 日线都级别这个上升趋势线 我们早就给出来了 对吧 然后之前上面的水平支撑这里完成的跌破 这个趋势线走了一个跌破回彩 向下发力的动作 现在这个石头极大概率上要来触碰 趋势线这里 我们要去等一等 好吧 我们缝D做多
+
+decision: 
+
+## 罗尼交易指南 - c8a1c82dd2fa8f91
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 看看四小时会不会再大一点 或者说再下一根 搞一个更深一点的位置 影线往下测试一下 找一个相对极限一点的地点再接进去 短期我们依然是看上方这样的一个宽幅的整理 对比特币来讲这一根的话 整个B圈都带出了一根音线 但是并不影响现在的多头格局 这个高清楚 我们尽量还是保持找支撑做多的一个思路 来再看一下Ethi访 被比特币是直接带下来对吧 现在Ethi是完成了修正之后的驱逆线的点破 以及上面的一个正当区间的跌破 这个音线力度还挺大的 目前测试到前期50%的回调位之后 现在稍微有个小小的回抽 但这个地方
+
+decision: 
+
+## 罗尼交易指南 - cf8cc77c1aea9512
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 这里也是一样 本周大概率会在这个区间内去调整 不会有特别大的一个波澜 除非比特别真的冻起来了 来自看来特别同样 水平支撑 对吧日线图级别的支撑位还是蛮准的 关键支撑有多单的话 你现在的支损就必须避开这根影像往下放 这是我之前教你 不放支损的方式 你稍微会放一点 这个影像也不会扫掉你 现在如果没进场了 想进场的这个影像就是你的参考点往下放 好吧 能接受再去做啊 时成为没破之前就别猜他会跌破 你永远做的都是
+
+decision: 
+
+## 罗尼交易指南 - d68037e89107e94d
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 所以总体上我们还是以日线图为基转 前期高点完成突破 最终还是要往上去看就行了 整体还是以缝地做多位思路 然后一带访一模一样 这个趋势线往这一摆你就知道了 水平支撑趋势线双重支撑位 测试 我们考虑去做多就行了 然后下一个档就是直接把它突破 突破之后就继续往上看耐心持藏 尤其是比特币和一带访的 现货持藏大户 你就别考虑什么卖不卖的问题了 内心持有就行了 好吧给你们颠覆一下认知啊来我回到比特币上来 之前在我们小区里面给大家画过一张图 你这么去看 就知道比特币的未来了 懂了吧 我就不说了啊 时间问题啊时间问题 回到盘面上下一个看一下hype啊
+
+decision: 
+
+## 罗尼交易指南 - dc7f74bc3457f219
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD, CL
+- timeframe: daily
+- quote: 但是你的直损最少在这个点下面 能不能接受 能接受再去做 好吧 还有一种极端情况 就是如果这儿快速下行的话 可能价格会达到前期这个地点 附近有这种情况啊 如果以这种力度下来 很有可能就是引线扎了这里 将来收盘收回到趋势线上方 然后再往上走 那如果这种急速下跌出现的话 那你就不要着急 在这去做多啊 可以稍微挂低一点 看看能不能接到一根针 好吧 这个一个小技巧啊 对于这个产品来讲 经常会有那么几根针 差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线
+
+decision: 
+
+## 罗尼交易指南 - ed4ed2ad7e4a41c9
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: 对吧 我们在这画一个扩展线 你会发现 第二个已经突破了161.8的扩展位 或者说你认为这被压制 在这调整都行 整体上我们从这一波又画了一个回调线 现在23.6成住 这如果成住就这样调整 如果它掉下来 底下几个位置 就计业就行了 回了吧 主动能在这儿 所以你要做的就是回调 照支撑去做多 就思路 来下一个黄金 同样今天晚上飞龙非常的重要 数据公布之后飞龙可能会引发黄金的一个相对剧烈的波动 目前来讲 黄金现在还是在横盘调整 横盘调整 没有我们想象的时候在周一的时候 我们看到单一线跌破
+
+decision: 
+
+## 罗尼交易指南 - fb1b7ac9cabbb00e
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 这里非常的随机 来到前提关键的位置再去做多吧 好 再看一下Near这个产品 这个产品我今天拉出来是快到一些交易机会了 日线都级别这个上升趋势线 我们早就给出来了 对吧 然后之前上面的水平支撑这里完成的跌破 这个趋势线走了一个跌破回彩 向下发力的动作 现在这个石头极大概率上要来触碰 趋势线这里 我们要去等一等 好吧 我们缝D做多 不等于你现在可以先去做个空 有很多小可爱们就喜欢在这 老实说了 要跌下来我先空一下多少再多 不要去空 听明白了 第一空间有限第二盈亏比很差 第三它可以不掉下来直接上去 所以不要干这个事情
+
+decision: 
+
+## 罗尼交易指南 - 8c11a11f95303e7d
+- confidence: 0.55
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 然后你的止损一定是按照它去看 往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了 当然所有的止损统一都必须最少是这里 好吧 等等看今天下来有没有一些反弹的机会 这个地方不要着急去做多 限价不要着急多 和空都不要紧 等再往下探一下 如果这个时候再去伴随 比如说NRSI KDE 到时候下来说有一些超卖的动作
+
+decision: 
+
+## 罗尼交易指南 - 8f34fa0aa60591cd
+- confidence: 0.55
+- testability: partly_testable
+- assets: CL
+- timeframe: daily
+- quote: 往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了 当然所有的止损统一都必须最少是这里 好吧 等等看今天下来有没有一些反弹的机会 这个地方不要着急去做多 限价不要着急多 和空都不要紧 等再往下探一下 如果这个时候再去伴随 比如说NRSI KDE 到时候下来说有一些超卖的动作 这个时候再去接读可能会更稳妥一点 来继续看一下原油 原油没什么动静 昨天横盘了一天 前一天往下跌
 
 decision: 
 
@@ -17961,12 +20535,138 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 1882cc2ed53cd0e7
+- confidence: 0.5
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 就这么简单 听明白了 我每天帮你们把交易计划做好 你们要做的就是严格的去执行 就行了 带好这损空超营的仓位 再看黄金 黄金最近一直在横盘 没有太多的动静 这里还来回扫来扫去的 周围的飞龙也是上下乱串 前高站测试了一下 对吧 然后又掉下来 线阶段 你可以认为价格在底部做一个相提整理 当然如果你打开布林带的话 你会发现价格就在四小时级别布林带 区间里面去调整 线阶段就是依然看震荡调整 但整体上这一段还是相对偏空一点点的 有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑
+
+decision: 
+
+## 罗尼交易指南 - 340687ce4cdebb6b
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 红金昨天 这一波我们说了 尽量去等水平支升位 在这去做多 等一等 但现在看来没给到 直接反弹上去 小周期还是一样 在这持续横盘调整 又来到这 今天还是我们继续看 他会不会下来 在这继续去做多就好了 没有操作空间 你现在不可能追进去多 现在没得做 多空都没得做 尽量保持 等他掉下来 支撑位做多的一个计划 要做空 反而还是稍微硬做 还能做一下 关键是这个爽横位这 对 稍微做一下 你的直损放在墙高上面 小周期这还能尝试 多 现在你就别尝试了 纯拆的一个行情了 好了 纯拆的行情 然后价格再一次测试
+
+decision: 
+
+## 罗尼交易指南 - 3a8724b0539ddd00
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 把关注点上 每天坚持打卡 这里有很多财富密码 然后也会有很多的风险提醒 每天给到大家 再看一下红金 红金昨天 这一波我们说了 尽量去等水平支升位 在这去做多 等一等 但现在看来没给到 直接反弹上去 小周期还是一样 在这持续横盘调整 又来到这 今天还是我们继续看 他会不会下来 在这继续去做多就好了 没有操作空间 你现在不可能追进去多 现在没得做 多空都没得做 尽量保持 等他掉下来 支撑位做多的一个计划 要做空 反而还是稍微硬做 还能做一下 关键是这个爽横位这 对 稍微做一下 你的直损放在墙高上面
+
+decision: 
+
+## 罗尼交易指南 - 3b861fc9dcc724a4
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 所以注意一下有没有可能再创一个新高 尤其是出现大洋线把这里重上去之后 这一波出现在4小时你也会看到大洋线 基本上就是一个标准的破位行情了 我们就要继续往上追多了 当然出现这种动作 比特币可能就已经先是出现突破了 再看一下 来特币价格又到了趋势线了 上一次做我们在这 对吧 价格现在又到测试了
+
+decision: 
+
 ## 罗尼交易指南 - 516eddd9c2b88a28
 - confidence: 0.5
 - testability: partly_testable
 - assets: ETH, BTC
 - timeframe: 4h
 - quote: 回了吧这是以太坊啊随着比特币一起在这里走然后再看一下售四小时级别之前的一个前期低点完成跌破啊在这儿第 一次跌破回踩往下走对吧然后第二次回踩在这儿同时测试了这个下降趋势线然后好景不长啊然后好紧不长啊稍微回 调一下又反弹回去稍微回调一下又反弹回去也就是这一段的一个水平整理区间还在然后价格这儿稍微压制了一下又 回去回去测试前高又掉下来看到没也是这个水平的支撑阻力转换位啊又掉下来短期呢我建议大家就是看这个区间的 调整那如果你有这个地方的空单你就继续持仓那止损最少在这儿啊然后目标也是一样左边的第一个目标第二个目标
+
+decision: 
+
+## 罗尼交易指南 - 6037becccd0e6f9d
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 小周期还是一样 在这持续横盘调整 又来到这 今天还是我们继续看 他会不会下来 在这继续去做多就好了 没有操作空间 你现在不可能追进去多 现在没得做 多空都没得做 尽量保持 等他掉下来 支撑位做多的一个计划 要做空 反而还是稍微硬做 还能做一下 关键是这个爽横位这 对 稍微做一下 你的直损放在墙高上面 小周期这还能尝试 多 现在你就别尝试了 纯拆的一个行情了 好了 纯拆的行情 然后价格再一次测试 比如说冲上去 测试这个高点 测试这 你就可以再小空一下 对 然后再冲破 你就再去追个多 这些都可以
+
+decision: 
+
+## 罗尼交易指南 - 7a2202b1ea74c863
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 你就别考虑什么卖不卖的问题了 内心持有就行了 好吧给你们颠覆一下认知啊来我回到比特币上来 之前在我们小区里面给大家画过一张图 你这么去看 就知道比特币的未来了 懂了吧 我就不说了啊 时间问题啊时间问题 回到盘面上下一个看一下hype啊 整体方向上还是偏多 4小时级别和1小时级别这根趋势线我们给了好多次做多机会了 对啊 在这儿 有一次测试
+
+decision: 
+
+## 罗尼交易指南 - c62a2401358c3946
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 出来到这 直接空 直接空 走吧 不要抱有太大的幻象 对于这些产品 我讲的很清楚了 新老朋友 把关注点上 每天坚持打卡 这里有很多财富密码 然后也会有很多的风险提醒 每天给到大家 再看一下红金 红金昨天 这一波我们说了 尽量去等水平支升位 在这去做多 等一等 但现在看来没给到 直接反弹上去 小周期还是一样 在这持续横盘调整 又来到这 今天还是我们继续看 他会不会下来 在这继续去做多就好了 没有操作空间 你现在不可能追进去多 现在没得做 多空都没得做 尽量保持 等他掉下来 支撑位做多的一个计划
+
+decision: 
+
+## 罗尼交易指南 - 00eee2eca5d2551a
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 然后就是变着急 机会都是等出来的 很多人一听说 哎呀有可能从这上涨 他恨不得现在就进去 这就是一个非常不好的位置 明白了 线阶段就是在调整 啊 等等等等等啊 耐心一点 来再看一下 黄金啊 黄金非常精准啊 跟我们预期一模一样 关键阻力位的回彩 啊 当然小石头往上冲了一下 四小时度级别呢 也是一样非常标准的 没有突破啊 就是一个引线 而这个地方我也特意强调了 我们需要从这去拉一个费波 对吧 我说了必须最少的50%以上 甚至61.8以上的值损 4230以上的值损 这个地方就考验你的值损能力了 很多新手投资者就是
+
+decision: 
+
+## 罗尼交易指南 - 022c84dda31183f0
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 对吧 这样的一个水平阻力带区间在这 你再去考虑做空就可以了 这是小试图的操作 然后4小时和日线图目前没有太多交易机会 还是继续看一个宽幅阵荡 就看宽幅阵荡 你带往同样没有太多机会 你带往昨天就一个机会 就前第一站的支撑位的多 非常轻松了 这个就是春宋的一个行情 然后今天也是一样 如果再往上去测试到前高站 依然有做空的机会 我都先表给大家 新老朋友把关注点上 每天坚持打卡 然后下一个位置就是前地 如果再来 你就在这再去做多 短期内一小时级别 价格就是已经给自己框出了一个震荡区间了 然后下面这个地点 对吧 再往下这个地点
+
+decision: 
+
+## 罗尼交易指南 - 0239f3ab0ff588d3
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 来再看一下黄金进期还是正当下行 然后昨天又去挑战前期地点了 4L级别看似是有跌破动作 但是这根银线力度可以 但是紧接着立马皮弱 对吧 立马再来一个阳线回来 然后现在正当 所以这个地方其实是一个非常弱的一个突破 或者说你根本就不要认为他突破 那如果你来到日线图 你就会看到其实还好 对吧啊 这个影线去测试快到61.8了 然后收回来一个小小的影线 如果今天这一根能收出一根阳线啊 把它给吞掉或者说完全一样 这种状态 那基本上还是认为他依然会继续横盘 明白了啊 但是从4小时现在的结构来看 虽然是横盘震荡 但是还是相对偏空一点点的
+
+decision: 
+
+## 罗尼交易指南 - 1472f389b930d14d
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间 同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高 对吧 这样的一个水平阻力带区间在这 你再去考虑做空就可以了 这是小试图的操作 然后4小时和日线图目前没有太多交易机会 还是继续看一个宽幅阵荡 就看宽幅阵荡 你带往同样没有太多机会 你带往昨天就一个机会 就前第一站的支撑位的多 非常轻松了 这个就是春宋的一个行情 然后今天也是一样 如果再往上去测试到前高站 依然有做空的机会
+
+decision: 
+
+## 罗尼交易指南 - 57cfbeb2ab88277e
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 但是昨天这个回调差一丢丢 对吧 先差一丢丢冲上去 现在这个状态很有可能小试图级别继续阵荡下行 如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间 同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高 对吧 这样的一个水平阻力带区间在这 你再去考虑做空就可以了 这是小试图的操作 然后4小时和日线图目前没有太多交易机会 还是继续看一个宽幅阵荡 就看宽幅阵荡 你带往同样没有太多机会 你带往昨天就一个机会 就前第一站的支撑位的多
+
+decision: 
+
+## 罗尼交易指南 - 6df81ce195d0ebef
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 还是继续看一个宽幅阵荡 就看宽幅阵荡 你带往同样没有太多机会 你带往昨天就一个机会 就前第一站的支撑位的多 非常轻松了 这个就是春宋的一个行情 然后今天也是一样 如果再往上去测试到前高站 依然有做空的机会 我都先表给大家 新老朋友把关注点上 每天坚持打卡 然后下一个位置就是前地 如果再来 你就在这再去做多 短期内一小时级别 价格就是已经给自己框出了一个震荡区间了 然后下面这个地点 对吧 再往下这个地点 你就往下看就行了 跌破就往下看 一个区间一个区间走 现在在这个区间 跌破就是这个区间 再往下这个区间
+
+decision: 
+
+## 罗尼交易指南 - 87430cb7987f25b4
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 50和61.8两个位置 这61.8又差一堆丢测试 冲上去 现在你就继续等 明白了 继续等 等他下来 下来之后 61.8 继续接多 去做就好了 然后未来冲上去 一样 在上面去空 明白了 这个远有 现在就是找支撑 找地点去做多的一个动作 要四小时 整体还是一个偏震当下行 偏震当下行 在这中间的小多 你就带好支撑就好了 如果价格继续往下走 还来到前第一正回事 你就继续在下面再去做多 冲上去在上面空 明白了 整体可以认为在做一个宽幅的整理 好了 以上就是今天 容忍交易事难全部的内容 感谢大家的关注
 
 decision: 
 
@@ -17979,12 +20679,66 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 8f0fe5f97f86af1f
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 所以还是安眠不动吧 好吧 尽量少教义多出去玩玩 每天日常也是一样 不要一满心思钻到这个盘面里 对你的交易白还无一历 来先看一下比特币 BB线阶段的一个状态 我们之前是从这里到这里 我们拉了一个飞波对吧 目前是价格回彩到38.2 然后急速拉长 这一段你可以重新去拉一个回调 比如说直接从底部拉到顶部 目前你会看到这一波 如果继续下行回调测试事 正好是测试2.6的位置 之前飞驳的用法怎么社群也讲过 极速拉升区就在这 如果测试到这真的发力 可能就是一个非常快的一个动作了 当然在这一个小区间内
+
+decision: 
+
+## 罗尼交易指南 - bf869f270aa748cd
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: Hello 大家好我是Rolee 我们先来看BitB 4.2GB BitB还是沿着趋势线阵荡上行 我们短期就看它在4小时级别这样的一个区间阵荡 昨天一小时我们划了这根趋势线 给了大家一个回调测试双重支撑做多的一个机会 但是昨天这个回调差一丢丢 对吧 先差一丢丢冲上去 现在这个状态很有可能小试图级别继续阵荡下行 如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间 同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高
+
+decision: 
+
 ## 罗尼交易指南 - c2449fdb59a4d913
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: 位置在哪里就是日线图级别你往左边看这几个高点一个一个往上走这个地方可能会测试到时候再回来然后再发力的 时候出现这个线段性结构之后再往上看明白了这里需要时间你不要指望这种东西极小概率时间所以现在要做的还是 稍微偏多一点点你在小周期想要进入的话你在小周期想要介入的话就等一些回调行情然后再去考虑介入多疼好看一 下 N ear 没动静趋势线这里我们的建厂对吧有多单建厂继续持仓就行了你的止损最少应该在这耐心持有或者说这个地点下面 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行
+
+decision: 
+
+## 罗尼交易指南 - cf635a624e6b6e3b
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: Hello 大家好我是Rolee 我们先来看BitB 4.2GB BitB还是沿着趋势线阵荡上行 我们短期就看它在4小时级别这样的一个区间阵荡 昨天一小时我们划了这根趋势线 给了大家一个回调测试双重支撑做多的一个机会 但是昨天这个回调差一丢丢 对吧 先差一丢丢冲上去 现在这个状态很有可能小试图级别继续阵荡下行 如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间
+
+decision: 
+
+## 罗尼交易指南 - e2ec0dcc35ab0ffc
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 我建议你先关注点上好吧 每天坚持来打卡 然后有人和问题都跟我交流 想加入咱们交易经营团也是随时欢迎 来再看一下黄金进期还是正当下行 然后昨天又去挑战前期地点了 4L级别看似是有跌破动作 但是这根银线力度可以 但是紧接着立马皮弱 对吧 立马再来一个阳线回来 然后现在正当 所以这个地方其实是一个非常弱的一个突破 或者说你根本就不要认为他突破 那如果你来到日线图 你就会看到其实还好 对吧啊 这个影线去测试快到61.8了 然后收回来一个小小的影线 如果今天这一根能收出一根阳线啊 把它给吞掉或者说完全一样 这种状态
+
+decision: 
+
+## 罗尼交易指南 - e8ac5ec25448199e
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 如愿来到了 我们希望的61.8这里 非常精致 影线扎到就翻台 看到没?这里空头都能逐渐放换 然后来几根小K线 长影线在这 所以现在如果你已经挂进场 那就等吧 如果你这儿和这儿都同时挂单了 那现在也是复营的状态 耐心持藏 好吧 这个地方就等他慢慢的正当上线就行了 来 继续看下一个Near的产品 目前来讲 又一次来测试前高了 对吧 我们高位在这儿 款付整理已经计划很久了
+
+decision: 
+
+## 罗尼交易指南 - fdf5a6ee1c6fe98d
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 听明白了 这种空头的小小的这几根小隐线的跌破 首先力度是不够 其次是它正在测试这样的关键的水平支撑位 这位置还非常的关键 前期高点日线图的转换位 然后以及究竟得四小时的这个地点的位置 这里反而是一个比较适合去接一些影像多的地方 你尽量不要去追空 如果你做多的话 在这一片你的直损其实放这么小 或者说再大一点 也就这么大的空间 但如果在这做空你的直损应该放在这 听明白了 这是差太多了 应该比这非常不合适的 所以现在是尽量不去追空 听明白了 如果你的上方有空单 这个地方是你空单应该质营的地方 听明白了
 
 decision: 
 
@@ -17997,12 +20751,120 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 30c77bd0685b6e94
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 回了吧 传送 黄金这就是太标准了 只要你稍微提高一点执行力 就其他的就做说了 再看一下原有这一波有反弹上去 这个趋势现在还没有测试到 反弹上去 现在你要做的就是如果没进 就继续等 对吧 等他下一次再来测试 趋势现在你就再去做多 然后小周期的下降趋势 也是可以去参与的 比如说今天小胜 再次测试这里 这里也是继续有小短空的小意见 明白了 这都位置提前标给你了 到位置动手就行 好了 那以上就是今天这个容易的策略 全部的内容了 感谢大家的关注 支持 有任何问题 也是欢迎随时来找我 沟通交流 我是王磊 我们明天见
+
+decision: 
+
+## 罗尼交易指南 - 3c36f52ee4b42391
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 对我们在下面已经做了五十次了 然后4小时级别和1小时级别 那暂时在走这样的一个正当下行的次序 是那就是非常健康的一件事情 来到这儿 对吧 去做 然后1小时级别 那有人说这里能不能去看一个正当下行通道 或者说我去只看这根趋势线 行不行 当然可以 那你要做的就是趋势线这里去做空 对不对 那你的策略就变成了 如果再测试 我就继续再上去空 听懂了吗 这是小级别和大级别 我们看到的东西可能是不一样的 方向甚至都是完全不一样的 对吧 当然你的指引之所以你的藏位都不一样 我刚才说的这些 如果你都还完全一坨污水 每天做交易都在拼猜的
+
+decision: 
+
+## 罗尼交易指南 - 63198df0de632499
+- confidence: 0.35
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 掉下来 那这种动作出现 基本上就极大该绿生 才可要持续往下走了 要来到我们最希望看到的底部制成为了 来到这之后我们再去做多大 明白了 好 最后看下原油 原油最近就在这整档调整 沿着这个曲直线也是整档下吸引 你要做的就是测试曲直线做空 我们昨天已经说过了 这影线已经扎到了 对了 今天还可以再来一次 如果再给你 你就再来一次 然后掉下来之后也是趋势线保持做多 现在这个状态横盘的状态 很有可能将来测试下面趋势线的时候
+
+decision: 
+
+## 罗尼交易指南 - 7fccae057f9c1461
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 再看一下 黄金非常标志了 这个就吃得太爽了 小石头级别前期地点这的多单 对不对 然后昨天晚上我们还直播间跟大家讲了 这个地方要去指引立场 然后这里我们修正的曲折线 其实价格给了两次 经常做空的机会 非常标志 现在有空担浮应 继续持舱 那你下一个目标就又是底部之城 到这之后继续空担指引 短期继续可以去做多 回了吧 传送 黄金这就是太标准了 只要你稍微提高一点执行力 就其他的就做说了 再看一下原有这一波有反弹上去 这个趋势现在还没有测试到 反弹上去 现在你要做的就是如果没进 就继续等 对吧 等他下一次再来测试
+
+decision: 
+
+## 罗尼交易指南 - c9f13a0014bd0a6c
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 来 继续看下一个Near的产品 目前来讲 又一次来测试前高了 对吧 我们高位在这儿 款付整理已经计划很久了 现在又一次测试 你就在这儿继续考虑空就行了 没有别的选项 测试下面支撑你就继续多 测试上面阻力带 你就继续空 然后往下继续深回调的话 你就继续在底下几个关键的位置 我们在这都是蹲点的 对不对 做交易要耐心啊 等到位置然后动手 没到位置就不动手就行了 来看一下送 送最近也是在日线图也是有这边的空 有点转多的迹象了 然后线接团在四二级别走了一个 稍微的重高之后的正当下行回落 重点关注这里
+
+decision: 
+
+## 罗尼交易指南 - 02e29c35c6e07fd1
+- confidence: 0.3
+- testability: partly_testable
+- assets: BALL
+- timeframe: -
+- quote: 基本上小颗钱都比较难啊 目前来讲 区域性你可以认为在这个高点和这个地点之间啊 这一片去做一些正当调整 然后一起趋势线啊 也就是你可以画个三小星啊 在这个区域内去做调整 然后前期这个高点完成突破 继续往上看 会了 BALL啊 新朋友把关注点上啊 我这没有一句废话啊 该有的方向位置我都直接标给你了 好吧建议完整打卡 不要在意我在讲那个产品 你只看图表和形态和我怎么去分析的 对你帮助会非常非常大 好再看一下
+
+decision: 
+
+## 罗尼交易指南 - 2753ceb5ff8bfaf7
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 两个位置 再去考虑解读 好吧其他就不用管他了 然后网上突破是最好的 这是我们最想看到的突破完成直接追 如果回彩继续往上上车就行了 再看一代网同样的道理 水平之声还在这震荡 你看这里昨天又搞了一下 对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过 网上扎了一下 你如果是关注的收盘价 你就会看到这根完整的形态 而不是在它运行过程当中看到一根打烊线 就认为它突破重进去 这是一个非常危险的行为 一定要等收线 你看收成这个样子 其实是相对利空的
+
+decision: 
+
+## 罗尼交易指南 - 38436a8d3a25074e
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 被比特币是直接带下来对吧 现在Ethi是完成了修正之后的驱逆线的点破 以及上面的一个正当区间的跌破 这个音线力度还挺大的 目前测试到前期50%的回调位之后 现在稍微有个小小的回抽 但这个地方 目前的音线力度有点大 我不太确定能不能直接上去 所以建议大家再耐心的等一下 等它回调到61.8吋 去接更稳妥一些 听明白了 当然你这样的一个情况 现在不要去追空 下面支撑重重追空的话空间比较小 比如说你在这追空你的直损 有效直损在四个级别其实是在这里的 而你的目标空间可能就这么一点 非常不合适
+
+decision: 
+
+## 罗尼交易指南 - 3b03dd45ce1e53fc
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 然后4小时级别 这个地方有人说 能不能去修正一根曲直线 当然可以 如果你这么修正去看的话 那就是测试趋势线的时候 也是你可以去进场的位置 你明白了 总之现在依然是偏多 这样的横盘恰恰说明了 这个空头的力度是不够的 来再看一下HIP 这个我不说了 昨天前天已经都给你们位置了 对吧 该进场就进场做好计划 剩下的就是考你的执行力了 每天我都在帮你们做教一计划 只需要点上关注 每天坚持打个卡 对吧 该有的都有啊 然后其他的问题呢
+
+decision: 
+
+## 罗尼交易指南 - 524f9095c642c4c4
+- confidence: 0.3
+- testability: partly_testable
+- assets: ETH, GOLD, CL
+- timeframe: -
+- quote: Hello 大家好我是RongLin 一个连续日更2223天的国主 我们今天这期视频依然是充电视频 我们会去讲到B2B以太坊以及咱们社群人体狗狗B 还有BCHH2PE的一些交易机会 以及黄金昨天的一些回调我们怎么样去做 还有原油的昨天经常的交易机会 我们今天都会提到 油管这边的话目前我就不放出充电内容了 大家还是移步到B站去看充电视频 好吧 我是王力 我们就明天见喽 拜拜
+
+decision: 
+
+## 罗尼交易指南 - 60faa92eda308db7
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 4小时这个局部相对偏空 从日线图来看 之前冲上去 现在往下掉 这一波的力度还挺狠的 如果4小时还是沿着它继续震荡下行 那很有可能7.4就会调位是撑不住的 可能会继续往下走 重点关注的还是下方这个趋势线这里 这一片区做多的计划 看明白了 新朋友老朋友坚持每天来打卡 我每天都会把该有的方向和位置标给你 我讲的这每一天的内容可能都能管够你一周左右的一个行情 好吧 大家看一下红金 又掉下来了 把那天晚上发力的基本上全部抽回来 这一波前一天晚上涨了1300点
+
+decision: 
+
 ## 罗尼交易指南 - 76304b7ab1aba0a2
 - confidence: 0.3
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: 最近一年了多半年以前了最近一年了返场一下最近这个呼吁的人比较多啊大家专业时间啊这个到时候没在社群呢专 业时间近然后再的话你就定好当中我们周六明天晚上八点好再看一下这个 HIP 这波震荡上行小周期啊日线图还是趋势线跌破反弹的一个状态 4 小时级别可以让位沿着这个趋势线震荡上行然后现在价格测试前高有几次小回调的机会目前这根阳线力度还可以不 要着急再去空了等这个位置等这里等它再来测试想要空在上面去空明白了然后回来你在趋势线这里置音然后可以再 去锁度总之现在这一段是一个相对偏证到上行然后空的位置是水平阻力位和这个上升趋势线的一个反压位啊和这个
+
+decision: 
+
+## 罗尼交易指南 - 79acd64fc103caca
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 这个用爱用爱这个最近的日线团非常强 一直到晚上宠 然后这一波测试了前期这两个高点之后 回落先阶段就是看一个调小调整 但整体方向不变 还是往上看对吧 测试 抢高之后这里蹦蹦蹦 可以继续以这个为参考 继续去做一些小短空 然后完成突破 你就继续往上看 就这么简单啊 来再看一下 Near这个产品整体方向还是一样 这一波力度非常强 对吧 我们在这画一个扩展线 你会发现 第二个已经突破了161.8的扩展位 或者说你认为这被压制 在这调整都行 整体上我们从这一波又画了一个回调线 现在23.6成住 这如果成住就这样调整 如果它掉下来
 
 decision: 
 
@@ -18015,12 +20877,93 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - e5e95e04544ff56d
+- confidence: 0.3
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 当然有很多的奖品给到大家 再来看一下原油这里非常轻松了 这就不说了 我们在这的多 下场区域线指引离上再一根空 对吧 这抓你也抓得到 不要太轻松 走到极其标准 下一步有空单的局持舱 局持舱下一个目标 看看能不能再一次来测试这 如果能测试你就继续多 好吧 当然没那么快 不太会这样直线下来 可能会反反复复 听明白了 如果重新冲上去 我们就再说 到时候我也会更紧跟大家更新的 好吧 下来以上就是今天罗音的测试 全部的内容啊 感谢大家的关注
+
+decision: 
+
+## 罗尼交易指南 - eca4bf2bd39a758a
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 红金 持续一下点 日线图级别已经是连续引向往下走 然后最重要的是周线 周线在上周收出了一个巨幅打印线 但是这个位置我们之前给了大家144均线在这 目前本周是极有可能测试这个均线 但能不能跌破不确定 好吧 跌不跌破不不代表他会不会走空啊 目前重点关注的还是周线头 这个尺度下的前期低点 这一片的小秘密区的支撑以及61.8的一个支撑 也就是说312-334这一片这一片区的支撑带 最近的可能持续到12月中吧 应该都会围绕着这里去挣挡 然后这个趋势线如果能撑住 可能就不用来这
+
+decision: 
+
+## 罗尼交易指南 - fca1e9435dc7bab5
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 就可以继续持藏一下 好吧 重量关注一下 四条级别前期地点 日线四条是都是这个位置 也是一个小短线的多 因为你要知道最近的方向在相对偏空 在做这种逆施的时候一定是清仓短线快跑的 再看一下Near啊 这个好久没讲了 上层趋势线这里完成跌破 我们之前在61.8这一片区 水平支撑还有回调位置去介入的 但是价格完成跌破 跌破之后去测试到76.4这里 然后又反弹 局部基本上高低点 实际上都给你标出来 也就是说短期我们看这个区域的小震荡了 当然还有上面这个下降趋势线的压制 那可能震荡的区间就更窄了
+
+decision: 
+
+## 罗尼交易指南 - 47b5f5a4cbe4802e
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 当然这里有可能会被跌破 往下还是一样 61.8 两个位置去接 然后你无论是在这儿接还是这儿接 你的止损统一都必须最少在这儿 能接受再去参与 然后就是变着急 机会都是等出来的 很多人一听说 哎呀有可能从这上涨 他恨不得现在就进去 这就是一个非常不好的位置 明白了 线阶段就是在调整 啊 等等等等等啊 耐心一点 来再看一下 黄金啊 黄金非常精准啊 跟我们预期一模一样
+
+decision: 
+
+## 罗尼交易指南 - 4e90e200a71cc174
+- confidence: 0.25
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 在数据行情的时候稍微留意一下就行了 其他的 没有什么太多的要想了 再看一下这个原油 继续沿着这个区域前正当下行啊 现在震的越来越窄了 一样去关注两规势 一个是这里的测试 有一些小短空的机会 好吧 另一个就是继续往下走 我们继续往右边挪一下 来测试下面两个直撑尾的 反向做多的机会 其他的机会目前没有 好吧 耐心一点 然后咱们社群的大赛已经开赛了 已经开赛了 还没有破名的抓紧时间 好吧 OK 那以上就是今天罗英的策略 全部的内容感谢大家关注支持 有任何问题欢迎随时来找我沟通交流 我是奥利
+
+decision: 
+
+## 罗尼交易指南 - 7321966459ec1869
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 这位置还非常的关键 前期高点日线图的转换位 然后以及究竟得四小时的这个地点的位置 这里反而是一个比较适合去接一些影像多的地方 你尽量不要去追空 如果你做多的话 在这一片你的直损其实放这么小 或者说再大一点 也就这么大的空间 但如果在这做空你的直损应该放在这 听明白了 这是差太多了 应该比这非常不合适的 所以现在是尽量不去追空 听明白了 如果你的上方有空单 这个地方是你空单应该质营的地方 听明白了 断期这个地方极有可能会这样来回真当 所以在这的一些短度是可以考虑的 来
+
+decision: 
+
+## 罗尼交易指南 - 8dd0472eaf3a5e32
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 上周这连续的跳水 很多人都觉得什么空头要来了 要破了之类的 可能去拆底 去追空就追在了这些地方 好吧 反而我们正好周六还有直播 对吧 直播的时候我们当时说了 这个片肯定是一个做多的地方 没什么悬念的做多 然后现在今天日线图怎么看啊 首先确定一下本周周线 极大概率上也是一样 收益跟小银小阳线 农收大阳线最好 但是我们不去奢望这些 收益跟小银小阳线在这个地方 继续横盘就挺好 好吧
+
+decision: 
+
+## 罗尼交易指南 - ac27527fd5c4c77a
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 小短空 最多一个1比1这样的小操作就行了 然后整体的方向还是相对偏多一些 如果价格再回来 再给你这个机会 你就继续考虑在这做多就行了 听懂了吗 然后日线图级别同样 在这几根连续大阳线宣告了方向之后 后面基本上就还是往上走 而周线图在上一周收出了一根阳线 这里形成了三连阳的状态 但上周的阳线明显 看到没 逐步的力度地界 所以本周很有可能也是收阳线 但是收一个小小的养现 或者说小音线 或者说十字形
+
+decision: 
+
 ## 罗尼交易指南 - d8ea2354ec07b96a
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: 4h
 - quote: 可不看啊继续调整甚至调整的就正到下行一点啊然后再往上发力那如果后面再给到这种测试的机会你在这就继续看 多就好了明白了这是小视图啊要稍微大一点我就不用多说了没有任何变化四小时依然还是底部这个区间震荡调整 4 小时依然还是那快要来到这个震荡区间的上沿了也就是说前期高点这个地方这里的测试也是一样非常好的一个做空 的机会你这里的多单需要止盈可以反手做一些空回了吧那我整体四小时现在还是偏震荡下行不要有太强的一个预期 这里不太可能会直接冲起来然后周线图级别时间上也还不够然后周线图好吧这个地方还需要横几根当然现在来看本
+
+decision: 
+
+## 罗尼交易指南 - 00252e5b53e1a835
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你要做的就是测试曲直线做空 我们昨天已经说过了 这影线已经扎到了 对了 今天还可以再来一次 如果再给你 你就再来一次 然后掉下来之后也是趋势线保持做多 现在这个状态横盘的状态 很有可能将来测试下面趋势线的时候 同时测试到前期地点 小时辰 好吧 重点关注这个位置做多的一个机会啊 好了 以上就是今天容易的策略全部的内容 感谢大家的关注支持 有任何问题 欢迎随时来找我沟通交流 我是Rolling
 
 decision: 
 
@@ -18060,12 +21003,48 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 1f45978ad9ab4374
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 做多 有一次测试 做多 稍微几率一点 基本上小颗钱都比较难啊 目前来讲 区域性你可以认为在这个高点和这个地点之间啊 这一片去做一些正当调整 然后一起趋势线啊 也就是你可以画个三小星啊
+
+decision: 
+
+## 罗尼交易指南 - 3579a2973d42e83e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是社群里面 所以是爱图问东西 线阶段呢 就是多头继续持仓 好吧 短期的目标给那时候前高嘛 前高破了就再往上看 线阶段就继续往上看前高就行了 来再看一下ETC 这个产品今天群里有人问 目前来讲价格正在测试这个关键支撑位 上一次是在这里 对吧 一个标准的回彩动作 现在又来采第二次 这当然是一些短多的交易机会 然后这个地方我们可以去拉一个费波的回调线
+
+decision: 
+
 ## 罗尼交易指南 - 38cb0105b10c70a6
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 时候出现这个线段性结构之后再往上看明白了这里需要时间你不要指望这种东西极小概率时间所以现在要做的还是 稍微偏多一点点你在小周期想要进入的话你在小周期想要介入的话就等一些回调行情然后再去考虑介入多疼好看一 下 N ear 没动静趋势线这里我们的建厂对吧有多单建厂继续持仓就行了你的止损最少应该在这耐心持有或者说这个地点下面 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行 了那他下面就行了等他慢慢反弹就好了等他要慢慢反弹就好了这需要一点时间啊这需要一点时间价格现在已经在这
+
+decision: 
+
+## 罗尼交易指南 - 8f79990e1c76332c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果再给你 你就再来一次 然后掉下来之后也是趋势线保持做多 现在这个状态横盘的状态 很有可能将来测试下面趋势线的时候 同时测试到前期地点 小时辰 好吧 重点关注这个位置做多的一个机会啊 好了 以上就是今天容易的策略全部的内容 感谢大家的关注支持 有任何问题 欢迎随时来找我沟通交流 我是Rolling 我们明天见 拜拜
+
+decision: 
+
+## 罗尼交易指南 - a012bb62116706af
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 差不多在这个地方也是可以去接多的 明白了 市场出现什么变化 我们随机应变就行了 不用一根筋死闹筋 你每一个进场都一定是控制好仓位的 对不对 都一定是带好直损的 这就是前提啊 所以说直损不可怕 明白了 损了就损了 下一个地方找位置继续做就行了 把之前亏损的再转回来就可以了 再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊
 
 decision: 
 
@@ -18078,6 +21057,24 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - dff2c1259d062329
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 上面第一个位置就是38.2 这个转换位 第二个位置就是这个小高点50% 好吧 如果能来到这些位置你就落带 顺便反手做个控 再看一下LightB 同样关键的位置早就给你们了 纯送行情 这里的多单附近就继续持舱 4LGB短期的前高 这里交易密集区这一片 就是做指引的地方 很有可能今天晚上就会给到你 阶段性指引离场 这如果能够指引到的话 其实局部是走出一个小n型的 后面有可能会回落 继续往上冲 然后这里要注意的是 我们这根趋势线稍微延长过来一下 到时候极有可能会测试到 这根趋势线再被压住 然后在这再去调整调整
+
+decision: 
+
+## 罗尼交易指南 - 0bd20aca2ebddd64
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它会不会直接上去 好吧 这里还有很多的变数 比如说价格在这继续横 阳线力度不够 最终可能还是要向下试探 然后再往上走 最好的一种方式是什么 我们把这个趋势延长过来 它有本事就一直横 以这个字态横到这儿 那你就私命的去做多就好了 明白了 或者就是等它掉下来 测试趋势线再去做多 也就是这一片区 都是你做多的位置 但是你的直损最少在这个点下面 能不能接受 能接受再去做 好吧 还有一种极端情况 就是如果这儿快速下行的话 可能价格会达到前期这个地点 附近有这种情况啊 如果以这种力度下来 很有可能就是引线扎了这里
+
+decision: 
+
 ## 罗尼交易指南 - 6aeaa3b0c919efa7
 - confidence: 0.15
 - testability: not_testable
@@ -18087,12 +21084,57 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 78723d02b991e86f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果你在当时一根大音线正在运行的时候 追空是不合理的 你大概率可能会追到这个影线间间上去 对吧 为什么我让大家一直说等收线 收线之后你会看到基本上这个尸体和影线是一半一半 但是确实是一个跌破 想要追空没问题 确实是可以追空的 但是行情的 昨天晚上走了一根音线之后 持续的回调 直到现在还在回调 看明白了 所以很多人如果放的支损比较近 如果放在这个阻力带上方是合理的 这是合理的 但是大概就会被扫 然后再有效一点的就是前期这个高点上方 这是没问题的 或者说趋势线的外侧都没问题 今天要去蹲的一个位置
+
+decision: 
+
+## 罗尼交易指南 - 9e40bf9abb50e10f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 目前的音线力度有点大 我不太确定能不能直接上去 所以建议大家再耐心的等一下 等它回调到61.8吋 去接更稳妥一些 听明白了 当然你这样的一个情况 现在不要去追空 下面支撑重重追空的话空间比较小 比如说你在这追空你的直损 有效直损在四个级别其实是在这里的 而你的目标空间可能就这么一点 非常不合适 这里尽量不要去追空 耐心等待61.8G 介入多头的一个机会 来继续再看一下okb okb这个我们说了好久了 昨天也是收到了朋友的 咱们全力粉丝的一个正反馈 还是耐心的在跟我一起做顶头 长期去持有 没什么好说的
+
+decision: 
+
 ## 罗尼交易指南 - b13bafef06d748a6
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Twenty One 浮亏 18 亿美元 基本都在亏 50% 上下 牛市时大家都说"买入并永远持有"，现在算是到了真正考验信仰的时候 最后是被证明有眼光，还是被迫割肉，就看这轮能扛多久了
+
+decision: 
+
+## 罗尼交易指南 - 124b29ebad0646e8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: BnB也是一样 非常标准 对 关键之声早就给出来了啊 这里只有一个选项就是做多 极限基本上大家都能接得到 现在都是福音 耐心持舱 耐心持舱啊 之所以现在最少是这个影像往下放 最少这里 好吧
+
+decision: 
+
+## 罗尼交易指南 - 2ede46080a481b34
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 来去看一下川普 同样的道理 不要充值这个信仰 他自己发的东西 自己已经忘记了 听明白了 自己已经忘记了 或者说在这一片 早就割完韭菜了 6 7 10 7 8 10 你冲进去干啥 现在是什么 0.7 好吧 就是说完全归零 然后现在还有人想说在进场 觉得很低 很低要在进场 你忍着点 现在0.7 他有可能变成0.0起 0.007 明白了 对于他的操作方法 就一个 现阶段还是一样 震荡横盘调整 你继续未来要去看空的 当然有可能会走这种抽风 往上抽一下这种行情 就明白了 所以如果你看到这个抽的动作
+
+decision: 
+
+## 罗尼交易指南 - 5b2b3371791a851f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是一个引线 而这个地方我也特意强调了 我们需要从这去拉一个费波 对吧 我说了必须最少的50%以上 甚至61.8以上的值损 4230以上的值损 这个地方就考验你的值损能力了 很多新手投资者就是 比如说我们说 这儿做空他真的在这空了 没问题 然后值损放在这儿 那你就传送了 明白了 传送 这就是送钱值损 全力天天跟大家讲 不要放这种送钱值损 但是大多数的新手投资者 都会干这种事情 现在福音就去持仓吧 福音就去持仓啊 然后短期的目标前期这个地点 打开率就是本周了 然后本周还是非农周
 
 decision: 
 
@@ -19176,6 +22218,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 864f69fec4a3d4f4
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 只看波动不管涨跌 比如4小时的ATR是2000美元 你的止损只放500 被扫出去是早晚的事 我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个 1到2个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个 还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1%
+
+decision: 
+
 ## 投机实验室 - 9081addfaa6f0a08
 - confidence: 0.8
 - testability: partly_testable
@@ -19320,6 +22371,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 28a32818e459c711
+- confidence: 0.75
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2% 有这种心态才拿得住几倍的服营 止损最怕悠悠欲欲 该砍不砍 一直改止损价 定好的止损 哪怕事后发现止错了 也是有效的止损 他说自己的止损单 几乎没有以爆仓收尾的 最差也会剩个零头 只营要等有了服营再考虑 中线不能赚一点就走 他的标准是以太 至少赚150点 小赚150点 大饼至少4000点
+
+decision: 
+
 ## 投机实验室 - 33186d576bf1aa29
 - confidence: 0.75
 - testability: partly_testable
@@ -19392,6 +22452,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 86cf64ba6f7d4f90
+- confidence: 0.75
+- testability: partly_testable
+- assets: EURUSD, QQQ, BTC
+- timeframe: daily
+- quote: 其中有一位还拿到了110万美金的分成并提现 要知道自营平台的考核是硬性规定 达到要求才能拿到相应的资金 比如每天的最大损失不能超过3%到5% 最大回彻不超过6%等 他的交易策略就能经常通过这些交易平台的考核 也能根据平台规则、灵活调整策略 非常神奇 他称这套策略为做事商OTE入场模型 接下来我就把它全部泄露给各位 模型分成三个阶段 首先是吸仇 大资金机构是推动价格运动的主要力量 他们经常会利用垃圾时段的平静期 去隐蔽的积累筹码 价格会在一个较小的区间窄浮波动 比如亚洲的交易时段 然后是操纵 价格会突破这个窄浮区间
+
+decision: 
+
 ## 投机实验室 - 9593074da83ab984
 - confidence: 0.75
 - testability: partly_testable
@@ -19452,6 +22521,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短 也要立即止损 指营位置要根据行情走势 使用 波浪理论或者其他技术形态判断 策略也有有效期 最好是相应级别的15-50跟k线 比如日线级别的三段顶背离后 该指标形态指示的下跌时长 可能是15-50天 周期可以用在日限和4小时级别 因为一小时级别的效用 只有15到50个小时 也就是一到两天 这么短线的交易时间不确定性很大 当然如果你本身就是短线交易员 也可以尝试 指标形态的背离 就意味着相应的价格势能在减弱 顶背离就是上涨势能的减弱
+
+decision: 
+
+## 投机实验室 - c6520c5d218a3616
+- confidence: 0.75
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 四年多赚了一倍多 可一算上手续费和滑点 一小时就成了亏的 15分钟等于把本金亏光了三遍 半神MACD 他管的是什么时候进场 MACD的柱子能看出长跌的力度 跌的越猛 零周下面的柱子就越长 要是价格一次比一次跌的低 柱子却一次比一次短 说明往下杂的力度越来越小 这就叫贝利 比如 2025年2月底 比特币4小时从86000跌到82000又跌到78000 但凌州下面的柱子却一次比一次浅
 
 decision: 
 
@@ -19572,12 +22650,30 @@ decision:
 
 decision: 
 
+## 投机实验室 - 8a9c5843fa5f898a
+- confidence: 0.7
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 仰着少亏一点 结果价格随便晃一下 就被扫出去了 扫完它 又往你想的方向走 跟ATR管的就是止损该放多远 它算的是最近14根K线 平均每根上下晃了多少 只看波动不管涨跌 比如4小时的ATR是2000美元 你的止损只放500 被扫出去是早晚的事 我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个
+
+decision: 
+
 ## 投机实验室 - 8ed16ca5ff31ff8a
 - confidence: 0.7
 - testability: partly_testable
 - assets: BTC
 - timeframe: 15m
 - quote: 开3.5万U 止盈第一道放在他说的第一个压力位三万七千五 第二道放4万5 两道平均能赚将近百分之十四 是止损的4.9倍 11月11日早上到了三万七千五 先出一半 剩下一半的止损推到开仓价 11月14日上午价格跌回开仓价 剩下的平手出 我们每次开单之前一定先问自己 这一单符不符合开仓逻辑 符合 即使止损了也不算错 要是已经上头了 就停手离开盘面 亏了以后也不要反手 没行情的时候就复盘 大饼和历史上的山寨龙头 15分钟的K线他都看过不下十遍 好了 看温度 选龙头 三个位置 止损止盈和分仓 加一套接针策略已经全部泄露给各位
+
+decision: 
+
+## 投机实验室 - 9343e0f00d1c0328
+- confidence: 0.7
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 他最喜欢的是全中股 也就是在日经指数里分量大的股票 第二步是等恐慌 这一步决定能不能下重仓 美国看的是CNN的恐惧贪婪指数 分数越低 说明大家越害怕 要等他跌破20 日本看的是日经波动率指数 也就是日本的恐慌指数 数字越大 说明大家越慌 要等他超过50 两个都到了 才能大笔买进 两个同时到位的时候非常少 十几年里也就五次左右 可能一整年都等不来一次 没等到信号的时候 他也会挑单独跌过头的大公司买 但只用平常的仓位 已经涨上去的不能追 第三步是找买点 具体到每一只股票看的是25日军线和布林代
 
 decision: 
 
@@ -19596,6 +22692,15 @@ decision:
 - assets: BNB
 - timeframe: 1m
 - quote: BNB 到今天还锁在黑客地址里 按现在的价格七亿多美元 同一年年底 又出了 3Commas 的事 很多人把币安的 API 密钥交给了交易机器人平台 3Commas 结果这些账户接连被人下单 手法跟 VIA 差不多 卖掉你的主流币 高价买进黑客早就囤好的冷门币 3Commas 一开始咬定是用户被钓鱼 直到黑客把数据公开 它才认了 后来它说 泄露的币安和 KuCoin 密钥 至少有十万把 币安这边 CZ 一开始拒绝赔 说没法排除是用户自己偷了自己的密钥 后来又抢在 3Commas 承认之前
+
+decision: 
+
+## 投机实验室 - ace135bf56fc150a
+- confidence: 0.7
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 就容易形成SMT背离 这往往意味着当前趋势可能正在衰减 市场存在反转或回调的风险 Winsons说 他就因为忽略了四指数共振 单独用突破回彩策略亏了不少钱 记得非常清楚的一次是 当时那只突破了盘前的高点 并且看起来已经站稳 正在做一个突破回彩动作 但其实同一时间 标普500指数没能突破前高 反而在碰到高点时被打下来 形成了一个双顶的拒绝形态 这就是典型的背离 之后标普的下跌把那只也拖下水 快速的跌破了支撑位 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点
 
 decision: 
 
@@ -19635,6 +22740,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 01ef8bb9b85db523
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 再往下减一个ATR 只赢到止损幅度的1.1倍就全平 我们拿比特币从2022年7月测到现在 没比要是止损 就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的 所以这个指标只用在这两个周期上 日限一年也就四五次机会 得有耐心 再回到2月底那段 27号先出的是双倍离86200进场 止损82000期 可价格接着往下砸 半天就打了止损 它越跌
+
+decision: 
+
 ## 投机实验室 - 02417c66d2404333
 - confidence: 0.65
 - testability: partly_testable
@@ -19650,6 +22764,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: VWAP 当天的成交量加权均价 这是他唯一在用的日内指标 止损放在当天最高点 用反弹这种进法的 价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓 不要等到最后 这种策略赚的倍数没有前两种大 突破和 EP 做对了 有时候能赚到止损的三十到五十倍 做空一般是五到十倍 我们看这个例子 是二零二零年 12 月的 Luminar 一家刚上市的激光雷达公司 11 月 18 日 这只股票才十美元出头 十三个交易日以后涨到了四十七点八 涨了百分之三百六十九
+
+decision: 
+
+## 投机实验室 - 12d8acd1d7f23be9
+- confidence: 0.65
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌 那最好就直接平仓离场 因为对于机构资金来说 在资金量充足的时候 快速派发才是最好的选择 再看多头的规则 这是欧美交易队的日线图表 价格经历一波上涨后 已经占上了EMA200上方 所以可以主观认为多头趋势向上 在上涨过程中 这里留下了一个明显的看涨FVG 供应区还与前一日低点发生重合 与当天的开盘价距离都很近
 
 decision: 
 
@@ -19770,6 +22893,24 @@ decision:
 
 decision: 
 
+## 投机实验室 - 81d929333c70bad8
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 不过几个波谷的深浅要差的明显 差不多的说明力度根本没怎么变 不算 柱子开始缩短的第一根先别动 等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点 再往下减一个ATR 只赢到止损幅度的1.1倍就全平 我们拿比特币从2022年7月测到现在 没比要是止损 就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的 所以这个指标只用在这两个周期上 日限一年也就四五次机会 得有耐心 再回到2月底那段 27号先出的是双倍离86200进场
+
+decision: 
+
+## 投机实验室 - 942857dd75288f3c
+- confidence: 0.65
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 一张七全加仓 加到最后 也不能超过总资金的一成 比如账户有五万块 一张最多放5000 刚起步只有1000块的时候 一张只能放100 爆价3毛的护金期权 一手就要300 根本放不下 开赛头半个月 他也确实一手护金都没碰 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少 比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价
+
+decision: 
+
 ## 投机实验室 - 999eb02a78e3f63a
 - confidence: 0.65
 - testability: partly_testable
@@ -19812,6 +22953,24 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 必须要严格控制每次交易投入的资金比例 去分散风险 比如我们有一万美元的本金 准备交易比特币 首先就是要确定投入比例 我们可以规定 每次在交易中只投入总仓位的1% 也就是100美元 接着是选择合适的杠杆 比如20倍 就意味着每次交易都可以持有价值2000美元的比特币 符合入场信号的就可以开仓 单次开仓的个数不要超过三个 每天的开仓次数不要超过10次 单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元
+
+decision: 
+
+## 投机实验室 - a9b40fab0b6d3b5b
+- confidence: 0.65
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 他就因为忽略了四指数共振 单独用突破回彩策略亏了不少钱 记得非常清楚的一次是 当时那只突破了盘前的高点 并且看起来已经站稳 正在做一个突破回彩动作 但其实同一时间 标普500指数没能突破前高 反而在碰到高点时被打下来 形成了一个双顶的拒绝形态 这就是典型的背离 之后标普的下跌把那只也拖下水 快速的跌破了支撑位 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点 和盘前低点的中间区 和前一日低点和盘前高点的中间区 这个区间的价格走势非常无序 方向不明确
+
+decision: 
+
+## 投机实验室 - ad9947bfd4518472
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 两个波谷后一个更浅叫双倍离 三个波谷一个比一个浅叫三倍离 三倍离出现的少 但力度大 所以更值得等 不过几个波谷的深浅要差的明显 差不多的说明力度根本没怎么变 不算 柱子开始缩短的第一根先别动 等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点 再往下减一个ATR 只赢到止损幅度的1.1倍就全平 我们拿比特币从2022年7月测到现在 没比要是止损 就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的
 
 decision: 
 
@@ -20076,6 +23235,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 6d6aee63c6c45238
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 靠的就是中线单 每一单开完 要先想止损放在哪 中线的止损有两种方法 一种是放在最近3到5天 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2% 有这种心态才拿得住几倍的服营 止损最怕悠悠欲欲 该砍不砍 一直改止损价 定好的止损 哪怕事后发现止错了 也是有效的止损 他说自己的止损单 几乎没有以爆仓收尾的 最差也会剩个零头 只营要等有了服营再考虑 中线不能赚一点就走 他的标准是以太 至少赚150点 小赚150点
+
+decision: 
+
 ## 投机实验室 - 6e1d755b5e1d0664
 - confidence: 0.6
 - testability: partly_testable
@@ -20091,6 +23259,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 很容易被止损或者爆仓在最高点最低点 我上一个实盘刚开始的那几单 就是这么亏的 行情波动大的时候 杠杆要降下来 比如大饼 以太一天的振幅超过了10个点 就要降到5到10倍 还有一条跟很多人想的不一样 3倍以下的低杠杆我也不建议 资金用得慢 做对了利润也跑不快 爆仓价离得太远 做错了反而容易骗自己一直扛着 碰上一波大的单边还可能损失惨重 我从来不信慢就是快那一套 币圈不透明 也没监管 没人能每天都稳定赚钱 这里黑天鹅又多 只会扛单不止损 杠杆再低也会被清算 所以我不指望每天赚一点就收手 就是用高杠杆去等大行情
+
+decision: 
+
+## 投机实验室 - 8712a0e0186b1cea
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 而且一次只拿一笔 出信号的时候 手里要是还有单子 这个信号就不做 一共做了115笔 赚了94笔 先看胜率为什么这么高 开头说的随便哪天买 就是不管有没有外包线 每天都买一笔 直损和出场照这套的来 这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远 比特币一天里高低差个4% 很正常 在打到止损之前
 
 decision: 
 
@@ -20118,6 +23295,15 @@ decision:
 - assets: BTC
 - timeframe: 1m
 - quote: PPI 最后一条是 演示账户那笔比特币多单离止损不到百分之一 止损别往下挪 第三级是让它直接做东西 先在设置的功能里 把跑代码和做文件那个开关打开 不开的话 后面这些小工具和表格都做不出来 然后跟它说 做一个仓位计算器 输入账户金额 这笔最多亏多少 进场价和止损价 算出该买多少 等一分钟左右 它就在旁边做出一个能直接用的小工具 Claude 里叫 Artifact 比如账户一万美元 这笔最多亏百分之一 也就是一百美元 进场一百 止损九十八 一股亏两块 买五十股 要算上手续费
+
+decision: 
+
+## 投机实验室 - b0c8eb7343e41ce3
+- confidence: 0.6
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 并且看起来已经站稳 正在做一个突破回彩动作 但其实同一时间 标普500指数没能突破前高 反而在碰到高点时被打下来 形成了一个双顶的拒绝形态 这就是典型的背离 之后标普的下跌把那只也拖下水 快速的跌破了支撑位 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点 和盘前低点的中间区 和前一日低点和盘前高点的中间区 这个区间的价格走势非常无序 方向不明确 波动又很小 非常容易被来回止损 到这里 如果你已经在考虑使用这套策略 一定先把逻辑吃透 然后打开TradingView图表的回放功能
 
 decision: 
 
@@ -20283,6 +23469,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - a05e1969ebac70e9
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点 和盘前低点的中间区 和前一日低点和盘前高点的中间区 这个区间的价格走势非常无序 方向不明确 波动又很小 非常容易被来回止损 到这里 如果你已经在考虑使用这套策略 一定先把逻辑吃透 然后打开TradingView图表的回放功能 在你经常做的品种复盘 看看过去几个月的行情的运行情况 对策略的长期运行情况心中有数 好了娱乐节目没有任何投资建议 检查一下是否已经点击订阅 以免错过更加有利可图的交易策略 祝你早安、晚安、晚安
+
+decision: 
+
 ## 投机实验室 - b4080ad4beef124a
 - confidence: 0.55
 - testability: partly_testable
@@ -20445,6 +23640,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 4123a826464cf2bb
+- confidence: 0.5
+- testability: partly_testable
+- assets: QQQ, SPY
+- timeframe: -
+- quote: 就可以在触及这个位置的时候 只赢25%到50%的仓位 如果盈区笔不足 就可以等到一个合适的强值称位 平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做 震荡的时间补作 自指数分别指的是纳指、标普、3Q和SPY 自指数背离也就是常说的SMT背离原理 通过同时观察四指数的走势关系 比如这些本应该同步走墙的指数 出现了不同步的走势 或者其中几个面临强阻力区 就容易形成SMT背离 这往往意味着当前趋势可能正在衰减 市场存在反转或回调的风险 Winsons说
+
+decision: 
+
 ## 投机实验室 - 474f824ee32a8edc
 - confidence: 0.5
 - testability: partly_testable
@@ -20514,6 +23718,15 @@ decision:
 - assets: -
 - timeframe: 1h
 - quote: 同样的风险能买的就越多 他多数仓位在账户的两成五到三成 小盘股降到两成左右 甚至更低 百分之零点五是平均数 最近的单子不顺 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R 甚至五个 R 再看一小时图上是不是已经离均线很远 才卖第一批 每次只卖百分之十五左右 行情顺的时候他拿得更久 二零二五年他复盘的那些大单子 第一批多半是涨了十五个 R 以上才卖的 二是涨了两三天以后 等日线九
+
+decision: 
+
+## 投机实验室 - 7eadd318f8c3b788
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 不加杠杆 8年下来只赚了4%-50% 平均每年也就5%左右 同一段时间 比特币从4000多美元涨到了12万多 所以总盈利确实比不上一直拿着 那期视频发出去以后 到2026年11月底 一共又做了19笔 扣完成本赚了16笔 同样不加杠杆赚了18% 不过账户最多只跌过5% 这段时间比特币从12万多 跌到了6万左右 跌了一半 这套策略能跑赢一直拿着 主要是因为大部分时间没拿仓位 正好躲开了这一波下跌 而且19笔的交易样本还是有点少 好了 8成的胜率肯定是真的 主要靠的是出场方法
 
 decision: 
 
@@ -20787,6 +24000,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 3eb28ff1683c4e42
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 接着就是急跌 所以光借掉这一条就算成功了一半 热门骨要是当天急跌 也不再往下砸的时候接 等它跌不动 开始往上弹 再买 弹一下就走 买单一跟不上 看着长不动了 就马上卖 卖完要是买单又跟上来 一秒之内再买回来 要是跌下来 也是一秒之内砍掉 最后是停手的规矩 当天亏到账户的3% 或者止损了一两次就收工 因为亏了三个点 人就会急着赚回来 一急就等不急回落 去追急涨骨 越追越亏 不过这条3%是给已经会赚钱的人用的 新手照这条做只会每天都止损收工 还没技术的就先别做 回去把看新闻跟题材的功课做上一两年 真相事的话就拿不到10万韩援的真钱
+
+decision: 
+
 ## 投机实验室 - 411222395315ddf9
 - confidence: 0.45
 - testability: partly_testable
@@ -20832,6 +24054,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 86ea04cb02c83fdf
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 这个实盘就赚了6000多万人民币 将当于900万美元 翻了340多倍 他做的最多 赚的也最多的 是中线单 中线看日线和4小时线 可以感受大盘的强弱 判断行情是会接着走 还是要掉头 中线的点位其实不太重要 方向才是第一位 中线的杠杆不用太高 5到10倍就够 要给自己留出示错的空间 中线是要扛单的 要抱着这一单亏掉80%的准备 才能拿到成倍的利润 这里的扛单是拿着不动等止损 往里加保证金的那种一定不能做 汤位它一般三比委托之内就打满 然后就不再动 做对的中线单 开进去没多久就会有浮营 然后慢慢变多
+
+decision: 
+
 ## 投机实验室 - 86f8d34d37897147
 - confidence: 0.45
 - testability: partly_testable
@@ -20850,6 +24081,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 8d283e8ce4b1fec9
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 是中线单 中线看日线和4小时线 可以感受大盘的强弱 判断行情是会接着走 还是要掉头 中线的点位其实不太重要 方向才是第一位 中线的杠杆不用太高 5到10倍就够 要给自己留出示错的空间 中线是要扛单的 要抱着这一单亏掉80%的准备 才能拿到成倍的利润 这里的扛单是拿着不动等止损 往里加保证金的那种一定不能做 汤位它一般三比委托之内就打满 然后就不再动 做对的中线单 开进去没多久就会有浮营 然后慢慢变多 中间利润回彻很正常 只要没到止损就一直拿到指引 拿单的时候不要看账户 它用电脑看盘 手机下单
+
+decision: 
+
 ## 投机实验室 - 8e7f30422c0c9569
 - confidence: 0.45
 - testability: partly_testable
@@ -20865,6 +24105,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: 只要开盘没有开得太低 就说明市场还没反应过来 可以动手 十月一号开盘 阳明海运开在一百一十六块 只比前一天跌了百分之二点九 市场果然还没反应过来 阳明这天的成交额排全台股第三 正是第二步会挑的那种股票 他先下了一笔试单做空 再大量加空 一直到上午十一点 阳明都还在一百一十五块上下 十一点一过 卖的人突然多了起来 十五分钟就跌到一百一十块左右 中午十二点多 阳明杀到跌停一百零八块 这一天再也跌不下去了 被套住的人都在抢着卖 他正好在跌停附近买回来平仓 到收盘的时候 跌停价上还排着三万多张卖单
+
+decision: 
+
+## 投机实验室 - a4e827cfb25bf684
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 哪天收盘比买的价高 日线一收完就卖掉 不等大行情 空单就反过来 没赚钱就一直拿着 直到打到直损 而且一次只拿一笔 出信号的时候 手里要是还有单子 这个信号就不做 一共做了115笔 赚了94笔 先看胜率为什么这么高 开头说的随便哪天买 就是不管有没有外包线 每天都买一笔 直损和出场照这套的来 这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远
 
 decision: 
 
@@ -20931,6 +24180,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - ce08459aba09356b
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 一直亏到本金的一半 这时候大概率是方向错了 中线比开高倍 做短线风险更小 希望值更高 每次大挥车以后 也能很快赚回来 靠的就是中线单 每一单开完 要先想止损放在哪 中线的止损有两种方法 一种是放在最近3到5天 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2% 有这种心态才拿得住几倍的服营 止损最怕悠悠欲欲 该砍不砍 一直改止损价 定好的止损 哪怕事后发现止错了
+
+decision: 
+
 ## 投机实验室 - d2cc498b29c86fb4
 - confidence: 0.45
 - testability: partly_testable
@@ -20967,6 +24225,33 @@ decision:
 
 decision: 
 
+## 投机实验室 - e27a96e9d48e9b11
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 止损7万7千7 两天后 涨到9万0900多 只赢出场 同一段下跌 双倍离亏了 三倍离赚了 四小时土上四年多
+
+decision: 
+
+## 投机实验室 - e84787384b423d8d
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的 所以这个指标只用在这两个周期上 日限一年也就四五次机会 得有耐心 再回到2月底那段 27号先出的是双倍离86200进场 止损82000期 可价格接着往下砸 半天就打了止损 它越跌 柱子越浅
+
+decision: 
+
+## 投机实验室 - ec0163e3925ae10c
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 倍数填2和3 这样上下就各有两条线 股票跌破下轨以后 可能会贴着下轨一路往下走 所以不急着接 要等价格重新回到下轨上面 一分钟涂上买单也涌进来 就说明可能要掉头 才会开始买 所以先买100股 等卖盘再砸下来一点 再把剩下的900股补上 第四步是卖出 暴跌里买的股票 第一个目标是25日均线 到了这里卖不卖 要看大盘 大盘弱就先卖 大盘强就接着拿 股价也跟着跌 就马上全部卖掉
+
+decision: 
+
 ## 投机实验室 - f31862cc665d10c5
 - confidence: 0.45
 - testability: partly_testable
@@ -20982,6 +24267,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 难的是怎么守住 你像312 924 Luna 这种黑天鹅 你做空拿住了 那是运气好 可你要是做多爆仓了 那多半是一次投得太多 乱加保证金 没带止损 没有好的交易习惯和资金管理 运气也会变成背时 我自己也有管不住手的时候 2025年12月10号到12号凌晨 我先做多大饼 又连着空了3次以太 4单全亏 一共亏了36万U左右 12号凌晨3点40 我在实盘主页上发了一句 玩不赢就赶紧跑 管不住手就冷静期 那阵子 11月底以后难度一下子变大 震荡行情太磨本金 也容易把心态搞崩 我就给自己开了14天的合约冷静期 期间只能平仓 不能开新仓
+
+decision: 
+
+## 投机实验室 - f3ade1b91485c884
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远 比特币一天里高低差个4% 很正常 在打到止损之前 碰上一天收盘比买价高 太容易了 代价是赚的时候赚的少
 
 decision: 
 
@@ -21093,6 +24387,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 55db0a05fefcdb85
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ, SPY
+- timeframe: -
+- quote: 震荡的时间补作 自指数分别指的是纳指、标普、3Q和SPY 自指数背离也就是常说的SMT背离原理 通过同时观察四指数的走势关系 比如这些本应该同步走墙的指数 出现了不同步的走势 或者其中几个面临强阻力区 就容易形成SMT背离 这往往意味着当前趋势可能正在衰减 市场存在反转或回调的风险 Winsons说 他就因为忽略了四指数共振 单独用突破回彩策略亏了不少钱 记得非常清楚的一次是 当时那只突破了盘前的高点 并且看起来已经站稳 正在做一个突破回彩动作 但其实同一时间 标普500指数没能突破前高 反而在碰到高点时被打下来
+
+decision: 
+
 ## 投机实验室 - 58cb3dc10d7e63cb
 - confidence: 0.4
 - testability: partly_testable
@@ -21165,12 +24468,30 @@ decision:
 
 decision: 
 
+## 投机实验室 - a8169ae91e59e6cd
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 金价跟着回落 护金有一张行权价856的看涨期权 降息钱还有3块多 两天就跌了9成 这一批9月24号就到期 是末日轮 他觉得这是恐慌甩出来的 已经跌过了头 而且一手才300来块 最多也就亏这么多 周五晚上他最低跌到2毛4 他在3毛左右买进 金价一反弹 涨到6毛先卖了一部分 涨到1块多又卖了一部分 后来他最高涨到过5块 可到期那天 护金期货的结算价差一点没到856 这张最后只剩2分钱 末日伦就是这么快 所以只拿小仓未碰 好了娱乐节目没有任何投资建议 检查一下是否点击了订阅按钮 祝你早安、午安、晚安 拜拜
+
+decision: 
+
 ## 投机实验室 - c3d6b63d7782310a
 - confidence: 0.4
 - testability: partly_testable
 - assets: BTC, GOOGL, ES
 - timeframe: -
 - quote: 发邮件 前前后后骗走了三亿多美元 可到今天 也没见有谁因为 Kroll 这件事被起诉 二零二四年初 Danny 和另一个外号叫 Squiggly 的 把一批黑来的币圈数据库交给了马龙他们 马龙这伙人里 有人专门照着名单挑目标 有人专门打电话 8 月 18 号 他们对华盛顿的一个比特币巨鲸下了手 打电话的人先装成谷歌 说有人在偷登他的账户 借机进了他的谷歌云盘 一翻 发现他在交易所 Gemini 存着一大笔币 接着又换一个人 装成 Gemini 的安全团队 说他的钱包中了病毒 一步步骗出了私钥
+
+decision: 
+
+## 投机实验室 - c43e0dd680c3a969
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 通过同时观察四指数的走势关系 比如这些本应该同步走墙的指数 出现了不同步的走势 或者其中几个面临强阻力区 就容易形成SMT背离 这往往意味着当前趋势可能正在衰减 市场存在反转或回调的风险 Winsons说 他就因为忽略了四指数共振 单独用突破回彩策略亏了不少钱 记得非常清楚的一次是 当时那只突破了盘前的高点 并且看起来已经站稳 正在做一个突破回彩动作 但其实同一时间 标普500指数没能突破前高 反而在碰到高点时被打下来 形成了一个双顶的拒绝形态 这就是典型的背离 之后标普的下跌把那只也拖下水 快速的跌破了支撑位
 
 decision: 
 
@@ -21363,6 +24684,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 5bc2f54f56a521b1
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 他10个星期就赚了408% 在Keyroom证券的实盘大赛里 拿过七八次交易冠军 他的交易策略其实一句话就能说完 买进去就得马上赚 不赚马上走 他最拿手的 是波头皮 就是几秒到几分钟就做完一笔 先说悬股 悬股要先看新闻 每天至少花两个小时 行情他只分两种 过热或不热 过热就是很多人愿意加价追着买 股票涨得急 稍微回调一下 马上又有人抢 波头皮最好做的 就是过热的时候 股票只挑前一天就已经在跟的 因为没跟过的股票 买进去心里没底 最后多半是拿着死扛 再说开盘以后怎么买卖 也在跟着的股票里 只做一下子成交很多
+
+decision: 
+
 ## 投机实验室 - 5d9ebe3cac16db31
 - confidence: 0.35
 - testability: partly_testable
@@ -21462,6 +24792,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 8d1fd9aac6a94173
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 会买也要会卖 盈利不是靠想象就能有的 单子要是服营很大 他还会滚仓 也就是拿服营当保证金 顺着原来的方向再加一笔 滚仓是为了在单边行情里以小伯大 所以只在中线单里滚 而且服营要很大才滚 账户在亏钱或者行情不明朗就不能滚 加的金额一般不超过原来仓位的一半 家的位置离指赢还要有一大段空间 最要紧的是滚完以后的实际杠杆 不能超过开单式的杠杆 因为滚仓既会拉高成本价 也会放大杠杆 行情只要不是单边 来回一阵就可能一波就亏完 比如他在2024年的两单大饼 就从8万优做到了100万优 中间滚过几次仓
+
+decision: 
+
 ## 投机实验室 - 9a0a3dcd6e61abe6
 - confidence: 0.35
 - testability: partly_testable
@@ -21504,6 +24843,15 @@ decision:
 - assets: BTC, ETH
 - timeframe: -
 - quote: 走势就相对稳定 谨慎点的也可以规避DeFi、RWA、稳定币 借贷这几种可能真有盈利的山寨币 还有可能跟马斯克 或者奥特曼相关的AI代币 再去掉比特币和以太坊 这种有ETF资金购买的币 剩下的照单全收 做空一个山寨可能会 被针对或者黑天鹅 但是按照市值从高到低 做空几十上百个就是稳赢 即使某个插针或者拉几倍 整个仓位也没什么影响 以相同金额开的空单数量越多 单个币的非系统性风险就越低 开一个币涨10%就亏10% 开10个其中一个涨10%就只亏1% 要是开100个其中一个 哪怕涨100%也只亏1%
+
+decision: 
+
+## 投机实验室 - b2543cc2e71c5bed
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 他10个星期就赚了408% 在Keyroom证券的实盘大赛里 拿过七八次交易冠军 他的交易策略其实一句话就能说完 买进去就得马上赚 不赚马上走 他最拿手的 是波头皮 就是几秒到几分钟就做完一笔 先说悬股 悬股要先看新闻 每天至少花两个小时 行情他只分两种 过热或不热 过热就是很多人愿意加价追着买 股票涨得急 稍微回调一下 马上又有人抢 波头皮最好做的 就是过热的时候 股票只挑前一天就已经在跟的 因为没跟过的股票
 
 decision: 
 
@@ -21558,6 +24906,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: B 和 C 就用小一点的仓位 每天的亏损上限按金额算 一天做几笔不限 比如十五万美元的账户 已经赚了一万 一天最多亏三千 亏到了就停 个人账户就按本金的百分比定 被止损以后 如果图上的流动性池还在 就等下一次扫了再做 我们看一个伦敦时段的空单 第一步 亚洲时段的高点在两万八千五百七十二 第二步 当天最低两万八千三 价格已经涨到两万八千六上下 算是毕竟贵的位置
+
+decision: 
+
+## 投机实验室 - c54ee845e4807f3e
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 最要紧的是滚完以后的实际杠杆 不能超过开单式的杠杆 因为滚仓既会拉高成本价 也会放大杠杆 行情只要不是单边 来回一阵就可能一波就亏完 比如他在2024年的两单大饼 就从8万优做到了100万优 中间滚过几次仓 杠杆都没超过20倍 这套打法比较激进 适合已经做过合约扛得住风险的人 新手不建议用 好了 娱乐节目没有任何投资建议
 
 decision: 
 
@@ -21795,6 +25152,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 3bd50c51010d1100
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 第一个参数设置成931 第二组参数是1431 第三组是441 第四组是60和11 接下来会以参数称呼这些随机指标以防止混淆 当这4个指标在关键位置或形态出现以下信号的时候 就被认为是可靠性极高的四重轮动信号 也就是他说的超级信号 第一种超级信号 是在动量衰竭得到多重确认后 可以捕捉趋势回调的精确拐点 适用的时间周期是5分钟 15分钟 一小时几别 进入多头的规则是 在一波下跌中 四个随机指标全部都跌破20的超卖线 然后价格小幅反弹 带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低
+
+decision: 
+
 ## 投机实验室 - 3e26eec6d3cfefec
 - confidence: 0.3
 - testability: partly_testable
@@ -21864,6 +25230,15 @@ decision:
 - assets: -
 - timeframe: 1m
 - quote: 他觉得 圈子里有人在一起帮 Kimchi 造势 他找到一个钱包 是 Kimchi 2024 年 4 月在 X 上回复别人时自己贴出来的 不过那条回复本身 我没能找到 钱包里有一笔： 一个币刚发出来的同一分钟 花四百多美元买进 后来卖出了四万五千多美元 他的结论是： 都说 Kimchi 靠特朗普币赚了八位数 但一直没找到证据 而且特朗普币本身在一些交易所里也能买卖 在交易所里下的单
+
+decision: 
+
+## 投机实验室 - 5b70a982a6ecf1a1
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: 双倍离亏了 三倍离赚了 四小时土上四年多 一共只出过四次三倍离 四次都是赚的 很多人止损放得特别近 仰着少亏一点 结果价格随便晃一下 就被扫出去了 扫完它
 
 decision: 
 
@@ -21999,6 +25374,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 这个在侧边栏就可以找到 这个指标非常好用 而且还不占用指标额度 可以用它标注一个关键节点作为起点 比如公布财报的时间点 波段的高低点 放量的缺口这些 标注后出现的这条紫色的AVWAP线就是 从这个事情发生到现在 这阶段所有人的平均持仓成本 相当于是市场对这件事的真实定价 如果价格长期在AVWAP上方 就表示市场资金认可这个事件 这也可以作为支撑位使用 我们先打开日线图 可以看到股价经过一段时间的大幅拉升后已经开始震荡盘整 均线呈现多头排列 和AVWAP线的区间已经收敛的很窄
+
+decision: 
+
+## 投机实验室 - 970113f5acf3f5b9
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 太容易了 代价是赚的时候赚的少 亏的时候亏的多 赚钱的单子平均赚2% 亏钱的平均亏5.7% 亏一笔差不多要赚3笔才回得来 每次都拿全部本金进场 不加杠杆 8年下来只赚了4%-50% 平均每年也就5%左右 同一段时间 比特币从4000多美元涨到了12万多 所以总盈利确实比不上一直拿着 那期视频发出去以后
 
 decision: 
 
@@ -22173,6 +25557,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - df73047a72699813
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 以后可以按定好的价格买或者卖 这个定好的价格叫行权价 花的这笔钱叫权利金 比如花300块买一张看涨期权 金价涨了 它可能涨到61000 金价要是不涨 最多也就亏着300块 看跌期权正好反过来 金价跌了他才值钱 五件交易的逻辑就是值买便宜的 同一张期权 什么时候大概值多少钱 是有规律的 价格比平常低的时候买进去 等他回到平常的价格再买 一次赚的不多 但胜算很高 而且买的越便宜 最多能亏的就越少 所以他从来不猜涨跌 看涨看跌都买 只算这一笔值不值 我不预测市场 我只计算代价与胜算 进入交易的第一步是挑贫重
+
+decision: 
+
 ## 投机实验室 - e3702922c2a241b6
 - confidence: 0.3
 - testability: partly_testable
@@ -22182,12 +25575,30 @@ decision:
 
 decision: 
 
+## 投机实验室 - e3e2c71ecc7bf68f
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 以空头规则为例 第一步 在日线或者4小时图表确认趋势 并标记出关键价格 也就是最容易发生操纵的地方 比如前一日的高点附近 这里有一个必要条件 就是只有当开盘价接近关键价格时 模型才能运行 这样的情况才更容易发生操纵行为 这个例子的开盘价就非常靠近前一日的高点 当价格突破前一日高点后就开始下跌 迅速掉头向下收出阴线 这时候就确认了操纵的有效性 然后就可以进入第二步 切换到15分钟或30分钟图表 观察在价格刺破高点后的走势 这个价格结构发生转变的过程是 形成一个高点一个低点 一个更高的高点 对后在跌破了之前的低点
+
+decision: 
+
 ## 投机实验室 - e46ae39640ab27e8
 - confidence: 0.3
 - testability: partly_testable
 - assets: BTC
 - timeframe: -
 - quote: 合约账户里只放一份 用全仓模式 每次就用这一份去开仓 如果亏了1000U 就从外面补进去1000U 赚了1000U 就把这1000U提走 保证每一次开仓都是固定的1万U 等3万U用这种方式赚到了6万U 再把每一份提高到两万U 这样就算哪天上头了 或者碰上交易所插针 最多也只是亏掉三分之一 每次开仓的金额固定 赚了亏了心态也都比较平稳 有人问他为什么不用复利 他说复利回撤太大 他的系统不支持 杠杆是大饼不超过10倍 山寨不超过5倍 他自己的习惯是一次打满 这一份钱 山寨开5倍 大饼开10倍 一笔开出去 不分批
+
+decision: 
+
+## 投机实验室 - e5004bb38a3f7fc3
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 每天至少花两个小时 行情他只分两种 过热或不热 过热就是很多人愿意加价追着买 股票涨得急 稍微回调一下 马上又有人抢 波头皮最好做的 就是过热的时候 股票只挑前一天就已经在跟的 因为没跟过的股票 买进去心里没底 最后多半是拿着死扛 再说开盘以后怎么买卖 也在跟着的股票里 只做一下子成交很多 价格动得很快的 也就是这阵子最热 正在急涨的那几只 做波头皮不看分钟K线 因为分钟涂上画的 都是已经走完的价格 等涂上画出反弹再去买 机会早就过去了 所以指钉盘口 也就是软件里一挡一挡
 
 decision: 
 
@@ -22488,6 +25899,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 098293391d0488b5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 柱子越浅 跌到7万8千多的时候 第三个脖骨出来了 变成了三倍离 这次84000进场 止损7万7千7 两天后 涨到9万0900多
+
+decision: 
+
 ## 投机实验室 - 09dc0701ae3e245f
 - confidence: 0.2
 - testability: not_testable
@@ -22758,6 +26178,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 25da8bfb16c62c7d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置 保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场 出场都很清楚 所以我们必须等入场模型形成 才能入场 这样可以让交易变得可控 即使各家自营平台的规则不同 也可以根据规则调整参数 如果你已经考虑使用这套交易策略 一定在自己经常做的品种和时间周期 进行上百次的交易回测 这样才能对策略的运行情况 做到心中有数 好了 娱乐节目没有任何投资建议 检查一下是否点击了订阅
+
+decision: 
+
 ## 投机实验室 - 271590216da4bd45
 - confidence: 0.2
 - testability: not_testable
@@ -22902,6 +26331,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 3a9bd89a43cb5a03
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1% 仓位就得少1.4还多 所以照着半神MACD做 还是用它自带那条线比较好 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放
+
+decision: 
+
 ## 投机实验室 - 3abfbfe894a39876
 - confidence: 0.2
 - testability: not_testable
@@ -22947,12 +26385,30 @@ decision:
 
 decision: 
 
+## 投机实验室 - 3c3e49ce01902a4f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 要抱着这一单亏掉80%的准备 才能拿到成倍的利润 这里的扛单是拿着不动等止损 往里加保证金的那种一定不能做 汤位它一般三比委托之内就打满 然后就不再动 做对的中线单 开进去没多久就会有浮营 然后慢慢变多 中间利润回彻很正常 只要没到止损就一直拿到指引 拿单的时候不要看账户 它用电脑看盘 手机下单 钉盘也不用开单的那个账号 就是不想让账户里跳动的数字 单子开完挂好止损 该睡觉睡觉 判断是不是做错就看两样 一是开单以后赚钱的时间很少 二是浮营变成浮亏以后 浮亏还在一点点变大
+
+decision: 
+
 ## 投机实验室 - 3e3b2f52ad48d87f
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 属于中等 图上的波动状态已经持续了六十根 算成熟 前一天价值区的上沿在两万九千七百六十二 18 号正在形成的价值区 上下沿都比前一天高 所以只找多单 18 号零点那根涨出了前一天的价值区 从它往回找到第一根有效阴线 那段回调的最低点两万九千六百四十八 就是结构低点 结构高点是两万九千九百六十六点七五 上午九点十五 价格带着影线扎进了前一天的价值区 收盘又站上了上沿 也吞没了前一根 但这根的量是前一根的三倍多 又远在平均量上面 所以不进 十点四十五那根吞没了 量也比前一根小 可收盘还在上沿下面 也不进
+
+decision: 
+
+## 投机实验室 - 3e9789697bd96c02
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这表示长期动量很弱 中速的404指标也要在20以下 当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单 这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位
 
 decision: 
 
@@ -23064,6 +26520,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 44d5983f48fd224e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住 交易不是游戏 是一门严肃的生意 如果你已经考虑使用这套交易系统 记得一定在你经常做的品种和周期上回测100次交易机会以上
+
+decision: 
+
 ## 投机实验室 - 460f31341d5c0a65
 - confidence: 0.2
 - testability: not_testable
@@ -23118,6 +26583,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 4ae34b2655af1d78
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场就高开高走 用真金白银推翻了前一天的弱势预期 他立刻意识到 昨天的避险是错误预判 于是毫不犹豫的以更高价格买回仓位 这种刚卖飞就立马认错高价追回的操作 极度的反人性 但它不会因为纠结成本而去违反自己的交易逻辑 随后它一直持仓到3月23日 当股价反弹无力且确认无法再创出新高的时候 它就果断清空了所有仓位 之后股价一路回调 直到4月27日 市场再次走出加速涨停板 陈小群判断这是龙头身条后的二波启动信号 于是再次介入 并且一路滚仓 在5月11日的高点 它抛售掉1亿的仓位 单股获利就超过了50%
+
+decision: 
+
 ## 投机实验室 - 4f54e928a3c3d576
 - confidence: 0.2
 - testability: not_testable
@@ -23154,6 +26628,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 52d62316258245ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以这个指标只用在这两个周期上 日限一年也就四五次机会 得有耐心 再回到2月底那段 27号先出的是双倍离86200进场 止损82000期 可价格接着往下砸 半天就打了止损 它越跌 柱子越浅 跌到7万8千多的时候 第三个脖骨出来了
+
+decision: 
+
 ## 投机实验室 - 53df3e9563ab8dd7
 - confidence: 0.2
 - testability: not_testable
@@ -23178,6 +26661,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 还有买U卖U的差价 都算磨损 合约的手续费是按仓位算的 1万块开10倍 就按10万收 杠杆越高 开单越勤 本金磨得越快 有人觉得只要单子赚钱 手续费无所谓 这种想法极其愚蠢 亏钱的单子一样要交手续费 所以我的止盈止损尽量提前挂单 挂单的手续费比吃单低 欧易的普通用户吃单是挂单的2.5倍 快爆仓的时候我会自己先平掉 因为在欧易被强平 维持保证金会被平台整块收走 还要按吃单再收一笔 资金费每8小时结一次 费率一直很高的时候 要是拿的正好是付钱的方向 就少拿一会儿 我一直特别想问你 你这个心态到底是怎么练出来的 这个好多人都问过我
+
+decision: 
+
+## 投机实验室 - 558825dd258f4fbf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1到2个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个 还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1% 仓位就得少1.4还多 所以照着半神MACD做 还是用它自带那条线比较好 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放
 
 decision: 
 
@@ -23259,6 +26751,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 机长级跌的天亮k线达到这里 顿时反弹的概率会非常高 可以看到 这根大阴线 直接达到了前期的关键支撑 这30%以上的跌幅 场内几乎见不到幸存的多头 巨大的级跌大阴线 达到了偏离很远的重要大级别结构 这就是一个很好的位置 如果能在这个附近接到单子 30分钟内的盈利可以达到10%以上 如果有杠杆 摊位短时间就能翻到几倍 这就是捕捉逆时刀锋的好处行 情会给到我们及时的反馈 有些连续下跌放天亮的走势 还经常是另一轮趋势的起点 用高杠杆进行交易的同时 必须要严格控制 每次交易投入的资金比例 分散风险
+
+decision: 
+
+## 投机实验室 - 5ec5428875d2afa7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种在极致分歧中的反向情绪博弈 是他的惯用手法 比如他在转月的4月13日做的中交地产内单 也是同样的反向情绪博弈 当中交地产的二股东减吃力空导致股价跌停的时候 他利用大资金优势 像抽水机一样 吃掉跌停板上的卖单 强行撬开跌停 引导股价反转 到了6月7日 克力A6%的剧量减吃力空 导致了跌停开盘 他又再次买入了3100万的仓位 他很确定 短期利空或非市场因素 引发的集体非理性恐慌 往往就是胜率最高的时机 再回到浙江箭头 3月14日 面对长夏影线和高位放量 市场表现出了巨大的情绪分歧 于是他选择先卖出仓位避险 但仅仅一天后
 
 decision: 
 
@@ -23433,6 +26934,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 6fc15172bd292ac2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那种开盘机顶死的强势一字 梦网科技在行情启动初期的走势非常挣扎 秦樊诈败 2月11日 股价在开盘快速下砸后 被多头资金直线拉起 并封死涨停 然后全天都移动不动 长期的底部换手在这时候 情绪开始转为了一致 资金开始合力推动价格 于是陈小群在这天直接入场9300万 随着他标志性的大连金马路现身榜单 长大的席位溢价 让孟网科技在第二天也是直接缩量 一字涨停 最后他在2月14日继续加仓了8800万助推行情 直到17日市场情绪和获利盘 兑现的需求同时达到顶峰 他果断地将手里的筹码全部砸出 单日卖出货利2.8亿
+
+decision: 
+
 ## 投机实验室 - 6fe053c725dc0898
 - confidence: 0.2
 - testability: not_testable
@@ -23496,6 +27006,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 76ac41c23fa31021
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种刚卖飞就立马认错高价追回的操作 极度的反人性 但它不会因为纠结成本而去违反自己的交易逻辑 随后它一直持仓到3月23日 当股价反弹无力且确认无法再创出新高的时候 它就果断清空了所有仓位 之后股价一路回调 直到4月27日 市场再次走出加速涨停板 陈小群判断这是龙头身条后的二波启动信号 于是再次介入 并且一路滚仓 在5月11日的高点 它抛售掉1亿的仓位 单股获利就超过了50% 陈小群的恐怖之措 在于他像一台没有感情的交易机器 即使资金体量已经超过10亿级别 依然还是延续着自己的交易逻辑
+
+decision: 
+
 ## 投机实验室 - 783f9f09029d4a6e
 - confidence: 0.2
 - testability: not_testable
@@ -23556,6 +27075,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 极端失控策略 我认为 它或许真可以拯救你今年的钱包 极端失控策略 最核心的东西是期望值 也就是我们做每一笔交易之前 都要判断一下他到底值不值得做 值不值主要看三个方面第一是胜率 第二是风险大小 第三是收益空间 也就是这个位置反转的概率 是不是更高 一旦做错 止损是不是容易设而且不容易损 价格失控偏离很远后 回收空间的幅度是不是更大 只有这三方面同时符合 这笔交易才好做 策略的逻辑也很清楚 不是吃整段趋势 也不是猜顶摸底 而是经过一波极端失控的行情后 抓住 价格第一次往均衡回去的那一段 利润交易
+
+decision: 
+
+## 投机实验室 - 7dd2cba91ed4238c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在情绪博弈中往往代表着价格共识的极点 既然动能推远到了极致 变盘随时都有可能发生 就在全市场情绪最热的时候 它果断卖出离场 近3300万的利润收入口袋 第二天 浙江剑头就因为短线涨幅过大 出发了监管易动停牌 它完成了一次教科舒适精准逃顶 不过还没完 最精彩的部分其实发生在 3月1日复排当天 受监管易动停牌的影响 浙江剑头复排后直接一字跌停 抛压巨大 当全市场都在讨论龙头隕落的时候 陈小群却做出了截然相反的判断
 
 decision: 
 
@@ -23691,6 +27219,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 这种时候如果还严格等完整确认 可能后面大部分利润就没了 所以在这种情况下 可以在那根k线开始反转的时候 就进一些仓位 但仓位要比平时小 因为这种走势的风险不清楚 风险大小其实就是定止损 止损一般就放在 交易逻辑失效的位置 如果是做多 可以放在反转k线或最低点下方 也可以放在反转结构被破坏的位置 如果是做空 就刚好相反 止损 必须在开单的同时就一起设置好 错了就果断止损 不能模糊和有幻想 收益空间就是可能的止盈目标 目标不能定的太理想化 可以先定一个大概率 会道的均衡位置 Lance
+
+decision: 
+
+## 投机实验室 - 88440baac748edad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 跌到7万8千多的时候 第三个脖骨出来了 变成了三倍离 这次84000进场 止损7万7千7 两天后 涨到9万0900多 只赢出场 同一段下跌
 
 decision: 
 
@@ -23910,6 +27447,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - a4284d03bcc41812
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 模型分成三个阶段 首先是吸仇 大资金机构是推动价格运动的主要力量 他们经常会利用垃圾时段的平静期 去隐蔽的积累筹码 价格会在一个较小的区间窄浮波动 比如亚洲的交易时段 然后是操纵 价格会突破这个窄浮区间 去诱导散户交易 比如制造假突破、猎杀止损这些 这种情况通常是在伦敦的交易时段 最后是派发 获取了足够的流动性 价格会急剧反转 朝相反方向运动 这通常在纽约交易时段 这种波动剧烈的时间 当然不同品种容易产生 剧烈波动的时段有所不同 需要自己根据 自己交易的品种总结 只有在操纵行为停止 价格朝自己预期的方向运动时
+
+decision: 
+
 ## 投机实验室 - a4889664c085762d
 - confidence: 0.2
 - testability: not_testable
@@ -23961,6 +27507,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 平时也就开个3倍左右 并且只占到总仓位的1—3成 也就是说 开多少倍杠杆取决于几个条件 你的风险偏好 所开的合约币种 合约资金有多少 在做单利还是复利 行情的大小如何 如果你的风险偏好高 小资金就要图高收益 等一个确定性较高的机会 根据止损位计算 杠杆越高越好 不这样很难赚到第一桶金 单利和复利的区别是 做单利的杠杆可以 一直保持一定的倍数 但如果是做复利 随着资金体量的上升 杠杆一定要降低 还可以提高容错率 要不然一次大失误就得推倒重来 复盘对交易的重要性不言而喻 《股票大作手回忆录》的作者 利弗莫尔刚开始做交易的时候
+
+decision: 
+
+## 投机实验室 - ab19e1bea4ac4fcf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 被多头资金直线拉起 并封死涨停 然后全天都移动不动 长期的底部换手在这时候 情绪开始转为了一致 资金开始合力推动价格 于是陈小群在这天直接入场9300万 随着他标志性的大连金马路现身榜单 长大的席位溢价 让孟网科技在第二天也是直接缩量 一字涨停 最后他在2月14日继续加仓了8800万助推行情 直到17日市场情绪和获利盘 兑现的需求同时达到顶峰 他果断地将手里的筹码全部砸出 单日卖出货利2.8亿 在行情启动期 倾仓是错 在发酵期 重仓出击 在高潮期 果断离场 在退潮期 坚决空仓 把情绪和多方资金的合力
 
 decision: 
 
@@ -24423,6 +27978,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - df855e6890d47bac
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 中速的404指标也要在20以下 当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单 这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住
+
+decision: 
+
 ## 投机实验室 - e139c29fa12262ac
 - confidence: 0.2
 - testability: not_testable
@@ -24447,6 +28011,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 就要马上砍 仓位是一单打满 挑一个有优势的位置提前挂好单子 短线止盈以后 不要马上反手 能赚钱就说明趋势跟你是一个方向 趋势不会说反转就反转 止损以后的反手也可以考虑 成功率比止盈以后高得多 我11月14号晚上的那单以太就是追空 那天以太从1950一路跌到1820 我空了1万个 均价1832 实际杠杆20倍 第二天早上6点10分 以太跌到1730多 我市价止盈 价格走了5.4% 赚了98万7千U 不管中线还是短线 我的个人习惯是看盘只看K线 不看任何技术指标 也不用什么量化软件 消息面我也基本屏蔽 我认为币圈大部分消息都是配合走势的
+
+decision: 
+
+## 投机实验室 - e2c56c310097c759
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 日经一天跌了3300多点 很多人都问她能不能抄底 她说还早 不 还早一点 判断方法其实很简单 她做交易 专挑大公司做 他只会在大家都怕到不敢拿的时候 才大仓位买入 他的策略分四步 第一步是选股 每年年底年初做一次 先判断这一年哪个板块会火 板块定了 再从里面挑最大最有名的几只 像东京电子爱德万测试 市值最好在1万亿日元以上 他最喜欢的是全中股 也就是在日经指数里分量大的股票 第二步是等恐慌 这一步决定能不能下重仓
 
 decision: 
 
@@ -24675,6 +28248,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - f31cd139c2201023
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 卖掉的就算后面又涨了 只要比卖出价高 就绝不再买回来 第四步是控制风险 它给自己订的目标很低 就是养家糊口 每个月有以前上班一半的收入 就知足了 所以从来不冒大风险 胜算不到八九成 就不开仓 一张七全加仓 加到最后 也不能超过总资金的一成 比如账户有五万块 一张最多放5000 刚起步只有1000块的时候 一张只能放100 爆价3毛的护金期权 一手就要300 根本放不下 开赛头半个月 他也确实一手护金都没碰 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少
+
+decision: 
+
 ## 投机实验室 - f478590f9b0f7e2e
 - confidence: 0.2
 - testability: not_testable
@@ -24774,6 +28356,24 @@ decision:
 
 decision: 
 
+## 投机实验室 - faeba95514b754e9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 长大的席位溢价 让孟网科技在第二天也是直接缩量 一字涨停 最后他在2月14日继续加仓了8800万助推行情 直到17日市场情绪和获利盘 兑现的需求同时达到顶峰 他果断地将手里的筹码全部砸出 单日卖出货利2.8亿 在行情启动期 倾仓是错 在发酵期 重仓出击 在高潮期 果断离场 在退潮期 坚决空仓 把情绪和多方资金的合力 看作是股价涨跌的核心驱动 这就是陈小群的情绪合力龙头战法 他很多交割的订单 都可以看到这个逻辑思路 好了 娱乐节目没有任何投资建议 检查一下是否点击了订阅 以免错过更加有利可图的交易策略 祝你早安、午安、晚安
+
+decision: 
+
+## 投机实验室 - fbc4ef96913f5d5b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 三股力量一起承接的资金才会更厚 就算有大资金砸盘 压力也更容易分散 它的情绪合力龙头战法 在2022年的地产大洲期中 基本就是运转的印钞机 其中最经典的一战就是浙江剑头 当时大基建板块成为了市场的绝对主线 而浙江剑头作为板块内的核心最先走出了底部 陈小群在2月9日三连板确立的时候开始接入湿水 但第二天2月10日股价遭遇炸板 面对这种情况他果断选择了卖出 这是他龙头战法的封控逻辑 也就是在启动初期 盘面如果不能强势封死 就说明分歧过大 既然走势不及预期 就要先离场规避风险 直到2月16日
+
+decision: 
+
 ## 投机实验室 - fe1097b17be46709
 - confidence: 0.2
 - testability: not_testable
@@ -24843,6 +28443,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 而且是越聪明的人花的时间越长 这段时间非常重要 是后续进步的地基 如果你没建立交易系统的意识 就急着赚钱想跳级 连续几次盈利就以为自己是天才 这种心态 往往会成为未来巨大亏损的隐患 第二个阶段是发展中 当你打下了基础就进入了第二阶段 这时候要把流程落实到石盘交易里 目标是丙气 猜测找到哪些策略模型 在石盘中真的有效 并根据反馈去优化 这个阶段你要理解各种策略的理论 比如ICTSMT 订单流量价等等 但注意不是要频繁的换来换去 而是要理解他们背后的逻辑 他们为什么会起作用 而不是死记硬背形态
+
+decision: 
+
+## 投机实验室 - 156dc433bca9fcc1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美国超级散户Winston Designal在过去的24个月里 就靠着一套简单的突破回彩策略 就从市场里拿走了接近100万美金 就算去年这么反复无常的行情 他也是实现了40多万美金的收益 都说大到至简 但是真正感只用最基础的方法 在市场里以此为生的人非常少见 他说他的策略很多人都会
 
 decision: 
 
@@ -25044,6 +28653,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 58af340177de5e6a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 接下来我就把他全部泄露给各位 情绪合理龙头战法的精髓就是简单的16个字 此刻龙头 敬畏盘面 读懂情绪 遵守纪律 核心板块的龙头拥有全市场最高的容错率 在主声浪里就算是买高了做错了 市场的流动性和情绪一价 往往也能让你有一个体面离场 反过来如果去博弈那些边缘的杂毛股和装股 判断错了跑都跑不掉 一旦资金链出问题或者开始出货 流动性会瞬间枯竭 做交易一定要找到市场的合力 合力意味着多路资金在同一时间能达成共识 油资点火、散户跟风、机构配置 三股力量一起承接的资金才会更厚 就算有大资金砸盘 压力也更容易分散 它的情绪合力龙头战法 在2022年的地产大洲期中
+
+decision: 
+
 ## 投机实验室 - 58bfa428da27e6d6
 - confidence: 0.15
 - testability: not_testable
@@ -25053,12 +28671,30 @@ decision:
 
 decision: 
 
+## 投机实验室 - 61f18400c62b7374
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最多也就是把这点钱吐回去 看好的几张每张先挂一两手 哪张先成交成交的快 说明那里有人在大量交易 就把仓位夹到那一张上 等成交慢下来 就一格一格降价 奔几次卖掉 小赚小亏都走 看好的没买到也不追 卖掉的就算后面又涨了 只要比卖出价高 就绝不再买回来 第四步是控制风险 它给自己订的目标很低 就是养家糊口 每个月有以前上班一半的收入 就知足了 所以从来不冒大风险 胜算不到八九成 就不开仓 一张七全加仓 加到最后 也不能超过总资金的一成 比如账户有五万块 一张最多放5000 刚起步只有1000块的时候
+
+decision: 
+
 ## 投机实验室 - 633b0c14a9a2e247
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 靠的是什么 说到底 还是资金管理 巧妇难为无米之炊嘛 交易员要是没了本金 也就没了大部分希望 资金管理 我的规则有三条 第一条是把本金分成份 你先算清楚自己一共能拿出多少钱 平均分成5到10份 合约账户里每次只充一份 亏到归零了再充下一份 比如一共10万 就2万2万地充 这样就算杠杆开得高 市场也很难一波把人打死 分了份 就不能再往亏钱的单子里加保证金 账户大幅浮亏 说明判断已经错了 碰上单边行情 加了也未必扛得回来 加保证金扛单的胜率确实很高 可只要有一次没扛住 之前赚的就全没了
+
+decision: 
+
+## 投机实验室 - 6ab621df28eb6469
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 反过来说 在下降趋势中出现雄骑形态 也是很好的机会 利用反弹做空 即使做空策略 也是一种重要的离场规则 如果你能发现这个,或许会避免很多的亏损发生 入场规则是
 
 decision: 
 
@@ -25233,6 +28869,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - aa81aa514b50d222
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大部分时间都是挂一个便宜的价格 等别人来成交 而且只挂买卖报价差得远的期权 比如有人出两毛想买 有人出四毛想卖 就挂在三毛 一成交就先占了便宜 所以不能用释架单和对手架 那是直接按对面的报价成交 一买进去就先亏掉中间这段差价 有夜盘的品种 晚上8点半就把单子放进软件 一开盘就自动爆出去 白天也是早上8点半先挂好 开盘后的前半小时 先用小仓位转一点 当成当天的安全垫 后面就算判断错了 最多也就是把这点钱吐回去 看好的几张每张先挂一两手 哪张先成交成交的快 说明那里有人在大量交易
+
+decision: 
+
 ## 投机实验室 - b3d2ff34bc384250
 - confidence: 0.15
 - testability: not_testable
@@ -25293,6 +28938,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 台股收盘以后 上海的集装箱运价指数SCFI提前一天公布了 因为第二天大陆放国庆长假 这一次它跌了 而且是连涨二十周以后第一次跌 那一年台湾最热的是航运股 运价一路涨 它们也跟着一路涨 可这时候台股已经收盘 阳明当天还涨了百分之二点六 他当晚就写好计划 第二天大量做空航运股 也就是先卖出去 跌下来再买回来 只要开盘没有开得太低 就说明市场还没反应过来 可以动手 十月一号开盘 阳明海运开在一百一十六块 只比前一天跌了百分之二点九 市场果然还没反应过来 阳明这天的成交额排全台股第三 正是第二步会挑的那种股票
+
+decision: 
+
+## 投机实验室 - ba5cab0af7f84510
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它完成了一次教科舒适精准逃顶 不过还没完 最精彩的部分其实发生在 3月1日复排当天 受监管易动停牌的影响 浙江剑头复排后直接一字跌停 抛压巨大 当全市场都在讨论龙头隕落的时候 陈小群却做出了截然相反的判断 在他看来 这是由非市场因素停牌 导致的情绪极致压缩 区票基本面的上涨逻契其实并没有被破坏 于是他在跌停价附近大笔买入 这种在极致分歧中的反向情绪博弈 是他的惯用手法 比如他在转月的4月13日做的中交地产内单 也是同样的反向情绪博弈 当中交地产的二股东减吃力空导致股价跌停的时候 他利用大资金优势 像抽水机一样 吃掉跌停板上的卖单
 
 decision: 
 
@@ -25404,6 +29058,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - d0b417a119b92484
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 有人出四毛想卖 就挂在三毛 一成交就先占了便宜 所以不能用释架单和对手架 那是直接按对面的报价成交 一买进去就先亏掉中间这段差价 有夜盘的品种 晚上8点半就把单子放进软件 一开盘就自动爆出去 白天也是早上8点半先挂好 开盘后的前半小时 先用小仓位转一点 当成当天的安全垫 后面就算判断错了 最多也就是把这点钱吐回去 看好的几张每张先挂一两手 哪张先成交成交的快 说明那里有人在大量交易 就把仓位夹到那一张上 等成交慢下来 就一格一格降价 奔几次卖掉 小赚小亏都走 看好的没买到也不追
+
+decision: 
+
 ## 投机实验室 - d6c794db0cf04917
 - confidence: 0.15
 - testability: not_testable
@@ -25419,6 +29082,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 可总算跑出来了 后来它又涨了一大截 再晚一点 麻烦就大了 说回燕麦那一手 你是为了让别人跟着卖玉米 放到今天 这就叫操纵市场 今天是不能这么干了 玉米平掉了 你总算能去钓鱼了 去了 可在那边听人聊起棉花 我又想做了 后来报纸叫我棉花大王 那是白捡的 那年是1908年 7月交货的棉花 所有人都在做空 做空的人这么多 到期都得买回来 我就反过来买 前前后后买了14万包 买完我就开始发愁了 这么多棉花 我自己一卖 价格肯定就会垮 星期二早上 我在楼下碰见个朋友 他说 今天世界报那篇写得真不错
+
+decision: 
+
+## 投机实验室 - de6ee387d06efb7d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他定了三条规矩 第一条 从买入价跌了10% 不管什么理由都卖 第二条
 
 decision: 
 
@@ -25638,12 +29310,30 @@ decision:
 
 decision: 
 
+## 投机实验室 - 3ad2ba25fbae32d0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 加劝商龙湖榜 实盘信息放大赚钱效应 买入消息一被放出 就会借助网络传播 在短视频平台刺激散户 形成传播列变 各路跟风资金会陆续收到消息 迅速且持续的涌入 推高股价 而主力则可在短时间内借机出货 这里的主力可能是陈小群 其他早期已经买入的账户 也可能是背后类似繁华麒麟会的 极资炒股团体 江湖传言 只要它买入的股 依次涨停买不进 它卖出的股 是依次跌停卖不出 研究基本面 技术面没有一点用 不如第一时间盯住陈小群 这个讨伐力度 这些用词 感觉陈小群离退网已经不远 甚至有传言 他可能会布了虚想后臣
+
+decision: 
+
 ## 投机实验室 - 43f85447dab08206
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 就来自这一段 收到请求时 他其实已经开始买 他答应继续 平掉几乎全部空单 还反过来买进十万股 押市场企稳 那天结束时 他的身家超过一百万美元 他三十岁 同一场越来越严重的资金危机 前面让他押得太早、赔光离场 后面又让他做成了百万富翁 这一年给他的东西还不止现金 今后只要市场大跌 华尔街就容易想到他的名字
+
+decision: 
+
+## 投机实验室 - 4ccefe8da60b4aee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 形成传播列变 各路跟风资金会陆续收到消息 迅速且持续的涌入 推高股价 而主力则可在短时间内借机出货 这里的主力可能是陈小群 其他早期已经买入的账户 也可能是背后类似繁华麒麟会的 极资炒股团体 江湖传言 只要它买入的股 依次涨停买不进 它卖出的股 是依次跌停卖不出 研究基本面 技术面没有一点用 不如第一时间盯住陈小群 这个讨伐力度 这些用词 感觉陈小群离退网已经不远 甚至有传言 他可能会布了虚想后臣 但且不说陈小群 有没有早期埋伏其他筹码 也不提背后有没有利益集团 我们只说他小资金做大的时期
 
 decision: 
 
@@ -25662,6 +29352,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 那回大崩盘是你砸下来的 不是我砸的 刚开始跌的时候 我手里还是多单 正亏着呢 我一般看见危险信号 都会先躲开再说 火车都朝你开过来了 你得先从铁轨上下来才行 大盘我是这么看的 挑25只炒得最热的股票 它们要是都往下掉了20块上下 我就认定 这轮涨势到头了 我把多单都卖了 没多久 反过来做空 又赚了一大笔 到了10月 报纸说我带着一帮人在砸盘 我发声明说 没这回事 我做交易从来就是一个人 没人信 我的办公室在第五大道一栋楼的18层 没几个人进得来 里面光电话就摆了30部 外头就说
+
+decision: 
+
+## 投机实验室 - 6f0bd4cfaf23fd5e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 汤位它一般三比委托之内就打满 然后就不再动 做对的中线单 开进去没多久就会有浮营 然后慢慢变多 中间利润回彻很正常 只要没到止损就一直拿到指引 拿单的时候不要看账户 它用电脑看盘 手机下单 钉盘也不用开单的那个账号 就是不想让账户里跳动的数字 单子开完挂好止损 该睡觉睡觉 判断是不是做错就看两样 一是开单以后赚钱的时间很少 二是浮营变成浮亏以后 浮亏还在一点点变大 一直亏到本金的一半 这时候大概率是方向错了 中线比开高倍
 
 decision: 
 
@@ -25878,6 +29577,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 股价掉下去 总能被买盘重新推上来 现在 有些股票越来越抬不动了 他卖出几千股 价格就下去几格 换另一只弱的 反应也相似 这时
+
+decision: 
+
+## 投机实验室 - cc1207c24cdaf614
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 万千古民心中的神 传说能接棒徐祥的 油资二代母陈小群 近期被多家媒体打假 说他利用交易软件 加劝商龙湖榜 实盘信息放大赚钱效应 买入消息一被放出 就会借助网络传播 在短视频平台刺激散户 形成传播列变 各路跟风资金会陆续收到消息 迅速且持续的涌入 推高股价 而主力则可在短时间内借机出货 这里的主力可能是陈小群 其他早期已经买入的账户 也可能是背后类似繁华麒麟会的 极资炒股团体
 
 decision: 
 
@@ -26574,6 +30282,15 @@ decision:
 
 decision: 
 
+## The Rumers - 1a20d05a51479494
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Why? Because big institutional traders are putting their buy orders exactly there. So for our entry confirmation, we want to switch to the 15 minute chart. Now, we want to wait for one green candlestick first. This is going to show us that buyers are stepping in ready to flip the price.
+
+decision: 
+
 ## The Rumers - 1efc5f6c8fed061c
 - confidence: 0.55
 - testability: partly_testable
@@ -26679,6 +30396,15 @@ decision:
 - assets: GOLD
 - timeframe: 1h
 - quote: Based on the information that I gave you, what would you do here? Buy or sell? If you said buy, you're exactly right. As you can see, the price slightly broke below this area and immediately reversed to the upside, and it is going straight towards our upper zone. Now, based on the information that I gave you, what would you do here?
+
+decision: 
+
+## The Rumers - 9161fc679ad1f502
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: But this is the exact zone we want to be looking to buy. Why? Because big institutional traders are putting their buy orders exactly there. So for our entry confirmation, we want to switch to the 15 minute chart. Now, we want to wait for one green candlestick first.
 
 decision: 
 
@@ -27807,6 +31533,15 @@ decision:
 
 decision: 
 
+## The Rumers - 853a8e3d9e11e463
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: If you keep buying the open and getting smoked 5 minutes later, this is why. That first candle is a trap and you are the bait. Here's what I do instead.
+
+decision: 
+
 ## The Rumers - 861ce4dd6f64fda2
 - confidence: 0.4
 - testability: partly_testable
@@ -28731,6 +32466,15 @@ decision:
 - assets: NVDA
 - timeframe: -
 - quote: It's just too aggressive of a move. So, what we need next in this series of three candles is a confirmation candle. We need some sort of area where this gets bought back up where we see some stabilization or some sort of pause in the action. Now, if you look a little closer and I'll open up this chart when it comes to Nvidia.
+
+decision: 
+
+## The Rumers - 228d82cf7fa0c150
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: I first go to the daily chart and draw a box around the previous day's high and low. This is my road map and it shows me where smart money is positioned. If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box.
 
 decision: 
 
@@ -29985,6 +33729,15 @@ decision:
 
 decision: 
 
+## The Rumers - 2591985d0786f5c2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the price reaches the bottom of the box, I want to see one green candlestick first. This shows me that buyers are [music] stepping in, the selling is over and most likely the price is going to reverse. My entry happens right after the next candlestick crosses the high of the first green candlestick and the stop loss is placed slightly below.
+
+decision: 
+
 ## The Rumers - 2642437b4a835532
 - confidence: 0.2
 - testability: not_testable
@@ -30486,6 +34239,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This would be a qualifiable entry for me. So, here I would sell. The stop loss would be placed above the high, right? Because this is now the bearish Johnwick formation. And usually when it comes to target, this is not an exiting video, but let's just go with the standard 2:1 or in a lot of cases, I like to just get 50% of that range.
+
+decision: 
+
+## The Rumers - 580bdd31169b45fc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the price reaches the bottom of the box, I want to see one green candlestick first. This shows me that buyers are [music] stepping in, the selling is over and most likely the price is going to reverse. My entry happens right after the next candlestick crosses the high of the first green candlestick and the stop loss is placed slightly below. My target is the top of the box.
 
 decision: 
 
@@ -31317,6 +35079,15 @@ decision:
 
 decision: 
 
+## The Rumers - a23fb553757a1714
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, we want to wait for one green candlestick first. This is going to show us that buyers are stepping in ready to flip the price. The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath. The target goes at the upper part of the range. And guess what?
+
+decision: 
+
 ## The Rumers - a2aa4b345bb8476a
 - confidence: 0.2
 - testability: not_testable
@@ -32088,6 +35859,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This is where we will enter. Now, once we hit the sell side button, the stop loss can either be above the high of the day, that high pivot print if you really want to keep your risk tight, or at the very top part of the box. Now, while this video we're doing today is not an exiting video, I want to show you the power of range.
+
+decision: 
+
+## The Rumers - e406c754d994f3c1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Don't chase the opening candle. Wait for it to reverse. Never buy a breakout of the box. Wait for new structure to form, draw a new box and trade [music] that. Don't jump in on the first green candle.
 
 decision: 
 
@@ -34791,6 +38571,15 @@ decision:
 
 decision: 
 
+## The Rumers - 0834f5dcf9135502
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now watch, the lower line represents the biggest and most committed buyers because this zone has been tested before. Unfortunately, most beginner traders would see a few red candles in a row and will start panicking and selling. But this is the exact zone we want to be looking to buy.
+
+decision: 
+
 ## The Rumers - 083c4637bb966a3d
 - confidence: 0.1
 - testability: not_testable
@@ -35058,6 +38847,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Here's the problem. If you're a day trader that's using a small intraday timeframe, like a 1-minute, 5-minute, even a 1-hour, the price of the asset where this recommended entry is, the price of the asset in the not-too-distant past was trading all the way down here. There's a substantial difference in price of where this thing was a few moments, minutes before to where the recommended entry is.
+
+decision: 
+
+## The Rumers - 129f3b5a2dc4d6aa
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now watch, the lower line represents the biggest and most committed buyers because this zone has been tested before. Unfortunately, most beginner traders would see a few red candles in a row and will start panicking and selling. But this is the exact zone we want to be looking to buy. Why? Because big institutional traders are putting their buy orders exactly there.
 
 decision: 
 
@@ -35526,6 +39324,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: In other words, these wicks indicate that there are more sellers stepping in pushing the price lower and not allowing bigger buyers to overtake. Therefore, again, I want to mark them because I'm going to use these area for a potential short entry on the lower time frame. Also, I'm going to mark the previous lows because this is where most likely buyers could step in and take over.
+
+decision: 
+
+## The Rumers - 239d5fede73c1e4d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So I don't take that first candle. I wait for the next one to break the high of that first one. This is our signal and the stop loss goes just underneath. Target is back to the other side of the box. Done.
 
 decision: 
 
@@ -36366,6 +40173,15 @@ decision:
 
 decision: 
 
+## The Rumers - 457abfb5ce5e90e2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is my road map and it shows me where smart money is positioned. If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box. This keeps me trading with big institutional players and not with amateurs. Step two is wait.
+
+decision: 
+
 ## The Rumers - 45a6ea54921b7713
 - confidence: 0.1
 - testability: not_testable
@@ -36399,6 +40215,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: But what exactly is the sucker move? The sucker move is an emotional move that sucks traders in and traps them on the wrong side. Think of like stop-loss hunting. Let's take a look at the charts. As we can see on this chart, we have lower lows, lower highs.
+
+decision: 
+
+## The Rumers - 463fa9e6c9a7b7a8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Wait for new structure to form, draw a new box and trade [music] that. Don't jump in on the first green candle. Wait for the break of this candle to enter. Never trade the middle of the range. Wait for the price to reach one of your lines and then act.
 
 decision: 
 
@@ -38496,6 +42321,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The name of the strategy is called the opening range reversal. I want to try to give you a tiny little quiz. What do you think the target might be in a case like this? Well, it's called the opening range reversal because it should reverse itself back to the opening range and re-consume the opening range. That might be a little confusing, but where is that?
+
+decision: 
+
+## The Rumers - 97d2cb4e55bb57db
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: From there, I want you to draw a line right through the middle of that box. Then go down to a 5-minute chart. If the price is at the top of that box, we want to look to sell. And if price is at the bottom of that box, we want to look to buy. But if price is in the middle of that box, we don't want to do anything at all.
 
 decision: 
 
@@ -40899,6 +44733,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Today, I'm basically taking you through the day with me. Before I do anything, I'm starting with my 1-hour chart and drawing my magic lines. And right now, I'm not looking to enter and I'm also not trying to predict the next candle. I just want to know where we are at in the big picture before these lower time frames start trying to seduce me to do some silly stuff.
+
+decision: 
+
+## The Rumers - e92ab857ff2000d4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It's called the John Wick candle, and it looks like this with a really huge wick. Now, if the next candle after the John Wick candle breaks, we want to enter a stop loss at the other side of that wick and make our profit target the middle to the bottom of that box. This strategy is super simple, and I've been using it consistently for 20 years.
 
 decision: 
 

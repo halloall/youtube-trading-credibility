@@ -1,0 +1,78 @@
+{
+  "claim_id": "0f7465e59bc116c5",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "eJAL8K8wALs",
+  "source_url": "https://www.youtube.com/watch?v=eJAL8K8wALs",
+  "published_at": null,
+  "title": "10月8日-比特币跌破83000，我的判断是两道支撑叠加，先看它给什么反应。",
+  "language": "zh-Hans",
+  "quoted_text": "有点转多的迹象了 然后线接团在四二级别走了一个 稍微的重高之后的正当下行回落 重点关注这里 这个支撑阻力转换 然后一级 这个商商区支线的一个 双重支撑位置 好吧现在去等 等他来这儿 然后 清场就行 就明白了 然后前期这个高点 短期你可以认为这一片 横盘整理 如果钱够这儿 晚上再突破 那就继续往上看 再看一下狗币 现在群里有人来点布 这好久没讲他了 在日线突破四小时的区域线被突破之后 我们在这回彩做多回彩做多 然后现在这个上上区域线 四小时级别的我们继续拉出来 两个电我们确定了区域线",
+  "asset_class": "crypto",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "横盘",
+  "entry_rule": "我们在这回彩做多回彩做多 然后现在这个上上区域线 四小时级别的我们继续拉出来 两个电我们确定了区域线",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1848
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "清场就行 就明白了 然后前期这个高点 短期你可以认为这一片 横盘整理 如果钱够这儿 晚上再突破"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "那就继续往上看 再看一下狗币 现在群里有人来点布 这好久没讲他了 在日线突破四小时的区域线被突破之后"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

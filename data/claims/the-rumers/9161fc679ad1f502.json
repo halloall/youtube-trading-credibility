@@ -1,0 +1,72 @@
+{
+  "claim_id": "9161fc679ad1f502",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "VsUcC5kEQbo",
+  "source_url": "https://www.youtube.com/shorts/VsUcC5kEQbo",
+  "published_at": "2026-12-27T18:00:46Z",
+  "title": "Do you trade these flag patterns? #trading #daytrading #futurestrading",
+  "language": "en",
+  "quoted_text": "But this is the exact zone we want to be looking to buy. Why? Because big institutional traders are putting their buy orders exactly there. So for our entry confirmation, we want to switch to the 15 minute chart. Now, we want to wait for one green candlestick first.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But this is the exact zone we want to be looking to buy. Because big institutional traders are putting their buy orders exactly there.",
+  "exit_rule": null,
+  "stop_rule": "The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1226
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So for our entry confirmation, we want to switch to the 15 minute chart."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

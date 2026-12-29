@@ -1,0 +1,87 @@
+{
+  "claim_id": "93b1d22ee4951f81",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "h7lUd34GKX4",
+  "source_url": "https://www.youtube.com/watch?v=h7lUd34GKX4",
+  "published_at": "2026-12-14T03:04:27Z",
+  "title": "11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "一年的时间把1万美元做到110多万美元翻了100多倍 Larry Williams靠这个成绩拿下了罗宾斯杯期货交易大赛的冠军 他的外包线策略我们之前专门讲过一起 标题写的是比特币胜率连续8年稳定在81.74% 这次我把这套策略拿比特币从头重新测了一遍 还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线 很多书都把它当成卖出信号 但它发现大家看着坏的K线短线反而常常会涨 我们把它用到比特币上改了好几处",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高",
+  "exit_rule": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 很多书都把它当成卖出信号 但它发现大家看着坏的K线短线反而常常会涨 我们把它用到比特币上改了好几处",
+  "stop_rule": "比特币一天里高低差个4% 很正常 在打到止损之前",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "一年的时间把1万美元做到110多万美元翻了100多倍 Larry Williams靠这个成绩拿下了罗宾斯杯期货交易大赛的冠军 他的外包线策略我们之前专门讲过一起 标题写的是比特币胜率连续8年稳定在81.74% 这次我把这套策略拿比特币从头重新测了一遍",
+  "claimed_numbers": {
+    "win_rate_pct": 81.74,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "81.74%",
+      "80%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1040
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "最低价又比昨天低 把昨天整根包在了里面 外包线收盘跌破昨天的最低价 看着是一根非常大的大阴线"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4.0,
+      "unit": "percent",
+      "text": "比特币一天里高低差个4% 很正常 在打到止损之前"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 80.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

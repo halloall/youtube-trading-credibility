@@ -1,0 +1,125 @@
+{
+  "claim_id": "10c549e82e279589",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "HRCwZPlBATQ",
+  "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
+  "published_at": null,
+  "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
+  "language": "zh-Hans",
+  "quoted_text": "15分钟 一小时几别 进入多头的规则是 在一波下跌中 四个随机指标全部都跌破20的超卖线 然后价格小幅反弹 带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢",
+  "exit_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+  "stop_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2086
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "15分钟 一小时几别 进入多头的规则是 在一波下跌中 四个随机指标全部都跌破20的超卖线 然后价格小幅反弹"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

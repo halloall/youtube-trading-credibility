@@ -1,0 +1,123 @@
+{
+  "claim_id": "379ba5de8f0d8d81",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PqveSaOuVXg",
+  "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+  "published_at": null,
+  "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+  "language": "zh-Hans",
+  "quoted_text": "可以看到 关键位在百元整数位附近 这种位置的市场情绪一般都比较亢奋 这时不要进场 等价格冲高回落后 在切换到2分钟图表 当价格走出标准的牛旗形态 并且收出带有长下影线的K线 我们才可以认为 之前的阻力已经变成了支撑 有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方 因为盈亏比没超过1 所以不能在上一个突破的高点附近指引 至少要拿到1盈亏比以上 进入空头的规则相反 首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "可以看到 关键位在百元整数位附近 这种位置的市场情绪一般都比较亢奋 这时不要进场 等价格冲高回落后 有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方",
+  "exit_rule": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点",
+  "stop_rule": "有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1998
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "因为盈亏比没超过1 所以不能在上一个突破的高点附近指引 至少要拿到1盈亏比以上 进入空头的规则相反"
+      },
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

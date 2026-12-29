@@ -1,0 +1,69 @@
+{
+  "claim_id": "fb1b7ac9cabbb00e",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "edsFYVvQgfg",
+  "source_url": "https://www.youtube.com/watch?v=edsFYVvQgfg",
+  "published_at": "2026-12-15T02:46:10Z",
+  "title": "12月15日-比特币震荡不止，42000美元能否进场做多？",
+  "language": "zh-Hans",
+  "quoted_text": "这里非常的随机 来到前提关键的位置再去做多吧 好 再看一下Near这个产品 这个产品我今天拉出来是快到一些交易机会了 日线都级别这个上升趋势线 我们早就给出来了 对吧 然后之前上面的水平支撑这里完成的跌破 这个趋势线走了一个跌破回彩 向下发力的动作 现在这个石头极大概率上要来触碰 趋势线这里 我们要去等一等 好吧 我们缝D做多 不等于你现在可以先去做个空 有很多小可爱们就喜欢在这 老实说了 要跌下来我先空一下多少再多 不要去空 听明白了 第一空间有限第二盈亏比很差 第三它可以不掉下来直接上去 所以不要干这个事情",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "这里非常的随机 来到前提关键的位置再去做多吧 好 再看一下Near这个产品 这个产品我今天拉出来是快到一些交易机会了 向下发力的动作 现在这个石头极大概率上要来触碰 趋势线这里 我们要去等一等 好吧 我们缝D做多",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1682
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "日线都级别这个上升趋势线 我们早就给出来了 对吧 然后之前上面的水平支撑这里完成的跌破 这个趋势线走了一个跌破回彩"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

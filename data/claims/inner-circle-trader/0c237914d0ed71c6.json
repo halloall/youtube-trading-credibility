@@ -1,0 +1,68 @@
+{
+  "claim_id": "0c237914d0ed71c6",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Zm9Q0NDRxoY",
+  "source_url": "https://www.youtube.com/watch?v=Zm9Q0NDRxoY",
+  "published_at": null,
+  "title": "ICT Opening Range Theory \\ 1st Presented FVG Logic",
+  "language": "en",
+  "quoted_text": "When you're looking for directional runs that are high probability, low resistance, low resistance liquidity runs, not high resistance liquidity runs. Low resistance liquidity runs always have an opposing run in direction before it happens. Meaning, if you're bearish, there has to be some measure of buy side taken before you enter the trade. You have to have that. In this case, we see it here.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Meaning, if you're bearish, there has to be some measure of buy side taken before you enter the trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20442,
+    22838
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When you're looking for directional runs that are high probability, low resistance, low resistance liquidity runs, not high resistance liquidity runs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

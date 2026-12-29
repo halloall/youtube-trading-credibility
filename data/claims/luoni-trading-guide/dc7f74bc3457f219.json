@@ -1,0 +1,70 @@
+{
+  "claim_id": "dc7f74bc3457f219",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "edsFYVvQgfg",
+  "source_url": "https://www.youtube.com/watch?v=edsFYVvQgfg",
+  "published_at": "2026-12-15T02:46:10Z",
+  "title": "12月15日-比特币震荡不止，42000美元能否进场做多？",
+  "language": "zh-Hans",
+  "quoted_text": "但是你的直损最少在这个点下面 能不能接受 能接受再去做 好吧 还有一种极端情况 就是如果这儿快速下行的话 可能价格会达到前期这个地点 附近有这种情况啊 如果以这种力度下来 很有可能就是引线扎了这里 将来收盘收回到趋势线上方 然后再往上走 那如果这种急速下跌出现的话 那你就不要着急 在这去做多啊 可以稍微挂低一点 看看能不能接到一根针 好吧 这个一个小技巧啊 对于这个产品来讲 经常会有那么几根针 差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "将来收盘收回到趋势线上方 然后再往上走 那如果这种急速下跌出现的话 那你就不要着急 在这去做多啊 差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    37,
+    2048
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "将来收盘收回到趋势线上方 然后再往上走 那如果这种急速下跌出现的话 那你就不要着急 在这去做多啊"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

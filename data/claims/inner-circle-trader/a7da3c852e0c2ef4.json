@@ -1,0 +1,72 @@
+{
+  "claim_id": "a7da3c852e0c2ef4",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Zm9Q0NDRxoY",
+  "source_url": "https://www.youtube.com/watch?v=Zm9Q0NDRxoY",
+  "published_at": null,
+  "title": "ICT Opening Range Theory \\ 1st Presented FVG Logic",
+  "language": "en",
+  "quoted_text": "That's bearish. Why? Buy side's been taken. It starts the opening range of 30 minutes. It's an imbalance and price rolls back over top of it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Buy side's been taken.",
+  "exit_rule": null,
+  "stop_rule": "It should stop at the consequent encouragement level and not leave any bodies on the upside of it and it doesn't even get close to it here and leaves the upper half untouched.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15184,
+    17325
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "It's an imbalance and price rolls back over top of it."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "It should stop at the consequent encouragement level and not leave any bodies on the upside of it and it doesn't even get close to it here and leaves the upper half untouched."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "9716a197e6ea8ec7",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rXgEMIJ1fQg",
+  "source_url": "https://www.youtube.com/watch?v=rXgEMIJ1fQg",
+  "published_at": null,
+  "title": "From Vision To Execution",
+  "language": "en",
+  "quoted_text": "They came over and I was teaching them how to read price action and whatnot. And I've done a couple things each day showing them consistently every single day even during the holiday volume stuff going in and nailing it. You getting near the highs and near the lows and vice versa buying and selling. And I'm trying to get him to learn how to trade.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You getting near the highs and near the lows and vice versa buying and selling.",
+  "exit_rule": "You getting near the highs and near the lows and vice versa buying and selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    42729,
+    45078
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "They came over and I was teaching them how to read price action and whatnot."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

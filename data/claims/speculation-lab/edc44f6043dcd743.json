@@ -1,0 +1,106 @@
+{
+  "claim_id": "edc44f6043dcd743",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "HRCwZPlBATQ",
+  "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
+  "published_at": null,
+  "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
+  "language": "zh-Hans",
+  "quoted_text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 第二种超级信号是骑行形态的四重轮动 用到了指数移动平均线 EMA 我们添加三条均线到图表 均线主要用于判断市场的趋势和动态的支撑阻力 贪数分别是20、50和200 这可以帮助我们识别处于明显上升趋势中的骑行是牛骑 当价格从高位积极回调至关键支撑位的时候 就是非常好的机会 规则是首先市场要处在上升趋势 出现齐行结构 也就是当前价格运行在50EMA上方 然后价格要回调到20EMA或50EMA附近 然后是快速的93随机指标 已经回落到了20超卖线附近",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+  "exit_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+  "stop_rule": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "pullback",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    233,
+    2165
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "贪数分别是20、50和200 这可以帮助我们识别处于明显上升趋势中的骑行是牛骑 当价格从高位积极回调至关键支撑位的时候"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "就是非常好的机会 规则是首先市场要处在上升趋势 出现齐行结构 也就是当前价格运行在50EMA上方"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

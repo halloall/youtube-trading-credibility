@@ -1,0 +1,70 @@
+{
+  "claim_id": "4123a826464cf2bb",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PqveSaOuVXg",
+  "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+  "published_at": null,
+  "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+  "language": "zh-Hans",
+  "quoted_text": "就可以在触及这个位置的时候 只赢25%到50%的仓位 如果盈区笔不足 就可以等到一个合适的强值称位 平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做 震荡的时间补作 自指数分别指的是纳指、标普、3Q和SPY 自指数背离也就是常说的SMT背离原理 通过同时观察四指数的走势关系 比如这些本应该同步走墙的指数 出现了不同步的走势 或者其中几个面临强阻力区 就容易形成SMT背离 这往往意味着当前趋势可能正在衰减 市场存在反转或回调的风险 Winsons说",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": null,
+  "exit_rule": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "就可以在触及这个位置的时候 只赢25%到50%的仓位 如果盈区笔不足 就可以等到一个合适的强值称位 就容易形成SMT背离 这往往意味着当前趋势可能正在衰减 市场存在反转或回调的风险 Winsons说",
+  "filters": [
+    "divergence",
+    "pullback",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就可以在触及这个位置的时候 只赢25%到50%的仓位 如果盈区笔不足 就可以等到一个合适的强值称位 平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

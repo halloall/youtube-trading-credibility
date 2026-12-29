@@ -1,0 +1,81 @@
+{
+  "claim_id": "bef1c8118ce85ddb",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "iQueuGOA_mA",
+  "source_url": "https://www.youtube.com/watch?v=iQueuGOA_mA",
+  "published_at": null,
+  "title": "10月5日-比特币假期横盘调整，4小时形态透露出什么信号？",
+  "language": "zh-Hans",
+  "quoted_text": "你会发现价格就在四小时级别布林带 区间里面去调整 线阶段就是依然看震荡调整 但整体上这一段还是相对偏空一点点的 有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑 找到关键的位置再去做多 明白了 尽量不追空 如果这冲上去的话 短期会在这调整 我再冲上去就可以去追多了 你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上 每天坚持打卡 有问题 评论区去提问 在咱们群里的朋友 群里随时提问 然后再看原油",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "找到关键的位置再去做多 明白了 尽量不追空 如果这冲上去的话 短期会在这调整 我再冲上去就可以去追多了",
+  "exit_rule": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上",
+  "stop_rule": null,
+  "target_rule": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上",
+  "risk_rule": null,
+  "filters": [
+    "bollinger",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

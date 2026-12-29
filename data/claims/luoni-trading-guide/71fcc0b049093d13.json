@@ -1,0 +1,78 @@
+{
+  "claim_id": "71fcc0b049093d13",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "tRcdyOeIWo0",
+  "source_url": "https://www.youtube.com/watch?v=tRcdyOeIWo0",
+  "published_at": "2026-11-26T10:07:07Z",
+  "title": "11月26日-比特币支撑位依然坚挺，本周大概率收十字星。",
+  "language": "zh-Hans",
+  "quoted_text": "大概率本周的比特币就是收一个小信心了 或者说小阳线小K线没所谓 总之未来的几周都极有可能持续在这儿横着 这也是我们非常想看到的一个情况 等到12月中旬我们在法理 好不了 来继续往下说了 再看一下一台坊 一台坊目前的一个情况跟比特币一模一样 只称为还是称这日线图水平之称 我们在这上一次做多 下一次如果再来你就继续在这多就行了 然后小周期也是一样在这个区间去看震荡 听明白了 其他的不用多说 我每天讲的都是四小时即日前的大方向上面给你们订明白 关键位置都会交代清楚 新朋友刚刷到的点点关注 有人好问题评论区随时问 在咱们社区内部的有问题群里之前还透过问就行",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "一台坊目前的一个情况跟比特币一模一样 只称为还是称这日线图水平之称 我们在这上一次做多 下一次如果再来你就继续在这多就行了",
+  "exit_rule": "4LGB短期的前高 这里交易密集区这一片 就是做指引的地方 很有可能今天晚上就会给到你 阶段性指引离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "一台坊目前的一个情况跟比特币一模一样 只称为还是称这日线图水平之称 我们在这上一次做多 下一次如果再来你就继续在这多就行了",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1433
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "然后小周期也是一样在这个区间去看震荡 听明白了 其他的不用多说 我每天讲的都是四小时即日前的大方向上面给你们订明白"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "4LGB短期的前高 这里交易密集区这一片 就是做指引的地方 很有可能今天晚上就会给到你 阶段性指引离场"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "1fe3a26e270a1cc3",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Zm9Q0NDRxoY",
+  "source_url": "https://www.youtube.com/watch?v=Zm9Q0NDRxoY",
+  "published_at": null,
+  "title": "ICT Opening Range Theory \\ 1st Presented FVG Logic",
+  "language": "en",
+  "quoted_text": "So that way you know I'm a big fish eater and I guess uh they had something in there. They didn't get cooked properly. So we have a buy side liquidity pull here on an intermediate term basis and then we have sell side resting right below here and then we have this new week opening gap. I graded that. So, we've had a couple attempts to trade higher in here.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So we have a buy side liquidity pull here on an intermediate term basis and then we have sell side resting right below here and then we have this new week opening gap.",
+  "exit_rule": "So we have a buy side liquidity pull here on an intermediate term basis and then we have sell side resting right below here and then we have this new week opening gap.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3460,
+    5818
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So we have a buy side liquidity pull here on an intermediate term basis and then we have sell side resting right below here and then we have this new week opening gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "aef56adf6582273d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Jxl5UJk_ylc",
+  "source_url": "https://www.youtube.com/watch?v=Jxl5UJk_ylc",
+  "published_at": null,
+  "title": "ICT 2026 Smart Money Concepts In Action \\ January 06, 2026",
+  "language": "en",
+  "quoted_text": "There we go. That's what we're looking for. We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry. Just as a loss covering. So, this green shaded area here, that is the daily chart's suspension block, which is a buy side imbalance, sell side inefficiency within volume imbalance at the top and the bottom of it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry. So, this green shaded area here, that is the daily chart's suspension block, which is a buy side imbalance, sell side inefficiency within volume imbalance at the top and the bottom of it.",
+  "exit_rule": "So, this green shaded area here, that is the daily chart's suspension block, which is a buy side imbalance, sell side inefficiency within volume imbalance at the top and the bottom of it.",
+  "stop_rule": "We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

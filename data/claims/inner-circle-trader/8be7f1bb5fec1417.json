@@ -1,0 +1,59 @@
+{
+  "claim_id": "8be7f1bb5fec1417",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "z5ytUvVeUoQ",
+  "source_url": "https://www.youtube.com/watch?v=z5ytUvVeUoQ",
+  "published_at": null,
+  "title": "ICT 2026 Forex & Futures Commentary \\ February 17, 2026",
+  "language": "en",
+  "quoted_text": "1-minute contract a 1-minute time frame on the March delivery contract. It's not continuous now. So the market rallies up, breaks lower, and trades below the original low here or consolidation down into that 15-minute buy side imbalance sell side inefficiency. Beautiful delivery here, and it vaults higher to challenge the old highs in here. So, we had a discount wick, measure that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So the market rallies up, breaks lower, and trades below the original low here or consolidation down into that 15-minute buy side imbalance sell side inefficiency.",
+  "exit_rule": "So the market rallies up, breaks lower, and trades below the original low here or consolidation down into that 15-minute buy side imbalance sell side inefficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So the market rallies up, breaks lower, and trades below the original low here or consolidation down into that 15-minute buy side imbalance sell side inefficiency."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

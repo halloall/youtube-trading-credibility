@@ -1,0 +1,59 @@
+{
+  "claim_id": "d1e30b6f3c5e95f8",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "zyKAPNk_prA",
+  "source_url": "https://www.youtube.com/watch?v=zyKAPNk_prA",
+  "published_at": null,
+  "title": "How Do I Engage Markets When I Don't Have An Initial Bias?",
+  "language": "en",
+  "quoted_text": "The original stop has to be below that low right there. So, buying it here, stop loss down there. It's a little, you know, it's a little wider than you're probably used to because you want like really really small stop losses and they're kind of hard to pull off right now with the level of volatility you have like lots of back and forth sharing the previous candles ranges.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So, buying it here, stop loss down there.",
+  "exit_rule": null,
+  "stop_rule": "So, buying it here, stop loss down there.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The original stop has to be below that low right there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

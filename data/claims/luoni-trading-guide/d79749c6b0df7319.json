@@ -1,0 +1,81 @@
+{
+  "claim_id": "d79749c6b0df7319",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "iQueuGOA_mA",
+  "source_url": "https://www.youtube.com/watch?v=iQueuGOA_mA",
+  "published_at": null,
+  "title": "10月5日-比特币假期横盘调整，4小时形态透露出什么信号？",
+  "language": "zh-Hans",
+  "quoted_text": "好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了 没接到的也不用担心 有可能会再给你一次 再给你一次会更深一点 你去更低一点去接就好了 整体方向BCH最近还是一个相对偏正当上行 我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片 交易密集去这里 下一个BnB同样最近在日线图级别已经基本完成空转多 最近还是一个非常漂亮的正当上行 4L级别沿着趋日线正当上行 你要做的就是测试趋日线去做多 就非常简单了 对吧 趋日线有两个低点",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了 我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片",
+  "exit_rule": "我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片",
+  "stop_rule": null,
+  "target_rule": "我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了 没接到的也不用担心 有可能会再给你一次 再给你一次会更深一点 你去更低一点去接就好了 整体方向BCH最近还是一个相对偏正当上行",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "50%",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1818
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

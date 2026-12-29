@@ -1,0 +1,69 @@
+{
+  "claim_id": "12d8acd1d7f23be9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "6dzxufwE5Ro",
+  "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+  "published_at": null,
+  "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+  "language": "zh-Hans",
+  "quoted_text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌 那最好就直接平仓离场 因为对于机构资金来说 在资金量充足的时候 快速派发才是最好的选择 再看多头的规则 这是欧美交易队的日线图表 价格经历一波上涨后 已经占上了EMA200上方 所以可以主观认为多头趋势向上 在上涨过程中 这里留下了一个明显的看涨FVG 供应区还与前一日低点发生重合 与当天的开盘价距离都很近",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 那最好就直接平仓离场 因为对于机构资金来说 在资金量充足的时候 快速派发才是最好的选择 再看多头的规则",
+  "stop_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "risk_rule": "剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

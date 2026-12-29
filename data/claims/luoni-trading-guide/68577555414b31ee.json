@@ -1,0 +1,77 @@
+{
+  "claim_id": "68577555414b31ee",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Cur4uUIUzEU",
+  "source_url": "https://www.youtube.com/watch?v=Cur4uUIUzEU",
+  "published_at": "2026-11-25T01:41:18Z",
+  "title": "11月25日-比特币6万拉锯战，本周重点操作思路解析。",
+  "language": "zh-Hans",
+  "quoted_text": "大家看一下红金 又掉下来了 把那天晚上发力的基本上全部抽回来 这一波前一天晚上涨了1300点 昨天一天又掉回来1400多点 总之现在局部的在这看正当调整 这个区建我也给到大家了 继续看正当调整就行了 然后昨天我也说过 小周期如果你想看作这里是一个WD的突破回彩 那你能参与到只有这个地方 小周期 这儿的小小的短度 但很下然市场不买账 这个景线位 对吧 直接跌破 那现在这就不用考虑了 就是认为这个区建正当 下一步的操作就非常簡單了 就這個地方的做多了 回了吧 那上去也是一樣 找著做空 沒有別的 沒有別的",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "下一步的操作就非常簡單了 就這個地方的做多了 回了吧 那上去也是一樣 找著做空 沒有別的 沒有別的",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1736
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "然后昨天我也说过 小周期如果你想看作这里是一个WD的突破回彩 那你能参与到只有这个地方 小周期"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "这儿的小小的短度 但很下然市场不买账 这个景线位 对吧 直接跌破 那现在这就不用考虑了 就是认为这个区建正当"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

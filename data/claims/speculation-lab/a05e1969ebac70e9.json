@@ -1,0 +1,69 @@
+{
+  "claim_id": "a05e1969ebac70e9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PqveSaOuVXg",
+  "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+  "published_at": null,
+  "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+  "language": "zh-Hans",
+  "quoted_text": "他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点 和盘前低点的中间区 和前一日低点和盘前高点的中间区 这个区间的价格走势非常无序 方向不明确 波动又很小 非常容易被来回止损 到这里 如果你已经在考虑使用这套策略 一定先把逻辑吃透 然后打开TradingView图表的回放功能 在你经常做的品种复盘 看看过去几个月的行情的运行情况 对策略的长期运行情况心中有数 好了娱乐节目没有任何投资建议 检查一下是否已经点击订阅 以免错过更加有利可图的交易策略 祝你早安、晚安、晚安",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": null,
+  "exit_rule": "他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点",
+  "stop_rule": "他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点 波动又很小 非常容易被来回止损 到这里 如果你已经在考虑使用这套策略 一定先把逻辑吃透 然后打开TradingView图表的回放功能",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

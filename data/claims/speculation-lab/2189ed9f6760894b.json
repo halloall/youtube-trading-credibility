@@ -1,0 +1,89 @@
+{
+  "claim_id": "2189ed9f6760894b",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "6dzxufwE5Ro",
+  "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+  "published_at": null,
+  "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+  "language": "zh-Hans",
+  "quoted_text": "才应该进行交易 欧马尔主要交易的品种 是欧元对美元 美元对日元这类 高流动性的货币 对如果要做股票 或是加密货币 也必须选择成交 最活跃最热门的品种 比如标谱 纳指 比特币一态 像小盘谷和山寨币这种就不能参与 进入交易之前 就要确定好交易的趋势 有一个要交易的倾向 如果日线图或4小时图是下跌趋势 那就只找做空的机会 最常用判断趋势的方法 就是用EMA200军线 价格在军线上方就是多头趋势 在下方就是空头趋势 以空头规则为例 第一步 在日线或者4小时图表确认趋势 并标记出关键价格 也就是最容易发生操纵的地方",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "进入交易之前 就要确定好交易的趋势 有一个要交易的倾向 如果日线图或4小时图是下跌趋势 那就只找做空的机会",
+  "exit_rule": null,
+  "stop_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的",
+  "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    646,
+    1901
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "最常用判断趋势的方法 就是用EMA200军线 价格在军线上方就是多头趋势 在下方就是空头趋势"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

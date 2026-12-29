@@ -1,0 +1,81 @@
+{
+  "claim_id": "311e7f5e770329f0",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Cur4uUIUzEU",
+  "source_url": "https://www.youtube.com/watch?v=Cur4uUIUzEU",
+  "published_at": "2026-11-25T01:41:18Z",
+  "title": "11月25日-比特币6万拉锯战，本周重点操作思路解析。",
+  "language": "zh-Hans",
+  "quoted_text": "这个地方在小级别 比如说小石图 其实是可以修正一根下上趋势线 对吧 有可能今天会挣得更窄 会在这挣 那当然再来一次这里 你又能再去做一个小断夺 一旦有幸来到这 对吧 这个阻力带和趋势线 双重压制的位置 你到时候在这可以继续再去扩 回了吧 要四小二级别 我们昨天视频也讲了这个地方如果跌破之后 你要做的就是下面支撑位去做多了 就这么简单 好吧 教育没那么难 然后还在外部徘徊的朋友们 专业时间 我们社区门槛相当的低 其实相当于是零门槛了 本来就非常低 再加上各种福利活动的回馈 而且是终身的社区 随时你都是 可以加入",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "你到时候在这可以继续再去扩 回了吧 要四小二级别 我们昨天视频也讲了这个地方如果跌破之后 你要做的就是下面支撑位去做多了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "那当然再来一次这里 你又能再去做一个小断夺 一旦有幸来到这 对吧 这个阻力带和趋势线 双重压制的位置",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    400,
+    1736
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "你到时候在这可以继续再去扩 回了吧 要四小二级别 我们昨天视频也讲了这个地方如果跌破之后 你要做的就是下面支撑位去做多了"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "你到时候在这可以继续再去扩 回了吧 要四小二级别 我们昨天视频也讲了这个地方如果跌破之后 你要做的就是下面支撑位去做多了"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

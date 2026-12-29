@@ -1,0 +1,85 @@
+{
+  "claim_id": "d9afb0438c840a3a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "tDKnmWCW0sc",
+  "source_url": "https://www.youtube.com/watch?v=tDKnmWCW0sc",
+  "published_at": "2026-12-17T05:30:06Z",
+  "title": "资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "一张只能放100 爆价3毛的护金期权 一手就要300 根本放不下 开赛头半个月 他也确实一手护金都没碰 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少 比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价 那种要大涨大跌才值钱的期权 算出来常常只有两分钱 比如前面那张568 9月每天都收在三四毛",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少",
+  "exit_rule": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+  "stop_rule": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少",
+  "target_rule": null,
+  "risk_rule": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1814,
+    2584
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 0.5,
+      "text": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

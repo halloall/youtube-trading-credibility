@@ -1,0 +1,87 @@
+{
+  "claim_id": "7b79a7e9e74ee172",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "h7lUd34GKX4",
+  "source_url": "https://www.youtube.com/watch?v=h7lUd34GKX4",
+  "published_at": "2026-12-14T03:04:27Z",
+  "title": "11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价 第二天一开盘就空 直损 改成放在外包线的最低价下面 再多留一个ATR ATR就是过去14天里 每天最高价和最低价平均差多少 每天8点 日线一收完 有信号就马上下单 出场学的是Larry有砖就走 哪天收盘比买的价高 日线一收完就卖掉 不等大行情 空单就反过来 没赚钱就一直拿着 直到打到直损 而且一次只拿一笔 出信号的时候 手里要是还有单子 这个信号就不做 一共做了115笔 赚了94笔",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价",
+  "exit_rule": "每天最高价和最低价平均差多少 每天8点 日线一收完 有信号就马上下单 出场学的是Larry有砖就走",
+  "stop_rule": "比特币一天里高低差个4% 很正常 在打到止损之前",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价 哪天收盘比买的价高 日线一收完就卖掉 不等大行情 空单就反过来 没赚钱就一直拿着 直到打到直损",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "两倍",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    281,
+    1040
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第二天一开盘就空 直损 改成放在外包线的最低价下面 再多留一个ATR ATR就是过去14天里"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4.0,
+      "unit": "percent",
+      "text": "比特币一天里高低差个4% 很正常 在打到止损之前"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "每天最高价和最低价平均差多少 每天8点 日线一收完 有信号就马上下单 出场学的是Larry有砖就走"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

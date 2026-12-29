@@ -1,0 +1,84 @@
+{
+  "claim_id": "c53c2dbf78e5d5ff",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "6dzxufwE5Ro",
+  "source_url": "https://www.youtube.com/watch?v=6dzxufwE5Ro",
+  "published_at": null,
+  "title": "另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型",
+  "language": "zh-Hans",
+  "quoted_text": "所以我们可以把FVG和前一日低点 作为一个关键区 当价格向下刺破这个低点的时候 我们就将图表切换到15分钟或是30分钟 可以看到价格先走出一个低点后 又反弹形成了一个高点再回落 这时候我们就可以用匪伯纳奇工具 连接这个波段的低点和高点 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置 保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场",
+  "exit_rule": null,
+  "stop_rule": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置",
+  "target_rule": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    736,
+    2194
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

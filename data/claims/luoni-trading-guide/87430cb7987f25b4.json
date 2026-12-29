@@ -1,0 +1,69 @@
+{
+  "claim_id": "87430cb7987f25b4",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "vAoYhmA7Yzw",
+  "source_url": "https://www.youtube.com/watch?v=vAoYhmA7Yzw",
+  "published_at": "2026-12-29T02:01:46Z",
+  "title": "12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会",
+  "language": "zh-Hans",
+  "quoted_text": "50和61.8两个位置 这61.8又差一堆丢测试 冲上去 现在你就继续等 明白了 继续等 等他下来 下来之后 61.8 继续接多 去做就好了 然后未来冲上去 一样 在上面去空 明白了 这个远有 现在就是找支撑 找地点去做多的一个动作 要四小时 整体还是一个偏震当下行 偏震当下行 在这中间的小多 你就带好支撑就好了 如果价格继续往下走 还来到前第一正回事 你就继续在下面再去做多 冲上去在上面空 明白了 整体可以认为在做一个宽幅的整理 好了 以上就是今天 容忍交易事难全部的内容 感谢大家的关注",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "现在就是找支撑 找地点去做多的一个动作 要四小时 整体还是一个偏震当下行 偏震当下行 在这中间的小多 你就带好支撑就好了 如果价格继续往下走 还来到前第一正回事 你就继续在下面再去做多 冲上去在上面空",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "下来之后 61.8 继续接多 去做就好了 然后未来冲上去 一样 在上面去空 明白了 这个远有"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "你就带好支撑就好了 如果价格继续往下走 还来到前第一正回事 你就继续在下面再去做多 冲上去在上面空"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

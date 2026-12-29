@@ -1,0 +1,69 @@
+{
+  "claim_id": "ea4a64013c46183b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C_0Jh7HwCUI",
+  "source_url": "https://www.youtube.com/watch?v=C_0Jh7HwCUI",
+  "published_at": null,
+  "title": "Advanced ICT Liquidity Concepts \\ October 11, 2025",
+  "language": "en",
+  "quoted_text": "out here then all the Johnny come lately pile in saying well we always knew it was going to go higher and we're going to buy out on a breakout and they're thinking, you know, they're they're buying strength, but they're chasing where's their stop loss going to be in all that price run.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "buy out on a breakout and they're thinking, you know, they're they're buying strength, but they're chasing where's their",
+  "exit_rule": null,
+  "stop_rule": "stop loss going to be in all that price run.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    17925,
+    20211
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "buy out on a breakout and they're thinking, you know, they're they're buying strength, but they're chasing where's their"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

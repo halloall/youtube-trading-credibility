@@ -1,0 +1,88 @@
+{
+  "claim_id": "cc1846b029c1f5b3",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "GYmCN3ld0mY",
+  "source_url": "https://www.youtube.com/watch?v=GYmCN3ld0mY",
+  "published_at": "2026-12-21T05:09:59Z",
+  "title": "韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！",
+  "language": "zh-Hans",
+  "quoted_text": "马上就能赚 还有一个买点 他专门提醒不能碰 多半出在盘中临时冒出来的急涨鼓上 盘口开始变得整整奇奇 看着就要涨 这时候人最想冲进去 该买的是回落那一下 但是九成多的人就是在这一下买进去的 很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这买10次有7、8次 接着就是急跌 所以光借掉这一条就算成功了一半 热门骨要是当天急跌 也不再往下砸的时候接 等它跌不动",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "看着就要涨 这时候人最想冲进去 该买的是回落那一下 但是九成多的人就是在这一下买进去的 很多书上把这叫突破买入",
+  "exit_rule": "600卖出 他说这一笔赚了75万韩元 也就是600多美元 卖完以后价格又往下掉 当天最低砸到58000",
+  "stop_rule": "要是跌下来 也是一秒之内砍掉 最后是停手的规矩 当天亏到账户的3% 或者止损了一两次就收工 新手照这条做只会每天都止损收工 还没技术的就先别做 回去把看新闻跟题材的功课做上一两年 真相事的话就拿不到10万韩援的真钱",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "马上就能赚 还有一个买点 他说在韩国这叫冲动交易 在这买10次有7、8次",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 10,
+    "period": null,
+    "raw": [
+      "10次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1098
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "看着就要涨 这时候人最想冲进去 该买的是回落那一下 但是九成多的人就是在这一下买进去的 很多书上把这叫突破买入"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "要是跌下来 也是一秒之内砍掉 最后是停手的规矩 当天亏到账户的3% 或者止损了一两次就收工"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "600卖出 他说这一笔赚了75万韩元 也就是600多美元 卖完以后价格又往下掉 当天最低砸到58000"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

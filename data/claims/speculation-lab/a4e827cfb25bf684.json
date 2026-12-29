@@ -1,0 +1,63 @@
+{
+  "claim_id": "a4e827cfb25bf684",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "h7lUd34GKX4",
+  "source_url": "https://www.youtube.com/watch?v=h7lUd34GKX4",
+  "published_at": "2026-12-14T03:04:27Z",
+  "title": "11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "哪天收盘比买的价高 日线一收完就卖掉 不等大行情 空单就反过来 没赚钱就一直拿着 直到打到直损 而且一次只拿一笔 出信号的时候 手里要是还有单子 这个信号就不做 一共做了115笔 赚了94笔 先看胜率为什么这么高 开头说的随便哪天买 就是不管有没有外包线 每天都买一笔 直损和出场照这套的来 这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这样胜率也有80% 随便哪天做空也有75% 真按外包线进场 胜率也只比随便买高几个点 这点差距",
+  "exit_rule": "先看胜率为什么这么高 开头说的随便哪天买 就是不管有没有外包线 每天都买一笔 直损和出场照这套的来 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 直损又放得很远",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "哪天收盘比买的价高 日线一收完就卖掉 不等大行情 空单就反过来 没赚钱就一直拿着 直到打到直损 而且一次只拿一笔 出信号的时候 手里要是还有单子 这个信号就不做 一共做了115笔 赚了94笔",
+  "claimed_numbers": {
+    "win_rate_pct": 80.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "80%",
+      "75%",
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "哪天收盘比买的价高 日线一收完就卖掉 不等大行情 空单就反过来 没赚钱就一直拿着 直到打到直损"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

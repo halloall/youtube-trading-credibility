@@ -1,0 +1,100 @@
+{
+  "claim_id": "c0f2cdd67c3d7e64",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PqveSaOuVXg",
+  "source_url": "https://www.youtube.com/watch?v=PqveSaOuVXg",
+  "published_at": null,
+  "title": "美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离",
+  "language": "zh-Hans",
+  "quoted_text": "我们就可以打开2分钟或5分钟图表 等价格回彩的同时 观察这个整体的上涨形态 是否是一个标准的牛气形态 并且是否在关键位附近 出现了长下影线的拒绝行为 当一根阳线吞没了前面的阴线 又突破了这个牛气上颜的时候 条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位 如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1 就可以在价格触及这个位置的时候 只赢25%到50%的仓位 如果盈亏比不足 就可以等到一个关键阻力位时",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位",
+  "exit_rule": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做 他也被迫止损离场 这里的标普不仅是没有跟上 还处在了他定义的震荡不交易区 他的不交易区指的是前一日高点",
+  "stop_rule": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1",
+  "target_rule": null,
+  "risk_rule": "就可以在价格触及这个位置的时候 只赢25%到50%的仓位 如果盈亏比不足 就可以等到一个关键阻力位时",
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1 就可以在价格触及这个位置的时候 只赢25%到50%的仓位 如果盈亏比不足 就可以等到一个关键阻力位时",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    543,
+    1804
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "并且是否在关键位附近 出现了长下影线的拒绝行为 当一根阳线吞没了前面的阴线 又突破了这个牛气上颜的时候"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "条件就全部满足 这根突破K线 就是我们要找的关键K线 关键K线的收盘价 就是我们的入场点位"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果价格收盘跌回关键位下方 就要立刻止损 可以自己设定一个小缓冲区 跌破就说明突破失败 如果离上一个突破高点的盈亏比超过1"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "平掉一部分 这套策略不难 但实际用的时候还是很容易出现亏损 因为还少了两个关键的过滤条件 也就是4指数被离的时候不做"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

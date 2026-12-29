@@ -1,0 +1,69 @@
+{
+  "claim_id": "6a2cf6dd9df398b4",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C_0Jh7HwCUI",
+  "source_url": "https://www.youtube.com/watch?v=C_0Jh7HwCUI",
+  "published_at": null,
+  "title": "Advanced ICT Liquidity Concepts \\ October 11, 2025",
+  "language": "en",
+  "quoted_text": "even that's this candlestick's high. Okay. So it's pre over here previous looking at it the bodies are stopping rate of consequent encroachment right here and we're above buy side on this swing high here deep retracement. It trades down into what I tell you Thursday's regular trading hours opening price. So that was the high of the opening range gap on Thursday October 2nd.",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "So it's pre over here previous looking at it the bodies are stopping rate of consequent encroachment right here and we're above buy side on this swing high here deep retracement.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    47261,
+    49637
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So it's pre over here previous looking at it the bodies are stopping rate of consequent encroachment right here and we're above buy side on this swing high here deep retracement."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

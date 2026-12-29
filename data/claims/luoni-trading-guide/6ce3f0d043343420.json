@@ -1,0 +1,69 @@
+{
+  "claim_id": "6ce3f0d043343420",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "edsFYVvQgfg",
+  "source_url": "https://www.youtube.com/watch?v=edsFYVvQgfg",
+  "published_at": "2026-12-15T02:46:10Z",
+  "title": "12月15日-比特币震荡不止，42000美元能否进场做多？",
+  "language": "zh-Hans",
+  "quoted_text": "我们有一些小小的做多的空间 明白了啊 现在要等 正当区间的一个交易方法 我再说一次啊 我们把这个区间直接一分为二 然后二分为四 来啊 你要做的呢 就是在上方这片区域去做空 在下方去做多 明白了啊 这里空这里多 然后呢 区间中部这一片尽量是不去交易 因为这里比较随机震荡 也就是下一根拾音式一样比较随机 不随机的在哪 这在这 对不对 大概就往下走 在这 大概令我上走 听明白了 这震荡区间的最简单有效的交易方法 所以我请你关注手 好不好 再看一台访同样的道理",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "我们有一些小小的做多的空间 明白了啊 你要做的呢 就是在上方这片区域去做空 在下方去做多 明白了啊 这里空这里多 然后呢 区间中部这一片尽量是不去交易",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "现在要等 正当区间的一个交易方法 我再说一次啊 我们把这个区间直接一分为二 然后二分为四 来啊",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1376
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "你要做的呢 就是在上方这片区域去做空 在下方去做多 明白了啊 这里空这里多 然后呢 区间中部这一片尽量是不去交易"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

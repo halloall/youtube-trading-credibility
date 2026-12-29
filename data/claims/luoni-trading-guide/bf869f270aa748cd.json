@@ -1,0 +1,71 @@
+{
+  "claim_id": "bf869f270aa748cd",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "vAoYhmA7Yzw",
+  "source_url": "https://www.youtube.com/watch?v=vAoYhmA7Yzw",
+  "published_at": "2026-12-29T02:01:46Z",
+  "title": "12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会",
+  "language": "zh-Hans",
+  "quoted_text": "Hello 大家好我是Rolee 我们先来看BitB 4.2GB BitB还是沿着趋势线阵荡上行 我们短期就看它在4小时级别这样的一个区间阵荡 昨天一小时我们划了这根趋势线 给了大家一个回调测试双重支撑做多的一个机会 但是昨天这个回调差一丢丢 对吧 先差一丢丢冲上去 现在这个状态很有可能小试图级别继续阵荡下行 如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间 同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "我们短期就看它在4小时级别这样的一个区间阵荡 昨天一小时我们划了这根趋势线 给了大家一个回调测试双重支撑做多的一个机会 同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "我们短期就看它在4小时级别这样的一个区间阵荡 昨天一小时我们划了这根趋势线 给了大家一个回调测试双重支撑做多的一个机会"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

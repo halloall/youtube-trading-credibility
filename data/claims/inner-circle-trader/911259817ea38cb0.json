@@ -1,0 +1,66 @@
+{
+  "claim_id": "911259817ea38cb0",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C_0Jh7HwCUI",
+  "source_url": "https://www.youtube.com/watch?v=C_0Jh7HwCUI",
+  "published_at": null,
+  "title": "Advanced ICT Liquidity Concepts \\ October 11, 2025",
+  "language": "en",
+  "quoted_text": "So, the market trades up into optimal trading trade. So, if you was just a standard flagship pattern trader that my channel was really based on in the beginning back in 2012, uh that uh that pattern is here in and of itself. We have an inversion fair value gap which is this buy side of balance sell efficiency. We we break below it leave it here and then come back in.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We have an inversion fair value gap which is this buy side of balance sell efficiency.",
+  "exit_rule": "We have an inversion fair value gap which is this buy side of balance sell efficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1937,
+    4306
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "We we break below it leave it here and then come back in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "942857dd75288f3c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "tDKnmWCW0sc",
+  "source_url": "https://www.youtube.com/watch?v=tDKnmWCW0sc",
+  "published_at": "2026-12-17T05:30:06Z",
+  "title": "资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "一张七全加仓 加到最后 也不能超过总资金的一成 比如账户有五万块 一张最多放5000 刚起步只有1000块的时候 一张只能放100 爆价3毛的护金期权 一手就要300 根本放不下 开赛头半个月 他也确实一手护金都没碰 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少 比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "一张七全加仓 加到最后 也不能超过总资金的一成 比如账户有五万块 一张最多放5000 刚起步只有1000块的时候 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少",
+  "exit_rule": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+  "stop_rule": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少",
+  "target_rule": null,
+  "risk_rule": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 0.5,
+      "text": "比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

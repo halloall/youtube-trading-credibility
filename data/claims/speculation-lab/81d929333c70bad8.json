@@ -1,0 +1,64 @@
+{
+  "claim_id": "81d929333c70bad8",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "946sFU0XHCc",
+  "source_url": "https://www.youtube.com/watch?v=946sFU0XHCc",
+  "published_at": "2026-12-09T08:48:36Z",
+  "title": "半神MACD三背离这么用胜率极高，那么用就会亏钱！！4小时图上4年多出了4次三背离全赚，放到15分钟图，算上手续费等于把本金亏光了3遍，止损该放多远也一起讲完！！",
+  "language": "zh-Hans",
+  "quoted_text": "不过几个波谷的深浅要差的明显 差不多的说明力度根本没怎么变 不算 柱子开始缩短的第一根先别动 等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点 再往下减一个ATR 只赢到止损幅度的1.1倍就全平 我们拿比特币从2022年7月测到现在 没比要是止损 就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的 所以这个指标只用在这两个周期上 日限一年也就四五次机会 得有耐心 再回到2月底那段 27号先出的是双倍离86200进场",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点 所以这个指标只用在这两个周期上 日限一年也就四五次机会 得有耐心 再回到2月底那段 27号先出的是双倍离86200进场",
+  "exit_rule": null,
+  "stop_rule": "等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点 再往下减一个ATR 只赢到止损幅度的1.1倍就全平 我们拿比特币从2022年7月测到现在 没比要是止损",
+  "target_rule": null,
+  "risk_rule": "就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "再往下减一个ATR 只赢到止损幅度的1.1倍就全平 我们拿比特币从2022年7月测到现在 没比要是止损 就亏账户的1% 因为周期越小 止损就越近 手续费占的比例也就越大 最后只有日限和4小时还是赚的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "从2022年7月测到现在",
+    "raw": [
+      "1%",
+      "1.1倍",
+      "从2022年7月测到现在"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

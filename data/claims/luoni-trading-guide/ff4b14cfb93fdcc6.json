@@ -1,0 +1,89 @@
+{
+  "claim_id": "ff4b14cfb93fdcc6",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "fPvJBFrXBZk",
+  "source_url": "https://www.youtube.com/watch?v=fPvJBFrXBZk",
+  "published_at": null,
+  "title": "10月1日-比特币盘整不是没行情，越是这种磨人的时候越要管住手。",
+  "language": "zh-Hans",
+  "quoted_text": "对你的交易白还无一历 来先看一下比特币 BB线阶段的一个状态 我们之前是从这里到这里 我们拉了一个飞波对吧 目前是价格回彩到38.2 然后急速拉长 这一段你可以重新去拉一个回调 比如说直接从底部拉到顶部 目前你会看到这一波 如果继续下行回调测试事 正好是测试2.6的位置 之前飞驳的用法怎么社群也讲过 极速拉升区就在这 如果测试到这真的发力 可能就是一个非常快的一个动作了 当然在这一个小区间内 从这你也可以看得到 这一波回调下来正好50%附近 所以这个地方是一个非常适合我们做多的位置",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "从这你也可以看得到 这一波回调下来正好50%附近 所以这个地方是一个非常适合我们做多的位置",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "短期的目标给那时候前高嘛 前高破了就再往上看 线阶段就继续往上看前高就行了 来再看一下ETC 继续再来看一下BCH快要到了 快要到了我们既定的50%的目标位很快了 也就是前期高点这儿 在本周如果能来测试的话是最好的一个进场位",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1389
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "目前是价格回彩到38.2 然后急速拉长 这一段你可以重新去拉一个回调 比如说直接从底部拉到顶部"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "目前你会看到这一波 如果继续下行回调测试事 正好是测试2.6的位置 之前飞驳的用法怎么社群也讲过"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "短期的目标给那时候前高嘛 前高破了就再往上看 线阶段就继续往上看前高就行了 来再看一下ETC"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

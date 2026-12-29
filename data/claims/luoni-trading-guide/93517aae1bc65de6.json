@@ -1,0 +1,69 @@
+{
+  "claim_id": "93517aae1bc65de6",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Cur4uUIUzEU",
+  "source_url": "https://www.youtube.com/watch?v=Cur4uUIUzEU",
+  "published_at": "2026-11-25T01:41:18Z",
+  "title": "11月25日-比特币6万拉锯战，本周重点操作思路解析。",
+  "language": "zh-Hans",
+  "quoted_text": "啊然后价格延着4小时的这根 下降趋势线啊你可以延长过来 继续震荡下行 呃线阶段呢这个地方没有办法去判定 还有没有空间啊 总之拘捕这看好像是力度稍微减弱一点啊 但是日线图级别还有一点点空间 就是前期这个地点 这一片其实是一个稍微强一点的支撑位 如果价格来了 你只有一个选项 就是在这去做多 上方你有孔单浮营 就可以继续持藏一下 好吧 重量关注一下 四条级别前期地点 日线四条是都是这个位置 也是一个小短线的多 因为你要知道最近的方向在相对偏空 在做这种逆施的时候一定是清仓短线快跑的 再看一下Near啊",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "这一片其实是一个稍微强一点的支撑位 如果价格来了 你只有一个选项 就是在这去做多 上方你有孔单浮营",
+  "exit_rule": "因为你要知道最近的方向在相对偏空 在做这种逆施的时候一定是清仓短线快跑的 再看一下Near啊",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1593
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "这一片其实是一个稍微强一点的支撑位 如果价格来了 你只有一个选项 就是在这去做多 上方你有孔单浮营"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

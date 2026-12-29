@@ -1,0 +1,68 @@
+{
+  "claim_id": "51e825663b8c02e0",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C90xGr3kW8Y",
+  "source_url": "https://www.youtube.com/watch?v=C90xGr3kW8Y",
+  "published_at": null,
+  "title": "ICT 2026 New York Lunch Algorithmic Theory \\ March 11, 2026",
+  "language": "en",
+  "quoted_text": "And that's what you see the anchor to, okay? The candlestick low here 25,177 and 1/2. So that is your buy side imbalance sell side inefficiency with a volume imbalance at the low, okay? So here if this was bullish, one would expect it to trade down into and go higher. Not at this time of day.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So that is your buy side imbalance sell side inefficiency with a volume imbalance at the low, okay?",
+  "exit_rule": "So that is your buy side imbalance sell side inefficiency with a volume imbalance at the low, okay?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1668,
+    3961
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So that is your buy side imbalance sell side inefficiency with a volume imbalance at the low, okay?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,63 @@
+{
+  "claim_id": "ec514dcbe8a22a7c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "z5ytUvVeUoQ",
+  "source_url": "https://www.youtube.com/watch?v=z5ytUvVeUoQ",
+  "published_at": null,
+  "title": "ICT 2026 Forex & Futures Commentary \\ February 17, 2026",
+  "language": "en",
+  "quoted_text": "Ran up. Sell side is resting below here. And buy side is here. I want to see if the dollar index can trade and retest its old daily low and that would open the the opportunity for cable to run or pound dollar to run back and challenge this high. It can very well just trade above this old high here and then fail inside this gap.",
+  "asset_class": "fx",
+  "assets": [
+    "DXY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And buy side is here.",
+  "exit_rule": "Sell side is resting below here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "DXY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "It can very well just trade above this old high here and then fail inside this gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,74 @@
+{
+  "claim_id": "336b66ac781466a6",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Zm9Q0NDRxoY",
+  "source_url": "https://www.youtube.com/watch?v=Zm9Q0NDRxoY",
+  "published_at": null,
+  "title": "ICT Opening Range Theory \\ 1st Presented FVG Logic",
+  "language": "en",
+  "quoted_text": "Now, now I'm going to take it one step further. This imbalance here, it's the first candle in the opening range. If it's bearish and it's a buy side balance, sell sign efficiency. This will act as 90% of the time and listen to that rate. Okay?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "If it's bearish and it's a buy side balance, sell sign efficiency.",
+  "exit_rule": "If it's bearish and it's a buy side balance, sell sign efficiency.",
+  "stop_rule": "It should stop at the consequent encouragement level and not leave any bodies on the upside of it and it doesn't even get close to it here and leaves the upper half untouched.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "90%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14876,
+    17119
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This imbalance here, it's the first candle in the opening range."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "It should stop at the consequent encouragement level and not leave any bodies on the upside of it and it doesn't even get close to it here and leaves the upper half untouched."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

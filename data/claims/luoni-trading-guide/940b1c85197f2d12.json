@@ -1,0 +1,92 @@
+{
+  "claim_id": "940b1c85197f2d12",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "iQueuGOA_mA",
+  "source_url": "https://www.youtube.com/watch?v=iQueuGOA_mA",
+  "published_at": null,
+  "title": "10月5日-比特币假期横盘调整，4小时形态透露出什么信号？",
+  "language": "zh-Hans",
+  "quoted_text": "对吧 现在复营继续持舱 然后短线的日内短线就是前高阻力带这一些短空 你在这就能抓到这根影线 整体方向上来看这个地方大概就是要被突破的 或者是回来调整调整然后再突破 基本上还是保持多多思路 没有其他选项 听明白了 即便是这跌破尽量不追空 你要做的就是等它跌到这儿 继续去做多 听懂了不 没听懂一定多看几遍 再来看一下Near这个产品 这我们可就太舒服了 一路上从这儿走多多多多多多上去 日线图示图播继续往上看 然后我们这一段 这儿见顶之后拉了个飞波的回调线 412GB 3.6%",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "没有其他选项 听明白了 即便是这跌破尽量不追空 你要做的就是等它跌到这儿 继续去做多 听懂了不",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1898
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "整体方向上来看这个地方大概就是要被突破的 或者是回来调整调整然后再突破 基本上还是保持多多思路"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "没有其他选项 听明白了 即便是这跌破尽量不追空 你要做的就是等它跌到这儿 继续去做多 听懂了不"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "你的目标就只奔前期高点了 到时候我会喊你们的 我关注点上 新朋友们 老朋友们找到我的关注点上"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
