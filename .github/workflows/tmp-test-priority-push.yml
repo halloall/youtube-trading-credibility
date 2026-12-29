@@ -43,8 +43,8 @@ jobs:
       - name: Download and apply changes
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 180 "https://envs.sh/DD4Ip7Wi.bin" -o /tmp/push.patch.xz
-          echo "9840a511568079c536aa6dd819fc0ab35464d7eb4584c0c7dc892de2fdb0f120  /tmp/push.patch.xz" | sha256sum -c -
+          curl -fsSL --max-time 180 "https://envs.sh/d29Nkun8.bin" -o /tmp/push.patch.xz
+          echo "eb6d1ff4d7f79837c6fe1ebcb20abf0df43c4e5f4f5a6b9228fefda9356c698d  /tmp/push.patch.xz" | sha256sum -c -
           unxz -f /tmp/push.patch.xz
           git apply --binary /tmp/push.patch
           git status --short | head -60
