@@ -1,5 +1,6 @@
 # Candidate channels from discovery (YouTube search, related channels, RSS, bio links).
 # Status: candidate only. The owner decides whether to promote any channel into channels.yaml.
+# 9 candidates were promoted into channels.yaml on 2026-12-29; 24 remain here.
 candidates:
 - name: Algovibes
   id: UC87aeHqMrlR6ED0w2SVi5nw
@@ -31,18 +32,6 @@ candidates:
   lang: zh-Hant
   kind: trend trading
   latest_upload: 2026-12-26
-- name: Trade with Pat
-  id: UC04-HvUvHG4hpMnQx07ObYQ
-  handle: '@TradewithPat'
-  lang: en
-  kind: day trading strategy
-  latest_upload: 2026-12-28
-- name: 美投讲美股
-  id: UCBUH38E0ngqvmTqdchWunwQ
-  handle: '@MeiTouJun'
-  lang: zh-Hans
-  kind: investing / stock analysis
-  latest_upload: 2026-12-27
 - name: 阳光财经
   id: UC2I5em6UyBpQiO-8ZW0nV3w
   handle: '@SUNNYFINANCE'
@@ -97,137 +86,7 @@ candidates:
   lang: en
   kind: options / strategy backtests
   latest_upload: 2026-12-25
-- name: Swing Trading and Coffee
-  id: UC8RPLwZ7_EgF4kR0KlBQEOQ
-  handle: '@SwingTradingandCoffee'
-  link: https://www.youtube.com/channel/UC8RPLwZ7_EgF4kR0KlBQEOQ
-  lang: en
-  kind: ''
-  upload_count: 327
-  last_upload: '2026-12-26'
-  captions: null
-  rule_signal: true
-  rule_phrase: breakout
-  score: 106
-  source: youtube_channel_search:swing trading strategy
-  written_sources:
-  - type: rss
-    url: https://swingtradingandcoffee.substack.com/feed
-    free: free
-    posts_seen: 2
-  x_accounts:
-  - https://x.com/swingtrader52
-  search_terms:
-  - swing trading strategy
-  discovered_at: '2026-12-29'
-- name: Simple Swing Trading
-  id: UCE07m5dviDYGkJsnvXJNvBg
-  handle: '@simpleswingtrading'
-  link: https://www.youtube.com/channel/UCE07m5dviDYGkJsnvXJNvBg
-  lang: en
-  kind: ''
-  upload_count: 50
-  last_upload: '2026-12-28'
-  captions: null
-  rule_signal: true
-  rule_phrase: backtest
-  score: 104
-  source: youtube_channel_search:swing trading strategy
-  written_sources:
-  - type: rss
-    url: https://simpleswingtrading.substack.com/feed
-    free: free
-    posts_seen: 3
-  search_terms:
-  - swing trading strategy
-  discovered_at: '2026-12-29'
-- name: 美股大数据
-  id: UCZrzu9pvaTEvxITTATBq2fQ
-  handle: '@StockWe'
-  link: https://www.youtube.com/channel/UCZrzu9pvaTEvxITTATBq2fQ
-  lang: zh-Hans
-  kind: ''
-  upload_count: 76
-  last_upload: '2026-12-27'
-  captions: null
-  rule_signal: true
-  rule_phrase: 抄底
-  score: 96
-  source: related:美股投资网
-  related_to: 美股投资网
-  x_accounts:
-  - https://x.com/StockWe_Com
-  discovered_at: '2026-12-29'
-- name: Day Trading Geek
-  id: UC0kZJEdb71gpMuJ9q04WyYg
-  handle: '@Godswillelolen'
-  link: https://www.youtube.com/channel/UC0kZJEdb71gpMuJ9q04WyYg
-  lang: en
-  kind: ''
-  upload_count: 219
-  last_upload: '2026-12-16'
-  captions: null
-  rule_signal: true
-  rule_phrase: backtest
-  score: 94
-  source: youtube_channel_search:day trading strategy
-  x_accounts:
-  - https://x.com/Godswillelolen
-  search_terms:
-  - day trading strategy
-  discovered_at: '2026-12-29'
-- name: 罗尼的图表
-  id: UCxrzgR-F4jG2ISilVvAZZkA
-  handle: '@luonidetubiao'
-  link: https://www.youtube.com/channel/UCxrzgR-F4jG2ISilVvAZZkA
-  lang: zh-Hans
-  kind: ''
-  upload_count: 90
-  last_upload: '2026-12-29'
-  captions: null
-  rule_signal: true
-  rule_phrase: 金叉
-  score: 94
-  source: youtube_channel_search:罗尼交易指南
-  x_accounts:
-  - https://x.com/luonidetubiao
-  search_terms:
-  - 罗尼交易指南
-  discovered_at: '2026-12-29'
-- name: AI賦能:量化交易策略Lab(原財富自由大師的頻道)
-  id: UCQ_ur3qOQhzPLpX5zNk9lWQ
-  handle: '@QuantRich-2025'
-  link: https://www.youtube.com/channel/UCQ_ur3qOQhzPLpX5zNk9lWQ
-  lang: zh-Hant
-  kind: ''
-  upload_count: 53
-  last_upload: '2026-11-09'
-  captions: null
-  rule_signal: true
-  rule_phrase: 突破
-  score: 93
-  source: youtube_channel_search:交易策略 回测
-  search_terms:
-  - 交易策略 回测
-  - 量化交易 策略
-  discovered_at: '2026-12-29'
-- name: 布欧的量化日记
-  id: UCph2WI_i_AVpsxsDfSZ3w6w
-  handle: '@quant_buou'
-  link: https://www.youtube.com/channel/UCph2WI_i_AVpsxsDfSZ3w6w
-  lang: zh-Hans
-  kind: ''
-  upload_count: 123
-  last_upload: '2026-11-30'
-  captions: null
-  rule_signal: true
-  rule_phrase: 做多
-  score: 93
-  source: youtube_channel_search:量化交易 策略
-  search_terms:
-  - 量化交易 策略
-  - 交易策略 回测
-  discovered_at: '2026-12-29'
+
 - name: Price Action Trading
   id: UCYR9nWL8WhD6gr64yRg3PtQ
   handle: '@PriceActionTradingLive'

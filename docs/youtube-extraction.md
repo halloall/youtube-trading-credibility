@@ -14,9 +14,9 @@ Transcript row (`data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl`, month =
 
 Other files under `data/youtube/`:
 
-- `channels.yaml`: tracked channel registry (11 channels).
-- `candidates.yaml`: candidate channels for later review (not fetched by the pipeline).
-- `uploads/<channel_id>.json`: cached flat-playlist listing of the channel's `/videos` tab (newest first: `video_id`, `title`, `duration`, `url`). Used as the backfill queue; upload dates are resolved from the catalog or yt-dlp metadata.
+- `channels.yaml`: tracked channel registry (20 channels after the 2026-12-29 first promotion batch).
+- `candidates.yaml`: candidate channels for later review (24 left after 9 were promoted on 2026-12-29; not fetched by the pipeline).
+- `uploads/<channel_id>.json`: cached flat-playlist listing of the channel's `/videos` tab (newest first: `video_id`, `title`, `duration`, `url`). Used as the backfill queue; upload dates are resolved from the catalog or yt-dlp metadata. 罗尼的图表 has one regular video on `/videos`; its 15 recent short clips come from the RSS seed row only.
 - `manifest.json`: totals and per-channel counts (catalog rows, dated rows, transcripts by source, pending/unavailable/failed, uploads listed, date ranges) plus the last run summary (`last_run`).
 - `apify_usage.json`: Apify run ledger (1 run = 1 successful transcript = $0.00276; runs, transcripts, no_captions, errors, requests, batch_calls, invocations per UTC month; last run). Keeps repeated runs under the monthly cap (default 1,800 runs).
 - `apify_cache.jsonl`: cached Apify results (transcripts and no_captions rows, including permanent no_transcript_found) keyed by `video_id`. A repeat run reads the cache first and never pays twice; cached transcripts are pruned once the catalog row is `ok` (the text is in `transcripts/`).
@@ -40,8 +40,8 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | `src/youtube/ytdlp.py` | yt-dlp wrapper: flat channel listing, metadata, ONE subtitle language per video, audio download; error classification (blocked / rate_limited / unavailable / ...), retries with backoff, optional upgrade-on-fail. |
 | `src/youtube/transcript.py` | Caption track choice: manual captions first, then auto captions; language priority = channel language, then `en`, `zh-Hans`, `zh-Hant`. Exactly one language key is requested per video. |
 | `src/youtube/whisper.py` | Opt-in fallback: audio -> ffmpeg 16 kHz mono WAV -> faster-whisper `small` on CPU `int8`; source = `whisper`. |
-| `src/youtube/proxy_pool.py` | Shared free HTTP/SOCKS5 proxy pool and yt-dlp audio path (first choice for whisper): pulls hourly-tested lists, probes with honest bot UA, keeps a health record per proxy, drops dead/stale entries, cap 200 entries, re-probes when older than 4 h, saves `data/youtube/proxy_pool.json`; CLI `scripts/youtube/proxy_pool.py`. `webdl.py` re-exports the old proxy names. |
-| `src/youtube/webdl.py` | loader.to / p.savenow.to audio download client for the whisper fallback (API key `VIDEODOWNLOADAPI_KEY`): `fetch_audio` polls `progress_url` (2 s, 180 s timeout), `fetch_audio_file` writes a temp mp3; request ledger `data/youtube/webdl_usage.json` and budget (`--webdl-max-requests`, `--webdl-monthly-cap`). |
+| `src/youtube/proxy_pool.py` | Shared free HTTP/SOCKS5 proxy pool and yt-dlp audio path (fallback when savenow fails or is off): pulls hourly-tested lists, probes with honest bot UA, keeps a health record per proxy, drops dead/stale entries, cap 200 entries, re-probes when older than 4 h, saves `data/youtube/proxy_pool.json`; CLI `scripts/youtube/proxy_pool.py`. `webdl.py` re-exports the old proxy names. |
+| `src/youtube/webdl.py` | loader.to / p.savenow.to audio download client (first audio route for whisper when `--webdl-max-requests` > 0; API key `VIDEODOWNLOADAPI_KEY`): `fetch_audio` polls `progress_url` (2 s, 180 s timeout), `fetch_audio_file` writes a temp mp3; request ledger `data/youtube/webdl_usage.json` and budget (`--webdl-max-requests`, `--webdl-monthly-cap`). |
 | `src/youtube/discovery.py` | Creator discovery parsers and ranking: YouTube channel/video search HTML, channel pages (related channels, bio links, counts), RSS, watch caption probe, blog/Substack feed discovery, X account list from links, cheap rule signal, candidate YAML merge. |
 | `src/youtube/apify.py` | Apify actor `johnvc/YoutubeTranscripts` source: up to 100 video ids per run, transcript + metadata mapping, result cache, run ledger and budget. |
 | `src/youtube/supadata.py` | Supadata AI transcript generation (`mode=generate`) for `TranscriptsDisabled` ids: 200 direct / 202 job polling, CJK/acronym text cleanup, credit ledger and budget. |
@@ -49,7 +49,7 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | `src/youtube/manifest.py`, `exporter.py` | Manifest counts/date ranges; JSONL -> Parquet (zstd level 17). |
 | `src/youtube/runner.py`, `cli.py` | Monitor / backfill / fetch / list-uploads / export / status logic and CLI. |
 | `scripts/youtube/*.py` | Thin CLI wrappers: `channels.py`, `rss.py`, `monitor.py`, `list_uploads.py`, `fetch_transcripts.py`, `backfill.py`, `export_parquet.py`, `status.py`, `proxy_pool.py` (refresh/status), `discover.py` (live creator discovery). |
-| `tests/youtube/` | 419 pytest tests in the repo (all files); YouTube tests include proxy pool health/cap/dead/stale/recheck/download tests, proxy fallback order, discovery fixture parsers/ranking/merge, VTT cleaning, RSS parsing, catalog dedupe, track selection, storage, TubeAlfred, Apify and Supadata budgets. |
+| `tests/youtube/` | 423 pytest tests in the repo (all files); YouTube tests include proxy pool health/cap/dead/stale/recheck/download tests, proxy fallback order, discovery fixture parsers/ranking/merge, VTT cleaning, RSS parsing, catalog dedupe, track selection, storage, TubeAlfred, Apify and Supadata budgets. |
 
 ## Sources and limits
 
