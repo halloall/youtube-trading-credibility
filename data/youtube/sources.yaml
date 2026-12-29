@@ -1,0 +1,401 @@
+# Web/blog sources for tracked YouTube channels and scanned candidates.
+# Scanned 2026-12-29 with live HTTP requests (one request per site).
+#
+# Fields per source:
+#   type: rss | sitemap | html_index | x | telegram | patreon | none
+#   base_url: listing / feed / profile URL ("" when there is no URL)
+#   free: free | paid | login
+#   match: same_content | different_content | none
+#   fetchable: true when the blog fetcher can read it (free, public, no login/anti-bot block)
+#   link_pattern: optional regex to pick article links from an HTML index or sitemap
+#   note: one-line finding
+#
+# Owner rule: use written text and skip the video transcript only when match is
+# same_content (the written post covers almost the same content as the video).
+# Both match same_content today: 罗尼交易指南 (Telegram) and 美股投资网 (tradesmax.com).
+version: 1
+updated: "2026-12-29"
+channels:
+  # ---------------- seed channels (data/youtube/channels.yaml) ----------------
+  - name: XTrader猫姐美股
+    channel_id: UCjuvy7VvwUGPtTnbpfYY1QQ
+    slug: xtrader-maojie
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: html_index
+        base_url: https://www.xtradermaojie.com/
+        free: paid
+        match: none
+        fetchable: false
+        note: "Paid club landing page only; no free articles."
+      - type: x
+        base_url: https://x.com/maojietrading
+        free: login
+        match: none
+        fetchable: false
+        note: "X profile behind login wall; Weibo also login-only."
+  - name: ARK Invest
+    channel_id: UCK-zlnUfoDHzUwXcbddtnkg
+    slug: ark-invest
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://ark-invest.com/feed
+        free: free
+        match: different_content
+        fetchable: false
+        note: "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
+  - name: Brooks Trading Course
+    channel_id: UC2-JF8X_LDFEtSa3Ohfwvpg
+    slug: brooks-trading-course
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://www.brookstradingcourse.com/feed/
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Daily E-mini/Forex/Bitcoin written reports (10 latest in RSS); separate from YouTube course videos."
+      - type: html_index
+        base_url: https://www.brookspriceaction.com/
+        free: free
+        match: different_content
+        fetchable: false
+        note: "Al Brooks daily market commentary blog; generic HTML index finds no article list (RSS above covers Brooks). Separate daily text, not a video script."
+  - name: 罗尼交易指南
+    channel_id: UCWRAtzLosbGVt4-fDDSNPw
+    slug: luoni-trading-guide
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: telegram
+        base_url: https://t.me/s/LNJYZN
+        free: free
+        match: same_content
+        fetchable: true
+        note: "Public Telegram preview; daily long-form market notes match the video topics closely."
+      - type: x
+        base_url: https://x.com/Ronnie_Analyze
+        free: login
+        match: none
+        fetchable: false
+        note: "X profile behind login wall."
+  - name: The Rumers
+    channel_id: UCehQbRD_hqaurXYn0rFyNYA
+    slug: the-rumers
+    lang: en
+    tracked: true
+    sources:
+      - type: html_index
+        base_url: https://therumers.com/
+        free: free
+        match: different_content
+        fetchable: false
+        note: "Free Gains Guide / weekly watchlist site; Cloudflare returns 403 to fetchers. Not video text."
+      - type: x
+        base_url: https://x.com/TheRumersTrade
+        free: login
+        match: none
+        fetchable: false
+        note: "X profile behind login wall."
+  - name: StockTalkwithJay美股
+    channel_id: UCfAcqaaxkb6LJkeOcKlbSJQ
+    slug: stocktalkwithjay
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: x
+        base_url: https://x.com/stocktalkjay
+        free: login
+        match: none
+        fetchable: false
+        note: "X only; stocktalkjay.com does not resolve."
+  - name: 投机实验室 (Speculation Lab)
+    channel_id: UCjQfmtuNPsHXVMhK74hFpog
+    slug: speculation-lab
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: x
+        base_url: https://x.com/LabSpeculation
+        free: login
+        match: different_content
+        fetchable: false
+        note: "X posts are long summaries/promos that link the video; not the full video text."
+      - type: html_index
+        base_url: https://haowenji.com/authors/labspeculation
+        free: free
+        match: different_content
+        fetchable: false
+        note: "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
+  - name: 美股投资网
+    channel_id: UCWyPo32TSKPr8Py7gb7NhYw
+    slug: tradesmax
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: html_index
+        base_url: https://www.tradesmax.com/
+        free: free
+        match: same_content
+        fetchable: true
+        link_pattern: '/component/k2/item/\d+'
+        note: "Official site; homepage articles mirror the daily video headlines (same text/topic). Sitemap is stale (2014)."
+      - type: sitemap
+        base_url: https://www.tradesmax.com/sitemap.xml
+        free: free
+        match: same_content
+        fetchable: false
+        note: "Sitemap has 510 URLs but lastmod is 2014; use the homepage HTML index instead."
+  - name: The Inner Circle Trader
+    channel_id: UCtjxa77NqamhVC8atV85Rog
+    slug: inner-circle-trader
+    lang: en
+    tracked: true
+    sources:
+      - type: none
+        base_url: https://innercircletrader.net/
+        free: free
+        match: none
+        fetchable: false
+        note: "innercircletrader.net is a third-party SEO guide, not an official ICT blog; the free PDF is one-off."
+  - name: Money or Life 美股频道
+    channel_id: UC9cfcOuTT9rYkyUimMjLxuw
+    slug: money-or-life
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: html_index
+        base_url: https://ace-moneyorlife.com/
+        free: free
+        match: different_content
+        fetchable: false
+        note: "Landing/nav page only (links to membership and tools); no free articles."
+      - type: patreon
+        base_url: https://www.patreon.com/money_or_life
+        free: paid
+        match: none
+        fetchable: false
+        note: "Patreon text notes are paid/member-only."
+      - type: x
+        base_url: https://x.com/Money_or_Life_X
+        free: login
+        match: none
+        fetchable: false
+        note: "X profile behind login wall."
+  - name: 牛顿师兄
+    channel_id: UCveCI6CK6oPtuy24YH9ii9g
+    slug: niudun-shixiong
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: none
+        base_url: https://t.zsxq.com/5xsjS
+        free: paid
+        match: none
+        fetchable: false
+        note: "Paid 知识星球 group and YouTube members only; X @fredzhang23, WeChat, Xiaohongshu and Bilibili mirror videos, no free blog."
+  # ---------------- candidates (data/youtube/candidates.yaml) ----------------
+  - name: Algovibes
+    channel_id: UC87aeHqMrlR6ED0w2SVi5nw
+    slug: algovibes
+    lang: en
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://lab.wisequant.app
+        free: paid
+        match: none
+        fetchable: false
+        note: "Research Lab is a paid membership; no free blog found."
+  - name: TheOneLanceB
+    channel_id: UCzksXiC-Ju-DTIZmMiaOVfQ
+    slug: theonelanceb
+    lang: en
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://theonelanceb.com/blog
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/blog/[a-z0-9-]+/?$'
+        note: "Free blog articles; separate educational posts, not video scripts. Site sometimes rate-limits (429)."
+  - name: Louis Trading
+    channel_id: UCJJ2W0jG0SQPV4_z0wMjL8Q
+    slug: louis-trading
+    lang: zh-Hans
+    tracked: false
+    sources:
+      - type: none
+        base_url: ""
+        free: paid
+        match: none
+        fetchable: false
+        note: "YouTube/X only; mentorship via paid Discord; no free blog found."
+  - name: TradingLab
+    channel_id: UCCbv0qixG-cyokxEY3kELtg
+    slug: tradinglab
+    lang: en
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://tradinglab.ai/
+        free: paid
+        match: none
+        fetchable: false
+        note: "Premium platform landing page; no free blog found."
+  - name: LEI (TheMarketMemo)
+    channel_id: UCZyTcQHJGKkGeotf0vWA7Rg
+    slug: lei-themarketmemo
+    lang: zh-Hant
+    tracked: false
+    sources:
+      - type: patreon
+        base_url: https://themarketmemo.com/
+        free: paid
+        match: none
+        fetchable: false
+        note: "Patreon '交易筆記' posts (689) are locked/member-only; X @TheMarketMemo."
+  - name: Trade with Pat
+    channel_id: UC04-HvUvHG4hpMnQx07ObYQ
+    slug: trade-with-pat
+    lang: en
+    tracked: false
+    sources:
+      - type: telegram
+        base_url: https://t.me/s/tradewithpatfree
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Free public Telegram channel (promo/signals), separate from videos."
+      - type: html_index
+        base_url: https://tradewithpat.com/
+        free: paid
+        match: none
+        fetchable: false
+        note: "Product/robot sales page; no free blog."
+  - name: 美投讲美股
+    channel_id: UCBUH38E0ngqvmTqdchWunwQ
+    slug: meitou
+    lang: zh-Hans
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://www.jdbinvesting.com/
+        free: paid
+        match: none
+        fetchable: false
+        note: "美投Pro subscription platform (7-day trial); synced videos only, no free blog."
+  - name: 阳光财经
+    channel_id: UC2I5em6UyBpQiO-8ZW0nV3w
+    slug: sunny-finance
+    lang: zh-Hans
+    tracked: false
+    sources:
+      - type: none
+        base_url: ""
+        free: none
+        match: none
+        fetchable: false
+        note: "Channel says YouTube is the only official channel; no blog (old Zhihu column inactive)."
+  - name: D的財富鏈
+    channel_id: UCVGYz_TsbJRiDykog88EFQg
+    slug: d-wealth-chain
+    lang: zh-Hant
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://dclubinvest.com/
+        free: paid
+        match: none
+        fetchable: false
+        note: "Paid member school (財富D空間); YouTube is the only video platform."
+  - name: mio来了
+    channel_id: UCnKF3a8uDDkLBc9V5hTTM6Q
+    slug: mio
+    lang: zh-Hant
+    tracked: false
+    sources:
+      - type: none
+        base_url: ""
+        free: none
+        match: none
+        fetchable: false
+        note: "YouTube only; no blog found."
+  - name: DayDreamCapital
+    channel_id: UCbn2JyNWYLa2Aw2ayU3yUIw
+    slug: daydream-capital
+    lang: zh-Hant
+    tracked: false
+    sources:
+      - type: none
+        base_url: ""
+        free: none
+        match: none
+        fetchable: false
+        note: "YouTube only; no blog found."
+  - name: 已泰
+    channel_id: UCLIFrck8EUhjRySvJAALa9Q
+    slug: yitalks
+    lang: zh-Hant
+    tracked: false
+    sources:
+      - type: x
+        base_url: https://x.com/YiTalksx
+        free: login
+        match: none
+        fetchable: false
+        note: "X profile (login wall); no blog found."
+  - name: Zac美股笔记
+    channel_id: UCawshLsWXrFnYhAlnmn0h2A
+    slug: zac-stock-journal
+    lang: zh-Hans
+    tracked: false
+    sources:
+      - type: none
+        base_url: ""
+        free: none
+        match: none
+        fetchable: false
+        note: "YouTube only; no blog found."
+  - name: Raghee Horner
+    channel_id: UC8YRFsqXIjtDIpfpfqyC0hg
+    slug: raghee-horner
+    lang: en
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://www.ragheehorner.com/blog
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/blog/[a-z0-9-]+/?$'
+        note: "Free blog articles; separate trading lessons, not video transcripts."
+  - name: Matthew Manuel
+    channel_id: UCFasPY5wDBF_2dabVUDWQXg
+    slug: matthew-manuel
+    lang: en
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://matthewmanuel.co/trading
+        free: free
+        match: none
+        fetchable: false
+        note: "Site hosts a searchable video library and course pages only; no written blog."
+  - name: EllyDTrades
+    channel_id: UCGv_7EUJY6QVJMTFMPHnPgQ
+    slug: ellydtrades
+    lang: en
+    tracked: false
+    sources:
+      - type: html_index
+        base_url: https://letradingacademy.com/
+        free: paid
+        match: none
+        fetchable: false
+        note: "Academy landing page + free Discord; no blog found."

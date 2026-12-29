@@ -1,0 +1,322 @@
+"""Offline tests for the blog fetcher (saved HTML/XML fixtures, no network)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from blog.extract import (
+    extract_article,
+    parse_feed,
+    parse_html_index,
+    parse_sitemap,
+    parse_telegram_preview,
+)
+from blog.http import FetchError, PoliteFetcher, RobotsDisallowed
+from blog.runner import run_fetch
+from blog.sources import load_sources
+from blog.storage import load_all_items, load_index
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def fixture(name: str) -> str:
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def test_parse_ark_feed():
+    items = parse_feed(fixture("ark_feed.xml"), "https://ark-invest.com/feed")
+    assert len(items) >= 10
+    urls = {i["url"] for i in items}
+    assert any("ark-invest.com" in u for u in urls)
+    dated = [i for i in items if i["published_at"]]
+    assert len(dated) >= 10
+    assert all(i["published_at"].endswith("Z") for i in dated)
+    assert all(i["title"] for i in items[:10])
+
+
+def test_parse_brooks_feed():
+    items = parse_feed(fixture("brooks_feed.xml"), "https://www.brookstradingcourse.com/feed/")
+    assert len(items) == 3
+    assert "E-mini Bulls Want Test of 8,000 Round Number" == items[0]["title"]
+    assert items[0]["url"] == "https://www.brookstradingcourse.com/analysis/e-mini-bulls-want-test-of-8000-round-number/"
+    assert items[0]["published_at"] == "2026-12-28T16:00:00Z"
+
+
+def test_extract_brooks_article():
+    art = extract_article(fixture("brooks_article.html"), "https://www.brookstradingcourse.com/analysis/x/")
+    assert "E-mini" in art["title"]
+    assert "E-mini" in art["text"]
+    assert len(art["text"]) > 500
+    assert "\n\n" in art["text"]
+    assert "function " not in art["text"]
+    assert "Subscribe" not in art["text"][:200]
+    assert art["char_count"] == len(art["text"])
+
+
+def test_extract_tradesmax_article():
+    art = extract_article(fixture("tradesmax_article.html"), "https://www.tradesmax.com/x")
+    assert "华尔街神秘资金" in art["title"]
+    assert "华尔街" in art["text"]
+    assert len(art["text"]) > 300
+    assert "modulecontent" not in art["text"]
+    assert "itemFullText" not in art["text"]
+    assert "<div" not in art["text"]
+
+
+def test_extract_raghee_article():
+    art = extract_article(fixture("raghee_article.html"), "https://www.ragheehorner.com/blog/x")
+    assert "Thinking Backwards" in art["title"]
+    assert len(art["text"]) > 500
+    assert "Charlie Munger" in art["text"]
+
+
+def test_parse_telegram_luoni():
+    items = parse_telegram_preview(fixture("telegram_luoni.html"), "LNJYZN")
+    assert len(items) >= 3
+    first = items[0]
+    assert first["url"].startswith("https://t.me/LNJYZN/")
+    assert first["item_id"].startswith("LNJYZN_")
+    assert first["published_at"] and first["published_at"].endswith("Z")
+    assert len(first["text"]) >= 15
+    assert any("\n" in i["text"] or len(i["text"]) > 100 for i in items)
+    assert all(i["title"] for i in items)
+
+
+def test_parse_html_index_tradesmax():
+    items = parse_html_index(
+        fixture("tradesmax_home.html"),
+        "https://www.tradesmax.com/",
+        r"/component/k2/item/\d+",
+    )
+    assert len(items) >= 5
+    assert all("/component/k2/item/" in i["url"] for i in items)
+    assert all(i["url"].startswith("https://www.tradesmax.com/") for i in items)
+    assert any("/32167-" in i["url"] for i in items)
+
+
+def test_parse_html_index_raghee():
+    items = parse_html_index(
+        fixture("raghee_blog.html"),
+        "https://www.ragheehorner.com/blog",
+        r"/blog/[a-z0-9-]+/?$",
+    )
+    assert len(items) >= 1
+    assert any("thinking-backwards" in i["url"] for i in items)
+    assert all(i["url"].rstrip("/") != "https://www.ragheehorner.com/blog" for i in items)
+
+
+def test_parse_sitemap():
+    items = parse_sitemap(fixture("tradesmax_sitemap.xml"), "https://www.tradesmax.com/sitemap.xml")
+    assert len(items) == 20
+    filtered = parse_sitemap(
+        fixture("tradesmax_sitemap.xml"),
+        "https://www.tradesmax.com/sitemap.xml",
+        r"/component/k2/item/",
+    )
+    assert 0 < len(filtered) < len(items)
+    assert all("/component/k2/item/" in i["url"] for i in filtered)
+
+
+def test_sources_yaml_is_valid():
+    channels = load_sources("data/youtube/sources.yaml")
+    assert len(channels) == 27
+    tracked = [c for c in channels if c.tracked]
+    assert len(tracked) == 11
+    assert len(channels) - len(tracked) == 16
+    allowed_types = {"rss", "sitemap", "html_index", "x", "telegram", "patreon", "none"}
+    allowed_match = {"same_content", "different_content", "none"}
+    for ch in channels:
+        assert ch.slug and ch.channel_id
+        assert ch.sources
+        for src in ch.sources:
+            assert src.type in allowed_types
+            assert src.match in allowed_match
+            assert src.free in {"free", "paid", "login", "none"}
+            if src.fetchable:
+                assert src.free == "free" and src.type in {"rss", "sitemap", "html_index", "telegram"}
+                assert src.base_url
+
+
+def test_fetcher_uses_cache_without_network(tmp_path):
+    fetcher = PoliteFetcher(tmp_path / "cache", cache_ttl_seconds=3600)
+    url = "https://t.me/s/LNJYZN"
+    fetcher.seed_cache(url, fixture("telegram_luoni.html"))
+
+    def boom(_url):
+        raise AssertionError("network must not be called on a fresh cache hit")
+
+    fetcher._http_get = boom  # type: ignore[method-assign]
+    text = fetcher.fetch(url)
+    assert "罗尼交易指南" in text
+    assert fetcher.cache_hits == 1
+    assert fetcher.network_requests == 0
+
+
+def test_fetcher_respects_robots_and_rate_limit(tmp_path):
+    clock = {"t": 0.0}
+    slept: list[float] = []
+
+    def fake_clock():
+        return clock["t"]
+
+    def fake_sleep(seconds):
+        slept.append(seconds)
+        clock["t"] += seconds
+
+    fetcher = PoliteFetcher(tmp_path / "cache", min_interval=1.0, clock=fake_clock, sleeper=fake_sleep)
+    calls: list[str] = []
+    responses = {}
+
+    def fake_get(url):
+        calls.append(url)
+        if url.endswith("/robots.txt"):
+            return responses["robots"]
+        return responses["page"]
+
+    fetcher._http_get = fake_get  # type: ignore[method-assign]
+    fetcher._robots.clear()
+    fetcher._last_request.clear()
+
+    url = "https://example.com/blog/post-1"
+    responses["robots"] = (200, {"content-type": "text/plain"}, b"User-agent: *\nDisallow: /blog/\n")
+    with pytest.raises(RobotsDisallowed):
+        fetcher.fetch(url)
+    assert calls == ["https://example.com/robots.txt"]
+
+    # Reset for an allowed page on a new host (plus rate limiting on second request).
+    fetcher._robots.clear()
+    fetcher._last_request.clear()
+    calls.clear()
+    slept.clear()
+    clock["t"] = 0.0
+    responses["robots"] = (404, {}, b"")
+    responses["page"] = (200, {"content-type": "text/html; charset=utf-8"}, b"<html><body><p>hello</p></body></html>")
+    assert "hello" in fetcher.fetch("https://example.org/a")
+    assert "hello" in fetcher.fetch("https://example.org/b", use_cache=False)
+    # robots (1) + page a (1) + page b (1); second page request waits 1 second.
+    assert len(calls) == 3
+    assert any(round(s, 6) == 1.0 for s in slept)
+
+
+def test_run_fetch_telegram_offline(tmp_path):
+    fetcher = PoliteFetcher(tmp_path / "cache", cache_ttl_seconds=999999)
+    fetcher.seed_cache("https://t.me/s/LNJYZN", fixture("telegram_luoni.html"))
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file="data/youtube/sources.yaml",
+        data_dir=data_dir,
+        channel_spec="罗尼交易指南",
+        max_items=3,
+        fetcher=fetcher,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 3
+    assert summary["totals"]["sources_fetched"] == 1
+    index = load_index(data_dir)
+    assert len(index) == 3
+    assert all("text" not in row for row in index)
+    assert all(row["channel_slug"] == "luoni-trading-guide" for row in index)
+    assert all(row["match"] == "same_content" for row in index)
+    files = sorted((data_dir / "blog" / "luoni-trading-guide").glob("*.json"))
+    assert len(files) == 3
+    items = load_all_items(data_dir)
+    assert all(len(r["text"]) > 15 for r in items)
+    assert all(r["source_type"] == "telegram" for r in items)
+    assert all(r["fetched_at"] == "2026-12-29T07:00:00Z" for r in items)
+    # Skipped sources are recorded (the X profile for this channel).
+    skipped = (data_dir / "blog" / "skipped.json").read_text(encoding="utf-8")
+    assert "login wall" in skipped
+    assert summary["totals"]["sources_skipped"] >= 1
+
+    # Repeat run: listing comes from cache and items already exist, so nothing new is stored.
+    fetcher.network_requests = 0
+    again = run_fetch(
+        sources_file="data/youtube/sources.yaml",
+        data_dir=data_dir,
+        channel_spec="罗尼交易指南",
+        max_items=3,
+        fetcher=fetcher,
+        now="2026-12-29T08:00:00Z",
+    )
+    assert again["totals"]["stored"] == 0
+    assert again["totals"]["existing"] == 3
+    assert fetcher.network_requests == 0
+    assert len(load_index(data_dir)) == 3
+
+
+class FakeFetcher:
+    def __init__(self, mapping):
+        self.mapping = mapping
+        self.calls = []
+
+    def fetch(self, url, **_kwargs):
+        self.calls.append(url)
+        if url not in self.mapping:
+            raise FetchError(f"HTTP 429 for {url}")
+        return self.mapping[url]
+
+
+def test_run_fetch_rss_offline(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: Brooks Trading Course
+    channel_id: UC2-JF8X_LDFEtSa3Ohfwvpg
+    slug: brooks-trading-course
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://www.brookstradingcourse.com/feed/
+        free: free
+        match: different_content
+        fetchable: true
+      - type: patreon
+        base_url: https://example.com/paid
+        free: paid
+        match: none
+        fetchable: false
+""",
+        encoding="utf-8",
+    )
+    fake = FakeFetcher(
+        {
+            "https://www.brookstradingcourse.com/feed/": fixture("brooks_feed.xml"),
+        }
+    )
+    # Article pages all return the saved article fixture.
+    original_fetch = fake.fetch
+
+    def fetch(url, **kwargs):
+        if url in fake.mapping:
+            return original_fetch(url, **kwargs)
+        if url.startswith("https://www.brookstradingcourse.com/analysis/"):
+            fake.calls.append(url)
+            return fixture("brooks_article.html")
+        raise FetchError(f"unexpected {url}")
+
+    fake.fetch = fetch  # type: ignore[method-assign]
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=2,
+        fetcher=fake,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 2
+    items = load_all_items(data_dir)
+    assert len(items) == 2
+    assert all("E-mini" in r["title"] for r in items)
+    assert all(r["match"] == "different_content" for r in items)
+    assert all(r["source_type"] == "rss" for r in items)
+    assert all(len(r["text"]) > 500 for r in items)
+    # Only the 2 newest items were fetched, plus the feed.
+    assert len(fake.calls) == 3
+    assert summary["totals"]["sources_skipped"] == 1
+    assert summary["skipped"][0]["type"] == "patreon"
+    assert summary["skipped"][0]["reason"] == "paid / members only"

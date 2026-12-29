@@ -1,0 +1,165 @@
+{
+  "updated_at": "2026-12-29T02:50:12Z",
+  "skipped": [
+    {
+      "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
+      "channel_name": "XTrader猫姐美股",
+      "channel_slug": "xtrader-maojie",
+      "type": "html_index",
+      "base_url": "https://www.xtradermaojie.com/",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid source"
+    },
+    {
+      "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
+      "channel_name": "XTrader猫姐美股",
+      "channel_slug": "xtrader-maojie",
+      "type": "x",
+      "base_url": "https://x.com/maojietrading",
+      "free": "login",
+      "match": "none",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
+      "channel_name": "ARK Invest",
+      "channel_slug": "ark-invest",
+      "type": "rss",
+      "base_url": "https://ark-invest.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
+    },
+    {
+      "channel_id": "UC2-JF8X_LDFEtSa3Ohfwvpg",
+      "channel_name": "Brooks Trading Course",
+      "channel_slug": "brooks-trading-course",
+      "type": "html_index",
+      "base_url": "https://www.brookspriceaction.com/",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Al Brooks daily market commentary blog; generic HTML index finds no article list (RSS above covers Brooks). Separate daily text, not a video script."
+    },
+    {
+      "channel_id": "UCWRAtzLosbGVt4-fDDSNPw",
+      "channel_name": "罗尼交易指南",
+      "channel_slug": "luoni-trading-guide",
+      "type": "x",
+      "base_url": "https://x.com/Ronnie_Analyze",
+      "free": "login",
+      "match": "none",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+      "channel_name": "The Rumers",
+      "channel_slug": "the-rumers",
+      "type": "html_index",
+      "base_url": "https://therumers.com/",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Free Gains Guide / weekly watchlist site; Cloudflare returns 403 to fetchers. Not video text."
+    },
+    {
+      "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+      "channel_name": "The Rumers",
+      "channel_slug": "the-rumers",
+      "type": "x",
+      "base_url": "https://x.com/TheRumersTrade",
+      "free": "login",
+      "match": "none",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCfAcqaaxkb6LJkeOcKlbSJQ",
+      "channel_name": "StockTalkwithJay美股",
+      "channel_slug": "stocktalkwithjay",
+      "type": "x",
+      "base_url": "https://x.com/stocktalkjay",
+      "free": "login",
+      "match": "none",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "x",
+      "base_url": "https://x.com/LabSpeculation",
+      "free": "login",
+      "match": "different_content",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "html_index",
+      "base_url": "https://haowenji.com/authors/labspeculation",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
+    },
+    {
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_name": "美股投资网",
+      "channel_slug": "tradesmax",
+      "type": "sitemap",
+      "base_url": "https://www.tradesmax.com/sitemap.xml",
+      "free": "free",
+      "match": "same_content",
+      "reason": "Sitemap has 510 URLs but lastmod is 2014; use the homepage HTML index instead."
+    },
+    {
+      "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+      "channel_name": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "type": "none",
+      "base_url": "https://innercircletrader.net/",
+      "free": "free",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UC9cfcOuTT9rYkyUimMjLxuw",
+      "channel_name": "Money or Life 美股频道",
+      "channel_slug": "money-or-life",
+      "type": "html_index",
+      "base_url": "https://ace-moneyorlife.com/",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Landing/nav page only (links to membership and tools); no free articles."
+    },
+    {
+      "channel_id": "UC9cfcOuTT9rYkyUimMjLxuw",
+      "channel_name": "Money or Life 美股频道",
+      "channel_slug": "money-or-life",
+      "type": "patreon",
+      "base_url": "https://www.patreon.com/money_or_life",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid / members only"
+    },
+    {
+      "channel_id": "UC9cfcOuTT9rYkyUimMjLxuw",
+      "channel_name": "Money or Life 美股频道",
+      "channel_slug": "money-or-life",
+      "type": "x",
+      "base_url": "https://x.com/Money_or_Life_X",
+      "free": "login",
+      "match": "none",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCveCI6CK6oPtuy24YH9ii9g",
+      "channel_name": "牛顿师兄",
+      "channel_slug": "niudun-shixiong",
+      "type": "none",
+      "base_url": "https://t.zsxq.com/5xsjS",
+      "free": "paid",
+      "match": "none",
+      "reason": "no written source"
+    }
+  ]
+}
