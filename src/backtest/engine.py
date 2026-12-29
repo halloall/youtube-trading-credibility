@@ -148,6 +148,13 @@ def _pair_block(spec: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def _sequential_block(spec: dict[str, Any]) -> dict[str, Any] | None:
+    for block in spec.get("entry") or []:
+        if isinstance(block, dict) and block.get("block") == "sequential_legs":
+            return block
+    return None
+
+
 def _load_pair_data(spec: dict[str, Any], root: Path) -> tuple[pd.DataFrame, dict[str, Any]]:
     block = _pair_block(spec)
     assert block is not None
@@ -458,10 +465,11 @@ def _calendar_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
     idx = ctx["index"]
     if idx.tz is not None:
         idx = idx.tz_convert("UTC")
-    month = int(block["month"])
+    month_raw = block["month"]
+    month_any = month_raw == "any"
     rule = str(block["rule"])
     n = len(idx)
-    base = np.asarray(idx.month == month, dtype=bool)
+    base = np.ones(n, dtype=bool) if month_any else np.asarray(idx.month == int(month_raw), dtype=bool)
     out = np.zeros(n, dtype=bool)
     if rule == "nth_weekday":
         nth = int(block["nth"])
@@ -481,6 +489,10 @@ def _calendar_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
             nth = int(block["nth"])
             if len(positions) >= nth:
                 out[positions[nth - 1]] = True
+        elif rule == "nth_last_trading_day":
+            nth = int(block["nth"])
+            if len(positions) >= nth:
+                out[positions[-nth]] = True
         elif rule == "first_trading_day_after":
             threshold = int(block["day"])
             for pos in positions:
@@ -974,6 +986,90 @@ def _prev_close_break_mask(ctx: dict[str, Any], side: str) -> np.ndarray:
     return finite & (prev_c < prev_o) & (c < prev_c)
 
 
+def _hma_trend_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Hull moving average trend filter (price above/below or HMA rising/falling)."""
+    c = ctx["close"]
+    n = ctx["n"]
+    values = ind.hma(c, int(block["period"]))
+    relation = str(block["relation"])
+    finite = np.isfinite(values) & np.isfinite(c)
+    if relation == "above":
+        return finite & (c > values)
+    if relation == "below":
+        return finite & (c < values)
+    prev = _prev(values)
+    slope_finite = np.isfinite(values) & np.isfinite(prev)
+    if relation == "rising":
+        return slope_finite & (values > prev)
+    return slope_finite & (values < prev)
+
+
+def _macd_hist_hook_mask(block: dict[str, Any], ctx: dict[str, Any], direction: str) -> np.ndarray:
+    """MACD histogram hook: a pullback in the histogram then a turn."""
+    c = ctx["close"]
+    n = ctx["n"]
+    line, _signal, hist = ind.macd(
+        c,
+        int(block["fast"]),
+        int(block["slow"]),
+        int(block["signal"]),
+    )
+    pullback = int(block["pullback_bars"])
+    line_side = str(block.get("line_side", "any"))
+    out = np.zeros(n, dtype=bool)
+    for i in range(pullback + 1, n):
+        window = hist[i - pullback - 1 : i + 1]
+        if not np.all(np.isfinite(window)) or not np.isfinite(line[i]):
+            continue
+        if line_side == "above_zero" and not (line[i] > 0):
+            continue
+        if line_side == "below_zero" and not (line[i] < 0):
+            continue
+        if direction == "bullish":
+            pull = all(hist[j] < hist[j - 1] for j in range(i - pullback, i))
+            hook = pull and hist[i] > hist[i - 1]
+        else:
+            pull = all(hist[j] > hist[j - 1] for j in range(i - pullback, i))
+            hook = pull and hist[i] < hist[i - 1]
+        if hook:
+            out[i] = True
+    return out
+
+
+def _rsi_divergence_mask(block: dict[str, Any], ctx: dict[str, Any], direction: str) -> np.ndarray:
+    """Pivot-based RSI divergence confirmed on the pivot's right-side bar."""
+    c = ctx["close"]
+    h, l = ctx["high"], ctx["low"]
+    n = ctx["n"]
+    lookback = int(block["lookback"])
+    rsi_vals = ind.rsi(c, int(block["rsi_period"]))
+    ph, pl = ind.swing_pivots(h, l, left=lookback, right=lookback)
+    out = np.zeros(n, dtype=bool)
+    if direction == "bullish":
+        pivots = np.flatnonzero(pl)
+        for pos in range(1, len(pivots)):
+            j1, j2 = int(pivots[pos - 1]), int(pivots[pos])
+            confirm = j2 + lookback
+            if confirm >= n:
+                break
+            if not (np.isfinite(rsi_vals[j1]) and np.isfinite(rsi_vals[j2])):
+                continue
+            if l[j2] < l[j1] and rsi_vals[j2] > rsi_vals[j1]:
+                out[confirm] = True
+    else:
+        pivots = np.flatnonzero(ph)
+        for pos in range(1, len(pivots)):
+            j1, j2 = int(pivots[pos - 1]), int(pivots[pos])
+            confirm = j2 + lookback
+            if confirm >= n:
+                break
+            if not (np.isfinite(rsi_vals[j1]) and np.isfinite(rsi_vals[j2])):
+                continue
+            if h[j2] > h[j1] and rsi_vals[j2] < rsi_vals[j1]:
+                out[confirm] = True
+    return out
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
@@ -984,6 +1080,20 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return _event_mask(block, ctx)
     if kind == "pair_flip":
         return _pair_flip_entry_mask(block, ctx, side)
+    if kind == "sequential_legs":
+        return np.zeros(n, dtype=bool)
+    if kind == "hma_trend":
+        return _hma_trend_mask(block, ctx)
+    if kind == "macd_hist_hook":
+        direction = str(block.get("direction", "auto"))
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        return _macd_hist_hook_mask(block, ctx, direction)
+    if kind == "rsi_divergence":
+        direction = str(block.get("direction", "auto"))
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        return _rsi_divergence_mask(block, ctx, direction)
     if kind == "vix_term_entry":
         return _vix_term_entry_mask(block, ctx)
     if kind == "fomc_entry":
@@ -1388,7 +1498,49 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
         return _vix_term_exit_mask(block, ctx)
     if kind == "time_of_day_exit":
         return _time_of_day_exit_mask(block, ctx)
+    if kind == "hma_exit":
+        return _hma_trend_mask(block, ctx)
+    if kind == "macd_hist_hook_exit":
+        direction = str(block.get("direction", "auto"))
+        if direction == "auto":
+            direction = "bearish" if ctx.get("side") == "long" else "bullish"
+        return _macd_hist_hook_mask(block, ctx, direction)
+    if kind == "rsi_divergence_exit":
+        direction = str(block.get("direction", "auto"))
+        if direction == "auto":
+            direction = "bearish" if ctx.get("side") == "long" else "bullish"
+        return _rsi_divergence_mask(block, ctx, direction)
+    if kind == "sequential_legs_exit":
+        return np.zeros(n, dtype=bool)
     return np.zeros(n, dtype=bool)
+
+
+def _prepare_sequential(ctx: dict[str, Any], block: dict[str, Any]) -> dict[str, Any]:
+    """Build causal entry/exit masks for the two sequential legs."""
+    legs: list[dict[str, Any]] = []
+    for leg in block["legs"]:
+        entry = leg["entry"]
+        exit_block = leg["exit"]
+        entry_kind = str(entry["block"])
+        entry_mask = None if entry_kind == "after_previous_exit" else _event_mask(entry, ctx)
+        exit_kind = str(exit_block["block"])
+        if exit_kind == "time_exit":
+            exit_mask = None
+            exit_bars = int(exit_block["bars"])
+        else:
+            exit_mask = _event_mask(exit_block, ctx)
+            exit_bars = None
+        legs.append(
+            {
+                "side": str(leg["side"]),
+                "entry_kind": entry_kind,
+                "entry_mask": entry_mask,
+                "exit_kind": exit_kind,
+                "exit_mask": exit_mask,
+                "exit_bars": exit_bars,
+            }
+        )
+    return {"legs": legs}
 
 
 def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
@@ -1465,8 +1617,14 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "pair_flip_exit",
             "vix_term_exit",
             "time_of_day_exit",
+            "hma_exit",
+            "macd_hist_hook_exit",
+            "rsi_divergence_exit",
+            "sequential_legs_exit",
         )
     )
+    seq_block = _sequential_block(spec)
+    ctx["sequential"] = _prepare_sequential(ctx, seq_block) if seq_block is not None else None
     stop = spec["stop"]
     if stop["block"] in ("signal_bar_extreme_atr", "prev_bar_extreme_atr"):
         ctx["atr"] = ind.atr(
@@ -1912,6 +2070,215 @@ def _simulate_pair_context(
     return {"metrics": metrics, "trades": trades}
 
 
+def _sequential_leg_summary(trades: list[dict[str, Any]]) -> dict[str, Any]:
+    """Per-leg trade count, win rate, profit factor and compounded return."""
+    out: dict[str, Any] = {}
+    for leg_label in ("leg1", "leg2"):
+        leg_trades = [t for t in trades if t.get("leg") == leg_label]
+        pnls = [float(t["pnl"]) for t in leg_trades]
+        compounded = 1.0
+        for t in leg_trades:
+            eq = float(t.get("equity_before") or 0.0)
+            if eq > 0:
+                compounded *= 1.0 + float(t["pnl"]) / eq
+        wins = sum(1 for p in pnls if p > 0)
+        pcts = [float(t["pnl_pct"]) for t in leg_trades if t.get("pnl_pct") is not None]
+        out[leg_label] = {
+            "trades": int(len(leg_trades)),
+            "wins": int(wins),
+            "win_rate": (wins / len(leg_trades)) if leg_trades else None,
+            "profit_factor": _profit_factor(pnls),
+            "compounded_return": float(compounded - 1.0),
+            "total_pnl": float(sum(pnls)),
+            "avg_trade_pct": float(np.mean(pcts)) if pcts else None,
+        }
+    return out
+
+
+def _simulate_sequential_context(
+    ctx: dict[str, Any],
+    start_idx: int,
+    end_idx: int,
+    initial_equity: float | None = None,
+) -> dict[str, Any]:
+    """Simulate the stated two-leg sequential position (leg one then leg two).
+
+    Each leg is a separate all-in 1x notional position on the single spec
+    asset. Entries and event exits fill at the close; a next-day time exit
+    fills at the close of the stated number of bars later. The second leg can
+    enter at the same close where the first leg exits (immediate flip).
+    """
+    spec = ctx["spec"]
+    seq = ctx["sequential"]
+    leg_defs = seq["legs"]
+    idx = ctx["index"]
+    c = ctx["close"]
+    n = ctx["n"]
+    fee_rate = ctx["fee_rate"]
+    slip = ctx["slip"]
+    bar_delta = ctx["bar_delta"]
+    bar_hours = ctx["bar_hours"]
+    equity0 = float(initial_equity if initial_equity is not None else ctx["initial_equity"])
+    nb = end_idx - start_idx
+    years = max(0.0, ((idx[end_idx - 1] + bar_delta) - idx[start_idx]).total_seconds() / (365.25 * 86400.0))
+    equity_curve = np.full(nb, equity0, dtype=np.float64)
+    trades: list[dict[str, Any]] = []
+    counts = {
+        "signals_total": 0,
+        "signals_long": 0,
+        "signals_short": 0,
+        "skipped_position_open": 0,
+        "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0,
+    }
+    if nb <= 0:
+        metrics = _window_metrics(
+            equity_curve, equity0, trades, 0, 0, 0.0, counts,
+            idx[start_idx].isoformat() if start_idx < n else None, None, 0,
+        )
+        return {"metrics": metrics, "trades": trades}
+
+    equity = equity0
+    position: dict[str, Any] | None = None
+    leg_idx = 0
+    exposure_bars = 0
+
+    def open_position(li: int, bar: int) -> bool:
+        nonlocal position
+        if equity <= 0:
+            counts["skipped_no_equity"] += 1
+            return False
+        leg = leg_defs[li]
+        side = str(leg["side"])
+        sign = 1.0 if side == "long" else -1.0
+        raw = float(c[bar])
+        fill = raw + sign * slip
+        if not np.isfinite(raw) or not np.isfinite(fill) or fill <= 0:
+            counts["skipped_invalid_stop"] += 1
+            return False
+        size = float(equity / fill)
+        entry_fee = float(fee_rate * size * fill)
+        position = {
+            "leg_index": int(li),
+            "leg": f"leg{li + 1}",
+            "side": side,
+            "sign": sign,
+            "entry_bar": int(bar),
+            "entry_raw": raw,
+            "entry_fill": float(fill),
+            "size": size,
+            "equity_before": float(equity),
+            "entry_fee": entry_fee,
+        }
+        counts["signals_total"] += 1
+        counts[f"signals_{side}"] += 1
+        return True
+
+    def close_position(bar: int, reason: str) -> int:
+        nonlocal equity, position
+        assert position is not None
+        pos = position
+        sign = pos["sign"]
+        raw = float(c[bar])
+        fill = raw - sign * slip
+        exit_fee = float(fee_rate * pos["size"] * fill)
+        pnl = float(sign * pos["size"] * (fill - pos["entry_fill"]) - pos["entry_fee"] - exit_fee)
+        equity = float(pos["equity_before"] + pnl)
+        bars_held = max(1, int(bar - pos["entry_bar"]))
+        record = {
+            "leg": pos["leg"],
+            "leg_index": int(pos["leg_index"]),
+            "side": pos["side"],
+            "signal_ts": idx[pos["entry_bar"]].isoformat(),
+            "signal_bar": int(pos["entry_bar"]),
+            "entry_ts": idx[pos["entry_bar"]].isoformat(),
+            "entry_bar": int(pos["entry_bar"]),
+            "entry_raw": float(pos["entry_raw"]),
+            "entry": float(pos["entry_fill"]),
+            "exit_ts": idx[bar].isoformat(),
+            "exit_bar": int(bar),
+            "exit_raw": raw,
+            "exit": float(fill),
+            "exit_reason": reason,
+            "bars_held": int(bars_held),
+            "hold_hours": float(bars_held * bar_hours),
+            "size": float(pos["size"]),
+            "notional_entry": float(pos["size"] * pos["entry_fill"]),
+            "fees": float(pos["entry_fee"] + exit_fee),
+            "pnl": pnl,
+            "pnl_pct": float(100.0 * pnl / pos["equity_before"]) if pos["equity_before"] > 0 else None,
+            "r_multiple": None,
+            "won": bool(pnl > 0.0),
+            "equity_before": float(pos["equity_before"]),
+            "equity_after": float(equity),
+        }
+        trades.append(record)
+        position = None
+        return int(pos["leg_index"])
+
+    for i in range(start_idx, end_idx):
+        active = False
+        just_closed: int | None = None
+        if position is not None:
+            active = True
+            pos = position
+            leg = leg_defs[pos["leg_index"]]
+            bars_held = i - pos["entry_bar"]
+            should_exit = False
+            reason = "event_exit"
+            if leg["exit_bars"] is not None:
+                if bars_held >= int(leg["exit_bars"]):
+                    should_exit = True
+                    reason = "time_exit"
+            elif i > pos["entry_bar"] and leg["exit_mask"] is not None and bool(leg["exit_mask"][i]):
+                should_exit = True
+            if should_exit:
+                closed_leg = close_position(i, reason)
+                just_closed = closed_leg
+                leg_idx = 1 if closed_leg == 0 else 0
+        if position is None and i < end_idx - 1:
+            leg = leg_defs[leg_idx]
+            entry_ok = False
+            if leg["entry_kind"] == "after_previous_exit":
+                entry_ok = just_closed == leg_idx - 1
+            elif leg["entry_mask"] is not None:
+                entry_ok = bool(leg["entry_mask"][i])
+            if entry_ok and open_position(leg_idx, i):
+                active = True
+        if position is not None:
+            active = True
+            pos = position
+            unreal = pos["sign"] * pos["size"] * (float(c[i]) - pos["entry_fill"]) - pos["entry_fee"]
+            equity_curve[i - start_idx] = float(pos["equity_before"] + unreal)
+        else:
+            equity_curve[i - start_idx] = equity
+        if active:
+            exposure_bars += 1
+
+    if position is not None:
+        close_position(end_idx - 1, "end_of_data")
+        equity_curve[-1] = equity
+    counts["signals_total"] = len(trades)
+    counts["signals_long"] = sum(1 for t in trades if t["side"] == "long")
+    counts["signals_short"] = sum(1 for t in trades if t["side"] == "short")
+    metrics = _window_metrics(
+        equity_curve,
+        equity0,
+        trades,
+        exposure_bars,
+        exposure_bars,
+        years,
+        counts,
+        idx[start_idx].isoformat(),
+        (idx[end_idx - 1] + bar_delta).isoformat(),
+        nb,
+    )
+    return {"metrics": metrics, "trades": trades}
+
+
 def simulate_context(
     ctx: dict[str, Any],
     start_idx: int | None = None,
@@ -1932,6 +2299,8 @@ def simulate_context(
         raise ValueError("invalid simulation window indices")
     if "pair" in ctx:
         return _simulate_pair_context(ctx, start_idx, end_idx, initial_equity)
+    if ctx.get("sequential") is not None:
+        return _simulate_sequential_context(ctx, start_idx, end_idx, initial_equity)
     timing = ctx["entry_timing"]
     slip = ctx["slip"]
     fee_rate = ctx["fee_rate"]
@@ -2648,6 +3017,120 @@ def _pair_random_control(
     }
 
 
+def _sequential_random_control(
+    ctx: dict[str, Any],
+    trades: list[dict[str, Any]],
+    start_idx: int,
+    end_idx: int,
+    actual_metrics: dict[str, Any],
+    n_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Random-date control for the two-leg sequential position.
+
+    Each actual leg (same long/short side mix and hold-bar multiset) is placed
+    at a uniformly random entry bar in the same window and uses the same
+    close-to-close 1x notional cost model, compounded in entry-date order.
+    """
+    c = ctx["close"]
+    slip = ctx["slip"]
+    fee_rate = ctx["fee_rate"]
+    initial_equity = float(actual_metrics.get("initial_equity") or ctx["initial_equity"])
+    n_trades = len(trades)
+    description = (
+        "Random entry bars drawn uniformly in the same window with the actual leg "
+        "side mix and hold-bar multiset; close entry and close exit after matched "
+        "hold; same fees/slippage, 1x notional, compounded in entry-date order."
+    )
+    if n_trades == 0:
+        return {
+            "runs": int(n_runs),
+            "seed": int(seed),
+            "trade_count": 0,
+            "method": description,
+            "note": "no actual trades to match",
+            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
+            "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
+            "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
+            "max_drawdown": _dist_stats([], actual_metrics.get("max_drawdown")),
+        }
+    sides = [t["side"] for t in trades]
+    holds = [max(1, int(t["bars_held"])) for t in trades]
+    rng = np.random.default_rng(int(seed))
+    total_returns: list[float] = []
+    win_rates: list[float] = []
+    profit_factors: list[float | None] = []
+    expectancies: list[float] = []
+    drawdowns: list[float] = []
+    positive_runs = 0
+    for _ in range(int(n_runs)):
+        perm = rng.permutation(n_trades)
+        candidates: list[dict[str, Any]] = []
+        for j in range(n_trades):
+            k = int(perm[j])
+            hold = holds[k]
+            if end_idx - 1 - hold < start_idx:
+                continue
+            entry_bar = int(rng.integers(start_idx, end_idx - hold))
+            exit_bar = entry_bar + hold
+            candidates.append(
+                {
+                    "side": sides[k],
+                    "entry_bar": entry_bar,
+                    "exit_bar": exit_bar,
+                }
+            )
+        candidates.sort(key=lambda x: x["entry_bar"])
+        equity = initial_equity
+        peak = equity
+        max_dd = 0.0
+        pnls: list[float] = []
+        rs: list[float] = []
+        for tr in candidates:
+            sign = 1.0 if tr["side"] == "long" else -1.0
+            e = int(tr["entry_bar"])
+            x = min(len(c) - 1, int(tr["exit_bar"]))
+            entry_fill = float(c[e]) + sign * slip
+            exit_fill = float(c[x]) - sign * slip
+            if equity <= 0 or entry_fill <= 0 or exit_fill <= 0:
+                pnls.append(0.0)
+                rs.append(0.0)
+                continue
+            size = equity / entry_fill
+            fees = fee_rate * size * (entry_fill + exit_fill)
+            pnl = sign * size * (exit_fill - entry_fill) - fees
+            pnls.append(float(pnl))
+            rs.append(float(pnl / equity) if equity > 0 else 0.0)
+            equity += pnl
+            peak = max(peak, equity)
+            if peak > 0:
+                max_dd = max(max_dd, (peak - equity) / peak)
+        total_returns.append(float(equity / initial_equity - 1.0))
+        if equity > initial_equity:
+            positive_runs += 1
+        win_rates.append(float(sum(1 for p in pnls if p > 0) / len(pnls)) if pnls else 0.0)
+        profit_factors.append(_profit_factor(pnls))
+        finite_rs = [r for r in rs if r is not None and np.isfinite(r)]
+        expectancies.append(float(np.mean(finite_rs)) if finite_rs else 0.0)
+        drawdowns.append(float(max_dd))
+    pf_values = [p for p in profit_factors if p is not None]
+    return {
+        "runs": int(n_runs),
+        "seed": int(seed),
+        "trade_count": int(n_trades),
+        "method": description,
+        "positive_runs": int(positive_runs),
+        "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
+        "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
+        "profit_factor": _dist_stats(pf_values, actual_metrics.get("profit_factor")),
+        "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
+        "max_drawdown": _dist_stats(drawdowns, actual_metrics.get("max_drawdown")),
+    }
+
+
 def run_analysis(
     df: pd.DataFrame,
     spec: dict[str, Any],
@@ -2665,6 +3148,10 @@ def run_analysis(
     benchmark = buy_and_hold(ctx, start_idx, end_idx)
     if "pair" in ctx:
         random_control = _pair_random_control(
+            ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
+        )
+    elif ctx.get("sequential") is not None:
+        random_control = _sequential_random_control(
             ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
         )
     else:
@@ -2725,7 +3212,7 @@ def run_analysis(
             }
         )
 
-    return {
+    out: dict[str, Any] = {
         "context": {
             "start_idx": int(start_idx),
             "end_idx": int(end_idx),
@@ -2742,3 +3229,6 @@ def run_analysis(
         "walk_forward": walk_forward,
         "yearly": yearly,
     }
+    if ctx.get("sequential") is not None:
+        out["sequential_legs"] = _sequential_leg_summary(trades)
+    return out

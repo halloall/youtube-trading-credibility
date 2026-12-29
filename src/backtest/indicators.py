@@ -8,10 +8,13 @@ higher-timeframe buckets by their availability time).
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import numpy as np
 import pandas as pd
+
+from . import defaults as dflt
 
 
 def _arr(values: Any) -> np.ndarray:
@@ -64,6 +67,42 @@ def ema(values: Any, period: int) -> np.ndarray:
     for i in range(p, len(x)):
         out[i] = alpha * x[i] + (1.0 - alpha) * out[i - 1]
     return out
+
+
+def wma(values: Any, period: int) -> np.ndarray:
+    """Linearly weighted moving average over the last `period` complete inputs."""
+    x = _arr(values)
+    p = _check_period(period)
+    out = np.full(len(x), np.nan, dtype=np.float64)
+    if len(x) < p:
+        return out
+    weights = np.arange(1, p + 1, dtype=np.float64)
+    wsum = float(weights.sum())
+    for i in range(p - 1, len(x)):
+        win = x[i - p + 1 : i + 1]
+        if np.all(np.isfinite(win)):
+            out[i] = float(np.dot(win, weights) / wsum)
+    return out
+
+
+def hma(values: Any, period: int) -> np.ndarray:
+    """Hull moving average: WMA(2 * WMA(period/2) - WMA(period), sqrt(period)).
+
+    Uses the standard Hull formula with half = period // 2 and
+    sqrt_period = round(sqrt(period)) (see defaults.HMA_HALF_DIVISOR and
+    defaults.HMA_SQRT_ROUNDING). The period is required from the claim.
+    """
+    x = _arr(values)
+    p = _check_period(period)
+    if p < dflt.HMA_MIN_PERIOD:
+        raise ValueError(f"HMA period must be >= {dflt.HMA_MIN_PERIOD}")
+    half = max(1, p // dflt.HMA_HALF_DIVISOR)
+    if dflt.HMA_SQRT_ROUNDING == "nearest":
+        sqrt_p = max(1, int(round(math.sqrt(p))))
+    else:
+        sqrt_p = max(1, int(math.sqrt(p)))
+    raw = 2.0 * wma(x, half) - wma(x, p)
+    return wma(raw, sqrt_p)
 
 
 def macd(

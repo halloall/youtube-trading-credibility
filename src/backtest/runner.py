@@ -231,6 +231,25 @@ def render_markdown(result: dict[str, Any]) -> str:
         "- **Blocked:** no — this spec is `status: ready`; every input is OHLCV-derived from stored repo data."
     )
     lines.append("")
+    seq_legs = result.get("sequential_legs")
+    if seq_legs:
+        lines.append("## Sequential legs")
+        lines.append("")
+        lines.append(
+            "Two separate positions in one run: leg one exits before leg two enters. "
+            "Returns below are per leg; compounded return links that leg's trades in date order."
+        )
+        lines.append("")
+        lines.append("| Leg | Trades | Wins | Win rate | Profit factor | Compounded return | Total PnL | Avg trade |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for label in ("leg1", "leg2"):
+            leg = seq_legs.get(label) or {}
+            lines.append(
+                f"| {label} | {leg.get('trades', 0)} | {leg.get('wins', 0)} | {_pct(leg.get('win_rate'))} | "
+                f"{_pf(leg.get('profit_factor'))} | {_pct(leg.get('compounded_return'))} | "
+                f"{_num(leg.get('total_pnl'), 2)} | {_pct(leg.get('avg_trade_pct'))} |"
+            )
+        lines.append("")
     if spec.get("interpretation") == "default":
         lines.append("## Default interpretation")
         lines.append("")
@@ -701,6 +720,8 @@ def build_result(
         "yearly": analysis["yearly"],
         "trades": analysis["trades"],
     }
+    if "sequential_legs" in analysis:
+        result["sequential_legs"] = analysis["sequential_legs"]
     return _to_jsonable(result)
 
 

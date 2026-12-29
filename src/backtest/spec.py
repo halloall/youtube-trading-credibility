@@ -9,6 +9,8 @@ from typing import Any
 import pandas as pd
 import yaml
 
+from . import defaults as dflt
+
 
 class SpecError(ValueError):
     """Raised when a strategy spec is missing a field or has an invalid value."""
@@ -62,6 +64,10 @@ ALLOWED_ENTRY_BLOCKS = (
     "pair_flip",
     "vix_term_entry",
     "fomc_entry",
+    "hma_trend",
+    "macd_hist_hook",
+    "rsi_divergence",
+    "sequential_legs",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -82,10 +88,14 @@ ALLOWED_EXIT_BLOCKS = (
     "vix_term_exit",
     "time_of_day_exit",
     "fpo_exit",
+    "hma_exit",
+    "macd_hist_hook_exit",
+    "rsi_divergence_exit",
+    "sequential_legs_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
-ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar_extreme_atr", "pair_none")
+ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar_extreme_atr", "pair_none", "sequence_none")
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
@@ -129,22 +139,99 @@ def _require_block_basis(block: dict[str, Any], prefix: str) -> None:
 
 def _validate_calendar_block(block: dict[str, Any], prefix: str) -> None:
     month = block.get("month")
-    _require(_is_int(month) and 1 <= month <= 12, f"{prefix}.month must be 1..12")
     rule = block.get("rule")
-    _require(rule in ("nth_weekday", "nth_trading_day", "first_trading_day_after"), f"{prefix}.rule is invalid")
+    _require(
+        rule in ("nth_weekday", "nth_trading_day", "nth_last_trading_day", "first_trading_day_after"),
+        f"{prefix}.rule is invalid",
+    )
+    month_any = month == "any"
+    _require(month_any or (_is_int(month) and 1 <= month <= 12), f"{prefix}.month must be 1..12 or 'any'")
+    if month_any:
+        _require(
+            rule in ("nth_trading_day", "nth_last_trading_day"),
+            f"{prefix}.month 'any' supports only nth_trading_day or nth_last_trading_day",
+        )
     if rule == "nth_weekday":
         _require(_is_int(block.get("nth")) and 1 <= block.get("nth", 0) <= 5, f"{prefix}.nth must be 1..5")
         _require(
             _is_int(block.get("weekday")) and 0 <= block.get("weekday", -1) <= 6,
             f"{prefix}.weekday must be 0..6 (0=Monday)",
         )
-    elif rule == "nth_trading_day":
-        _require(_is_int(block.get("nth")) and 1 <= block.get("nth", 0) <= 23, f"{prefix}.nth must be 1..23")
+    elif rule in ("nth_trading_day", "nth_last_trading_day"):
+        _require(
+            _is_int(block.get("nth")) and 1 <= block.get("nth", 0) <= dflt.MONTH_TRADING_DAY_MAX,
+            f"{prefix}.nth must be 1..{dflt.MONTH_TRADING_DAY_MAX}",
+        )
     else:
         _require(
             _is_int(block.get("day")) and 1 <= block.get("day", 0) <= 31,
             f"{prefix}.day must be 1..31",
         )
+
+
+def _validate_nested_block(block: dict[str, Any], prefix: str, group: str) -> None:
+    _require(isinstance(block, dict), f"{prefix} must be a mapping")
+    assert isinstance(block, dict)
+    kind = block.get("block")
+    if group == "entry":
+        _require(
+            kind in ("futures_expiration_entry", "calendar_entry", "after_previous_exit"),
+            f"{prefix}.block is invalid: {kind!r}",
+        )
+    else:
+        _require(
+            kind in ("futures_expiration_exit", "calendar_exit", "time_exit"),
+            f"{prefix}.block is invalid: {kind!r}",
+        )
+    if kind in ("futures_expiration_entry", "futures_expiration_exit"):
+        _validate_futures_expiration_block(block, prefix)
+    elif kind in ("calendar_entry", "calendar_exit"):
+        _validate_calendar_block(block, prefix)
+    elif kind == "time_exit":
+        bars = block.get("bars")
+        _require(
+            _is_int(bars) and 1 <= bars <= dflt.SEQUENTIAL_TIME_EXIT_MAX_BARS,
+            f"{prefix}.bars must be an integer 1..{dflt.SEQUENTIAL_TIME_EXIT_MAX_BARS}",
+        )
+
+
+def _validate_hma_block(block: dict[str, Any], prefix: str) -> None:
+    _require(
+        _is_int(block.get("period")) and block.get("period") >= dflt.HMA_MIN_PERIOD,
+        f"{prefix}.period must be an integer >= {dflt.HMA_MIN_PERIOD}",
+    )
+    _require(
+        block.get("relation") in ("above", "below", "rising", "falling"),
+        f"{prefix}.relation must be above, below, rising or falling",
+    )
+
+
+def _validate_macd_hook_block(block: dict[str, Any], prefix: str) -> None:
+    fast = block.get("fast")
+    slow = block.get("slow")
+    signal = block.get("signal")
+    _require(_is_int(fast) and fast >= 1, f"{prefix}.fast must be a positive integer")
+    _require(_is_int(slow) and slow > fast, f"{prefix}.slow must be an integer greater than fast")
+    _require(_is_int(signal) and signal >= 1, f"{prefix}.signal must be a positive integer")
+    pb = block.get("pullback_bars")
+    _require(
+        _is_int(pb) and pb >= dflt.MACD_HOOK_MIN_PULLBACK_BARS,
+        f"{prefix}.pullback_bars must be an integer >= {dflt.MACD_HOOK_MIN_PULLBACK_BARS}",
+    )
+    _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction is invalid")
+    _require(
+        block.get("line_side", "any") in ("above_zero", "below_zero", "any"),
+        f"{prefix}.line_side must be above_zero, below_zero or any",
+    )
+
+
+def _validate_rsi_divergence_block(block: dict[str, Any], prefix: str) -> None:
+    _require(_is_int(block.get("rsi_period")) and block.get("rsi_period") >= 2, f"{prefix}.rsi_period must be >= 2")
+    _require(
+        _is_int(block.get("lookback")) and block.get("lookback") >= dflt.RSI_DIVERGENCE_MIN_LOOKBACK,
+        f"{prefix}.lookback must be an integer >= {dflt.RSI_DIVERGENCE_MIN_LOOKBACK}",
+    )
+    _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction is invalid")
 
 
 def _validate_futures_expiration_block(block: dict[str, Any], prefix: str) -> None:
@@ -406,6 +493,33 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                     f"{prefix}.avoid_high_lookbacks must be a non-empty list of integers >= 2",
                 )
                 _require(isinstance(block.get("calendar_file", "config/fomc_decision_dates.json"), str), f"{prefix}.calendar_file must be a path string")
+        elif kind == "hma_trend":
+            _validate_hma_block(block, prefix)
+        elif kind == "macd_hist_hook":
+            _validate_macd_hook_block(block, prefix)
+        elif kind == "rsi_divergence":
+            _validate_rsi_divergence_block(block, prefix)
+        elif kind == "sequential_legs":
+            legs = block.get("legs")
+            _require(
+                isinstance(legs, list) and len(legs) == dflt.SEQUENTIAL_LEG_COUNT,
+                f"{prefix}.legs must be a list of exactly {dflt.SEQUENTIAL_LEG_COUNT} legs",
+            )
+            assert isinstance(legs, list)
+            for leg_idx, leg in enumerate(legs):
+                lprefix = f"{prefix}.legs[{leg_idx}]"
+                _require(isinstance(leg, dict), f"{lprefix} must be a mapping")
+                assert isinstance(leg, dict)
+                _require(leg.get("side") in ("long", "short"), f"{lprefix}.side must be long or short")
+                _require("entry" in leg, f"{lprefix}.entry is required")
+                _require("exit" in leg, f"{lprefix}.exit is required")
+                _validate_nested_block(leg["entry"], f"{lprefix}.entry", "entry")
+                _validate_nested_block(leg["exit"], f"{lprefix}.exit", "exit")
+                if leg_idx == 0:
+                    _require(
+                        leg["entry"].get("block") != "after_previous_exit",
+                        f"{lprefix}.entry cannot be after_previous_exit on the first leg",
+                    )
         elif kind == "trendline":
             _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
             _require(_is_int(block.get("min_touches", 2)) and block.get("min_touches", 2) >= 2, f"{prefix}.min_touches must be >= 2")
@@ -542,6 +656,17 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_number(partial_fraction) and 0 < partial_fraction <= 1, f"exit[{idx}].partial_fraction must be in (0, 1]")
             _require(_is_int(trail_ma_period) and trail_ma_period >= 2, f"exit[{idx}].trail_ma_period must be an integer >= 2")
             _require(isinstance(block.get("breakeven", True), bool), f"exit[{idx}].breakeven must be a boolean")
+        if block.get("block") == "hma_exit":
+            _validate_hma_block(block, f"exit[{idx}]")
+        if block.get("block") == "macd_hist_hook_exit":
+            _validate_macd_hook_block(block, f"exit[{idx}]")
+        if block.get("block") == "rsi_divergence_exit":
+            _validate_rsi_divergence_block(block, f"exit[{idx}]")
+
+    if any(b.get("block") == "sequential_legs" for b in entry):
+        _require(len(entry) == 1, "sequential_legs must be the only entry block")
+    if any(b.get("block") == "sequential_legs_exit" for b in exit_blocks):
+        _require(len(exit_blocks) == 1, "sequential_legs_exit must be the only exit block")
 
     stop = spec["stop"]
     _require(isinstance(stop, dict), "stop must be a mapping")

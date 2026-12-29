@@ -9,8 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Nasdaq-100 index-inclusion strategy (buy constituent stocks N days before inclusion); needs a historical additions
-  calendar and constituent stock data, and N is not stated in this quote.
+blocked_reason: "Quote is the pre-inclusion strategy on constituent/delisted stocks (buy N days before inclusion) and does not state a single N (the article tests 1..21 days); a historical Nasdaq-100 additions calendar with a source per row and daily bars for added/delisted constituents are not stored (the article uses Norgate data), so the spec stays blocked."
 direction_source: quoted
 notes:
 - 'In this article, we only look at the Nasdaq-100. Trading rules We backtest two strategies: We buy delisted stocks N days

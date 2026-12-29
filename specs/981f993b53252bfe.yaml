@@ -9,8 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Nasdaq-100 index-inclusion strategy (buy when included and sell after N days); needs a historical additions
-  calendar and constituent stock data, and N is not stated in this quote.
+blocked_reason: "Quote is the post-inclusion strategy on constituent stocks (buy when included and sell after N days) and does not state N (the article tests holding periods 1..21 days); a historical Nasdaq-100 additions calendar with a source per row and daily bars for added/delisted constituents are not stored (the article uses Norgate data), so the spec stays blocked."
 direction_source: quoted
 notes:
 - 'We buy when it is included and sell after N days. When do we know a stock gets included? According to the Nasdaq website,

@@ -7,7 +7,7 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: both
-blocked_reason: "NQ 1m bars are now stored for 2015-01-01..2025-07-25 (HF mdelcristo, MIT), but 2026 and 30s NQ bars are still missing, and the rule also needs Fibonacci 23.6% entry / 38.2% target levels plus MACD fast-line + RSI + volume divergence confirmation; the engine has no Fibonacci-retracement entry or target block and no matching divergence block."
+blocked_reason: "NQ 1m bars are stored for 2015-01-01..2025-07-25 (HF mdelcristo, MIT), but 2026 and 30s NQ bars are missing; the transcript gives MACD 12/26/9 and RSI 14 with 70/30 levels, but does not state a pivot/divergence lookback, and the rule also needs Fibonacci 23.6% entry / 38.2% target blocks; the generic rsi_divergence block requires an explicit lookback and does not make the spec runnable."
 needed_data:
   - "CME NQ futures 1m bars for 2026-01-01..2026-12-28 (stored NQ 1m ends 2025-07-25; no 2026 bars found free)."
   - "CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule uses the 30s chart; no QQQ proxy."

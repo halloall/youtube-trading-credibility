@@ -65,3 +65,30 @@ MULTI_DAY_LOW_LOOKBACK = 5
 
 FOMC_EXIT_TIME_ET = "13:00"
 """13:00 New York time is the default early-afternoon pre-announcement exit when the claim gives no clock time."""
+
+# Specialist block mechanics (2026-12-29). These are structural bounds/choices,
+# not claim thresholds: claim values (month offset, HMA period, MACD settings,
+# divergence lookback, leg schedules) must be stated in the spec.
+MONTH_TRADING_DAY_MAX = 23
+"""A calendar month has at most 23 trading days; validates Nth trading-day rules."""
+
+HMA_MIN_PERIOD = 2
+"""A Hull moving average needs at least two bars; the period itself comes from the claim."""
+
+HMA_HALF_DIVISOR = 2
+"""Hull MA uses WMA(period / 2) inside the formula."""
+
+HMA_SQRT_ROUNDING = "nearest"
+"""Hull MA uses round(sqrt(period)); nearest is the standard Hull formula."""
+
+MACD_HOOK_MIN_PULLBACK_BARS = 1
+"""The histogram hook needs at least one declining (or rising) bar before the turn."""
+
+RSI_DIVERGENCE_MIN_LOOKBACK = 2
+"""Pivot confirmation needs at least two bars on each side; the lookback comes from the claim."""
+
+SEQUENTIAL_LEG_COUNT = 2
+"""The sequential position block models exactly two legs (leg one then leg two)."""
+
+SEQUENTIAL_TIME_EXIT_MAX_BARS = 250
+"""Upper bound for a sequential leg's stated next-day/bar-count exit."""

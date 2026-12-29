@@ -8,9 +8,8 @@ status: blocked
 rule_source: quoted
 asset: GOLD
 timeframe: 1d
-blocker: indicator
-blocked_reason: Rule needs the MACD histogram hook and a Hull Moving Average trend filter; the engine has no Hull MA or MACD
-  histogram-hook block.
+blocker: rule
+blocked_reason: "Engine now has Hull MA and MACD histogram-hook blocks, but the full stored post does not state the HMA period, the MACD fast/slow/signal values or the histogram pullback length; it only says to 'consider optimizing the MACD and Hull MA periods' and omits the code block. Choosing values would guess, so the spec stays blocked."
 notes:
 - 'Here''s the key: We''re using the MACD indicator to find momentum upticks in gold. The strategy buys when: The MACD line
   is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the

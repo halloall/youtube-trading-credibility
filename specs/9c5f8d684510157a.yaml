@@ -4,16 +4,53 @@ title: The Ultimo Effect In Stocks
 source_url: https://quantifiedstrategies.substack.com/p/the-ultimo-effect-in-stocks
 source_type: blog
 published_at: '2026-05-05T09:28:18Z'
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
 asset: SPY
+venue: yahoo
 timeframe: 1d
-blocker: rule
-blocked_reason: Rule is numeric (long at close of the fifth-last trading day of the month, exit at close of the third trading
-  day of the next month), but calendar blocks support only fixed-month rules; a monthly last-N/next-month wrap calendar block
-  is missing.
 direction_source: quoted
 notes:
-- 'Risk-adjusted return: 20% (CAGR divided by time spent in the market (0.33)) Max drawdown: -27% Trading Rules We go long
-  at the close on the fifth last trading day of the month, and we exit after seven days, ie, at the close of the third trading
-  day of the next month.'
+- 'Rule quote: Trading Rules We go long at the close on the fifth last trading day of the month, and we exit after seven days,
+  ie, at the close of the third trading day of the next month.'
+- 'Entry is the close of the fifth-last trading day of each calendar month using stored daily SPY bars; exit is the close
+  of the third trading day of the following month. The month "any" rule lets the engine match every month and wrap the exit
+  into the next month; dates come from the stored trading bars, so holidays are respected.'
+- The claim states no stop-loss; a signal-bar extreme stop is used as a documented default for fixed-risk sizing.
+- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-05-05.'
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+side: long
+entry_timing: close_of_bar
+entry:
+- block: calendar_entry
+  basis: Go long at the close on the fifth-last trading day of the month.
+  rule: nth_last_trading_day
+  month: any
+  nth: 5
+exit:
+- block: calendar_exit
+  basis: Exit at the close on the third trading day of the next month.
+  rule: nth_trading_day
+  month: any
+  nth: 3
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim states no stop-loss; use the entry signal bar low as the documented default.'
+target:
+  block: none
+  basis: Exit is set by the stated third-trading-day calendar date; no fixed price target.
