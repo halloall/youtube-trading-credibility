@@ -1,0 +1,120 @@
+name: Temp transcript retry and push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Download and extract changes
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 120 -o /tmp/page.html "https://tmpfiles.org/wcA4ESO7dYz1/retry_push.tar.gz"
+          dl=$(python3 -c 'import re; print(re.search(r"https://tmpfiles\.org/dl/[A-Za-z0-9._/-]+", open("/tmp/page.html", encoding="utf-8", errors="replace").read()).group(0))')
+          test -n "$dl"
+          curl -fsSL --max-time 180 -o /tmp/retry_push.tar.gz "$dl"
+          echo "bd8616d9fbd1b899fd708de00e68051808720111481fef30056fd9621ec40da5  /tmp/retry_push.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/retry_push.tar.gz -C .
+          git status --short > /tmp/status.txt
+          wc -l /tmp/status.txt
+          sed -n '1,30p' /tmp/status.txt
+
+      - name: Run full test suite
+        run: uv run --frozen python -m pytest -q
+
+      - name: Retry pending captions-off rows
+        id: retry
+        shell: bash
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+          TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
+          VIDEODOWNLOADAPI_KEY: ${{ secrets.VIDEODOWNLOADAPI_KEY }}
+        run: |
+          set +e
+          cat > /tmp/retry_ids.txt <<'IDS'
+          QnQQQFipM64
+          KKbYuPu-Yeo
+          WhICgtJJSa8
+          Fete5MnQfYE
+          8T9BgOQnhu0
+          Gaz0j4idCZo
+          PJEbCzbPJfE
+          oCvwmzpNQq4
+          xZq1jxfXRcU
+          x3z329RWiZU
+          IDS
+          uv run --frozen python scripts/youtube/fetch_transcripts.py --from-file /tmp/retry_ids.txt --source auto --apify-max-runs 10 --supadata-max-credits 50 --webdl-max-requests 20 --webdl-monthly-cap 500 --proxy-max-tries 8 --proxy-pool-size 120 --whisper --whisper-max 3 --max-transcripts 10 --upgrade-ytdlp-on-fail 2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          uv run --frozen python scripts/youtube/report.py --no-table --export-whisper-queue data/youtube/whisper_queue.json
+          {
+            echo "### Transcript retry"
+            echo '```'
+            tail -n 60 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add data/youtube TODO.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Retry captions-off rows, mark silent rows terminal and update TODO" -m "Mark four verified no-speech whisper rows terminal unavailable/no_audio and refresh the whisper queue and manifest. Retry the ten pending rows that had transient Apify errors in the run logs through the existing route order (Apify cache, Supadata guard, whisper capped at 3 videos). Update TODO whisper state and daily series lines." -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
