@@ -79,6 +79,15 @@ def fmt_pct(value: Any, digits: int = 2) -> str:
     return "—" if number is None else f"{number * 100:.{digits}f}%"
 
 
+def fmt_signed_pct(value: Any, digits: int = 2) -> str:
+    number = _number(value)
+    if number is None:
+        return "—"
+    if number == 0:
+        return f"{0:.{digits}f}%"
+    return f"{number * 100:+.{digits}f}%"
+
+
 def fmt_percentile(value: Any) -> str:
     number = _number(value)
     return "—" if number is None else f"{number * 100:.1f}%"
@@ -154,7 +163,16 @@ def load_inputs(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, A
             "Costs: 0.05% fee per side, 1 tick adverse slippage per fill, 1% risk per trade, 1x cap.\n\n"
             f"{DISCLAIMER}\n"
         )
-    return index, summary, specs, cards, {"scoring_md": scoring_md}
+    forward_summary: dict[str, Any] | None = None
+    forward_path = root / "data" / "forward" / "summary.json"
+    if forward_path.is_file():
+        try:
+            loaded_forward = json.loads(forward_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_forward, dict):
+                forward_summary = loaded_forward
+        except json.JSONDecodeError as exc:
+            raise SiteBuildError(f"invalid forward summary JSON: {exc}") from exc
+    return index, summary, specs, cards, {"scoring_md": scoring_md, "forward_summary": forward_summary}
 
 
 # ---------------------------------------------------------------------------
@@ -407,7 +425,99 @@ def render_channel_row(channel: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
-def render_home(index: dict[str, Any], counts: dict[str, int]) -> str:
+def render_forward_section(forward: dict[str, Any] | None) -> str:
+    if not isinstance(forward, dict):
+        return ""
+    channels = forward.get("channels") or []
+    if not channels:
+        return ""
+    threshold = int(forward.get("minimum_calls_for_confidence") or 30)
+    price_through = forward.get("price_data_through") or "unknown"
+    horizons = forward.get("horizons") or [
+        {"key": "1w", "label": "1 week", "trading_days": 5},
+        {"key": "1m", "label": "1 month", "trading_days": 21},
+        {"key": "1q", "label": "1 quarter", "trading_days": 63},
+        {"key": "1y", "label": "1 year", "trading_days": 252},
+    ]
+    input_counts = forward.get("input_counts") or {}
+    missing_date = input_counts.get("directional_missing_source_date")
+    exclusion_note = ""
+    if missing_date is not None:
+        exclusion_note = (
+            f" Input: {esc(input_counts.get('eligible_calls', 0))} eligible calls from "
+            f"{esc(input_counts.get('eligible_claims', 0))} claims; "
+            f"{esc(missing_date)} directional claims with a stored asset but no source date are not scored."
+        )
+    parts = [
+        '<section class="forward-returns" id="forward-returns">',
+        "<h2>Forward returns after calls</h2>",
+        "<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and "
+        "BTC-USD for crypto. Entry is the next daily open after the call date. Price data through "
+        f"<strong>{esc(price_through)}</strong>. <strong>No fees or slippage are applied.</strong> "
+        "Each number shows its sample size (n). A horizon with fewer than "
+        f"<strong>{threshold}</strong> scored calls is too small to trust and is marked."
+        f"{exclusion_note}</p>",
+    ]
+    for channel in channels:
+        ch_horizons = channel.get("horizons") or {}
+        parts.append('<article class="forward-channel">')
+        parts.append(
+            f"<h3>{esc(channel.get('name') or 'Unknown channel')}</h3>"
+            f'<p class="muted">Total calls: {esc(fmt_int(channel.get("calls")))}</p>'
+        )
+        parts.append('<div class="table-wrap"><table>')
+        parts.append(
+            "<thead><tr><th>Horizon</th><th>Sample size</th>"
+            "<th>Hit rate (sample size)</th><th>Average excess return (sample size)</th>"
+            "<th>Median excess return (sample size)</th><th>Confidence note</th></tr></thead><tbody>"
+        )
+        for horizon in horizons:
+            key = str(horizon.get("key") or "")
+            label = str(horizon.get("label") or key)
+            trading_days = horizon.get("trading_days")
+            row = ch_horizons.get(key) or {}
+            try:
+                n = int(row.get("n") if row.get("n") is not None else row.get("scored_calls") or 0)
+            except (TypeError, ValueError):
+                n = 0
+            hit = row.get("hit_rate")
+            avg = row.get("average_excess_return")
+            med = row.get("median_excess_return")
+            hit_text = f"{fmt_pct(hit, 1)} (n={n})" if hit is not None else f"— (n={n})"
+            avg_text = f"{fmt_signed_pct(avg)} (n={n})" if avg is not None else f"— (n={n})"
+            med_text = f"{fmt_signed_pct(med)} (n={n})" if med is not None else f"— (n={n})"
+            small = bool(row.get("small_sample")) or n < threshold
+            note = str(row.get("confidence_note") or "")
+            open_calls = row.get("open_calls", 0)
+            no_next_bar_calls = row.get("no_next_bar_calls", 0)
+            if open_calls:
+                note = (note + " " if note else "") + f"Open calls: {open_calls}."
+            if no_next_bar_calls:
+                note = (note + " " if note else "") + f"No next bar: {no_next_bar_calls}."
+            note_html = esc(note)
+            if small:
+                note_html = (
+                    f'<span class="small-sample">Too small to trust: n={n} &lt; {threshold}.</span> '
+                    + note_html
+                )
+            parts.append("<tr>")
+            parts.append(f"<td>{esc(label)} ({esc(trading_days)} trading days)</td>")
+            parts.append(f"<td>n={n}</td>")
+            parts.append(f"<td>{esc(hit_text)}</td>")
+            parts.append(f"<td>{esc(avg_text)}</td>")
+            parts.append(f"<td>{esc(med_text)}</td>")
+            parts.append(f"<td>{note_html}</td>")
+            parts.append("</tr>")
+        parts.append("</tbody></table></div></article>")
+    parts.append("</section>")
+    return "\n".join(parts)
+
+
+def render_home(
+    index: dict[str, Any],
+    counts: dict[str, int],
+    forward: dict[str, Any] | None = None,
+) -> str:
     channels = index.get("channels") or []
     parts = [
         "<h1>Red and black list</h1>",
@@ -426,6 +536,9 @@ def render_home(index: dict[str, Any], counts: dict[str, int]) -> str:
         for channel in band_channels:
             parts.append(render_channel_row(channel))
         parts.append("</section>")
+    forward_html = render_forward_section(forward)
+    if forward_html:
+        parts.append(forward_html)
     parts.append(
         f'<p class="muted">Published: {counts["channels"]} channels, '
         f'{counts["tested_claims"]} tested claims, {counts["total_trades"]} total trades, '
@@ -733,7 +846,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
 
     home_html = render_page(
         title="Red and black list",
-        body=render_home(index, counts),
+        body=render_home(index, counts, docs.get("forward_summary")),
         index=index,
     )
     (out_dir / "index.html").write_text(home_html, encoding="utf-8")

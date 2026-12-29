@@ -1,0 +1,290 @@
+"""Offline tests for forward-return scoring."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from scripts.forward.score_calls import main as forward_main
+from scripts.site.build_site import render_forward_section
+from forward.scorer import (
+    benchmark_for_ticker,
+    run_forward_scoring,
+    score_from_root,
+)
+
+DATES = [
+    date(2026, 1, 2),
+    date(2026, 1, 5),
+    date(2026, 1, 6),
+    date(2026, 1, 7),
+    date(2026, 1, 8),
+    date(2026, 1, 9),
+]
+
+
+def _write_daily(root: Path, ticker: str, opens: list[float], closes: list[float]) -> None:
+    path = root / "data" / "daily" / f"ticker={ticker}"
+    path.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({"date": DATES, "open": opens, "close": closes}).to_parquet(
+        path / "part.parquet", index=False
+    )
+
+
+def _base_root(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    for path in (
+        root / "data" / "claims",
+        root / "data" / "youtube",
+        root / "data" / "blog",
+    ):
+        path.mkdir(parents=True, exist_ok=True)
+    # AAA: entry Jan 5 open 100, Jan 9 close 110 -> +10%.
+    _write_daily(root, "AAA", [90, 100, 101, 102, 103, 104], [91, 102, 104, 106, 108, 110])
+    # SPY: entry Jan 5 open 200, Jan 9 close 210 -> +5%.
+    _write_daily(root, "SPY", [400, 200, 201, 202, 203, 204], [401, 202, 204, 206, 208, 210])
+    # BBB: entry Jan 5 open 100, Jan 9 close 90 -> -10%.
+    _write_daily(root, "BBB", [10, 100, 100, 100, 100, 100], [10, 95, 90, 90, 90, 90])
+    # BTC-USD: entry Jan 5 open 100, Jan 9 close 110 -> +10%.
+    _write_daily(root, "BTC-USD", [90, 100, 101, 102, 103, 104], [91, 102, 104, 106, 108, 110])
+    return root
+
+
+def _claim(
+    claim_id: str,
+    channel: str,
+    direction: str,
+    assets: list[str],
+    published_at: str | None,
+    *,
+    source_id: str | None = None,
+) -> dict:
+    return {
+        "claim_id": claim_id,
+        "channel": channel,
+        "channel_id": f"UC{channel.replace(' ', '')}",
+        "source_type": "video",
+        "source_id": source_id or f"vid{claim_id}",
+        "source_url": f"https://www.youtube.com/watch?v={source_id or claim_id}",
+        "published_at": published_at,
+        "title": f"claim {claim_id}",
+        "assets": assets,
+        "direction": direction,
+        "asset_class": "crypto" if "BTC" in assets else "equity",
+    }
+
+
+def _write_inputs(root: Path, claims: list[dict], catalog: list[dict] | None = None) -> None:
+    with (root / "data" / "claims" / "index.jsonl").open("w", encoding="utf-8") as fh:
+        for claim in claims:
+            fh.write(json.dumps(claim, ensure_ascii=False) + "\n")
+    with (root / "data" / "youtube" / "catalog.jsonl").open("w", encoding="utf-8") as fh:
+        for row in catalog or []:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    (root / "data" / "blog" / "index.jsonl").write_text("", encoding="utf-8")
+
+
+def test_known_answer_long_and_open_horizons(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("long1", "Stock Channel", "long", ["AAA"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+
+    calls, summary = score_from_root(root)
+    assert len(calls) == 1
+    call = calls[0]
+    assert call["call_id"] == "long1:AAA"
+    assert call["call_date"] == "2026-01-02"
+    assert call["date_source"] == "claim"
+    assert call["entry_date"] == "2026-01-05"
+    assert call["entry_price"] == pytest.approx(100.0)
+    assert call["benchmark"] == "SPY"
+    assert call["status"] == "scored"
+
+    one_week = call["horizons"]["1w"]
+    assert one_week["status"] == "scored"
+    assert one_week["exit_date"] == "2026-01-09"
+    assert one_week["raw_return"] == pytest.approx(0.10)
+    assert one_week["benchmark_return"] == pytest.approx(0.05)
+    assert one_week["excess_return"] == pytest.approx(0.05)
+    assert one_week["directional_return"] == pytest.approx(0.10)
+    assert one_week["right"] is True
+
+    for key in ("1m", "1q", "1y"):
+        assert call["horizons"][key]["status"] == "open"
+        assert "raw_return" not in call["horizons"][key]
+
+    channel = next(c for c in summary["channels"] if c["name"] == "Stock Channel")
+    assert channel["calls"] == 1
+    h1w = channel["horizons"]["1w"]
+    assert h1w["n"] == 1
+    assert h1w["hit_rate"] == pytest.approx(1.0)
+    assert h1w["average_excess_return"] == pytest.approx(0.05)
+    assert h1w["median_excess_return"] == pytest.approx(0.05)
+    assert h1w["small_sample"] is True
+    assert "Too small to mean anything" in h1w["confidence_note"]
+    assert "minimum 30" in h1w["confidence_note"]
+    assert channel["horizons"]["1m"]["n"] == 0
+    assert channel["horizons"]["1m"]["open_calls"] == 1
+    assert summary["fees_applied"] is False
+    assert "No fees or slippage" in summary["fees_note"]
+
+
+def test_known_answer_short_and_benchmark_choice(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("short1", "Short Channel", "short", ["BBB"], "2026-01-02T12:00:00Z"),
+        _claim("crypto1", "Crypto Channel", "long", ["BTC"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+
+    assert benchmark_for_ticker("AAA") == "SPY"
+    assert benchmark_for_ticker("BTC-USD") == "BTC-USD"
+
+    calls, summary = score_from_root(root)
+    by_id = {call["call_id"]: call for call in calls}
+
+    short_call = by_id["short1:BBB"]
+    assert short_call["benchmark"] == "SPY"
+    short_week = short_call["horizons"]["1w"]
+    assert short_week["raw_return"] == pytest.approx(-0.10)
+    assert short_week["benchmark_return"] == pytest.approx(0.05)
+    assert short_week["directional_return"] == pytest.approx(0.10)
+    assert short_week["excess_return"] == pytest.approx(-0.15)
+    assert short_week["right"] is True
+
+    crypto_call = by_id["crypto1:BTC-USD"]
+    assert crypto_call["asset"] == "BTC-USD"
+    assert crypto_call["benchmark"] == "BTC-USD"
+    crypto_week = crypto_call["horizons"]["1w"]
+    assert crypto_week["raw_return"] == pytest.approx(0.10)
+    assert crypto_week["benchmark_return"] == pytest.approx(0.10)
+    assert crypto_week["excess_return"] == pytest.approx(0.0)
+    assert crypto_week["right"] is True
+
+    short_channel = next(c for c in summary["channels"] if c["name"] == "Short Channel")
+    assert short_channel["horizons"]["1w"]["hit_rate"] == pytest.approx(1.0)
+    crypto_channel = next(c for c in summary["channels"] if c["name"] == "Crypto Channel")
+    assert crypto_channel["horizons"]["1w"]["average_excess_return"] == pytest.approx(0.0)
+
+
+def test_open_horizon_no_next_bar_and_catalog_date(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("open1", "Open Channel", "long", ["AAA"], "2026-01-08T12:00:00Z"),
+        _claim("nonext", "Open Channel", "long", ["AAA"], "2026-01-09T12:00:00Z"),
+        _claim("catfallback", "Catalog Channel", "long", ["AAA"], None, source_id="vid-cat"),
+    ]
+    catalog = [{"video_id": "vid-cat", "published_at": "2026-01-02T15:00:00Z"}]
+    _write_inputs(root, claims, catalog)
+
+    calls, summary = score_from_root(root)
+    by_id = {call["call_id"]: call for call in calls}
+    open_call = by_id["open1:AAA"]
+    assert open_call["entry_date"] == "2026-01-09"
+    assert open_call["entry_price"] == pytest.approx(104.0)
+    assert open_call["status"] == "open"
+    assert open_call["horizons"]["1w"]["status"] == "open"
+    assert all(open_call["horizons"][key]["status"] == "open" for key in ("1w", "1m", "1q", "1y"))
+
+    nonext_call = by_id["nonext:AAA"]
+    assert nonext_call["status"] == "no_next_bar"
+    assert nonext_call["entry_date"] is None
+    assert all(
+        nonext_call["horizons"][key]["status"] == "no_next_bar"
+        for key in ("1w", "1m", "1q", "1y")
+    )
+
+    catalog_call = by_id["catfallback:AAA"]
+    assert catalog_call["date_source"] == "catalog"
+    assert catalog_call["call_date"] == "2026-01-02"
+    assert catalog_call["horizons"]["1w"]["raw_return"] == pytest.approx(0.10)
+
+    open_channel = next(c for c in summary["channels"] if c["name"] == "Open Channel")
+    assert open_channel["calls"] == 2
+    h1w = open_channel["horizons"]["1w"]
+    assert h1w["n"] == 0
+    assert h1w["open_calls"] == 1
+    assert h1w["no_next_bar_calls"] == 1
+    assert h1w["hit_rate"] is None
+    assert h1w["small_sample"] is True
+    assert "0 scored calls" in h1w["confidence_note"]
+
+    catalog_channel = next(c for c in summary["channels"] if c["name"] == "Catalog Channel")
+    assert catalog_channel["horizons"]["1w"]["n"] == 1
+
+
+def test_missing_source_date_is_excluded_and_counted(tmp_path: Path):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("undated", "Undated Channel", "long", ["AAA"], None, source_id="vid-missing"),
+        _claim("nodata", "Undated Channel", "short", ["NQ"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+
+    calls, summary = score_from_root(root)
+    assert calls == []
+    assert summary["input_counts"]["directional_claims"] == 2
+    assert summary["input_counts"]["directional_with_stored_asset"] == 1
+    assert summary["input_counts"]["directional_without_stored_asset"] == 1
+    assert summary["input_counts"]["directional_missing_source_date"] == 1
+    assert summary["excluded"]["missing_source_date_by_channel"] == {"Undated Channel": 1}
+    assert summary["channels"] == []
+
+
+def test_small_sample_threshold_and_large_sample_note(tmp_path: Path):
+    root = _base_root(tmp_path)
+    # 29 calls stay too small; 30 calls trigger the t-like note.
+    for count, expected_small in ((29, True), (30, False)):
+        claims = [
+            _claim(f"c{i:02d}", "Many Channel", "long", ["AAA"], "2026-01-02T12:00:00Z")
+            for i in range(count)
+        ]
+        _write_inputs(root, claims)
+        _calls, summary = score_from_root(root)
+        h1w = summary["channels"][0]["horizons"]["1w"]
+        assert h1w["n"] == count
+        assert h1w["small_sample"] is expected_small
+        if expected_small:
+            assert "Too small to mean anything" in h1w["confidence_note"]
+            assert "minimum 30" in h1w["confidence_note"]
+        else:
+            assert "Too small" not in h1w["confidence_note"]
+            assert "t-like" in h1w["confidence_note"]
+
+
+def test_cli_writes_outputs_and_site_table_marks_small_samples(tmp_path: Path, capsys):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("long1", "Stock Channel", "long", ["AAA"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+
+    assert forward_main(["--root", str(root)]) == 0
+    printed = capsys.readouterr().out
+    assert "eligible_calls=1" in printed
+    assert "scored_1w=1" in printed
+    assert "scored_1m=0" in printed
+
+    out = root / "data" / "forward"
+    calls = json.loads((out / "calls.json").read_text(encoding="utf-8"))
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    md = (out / "summary.md").read_text(encoding="utf-8")
+    assert calls[0]["call_id"] == "long1:AAA"
+    assert summary["channels"][0]["horizons"]["1w"]["n"] == 1
+    assert "No fees or slippage are applied" in md
+    assert "TOO SMALL" in md
+    assert "| 1 week (5 trading days) | 1 |" in md
+
+    html = render_forward_section(summary)
+    assert "Forward returns after calls" in html
+    assert "No fees or slippage are applied" in html
+    assert "100.0% (n=1)" in html
+    assert "+5.00% (n=1)" in html
+    assert "Too small to trust: n=1 &lt; 30." in html
+    assert "Stock Channel" in html

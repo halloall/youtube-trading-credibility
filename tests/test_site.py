@@ -503,3 +503,56 @@ def test_channel_without_id_or_name_fails(tmp_path: Path):
 
     with pytest.raises(SiteBuildError, match="channel has no channel_id or name"):
         site_builder.build_site(root)
+
+
+def test_home_shows_forward_return_table_with_sample_sizes(tmp_path: Path):
+    root = _make_root(tmp_path)
+    forward_dir = root / "data" / "forward"
+    forward_dir.mkdir(parents=True)
+    forward = {
+        "price_data_through": "2026-12-28",
+        "minimum_calls_for_confidence": 30,
+        "horizons": [
+            {"key": "1w", "label": "1 week", "trading_days": 5},
+            {"key": "1m", "label": "1 month", "trading_days": 21},
+            {"key": "1q", "label": "1 quarter", "trading_days": 63},
+            {"key": "1y", "label": "1 year", "trading_days": 252},
+        ],
+        "channels": [
+            {
+                "name": "Good Channel",
+                "calls": 2,
+                "horizons": {
+                    "1w": {
+                        "n": 2,
+                        "hit_rate": 0.5,
+                        "average_excess_return": 0.0123,
+                        "median_excess_return": 0.01,
+                        "open_calls": 0,
+                        "small_sample": True,
+                        "confidence_note": "Too small to mean anything: only 2 scored calls at this horizon (minimum 30).",
+                    },
+                    "1m": {
+                        "n": 0,
+                        "hit_rate": None,
+                        "average_excess_return": None,
+                        "median_excess_return": None,
+                        "open_calls": 2,
+                        "small_sample": True,
+                        "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30).",
+                    },
+                },
+            }
+        ],
+    }
+    (forward_dir / "summary.json").write_text(json.dumps(forward), encoding="utf-8")
+
+    build_site(root)
+    home = (root / "site" / "index.html").read_text(encoding="utf-8")
+    assert "Forward returns after calls" in home
+    assert "No fees or slippage are applied." in home
+    assert "Good Channel" in home
+    assert "50.0% (n=2)" in home
+    assert "+1.23% (n=2)" in home
+    assert "Too small to trust: n=2 &lt; 30." in home
+    assert "Open calls: 2." in home

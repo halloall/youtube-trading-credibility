@@ -1,0 +1,359 @@
+{
+  "generated_at": "2026-12-29T07:02:31+00:00",
+  "price_data_through": "2026-12-28",
+  "horizons": [
+    {
+      "key": "1w",
+      "label": "1 week",
+      "trading_days": 5
+    },
+    {
+      "key": "1m",
+      "label": "1 month",
+      "trading_days": 21
+    },
+    {
+      "key": "1q",
+      "label": "1 quarter",
+      "trading_days": 63
+    },
+    {
+      "key": "1y",
+      "label": "1 year",
+      "trading_days": 252
+    }
+  ],
+  "minimum_calls_for_confidence": 30,
+  "fees_applied": false,
+  "fees_note": "No fees or slippage are applied to forward returns.",
+  "benchmarks": {
+    "stocks": "SPY",
+    "crypto": "BTC-USD"
+  },
+  "input_counts": {
+    "claims_total": 4681,
+    "directional_claims": 1845,
+    "directional_with_stored_asset": 270,
+    "directional_without_stored_asset": 1575,
+    "directional_missing_source_date": 222,
+    "eligible_claims": 48,
+    "eligible_calls": 59,
+    "multi_asset_claims": 8,
+    "scored_calls_by_horizon": {
+      "1w": 47,
+      "1m": 9,
+      "1q": 0,
+      "1y": 0
+    }
+  },
+  "excluded": {
+    "missing_source_date_by_channel": {
+      "The Inner Circle Trader": 26,
+      "The Rumers": 67,
+      "投机实验室": 129
+    },
+    "missing_source_date_note": "Directional claims with a stored asset but no source date in data/claims, the YouTube catalog or the blog index are not scored."
+  },
+  "channels": [
+    {
+      "name": "The Inner Circle Trader",
+      "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+      "calls": 5,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 5,
+          "scored_calls": 5,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 1.0,
+          "average_excess_return": -0.00011390160365831736,
+          "median_excess_return": 0.0,
+          "average_raw_return": -0.0013960523962575743,
+          "median_raw_return": -0.0021043396957112215,
+          "t_like": -0.035760226918923145,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 5 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 2,
+          "scored_calls": 2,
+          "open_calls": 3,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.0,
+          "average_excess_return": -0.028574108270760845,
+          "median_excess_return": -0.028574108270760845,
+          "average_raw_return": -0.06632136734491395,
+          "median_raw_return": -0.06632136734491395,
+          "t_like": -0.7203911171532511,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 2 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 5,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 5,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "The Rumers",
+      "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+      "calls": 5,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 5,
+          "scored_calls": 5,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.0,
+          "average_excess_return": 0.006105858920019092,
+          "median_excess_return": 0.0027907055063364217,
+          "average_raw_return": -0.00246092270920355,
+          "median_raw_return": -0.00577607612288622,
+          "t_like": 0.48703936495361977,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 5 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 5,
+          "scored_calls": 5,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.0,
+          "average_excess_return": -0.08233164969592444,
+          "median_excess_return": -0.15230044881050941,
+          "average_raw_return": -0.13475542401229867,
+          "median_raw_return": -0.20472422312688365,
+          "t_like": -1.863587122700851,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 5 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 5,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 5,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "投机实验室",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "calls": 36,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 36,
+          "scored_calls": 36,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.6388888888888888,
+          "average_excess_return": -0.007747403938620136,
+          "median_excess_return": 0.0,
+          "average_raw_return": -0.02790873902946743,
+          "median_raw_return": 0.006094482524808598,
+          "t_like": -2.8299619748925333,
+          "small_sample": false,
+          "confidence_note": "Approximate t-like statistic = -2.83 from 36 scored calls; this is a rough signal, not proof."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 1,
+          "scored_calls": 1,
+          "open_calls": 35,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.0,
+          "average_excess_return": 0.0,
+          "median_excess_return": 0.0,
+          "average_raw_return": -0.06772809345937758,
+          "median_raw_return": -0.06772809345937758,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 1 scored call at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 36,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 36,
+          "no_next_bar_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "罗尼交易指南",
+      "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+      "calls": 13,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 1,
+          "scored_calls": 1,
+          "open_calls": 6,
+          "no_next_bar_calls": 6,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 1.0,
+          "average_excess_return": 0.0,
+          "median_excess_return": 0.0,
+          "average_raw_return": 0.08968949831894002,
+          "median_raw_return": 0.08968949831894002,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 1 scored call at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 1,
+          "scored_calls": 1,
+          "open_calls": 6,
+          "no_next_bar_calls": 6,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 1.0,
+          "average_excess_return": 0.0,
+          "median_excess_return": 0.0,
+          "average_raw_return": 0.14596818907344566,
+          "median_raw_return": 0.14596818907344566,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: only 1 scored call at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 7,
+          "no_next_bar_calls": 6,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 7,
+          "no_next_bar_calls": 6,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    }
+  ]
+}

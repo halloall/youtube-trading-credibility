@@ -24,6 +24,7 @@ from site_builder import (  # noqa: E402
     DISCLAIMER,
     SiteBuildError,
     build_site,
+    render_forward_section,
     verify_channel_pages,
 )
 
