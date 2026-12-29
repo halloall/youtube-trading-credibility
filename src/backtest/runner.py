@@ -382,8 +382,76 @@ def render_markdown(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+SUMMARY_COLUMNS = [
+    "claim_id",
+    "channel",
+    "asset",
+    "timeframe",
+    "trades",
+    "win_rate",
+    "profit_factor",
+    "total_return",
+    "max_drawdown",
+    "random_control_percentile",
+    "in_sample_return",
+    "out_of_sample_return",
+    "status",
+]
+
+
+def _summary_sort_key(row: dict[str, Any]) -> tuple[int, float, str]:
+    pct = row.get("random_control_percentile")
+    claim_id = str(row.get("claim_id") or "")
+    if row.get("status") == "done" and pct is not None:
+        return (0, -float(pct), claim_id)
+    if row.get("status") == "done":
+        return (1, 0.0, claim_id)
+    if row.get("status") == "not_run":
+        return (2, 0.0, claim_id)
+    return (3, 0.0, claim_id)
+
+
+def render_summary_markdown(summary: dict[str, Any]) -> str:
+    """Render the combined summary table (required columns + blocked reasons)."""
+    lines = [
+        "# Backtest summary",
+        "",
+        f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
+        f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
+        "",
+        "| claim_id | channel | asset | timeframe | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for row in summary.get("specs", []):
+        pct = row.get("random_control_percentile")
+        pct_text = "—" if pct is None else f"{100.0 * float(pct):.1f}%"
+        cells = [
+            str(row.get("claim_id") or "—"),
+            str(row.get("channel") or "—"),
+            str(row.get("asset") or "—"),
+            str(row.get("timeframe") or "—"),
+            "—" if row.get("trades") is None else str(row.get("trades")),
+            _pct(row.get("win_rate")),
+            "—" if row.get("trades") is None else _pf(row.get("profit_factor")),
+            _pct(row.get("total_return")),
+            _pct(row.get("max_drawdown")),
+            pct_text,
+            _pct(row.get("in_sample_return")),
+            _pct(row.get("out_of_sample_return")),
+            str(row.get("status") or "—"),
+        ]
+        lines.append("| " + " | ".join(cells) + " |")
+    blocked_rows = [r for r in summary.get("specs", []) if r.get("status") == "blocked"]
+    if blocked_rows:
+        lines.extend(["", "## Blocked specs (not tested)", ""])
+        for row in blocked_rows:
+            lines.append(f"- `{row.get('claim_id')}`: {row.get('blocked_reason') or '—'}")
+    lines.extend(["", "No result is investment advice. See `docs/backtest-methods.md` for limits and multiple-testing caveats.", ""])
+    return "\n".join(lines)
+
+
 def update_summary(root: str | Path) -> dict[str, Any]:
-    """Build data/backtest/summary.json from all specs and existing result JSONs."""
+    """Build data/backtest/summary.json + summary.md from all specs and result JSONs."""
     root = Path(root)
     specs_dir = root / "specs"
     out_dir = root / "data" / "backtest"
@@ -399,36 +467,25 @@ def update_summary(root: str | Path) -> dict[str, Any]:
         if not isinstance(claim_id, str):
             continue
         rel_spec = str(spec_path.relative_to(root))
-        status = raw.get("status", "ready")
-        row: dict[str, Any] = {
-            "claim_id": claim_id,
-            "channel": raw.get("channel"),
-            "title": raw.get("title"),
-            "spec_path": rel_spec,
-            "status": status,
-            "blocked_reason": raw.get("blocked_reason") if status == "blocked" else None,
-            "asset": raw.get("asset"),
-            "venue": raw.get("venue"),
-            "timeframe": raw.get("timeframe"),
-            "side": raw.get("side"),
-        }
+        spec_status = raw.get("status", "ready")
+        row: dict[str, Any] = {"claim_id": claim_id}
+        row.update({col: None for col in SUMMARY_COLUMNS if col not in row})
+        row.update(
+            {
+                "channel": raw.get("channel"),
+                "asset": raw.get("asset"),
+                "timeframe": raw.get("timeframe"),
+                "status": spec_status,
+                "title": raw.get("title"),
+                "spec_path": rel_spec,
+                "venue": raw.get("venue"),
+                "side": raw.get("side"),
+                "blocked_reason": raw.get("blocked_reason") if spec_status == "blocked" else None,
+            }
+        )
         result_path = out_dir / f"{claim_id}.json"
-        if status == "blocked":
-            row.update(
-                {
-                    "trades": None,
-                    "win_rate": None,
-                    "profit_factor": None,
-                    "expectancy_R": None,
-                    "total_return": None,
-                    "max_drawdown": None,
-                    "benchmark_return": None,
-                    "random_control_total_return_median": None,
-                    "random_control_total_return_percentile": None,
-                    "walk_forward_is_return": None,
-                    "walk_forward_oos_return": None,
-                }
-            )
+        if spec_status == "blocked":
+            row["status"] = "blocked"
         elif result_path.exists():
             res = json.loads(result_path.read_text(encoding="utf-8"))
             m = res.get("metrics", {})
@@ -440,23 +497,23 @@ def update_summary(root: str | Path) -> dict[str, Any]:
             row.update(
                 {
                     "status": "done",
-                    "spec_status": status,
+                    "spec_status": spec_status,
                     "trades": m.get("trades"),
-                    "wins": m.get("wins"),
                     "win_rate": m.get("win_rate"),
                     "profit_factor": m.get("profit_factor"),
-                    "expectancy_R": m.get("expectancy_R"),
                     "total_return": m.get("total_return"),
                     "max_drawdown": m.get("max_drawdown"),
+                    "random_control_percentile": rc.get("percentile"),
+                    "in_sample_return": is_m.get("total_return"),
+                    "out_of_sample_return": oos_m.get("total_return"),
+                    "wins": m.get("wins"),
+                    "expectancy_R": m.get("expectancy_R"),
                     "avg_hold_bars": m.get("avg_hold_bars"),
                     "exposure": m.get("exposure"),
                     "benchmark_return": bench.get("total_return"),
                     "benchmark_max_drawdown": bench.get("max_drawdown"),
                     "random_control_runs": res.get("random_control", {}).get("runs"),
                     "random_control_total_return_median": rc.get("median"),
-                    "random_control_total_return_percentile": rc.get("percentile"),
-                    "walk_forward_is_return": is_m.get("total_return"),
-                    "walk_forward_oos_return": oos_m.get("total_return"),
                     "walk_forward_is_trades": is_m.get("trades"),
                     "walk_forward_oos_trades": oos_m.get("trades"),
                     "result_json": str(result_path.relative_to(root)),
@@ -465,39 +522,35 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 }
             )
         else:
-            row.update(
-                {
-                    "status": "not_run",
-                    "blocked_reason": None,
-                    "trades": None,
-                    "win_rate": None,
-                    "profit_factor": None,
-                    "expectancy_R": None,
-                    "total_return": None,
-                    "max_drawdown": None,
-                    "benchmark_return": None,
-                    "random_control_total_return_median": None,
-                    "random_control_total_return_percentile": None,
-                    "walk_forward_is_return": None,
-                    "walk_forward_oos_return": None,
-                }
-            )
+            row["status"] = "not_run"
+            row["blocked_reason"] = None
         rows.append(row)
+    rows.sort(key=_summary_sort_key)
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "columns": SUMMARY_COLUMNS,
+        "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
         "count": len(rows),
         "done_count": sum(1 for r in rows if r["status"] == "done"),
         "blocked_count": sum(1 for r in rows if r["status"] == "blocked"),
         "not_run_count": sum(1 for r in rows if r["status"] == "not_run"),
         "specs": rows,
         "blocked": [
-            {"claim_id": r["claim_id"], "spec_path": r["spec_path"], "blocked_reason": r["blocked_reason"]}
+            {
+                "claim_id": r["claim_id"],
+                "asset": r.get("asset"),
+                "timeframe": r.get("timeframe"),
+                "spec_path": r["spec_path"],
+                "blocked_reason": r["blocked_reason"],
+            }
             for r in rows
             if r["status"] == "blocked"
         ],
     }
     summary_path = out_dir / "summary.json"
     summary_path.write_text(json.dumps(_to_jsonable(summary), ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    md_path = out_dir / "summary.md"
+    md_path.write_text(render_summary_markdown(summary), encoding="utf-8")
     return summary
 
 

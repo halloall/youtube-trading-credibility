@@ -1,0 +1,77 @@
+# Strategy spec: claim a5db66a995619ea6 (投机实验室, video XGprSA41GNA).
+# Claim: same MACD histogram triple divergence on BTC 4h: second shortening bar
+# confirms, next-open entry, stop at confirmation bar high/low, target 1.1R.
+#
+# Plain-reading choices:
+# 1. Reuse the existing MACD triple-divergence rule card
+#    (docs/strategies/macd-triple-divergence.md) and its causal detector in
+#    src/backtest/macd_triple_divergence.py: MACD 12/26/9 with SMA-seeded EMAs,
+#    below/above-zero histogram troughs/peaks, clearly lower price low (>=0.1%)
+#    and clearly shallower histogram (>=10%), zero-axis reset, second consecutive
+#    shortening bar confirms, next-open entry, stop at confirmation bar low/high,
+#    full 1.1R target, no partial exit and no time stop.
+# 2. Rule card primary emits and trades both double (chain_len == 2) and triple
+#    (chain_len >= 3) confirmed divergences. We keep that primary rule so this
+#    spec matches the existing rule card.
+# 3. The ATR-stop variant is a robustness variant in the existing rule card, not
+#    the primary rule; this spec uses the primary confirmation-bar extreme stop.
+# 4. Both long and short are traded symmetrically; one position at a time. Shorts
+#    use 1x notional with no borrow/funding cost (same model as the rule card).
+# 5. Same costs and sizing as the other Phase 4 specs: 0.05% fee per side, 1 tick
+#    ($0.01) adverse slippage, 1% risk per trade, notional capped at 1x equity.
+# 6. Data window: full stored Binance 5m history from 2017-08-17, resampled to
+#    4h in the engine. The creator reports testing from 2022-07; the full stored
+#    window is used for the whole-shortlist summary, with 70/30 walk-forward and
+#    yearly slices showing earlier and later periods. No data is missing.
+claim_id: a5db66a995619ea6
+channel: 投机实验室
+title: "真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (4h)"
+source_url: "https://www.youtube.com/watch?v=XGprSA41GNA"
+status: ready
+asset: BTC-USD
+venue: binance_btc
+timeframe: 4h
+data:
+  start: "2017-08-17T00:00:00Z"
+  end: null
+side: both
+entry_timing: next_open
+entry:
+  - block: macd_triple_divergence
+    fast: 12
+    slow: 26
+    signal: 9
+    price_eps: 0.001
+    depth_eps: 0.10
+    zero_reset: true
+    confirmation_bars: 2
+    chain_policy: ignore_higher_low
+    price_low_mode: swing
+    strict_pivot: false
+    triple_each: true
+exit: []
+stop:
+  block: signal_bar_extreme
+target:
+  block: r_ladder
+  breakeven_after_first: false
+  legs:
+    - r_multiple: 1.1
+      fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1
+  tick_size: 0.01
+notes:
+  - "Reuses the existing MACD triple-divergence rule card and causal detector: MACD(12,26,9), histogram troughs/peaks, lower price low >=0.1%, histogram >=10% shallower, zero-axis reset, second shortening bar confirms, next-open entry, stop at confirmation bar low/high, full 1.1R target."
+  - "The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary rule is used here so results match the existing rule card."
+  - "ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop."
+  - "Both long and short are traded; shorts are modeled at 1x notional with no borrow/funding cost; one position at a time."
+  - "Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist summary, with 70/30 walk-forward and yearly slices)."
+  - "1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage."

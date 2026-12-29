@@ -26,6 +26,7 @@ ALLOWED_ENTRY_BLOCKS = (
     "outside_bar",
     "body_multiple",
     "close_beyond_prev_extreme",
+    "macd_triple_divergence",
 )
 ALLOWED_EXIT_BLOCKS = ("close_in_profit",)
 ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
@@ -150,6 +151,25 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
+        elif kind == "macd_triple_divergence":
+            fast = block.get("fast", 12)
+            slow = block.get("slow", 26)
+            signal = block.get("signal", 9)
+            _require(_is_int(fast) and fast >= 1, f"{prefix}.fast must be a positive integer")
+            _require(_is_int(slow) and slow > fast, f"{prefix}.slow must be an integer greater than fast")
+            _require(_is_int(signal) and signal >= 1, f"{prefix}.signal must be a positive integer")
+            price_eps = block.get("price_eps", 0.001)
+            depth_eps = block.get("depth_eps", 0.10)
+            _require(_is_number(price_eps) and price_eps >= 0, f"{prefix}.price_eps must be a non-negative number")
+            _require(_is_number(depth_eps) and 0 <= depth_eps < 1, f"{prefix}.depth_eps must be in [0, 1)")
+            confirmation_bars = block.get("confirmation_bars", 2)
+            _require(_is_int(confirmation_bars) and confirmation_bars >= 1, f"{prefix}.confirmation_bars must be a positive integer")
+            chain_policy = block.get("chain_policy", "ignore_higher_low")
+            _require(chain_policy in ("ignore_higher_low", "reset"), f"{prefix}.chain_policy must be 'ignore_higher_low' or 'reset'")
+            price_low_mode = block.get("price_low_mode", "swing")
+            _require(price_low_mode in ("swing", "trough_bar"), f"{prefix}.price_low_mode must be 'swing' or 'trough_bar'")
+            for bname in ("zero_reset", "strict_pivot", "triple_each"):
+                _require(isinstance(block.get(bname, {"zero_reset": True, "strict_pivot": False, "triple_each": True}[bname]), bool), f"{prefix}.{bname} must be a boolean")
 
     exit_blocks = spec["exit"]
     _require(isinstance(exit_blocks, list), "exit must be a list (it may be empty)")

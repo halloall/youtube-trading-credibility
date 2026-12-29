@@ -17,6 +17,8 @@ import numpy as np
 import pandas as pd
 
 from . import indicators as ind
+from .macd_triple_divergence import StrategyParams as MacdStrategyParams
+from .macd_triple_divergence import detect_signals as detect_macd_signals
 from .spec import SpecError, validate_spec
 
 
@@ -222,6 +224,30 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         if direction == "bullish":
             return finite & (k_prev < oversold) & (k_prev <= d_prev) & (k > d)
         return finite & (k_prev > 100.0 - oversold) & (k_prev >= d_prev) & (k < d)
+    if kind == "macd_triple_divergence":
+        params = MacdStrategyParams(
+            fast=int(block.get("fast", 12)),
+            slow=int(block.get("slow", 26)),
+            signal=int(block.get("signal", 9)),
+            price_eps=float(block.get("price_eps", 0.001)),
+            depth_eps=float(block.get("depth_eps", 0.10)),
+            zero_reset=bool(block.get("zero_reset", True)),
+            confirmation_bars=int(block.get("confirmation_bars", 2)),
+            chain_policy=str(block.get("chain_policy", "ignore_higher_low")),
+            price_low_mode=str(block.get("price_low_mode", "swing")),
+            strict_pivot=bool(block.get("strict_pivot", False)),
+            triple_each=bool(block.get("triple_each", True)),
+        )
+        cache = ctx.setdefault("_macd_signal_cache", {})
+        if params not in cache:
+            masks = {"long": np.zeros(n, dtype=bool), "short": np.zeros(n, dtype=bool)}
+            for sig in detect_macd_signals(ctx["df"], params):
+                cb = int(sig["confirm_bar"])
+                sig_side = sig["side"]
+                if 0 <= cb < n and sig_side in masks:
+                    masks[sig_side][cb] = True
+            cache[params] = masks
+        return cache[params][side]
     if kind == "outside_bar":
         h, l = ctx["high"], ctx["low"]
         hp, lp = _prev(h), _prev(l)
@@ -483,9 +509,11 @@ def simulate_context(
         if not np.isfinite(stop_ref) or stop_ref <= 0:
             return None, "skipped_invalid_stop"
         entry_fill = float(entry_raw) + sign * slip
-        if not np.isfinite(entry_fill) or entry_fill <= 0:
+        if not np.isfinite(entry_fill) or entry_fill <= 0 or not np.isfinite(entry_raw):
             return None, "skipped_invalid_stop"
-        if (sign > 0 and entry_fill <= stop_ref) or (sign < 0 and entry_fill >= stop_ref):
+        # Stop validity is checked on the raw entry price (before slippage), matching
+        # the existing MACD rule card; slippage only shifts the fill against the trade.
+        if (sign > 0 and float(entry_raw) <= stop_ref) or (sign < 0 and float(entry_raw) >= stop_ref):
             return None, "skipped_invalid_stop"
         if equity_before <= 0:
             return None, "skipped_no_equity"
