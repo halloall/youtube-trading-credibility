@@ -47,7 +47,8 @@ def test_every_shortlist_claim_has_a_valid_spec():
         "242f92a1d357b3f2",
         "447493867ff60685",
     }
-    assert len(blocked) == 8
+    shortlist_blocked = [s for s in blocked if s["claim_id"] in SHORTLIST_IDS]
+    assert len(shortlist_blocked) == 8
     for s in specs:
         assert s["rule_source"] in ("quoted", "inferred", "mixed")
     for s in ready:
@@ -58,8 +59,11 @@ def test_every_shortlist_claim_has_a_valid_spec():
     for s in blocked:
         assert s["blocked_reason"].strip()
         assert "\n" not in s["blocked_reason"]
-        assert s.get("asset") and s.get("timeframe")
-        assert s["blocker"] in ("rule", "data", "both")
+        assert s["blocker"] in ("rule", "data", "both", "indicator")
+        if s["claim_id"] in SHORTLIST_IDS:
+            assert s.get("asset") and s.get("timeframe")
+        if s["blocker"] == "indicator":
+            assert isinstance(s.get("indicator"), str) and s.get("indicator").strip()
         if s["blocker"] in ("data", "both"):
             assert s.get("needed_data")
     macd = next(s for s in ready if s["claim_id"] == "a5db66a995619ea6")

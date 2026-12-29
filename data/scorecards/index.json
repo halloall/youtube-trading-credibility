@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T05:16:33+00:00",
+  "generated_at": "2026-12-29T05:58:09+00:00",
   "computed_on": "2026-12-29",
   "source": "data/backtest/summary.json",
   "rules_doc": "docs/scoring.md",
@@ -21,7 +21,7 @@
     "duplicate_penalty": 5.0,
     "max_duplicate_penalty": 20.0
   },
-  "channel_count": 2,
+  "channel_count": 3,
   "channels": [
     {
       "name": "投机实验室",
@@ -37,11 +37,19 @@
       "blocked_claims": [
         "095734a56b55dcf5",
         "1476abb0f1665be8",
+        "36b0616e442cdbe1",
         "46fa43b22ad6b20d",
         "609b561528766b13",
+        "67fe9990807db390",
+        "6c1d84ff8f2ff1fb",
         "6d2989961b8af214",
         "7c516c7303459e38",
-        "c81acb0abd8f34c9"
+        "a705487a122f33fb",
+        "ac6a588f1f217c38",
+        "c2b4d90956af2376",
+        "c81acb0abd8f34c9",
+        "c89b981149f808b9",
+        "cab3112311184766"
       ],
       "claims": [
         {
@@ -191,7 +199,33 @@
       "duplicate_penalty": 0.0,
       "computed_on": "2026-12-29",
       "blocked_claims": [
-        "38c841fa9b3a680e"
+        "0665fe0baeeda459",
+        "0ab8021fcb04eb4d",
+        "38c841fa9b3a680e",
+        "45e03c54e4d4f62c",
+        "7fbcd28d7060e30e",
+        "90d132fdb617a4eb",
+        "b6c033757dba3b7f"
+      ],
+      "claims": []
+    },
+    {
+      "name": "The Rumers",
+      "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-29",
+      "blocked_claims": [
+        "4a2d64586f793f45",
+        "76c09414158d2a6f",
+        "c00eaa4cf140ac2b",
+        "c6efdd89a6679b01",
+        "f5f88f2fee09ca7b"
       ],
       "claims": []
     }

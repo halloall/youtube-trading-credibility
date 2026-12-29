@@ -31,7 +31,7 @@ ALLOWED_ENTRY_BLOCKS = (
 )
 ALLOWED_EXIT_BLOCKS = ("close_in_profit", "qullamaggie_manage")
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
-ALLOWED_BLOCKERS = ("rule", "data", "both")
+ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
 ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")

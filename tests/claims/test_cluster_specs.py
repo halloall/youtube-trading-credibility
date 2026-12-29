@@ -1,0 +1,285 @@
+"""Tests for claim clustering, top-cluster selection, and automatic specs."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+
+from claims.cluster import (
+    build_clusters,
+    render_clusters_markdown,
+    select_top_clusters,
+    similarity_reason,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load_make_specs():
+    path = ROOT / "scripts" / "backtest" / "make_specs.py"
+    spec = importlib.util.spec_from_file_location("make_specs", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+make_specs = _load_make_specs()
+
+
+def _claim(
+    cid: str,
+    *,
+    channel_slug: str = "chan-a",
+    asset: str | None = "BTC",
+    timeframe: str | None = "1h",
+    direction: str | None = "long",
+    entry_blocks: list[dict] | None = None,
+    stop_rule: dict | None = None,
+    target_rule: dict | None = None,
+    quoted_text: str = "quote",
+) -> dict:
+    return {
+        "claim_id": cid,
+        "channel": "Test Channel",
+        "channel_id": "UCtest",
+        "channel_slug": channel_slug,
+        "title": "test",
+        "source_url": "https://example.com/v",
+        "testability": "testable",
+        "quoted_text": quoted_text,
+        "rules_normalised": {
+            "asset": asset,
+            "timeframe": timeframe,
+            "direction": direction,
+            "entry_blocks": entry_blocks,
+            "stop_rule": stop_rule,
+            "target_rule": target_rule,
+        },
+    }
+
+
+def _entry_adx(**overrides) -> dict:
+    block = {
+        "block": "indicator_condition",
+        "indicator": "ADX",
+        "operator": "above",
+        "period": 14,
+        "value": 25,
+        "text": "ADX above 25",
+    }
+    block.update(overrides)
+    return block
+
+
+def _stop_low(**overrides) -> dict:
+    block = {
+        "block": "price_level",
+        "indicator": "low",
+        "operator": "below",
+        "text": "stop below signal low",
+    }
+    block.update(overrides)
+    return block
+
+
+def _target_2r(**overrides) -> dict:
+    block = {
+        "block": "r_multiple",
+        "value": 2.0,
+        "unit": "r",
+        "fraction": 1.0,
+        "text": "take profit at 2R",
+    }
+    block.update(overrides)
+    return block
+
+
+def _cluster(rep: dict, *, repeat: int = 1, slug: str = "chan-a") -> dict:
+    return {
+        "cluster_id": "cl_" + rep["claim_id"][:10],
+        "channel": rep.get("channel", "Test Channel"),
+        "channel_slug": slug,
+        "channel_id": "UCtest",
+        "representative_claim_id": rep["claim_id"],
+        "repeat_count": repeat,
+        "asset": rep["rules_normalised"]["asset"],
+        "timeframe": rep["rules_normalised"]["timeframe"],
+        "direction": rep["rules_normalised"]["direction"],
+        "completeness": 10,
+        "quote_length": len(rep.get("quoted_text", "")),
+        "representative": rep,
+    }
+
+
+def test_similarity_requires_same_context_and_rule_overlap():
+    a = _claim("aaaaaaaaaaaaaaaa", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r())
+    b = _claim("bbbbbbbbbbbbbbbb", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r(), quoted_text="other")
+    c = _claim("cccccccccccccccc", asset="QQQ", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r())
+    assert similarity_reason(a, b) == "fields"
+    clusters = build_clusters([a, b, c])
+    assert len(clusters) == 2
+    sizes = sorted(c["repeat_count"] for c in clusters)
+    assert sizes == [1, 2]
+
+
+def test_cluster_representative_prefers_completeness_then_or_quote_length():
+    short = _claim(
+        "aaaaaaaaaaaaaaaa",
+        entry_blocks=[_entry_adx()],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+        quoted_text="short quote",
+    )
+    long = _claim(
+        "bbbbbbbbbbbbbbbb",
+        entry_blocks=[_entry_adx()]
+        + [{"block": "indicator_condition", "indicator": "ADX", "operator": "above", "period": 14, "value": 25, "text": "ADX above 25"}],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+        quoted_text="a much longer quoted passage",
+    )
+    clusters = build_clusters([short, long])
+    assert len(clusters) == 1
+    cluster = clusters[0]
+    assert cluster["repeat_count"] == 2
+    assert cluster["representative_claim_id"] == long["claim_id"]
+    md = render_clusters_markdown(
+        {"generated_at": "2026-12-29T00:00:00+00:00", "testable_claims": 2, "cluster_count": 1, "clusters": clusters, "by_channel": {}}
+    )
+    assert "## Test Channel (chan-a) - 1 clusters" in md
+    assert cluster["cluster_id"] in md
+
+
+def test_select_top_clusters_caps_and_skips_null_rules():
+    clusters = []
+    for i in range(12):
+        rep = _claim(
+            f"{i:016x}",
+            channel_slug="chan-a",
+            entry_blocks=[_entry_adx(value=20 + i)],
+            stop_rule=_stop_low(),
+            target_rule=_target_2r(),
+        )
+        clusters.append(_cluster(rep, repeat=12 - i, slug="chan-a"))
+    for i in range(12, 24):
+        rep = _claim(
+            f"{i:016x}",
+            channel_slug="chan-b",
+            entry_blocks=[_entry_adx(value=20 + i)],
+            stop_rule=_stop_low(),
+            target_rule=_target_2r(),
+        )
+        clusters.append(_cluster(rep, repeat=50 - i, slug="chan-b"))
+    # Incomplete cluster with the highest repeat count must be skipped.
+    incomplete = _claim(
+        "ffffffffffffffff",
+        channel_slug="chan-a",
+        entry_blocks=[_entry_adx()],
+        stop_rule=None,
+        target_rule=_target_2r(),
+    )
+    clusters.append(_cluster(incomplete, repeat=999, slug="chan-a"))
+
+    selected = select_top_clusters({"clusters": clusters}, per_channel=8, overall=20)
+    assert len(selected) == 16  # 8 per channel, only 16 eligible capped slots
+    assert sum(1 for c in selected if c["channel_slug"] == "chan-a") == 8
+    assert sum(1 for c in selected if c["channel_slug"] == "chan-b") == 8
+    assert all(c["repeat_count"] < 999 for c in selected)
+
+
+def test_generate_ready_spec_from_supported_rule():
+    rep = _claim("abababababababab", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r())
+    spec = make_specs.generate_spec(_cluster(rep, repeat=3), root=ROOT)
+    assert spec["status"] == "ready"
+    assert spec["asset"] == "BTC-USD"
+    assert spec["venue"] == "binance_btc"
+    assert spec["entry"][0]["block"] == "adx"
+    assert spec["entry"][0]["value"] == 25
+    assert spec["stop"]["block"] == "signal_bar_extreme"
+    assert spec["target"]["block"] == "r_ladder"
+    assert spec["target"]["legs"] == [{"r_multiple": 2.0, "fraction": 1.0}]
+
+
+def test_missing_thresholds_and_partial_targets_are_blocked_not_guessed():
+    rep = _claim(
+        "cdcdcdcdcdcdcdcd",
+        entry_blocks=[_entry_adx(value=None)],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+    )
+    spec = make_specs.generate_spec(_cluster(rep), root=ROOT)
+    assert spec["status"] == "blocked"
+    assert spec["blocker"] == "rule"
+    assert "threshold" in spec["blocked_reason"]
+
+    rep2 = _claim(
+        "efefefefefefefef",
+        entry_blocks=[_entry_adx()],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(fraction=0.5),
+    )
+    spec2 = make_specs.generate_spec(_cluster(rep2), root=ROOT)
+    assert spec2["status"] == "blocked"
+    assert spec2["blocker"] == "rule"
+    assert "Partial R target" in spec2["blocked_reason"]
+
+
+def test_unsupported_indicator_is_blocked_with_indicator_name():
+    rep = _claim(
+        "1111111111111111",
+        entry_blocks=[
+            {"block": "indicator_condition", "indicator": "RSI", "operator": "below", "value": 30, "text": "RSI below 30"}
+        ],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+    )
+    spec = make_specs.generate_spec(_cluster(rep), root=ROOT)
+    assert spec["status"] == "blocked"
+    assert spec["blocker"] == "indicator"
+    assert spec["indicator"] == "RSI"
+    assert "RSI" in spec["blocked_reason"]
+
+
+def test_missing_market_data_is_blocked_as_data():
+    rep = _claim(
+        "2222222222222222",
+        asset="GOLD",
+        timeframe="daily",
+        entry_blocks=[_entry_adx()],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+    )
+    spec = make_specs.generate_spec(_cluster(rep), root=ROOT)
+    assert spec["status"] == "blocked"
+    assert spec["blocker"] == "data"
+    assert spec["needed_data"]
+
+
+def test_make_specs_writes_files_and_skips_existing(tmp_path: Path):
+    rep = _claim("abababababababab", entry_blocks=[_entry_adx()], stop_rule=_stop_low(), target_rule=_target_2r())
+    doc = {"clusters": [_cluster(rep, repeat=5)]}
+    clusters_path = tmp_path / "clusters.json"
+    clusters_path.write_text(json.dumps(doc), encoding="utf-8")
+    data_file = tmp_path / "data" / "intraday" / "interval=5m" / "symbol=BTC-USD" / "part.parquet"
+    data_file.parent.mkdir(parents=True)
+    data_file.write_bytes(b"placeholder")
+    specs_dir = tmp_path / "specs"
+    specs_dir.mkdir()
+    existing = specs_dir / "abababababababab.yaml"
+    existing.write_text("# keep me\nclaim_id: abababababababab\n", encoding="utf-8")
+
+    first = make_specs.make_specs(root=tmp_path, clusters_path=clusters_path, specs_dir=specs_dir)
+    assert first["selected"] == 1
+    assert first["created"] == 0
+    assert first["existing_claim_ids"] == ["abababababababab"]
+    assert existing.read_text(encoding="utf-8") == "# keep me\nclaim_id: abababababababab\n"
+
+    existing.unlink()
+    second = make_specs.make_specs(root=tmp_path, clusters_path=clusters_path, specs_dir=specs_dir)
+    assert second["created"] == 1
+    assert second["ready"] == 1
+    text = (specs_dir / "abababababababab.yaml").read_text(encoding="utf-8")
+    assert "status: ready" in text
+    assert "block: adx" in text
