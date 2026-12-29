@@ -1,0 +1,66 @@
+{
+  "claim_id": "b38de6ff52015380",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "y4ca1B9RKVY",
+  "source_url": "https://www.youtube.com/watch?v=y4ca1B9RKVY",
+  "published_at": null,
+  "title": "I Wasted 3+ Years Trading the Wrong Time Frame (You’re Probably Doing It Too)",
+  "language": "en",
+  "quoted_text": "And even when it pulls back, it tends to recover quickly because it has innovation tech stocks. And once I understood that, I stopped focusing on trying to find the top and trying to trade in both directions all the time. In fact, I just started buying the dips at very important key levels. That one shift made my trading so much simpler and my account started going up exponentially.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "In fact, I just started buying the dips at very important key levels.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8267,
+    10652
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And even when it pulls back, it tends to recover quickly because it has innovation tech stocks."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

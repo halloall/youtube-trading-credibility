@@ -1,0 +1,61 @@
+{
+  "claim_id": "681e08106fa553ba",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3wZP5Bnyxxs",
+  "source_url": "https://www.youtube.com/watch?v=3wZP5Bnyxxs",
+  "published_at": null,
+  "title": "币安被盗63亿美元前后的24小时，20分钟全面重现！！各方势力的手段你见都没见过。",
+  "language": "zh-Hans",
+  "quoted_text": "二零一九年 8 月 有人拿着一批疑似币安用户的证件照 找币安要三百个比特币 说不给就公开一万张 币安不给 报了警 后来承认有一部分照片和外包审核商处理过的对得上 给受影响的用户送了终身 VIP 二零二零年 12 月 DeFi 协议 COVER 的合约被人无限增发 增发出来的币又被人拿到币安来卖 币安自己没被黑 还是用 SAFU 赔了一千零一十万美元 二零二四年 1 月 媒体曝出币安的内部代码 架构图和内部密码 被人挂在 GitHub 上 最长挂了六个半月 二零二五年 12 月 何一的微信被盗",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "二零二零年 12 月 DeFi 协议 COVER 的合约被人无限增发 增发出来的币又被人拿到币安来卖",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "二零二零年 12 月 DeFi 协议 COVER 的合约被人无限增发 增发出来的币又被人拿到币安来卖"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

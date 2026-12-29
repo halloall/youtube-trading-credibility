@@ -1,0 +1,68 @@
+{
+  "claim_id": "df77408a3eba461a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rbNhlJSXDaA",
+  "source_url": "https://www.youtube.com/watch?v=rbNhlJSXDaA",
+  "published_at": null,
+  "title": "Enigma FVG Projections & Protractions & Review \\ June 27, 2026",
+  "language": "en",
+  "quoted_text": "So, you have to know where at market price, where are you in in relationship to the PD array or the wick in this case. So, consequent encroachments here. We traded up and just fell short of that. You see that we hit the 375 level at octant and then look at the nice repelling away. It did and then closed back below the low I told you that would reach for on the 7th of June 2026.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "GOLD",
+    "DXY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "We traded up and just fell short of that.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27103,
+    29483
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "It did and then closed back below the low I told you that would reach for on the 7th of June 2026."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

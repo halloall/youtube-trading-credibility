@@ -46,7 +46,7 @@
         "operator": "cross_above",
         "period": 50.0,
         "value": null,
-        "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA."
+        "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a"
       },
       {
         "block": "crossover",
@@ -54,31 +54,24 @@
         "operator": "cross_above",
         "period": 200.0,
         "value": null,
-        "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA."
-      },
-      {
-        "block": "crossover",
-        "indicator": "SMA",
-        "operator": "cross_below",
-        "period": 50.0,
-        "value": null,
-        "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA."
-      },
-      {
-        "block": "crossover",
-        "indicator": "SMA",
-        "operator": "cross_below",
-        "period": 200.0,
-        "value": null,
-        "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA."
+        "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, exit or stop.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -1,0 +1,74 @@
+{
+  "claim_id": "23cf713befca7041",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pcYO-yzAtrQ",
+  "source_url": "https://www.youtube.com/watch?v=pcYO-yzAtrQ",
+  "published_at": null,
+  "title": "The OPEN CANDLE REVERSAL Strategy I Use Every Morning",
+  "language": "en",
+  "quoted_text": "But, I said five, I gave you nine. That's what we're going to stick with. Now, this low in the grid here, if you see something like this, this actually might be a buy somewhere between this level and this level. It wouldn't shock me at all if you kind of pulled down in here, based and remount.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Now, this low in the grid here, if you see something like this, this actually might be a buy somewhere between this level and this level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My concern here is Well, first of all, we hit the first target and I decided let's just go ahead and take all of this because my concern is when you get this much of a rapid drop, the tendency is this thing wants to snap back.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25343,
+    27637
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, this low in the grid here, if you see something like this, this actually might be a buy somewhere between this level and this level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "My concern here is Well, first of all, we hit the first target and I decided let's just go ahead and take all of this because my concern is when you get this much of a rapid drop, the tendency is this thing wants to snap back."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "08140dce1937e09b",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "34cfded8a282ebda",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/what-trading-software-developers-build-start-python",
+  "published_at": "2026-08-30T08:02:58Z",
+  "title": "PyQuant News: What trading software developers build and how to start in Python",
+  "language": "en",
+  "quoted_text": "A Complete Python Example of a Moving Average Crossover Let's build a simple but complete trading system. The strategy holds the stock whenever a 20-day moving average is above a 50-day moving average, and stays out (meaning it sells the stock and holds cash) when the 20-day average is below. A moving average is the average price over the last N days, recalculated each day.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The strategy holds the stock whenever a 20-day moving average is above a 50-day moving average, and stays out (meaning it sells the stock and holds cash) when the 20-day average is below.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The strategy holds the stock whenever a 20-day moving average is above a 50-day moving average, and stays out (meaning it sells the stock and holds cash) when the 20-day average is below."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

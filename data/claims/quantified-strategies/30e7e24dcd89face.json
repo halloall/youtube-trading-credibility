@@ -1,0 +1,68 @@
+{
+  "claim_id": "30e7e24dcd89face",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8c1aadc187478a77",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pullback-trading-strategies",
+  "published_at": "2025-11-04T10:03:00Z",
+  "title": "57 Pullback Trading Strategies for Buying Weakness",
+  "language": "en",
+  "quoted_text": "Stochastic pullback in an uptrend study. 31. QQQ oversold day reversal This setup buys weakness in QQQ, the Nasdaq-100 ETF. Technology stocks can rebound sharply after a selloff, but a concentrated index can also keep falling when its largest holdings decline together. QQQ oversold day reversal study. 32.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This setup buys weakness in QQQ, the Nasdaq-100 ETF.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8756,
+    11064
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Technology stocks can rebound sharply after a selloff, but a concentrated index can also keep falling when its largest holdings decline together."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

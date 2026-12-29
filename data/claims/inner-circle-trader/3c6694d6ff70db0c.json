@@ -1,0 +1,69 @@
+{
+  "claim_id": "3c6694d6ff70db0c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "e6XwTK4hVqI",
+  "source_url": "https://www.youtube.com/watch?v=e6XwTK4hVqI",
+  "published_at": null,
+  "title": "Reviewing High Resistance Liquidity Run Conditions - July 21, 2026",
+  "language": "en",
+  "quoted_text": "What I teach him is to aim for this right here. So, half gap relative to the regular trading hours opening range gap. So, if we have a respectable amount of range, the initial bias for his session, which is the first hour of trading, he's looking for in this case shorts. It doesn't mean he's going to be right every single time.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So, if we have a respectable amount of range, the initial bias for his session, which is the first hour of trading, he's looking for in this case shorts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2084
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, half gap relative to the regular trading hours opening range gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

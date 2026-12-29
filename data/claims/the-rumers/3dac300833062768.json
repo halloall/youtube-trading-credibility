@@ -1,0 +1,85 @@
+{
+  "claim_id": "3dac300833062768",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "S9TOMd5h7uY",
+  "source_url": "https://www.youtube.com/watch?v=S9TOMd5h7uY",
+  "published_at": null,
+  "title": "The ONLY 2 TIME FRAMES That Work in Any Market",
+  "language": "en",
+  "quoted_text": "We broke straight through that resistance area and now I want to see if we get a confirmation. If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that. Now that I'm in the trade, I'm just going to drag the stop loss here slightly above and let this trade play out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that.",
+  "exit_rule": "And because I already had one minus trade, I'm going to go ahead and just move the stop loss to break even right here and close some of my position just to pay myself.",
+  "stop_rule": "If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that. Now that I'm in the trade, I'm just going to drag the stop loss here slightly above and let this trade play out.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14876,
+    17264
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And because I already had one minus trade, I'm going to go ahead and just move the stop loss to break even right here and close some of my position just to pay myself."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

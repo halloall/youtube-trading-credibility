@@ -1,0 +1,66 @@
+{
+  "claim_id": "7c82d6732432ff9c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "-Qag-99u_BM",
+  "source_url": "https://www.youtube.com/watch?v=-Qag-99u_BM",
+  "published_at": null,
+  "title": "NFP Review & New Student Encouragement",
+  "language": "en",
+  "quoted_text": "Hello folks, welcome back. Happy Saturday to you. All right, so we're looking at the NASDAQ here and this is going to be a short little review on Friday's nonfarm payroll. The right hand side chart over here, this candlestick represents one full week or what was last week high and low where we opened and where we settled and closed for the week. Now, I teach a concept called TGIF.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "All right, so we're looking at the NASDAQ here and this is going to be a short little review on Friday's nonfarm payroll.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1383
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The right hand side chart over here, this candlestick represents one full week or what was last week high and low where we opened and where we settled and closed for the week."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

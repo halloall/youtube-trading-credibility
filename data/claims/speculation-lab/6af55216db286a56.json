@@ -1,0 +1,88 @@
+{
+  "claim_id": "6af55216db286a56",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "G-szvExXIHs",
+  "source_url": "https://www.youtube.com/watch?v=G-szvExXIHs",
+  "published_at": null,
+  "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
+  "language": "zh-Hans",
+  "quoted_text": "就只看数据前的价格 还有一种是没人料到的突发新闻 比如特朗普突然发帖 或者美联储主席突然讲话 这种新闻会真的改变价格 公允价也跟着变 等价格冲完停下来 横着走一阵 横住的那一段 就当新的公允价 公允价定好了 开盘先做一笔顺势 看九点半开盘的第一根 K 线 收涨的阳线就做多 收跌的阴线就做空 阳线收盘要高过前面几根 K 线的高点 阴线收盘要低过前面几根的低点 最好也跟大方向一致 大方向他看的是过去六到十二个小时 他认为价格最后总会往回走 隔夜一路涨上来 开盘就更容易往下 隔夜一路跌下去 开盘就更容易往上",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "公允价定好了 开盘先做一笔顺势 看九点半开盘的第一根 K 线 收涨的阳线就做多 收跌的阴线就做空",
+  "exit_rule": "开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点",
+  "stop_rule": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元 开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点",
+  "target_rule": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元 开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    714,
+    1967
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "5m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这种新闻会真的改变价格 公允价也跟着变 等价格冲完停下来 横着走一阵 横住的那一段 就当新的公允价"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 38.0,
+      "unit": "points",
+      "text": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这一笔止盈三十八点 止损二十五点 赚的是亏的一点五倍 纳指期货涨跌一点 一手是二十美元 二十五点是五百美元"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

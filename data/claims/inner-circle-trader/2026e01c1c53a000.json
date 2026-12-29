@@ -1,0 +1,66 @@
+{
+  "claim_id": "2026e01c1c53a000",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "EC0UuarROyo",
+  "source_url": "https://www.youtube.com/watch?v=EC0UuarROyo",
+  "published_at": null,
+  "title": "ICT Obsidian Teaching",
+  "language": "en",
+  "quoted_text": "If you don't know what you're doing, it would be, but trades down into new week opening gap and then starts its protraction higher, clearing out the high of the morning and clearing the high over here where this nice dynamic drop where yesterday on a short little 10-minute video, I told you that I'm looking for new week of gap when it was trading here. So, that's bearishness.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "on a short little 10-minute video, I told you that I'm looking for new week of gap when it was trading here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14877,
+    17255
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "higher, clearing out the high of the morning and clearing the high over here where this nice dynamic drop where yesterday"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "841295cd38b264b7",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "市场的情绪往往都是 一个极度亢奋的点 这时候就经常会出现一些比较 大的回调 并且可以观察到持仓量经常会 在一段时间有一个瓶颈区域 只要到达这个区域附近就会下跌 仓位和心态是这套交易 系统中最重要的部分 总仓位的杠杆一定不能超过两倍 也就是你有1万U 总的交易价值不能超过2万 对于不确定的行情 也可以使用最大总 仓位杠杆的一部分 金字塔式分批入场 这样可以避免账户出现重大的亏损 对实现稳定的低倍复利非常有帮助 比特皇绝对是公认 最强的币圈交易员 他把1",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "也可以使用最大总 仓位杠杆的一部分 金字塔式分批入场 这样可以避免账户出现重大的亏损 对实现稳定的低倍复利非常有帮助",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "所有的交易都是趋势交易 只不过趋势的级别不一样 级别的大小直接影响了 开单和止盈止损位置的设置",
+  "risk_rule": "在一段时间有一个瓶颈区域 只要到达这个区域附近就会下跌 仓位和心态是这套交易 系统中最重要的部分 总仓位的杠杆一定不能超过两倍 也就是你有1万U 总的交易价值不能超过2万 对于不确定的行情",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "总仓位的杠杆一定不能超过两倍 也就是你有1万U 总的交易价值不能超过2万 对于不确定的行情 也可以使用最大总 仓位杠杆的一部分 金字塔式分批入场 这样可以避免账户出现重大的亏损 对实现稳定的低倍复利非常有帮助",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3962,
+    6189
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "市场的情绪往往都是 一个极度亢奋的点 这时候就经常会出现一些比较 大的回调 并且可以观察到持仓量经常会"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "所有的交易都是趋势交易 只不过趋势的级别不一样 级别的大小直接影响了 开单和止盈止损位置的设置"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "6da02618d1f2b424",
+  "channel": "HangukQuant Research",
+  "channel_id": "web-hangukquant",
+  "source_type": "blog",
+  "source_id": "37c2265d6e2c0c3e",
+  "source_url": "https://www.research.hangukquant.com/p/network-programming-wire-to-handler",
+  "published_at": "2025-08-06T17:13:10Z",
+  "title": "Network Programming; Wire to Handler.",
+  "language": "en",
+  "quoted_text": "The TLS state machine and cryptographic operations are implemented in user space (e.g., OpenSSL, BoringSSL), though in some systems can be offloaded to the kernel (via kTLS) or to NICs that support TLS acceleration. Once the handshake is complete, both parties derive symmetric keys and the connection enters encrypted mode. HTTP Upgrade and WebSocket Negotiation",
+  "asset_class": "crypto",
+  "assets": [
+    "URI"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Once the handshake is complete, both parties derive symmetric keys and the connection enters encrypted mode.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8728,
+    11093
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "URI",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The TLS state machine and cryptographic operations are implemented in user space (e.g., OpenSSL, BoringSSL), though in some systems can be offloaded to the kernel (via kTLS) or to NICs that support TLS acceleration."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

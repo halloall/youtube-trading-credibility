@@ -50,11 +50,20 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "We generate buy/sell signals where a '1' signifies a buy signal and '0' signifies a sell signal."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, exit or stop.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

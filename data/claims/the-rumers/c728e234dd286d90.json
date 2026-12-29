@@ -1,0 +1,66 @@
+{
+  "claim_id": "c728e234dd286d90",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pQH097AFVaM",
+  "source_url": "https://www.youtube.com/watch?v=pQH097AFVaM",
+  "published_at": null,
+  "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+  "language": "en",
+  "quoted_text": "Amateur traders are placing their stop losses there, and institutional traders know that. They use that area to grab liquidity and flip the price, which leads me to our rule number two. If the price is at the lower part of the box, we do not sell. Instead, we want to be looking to buy around that area. We want to flow with the big institutional money and not against them.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Instead, we want to be looking to buy around that area.",
+  "exit_rule": "If the price is at the lower part of the box, we do not sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4449,
+    6823
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price is at the lower part of the box, we do not sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

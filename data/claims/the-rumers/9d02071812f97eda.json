@@ -1,0 +1,64 @@
+{
+  "claim_id": "9d02071812f97eda",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "qUsl3aj7yes",
+  "source_url": "https://www.youtube.com/watch?v=qUsl3aj7yes",
+  "published_at": null,
+  "title": "5 DAYS. 5 WINS. 1 Trading Strategy (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "This is showing me that there are more sellers stepping in around this area. Therefore, I want to short and I also want to wait for confirmation. I want to see that the price goes below the low of this red candlestick.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Therefore, I want to short and I also want to wait for confirmation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16516,
+    18734
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I want to see that the price goes below the low of this red candlestick."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "02319fc10993d576",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "825c246b1cec4d91",
+  "source_url": "https://algomatictrading.substack.com/p/8-simple-entry-signals-for-trend",
+  "published_at": "2026-09-20T07:01:30Z",
+  "title": "8 Simple Entry Signals for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "The challenge isn’t coming up with a complicated entry. It’s finding one that works across different markets and timeframes without relying on optimisation. And just like with exits, there is always a trade-off. Here are 8 entry techniques for trend-following strategies, built around some of the same tools we used for exits in the last post. Thanks for reading!",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The challenge isn’t coming up with a complicated entry. Here are 8 entry techniques for trend-following strategies, built around some of the same tools we used for exits in the last post.",
+  "exit_rule": "And just like with exits, there is always a trade-off. Here are 8 entry techniques for trend-following strategies, built around some of the same tools we used for exits in the last post.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Here are 8 entry techniques for trend-following strategies, built around some of the same tools we used for exits in the last post."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

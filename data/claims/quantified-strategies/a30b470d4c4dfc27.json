@@ -1,0 +1,54 @@
+{
+  "claim_id": "a30b470d4c4dfc27",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "51. Trading-session trend following Intraday trend following looks for directional movement that persists through the session. The SPY study tests signals and exits within the trading day. If you reproduce it, use the same session hours and include trading costs, since those choices can change the result of a high-turnover strategy. Trading-session trend following study 52.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The SPY study tests signals and exits within the trading day.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

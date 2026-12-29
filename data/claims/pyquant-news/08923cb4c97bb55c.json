@@ -38,23 +38,14 @@
   "rules_normalised": {
     "asset": "CBOE",
     "timeframe": "weekly",
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "By the end, you'll have a clearer perspective on whether these high liquidity options align with your trading strategy."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: exit or stop.",
-  "confidence": 0.55,
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

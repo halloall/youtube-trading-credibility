@@ -39,23 +39,14 @@
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "When the RSI indicates overbought or oversold levels, it can signal potential buy or sell opportunities."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.15,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

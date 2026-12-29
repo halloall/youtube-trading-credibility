@@ -42,11 +42,11 @@
     "entry_blocks": [
       {
         "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "indicator": null,
+        "operator": "below",
         "period": null,
         "value": null,
-        "text": "Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high."
+        "text": "Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10"
       }
     ],
     "stop_rule": null,

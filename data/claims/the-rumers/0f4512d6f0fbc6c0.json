@@ -1,0 +1,79 @@
+{
+  "claim_id": "0f4512d6f0fbc6c0",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lj0JR96bwlM",
+  "source_url": "https://www.youtube.com/watch?v=lj0JR96bwlM",
+  "published_at": null,
+  "title": "If I Wanted To Make $100,000 Trading In 2026, I’d Do This",
+  "language": "en",
+  "quoted_text": "So assets that are trading above the 50-day moving average are considered to be in demand or under accumulation. So for the longerterm funds, the swing traders and the longerterm investment houses, they look for any opportunity to pick up their favorite long-term bullish instruments on a discount, hence buy the dip.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So for the longerterm funds, the swing traders and the longerterm investment houses, they look for any opportunity to pick up their favorite long-term bullish instruments on a discount, hence buy the dip.",
+  "exit_rule": "t we are trading is below the 50-day moving average, we want to look to sell into short-term strength or intraday strength.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4656,
+    6973
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "So assets that are trading above the 50-day moving average are considered to be in demand or under accumulation."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "t we are trading is below the 50-day moving average, we want to look to sell into short-term strength or intraday strength."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

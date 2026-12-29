@@ -53,23 +53,24 @@
         "operator": "cross_above",
         "period": null,
         "value": null,
-        "text": "For simplicity, a buy signal occurs when the MACD crosses above the signal line, and a sell signal occurs when it crosses below."
-      },
-      {
-        "block": "crossover",
-        "indicator": "MACD",
-        "operator": "cross_below",
-        "period": null,
-        "value": null,
-        "text": "For simplicity, a buy signal occurs when the MACD crosses above the signal line, and a sell signal occurs when it crosses below."
+        "text": "For simplicity, a buy signal occurs when the MACD crosses above the signal line, and a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For simplicity, a buy signal occurs when the MACD crosses above the signal line, and a sell signal occurs when it crosses below."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, exit or stop.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -1,0 +1,87 @@
+{
+  "claim_id": "1dcac69e846ee1c9",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f6a6412324c34b78",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-8-the-turnaround-tuesday",
+  "published_at": "2026-05-17T07:01:17Z",
+  "title": "Portfolio #8: The Turnaround Tuesday Portfolio",
+  "language": "en",
+  "quoted_text": "A mean-reversion system for NQ, Wall Street, Russell, DAX, and FTSE. Buys early-week weakness when the quarterly trend is negative and the RSI confirms oversold conditions. Exits the next day. ATR-based stop loss. Strategy #2 — Turnaround Tuesday (1-Hour) - Algomatic Trading An intraweek reversal system for Nasdaq 100, DAX40, and FTSE. Enters Monday evening below the MA, exits Wednesday afternoon.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buys early-week weakness when the quarterly trend is negative and the RSI confirms oversold conditions. Enters Monday evening below the MA, exits Wednesday afternoon.",
+  "exit_rule": "Exits the next day. Enters Monday evening below the MA, exits Wednesday afternoon.",
+  "stop_rule": "ATR-based stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "atr",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6194,
+    7892
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buys early-week weakness when the quarterly trend is negative and the RSI confirms oversold conditions."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Enters Monday evening below the MA"
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "ATR-based stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

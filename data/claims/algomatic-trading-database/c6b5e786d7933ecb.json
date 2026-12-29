@@ -1,0 +1,63 @@
+{
+  "claim_id": "c6b5e786d7933ecb",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "8cd2d77446ebc0bc",
+  "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
+  "published_at": "2025-05-28T10:30:53Z",
+  "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+  "language": "en",
+  "quoted_text": "Finding a simple, reliable, and easy to understand strategy is the key. Strategy Overview This strategy focuses on capturing short-term pullbacks using a \"hook\" formation identified by the linear regression slope. I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100. Here's the core strategy Entry:",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Entry:",
+  "exit_rule": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

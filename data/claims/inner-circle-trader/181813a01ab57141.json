@@ -1,0 +1,76 @@
+{
+  "claim_id": "181813a01ab57141",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "6VaEdP4TYe8",
+  "source_url": "https://www.youtube.com/watch?v=6VaEdP4TYe8",
+  "published_at": null,
+  "title": "ICT 2026 Fading Run To ATH Using MMSM \\ Judas Swing \\ April 22, 2026",
+  "language": "en",
+  "quoted_text": "Right. So we're going to put one there and there. So now I've layered a nice canopy of buy limit orders. So, if this thing starts to drop off, which right now we're inside of a bullish fair gap, I think that's going to be inverted to allow for lower prices. But I don't like that wick we just touched the consequent cartridge to the civvy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So now I've layered a nice canopy of buy limit orders.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "leave me 20 on and then the take profit at 805 but that um sellside sign bounce by side efficiency in a perfect world it'll",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10960,
+    13299
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if this thing starts to drop off, which right now we're inside of a bullish fair gap, I think that's going to be inverted to allow for lower prices."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "leave me 20 on and then the take profit at 805 but that um sellside sign bounce by side efficiency in a perfect world it'll"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

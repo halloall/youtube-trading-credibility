@@ -1,0 +1,64 @@
+{
+  "claim_id": "db7ccc22b4ea05f7",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "tp0qkiWCctw",
+  "source_url": "https://www.youtube.com/watch?v=tp0qkiWCctw",
+  "published_at": null,
+  "title": "Trading In High Resistance Liquidity Run Conditions - July 21, 2026",
+  "language": "en",
+  "quoted_text": "As soon as I share my stop publicly, they run on it and then I don't talk about getting back in. I just do it. and I went short again and then went down and got the levels got out near the low of the day then over crossing over into electronic trading hours we went lower now these lows here these are a little suspect for me I don't I don't think that they're",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "and I went short again and then went down and got the levels got out near the low of the day then over crossing over into",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1899
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "and I went short again and then went down and got the levels got out near the low of the day then over crossing over into"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

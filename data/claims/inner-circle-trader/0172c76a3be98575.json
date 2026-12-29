@@ -1,0 +1,76 @@
+{
+  "claim_id": "0172c76a3be98575",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "UdaYNSypleo",
+  "source_url": "https://www.youtube.com/watch?v=UdaYNSypleo",
+  "published_at": "2026-11-28T16:50:38Z",
+  "title": "The Most Important Smart Money Concept Lecture",
+  "language": "en",
+  "quoted_text": "You're pumping it to dump it. That's what that is, okay? So, the market did in fact crash the very next day after taking that buy side and then wilted lower, took out that short term low there and that low there and this old high here and in the middle of that range. Now, I'm going to counsel you to go look at the very first moments of that October 27th, 2026 video on my YouTube channel.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "So, the market did in fact crash the very next day after taking that buy side and then wilted lower, took out that short term low there and that low there and this old high here and in the middle of that range.",
+  "exit_rule": null,
+  "stop_rule": "Now I understand some of you demand that I give you immediate entry, stop loss, target, ongoing trade management, or you'll see or view me as a fraud.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8298,
+    10688
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, the market did in fact crash the very next day after taking that buy side and then wilted lower, took out that short term low there and that low there and this old high here and in the middle of that range."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now I understand some of you demand that I give you immediate entry, stop loss, target, ongoing trade management, or you'll see or view me as a fraud."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

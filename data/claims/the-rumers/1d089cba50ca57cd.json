@@ -1,0 +1,67 @@
+{
+  "claim_id": "1d089cba50ca57cd",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "V5Y43HLmJT0",
+  "source_url": "https://www.youtube.com/watch?v=V5Y43HLmJT0",
+  "published_at": null,
+  "title": "The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)",
+  "language": "en",
+  "quoted_text": "And this is where amateur traders get trapped and most likely where institutional traders step in. But for now, I want you to remember one simple thing. We buy at the lower line and we sell at the upper line. If the price is in the middle, we do nothing. We do not ddle in the middle.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We buy at the lower line and we sell at the upper line.",
+  "exit_rule": "We buy at the lower line and we sell at the upper line.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5368,
+    7652
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price is in the middle, we do nothing."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

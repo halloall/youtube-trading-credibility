@@ -1,0 +1,67 @@
+{
+  "claim_id": "eedf92d38388333b",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "ferg8JGxSzk",
+  "source_url": "https://www.youtube.com/watch?v=ferg8JGxSzk",
+  "published_at": "2026-10-31T15:03:36Z",
+  "title": "My Simple Box Trading Strategy for Small Accounts",
+  "language": "en",
+  "quoted_text": "First [music], I will show you how to draw the box the right way, including what to do if the price breaks out of the box, because most people still get this part wrong. Then, the one filter I use to decide whether I'm only looking for longs or only for shorts, something I've not shared on this channel before. Next, the exact entry signal I wait for.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Next, the exact entry signal I wait for.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    757,
+    3109
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "First [music], I will show you how to draw the box the right way, including what to do if the price breaks out of the box, because most people still get this part wrong."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

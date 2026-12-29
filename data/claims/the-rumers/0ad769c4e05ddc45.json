@@ -1,0 +1,88 @@
+{
+  "claim_id": "0ad769c4e05ddc45",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "dOl7kKPXrnA",
+  "source_url": "https://www.youtube.com/watch?v=dOl7kKPXrnA",
+  "published_at": null,
+  "title": "2 Monster Trades. 1 Boring Strategy.",
+  "language": "en",
+  "quoted_text": "And that happens quite a lot, especially in a bullish market. So, what do we do next? We don't want to start forcing trades or looking for shorts. We want to wait for the price to calm down and to build a new structure. In a few hours later, the price is back down into our breakout area.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We don't want to start forcing trades or looking for shorts.",
+  "exit_rule": null,
+  "stop_rule": "This is going to be my entry, and my stop loss is going to be placed just below. Because I don't know if the price is going to reverse or continue higher, what I like doing in cases like that is just moving my stop loss above my entry and booking partial profits.",
+  "target_rule": "Now, my first target is the previous high right here.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3678,
+    5966
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "In a few hours later, the price is back down into our breakout area."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This is going to be my entry, and my stop loss is going to be placed just below."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, my first target is the previous high right here."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

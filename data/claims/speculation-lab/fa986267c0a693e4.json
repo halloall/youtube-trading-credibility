@@ -1,0 +1,82 @@
+{
+  "claim_id": "fa986267c0a693e4",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "yilaSfOuvuQ",
+  "source_url": "https://www.youtube.com/watch?v=yilaSfOuvuQ",
+  "published_at": null,
+  "title": "现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏光还倒亏18万。怎么赚的？怎么亏的？？",
+  "language": "zh-Hans",
+  "quoted_text": "加得越多 仓位越来越大 杠杆越来越高 六月底七月初以太坊回调 他又被强平过几回 能撑到八月 主要还是因为以太坊这几个月涨了两倍多 大方向是对的 到了八月中 以太坊涨到四千七百多 他手上的仓位值两亿八千多万美元 账户里一共有四千三百多万 很多人会觉得 赚了三百多倍 已经很安全了 其实这时候的杠杆又回到了六倍多 跟他第一笔单子差不多 以太坊只要跌百分之十四他就会被强平 那时候他买入的平均价格是四千零几 强平价却在四千一百多 比成本还高 也就是说 以太坊都不用跌回成本价就会被强平 这是因为最早那十二万五的本金",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "跟他第一笔单子差不多 以太坊只要跌百分之十四他就会被强平 那时候他买入的平均价格是四千零几",
+  "exit_rule": "这时候本来应该减仓 把杠杆降下来 但他是又加了一万七千多个以太 到八月十八号 杠杆已经到了二十五倍 减掉本金 还赚了六百八十六万 是本金的五十五倍 这笔钱随时能提走 还挺好的 但他的第二个错",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "加得越多 仓位越来越大 杠杆越来越高 六月底七月初以太坊回调 他又被强平过几回 能撑到八月 主要还是因为以太坊这几个月涨了两倍多 大方向是对的 到了八月中 以太坊涨到四千七百多 他手上的仓位值两亿八千多万美元",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "主要还是因为以太坊这几个月涨了两倍多 大方向是对的 到了八月中 以太坊涨到四千七百多 他手上的仓位值两亿八千多万美元 账户里一共有四千三百多万 很多人会觉得 赚了三百多倍 已经很安全了 其实这时候的杠杆又回到了六倍多",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 14.0,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之十四",
+      "两倍",
+      "六倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2016
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "加得越多 仓位越来越大 杠杆越来越高 六月底七月初以太坊回调 他又被强平过几回 能撑到八月"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "这时候本来应该减仓 把杠杆降下来 但他是又加了一万七千多个以太 到八月十八号 杠杆已经到了二十五倍"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -42,11 +42,20 @@
     "direction": "both",
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Crossovers, where a short-term MA crosses above or below a long-term MA, can signal potential entry or exit points."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.15,
+  "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

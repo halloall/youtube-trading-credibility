@@ -1,0 +1,66 @@
+{
+  "claim_id": "ddf69beb9d7bbc8a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C90xGr3kW8Y",
+  "source_url": "https://www.youtube.com/watch?v=C90xGr3kW8Y",
+  "published_at": null,
+  "title": "ICT 2026 New York Lunch Algorithmic Theory \\ March 11, 2026",
+  "language": "en",
+  "quoted_text": "But, I'm using a very small time frame model, and it afforded me the idea of looking for this, and then when it traded up in here and you'll see I'll I'll show you the executions in a moment. But, this is inversion fair value gap. Now, I went short, again added pyramiding it. And then, price meandered back down into yesterday, Tuesday's regular trading hours opening range gap.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Now, I went short, again added pyramiding it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8846,
+    11225
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And then, price meandered back down into yesterday, Tuesday's regular trading hours opening range gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

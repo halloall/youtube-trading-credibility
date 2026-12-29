@@ -1,0 +1,65 @@
+{
+  "claim_id": "4ce0625d3115077e",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "e44bd719c1519449",
+  "source_url": "https://quantifiedstrategies.substack.com/p/overnight-edge-in-spy-a-simple-close",
+  "published_at": "2026-04-10T08:36:57Z",
+  "title": "Overnight Edge in SPY: A Simple Close-to-Close Strategy",
+  "language": "en",
+  "quoted_text": "Max drawdown: 16% We first presented this strategy in 2022. Since then, it has performed well. An overnight trade in the Russell 2000 ETF gives a useful comparison: it exits at the next open, so any move during the following session falls outside the trade. Trading Rules The trading rules are based on the VIX indicator, a trend indicator, and price action. The rules are as simple as they come.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "An overnight trade in the Russell 2000 ETF gives a useful comparison: it exits at the next open, so any move during the following session falls outside the trade.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Max drawdown: 16% An overnight trade in the Russell 2000 ETF gives a useful comparison: it exits at the next open, so any move during the following session falls outside the trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 16.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "16%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "An overnight trade in the Russell 2000 ETF gives a useful comparison: it exits at the next open, so any move during the following session falls outside the trade."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,65 @@
+{
+  "claim_id": "e73cab8704762985",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "01d3ed0c9f6a4e8d",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+  "published_at": "2026-11-23T07:26:56Z",
+  "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+  "language": "en",
+  "quoted_text": "I’ve tested it several times. In the latest US book work I tried index-trend exits with buffers from 0% to 15% (envelopes away from the moving average that defined the bear market), on each model and together, against simply holding less (lower exposure). 27 of 28 versions worsened the loss profile (Ulcer Index), and none beat running smaller.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "bear market",
+  "entry_rule": null,
+  "exit_rule": "In the latest US book work I tried index-trend exits with buffers from 0% to 15% (envelopes away from the moving average that defined the bear market), on each model and together, against simply holding less (lower exposure).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0%",
+      "15%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 0.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "In the latest US book work I tried index-trend exits with buffers from 0% to 15% (envelopes away from the moving average that defined the bear market), on each model and together, against simply holding less (lower exposure)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

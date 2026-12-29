@@ -1,0 +1,87 @@
+{
+  "claim_id": "219f68bef12831dd",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "_sMLV6bSS6s",
+  "source_url": "https://www.youtube.com/watch?v=_sMLV6bSS6s",
+  "published_at": null,
+  "title": "这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易",
+  "language": "zh-Hans",
+  "quoted_text": "如果新手最好不用辅营加仓 每次开固定舱位对心态更友好 第三个是 止损幅度应该设置的大一点 宽止损 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损 可以观察一下 大部分爆仓的人都是这么栽的 如果看到这里 你已经忘了前面讲了什么 那只需要记住一句话 你只要严格止损 不中仓不亏损加仓 账户就不会爆仓 好了娱乐节目没有任何投资建议 祝你早安午安晚安拜拜",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "如果新手最好不用辅营加仓 每次开固定舱位对心态更友好 第三个是 止损幅度应该设置的大一点 宽止损 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损",
+  "exit_rule": "止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出",
+  "stop_rule": "如果新手最好不用辅营加仓 每次开固定舱位对心态更友好 第三个是 止损幅度应该设置的大一点 宽止损 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "如果新手最好不用辅营加仓 每次开固定舱位对心态更友好 第三个是 止损幅度应该设置的大一点 宽止损 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出",
+  "claimed_numbers": {
+    "win_rate_pct": 30.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1104,
+    2357
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 30.0,
+      "unit": "percent",
+      "text": "止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 30.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

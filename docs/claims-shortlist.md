@@ -1,6 +1,6 @@
 # Claims shortlist: top 15 testable claims for the backtest queue
 
-Source: the post-filter workflow run on 2026-12-29 (`config/claims_sources.yaml` on, 580 stored sources = 555 transcripts + 25 blog items, run `52444137354`). Before the filter the same 580 sources produced 13,496 candidates; after the filter there are **4,661 claims** in 4 channels: **70 testable**, 1,010 partly_testable, 3,581 not_testable. This shortlist picks 15 of the 70 testable claims and ranks them by how easy they are to test with the market data already in this repo. It is the queue the backtest engine works through.
+Source: this shortlist originally came from the 2026-12-29 post-filter workflow run (`config/claims_sources.yaml` on, 580 stored sources = 555 transcripts + 25 blog items, run `52444137354`; 13,496 candidates before the filter, 4,661 claims after it, 70 testable, 1,010 partly_testable, 3,581 not_testable). The 15 rows below are unchanged from that earlier queue. For current totals after the later full re-extraction (2026-12-29, including the written-prose second pass): **8,522 claims** across 9 channels, **642 testable**, 2,726 partly_testable, 5,154 not_testable; the four written creators have PyQuant News 26, Algomatic Trading Database 22, The Algorithmic Advantage 2, HangukQuant Research 0 testable claims. The full blog re-extraction also refreshed Quantified Strategies (110 testable) and left stored video/telegram claims unchanged. The shortlist was not re-ranked in this pass.
 
 Data available now (repo facts, not estimates):
 
@@ -29,7 +29,7 @@ Ranking rule: first claims whose data exists in full and whose rules are concret
 | 14 | `7c516c7303459e38` | 投机实验室 | NQ | 1m | David double divergence: on 1m/30s NQ, two lower lows with higher MACD and RSI lows; enter at the 23.6% Fibonacci retracement of the swing between the lows, tight stop, target the full prior swing. | Rule is concrete and the components (MACD, RSI, Fibonacci) are computable; currently only a proxy test is possible on QQQ 1m 2026. | Data missing: NQ futures 1m and 30s bars are not in the repo; QQQ 1m exists only for 2026. Add NQ intraday data (or state QQQ as proxy) before testing. |
 | 15 | `38c841fa9b3a680e` | 罗尼交易指南 | BTC | 4h | Trendline/M2 support long: in the 4h range, buy near the lower support/trendline, target the range middle/upper zone, and use M2 neckline breaks for entries; avoid the middle of the range. | BTC 4h resamples from 5m since 2017-08; support/resistance and range middle can be approximated from swing highs/lows. | Rule detail missing: M2 head-and-shoulders/measured-move and trendline drawing are discretionary and not fully specified; needs a rule card to fix swing lookback and M2 neckline rules. |
 
-## Why the other 55 testable claims are not in the top 15
+## Why other testable claims were not in the top 15 (earlier 70-claim list)
 
 - **NQ/GOLD/ETH claims** (e.g. `1ae268e6d5f1c1e7` NQ 5m opening-range, `7c516c7303459e38` above, `b31407218fc2ea58` GOLD 15m, `378132beefaec1b6` GOLD daily, `8d13882e8ef0747e` ETH 4h) need futures, GOLD or ETH data that is not in the repo.
 - **QQQ/NQ 1h swing claim** (`c3c7e4554e3bb2c8`, The Rumers) needs NQ/QQQ 1h history; QQQ 5m covers only 120 sessions and NQ is absent.

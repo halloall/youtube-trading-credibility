@@ -1,0 +1,61 @@
+{
+  "claim_id": "302f356dde42b9b1",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "aecc18a234a757ff",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-10-building",
+  "published_at": "2026-11-27T07:02:03Z",
+  "title": "# The Part Time Trader · Part 10: Building the Book",
+  "language": "en",
+  "quoted_text": "The factor supplies return, not protection. So, where the index trends, the regime isn’t optional. A way to stop buying when the market turns roughly doubled MAR in one broad study and, over 69 years, cut the worst year nearly in half for almost no return. Abroad, where indexes chop, no regime beat simply holding less. Filters and exits are dials around it, each with a price.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": "A way to stop buying when the market turns roughly doubled MAR in one broad study and, over 69 years, cut the worst year nearly in half for almost no return.",
+  "exit_rule": "Filters and exits are dials around it, each with a price.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A way to stop buying when the market turns roughly doubled MAR in one broad study and, over 69 years, cut the worst year nearly in half for almost no return."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

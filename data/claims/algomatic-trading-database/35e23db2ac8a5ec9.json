@@ -1,0 +1,61 @@
+{
+  "claim_id": "35e23db2ac8a5ec9",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "a6d43cf066c0a7e1",
+  "source_url": "https://algomatictrading.substack.com/p/11-essential-exits-for-trend-following",
+  "published_at": "2026-09-13T07:00:36Z",
+  "title": "11 Essential Exits for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "If you enjoy systematic trading, research and backtests, consider subscribing to Algomatic Trading. And finally, if you’re building your own trend-following system, try taking one entry and testing several of these exits independently. You might be surprised by how much the exit changes the strategy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And finally, if you’re building your own trend-following system, try taking one entry and testing several of these exits independently.",
+  "exit_rule": "And finally, if you’re building your own trend-following system, try taking one entry and testing several of these exits independently. You might be surprised by how much the exit changes the strategy.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And finally, if you’re building your own trend-following system, try taking one entry and testing several of these exits independently."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

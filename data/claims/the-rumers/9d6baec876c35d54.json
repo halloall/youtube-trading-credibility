@@ -1,0 +1,74 @@
+{
+  "claim_id": "9d6baec876c35d54",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "9ba0p8ZPL4c",
+  "source_url": "https://www.youtube.com/watch?v=9ba0p8ZPL4c",
+  "published_at": null,
+  "title": "My Sunday Trading Strategy for Busy People",
+  "language": "en",
+  "quoted_text": "We have one green candlestick first and we slightly broke below our line. So, now I got to see if this is a liquidity sweep here or if we're going to keep going lower. If it crosses the high here, I am ready to punch in my order and go long. Okay, I went in long 29,341 and I also posted that in our Discord chat for our members. My stop loss is right here underneath.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If it crosses the high here, I am ready to punch in my order and go long.",
+  "exit_rule": null,
+  "stop_rule": "My stop loss is right here underneath.",
+  "target_rule": "My target is here around this area and I will update you if I take some more partial profits as I'm on the go.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15910,
+    18278
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it crosses the high here, I am ready to punch in my order and go long."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My target is here around this area and I will update you if I take some more partial profits as I'm on the go."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

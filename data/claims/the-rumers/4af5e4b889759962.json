@@ -1,0 +1,75 @@
+{
+  "claim_id": "4af5e4b889759962",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "qUsl3aj7yes",
+  "source_url": "https://www.youtube.com/watch?v=qUsl3aj7yes",
+  "published_at": null,
+  "title": "5 DAYS. 5 WINS. 1 Trading Strategy (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "I want to see that the price goes below the low of this red candlestick. This is going to just give me a little bit more confirmation that sellers are stepping in and trying to push the price further lower. Now, I'm going to place a short sell order and I'm going to walk you through the exact trade management. So initially the price went slightly against me.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now, I'm going to place a short sell order and I'm going to walk you through the exact trade management.",
+  "exit_rule": "Now, I'm going to place a short sell order and I'm going to walk you through the exact trade management.",
+  "stop_rule": null,
+  "target_rule": "And then the next target and next zone that I marked is the 6,775.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16662,
+    19022
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I want to see that the price goes below the low of this red candlestick."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And then the next target and next zone that I marked is the 6,775."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

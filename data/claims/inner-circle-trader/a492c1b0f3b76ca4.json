@@ -1,0 +1,69 @@
+{
+  "claim_id": "a492c1b0f3b76ca4",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "zyKAPNk_prA",
+  "source_url": "https://www.youtube.com/watch?v=zyKAPNk_prA",
+  "published_at": null,
+  "title": "How Do I Engage Markets When I Don't Have An Initial Bias?",
+  "language": "en",
+  "quoted_text": "Okay. So buy and bounce sell efficiency deep discount relative to that low up to the high. It's traded down into that and then we opened new week here trade up into the gap traded lower rallied up and here's where we at the price action at the time of this recording 15-minut time frame zoomed in.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So buy and bounce sell efficiency deep discount relative to that low up to the high.",
+  "exit_rule": "So buy and bounce sell efficiency deep discount relative to that low up to the high.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2324,
+    4621
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So buy and bounce sell efficiency deep discount relative to that low up to the high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -68,10 +68,11 @@ Working rules for every agent
 - [x] Owner decisions (2026-12-29): keep all candidates, report default `--view testable`, scan filter skips recap and news channels while text stays stored, needs-human queue regenerated each run, LLM pass stays out
 - [x] Filter re-run: 13,496 candidates before, 4,661 after (-65.5%)
 - [x] Written-prose parsing: MA crosses and periods, short and cover, sell after N days, hold until, daily and timeframe phrases, ticker shapes ($SPY, SPX, QQQ, BTC, GLD, USO), 3-sentence blog window, negated stops not read as stops. Blog testable = asset + timeframe + entry + (exit or stop). Diagnosis and rules in docs/claims.md
-- [x] Re-extraction after the prose fix: 5,525 claims in the manifest, 473 testable. Blog claims 381, of them 25 testable (Quantified Strategies 24, Algomatic 1)
+- [x] Re-extraction after the prose fix (earlier pass): 5,525 claims in the manifest, 473 testable. Blog claims 381, of them 25 testable (Quantified Strategies 24, Algomatic 1)
+- [x] Written-creator prose pass (2026-12-29): 15 free posts sampled per creator; shapes/quotes documented in docs/claims.md; blog-only prose patterns added (third-person buys/sells/enters/exits/goes long, buy/sell signal phrasing, close both/all trades, short/long-term average shorthand, entry-clause and premium-window guards). Full blog re-extract (video/telegram claims untouched): 8,522 claims, 642 testable; PyQuant 26, Algomatic 22, Algorithmic Advantage 2, HangukQuant 0; Quantified Strategies 110; clusters rebuilt to 200 total (PyQuant 11, Algomatic 10, Algorithmic Advantage 2, HangukQuant 0); 8-per-channel cap unchanged, no backtests/specs
 - [ ] Optional LLM extractor pass behind a flag (same schema, validation, human review queue)
 - [ ] Claim card writer: every claim gets a rule card in docs/strategies/ with all ambiguities resolved
-- [~] Claim clustering: 412 testable claims to 132 clusters; blog clusters with exit but no stop supported
+- [~] Claim clustering: earlier 412 testable claims to 132 clusters; now rebuilt to 642 testable -> 200 clusters (PyQuant 11, Algomatic 10, Algorithmic Advantage 2, HangukQuant 0); blog clusters with exit but no stop supported
 - [x] Claim deduplication for scoring: one call per idea per video or post (channel, source, asset, direction, normalised rule text), repeat count kept (`repeat_count`). Removed 122 repeat calls, 1,254 remain (from 1,376)
 - [ ] Triage: claims that can be backtested vs opinions and news talk that cannot
 - [~] Manual review: `data/claims/review/needs-human.md` exists; no decisions recorded yet

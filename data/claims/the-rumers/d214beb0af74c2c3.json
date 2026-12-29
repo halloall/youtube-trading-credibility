@@ -1,0 +1,88 @@
+{
+  "claim_id": "d214beb0af74c2c3",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "TksyFwpNQ1g",
+  "source_url": "https://www.youtube.com/watch?v=TksyFwpNQ1g",
+  "published_at": null,
+  "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "We slightly broke above, which could be just institutional traders grabbing liquidity. So that right here is a valid setup. So in order for me to enter, I want to see one red candlestick first, which is happening here. We have one red candlestick and I want to enter as soon as the price starts going below the low of this candlestick. In this case, the stop-loss can be placed slightly above.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So in order for me to enter, I want to see one red candlestick first, which is happening here. We have one red candlestick and I want to enter as soon as the price starts going below the low of this candlestick.",
+  "exit_rule": "And based on that nice risk versus reward trade, I am here willing to take the profits at this point and close the trade.",
+  "stop_rule": "So that right here would be our entry and the stop-loss above.",
+  "target_rule": "And as target, we can use that previous low here, which acts as a previous support zone.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12037,
+    13430
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "We have one red candlestick and I want to enter as soon as the price starts going below the low of this candlestick."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So that right here would be our entry and the stop-loss above."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And as target, we can use that previous low here, which acts as a previous support zone."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

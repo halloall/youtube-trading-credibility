@@ -1,0 +1,52 @@
+{
+  "claim_id": "b6422cf8279f86ef",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "ebbd5a4eae1c0a4b",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/technical-indicators-in-python-for-trading",
+  "published_at": "2026-03-30T03:49:10Z",
+  "title": "PyQuant News: Technical Indicators in Python for Trading",
+  "language": "en",
+  "quoted_text": "Using Indicators for Trading Signals With the indicators implemented and visualized, we can now use them to generate trading signals. SMA Crossover Strategy A common strategy involves using the crossover of short-term and long-term SMAs to generate buy and sell signals. data['SMA_Signal'] = 0.0 data['SMA_Signal'][data['SMA_50'] > data['SMA_200']] = 1.0",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A common strategy involves using the crossover of short-term and long-term SMAs to generate buy and sell signals.",
+  "exit_rule": "A common strategy involves using the crossover of short-term and long-term SMAs to generate buy and sell signals.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

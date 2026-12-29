@@ -1,0 +1,87 @@
+{
+  "claim_id": "1e723300cd5a0e93",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "6db27042d10066c0",
+  "source_url": "https://algomatictrading.substack.com/p/escape-discretionary-trading-automate",
+  "published_at": "2025-05-01T10:55:09Z",
+  "title": "Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins",
+  "language": "en",
+  "quoted_text": "Think again. Even with zero coding knowledge, basic automations are easier than ever to implement. Let's break down the process, step by step: Step 1: Define Entry Conditions Here's the key: We're using the MACD indicator to find momentum upticks in gold. The strategy buys when: The MACD line is above 0",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Step 1: Define Entry Conditions The strategy buys when:",
+  "exit_rule": "Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1747,
+    4057
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Here's the key: We're using the MACD indicator to find momentum upticks in gold."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The MACD line is above 0"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Step 2: Set Exit Conditions"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

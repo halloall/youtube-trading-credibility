@@ -1,0 +1,64 @@
+{
+  "claim_id": "3fea33dc03354ec9",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "MA9VZz5KDI8",
+  "source_url": "https://www.youtube.com/watch?v=MA9VZz5KDI8",
+  "published_at": null,
+  "title": "The OVERNIGHT TRADING STRATEGY Nobody Talks About (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "But once these stops get triggered the market runs out of buyers and the price starts to reverse again. Now here is the most important part. We're not blindly buying or selling once the price touches one of these areas. What we want to do is we want to wait for confirmation and that is going to show us when the market is ready to reverse.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We're not blindly buying or selling once the price touches one of these areas.",
+  "exit_rule": "We're not blindly buying or selling once the price touches one of these areas.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7236,
+    9576
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We're not blindly buying or selling once the price touches one of these areas."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

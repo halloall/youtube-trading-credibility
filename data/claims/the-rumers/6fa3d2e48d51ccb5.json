@@ -1,0 +1,69 @@
+{
+  "claim_id": "6fa3d2e48d51ccb5",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "r7XuZm8Ha8k",
+  "source_url": "https://www.youtube.com/watch?v=r7XuZm8Ha8k",
+  "published_at": null,
+  "title": "If I Wanted to Make $1,000 a Day Trading, I’d Do This",
+  "language": "en",
+  "quoted_text": "Now, you might have been hesitant about saying that because you see this big green candle and it looks like that's going to be a breakout, right? That's the trap. It looks like it's going to be a breakout. What kind of fool would short a bar that looks like that or sell it? Why would you sell something like that?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "What kind of fool would short a bar that looks like that or sell it?",
+  "exit_rule": "What kind of fool would short a bar that looks like that or sell it? Why would you sell something like that?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Now, you might have been hesitant about saying that because you see this big green candle and it looks like that's going to be a breakout, right?"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "It looks like it's going to be a breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "bd100d77533ec257",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "KHkUPAsdyfk",
+  "source_url": "https://www.youtube.com/watch?v=KHkUPAsdyfk",
+  "published_at": null,
+  "title": "Midnight ET Principles In Relationship To PreMArket Session",
+  "language": "en",
+  "quoted_text": "So, in other words, if we were bearish, normal ICT power three concept would be open go above the open at midnight and then drop lower and go lower for the day. And then close somewhere off the lower or whatever. But here we have this open at midnight and then as we enter into Frankfurt and then London and whatnot uh we had these relative equal highs here. So, we did drop down to around 4:40 a.m.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "But here we have this open at midnight and then as we enter into Frankfurt and then London and whatnot uh we had these relative equal highs here.",
+  "exit_rule": "And then we have a massive short covering because the entire internet was watching ICT outline this is where it was going to go and they all covered their short there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    517,
+    2916
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, in other words, if we were bearish, normal ICT power three concept would be open go above the open at midnight and then drop lower and go lower for the day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "And then we have a massive short covering because the entire internet was watching ICT outline this is where it was going to go and they all covered their short there."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

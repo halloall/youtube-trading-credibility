@@ -1,0 +1,85 @@
+{
+  "claim_id": "a447a952995d7c53",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "YkuUtfMnPOw",
+  "source_url": "https://www.youtube.com/watch?v=YkuUtfMnPOw",
+  "published_at": null,
+  "title": "The Surprisingly Simple Way I Became A Profitable Trader",
+  "language": "en",
+  "quoted_text": "If we come back and we look at the daily range of the NASDAQ, we're at about 380 points of daily range. Okay, 380 points. If I look at the base of the rally where it started from 21,896 to 22120, I've chewed up almost all of that range in a very short period of time. Now, rather than rallying right at the open, it started in the pre-market. Doesn't matter where it starts.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "If I look at the base of the rally where it started from 21,896 to 22120, I've chewed up almost all of that range in a very short period of time.",
+  "exit_rule": null,
+  "stop_rule": "Stop loss was at the high of the day and the target price was down into here roughly 2:1.",
+  "target_rule": "Stop loss was at the high of the day and the target price was down into here roughly 2:1.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    26981,
+    28355
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we come back and we look at the daily range of the NASDAQ, we're at about 380 points of daily range."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss was at the high of the day and the target price was down into here roughly 2:1."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Stop loss was at the high of the day and the target price was down into here roughly 2:1."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

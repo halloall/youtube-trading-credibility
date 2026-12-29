@@ -1,0 +1,64 @@
+{
+  "claim_id": "dac0ffe4dcc7054b",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lj0JR96bwlM",
+  "source_url": "https://www.youtube.com/watch?v=lj0JR96bwlM",
+  "published_at": null,
+  "title": "If I Wanted To Make $100,000 Trading In 2026, I’d Do This",
+  "language": "en",
+  "quoted_text": "What they need is the liquidity, which is the shares or the contracts to come available in order to enter the position. So to put that into layman terms, in order to buy something and to buy something in size, what they first need is a selloff. They must have a selloff big enough and aggressive enough to create the available contracts and shares on the open market so they can buy them.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "What they need is the liquidity, which is the shares or the contracts to come available in order to enter the position. So to put that into layman terms, in order to buy something and to buy something in size, what they first need is a selloff.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11208,
+    13596
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They must have a selloff big enough and aggressive enough to create the available contracts and shares on the open market so they can buy them."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

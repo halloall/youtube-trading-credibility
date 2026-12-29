@@ -1,0 +1,74 @@
+{
+  "claim_id": "cb39299d0a528ea4",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "NeHq9a51py8",
+  "source_url": "https://www.youtube.com/watch?v=NeHq9a51py8",
+  "published_at": null,
+  "title": "小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！",
+  "language": "zh-Hans",
+  "quoted_text": "他排名第一 增强组就是可以买期权 做期货的那一组 第二名是每天跟他一起交易的搭档 Tito 也就是上一届的冠军 这一对搭档把第一第二都包了 非常有意思 我翻遍了他的记录 发现他的交易策略并不难 他做多基本只挑强势股做 等价格浅浅地回调一下再买 做空大多就用 卖看涨价差 接下来 我就把他的策略全部告诉给各位 他说自己骨子里就喜欢抄底 跌了就想买 涨了就想卖 以前股票涨他就不敢买 总觉得已经涨过头了 后来慢慢改了过来 涨得强的股票也敢买了 而且是在它涨得更强的时候买 现在两样合在一起 就是只买本来就强的股票",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "他做多基本只挑强势股做 等价格浅浅地回调一下再买 做空大多就用 卖看涨价差 接下来 我就把他的策略全部告诉给各位",
+  "exit_rule": null,
+  "stop_rule": "支撑位 就是之前跌到这儿总有人买的价位 后面这种买进去 止损就放在当天的最低点 跌破了就认错",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1358
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他做多基本只挑强势股做 等价格浅浅地回调一下再买 做空大多就用 卖看涨价差 接下来 我就把他的策略全部告诉给各位"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "支撑位 就是之前跌到这儿总有人买的价位 后面这种买进去 止损就放在当天的最低点 跌破了就认错"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

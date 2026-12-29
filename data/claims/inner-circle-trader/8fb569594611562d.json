@@ -1,0 +1,75 @@
+{
+  "claim_id": "8fb569594611562d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7M-AO01cAZ8",
+  "source_url": "https://www.youtube.com/watch?v=7M-AO01cAZ8",
+  "published_at": null,
+  "title": "NQ Futures Review & Commentary \\ June 03, 2026",
+  "language": "en",
+  "quoted_text": "Hits it and starts to work lower. And then we trade back in. I'm going to take this red line off cuz that was the target I aimed for for my short this morning. So, that way we take that off. Fail to touch the high of June 1st there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I'm going to take this red line off cuz that was the target I aimed for for my short this morning.",
+  "exit_rule": "I'm going to take this red line off cuz that was the target I aimed for for my short this morning.",
+  "stop_rule": null,
+  "target_rule": "It can deliver to target in the first hour, but generally you want to give yourself at least the the willingness to hold during 12:30 to 1:30.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5032,
+    7264
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Fail to touch the high of June 1st there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 30.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "It can deliver to target in the first hour, but generally you want to give yourself at least the the willingness to hold during 12:30 to 1:30."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,61 @@
+{
+  "claim_id": "0eff5d2db4f14221",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "3c854dacc0c4dc06",
+  "source_url": "https://quantifiedstrategies.substack.com/p/volatility-trading-strategies",
+  "published_at": "2026-04-15T13:14:00Z",
+  "title": "29 Volatility Trading Strategies Using the VIX and Price Ranges",
+  "language": "en",
+  "quoted_text": "Morgan VIX buy signal study. 16. QQQ when volatility rises This example buys the Nasdaq-100 ETF under conditions of increased market volatility. The position still earns QQQ’s price return. A spike that persists during a prolonged selloff can expose the strategy to further equity losses. QQQ when volatility rises study.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Morgan VIX buy signal study. This example buys the Nasdaq-100 ETF under conditions of increased market volatility.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "This example buys the Nasdaq-100 ETF under conditions of increased market volatility."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

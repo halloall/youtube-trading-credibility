@@ -1,0 +1,77 @@
+{
+  "claim_id": "bd613371bd1f74a2",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "l0j1irTKIUw",
+  "source_url": "https://www.youtube.com/watch?v=l0j1irTKIUw",
+  "published_at": null,
+  "title": "The ONLY INDICATOR I Use Everyday",
+  "language": "en",
+  "quoted_text": "We just got to wait for that to cross. So, the answer is do you hold your short if you're short? Do you hold your short like did you hold it? Yes, you hold it until it crosses back over the 9. Let's move forward to the next bar and see what we come up with here.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, the answer is do you hold your short if you're short? Do you hold your short like did you hold it?",
+  "exit_rule": "This is why we use the 9 EMA because so many people would have covered right here on this candle, but we didn't because it didn't cross the 9 EMA.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8135,
+    10397
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Yes, you hold it until it crosses back over the 9."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This is why we use the 9 EMA because so many people would have covered right here on this candle, but we didn't because it didn't cross the 9 EMA."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

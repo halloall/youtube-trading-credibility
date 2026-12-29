@@ -1,0 +1,67 @@
+{
+  "claim_id": "6627bf216164849d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "ieJSy4YsVgk",
+  "source_url": "https://www.youtube.com/watch?v=ieJSy4YsVgk",
+  "published_at": null,
+  "title": "PreMarketSession NQ Consolidation August 25, 2026",
+  "language": "en",
+  "quoted_text": "That's what I'll do. Because we we went above New York opening gap and then failed to hold on to it. So, we're going to sell short. There is six contracts. And we'll put the stop loss just above the volume balance I right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, we're going to sell short.",
+  "exit_rule": "So, we're going to sell short.",
+  "stop_rule": "And we'll put the stop loss just above the volume balance I right?",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1248
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Because we we went above New York opening gap and then failed to hold on to it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

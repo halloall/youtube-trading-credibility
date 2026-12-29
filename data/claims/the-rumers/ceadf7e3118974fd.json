@@ -1,0 +1,69 @@
+{
+  "claim_id": "ceadf7e3118974fd",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "TksyFwpNQ1g",
+  "source_url": "https://www.youtube.com/watch?v=TksyFwpNQ1g",
+  "published_at": null,
+  "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "Again, we have the resistance. We have the overbought area. All we need to do is click on the short sell button. And I'm going to do that right now and replay that for you so that we see what happens next. As we can see, the price goes straight to the downside.",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "All we need to do is click on the short sell button.",
+  "exit_rule": "All we need to do is click on the short sell button.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12978,
+    15239
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Again, we have the resistance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

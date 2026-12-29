@@ -1,0 +1,66 @@
+{
+  "claim_id": "09b7cb044441818b",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "97c9d6cc61977fd6",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/exploit-the-month-end-flow-effect-for-a-502-return",
+  "published_at": "2024-02-10T00:00:00Z",
+  "title": "PyQuant News: How to exploit the month-end flow effect for a 502% return",
+  "language": "en",
+  "quoted_text": "VectorBT makes it simple to run sophisticated backtests. Here we assume trades at the closing prices. Once we run the backtest, we get a nice summary of the results. We pass in the closing prices, long entries and exits, short entries and short exits. The results are promising. Over 5,060 trading days, the strategy trades 483 times.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We pass in the closing prices, long entries and exits, short entries and short exits.",
+  "exit_rule": "We pass in the closing prices, long entries and exits, short entries and short exits.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1294,
+    3141
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Over 5,060 trading days, the strategy trades 483 times."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

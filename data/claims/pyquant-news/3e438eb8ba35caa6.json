@@ -46,7 +46,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "When the MACD line crosses above the signal line, it generates a buy signal, and when it crosses below, it generates a sell signal."
+        "text": "When the MACD line crosses above the signal line, it generates a buy signal, and when it crosses below, it generates a"
       },
       {
         "block": "crossover",
@@ -54,11 +54,20 @@
         "operator": "cross_below",
         "period": null,
         "value": null,
-        "text": "When the MACD line crosses above the signal line, it generates a buy signal, and when it crosses below, it generates a sell signal."
+        "text": "When the MACD line crosses above the signal line, it generates a buy signal, and when it crosses below, it generates a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "When the MACD line crosses above the signal line, it generates a buy signal, and when it crosses below, it generates a sell signal."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",

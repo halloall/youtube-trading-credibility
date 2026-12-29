@@ -1,0 +1,68 @@
+{
+  "claim_id": "42bd8159a88f9bba",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "TksyFwpNQ1g",
+  "source_url": "https://www.youtube.com/watch?v=TksyFwpNQ1g",
+  "published_at": null,
+  "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "Normally the candlestick is red. When the price stops right at support and it's oversold, we want to look for one first green candlestick. And the entry happens as soon as the price starts to go above the high of that first green candlestick. So the entry in this case happens on the third candlestick. If we're short selling is the other way around.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And the entry happens as soon as the price starts to go above the high of that first green candlestick. So the entry in this case happens on the third candlestick.",
+  "exit_rule": "If we're short selling is the other way around.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9858,
+    12208
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And the entry happens as soon as the price starts to go above the high of that first green candlestick."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

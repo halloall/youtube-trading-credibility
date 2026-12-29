@@ -54,11 +54,20 @@
         "operator": "cross_below",
         "period": null,
         "value": null,
-        "text": "Conversely, when it crosses below, it's a sell signal."
+        "text": "Conversely, when it crosses below, it's a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Conversely, when it crosses below, it's a sell signal."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",

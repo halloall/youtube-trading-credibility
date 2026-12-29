@@ -1,0 +1,59 @@
+{
+  "claim_id": "aef8d3ceca22091e",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "a78b08989258746e",
+  "source_url": "https://algomatictrading.substack.com/p/good-strategies-usually-feel-wrong",
+  "published_at": "2026-06-07T07:01:14Z",
+  "title": "Good Strategies Usually Feel Wrong",
+  "language": "en",
+  "quoted_text": "Emotionally, this feels absurd. The market looks broken. Every instinct says wait for confirmation. The strategy buys anyway. Why? Because most short-term selloffs are driven by temporary emotional imbalances, not permanent changes in value. This imbalance is exactly what mean-reversion strategies aim to profit from.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The strategy buys anyway.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The market looks broken."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

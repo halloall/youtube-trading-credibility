@@ -1,0 +1,77 @@
+{
+  "claim_id": "50006f6c724b238e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "avgkkMhmPcQ",
+  "source_url": "https://www.youtube.com/watch?v=avgkkMhmPcQ",
+  "published_at": "2026-12-27T03:36:54Z",
+  "title": "当冲王巨人杰17岁用 17000 美元起步，十年后已经能年赚700万美元，最多的一个月赚了250多万美元，这人做日内短线太猛了！当冲王巨人杰的五步当冲策略一定要看！！",
+  "language": "zh-Hans",
+  "quoted_text": "卖的人突然多了起来 十五分钟就跌到一百一十块左右 中午十二点多 阳明杀到跌停一百零八块 这一天再也跌不下去了 被套住的人都在抢着卖 他正好在跌停附近买回来平仓 到收盘的时候 跌停价上还排着三万多张卖单 这一笔赚了三百零八万台币 大概十一万美元 从写计划到平仓 都是照着规矩走的 做得非常漂亮 再看这笔 二零二一年五月三号 台股跌了三百多点 钱全挤进了航运股 阳明涨停 长荣也涨了百分之九点六 他判断第二天还会接着涨 四号一开盘就一路买进长荣 这天长荣的成交额也排在全台股第二 长荣最高冲到八十九块一 可到了九点二十分",
+  "asset_class": "crypto",
+  "assets": [
+    "TSM"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "四号一开盘就一路买进长荣 这天长荣的成交额也排在全台股第二 长荣最高冲到八十九块一 可到了九点二十分",
+  "exit_rule": "被套住的人都在抢着卖 他正好在跌停附近买回来平仓 到收盘的时候 跌停价上还排着三万多张卖单 这一笔赚了三百零八万台币 大概十一万美元 从写计划到平仓 都是照着规矩走的 做得非常漂亮 再看这笔",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这一笔赚了三百零八万台币 大概十一万美元 从写计划到平仓 都是照着规矩走的 做得非常漂亮 再看这笔 二零二一年五月三号 台股跌了三百多点 钱全挤进了航运股 阳明涨停 长荣也涨了百分之九点六 他判断第二天还会接着涨",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 9.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之九"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1167,
+    2910
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "被套住的人都在抢着卖 他正好在跌停附近买回来平仓 到收盘的时候 跌停价上还排着三万多张卖单"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "被套住的人都在抢着卖 他正好在跌停附近买回来平仓 到收盘的时候 跌停价上还排着三万多张卖单"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

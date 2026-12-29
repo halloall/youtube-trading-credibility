@@ -1,0 +1,77 @@
+{
+  "claim_id": "f6a11efd19941435",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rbNhlJSXDaA",
+  "source_url": "https://www.youtube.com/watch?v=rbNhlJSXDaA",
+  "published_at": null,
+  "title": "Enigma FVG Projections & Protractions & Review \\ June 27, 2026",
+  "language": "en",
+  "quoted_text": "And it did the very next day on Wednesday. But then it traded up to this level right in here when in the last recording I did this week. I was talking about how it's okay if you close out your long idea on dollar index and take some profits on your Euro dollar short or your pound dollar short. Let me show you what you don't know.",
+  "asset_class": "fx",
+  "assets": [
+    "DXY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I was talking about how it's okay if you close out your long idea on dollar index and take some profits on your Euro dollar short or your pound dollar short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I'm taking profits and and targets are getting hit and they're like really really close to the high tick of the of the market and you just recently saw that in the NASDAQ over like 1,200 handles. And it's in the direction of the terminus or target I outlined for us to be observing which is that 101.977 level right here because we've had a nice run and we only had one down closed candle since the series of that move off of that inversion fair value got there.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4065,
+    6396
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "DXY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But then it traded up to this level right in here when in the last recording I did this week."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I'm taking profits and and targets are getting hit and they're like really really close to the high tick of the of the market and you just recently saw that in the NASDAQ over like 1,200 handles."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

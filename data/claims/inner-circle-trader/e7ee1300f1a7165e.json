@@ -1,0 +1,73 @@
+{
+  "claim_id": "e7ee1300f1a7165e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "djabvhihIM8",
+  "source_url": "https://www.youtube.com/watch?v=djabvhihIM8",
+  "published_at": null,
+  "title": "How New Students Should Start Part 2",
+  "language": "en",
+  "quoted_text": "We don't want to see any kind of exploration below that with the bodies. You see? See how it's slightly lower with the box I drew on the buy side bounce sell side inefficiency and then that wick itself is there. So no bodies below that. We don't want to see that at all.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "See how it's slightly lower with the box I drew on the buy side bounce sell side inefficiency and then that wick itself is there.",
+  "exit_rule": "See how it's slightly lower with the box I drew on the buy side bounce sell side inefficiency and then that wick itself is there.",
+  "stop_rule": "Remember the stop loss is just below that candlestick low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16352,
+    18622
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "See how it's slightly lower with the box I drew on the buy side bounce sell side inefficiency and then that wick itself is there."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Remember the stop loss is just below that candlestick low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

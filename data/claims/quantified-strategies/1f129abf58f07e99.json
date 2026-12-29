@@ -1,0 +1,52 @@
+{
+  "claim_id": "1f129abf58f07e99",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7f9fbdbcb6ca450f",
+  "source_url": "https://quantifiedstrategies.substack.com/p/pairs-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "10 Pairs Trading Strategies for Stocks, ETFs and Futures",
+  "language": "en",
+  "quoted_text": "Utilities and Treasuries market-neutral strategy. 5. Gold and silver ratio reversal At a gold/silver ratio of 80, an ounce of gold buys 80 ounces of silver. We tested using that ratio to trade gold on its own and also tested a position in both metals. The result worth seeing here is the two-leg backtest. Its equity curve went broadly sideways.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "At a gold/silver ratio of 80, an ounce of gold buys 80 ounces of silver.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

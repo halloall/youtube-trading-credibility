@@ -36,23 +36,14 @@
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Futures contracts let traders speculate on the future price of an asset, while options provide the right, but not the obligation, to buy or sell an asset at a predetermined price."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.1,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

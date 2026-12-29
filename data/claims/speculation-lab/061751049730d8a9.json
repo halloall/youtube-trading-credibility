@@ -1,0 +1,86 @@
+{
+  "claim_id": "061751049730d8a9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "在到达目标位之后就会 产生一次比较大的分歧 震荡持续的时间会比较长 这个大分歧就是 阶段三 大分歧结束之后 如果有二波拉升 走二波前后的行情就是阶段四 二波会延续前面的主升浪 中间也会产生分歧 直到行情到了最终的目标位之后 见顶 形成阶段五 之后整个行情就算进入末期下跌 再进入震荡 这里就是阶段六 这6个阶段里 阶段三和阶段五需要做逆势交易 但是市场在这时候其实 还一直有多头在进场 很难确定什么时候能真正拐头 向下就很容易被向上 的反弹或者插针打损",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": "但是市场在这时候其实 还一直有多头在进场 很难确定什么时候能真正拐头 向下就很容易被向上 的反弹或者插针打损",
+  "exit_rule": "在到达目标位之后就会 产生一次比较大的分歧 震荡持续的时间会比较长 这个大分歧就是 阶段三 直到行情到了最终的目标位之后 见顶",
+  "stop_rule": "如果在这种高点位置做突破 有效止损幅度就会 太大",
+  "target_rule": "行情启动就是阶段一 趋势行情启动之后 主升浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "在到达目标位之后就会 产生一次比较大的分歧 震荡持续的时间会比较长 这个大分歧就是 阶段三",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1818
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "但是市场在这时候其实 还一直有多头在进场 很难确定什么时候能真正拐头 向下就很容易被向上 的反弹或者插针打损"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果在这种高点位置做突破 有效止损幅度就会 太大"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "行情启动就是阶段一 趋势行情启动之后 主升浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

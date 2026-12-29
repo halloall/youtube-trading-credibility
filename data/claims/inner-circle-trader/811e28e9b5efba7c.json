@@ -1,0 +1,75 @@
+{
+  "claim_id": "811e28e9b5efba7c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Jxl5UJk_ylc",
+  "source_url": "https://www.youtube.com/watch?v=Jxl5UJk_ylc",
+  "published_at": null,
+  "title": "ICT 2026 Smart Money Concepts In Action \\ January 06, 2026",
+  "language": "en",
+  "quoted_text": "seconds to the opening bell. If it drops down and stops me out, then I'll wait until 10:00 to trade. Minor buy sides uh been tagged. We want to see follow through. We don't want to see it just touch it like that, though.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Minor buy sides uh been tagged.",
+  "exit_rule": "So, I'm going to I'm going to sell half the position there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4838,
+    7058
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it drops down and stops me out, then I'll wait until 10:00 to trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 0.5,
+      "text": "So, I'm going to I'm going to sell half the position there."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

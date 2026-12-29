@@ -3,12 +3,12 @@
   "channel": "PyQuant News",
   "channel_id": "web-pyquantnews",
   "source_type": "blog",
-  "source_id": "fdc16e05b20f9122",
-  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/2-tools-professional-backtesting-step-by-stepzipline-beginners",
-  "published_at": "2023-03-04T00:00:00Z",
-  "title": "PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners",
+  "source_id": "8e0a5631433af463",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/establish-a-strategy-really-strong-57-returns",
+  "published_at": "2023-07-08T00:00:00Z",
+  "title": "PyQuant News: How to establish a strategy with really strong 57% returns",
   "language": "en",
-  "quoted_text": "Use the counter to make sure there is enough data to compute the moving averages. If not, skip processing for the day. If there is enough data, get 14 and 50 days' worth of prices and calculate the moving average. Then, execute the trading logic. When the 14-day moving average crosses over a 50-day moving average, the strategy buys 100 shares.",
+  "quoted_text": "Finally, include realistic commission and slippage models. Create the function that contains the strategy logic. On the first trading day of every month, the logic checks if the current price is greater than the 10-month simple moving average. If so, it adds the symbol to a list.",
   "asset_class": null,
   "assets": [],
   "timeframe": "daily",
@@ -22,7 +22,7 @@
   "filters": [
     "moving_average"
   ],
-  "costs_mentioned": false,
+  "costs_mentioned": true,
   "claimed_result": null,
   "claimed_numbers": {
     "win_rate_pct": null,

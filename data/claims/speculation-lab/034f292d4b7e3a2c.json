@@ -1,0 +1,88 @@
+{
+  "claim_id": "034f292d4b7e3a2c",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "G-szvExXIHs",
+  "source_url": "https://www.youtube.com/watch?v=G-szvExXIHs",
+  "published_at": null,
+  "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
+  "language": "zh-Hans",
+  "quoted_text": "两根阴线连在一起 把一根阳线压下去了也算 第二种是结构突破 价格冲上去的时候 会留下一个个小低点 也就是某根 K 线的最低点比它左右两根都低 之后只要有一根 K 线收盘跌破这个小低点 就说明往上冲不动了 就可以做空 这个小低点被碰过好几次都没破 破了以后就更可靠 他觉得结构突破比位移 K 线更稳 做多的信号 是两种都反过来 他做交易的时候会盯着屏幕右下角的秒数 新的一分钟一跳出来 就要看前一根收盘有没有破 破了马上进 往回做是冲着公允价去的 但止盈他还是用固定的点数 先量一下价格离公允价有多远 再挑一个接近的点数",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "就可以做空 这个小低点被碰过好几次都没破 破了以后就更可靠 他觉得结构突破比位移 K 线更稳 做多的信号 是两种都反过来 他做交易的时候会盯着屏幕右下角的秒数 新的一分钟一跳出来 就要看前一根收盘有没有破",
+  "exit_rule": "破了马上进 往回做是冲着公允价去的 但止盈他还是用固定的点数 先量一下价格离公允价有多远 再挑一个接近的点数",
+  "stop_rule": "比如想赚三十八点 价格离公允价至少得有三十点 因为过了公允价 后面怎么走就全凭运气 止损他不放在图上的高点低点 也是固定的点数 常用二十五 三十七点五 五十 七十五点 纽约开盘这个时段 止损不能小于二十五点",
+  "target_rule": "冬天晚一个小时 十一点以后 九点半的价格就不能当目标 十一点到下午两点基本没什么成交就不做",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    270,
+    2529
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "就可以做空 这个小低点被碰过好几次都没破 破了以后就更可靠 他觉得结构突破比位移 K 线更稳"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": 38.0,
+      "unit": "points",
+      "text": "比如想赚三十八点 价格离公允价至少得有三十点 因为过了公允价 后面怎么走就全凭运气 止损他不放在图上的高点低点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "冬天晚一个小时 十一点以后 九点半的价格就不能当目标 十一点到下午两点基本没什么成交就不做"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

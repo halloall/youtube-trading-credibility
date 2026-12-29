@@ -1,0 +1,68 @@
+{
+  "claim_id": "81deb67e59001b5c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C_0Jh7HwCUI",
+  "source_url": "https://www.youtube.com/watch?v=C_0Jh7HwCUI",
+  "published_at": null,
+  "title": "Advanced ICT Liquidity Concepts \\ October 11, 2025",
+  "language": "en",
+  "quoted_text": "Here's stage two and stage three. Anything above those closing prices, smart money is putting in shorts. They're selling. They're selling to the public. They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Anything above those closing prices, smart money is putting in shorts.",
+  "exit_rule": "They're selling. They're selling to the public.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    48914,
+    51205
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "They're selling to money chasers, the Johnny come lately, the breakout artists, the Instagram traders, the Tik Tok traders, the YouTubers."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

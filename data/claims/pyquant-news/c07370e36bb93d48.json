@@ -1,0 +1,54 @@
+{
+  "claim_id": "c07370e36bb93d48",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "a97f18fdab742857",
+  "source_url": "https://www.pyquantnews.com/the-pyquant-newsletter/automate-trading-strategies-powerful-ib-api",
+  "published_at": "2024-10-05T00:00:00Z",
+  "title": "PyQuant News: Automate trading strategies with the powerful IB API",
+  "language": "en",
+  "quoted_text": "Now, we check for breakouts and places buy or sell orders accordingly. The code sets the period for the Donchian Channels to 30. It enters an infinite loop to request data and check for trading opportunities continuously. It retrieves historical data for the NVDA contract and skips further processing if there is insufficient data.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, we check for breakouts and places buy or sell orders accordingly. It enters an infinite loop to request data and check for trading opportunities continuously.",
+  "exit_rule": "Now, we check for breakouts and places buy or sell orders accordingly.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

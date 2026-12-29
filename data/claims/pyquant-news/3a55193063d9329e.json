@@ -38,23 +38,14 @@
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "Build a script that downloads daily stock price data, calculates a moving average (the average closing price over a rolling window of days), and marks the days when price crosses that average."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, exit or stop.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

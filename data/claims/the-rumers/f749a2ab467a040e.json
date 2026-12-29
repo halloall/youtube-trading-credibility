@@ -1,0 +1,64 @@
+{
+  "claim_id": "f749a2ab467a040e",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "9ba0p8ZPL4c",
+  "source_url": "https://www.youtube.com/watch?v=9ba0p8ZPL4c",
+  "published_at": null,
+  "title": "My Sunday Trading Strategy for Busy People",
+  "language": "en",
+  "quoted_text": "Because again, the market is about to open in a moment and we want to be prepared and know what to do. So the two lower lines are the two areas I'm going to be interested in longing and buys and the two upper lines are the two areas I'm going to be interested in shorts. If the price messes around here in the middle, I don't want to do anything at all.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So the two lower lines are the two areas I'm going to be interested in longing and buys and the two upper lines are the two areas I'm going to be interested in shorts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12934,
+    15287
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price messes around here in the middle, I don't want to do anything at all."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

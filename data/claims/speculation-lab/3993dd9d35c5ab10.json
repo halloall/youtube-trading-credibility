@@ -1,0 +1,63 @@
+{
+  "claim_id": "3993dd9d35c5ab10",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "SWcQBRq9EEg",
+  "source_url": "https://www.youtube.com/watch?v=SWcQBRq9EEg",
+  "published_at": null,
+  "title": "他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易",
+  "language": "zh-Hans",
+  "quoted_text": "反而突破了你的绝对防守线 就说明泡沫还在继续 就必须无条件硬性止损出局 不留一点幻想 由于波动幅度较大 摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10% 其余部分舱位可以在重要位置 或下跌加速的时候平仓 如果走势已经确认 可以留一小部分多持有一段时间 因为过度上涨的品种一旦见顶 往往会调整几天甚至更长的时间 看一个Kyle 的实拍案例 这是open的日线图表 第一步我们先确认走势是泡沫行情 可以看到这支股票在三周的时间 从0.5美元一路涨到了5美元",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10% 其余部分舱位可以在重要位置 或下跌加速的时候平仓 如果走势已经确认 可以留一小部分多持有一段时间",
+  "stop_rule": null,
+  "target_rule": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10%",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "摊位一定要小 可亏损的资金一定要能承受才可以 指营可以用分批指营的方式 第一目标是当日跌幅的10%"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

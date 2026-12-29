@@ -1,0 +1,61 @@
+{
+  "claim_id": "cc717495e9d6d565",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "ef63c8f1ad95ea69",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-4-three-markets-four-behaviors",
+  "published_at": "2025-12-07T07:30:43Z",
+  "title": "Portfolio #4: Three Markets, Four Behaviors",
+  "language": "en",
+  "quoted_text": "Captures sentiment extremes at the beginning of the week. Best in oversold, emotionally driven markets. Short-term mean-reversion using micro-exhaustion signals. Enters deep dips in strong uptrends, exits on quick rebounds. Strongest in range-bound, noisy markets. A simple trend system based on Donchian channel.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Enters deep dips in strong uptrends, exits on quick rebounds.",
+  "exit_rule": "Enters deep dips in strong uptrends, exits on quick rebounds.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Enters deep dips in strong uptrends, exits on quick rebounds."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -54,24 +54,25 @@
         "operator": "cross_above",
         "period": null,
         "value": null,
-        "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
-      },
-      {
-        "block": "crossover",
-        "indicator": "MA",
-        "operator": "cross_below",
-        "period": null,
-        "value": null,
-        "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
+        "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: exit or stop.",
-  "confidence": 0.6,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

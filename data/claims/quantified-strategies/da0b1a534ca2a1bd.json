@@ -41,11 +41,20 @@
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The exit level is when the RSI (n-days) crosses above the exit level."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry condition, exit or stop.",
-  "confidence": 0.3,
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

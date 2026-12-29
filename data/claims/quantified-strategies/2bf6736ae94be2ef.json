@@ -1,0 +1,61 @@
+{
+  "claim_id": "2bf6736ae94be2ef",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "937b50357786a51b",
+  "source_url": "https://quantifiedstrategies.substack.com/p/can-simple-changes-improve-the-turtle",
+  "published_at": "2026-11-10T08:38:50Z",
+  "title": "Can Simple Changes Improve the Turtle Trading Strategy? (21% Annual Returns)",
+  "language": "en",
+  "quoted_text": "According to the paper, the Turtles used two related systems: What was tested? Modified trading rules The paper backtested the original Turtle strategies first, then examined whether changes to trade direction, trend filters, position sizing, and exits could improve the performance. The paper modified these rules, but it builds on system 2: First, trade long only. Do not sell short.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The paper backtested the original Turtle strategies first, then examined whether changes to trade direction, trend filters, position sizing, and exits could improve the performance. Do not sell short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The paper backtested the original Turtle strategies first, then examined whether changes to trade direction, trend filters, position sizing, and exits could improve the performance.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The paper backtested the original Turtle strategies first, then examined whether changes to trade direction, trend filters, position sizing, and exits could improve the performance."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

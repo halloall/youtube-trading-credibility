@@ -1,0 +1,67 @@
+{
+  "claim_id": "d3451653a5576feb",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "LuCo80sOn3k",
+  "source_url": "https://www.youtube.com/watch?v=LuCo80sOn3k",
+  "published_at": null,
+  "title": "90% of Traders Lose Money at the Market Open. I Make It There.",
+  "language": "en",
+  "quoted_text": "We have to look for a specific signal to enter the reversal of this candle. And pay attention close to this because if you get this wrong, the rest will not matter. Now, for the entry, we want to drop down to a smaller time frame. This could be 5-minute, 10-minute, 1-minute chart, whatever works for you. Don't overcomplicate it.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We have to look for a specific signal to enter the reversal of this candle. Now, for the entry, we want to drop down to a smaller time frame.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6500,
+    8830
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And pay attention close to this because if you get this wrong, the rest will not matter."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

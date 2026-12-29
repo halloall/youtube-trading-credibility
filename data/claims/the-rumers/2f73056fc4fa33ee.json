@@ -1,0 +1,64 @@
+{
+  "claim_id": "2f73056fc4fa33ee",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "gIbRl5BRNt8",
+  "source_url": "https://www.youtube.com/shorts/gIbRl5BRNt8",
+  "published_at": "2026-12-18T19:00:09Z",
+  "title": "TRADE PREHISTORIC #trading #tradingstrategy #daytrading",
+  "language": "en",
+  "quoted_text": "From there, I want you to draw a line right through the middle of that box. Then go down to a 5-minute chart. If the price is at the top of that box, we want to look to sell. And if price is at the bottom of that box, we want to look to buy. But if price is in the middle of that box, we don't want to do anything at all.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And if price is at the bottom of that box, we want to look to buy.",
+  "exit_rule": "If the price is at the top of that box, we want to look to sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1023
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price is at the top of that box, we want to look to sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "87322883d1009029",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "UdaYNSypleo",
+  "source_url": "https://www.youtube.com/watch?v=UdaYNSypleo",
+  "published_at": "2026-11-28T16:50:38Z",
+  "title": "The Most Important Smart Money Concept Lecture",
+  "language": "en",
+  "quoted_text": "What's this right here? That big run up there. That's a buy side imbalance, sell side inefficiency. Okay? So now, it's a buy side imbalance, sell side inefficiency and this will operate as when I'm looking for lower prices, it'll operate as an inversion fair value gap.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "That's a buy side imbalance, sell side inefficiency. So now, it's a buy side imbalance, sell side inefficiency and this will operate as when I'm looking for lower prices, it'll operate as an inversion fair value gap.",
+  "exit_rule": "That's a buy side imbalance, sell side inefficiency. So now, it's a buy side imbalance, sell side inefficiency and this will operate as when I'm looking for lower prices, it'll operate as an inversion fair value gap.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    51284,
+    53553
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So now, it's a buy side imbalance, sell side inefficiency and this will operate as when I'm looking for lower prices, it'll operate as an inversion fair value gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

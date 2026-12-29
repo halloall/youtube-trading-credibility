@@ -41,14 +41,23 @@
       {
         "block": "crossover",
         "indicator": null,
-        "operator": "cross_below",
+        "operator": "cross_above",
         "period": null,
         "value": null,
-        "text": "Maybe you buy when a short-term average price crosses above a long-term average, and sell when it crosses below."
+        "text": "Maybe you buy when a short-term average price crosses above a long-term average"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Maybe you buy when a short-term average price crosses above a long-term average, and sell when it crosses below."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",

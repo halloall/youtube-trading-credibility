@@ -1,0 +1,77 @@
+{
+  "claim_id": "785e3bfa306a90f9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "NPU4gsM9jqA",
+  "source_url": "https://www.youtube.com/watch?v=NPU4gsM9jqA",
+  "published_at": null,
+  "title": "NQ Futures Weekly Range Market Wizardry",
+  "language": "en",
+  "quoted_text": "trading NQ focusing on this level or here and you don't think they're all trying to take their profits of course they are [laughter] but then only Then price works its way back to Friday's midnight Eastern time opening price clears it here and then goes up for another minor buy side pool. So there's that inefficiency there. Agree to it here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "then goes up for another minor buy side pool.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Then right in here where where I was giving you the review and teaching you that 8 minute long lecture about why we don't look for these relative equal highs in between 7:00 and 9:00 because it's going to the weekly draw, the target I gave you.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27156,
+    29499
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "trading NQ focusing on this level or here and you don't think they're all trying to take their profits of course they are"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then right in here where where I was giving you the review and teaching you that 8 minute long lecture about why we don't look for these relative equal highs in between 7:00 and 9:00 because it's going to the weekly draw, the target I gave you."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

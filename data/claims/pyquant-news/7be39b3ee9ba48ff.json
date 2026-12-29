@@ -62,16 +62,25 @@
         "operator": "cross_below",
         "period": null,
         "value": null,
-        "text": "Conversely, when it crosses below, it's a sell signal."
+        "text": "Conversely, when it crosses below, it's a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Conversely, when it crosses below, it's a sell signal."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: exit or stop.",
-  "confidence": 0.6,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

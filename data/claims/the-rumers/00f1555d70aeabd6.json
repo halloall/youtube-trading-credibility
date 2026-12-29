@@ -1,0 +1,62 @@
+{
+  "claim_id": "00f1555d70aeabd6",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "TksyFwpNQ1g",
+  "source_url": "https://www.youtube.com/watch?v=TksyFwpNQ1g",
+  "published_at": null,
+  "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "And by the way, this is the exact trade I took live in our trading community. Now, let's take a look at one more example. And in this case on the short sell side, as we can see, we are right at the high of our RSI 70 overbought. And now we want to zoom out and see if we are at an important resistance zone where potentially big money is going to place sell orders. I'm going to zoom out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And in this case on the short sell side, as we can see, we are right at the high of our RSI 70 overbought.",
+  "exit_rule": "And in this case on the short sell side, as we can see, we are right at the high of our RSI 70 overbought. And now we want to zoom out and see if we are at an important resistance zone where potentially big money is going to place sell orders.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 70.0,
+        "value": null,
+        "text": "And in this case on the short sell side, as we can see, we are right at the high of our RSI 70 overbought."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

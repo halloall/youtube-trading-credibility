@@ -1,0 +1,87 @@
+{
+  "claim_id": "d107a6244f95cd06",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "5f15070649eb2904",
+  "source_url": "https://quantifiedstrategies.substack.com/p/crypto-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "12 Crypto Trading Strategies for Bitcoin and Beyond",
+  "language": "en",
+  "quoted_text": "Our Bitcoin breakout spent a third of the time invested and still had a deep drawdown. Here’s what the long, short and calendar tests found. Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of its value from peak to trough in the backtest. The rule buys a market already moving fast enough to break its upper price band.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The rule buys a market already moving fast enough to break its upper price band.",
+  "exit_rule": "These 12 crypto trading strategies cover Bitcoin breakouts, calendar trades and two versions of a trend system tested across ten coins.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1370
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Our Bitcoin breakout spent a third of the time invested and still had a deep drawdown."
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Our Bitcoin breakout spent roughly one day in three in the market."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "These 12 crypto trading strategies cover Bitcoin breakouts, calendar trades and two versions of a trend system tested across ten coins."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "68d5fdbb29aed7fe",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "EC0UuarROyo",
+  "source_url": "https://www.youtube.com/watch?v=EC0UuarROyo",
+  "published_at": null,
+  "title": "ICT Obsidian Teaching",
+  "language": "en",
+  "quoted_text": "It was below and then it rallied all the way up to the high and then started coming down. Okay. So, when I'm looking for price to get into a short, if I'm getting early warning signs that last Friday we closed below a key PDR level, which is the low of the CBI there, which is this candlestick's high. Then we opened not with a gap higher. We didn't get that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, when I'm looking for price to get into a short, if I'm getting early warning signs that last Friday we closed below a key PDR level, which is the low of the CBI there, which is this candlestick's high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5642,
+    8001
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, when I'm looking for price to get into a short, if I'm getting early warning signs that last Friday we closed below a key PDR level, which is the low of the CBI there, which is this candlestick's high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

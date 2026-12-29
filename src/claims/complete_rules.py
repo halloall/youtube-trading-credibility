@@ -103,6 +103,16 @@ ENTRY_ACTION_RE = re.compile(
     r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|买入点|进场做多|进场做空|做多头|做空头",
     re.I,
 )
+PROSE_ENTRY_ACTION_RE = re.compile(
+    r"(?<![\w-])(?:buy|buys|buying|bought)(?![\w-])(?!\s+stops?\b)(?!\s*(?:and|or|/)\s*sell\b)|"
+    r"(?<![\w-])(?:enter|enters|entering|go\s+long|go\s+short|goes\s+(?:long|short)|sell\s+short|"
+    r"open(?:s|ed)?\s+(?:a\s+)?(?:long|short|position)|"
+    r"initiat(?:e|es|ed)\s+(?:a\s+)?(?:long|short)(?:\s+position)?|"
+    r"long\s+entry|short\s+entry|buy\s+signal|sell\s+signal)\b|"
+    r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
+    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|买入点|进场做多|进场做空|做多头|做空头",
+    re.I,
+)
 
 STOP_KEYWORD_RE = re.compile(
     r"\b(?:stop[\s-]?loss|stop[\s-]?out|stop\s+(?:at|below|above|is|placed|goes)|initial\s+stop|"
@@ -127,8 +137,19 @@ EXIT_ACTION_RE = re.compile(
     r"卖出|出场|离场|平仓|减仓|清仓|获利了结|卖掉|卖掉|先卖|减掉|平掉|了结|就走|就卖|便走|就离场",
     re.I,
 )
-
-# Explicit content for stop sentences: a level, number, indicator or comparison.
+PROSE_EXIT_ACTION_RE = re.compile(
+    r"(?<![\w-])(?:exit|exits|exiting|exited|sells|close(?:s|d)?\s+(?:the\s+)?(?:both\s+|all\s+)?(?:position|trade|trades|positions)|"
+    r"close(?:s|d)?\s+(?:both|all)\s+(?:trades?|positions?)|"
+    r"sell\s+signal|cover(?:s|ed|ing)?\s+(?:the\s+)?(?:short\s+)?(?:position|trade)?|"
+    r"sells\s+(?:half|all|part|some|them|it|the\s+(?:position|rest|long\s+position)|into|"
+    r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
+    r"when|if|once|after)|sell(?:ing)?\s+(?:half|all|part|some|the\s+(?:position|rest|long\s+position)|into|"
+    r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
+    r"when|if|once|after)|hold(?:ing)?\s+(?:until|for|through)|"
+    r"trail(?:ing)?\s+stop\s+(?:to|up|below|above)|move\s+(?:the\s+)?stop)\b|"
+    r"卖出|出场|离场|平仓|减仓|清仓|获利了结|卖掉|卖掉|先卖|减掉|平掉|了结|就走|就卖|便走|就离场",
+    re.I,
+)
 STOP_LEVEL_RE = re.compile(
     rf"(?:{NUMBER_RE.pattern})|(?:\d)|(?:%|％)|(?:\bATR\b)|(?:\bEMA\b)|(?:\bSMA\b)|(?:\bMA\b)|"
     r"均线|均价线|VWAP|前高|前低|高点|低点|最高|最低|收盘|开盘|\bclose\b|\bhigh\b|\blow\b|"
@@ -138,7 +159,18 @@ STOP_LEVEL_RE = re.compile(
     re.I,
 )
 
-# Explicit content for target/exit sentences.
+PROSE_TARGET_LEVEL_RE = re.compile(
+    rf"(?:{NUMBER_RE.pattern})|(?:\d)|(?:%|％)|(?:\bR\b)|(?:倍)|"
+    r"\b(?:half|all|partial|trend|support|resistance|EMA|SMA|VWAP|close|"
+    r"(?:at\s+the\s+close|on\s+the\s+close|closes?\s+(?:above|below))|"
+    r"(?:prior|previous|swing|day|session|weekly|monthly|range)\s+(?:high|low))\b|"
+    r"\b(?:sell\s+signal|exit\s+signal|cross(?:es)?\s+(?:above|below|over|under))\b|"
+    r"\b(?:\d+|N)\s*(?:trading\s+)?(?:days?|weeks?|bars?|months?)\b|"
+    r"\b(?:bounces?\s+back|rebounds?)\b|"
+    r"一半|半|收盘|收在|前高|前低|新高|新低|最高|最低|高点|低点|均线|均价线|支撑|阻力|斐波那契|"
+    r"开盘|趋势|跌破|站上|守住|失守",
+    re.I,
+)
 TARGET_LEVEL_RE = re.compile(
     rf"(?:{NUMBER_RE.pattern})|(?:\d)|(?:%|％)|(?:\bR\b)|(?:倍)|"
     r"\b(?:half|all|partial|trend|support|resistance|EMA|SMA|VWAP|close|"
@@ -274,21 +306,50 @@ def _nearest_price_term(sentence: str) -> str | None:
 # ---------------------------------------------------------------------------
 
 
-def _entry_eligible(sentence: str) -> bool:
+def _entry_action_re(prose: bool) -> re.Pattern[str]:
+    return PROSE_ENTRY_ACTION_RE if prose else ENTRY_ACTION_RE
+
+
+def _exit_action_re(prose: bool) -> re.Pattern[str]:
+    return PROSE_EXIT_ACTION_RE if prose else EXIT_ACTION_RE
+
+
+def _target_level_re(prose: bool) -> re.Pattern[str]:
+    return PROSE_TARGET_LEVEL_RE if prose else TARGET_LEVEL_RE
+
+
+def _entry_eligible(sentence: str, prose: bool = False) -> bool:
     """A stop/target/exit sentence must not create entry-condition blocks."""
-    if ENTRY_ACTION_RE.search(sentence):
+    if _entry_action_re(prose).search(sentence):
         return True
     if (
         STOP_KEYWORD_RE.search(sentence)
         or TARGET_KEYWORD_RE.search(sentence)
-        or EXIT_ACTION_RE.search(sentence)
+        or _exit_action_re(prose).search(sentence)
     ):
         return False
     return True
 
 
-def _has_condition_content(sentence: str) -> bool:
+def _entry_clause(sentence: str, prose: bool = False) -> str:
+    """Use only the entry part of a sentence that also states an exit."""
+    if not prose:
+        return sentence
+    m = re.search(
+        r"(?:,\s*|\s+)(?:and\s+)?(?:exits?|sells?|sell\s+signal|exit\s+signal|"
+        r"close(?:s|d)?\s+(?:the\s+|both\s+|all\s+)?(?:position|trade|trades|positions))\b",
+        sentence,
+        re.I,
+    )
+    if m and sentence[:m.start()].strip():
+        return sentence[:m.start()].strip()
+    return sentence
+
+def _has_condition_content(sentence: str, prose: bool = False) -> bool:
+    sentence = _entry_clause(sentence, prose)
     if INDICATOR_RE.search(sentence):
+        return True
+    if prose and re.search(r"\b(?:short|long)[- ]term\s+average(?:s)?\b", sentence, re.I):
         return True
     if COMPARISON_RE.search(sentence) and (NUMBER_RE.search(sentence) or PRICE_TERM_RE.search(sentence)):
         return True
@@ -343,12 +404,12 @@ def _target_sentences(sentences: list[str]) -> list[str]:
     return out
 
 
-def _exit_sentences(sentences: list[str]) -> list[str]:
+def _exit_sentences(sentences: list[str], prose: bool = False) -> list[str]:
     out: list[str] = []
     for s in sentences:
         if _NEGATED_RISK_RE.search(s):
             continue
-        if EXIT_ACTION_RE.search(s) and TARGET_LEVEL_RE.search(s):
+        if _exit_action_re(prose).search(s) and _target_level_re(prose).search(s):
             out.append(s)
     return out
 
@@ -358,7 +419,7 @@ def _exit_sentences(sentences: list[str]) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def _normalise_entry_blocks(sentences: list[str], has_entry: bool) -> list[dict[str, Any]] | None:
+def _normalise_entry_blocks(sentences: list[str], has_entry: bool, prose: bool = False) -> list[dict[str, Any]] | None:
     if not has_entry:
         return None
     blocks: list[dict[str, Any]] = []
@@ -382,13 +443,13 @@ def _normalise_entry_blocks(sentences: list[str], has_entry: bool) -> list[dict[
 
     preferred = [
         s for s in sentences
-        if _entry_eligible(s) and _has_condition_content(s) and ENTRY_ACTION_RE.search(s)
+        if _entry_eligible(s, prose) and _has_condition_content(s, prose) and _entry_action_re(prose).search(s)
     ]
     block_sentences = preferred or [
-        s for s in sentences if _entry_eligible(s) and _has_condition_content(s)
+        s for s in sentences if _entry_eligible(s, prose) and _has_condition_content(s, prose)
     ]
     for sentence in block_sentences:
-        s = " ".join(sentence.split())
+        s = " ".join(_entry_clause(sentence, prose).split())
         # Divergence blocks (MACD/RSI + divergence).
         if re.search(r"背离|divergence", s, re.I):
             ind_name, period = _nearest_indicator(s)
@@ -440,7 +501,7 @@ def _normalise_entry_blocks(sentences: list[str], has_entry: bool) -> list[dict[
     if not blocks:
         # Explicit condition exists in the window; keep a generic block with the
         # condition sentence rather than guessing an indicator.
-        cond_sentence = next((s for s in sentences if _has_condition_content(s)), sentences[0] if sentences else "")
+        cond_sentence = next((s for s in sentences if _has_condition_content(s, prose)), sentences[0] if sentences else "")
         if cond_sentence:
             add(base("generic", None, None, None, None, " ".join(cond_sentence.split())))
     return blocks or None
@@ -640,21 +701,21 @@ def _normalise_target(
     }
 
 
-def analyze_rule_sentences(sentences: list[str]) -> dict[str, Any]:
+def analyze_rule_sentences(sentences: list[str], prose: bool = False) -> dict[str, Any]:
     """Detect the three rule parts and normalise them; no guessing."""
-    entry_sentences = [s for s in sentences if ENTRY_ACTION_RE.search(s)]
+    entry_sentences = [s for s in sentences if _entry_action_re(prose).search(s)]
     condition_present = any(
-        _has_condition_content(s) for s in sentences if _entry_eligible(s)
+        _has_condition_content(s, prose) for s in sentences if _entry_eligible(s, prose)
     )
     has_entry = bool(entry_sentences) and condition_present
     entry_rule = " ".join(" ".join(s.split()) for s in entry_sentences[:2]) if entry_sentences else None
     st_sentences = _stop_sentences(sentences)
     tg_sentences = _target_sentences(sentences)
-    ex_sentences = _exit_sentences(sentences)
+    ex_sentences = _exit_sentences(sentences, prose)
     stop_rule = " ".join(" ".join(s.split()) for s in st_sentences[:2]) if st_sentences else None
     target_rule = " ".join(" ".join(s.split()) for s in tg_sentences[:2]) if tg_sentences else None
     exit_rule = " ".join(" ".join(s.split()) for s in ex_sentences[:2]) if ex_sentences else None
-    condition_blocks = _normalise_entry_blocks(sentences, condition_present)
+    condition_blocks = _normalise_entry_blocks(sentences, condition_present, prose)
     return {
         "has_entry": has_entry,
         "has_entry_action": bool(entry_sentences),

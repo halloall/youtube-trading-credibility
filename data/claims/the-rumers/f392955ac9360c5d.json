@@ -1,0 +1,74 @@
+{
+  "claim_id": "f392955ac9360c5d",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "V5Y43HLmJT0",
+  "source_url": "https://www.youtube.com/watch?v=V5Y43HLmJT0",
+  "published_at": null,
+  "title": "The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)",
+  "language": "en",
+  "quoted_text": "And it works the exact same way in reverse. For short selling, we want to see three to five green candlesticks in a row straight into the previous high-end liquidity area, aka our sucker move. So, our confirmation happens after we see one red candlestick first closing red and then the entry happens below that red candlesticks low with stop-loss slightly above.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, our confirmation happens after we see one red candlestick first closing red and then the entry happens below that red candlesticks low with stop-loss slightly above.",
+  "exit_rule": "For short selling, we want to see three to five green candlesticks in a row straight into the previous high-end liquidity area, aka our sucker move.",
+  "stop_rule": "So, our confirmation happens after we see one red candlestick first closing red and then the entry happens below that red candlesticks low with stop-loss slightly above.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10416,
+    12778
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For short selling, we want to see three to five green candlesticks in a row straight into the previous high-end liquidity area, aka our sucker move."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, our confirmation happens after we see one red candlestick first closing red and then the entry happens below that red candlesticks low with stop-loss slightly above."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

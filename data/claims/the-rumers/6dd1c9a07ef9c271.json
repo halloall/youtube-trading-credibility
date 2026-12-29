@@ -1,0 +1,61 @@
+{
+  "claim_id": "6dd1c9a07ef9c271",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "LM2AEAKrfDQ",
+  "source_url": "https://www.youtube.com/watch?v=LM2AEAKrfDQ",
+  "published_at": "2026-11-07T15:30:12Z",
+  "title": "Once You Master Liquidity, You’ll Stop Making Dumb Trades",
+  "language": "en",
+  "quoted_text": "So, I want to take this position and then increase it to 1 million shares short. So, in order to do this, obviously the math is really easy. I need 500,000 more short shares to get this position filled. Now, I don't need just 500,000 shares cuz you may look at a volume graph at the bottom and say, \"Wow, there's tons of shares being traded.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, I want to take this position and then increase it to 1 million shares short. I need 500,000 more short shares to get this position filled.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, I don't need just 500,000 shares cuz you may look at a volume graph at the bottom and say, \"Wow, there's tons of shares being traded."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

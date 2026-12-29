@@ -1,0 +1,83 @@
+{
+  "claim_id": "95e17f2d43714004",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "58ca97c432a4182c",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/implementing-python-technical-indicators-for-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Implementing Python Technical Indicators for Trading",
+  "language": "en",
+  "quoted_text": "plt.axhline(30, linestyle='--', alpha=0.5, color='blue') plt.plot(data[data['Position_RSI'] == 1].index, data['RSI_14'][data['Position_RSI'] == 1], '^', markersize=10, color='green', lw=0, label='Buy Signal') plt.plot(data[data['Position_RSI'] == -1].index, data['RSI_14'][data['Position_RSI'] == -1], 'v', markersize=10, color='red', lw=0, label='Sell Signal') plt.title('RSI Strategy') plt.legend()",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "plt.plot(data[data['Position_RSI'] == 1].index, data['RSI_14'][data['Position_RSI'] == 1], '^', markersize=10, color='green', lw=0, label='Buy Signal') plt.plot(data[data['Position_RSI'] == -1].index, data['RSI_14'][data['Position_RSI'] == -1], 'v', markersize=10, color='red', lw=0, label='Sell Signal')",
+  "exit_rule": "plt.plot(data[data['Position_RSI'] == -1].index, data['RSI_14'][data['Position_RSI'] == -1], 'v', markersize=10, color='red', lw=0, label='Sell Signal')",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5273,
+    7671
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "plt.plot(data[data['Position_RSI'] == 1].index, data['RSI_14'][data['Position_RSI'] == 1], '^', markersize=10, color='green', lw=0, label='Buy Signal')"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "plt.plot(data[data['Position_RSI'] == -1].index, data['RSI_14'][data['Position_RSI'] == -1], 'v', markersize=10, color='red', lw=0, label='Sell Signal')"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "plt.plot(data[data['Position_RSI'] == -1].index, data['RSI_14'][data['Position_RSI'] == -1], 'v', markersize=10, color='red', lw=0, label='Sell Signal')"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

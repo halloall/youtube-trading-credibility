@@ -1,0 +1,52 @@
+{
+  "claim_id": "dfa5b692d098f8ec",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "50a1bea7a54c4170",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-9-the-reckoning",
+  "published_at": "2026-11-25T08:02:58Z",
+  "title": "The Part Time Trader · Part 9: The Reckoning",
+  "language": "en",
+  "quoted_text": "The Australian model was built carefully. The factor was chosen once, early, and confirmed many ways: none of sixty random draws matched its return. The risk framework around it (regime, exits, position count) was then selected from roughly four hundred in-sample configurations. In sample: MAR 0.70. Out of sample, from 2018 to present: MAR 0.13, behind a passive total-return index.",
+  "asset_class": "equity",
+  "assets": [
+    "MAR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The risk framework around it (regime, exits, position count) was then selected from roughly four hundred in-sample configurations.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The risk framework around it (regime, exits, position count) was then selected from roughly four hundred in-sample configurations.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "MAR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

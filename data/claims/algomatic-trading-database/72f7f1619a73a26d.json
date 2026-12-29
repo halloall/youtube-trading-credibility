@@ -1,0 +1,78 @@
+{
+  "claim_id": "72f7f1619a73a26d",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "8cd2d77446ebc0bc",
+  "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
+  "published_at": "2025-05-28T10:30:53Z",
+  "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+  "language": "en",
+  "quoted_text": "The current day's linear regression slope is higher than yesterday's. Yesterday's linear regression slope is lower than the day before yesterday 's. 3. Add this entry filter on top: the current day's candle is red. 4. If all the above conditions are met, enter a long position at market. You can use this extra parameter but in my opinion, it’s not necessary:",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Add this entry filter on top: the current day's candle is red. If all the above conditions are met, enter a long position at market.",
+  "exit_rule": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100. Exit the trade when the price closes above 5-period moving average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    694,
+    3056
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Add this entry filter on top: the current day's candle is red."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

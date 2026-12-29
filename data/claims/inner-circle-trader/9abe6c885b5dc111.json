@@ -1,0 +1,59 @@
+{
+  "claim_id": "9abe6c885b5dc111",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "N3qz13Hl-gg",
+  "source_url": "https://www.youtube.com/watch?v=N3qz13Hl-gg",
+  "published_at": null,
+  "title": "Analysis Delivering On NQ",
+  "language": "en",
+  "quoted_text": "Nailed it. So, a close below that would warrant further movement lower. For the folks that are wondering if I would have taken a short, where would I have taken it? As soon as it went above here and went lower, the next tap into that there, that's on that candle right about there is where I would have went in short.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "For the folks that are wondering if I would have taken a short, where would I have taken it? As soon as it went above here and went lower, the next tap into that there, that's on that candle right about there is where I would have went in short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, a close below that would warrant further movement lower."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

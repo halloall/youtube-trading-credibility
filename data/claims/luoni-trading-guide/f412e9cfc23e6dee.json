@@ -1,0 +1,87 @@
+{
+  "claim_id": "f412e9cfc23e6dee",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "pIc7mHp7kUk",
+  "source_url": "https://www.youtube.com/watch?v=pIc7mHp7kUk",
+  "published_at": "2026-12-25T03:50:53Z",
+  "title": "12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？",
+  "language": "zh-Hans",
+  "quoted_text": "落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在 这个地方到时候再去进场结果还是非常准啊测试到引线但是有一个点就比较那个什么了比较考验了就是你在这挂了 个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 你好吧就止损天天在讲啊一定要离开这样的一些关键的位置给他来一点空间啊然后再一个就是回来之后我们底下继 续做多嘛我现在来看今天还没测试到直接反弹这里可能机会不太多了啊不太多了要会越振越要回越震越窄那这一片",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在 这个地方到时候再去进场结果还是非常准啊测试到引线但是有一个点就比较那个什么了比较考验了就是你在这挂了",
+  "exit_rule": null,
+  "stop_rule": "个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 你好吧就止损天天在讲啊一定要离开这样的一些关键的位置给他来一点空间啊然后再一个就是回来之后我们底下继",
+  "target_rule": "多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1958
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

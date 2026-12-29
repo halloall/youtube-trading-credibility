@@ -1,0 +1,74 @@
+{
+  "claim_id": "f14f32f241156d69",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "xpH0wDANtmM",
+  "source_url": "https://www.youtube.com/watch?v=xpH0wDANtmM",
+  "published_at": null,
+  "title": "Trading NFP Thursday High Resistance Liquidity Runs",
+  "language": "en",
+  "quoted_text": "How are you? I hope you're doing well. So, I'm going to be looking to go short here. I'm going to give it a chance to see if we can tap into that new week opening gap low. I'd prefer to get a short there or at least start one there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, I'm going to be looking to go short here.",
+  "exit_rule": null,
+  "stop_rule": "and the stop loss will be just north of the high of that new week opening gap.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1258
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I'm going to give it a chance to see if we can tap into that new week opening gap low."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "and the stop loss will be just north of the high of that new week opening gap."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.0,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

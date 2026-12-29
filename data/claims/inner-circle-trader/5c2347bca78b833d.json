@@ -1,0 +1,67 @@
+{
+  "claim_id": "5c2347bca78b833d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "z5ytUvVeUoQ",
+  "source_url": "https://www.youtube.com/watch?v=z5ytUvVeUoQ",
+  "published_at": null,
+  "title": "ICT 2026 Forex & Futures Commentary \\ February 17, 2026",
+  "language": "en",
+  "quoted_text": "That remains to be seen. Near-term sell-side liquidity rests here. Buy side is here. Uh I could make a case for both sides. So, whether it's bullish or bearish, if I can see both sides potentially panning out, that is not high probability conditions by my definition.",
+  "asset_class": "fx",
+  "assets": [
+    "DXY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy side is here.",
+  "exit_rule": "Near-term sell-side liquidity rests here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2073,
+    4340
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "DXY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, whether it's bullish or bearish, if I can see both sides potentially panning out, that is not high probability conditions by my definition."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "d8db5c4844075d6c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "HFWqQelvrJw",
+  "source_url": "https://www.youtube.com/watch?v=HFWqQelvrJw",
+  "published_at": null,
+  "title": "ICT Price Action Chronicles - MOC Crushing The Buying & Selling Pressure Myth",
+  "language": "en",
+  "quoted_text": "You can use this sell side. You can use this sell side. But before you get to this sell side, look at this. Right in there, it's a beautiful little buy side and balance sell side inefficiency. And if we think it's going to come down and take out these relative equal lows that are all the same price, then this could potentially become what?",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Right in there, it's a beautiful little buy side and balance sell side inefficiency.",
+  "exit_rule": "You can use this sell side. You can use this sell side.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20575,
+    22916
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And if we think it's going to come down and take out these relative equal lows that are all the same price, then this could potentially become what?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

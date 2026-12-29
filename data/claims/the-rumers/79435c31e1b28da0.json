@@ -1,0 +1,71 @@
+{
+  "claim_id": "79435c31e1b28da0",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "bojw33VZYHk",
+  "source_url": "https://www.youtube.com/watch?v=bojw33VZYHk",
+  "published_at": null,
+  "title": "The One Trading Indicator I Will Use For Life",
+  "language": "en",
+  "quoted_text": "So instead of chasing a trend and chasing the breakout, now we're going to be looking for a very specific signs of exhaustion. And we're going to be looking to trade that reversal to the downside. So in this case, we're going to be looking for short entries. And the reason why this works so well is because institutional traders know that they are not chasing the top of the range.",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR",
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "So in this case, we're going to be looking for short entries.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2664,
+    5046
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So instead of chasing a trend and chasing the breakout, now we're going to be looking for a very specific signs of exhaustion."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

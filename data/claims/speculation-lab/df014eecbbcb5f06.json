@@ -1,0 +1,87 @@
+{
+  "claim_id": "df014eecbbcb5f06",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3CIXqdKrEaE",
+  "source_url": "https://www.youtube.com/watch?v=3CIXqdKrEaE",
+  "published_at": null,
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！！这可是一年赚了554万美元，总盈利超过1500万美元的顶级交易员，太难得了这！！！",
+  "language": "zh-Hans",
+  "quoted_text": "高开 开盘才十几分钟 他就买了将近一千张看跌期权 这种期权价格跌了才赚钱 结果价格一路往上涨 他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万 那个月他晒出来的对账单上 一共亏了一百三十九万美元 他复盘发现 九月大部分都是坏单子 比如带着偏见进场 不按计划 甚至没有严格遵守止损 计划写好后就等美东时间九点半开盘 北京时间夏天是晚上九点半 冬天是十点半 开盘头几分钟先别动 这时候成交太快 谁也看不清是谁在买谁在卖 至少要等七到十分钟",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "那个月他晒出来的对账单上 一共亏了一百三十九万美元 他复盘发现 九月大部分都是坏单子 比如带着偏见进场",
+  "exit_rule": "出场有两个信号 一是价格跌到当天的最低点 或者跌回开盘价附近 二是突然出现一根很长的大阴线 价格连着几根大阴线一下就砸下去 就先平掉一大半 跌得这么急 后面多半要横一阵 等价格横住 下面开始有人买",
+  "stop_rule": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万",
+  "target_rule": "对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1272,
+    2514
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "points",
+      "text": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,64 @@
+{
+  "claim_id": "8fcc1cc3faaeea5c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "DRTvbkKmuAw",
+  "source_url": "https://www.youtube.com/watch?v=DRTvbkKmuAw",
+  "published_at": null,
+  "title": "Part 1 \\ High Precision Secrets To Intraday Price Action",
+  "language": "en",
+  "quoted_text": "If you don't have this on your chart, you ain't going to know how high can it go above that buy side? How high can it go? You see how keeping reference points that are specific to days of the week, times of the day, new day opening gaps from last week allow me to pinpoint the high of the day and short it right there. But if you don't have that information, how's it useful to you? It's not.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If you don't have this on your chart, you ain't going to know how high can it go above that buy side?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    35260,
+    37652
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If you don't have this on your chart, you ain't going to know how high can it go above that buy side?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

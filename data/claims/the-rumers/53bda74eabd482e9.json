@@ -1,0 +1,75 @@
+{
+  "claim_id": "53bda74eabd482e9",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "XBOGd67BJks",
+  "source_url": "https://www.youtube.com/watch?v=XBOGd67BJks",
+  "published_at": null,
+  "title": "If You Only Have $50, Do This Every Morning (The 3R Rule)",
+  "language": "en",
+  "quoted_text": "Correct me if I'm wrong, this looks like a breakout to me, right? You broke the top of the early morning range, got a couple of powerful blue bars moving up. This looks like a buy. But, not so fast. What did we determine from the 50-day moving average?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "This looks like a buy.",
+  "exit_rule": null,
+  "stop_rule": "And in order to prevent that we don't accidentally get stopped out like we did in the first example, our stop loss should, technically, if we're using technical analysis, technically be placed below the low of the day, the strongest buyer.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13212,
+    15464
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Correct me if I'm wrong, this looks like a breakout to me, right?"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And in order to prevent that we don't accidentally get stopped out like we did in the first example, our stop loss should, technically, if we're using technical analysis, technically be placed below the low of the day, the strongest buyer."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

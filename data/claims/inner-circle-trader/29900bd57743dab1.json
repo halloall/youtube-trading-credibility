@@ -1,0 +1,76 @@
+{
+  "claim_id": "29900bd57743dab1",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rbNhlJSXDaA",
+  "source_url": "https://www.youtube.com/watch?v=rbNhlJSXDaA",
+  "published_at": null,
+  "title": "Enigma FVG Projections & Protractions & Review \\ June 27, 2026",
+  "language": "en",
+  "quoted_text": "I teach an extreme and then I teach the low hanging fruit objective. So in between that's where the story is going to be the clearest which is why consequent encroachment mean threshold when we're watching real order flow without looking at the number of contracts that were bought and sold at specific price levels because it doesn't make a difference.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So in between that's where the story is going to be the clearest which is why consequent encroachment mean threshold when we're watching real order flow without looking at the number of contracts that were bought and sold at specific price levels because it doesn't make a difference.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And it's in the direction of the terminus or target I outlined for us to be observing which is that 101.977 level right here because we've had a nice run and we only had one down closed candle since the series of that move off of that inversion fair value got there.",
+  "risk_rule": null,
+  "filters": [
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5650,
+    8003
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So in between that's where the story is going to be the clearest which is why consequent encroachment mean threshold when we're watching real order flow without looking at the number of contracts that were bought and sold at specific price levels because it doesn't make a difference."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And it's in the direction of the terminus or target I outlined for us to be observing which is that 101.977 level right here because we've had a nice run and we only had one down closed candle since the series of that move off of that inversion fair value got there."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

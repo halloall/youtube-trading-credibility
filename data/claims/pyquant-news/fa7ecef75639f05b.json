@@ -1,0 +1,61 @@
+{
+  "claim_id": "fa7ecef75639f05b",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "0d63f6e34d4a375c",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/become-quant-trader-python-real-code",
+  "published_at": "2026-08-23T08:04:13Z",
+  "title": "PyQuant News: How to become a quant trader with Python and real code",
+  "language": "en",
+  "quoted_text": "A strategy that trades 200 times a year needs to clear those costs on every trade. For a rough estimate, subtract a small fee whenever the position changes. The expression signal.diff().abs() marks entries and exits, so multiplying it by 0.001 applies an estimated 0.1% cost each time. Add that to your code and watch the results shift. They check more than return.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The expression signal.diff().abs() marks entries and exits, so multiplying it by 0.001 applies an estimated 0.1% cost each time.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The expression signal.diff().abs() marks entries and exits, so multiplying it by 0.001 applies an estimated 0.1% cost each time.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "A strategy that trades 200 times a year needs to clear those costs on every trade. The expression signal.diff().abs() marks entries and exits, so multiplying it by 0.001 applies an estimated 0.1% cost each time.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 0.1,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The expression signal.diff().abs() marks entries and exits, so multiplying it by 0.001 applies an estimated 0.1% cost each time."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

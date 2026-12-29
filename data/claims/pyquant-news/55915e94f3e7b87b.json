@@ -8,7 +8,7 @@
   "published_at": "2026-04-01T02:15:52Z",
   "title": "PyQuant News: Trading Options Around Earnings Announcements",
   "language": "en",
-  "quoted_text": "Suppose a trader buys a straddle on a stock trading at $100, purchasing a $100 call and a $100 put. If the stock jumps to $120, the call option might increase significantly in value, while the put option's value might decrease, but the overall position could still be profitable due to the call's gains. Strangle: Similar to a straddle but involves buying out-of-the-money call and put options.",
+  "quoted_text": "If the stock jumps to $120, the call option might increase significantly in value, while the put option's value might decrease, but the overall position could still be profitable due to the call's gains. Strangle: Similar to a straddle but involves buying out-of-the-money call and put options. This approach is less expensive but requires a more substantial price movement to be profitable.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -37,13 +37,22 @@
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This approach is less expensive but requires a more substantial price movement to be profitable."
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.1,
+  "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

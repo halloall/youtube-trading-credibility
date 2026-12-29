@@ -1,0 +1,85 @@
+{
+  "claim_id": "942d13f4d14ab7bc",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "HaII6-a5jhM",
+  "source_url": "https://www.youtube.com/watch?v=HaII6-a5jhM",
+  "published_at": null,
+  "title": "孙正义日思夜想的男人，日本史上最传奇的人物 BNF，日内交易之神的超燃纪录片！！靠一套方法赚到210亿 + 拿下多栋商业楼盘 + 19家上市集团股东！#bnf #小手川隆 #日内交易",
+  "language": "zh-Hans",
+  "quoted_text": "这是泡沫破裂之后 这个指数最低的一次收盘 但他没有动 第二天上午 十月二十八日 日经跌到七千一百点附近 他一口气买了进去 他没有把筹码押在某一只股票上 而是反过来 在跌得最惨的股票里 同时买入约九十家公司 电机、银行、商社、汽车 用他自己的话说：什么都买 总仓位规模：六十多亿日元 很明显 他不是赌博 如果你相信整个市场跌过头了 那么正确的做法不是去猜哪一只会先弹起来 而是把整个市场买下来",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "在跌得最惨的股票里 同时买入约九十家公司 电机、银行、商社、汽车 用他自己的话说：什么都买",
+  "exit_rule": null,
+  "stop_rule": "是止损还是留到下次开盘 他判断这套形态过去一直有效 于是选择了持有 但这一次日本会跌得比别的市场更狠",
+  "target_rule": "而是已经过期 于是他把日经里每一个板块的乖离率目标 重新算了一遍 十月二十七日 日经收在七千一百六十二点",
+  "risk_rule": "总仓位规模：六十多亿日元 很明显",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这是泡沫破裂之后 这个指数最低的一次收盘 但他没有动 第二天上午",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3666,
+    5506
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这是泡沫破裂之后 这个指数最低的一次收盘 但他没有动 第二天上午"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "是止损还是留到下次开盘 他判断这套形态过去一直有效 于是选择了持有 但这一次日本会跌得比别的市场更狠"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "而是已经过期 于是他把日经里每一个板块的乖离率目标 重新算了一遍 十月二十七日 日经收在七千一百六十二点"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

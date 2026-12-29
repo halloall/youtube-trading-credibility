@@ -1,0 +1,67 @@
+{
+  "claim_id": "9dae3f8042a8c7ad",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "28e4936f5a05cb54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq",
+  "published_at": "2026-10-01T07:19:05Z",
+  "title": "We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best",
+  "language": "en",
+  "quoted_text": "Does It Still Work If We Wait Until the Next Open? There is another practical issue with the original setup. The signal is based on the closing Williams %R reading, yet the primary backtest buys at that same close. That naturally raises the question: What happens if we wait until the next day’s open?",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The signal is based on the closing Williams %R reading, yet the primary backtest buys at that same close.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3134,
+    5438
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Does It Still Work If We Wait Until the Next Open?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

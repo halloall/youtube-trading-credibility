@@ -1,0 +1,61 @@
+{
+  "claim_id": "ed758a1075a97ced",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "7c33add857da9d40",
+  "source_url": "https://algoadvantage.substack.com/p/055-toby-crabel-short-term-futures",
+  "published_at": "2026-08-14T01:08:06Z",
+  "title": "055 - Toby Crabel - Short-Term Futures Trading with Size!",
+  "language": "en",
+  "quoted_text": "Sit with that. The author of Day Trading with Short Term Price Patterns and Intraday Breakouts, the book that gave retail traders the ORB (Opening Range Break-Out), the NR4 (Narrow Range in 4) and the NR7, and which now sells for around $1,500 second hand, is the one telling you the trade has decayed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "Range",
+  "entry_rule": null,
+  "exit_rule": "The author of Day Trading with Short Term Price Patterns and Intraday Breakouts, the book that gave retail traders the ORB (Opening Range Break-Out), the NR4 (Narrow Range in 4) and the NR7, and which now sells for around $1,500 second hand, is the one telling you the trade has decayed.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The author of Day Trading with Short Term Price Patterns and Intraday Breakouts, the book that gave retail traders the ORB (Opening Range Break-Out), the NR4 (Narrow Range in 4) and the NR7, and which now sells for around $1,500 second hand, is the one telling you the trade has decayed."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

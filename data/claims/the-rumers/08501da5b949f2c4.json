@@ -1,0 +1,73 @@
+{
+  "claim_id": "08501da5b949f2c4",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lUr32iqWHz8",
+  "source_url": "https://www.youtube.com/watch?v=lUr32iqWHz8",
+  "published_at": null,
+  "title": "My Simple 3-Step Swing Strategy",
+  "language": "en",
+  "quoted_text": "going to see how a good setup versus a bad setup looks like as we can see the price did not reach this Zone at all therefore I do not have a trade I would not enter here at the bottom a short trade because this is very low and I'm risking that if buyers step in and start buying this dip I'm going to get stopped out and I do not have a good risk versus reward and these",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I do not have a trade I would not enter here at the bottom a short trade because this is very low and I'm risking that if buyers step in and start buying this dip I'm going to get stopped out and I do not have a good risk versus reward and these",
+  "exit_rule": null,
+  "stop_rule": "this Zone here and place my stop loss above targeting this previous low on the 1 hour chart let me show you how that would",
+  "target_rule": null,
+  "risk_rule": "I do not have a trade I would not enter here at the bottom a short trade because this is very low and I'm risking that if buyers step in and start buying this dip I'm going to get stopped out and I do not have a good risk versus reward and these",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13414,
+    15784
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "going to see how a good setup versus a bad setup looks like as we can see the price did not reach this Zone at all therefore"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "this Zone here and place my stop loss above targeting this previous low on the 1 hour chart let me show you how that would"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

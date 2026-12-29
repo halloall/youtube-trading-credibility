@@ -1,0 +1,68 @@
+{
+  "claim_id": "1093b8f440f2bfc5",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "lANSXWlbINE",
+  "source_url": "https://www.youtube.com/watch?v=lANSXWlbINE",
+  "published_at": null,
+  "title": "The Day Trading Strategy I Use for SNIPER ENTRIES",
+  "language": "en",
+  "quoted_text": "This right here was the low of the candlestick and it looked red. But eventually buyers stepped in before the close and start buying up the price and it closed with a long wick and at the high right here. So basically this is giving us the clue that there are more committed buyers stepping in and again if this happens right around that key zone this is our sign that we can enter the trade.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "ES"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But eventually buyers stepped in before the close and start buying up the price and it closed with a long wick and at the high right here. So basically this is giving us the clue that there are more committed buyers stepping in and again if this happens right around that key zone this is our sign that we can enter the trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8359,
+    10751
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But eventually buyers stepped in before the close and start buying up the price and it closed with a long wick and at the high right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

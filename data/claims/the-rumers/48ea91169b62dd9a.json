@@ -1,0 +1,88 @@
+{
+  "claim_id": "48ea91169b62dd9a",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "l0j1irTKIUw",
+  "source_url": "https://www.youtube.com/watch?v=l0j1irTKIUw",
+  "published_at": null,
+  "title": "The ONLY INDICATOR I Use Everyday",
+  "language": "en",
+  "quoted_text": "Again, this should be very easy for everyone who's watching. Is the current price above the 9 EMA or is the current price below the 9 EMA? It is above the 9 EMA, and that means what? We want to buy, remain buy, continue buying, never think about selling until that asset has crossed the 9 EMA again. So, what I'm going to do like I did the last time is we would just buy this right here.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We want to buy, remain buy, continue buying, never think about selling until that asset has crossed the 9 EMA again. So, what I'm going to do like I did the last time is we would just buy this right here.",
+  "exit_rule": "You can see that if you just not fast enough, which is understandable when you first start out trading, the 9 EMA can cover for a lot of your mistakes.",
+  "stop_rule": "Now, in this case the stop loss would move to the low of the day, but I just want you to watch the candles first and foremost.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12583,
+    14970
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Is the current price above the 9 EMA or is the current price below the 9 EMA?"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now, in this case the stop loss would move to the low of the day, but I just want you to watch the candles first and foremost."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You can see that if you just not fast enough, which is understandable when you first start out trading, the 9 EMA can cover for a lot of your mistakes."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

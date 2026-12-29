@@ -1,0 +1,73 @@
+{
+  "claim_id": "1d21bc200ed58c03",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pcYO-yzAtrQ",
+  "source_url": "https://www.youtube.com/watch?v=pcYO-yzAtrQ",
+  "published_at": null,
+  "title": "The OPEN CANDLE REVERSAL Strategy I Use Every Morning",
+  "language": "en",
+  "quoted_text": "Now, if it just kind of remounts and pops through the high, I'm not looking to to trade this. It's too high for me because we're almost 400 points in the green here. So, I'm I'm I'm definitely not going to buy it here. We'll have to go find something else. So, I'll come back a little bit later.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, I'm I'm I'm definitely not going to buy it here.",
+  "exit_rule": null,
+  "stop_rule": "You could stop out above the high here, but let's go ahead and stay with a very tight risk.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22727,
+    25022
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if it just kind of remounts and pops through the high, I'm not looking to to trade this."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You could stop out above the high here, but let's go ahead and stay with a very tight risk."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

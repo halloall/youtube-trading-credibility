@@ -1,0 +1,64 @@
+{
+  "claim_id": "af8f9d297cb012cf",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "dmHSwlmS9iY",
+  "source_url": "https://www.youtube.com/watch?v=dmHSwlmS9iY",
+  "published_at": null,
+  "title": "The Week In The Life Cycle Of Price",
+  "language": "en",
+  "quoted_text": "Look what it's doing. More specifically, look what it's not doing. the low of this candlestick here failed on Tuesday to trade to the buy side of balance sell side and efficiency high which was this candlestick's low. So let's take a closer look at it. So on this day here on Thursday, how can we know this is going to be a large range day?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "the low of this candlestick here failed on Tuesday to trade to the buy side of balance sell side and efficiency high which was this candlestick's low.",
+  "exit_rule": "the low of this candlestick here failed on Tuesday to trade to the buy side of balance sell side and efficiency high which was this candlestick's low.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19389,
+    21729
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the low of this candlestick here failed on Tuesday to trade to the buy side of balance sell side and efficiency high which was this candlestick's low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "780c6e2f8a8f38f9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "F8s_vfK9HaM",
+  "source_url": "https://www.youtube.com/watch?v=F8s_vfK9HaM",
+  "published_at": null,
+  "title": "Trade Management & Removing The Need To Be Right",
+  "language": "en",
+  "quoted_text": "That shifts in my favor if we can get down below this inversion fair value gap or what I would like to see behave as such. >> This is a buy side of balance, sell side efficiency here. I'm going to take this buy side level I had a stop loss off. I'm going to take that off the chart. We have this little gap here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": ">> This is a buy side of balance, sell side efficiency here. I'm going to take this buy side level I had a stop loss off.",
+  "exit_rule": "If it's too much for you to breathe and you have anxiety and you have heart palpitations or you start to get snappy with your wife or you feel like you're going to kick the dog or something like that, God forbid, then simply close the trade.",
+  "stop_rule": "But you know, it's still close to my stop loss.",
+  "target_rule": "[laughter] And 40% is going to go to my terminus target at new week opening gap.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    32909,
+    35221
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "That shifts in my favor if we can get down below this inversion fair value gap or what I would like to see behave as such."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "But you know, it's still close to my stop loss."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 40.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "[laughter] And 40% is going to go to my terminus target at new week opening gap."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

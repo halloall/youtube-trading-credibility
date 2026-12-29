@@ -38,23 +38,14 @@
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "When traders target a price they often buy or sell the asset when the price gets \"too far\" from that target price hoping it will revert back."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.15,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

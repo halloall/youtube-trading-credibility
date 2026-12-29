@@ -1,0 +1,66 @@
+{
+  "claim_id": "c3922f2ec9d7f7b8",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "e6XwTK4hVqI",
+  "source_url": "https://www.youtube.com/watch?v=e6XwTK4hVqI",
+  "published_at": null,
+  "title": "Reviewing High Resistance Liquidity Run Conditions - July 21, 2026",
+  "language": "en",
+  "quoted_text": "Uh I went short looking for this and then looking for these relative equal lows right here. So, again, annotate that. And then the best case scenario is to see if it can gravitate down into half gap. So, consequent encroachment of regular trading hours opening range gap. That says bias to draw towards that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Uh I went short looking for this and then looking for these relative equal lows right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1350,
+    3658
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, consequent encroachment of regular trading hours opening range gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

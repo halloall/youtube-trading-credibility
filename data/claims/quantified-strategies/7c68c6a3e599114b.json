@@ -1,0 +1,81 @@
+{
+  "claim_id": "7c68c6a3e599114b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "8d8c2101c52595d0",
+  "source_url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "published_at": "2026-11-23T10:17:17Z",
+  "title": "65 SPY Trading Strategies (Settings, Rules And Backtests)",
+  "language": "en",
+  "quoted_text": "Mean reversion and pullbacks 1. RSI pullback with a previous-high exit A sharply oversold RSI reading can flag a promising dip, but it doesn’t tell you when the rebound has run its course. This setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit). The close-entry test averaged 0.8% per trade, dropping to 0.6% with entry at the next open.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit). The close-entry test averaged 0.8% per trade, dropping to 0.6% with entry at the next open.",
+  "exit_rule": "RSI pullback with a previous-high exit This setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The close-entry test averaged 0.8% per trade, dropping to 0.6% with entry at the next open.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.8%",
+      "0.6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1235,
+    3618
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "This setup buys weakness and waits for SPY to close above the previous session’s high (the QS"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit)."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

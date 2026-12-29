@@ -1,0 +1,89 @@
+{
+  "claim_id": "e5d6b91031b6ced9",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3CIXqdKrEaE",
+  "source_url": "https://www.youtube.com/watch?v=3CIXqdKrEaE",
+  "published_at": null,
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！！这可是一年赚了554万美元，总盈利超过1500万美元的顶级交易员，太难得了这！！！",
+  "language": "zh-Hans",
+  "quoted_text": "三次都被卖了下来 那一百美元上下就是一块供给区 说明上面一直有人等着卖 这块地方得是最近几个交易日一直管用的才算数 当天的开盘价也算一个关键价位 最后把几种走法写下来 每一种都写清楚看到什么才进场 比如今天要是低开 开盘以后又涨回一百美元那块供给区 就在那里找做空的机会 想好了做空 还得逼自己写出一条该做多的理由 免得只盯着一边 这一条 是他亏了一百多万美元才买来的经验 二零二五年八月 他一个月赚了九十四万美元 信心很足 到了九月 他认定大盘要跌 就只想找空单 9 月 18 日 美联储刚降完息 SPY",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "当天的开盘价也算一个关键价位 最后把几种走法写下来 每一种都写清楚看到什么才进场 比如今天要是低开 开盘以后又涨回一百美元那块供给区 就在那里找做空的机会 想好了做空 还得逼自己写出一条该做多的理由",
+  "exit_rule": "出场有两个信号 一是价格跌到当天的最低点 或者跌回开盘价附近 二是突然出现一根很长的大阴线 价格连着几根大阴线一下就砸下去 就先平掉一大半 跌得这么急 后面多半要横",
+  "stop_rule": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万 带着很大的成交量砸下来 这往往是做多的人止损一起被打掉了 是这一波的最后一跌 后面很容易弹回来",
+  "target_rule": "对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "三次都被卖了下来 那一百美元上下就是一块供给区 说明上面一直有人等着卖 这块地方得是最近几个交易日一直管用的才算数 免得只盯着一边 这一条 是他亏了一百多万美元才买来的经验 二零二五年八月 他一个月赚了九十四万美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1018,
+    2271
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "5m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "当天的开盘价也算一个关键价位 最后把几种走法写下来 每一种都写清楚看到什么才进场 比如今天要是低开"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "points",
+      "text": "他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

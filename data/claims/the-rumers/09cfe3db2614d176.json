@@ -1,0 +1,72 @@
+{
+  "claim_id": "09cfe3db2614d176",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "R7XkHW9i65g",
+  "source_url": "https://www.youtube.com/watch?v=R7XkHW9i65g",
+  "published_at": null,
+  "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+  "language": "en",
+  "quoted_text": "Therefore, I don't care what the market does after that. I would just going to draw my box the next day. Now, remember, I entered here a short and closed around the lows. And so the next day, as soon as I'm on my trading desk again, ready to wait for the market to open, I'm going to go through the exact same process. I'm going to box in that previous day's high and low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now, remember, I entered here a short and closed around the lows.",
+  "exit_rule": null,
+  "stop_rule": "Okay, so the market is breaking further lower and I'm going to move my stop loss exactly where my entry is slightly below and so I'm out of the risk in case we see more choppiness and the market reverses.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12576,
+    14948
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And so the next day, as soon as I'm on my trading desk again, ready to wait for the market to open, I'm going to go through the exact same process."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Okay, so the market is breaking further lower and I'm going to move my stop loss exactly where my entry is slightly below and so I'm out of the risk in case we see more choppiness and the market reverses."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

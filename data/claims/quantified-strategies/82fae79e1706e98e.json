@@ -43,11 +43,20 @@
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Compare returns for identical entries under different exits to learn whether the rebound arrives promptly or only after a longer wait."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
-  "confidence": 0.3,
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

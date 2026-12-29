@@ -1,0 +1,61 @@
+{
+  "claim_id": "8521f603fd2dba34",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "PP1-i0ti_tQ",
+  "source_url": "https://www.youtube.com/watch?v=PP1-i0ti_tQ",
+  "published_at": null,
+  "title": "ICT Price Action Chronicles - Market On Close Macro",
+  "language": "en",
+  "quoted_text": "Hope you're doing well. [sighs] All right. So, I'm going to cover the PM session from Monday, and it's the market on close macro. It's a small little 10-minute window where the market generally produces some of the cleanest little predictable runs in price action for an intraday scalper. Now, I have students that have made this their entire model.",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, I'm going to cover the PM session from Monday, and it's the market on close macro.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I'm going to cover the PM session from Monday, and it's the market on close macro."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

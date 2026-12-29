@@ -37,22 +37,13 @@
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Options on futures are derivative contracts that provide the holder the right, but not the obligation, to buy (call option) or sell (put option) a futures contract at a specified price (strike price) before a certain date (expiration date)."
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.1,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -1,0 +1,66 @@
+{
+  "claim_id": "aa5d16c009b65ed8",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "Gd5AiA3fVxY",
+  "source_url": "https://www.youtube.com/watch?v=Gd5AiA3fVxY",
+  "published_at": null,
+  "title": "Why Price Action Is The Language Of The Market",
+  "language": "en",
+  "quoted_text": "And my first entry was on this John Wick candle. Now, another reason I wanted to bring this up is because a lot of you are probably saying, well, what about that John Wick candle? How come he didn't enter on that one? What about that one? Or what about the engulfing right there?",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And my first entry was on this John Wick candle. How come he didn't enter on that one?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21009,
+    23288
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And my first entry was on this John Wick candle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "21659fc761738818",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "djabvhihIM8",
+  "source_url": "https://www.youtube.com/watch?v=djabvhihIM8",
+  "published_at": null,
+  "title": "How New Students Should Start Part 2",
+  "language": "en",
+  "quoted_text": "35 stop is even covered costs, nothing negative on the day on that. And we still be positive because we had 49 handles on the other part and 33 or 32 and 1/2 in the other. So we bumped that other buy side liquidity very shallowly though right here. So it's just a little bit of a uh bump. That's enough, but nonetheless, I'd prefer because of the gap, I'd like to see it put a body up above that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So we bumped that other buy side liquidity very shallowly though right here.",
+  "exit_rule": "35 stop is even covered costs, nothing negative on the day on that.",
+  "stop_rule": "35 stop is even covered costs, nothing negative on the day on that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "35 stop is even covered costs, nothing negative on the day on that."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "35 stop is even covered costs, nothing negative on the day on that."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

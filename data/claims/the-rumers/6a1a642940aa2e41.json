@@ -1,0 +1,75 @@
+{
+  "claim_id": "6a1a642940aa2e41",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "VjXeD-Ez7VM",
+  "source_url": "https://www.youtube.com/watch?v=VjXeD-Ez7VM",
+  "published_at": null,
+  "title": "The Only Day Trading Strategy That Actually Works (Powerful And Proven)",
+  "language": "en",
+  "quoted_text": "It's not like it can't go a little bit lower, like the next bar can't drift down here, and the next bar can't drift down there, right? It's not like it can't sink below that support for a short period of time, sweep liquidity, and then come back up. So you really need that last candle, especially on something so aggressive like this is testing such a deep level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It's not like it can't sink below that support for a short period of time, sweep liquidity, and then come back up.",
+  "exit_rule": null,
+  "stop_rule": "So the stop loss in this case would go right underneath the low of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11961,
+    14325
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "It's not like it can't sink below that support for a short period of time, sweep liquidity, and then come back up."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So the stop loss in this case would go right underneath the low of the day."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "c5cb8d16ccb7cddc",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "Gd5AiA3fVxY",
+  "source_url": "https://www.youtube.com/watch?v=Gd5AiA3fVxY",
+  "published_at": null,
+  "title": "Why Price Action Is The Language Of The Market",
+  "language": "en",
+  "quoted_text": "Now, the question a lot of traders would have is, \"Yeah, but if you get in early, you don't have a signal, your accuracy is going to go down.\" No, it won't. Not when you have the level and the candle. So, this is the way that I would enter this. And if we just kind of move it forward a little bit, that's that's the trade. If you want to wait for a candle closure, here it is.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "TSLA",
+    "GOOGL",
+    "NFLX",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, this is the way that I would enter this.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18059,
+    20436
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Not when you have the level and the candle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

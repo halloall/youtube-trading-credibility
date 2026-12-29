@@ -1,0 +1,81 @@
+{
+  "claim_id": "77c49dd516ddb9d9",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "91194b36b0279496",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/alpaca-stock-trading-python-setup-strategy",
+  "published_at": "2026-08-25T08:03:16Z",
+  "title": "PyQuant News: Alpaca stock trading with Python from setup to strategy",
+  "language": "en",
+  "quoted_text": "Here's a working example that ties everything together. This strategy uses a simple moving average crossover. It calculates two averages of recent closing prices (one short-term, one long-term) and buys when the short-term average crosses above the long-term average. That crossover suggests recent prices are rising faster than the longer trend.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It calculates two averages of recent closing prices (one short-term, one long-term) and buys when the short-term average crosses above the long-term average.",
+  "exit_rule": "The reverse counts as a sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4363,
+    6709
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "It calculates two averages of recent closing prices (one short-term, one long-term) and buys when the short-term average crosses above the long-term average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The reverse counts as a sell signal."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

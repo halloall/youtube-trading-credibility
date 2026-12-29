@@ -1,0 +1,61 @@
+{
+  "claim_id": "f4cad9664d7d1244",
+  "channel": "The Algorithmic Advantage",
+  "channel_id": "web-algoadvantage",
+  "source_type": "blog",
+  "source_id": "01d3ed0c9f6a4e8d",
+  "source_url": "https://algoadvantage.substack.com/p/the-part-time-trader-part-8-dials",
+  "published_at": "2026-11-23T07:26:56Z",
+  "title": "The Part Time Trader · Part 8: Dials, Not Edges",
+  "language": "en",
+  "quoted_text": "The in-sample window (2000–2020) held two of the worst bear markets in a century, so a filter that steps aside below the long-term trend looks like genius there. The holdout (2021 onwards) held a sharp 2022 decline inside a bull market, and a slow trend filter exits after the fall and re-enters late.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "bear market",
+  "entry_rule": "The holdout (2021 onwards) held a sharp 2022 decline inside a bull market, and a slow trend filter exits after the fall and re-enters late.",
+  "exit_rule": "The holdout (2021 onwards) held a sharp 2022 decline inside a bull market, and a slow trend filter exits after the fall and re-enters late.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The holdout (2021 onwards) held a sharp 2022 decline inside a bull market, and a slow trend filter exits after the fall and re-enters late."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

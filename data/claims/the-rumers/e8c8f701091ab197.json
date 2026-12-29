@@ -1,0 +1,72 @@
+{
+  "claim_id": "e8c8f701091ab197",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "6AjE56bzd6U",
+  "source_url": "https://www.youtube.com/shorts/6AjE56bzd6U",
+  "published_at": "2026-10-05T21:21:23Z",
+  "title": "The box theory #trading #daytrading",
+  "language": "en",
+  "quoted_text": "I first go to the daily chart and draw a box around the previous day's high and low. This is my road map and it shows me where smart money is positioned. If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box.",
+  "exit_rule": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box.",
+  "stop_rule": "My entry happens right after the next candlestick crosses the high of the first green candlestick and the stop loss is placed slightly below.",
+  "target_rule": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1426
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "My entry happens right after the next candlestick crosses the high of the first green candlestick and the stop loss is placed slightly below."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

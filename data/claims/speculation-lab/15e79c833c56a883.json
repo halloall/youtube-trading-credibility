@@ -1,0 +1,89 @@
+{
+  "claim_id": "15e79c833c56a883",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "0HmddXBIZU0",
+  "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+  "published_at": null,
+  "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+  "language": "zh-Hans",
+  "quoted_text": "但没有打到他说的防守位三万五千二 他说这一轮还在第一波上涨里 这是第一根深针 三条都满足 针尖之后价格也没有再创新低 按新手标准 1点半在三万六千二百三进 止损放三万五千二 距离百分之二点八五 10除以二点八五是3.5倍 开3.5万U 止盈第一道放在他说的第一个压力位三万七千五 第二道放4万5 两道平均能赚将近百分之十四 是止损的4.9倍 11月11日早上到了三万七千五 先出一半 剩下一半的止损推到开仓价 11月14日上午价格跌回开仓价 剩下的平手出 我们每次开单之前一定先问自己 这一单符不符合开仓逻辑 符合 即使止损了也不算错",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "是止损的4.9倍 11月11日早上到了三万七千五 先出一半 剩下一半的止损推到开仓价 11月14日上午价格跌回开仓价 剩下的平手出 我们每次开单之前一定先问自己 这一单符不符合开仓逻辑 符合 即使止损了也不算错",
+  "exit_rule": "开3.5万U 止盈第一道放在他说的第一个压力位三万七千五 第二道放4万5 两道平均能赚将近百分之十四",
+  "stop_rule": "按新手标准 1点半在三万六千二百三进 止损放三万五千二 距离百分之二点八五 10除以二点八五是3.5倍 是止损的4.9倍 11月11日早上到了三万七千五 先出一半 剩下一半的止损推到开仓价 11月14日上午价格跌回开仓价",
+  "target_rule": "开3.5万U 止盈第一道放在他说的第一个压力位三万七千五 第二道放4万5 两道平均能赚将近百分之十四",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "按新手标准 1点半在三万六千二百三进 止损放三万五千二 距离百分之二点八五 10除以二点八五是3.5倍 开3.5万U 止盈第一道放在他说的第一个压力位三万七千五 第二道放4万5 两道平均能赚将近百分之十四",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 3.5,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之二",
+      "百分之十四",
+      "3.5倍",
+      "4.9倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4223,
+    4634
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "但没有打到他说的防守位三万五千二 他说这一轮还在第一波上涨里 这是第一根深针 三条都满足 针尖之后价格也没有再创新低"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "按新手标准 1点半在三万六千二百三进 止损放三万五千二 距离百分之二点八五 10除以二点八五是3.5倍"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 14.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "开3.5万U 止盈第一道放在他说的第一个压力位三万七千五 第二道放4万5 两道平均能赚将近百分之十四"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

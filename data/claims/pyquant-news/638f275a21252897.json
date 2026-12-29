@@ -1,0 +1,59 @@
+{
+  "claim_id": "638f275a21252897",
+  "channel": "PyQuant News",
+  "channel_id": "web-pyquantnews",
+  "source_type": "blog",
+  "source_id": "79d6ed304f55c751",
+  "source_url": "https://www.pyquantnews.com/free-python-resources/understanding-expectancy-in-algorithmic-trading",
+  "published_at": "2026-03-30T03:37:34Z",
+  "title": "PyQuant News: Understanding Expectancy in Algorithmic Trading",
+  "language": "en",
+  "quoted_text": "Strategy Overview A momentum trading algorithm seeks to capitalize on the continuation of existing market trends. The strategy buys when prices are rising and sells when prices are falling, assuming that trends will persist. Historical Data The algorithm was tested on historical stock price data from the past five years.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The strategy buys when prices are rising and sells when prices are falling, assuming that trends will persist.",
+  "exit_rule": "The strategy buys when prices are rising and sells when prices are falling, assuming that trends will persist.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The algorithm was tested on historical stock price data from the past five years."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

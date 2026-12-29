@@ -1,0 +1,81 @@
+{
+  "claim_id": "aabf672662394194",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "71837f2e9a9ebdd8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies",
+  "published_at": "2025-12-10T09:53:00Z",
+  "title": "50 Moving Average Trading Strategies for Entries and Exits",
+  "language": "en",
+  "quoted_text": "Bitcoin upper-band breakout with middle-average exit The Bitcoin breakout buys strength near the upper band and uses a central average as an exit reference. Its backtest spent about a third of the sample invested yet still suffered a drawdown near 67%. Bitcoin upper-band breakout with middle-average exit study. 30. Bitcoin lower-band short with middle-average exit",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The Bitcoin breakout buys strength near the upper band and uses a central average as an exit reference.",
+  "exit_rule": "Seven-day closing low above the long-term average, with a higher-close exit The higher-close exit is distinct from the Double Seven rule that waits for a rolling closing high.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Its backtest spent about a third of the sample invested yet still suffered a drawdown near 67%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 67.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "67%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8885,
+    11253
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "The Bitcoin breakout buys strength near the upper band and uses a central average as an"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Seven-day closing low above the long-term average, with a higher-close exit"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

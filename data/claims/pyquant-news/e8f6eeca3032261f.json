@@ -63,11 +63,20 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "plt.plot(data[data['Position_MACD'] == -1].index, data['MACD'][data['Position_MACD'] == -1], 'v', markersize=10, color='red', lw=0, label='Sell Signal')"
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, exit or stop.",
-  "confidence": 0.45,
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

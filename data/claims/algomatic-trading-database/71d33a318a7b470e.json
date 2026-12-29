@@ -8,7 +8,7 @@
   "published_at": "2025-09-14T06:30:35Z",
   "title": "How to Create Winning Mean-Reversion Strategies",
   "language": "en",
-  "quoted_text": "Exits could be: Profit targets (take gains once the chosen target is reached) Protective stops (cutting trades if price overshoots too far) Exit Criteria (exit once the mean is touched) 13 Essential Exits for Mean-Reversion Strategies 3. Trend Filters",
+  "quoted_text": "Profit targets (take gains once the chosen target is reached) Protective stops (cutting trades if price overshoots too far) Exit Criteria (exit once the mean is touched) 13 Essential Exits for Mean-Reversion Strategies 3. Trend Filters Trend filters save you from fading strong moves that won’t revert.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -41,11 +41,20 @@
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "13 Essential Exits for Mean-Reversion Strategies"
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.15,
+  "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

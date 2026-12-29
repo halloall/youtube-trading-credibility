@@ -1,0 +1,80 @@
+{
+  "claim_id": "02c4ae01b95ce445",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "28e4936f5a05cb54",
+  "source_url": "https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq",
+  "published_at": "2026-10-01T07:19:05Z",
+  "title": "We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best",
+  "language": "en",
+  "quoted_text": "Buy when Williams %R closes below -90. For the primary test, the trade is entered at that day’s closing price. Exit: Sell when either: Today’s close is above yesterday’s high, or Williams %R closes above -30 The exact same rules were applied to every stock.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "MSFT",
+    "MPWR"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy when Williams %R closes below -90.",
+  "exit_rule": "To avoid tiny samples dominating the ranking, we required at least 100 closed trades for inclusion in the main Top 10.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    383,
+    2644
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Buy when Williams %R closes below -90."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "To avoid tiny samples dominating the ranking, we required at least 100 closed trades for inclusion in the main Top 10."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

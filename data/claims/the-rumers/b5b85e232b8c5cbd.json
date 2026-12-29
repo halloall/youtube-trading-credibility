@@ -1,0 +1,68 @@
+{
+  "claim_id": "b5b85e232b8c5cbd",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "Gd5AiA3fVxY",
+  "source_url": "https://www.youtube.com/watch?v=Gd5AiA3fVxY",
+  "published_at": null,
+  "title": "Why Price Action Is The Language Of The Market",
+  "language": "en",
+  "quoted_text": "I went again right here at that spot and I put in another short. So now that's three times, right? And this one right here is not just a short randomly. So one of the things people will ask is, well, once you break out of that box, what happens? If I kind of move this down, you'll see that this thing ran into the resistance from the day before.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I went again right here at that spot and I put in another short. And this one right here is not just a short randomly.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25089,
+    27435
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So one of the things people will ask is, well, once you break out of that box, what happens?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "03c06e2ad0eb1d38",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "Y7Xb8LjXacI",
+  "source_url": "https://www.youtube.com/watch?v=Y7Xb8LjXacI",
+  "published_at": null,
+  "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
+  "language": "zh-Hans",
+  "quoted_text": "11 日 股票高开百分之四 开在七块六毛八 开盘第一分钟就砸到七块四毛二 正好掉进这一带 第二分钟马上拉了回去 他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后 股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头 他把剩下九成全卖了 二十三个 R 他说当时大盘已经涨了很久 自己起了疑心 卖早了 卖完以后",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "IWM"
+  ],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后",
+  "exit_rule": "股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头",
+  "stop_rule": "他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后",
+  "target_rule": null,
+  "risk_rule": "他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "股票高开百分之四 开在七块六毛八 开盘第一分钟就砸到七块四毛二 正好掉进这一带 第二分钟马上拉了回去 他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之四",
+      "百分之一"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3664,
+    4862
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "股票高开百分之四 开在七块六毛八 开盘第一分钟就砸到七块四毛二 正好掉进这一带 第二分钟马上拉了回去"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

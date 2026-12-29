@@ -1,0 +1,76 @@
+{
+  "claim_id": "9d1afb8362d10983",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "C_0Jh7HwCUI",
+  "source_url": "https://www.youtube.com/watch?v=C_0Jh7HwCUI",
+  "published_at": null,
+  "title": "Advanced ICT Liquidity Concepts \\ October 11, 2025",
+  "language": "en",
+  "quoted_text": "here and above this candlestick's closing price here and here and above this candlestick's closing price here and here and then all of a sudden during a macro time inside of inversion fair value gap after three stages of smart money staging for shorts at all-time highs at the end of the week when the government shut down and all this stuff is coalesing at the same",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "shorts at all-time highs at the end of the week when the government shut down and all this stuff is coalesing at the same",
+  "exit_rule": "But submitting to the idea that I picked up from good old Larry Williams, the most money you make is holding for the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    55288,
+    57654
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "here and above this candlestick's closing price here and here and above this candlestick's closing price here and here and"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "But submitting to the idea that I picked up from good old Larry Williams, the most money you make is holding for the close."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

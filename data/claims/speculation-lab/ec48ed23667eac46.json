@@ -1,0 +1,72 @@
+{
+  "claim_id": "ec48ed23667eac46",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "PdK0L0h8Dek",
+  "source_url": "https://www.youtube.com/watch?v=PdK0L0h8Dek",
+  "published_at": null,
+  "title": "马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "过了没多久他截了一张图 浮盈四千三百一十美元 几分钟以后 浮盈最高冲到了九千多 已经超过了止损的四倍 但金价没有接着跌 又过了十分钟 就涨回到了止损价 到凌晨四点 三十分钟图又收盘站上了前面的尖顶 方向转回了多头 后来金价一路涨到四千五百八十九 到中午才跌到那个止盈价 要是死等那个六倍的止盈 这一单就会先被止损 这就是他说的 赚到了要先拿走一部分 好了娱乐节目没有任何投资建议 检查一下是否点击了订阅按钮 祝你早安午安晚安拜拜",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "方向转回了多头 后来金价一路涨到四千五百八十九 到中午才跌到那个止盈价 要是死等那个六倍的止盈",
+  "stop_rule": "过了没多久他截了一张图 浮盈四千三百一十美元 几分钟以后 浮盈最高冲到了九千多 已经超过了止损的四倍",
+  "target_rule": "方向转回了多头 后来金价一路涨到四千五百八十九 到中午才跌到那个止盈价 要是死等那个六倍的止盈",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "过了没多久他截了一张图 浮盈四千三百一十美元 几分钟以后 浮盈最高冲到了九千多 已经超过了止损的四倍 方向转回了多头 后来金价一路涨到四千五百八十九 到中午才跌到那个止盈价 要是死等那个六倍的止盈",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 6.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "四倍",
+      "六倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 4310.0,
+      "unit": "price",
+      "text": "过了没多久他截了一张图 浮盈四千三百一十美元 几分钟以后 浮盈最高冲到了九千多 已经超过了止损的四倍"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "方向转回了多头 后来金价一路涨到四千五百八十九 到中午才跌到那个止盈价 要是死等那个六倍的止盈"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

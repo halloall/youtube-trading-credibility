@@ -1,0 +1,78 @@
+{
+  "claim_id": "50d7f47efbca0cd0",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c9a3257f5f35e817",
+  "source_url": "https://quantifiedstrategies.substack.com/p/price-action-trading-strategies",
+  "published_at": "2026-01-01T09:40:00Z",
+  "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
+  "language": "en",
+  "quoted_text": "TLT weekday pullback with a previous-high exit This TLT trade buys bond weakness on an eligible weekday and waits for a recovery relative to the previous high. Its holding period can vary across trades. TLT weekday pullback with a previous-high exit study. Lows, pullbacks and closing location 11. QQQ session low with previous-high exit",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This TLT trade buys bond weakness on an eligible weekday and waits for a recovery relative to the previous high.",
+  "exit_rule": "TLT weekday pullback with a previous-high exit TLT weekday pullback with a previous-high exit study.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2217,
+    4557
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "TLT weekday pullback with a previous-high exit"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "QQQ session low with previous-high exit"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

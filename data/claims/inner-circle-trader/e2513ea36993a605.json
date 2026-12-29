@@ -1,0 +1,74 @@
+{
+  "claim_id": "e2513ea36993a605",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "LBrsLPKXZ2E",
+  "source_url": "https://www.youtube.com/watch?v=LBrsLPKXZ2E",
+  "published_at": null,
+  "title": "Post PPI NQ Futures Commentary \\ Weekly Analysis Delivered - 07/15/2026",
+  "language": "en",
+  "quoted_text": "And my focus right here, as as you saw at the beginning up here, was right below the 9:00 I'm sorry, the 8:30 CPI number liquidity. And it's relatively equal low, so you know that's a candidate that's high probability. So, right there I I had a small position to exit there, but I was like I I'm running short on time. I have to be able to get things ready so I can go see my grandson.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, right there I I had a small position to exit there, but I was like I I'm running short on time.",
+  "exit_rule": "Half of that would have afforded me the final exit, and then it went lower, went down into previous day's first pivot of the fair value gap, and then rallies up from there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14060,
+    16445
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And my focus right here, as as you saw at the beginning up here, was right below the 9:00 I'm sorry, the 8:30 CPI number liquidity."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "Half of that would have afforded me the final exit, and then it went lower, went down into previous day's first pivot of the fair value gap, and then rallies up from there."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

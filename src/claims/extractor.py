@@ -33,6 +33,15 @@ CORE_ACTION_RE = re.compile(
     r"买入|买进|卖出|卖空|进场|入场|出场|离场|开仓|平仓|做多|做空|止损|止盈|目标位|目标价|目标",
     re.IGNORECASE,
 )
+PROSE_CORE_ACTION_RE = re.compile(
+    r"\b(?:buy|buys|buying|bought|sell|sells|selling|sold|enter|enters|entering|entry|"
+    r"exit|exits|exiting|"
+    r"initiat(?:e|es|ed)|cover(?:s|ed|ing)?|"
+    r"go long|go short|stop[\s-]?loss|stop out|take[\s-]?profit|target)\b|"
+    r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
+    r"买入|买进|卖出|卖空|进场|入场|出场|离场|开仓|平仓|做多|做空|止损|止盈|目标位|目标价|目标",
+    re.IGNORECASE,
+)
 
 POSITION_RISK_RE = re.compile(
     r"\b(?:position\s*siz\w*|lot\s*size|risk\s+per\s+trade|position|leverage)\b|"
@@ -69,9 +78,23 @@ ENTRY_RE = re.compile(
     r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|进场做多|进场做空|买入点",
     re.IGNORECASE,
 )
+PROSE_ENTRY_RE = re.compile(
+    r"\b(?:buy|buys|buying|enter|enters|entering|entry|go long|go short|goes long|goes short|"
+    r"open(?:s|ed)? (?:a )?(?:long|short|position)|"
+    r"long entry|short entry|buy signal|sell signal)\b|"
+    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|进场做多|进场做空|买入点",
+    re.IGNORECASE,
+)
 
 EXIT_RE = re.compile(
     r"\b(?:sell|selling|exit|exiting|close(?:s|d)? (?:the )?(?:position|trade)|take[\s-]?profit|"
+    r"profit target|target|trail(?:ing)? stop)\b|"
+    r"卖出|出场|离场|平仓|止盈|清仓|减仓|获利了结|目标",
+    re.IGNORECASE,
+)
+PROSE_EXIT_RE = re.compile(
+    r"\b(?:sell|sells|selling|exit|exits|exiting|close(?:s|d)? (?:the )?(?:both |all )?(?:position|trade|trades|positions)|"
+    r"sell signal|take[\s-]?profit|"
     r"profit target|target|trail(?:ing)? stop)\b|"
     r"卖出|出场|离场|平仓|止盈|清仓|减仓|获利了结|目标",
     re.IGNORECASE,
@@ -120,6 +143,17 @@ BIO_NEWS_RE = re.compile(
 PROMO_RE = re.compile(
     r"\b(?:subscribe|like and subscribe|course link|affiliate|membership|patreon|sponsor)\b|"
     r"课程|订阅|会员|打赏|小铃铛|点赞收藏",
+    re.IGNORECASE,
+)
+
+# Explicit paid/premium markers in a free excerpt: the rule details are behind
+# a subscription, so that window must not become a testable free claim.
+PAID_WINDOW_RE = re.compile(
+    r"access\s+via\s+premium\s+subscription|"
+    r"premium\s+members\s+get\s+full\s+access\s+to\s+the\s+exact\s+rules|"
+    r"premium\s+members\s+will\s+receive|"
+    r"upgrade\s+to\s+premium\s+to\s+unlock|"
+    r"all\s+rules\s+and\s+code\s+in\s+welcome\s+mail\s+when\s+you\s+subscribe",
     re.IGNORECASE,
 )
 
@@ -685,7 +719,7 @@ def _first_matching(sentences: list[str], pattern: re.Pattern[str]) -> str | Non
     return " ".join(hits[:2]) if hits else None
 
 
-def _is_candidate_sentence(sentence: str) -> bool:
+def _is_candidate_sentence(sentence: str, prose: bool = False) -> bool:
     if len(sentence.strip()) < 8:
         return False
     if NOISE_RE.search(sentence) or PROMO_RE.search(sentence):
@@ -699,7 +733,8 @@ def _is_candidate_sentence(sentence: str) -> bool:
         )
         if not has_hard_rule:
             return False
-    if CORE_ACTION_RE.search(sentence):
+    core_re = PROSE_CORE_ACTION_RE if prose else CORE_ACTION_RE
+    if core_re.search(sentence):
         return True
     if INDICATOR_RE.search(sentence) and TRIGGER_RE.search(sentence):
         return True
@@ -724,14 +759,18 @@ def _clear_negated(sentence: str | None) -> str | None:
     return sentence
 
 
-def _classify_rule_fields(sentences: list[str], analysis: dict[str, Any] | None = None) -> dict[str, Any]:
+def _classify_rule_fields(
+    sentences: list[str],
+    analysis: dict[str, Any] | None = None,
+    prose: bool = False,
+) -> dict[str, Any]:
     # Keep the original loose rule fields so candidate identity and counts stay
     # stable; the stricter complete-rule detector drives testability and
     # rules_normalised.
-    entry = _first_matching(sentences, ENTRY_RE)
+    entry = _first_matching(sentences, PROSE_ENTRY_RE if prose else ENTRY_RE)
     stop = _clear_negated(_first_matching(sentences, STOP_RE))
     target = _clear_negated(_first_matching(sentences, TARGET_RE))
-    exit_rule = _clear_negated(_first_matching(sentences, EXIT_RE))
+    exit_rule = _clear_negated(_first_matching(sentences, PROSE_EXIT_RE if prose else EXIT_RE))
     risk = _first_matching(sentences, RISK_RE)
     fields = {
         "entry_rule": entry,
@@ -871,11 +910,11 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
 def _direction_from_entry(entry_rule: str | None, fallback: str | None) -> str | None:
     text = entry_rule or ""
     long_hit = bool(
-        re.search(r"(?<![\w-])buy|go\s+long|买入|买进|做多|多头|long\s+entry|initiate\s+a\s+long", text, re.I)
+        re.search(r"(?<![\w-])(?:buy|buys)|go(?:es)?\s+long|买入|买进|做多|多头|long\s+entry|initiate\s+a\s+long", text, re.I)
     )
     short_hit = bool(
         re.search(
-            r"go\s+short|sell\s+short|short\s+(?:entry|position|stock|the)|"
+            r"go(?:es)?\s+short|sell\s+short|short\s+(?:entry|position|stock|the)|"
             r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
             r"initiate\s+a\s+short|做空|卖空|开空|空头|做空头",
             text,
@@ -922,13 +961,14 @@ def _merge_from_context(
     assets: list[str],
     asset_class: str | None,
     timeframe: str | None,
+    prose: bool = False,
 ) -> tuple[list[str], str | None, str | None, list[str]]:
     """Fill only missing parts from a widened context slice; never overwrite."""
     filled: list[str] = []
     if not context_text.strip():
         return assets, asset_class, timeframe, filled
     context_sentences = split_sentences(context_text)
-    ctx = analyze_rule_sentences(context_sentences)
+    ctx = analyze_rule_sentences(context_sentences, prose=prose)
     if not analysis.get("has_entry") and ctx.get("has_entry"):
         analysis["has_entry"] = True
         analysis["has_condition"] = True
@@ -989,7 +1029,8 @@ def _claim_from_window(
     direction = detect_direction(quoted_text)
     regime = detect_regime(quoted_text)
     filters = detect_filters(quoted_text)
-    analysis = analyze_rule_sentences(window_sentences)
+    prose = meta.get("source_type") == "blog"
+    analysis = analyze_rule_sentences(window_sentences, prose=prose)
     numbers = extract_claimed_numbers(quoted_text)
 
     filled_from_context = False
@@ -1016,13 +1057,13 @@ def _claim_from_window(
             if after_end > after_start:
                 after_used = True
                 assets, asset_class, timeframe, added = _merge_from_context(
-                    source_text[after_start:after_end], analysis, assets, asset_class, timeframe
+                    source_text[after_start:after_end], analysis, assets, asset_class, timeframe, prose=prose
                 )
                 filled_parts.extend(p for p in added if p not in filled_parts)
             if missing_parts() and before_end > before_start:
                 before_used = True
                 assets, asset_class, timeframe, added = _merge_from_context(
-                    source_text[before_start:before_end], analysis, assets, asset_class, timeframe
+                    source_text[before_start:before_end], analysis, assets, asset_class, timeframe, prose=prose
                 )
                 filled_parts.extend(p for p in added if p not in filled_parts)
             if filled_parts:
@@ -1032,7 +1073,7 @@ def _claim_from_window(
                     after_end if after_used else quote_end,
                 ]
 
-    fields = _classify_rule_fields(window_sentences, analysis)
+    fields = _classify_rule_fields(window_sentences, analysis, prose=prose)
     for part in filled_parts:
         if part == "stop" and analysis.get("stop_rule"):
             fields["stop_rule"] = analysis.get("stop_rule")
@@ -1123,10 +1164,12 @@ def extract_claims(
     claims: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
     for index, sentence in enumerate(sentences):
-        if not _is_candidate_sentence(sentence):
+        if not _is_candidate_sentence(sentence, prose=meta.get("source_type") == "blog"):
             continue
         if meta.get("source_type") == "blog":
             selected_sentences = window_sentences(sentences, index, before=3, after=3)
+            if any(PAID_WINDOW_RE.search(s) for s in selected_sentences):
+                continue
         else:
             selected_sentences = window_sentences(sentences, index)
         quoted_text = " ".join(selected_sentences)

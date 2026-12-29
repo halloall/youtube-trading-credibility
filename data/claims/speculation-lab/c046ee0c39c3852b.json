@@ -1,0 +1,84 @@
+{
+  "claim_id": "c046ee0c39c3852b",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "onVKGGkvt6k",
+  "source_url": "https://www.youtube.com/watch?v=onVKGGkvt6k",
+  "published_at": null,
+  "title": "被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！",
+  "language": "zh-Hans",
+  "quoted_text": "看清楚它冲没冲过去 再看当天机构 外资在不在买 两边里看机构更重要 因为机构喜欢短时间集中买一只股票 在哪个价位买进了 就不会在那个价位轻易卖掉 韩国的看盘软件里 盘中就能看到机构 外资买卖的估算数 三个条件都对上 就在收盘前买进 因为要等到快收盘 才知道它收成什么样 自选里的股票没等到买点就涨上去了 这种就不能追 每次买多少 按总资金的百分之几 下单前就定好 收盘买的这一笔要拿过夜 第二天低开 最坏再被套一天会亏多少 都要先算进去 同时只集中在两三只股票上 没摸准之前 先把仓位放小 少冒险",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "在哪个价位买进了 就不会在那个价位轻易卖掉 韩国的看盘软件里 盘中就能看到机构 外资买卖的估算数 三个条件都对上 就在收盘前买进 因为要等到快收盘 才知道它收成什么样 自选里的股票没等到买点就涨上去了",
+  "exit_rule": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损 开盘就卖 还有一种情况也要卖 就是股价已经涨到很高的位置 突然放出的成交量 是上涨那几天的五倍以上",
+  "stop_rule": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损",
+  "target_rule": null,
+  "risk_rule": "最坏再被套一天会亏多少 都要先算进去 同时只集中在两三只股票上 没摸准之前 先把仓位放小 少冒险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    355,
+    2603
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "在哪个价位买进了 就不会在那个价位轻易卖掉 韩国的看盘软件里 盘中就能看到机构 外资买卖的估算数"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

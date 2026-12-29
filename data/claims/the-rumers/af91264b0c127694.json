@@ -1,0 +1,59 @@
+{
+  "claim_id": "af91264b0c127694",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hMfu2V9zeHU",
+  "source_url": "https://www.youtube.com/watch?v=hMfu2V9zeHU",
+  "published_at": null,
+  "title": "How to trade the \" Box Theory \" in less than 20 minutes",
+  "language": "en",
+  "quoted_text": "If it breaks above that top or gets through that, we want to short. Let's try that. Sell it again once we get up there. Let's put our target price back in the center. Stop loss over the top.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If it breaks above that top or gets through that, we want to short.",
+  "exit_rule": "Sell it again once we get up there. Let's put our target price back in the center.",
+  "stop_rule": "Stop loss over the top.",
+  "target_rule": "Let's put our target price back in the center.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If it breaks above that top or gets through that, we want to short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

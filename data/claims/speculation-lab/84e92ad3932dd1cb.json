@@ -1,0 +1,84 @@
+{
+  "claim_id": "84e92ad3932dd1cb",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "T1CawPmNG-0",
+  "source_url": "https://www.youtube.com/watch?v=T1CawPmNG-0",
+  "published_at": null,
+  "title": "交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini",
+  "language": "zh-Hans",
+  "quoted_text": "不断上行 在到达目标位之后 就会产生一次比较大的大分歧 震荡持续的时间会比较长 这个大分歧就是阶段三 大分歧结束之后 如果有二波拉升 走二拨的前后就是阶段四 二拨会延续前面的主声浪 中间也会产生分歧 直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入末期下跌 再到进入震荡 这里就是阶段6 这六个阶段里 阶段3和阶段5是要做逆时交易 但是市场在这时候 其实还一直有多头在进场 很难确定什么时候能真正拐头向下 就很容易被向上的反弹 或者插针打损 阶段六是因为波动太没有规律 比较难把握 这三个阶段难度都比较大",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": "这六个阶段里 阶段3和阶段5是要做逆时交易 但是市场在这时候 其实还一直有多头在进场 很难确定什么时候能真正拐头向下",
+  "exit_rule": "不断上行 在到达目标位之后 就会产生一次比较大的大分歧 震荡持续的时间会比较长 这个大分歧就是阶段三 直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入末期下跌 再到进入震荡 这里就是阶段6",
+  "stop_rule": "快速突破了震荡区间 行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后 出现分歧结构里容易设置止损 当行情突破的意向出现时 就可以尝试做多 如果是在这种高点点位做突破 有效止损幅度就会太大 容易出现大亏",
+  "target_rule": "不断上行 在到达目标位之后 就会产生一次比较大的大分歧 震荡持续的时间会比较长 这个大分歧就是阶段三 直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入末期下跌 再到进入震荡 这里就是阶段6",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "不断上行 在到达目标位之后 就会产生一次比较大的大分歧 震荡持续的时间会比较长 这个大分歧就是阶段三",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    837,
+    3098
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就很容易被向上的反弹 或者插针打损 阶段六是因为波动太没有规律 比较难把握 这三个阶段难度都比较大"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "快速突破了震荡区间 行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后 出现分歧结构里容易设置止损"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "直到行情到了最终的目标位之后 见顶形成阶段5之后 整个行情就算进入末期下跌 再到进入震荡 这里就是阶段6"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

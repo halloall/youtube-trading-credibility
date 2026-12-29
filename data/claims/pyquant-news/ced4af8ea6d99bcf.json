@@ -47,11 +47,20 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "For example, you could create a strategy that buys when both the SMA and MACD signals indicate a buy, and sells when both indicate a sell."
+        "text": "For example, you could create a strategy that buys when both the SMA and MACD signals indicate a buy"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For example, you could create a strategy that buys when both the SMA and MACD signals indicate a buy, and sells when both indicate a sell."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",

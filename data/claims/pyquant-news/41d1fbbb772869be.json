@@ -36,23 +36,14 @@
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Researchers test trading ideas by checking how a buy or sell rule would have behaved on past price data."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.1,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

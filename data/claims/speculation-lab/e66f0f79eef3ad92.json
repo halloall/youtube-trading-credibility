@@ -1,0 +1,87 @@
+{
+  "claim_id": "e66f0f79eef3ad92",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "GYmCN3ld0mY",
+  "source_url": "https://www.youtube.com/watch?v=GYmCN3ld0mY",
+  "published_at": "2026-12-21T05:09:59Z",
+  "title": "韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！",
+  "language": "zh-Hans",
+  "quoted_text": "他10个星期就赚了408% 在Keyroom证券的实盘大赛里 拿过七八次交易冠军 他的交易策略其实一句话就能说完 买进去就得马上赚 不赚马上走 他最拿手的 是波头皮 就是几秒到几分钟就做完一笔 先说悬股 悬股要先看新闻 每天至少花两个小时 行情他只分两种 过热或不热 过热就是很多人愿意加价追着买 股票涨得急 稍微回调一下 马上又有人抢 波头皮最好做的 就是过热的时候 股票只挑前一天就已经在跟的 因为没跟过的股票",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "买进去就得马上赚 不赚马上走 他最拿手的 是波头皮 就是几秒到几分钟就做完一笔 先说悬股 悬股要先看新闻",
+  "exit_rule": "600卖出 他说这一笔赚了75万韩元 也就是600多美元 卖完以后价格又往下掉 当天最低砸到58000",
+  "stop_rule": "要是跌下来 也是一秒之内砍掉 最后是停手的规矩 当天亏到账户的3% 或者止损了一两次就收工 新手照这条做只会每天都止损收工 还没技术的就先别做 回去把看新闻跟题材的功课做上一两年 真相事的话就拿不到10万韩援的真钱",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "他10个星期就赚了408% 在Keyroom证券的实盘大赛里 拿过七八次交易冠军 他的交易策略其实一句话就能说完 买进去就得马上赚 不赚马上走 他最拿手的 是波头皮 就是几秒到几分钟就做完一笔 先说悬股 悬股要先看新闻",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 408.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "408%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1098
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "每天至少花两个小时 行情他只分两种 过热或不热 过热就是很多人愿意加价追着买 股票涨得急 稍微回调一下"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "要是跌下来 也是一秒之内砍掉 最后是停手的规矩 当天亏到账户的3% 或者止损了一两次就收工"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "600卖出 他说这一笔赚了75万韩元 也就是600多美元 卖完以后价格又往下掉 当天最低砸到58000"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

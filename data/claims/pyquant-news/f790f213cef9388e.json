@@ -39,11 +39,20 @@
     "direction": "both",
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The reverse counts as a sell signal."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry condition, exit or stop.",
-  "confidence": 0.25,
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

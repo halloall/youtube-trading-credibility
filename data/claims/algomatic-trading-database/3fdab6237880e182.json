@@ -1,0 +1,61 @@
+{
+  "claim_id": "3fdab6237880e182",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "f6a6412324c34b78",
+  "source_url": "https://algomatictrading.substack.com/p/portfolio-8-the-turnaround-tuesday",
+  "published_at": "2026-05-17T07:01:17Z",
+  "title": "Portfolio #8: The Turnaround Tuesday Portfolio",
+  "language": "en",
+  "quoted_text": "This system buys when the market has dropped on Monday or Tuesday, with 2 other criteria confirming a weakness. It exits the next trading day. The stop is set at 2× ATR below entry, giving trades room to breathe while capping downside. When it performs best: Volatile, choppy markets with frequent Monday pullbacks.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": "This system buys when the market has dropped on Monday or Tuesday, with 2 other criteria confirming a weakness. The stop is set at 2× ATR below entry, giving trades room to breathe while capping downside.",
+  "exit_rule": "It exits the next trading day.",
+  "stop_rule": "The stop is set at 2× ATR below entry, giving trades room to breathe while capping downside.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "The stop is set at 2× ATR below entry, giving trades room to breathe while capping downside."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

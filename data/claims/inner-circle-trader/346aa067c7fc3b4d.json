@@ -1,0 +1,66 @@
+{
+  "claim_id": "346aa067c7fc3b4d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2H_qpeIp2rY",
+  "source_url": "https://www.youtube.com/watch?v=2H_qpeIp2rY",
+  "published_at": null,
+  "title": "Nasdaq Futures Trade Review & Commentary - July 22, 2026",
+  "language": "en",
+  "quoted_text": "That's this red line here. And this old area here, I I split that in half. I did event horizon, so I took a partial of the three contracts I was short. I took one right there, one halfway between this low and Monday's consequent encroachment, and then I took it right at a move just below regular trading hours opening range gap consequent encroachment from Monday's trading.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "I did event horizon, so I took a partial of the three contracts I was short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7381,
+    9756
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I took one right there, one halfway between this low and Monday's consequent encroachment, and then I took it right at a move just below regular trading hours opening range gap consequent encroachment from Monday's trading."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

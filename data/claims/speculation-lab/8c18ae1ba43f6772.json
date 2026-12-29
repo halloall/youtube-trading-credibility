@@ -1,0 +1,77 @@
+{
+  "claim_id": "8c18ae1ba43f6772",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "xUFMBzOzU7U",
+  "source_url": "https://www.youtube.com/watch?v=xUFMBzOzU7U",
+  "published_at": null,
+  "title": "神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白",
+  "language": "zh-Hans",
+  "quoted_text": "要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是 顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损 同理底背离做多 在第二天收盘时红柱没有继续缩短 也要立即止损 止盈位置要根据行情走势 使用波浪理论或其他技术形态判断 也有有效期 最好是相应级别的15—50 根K线 比如日线级别的三段顶背离后 该指标形态指示的 下跌时长可能是15—50天 周期可以用在日线和4小时级别",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是 顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损 同理底背离做多 在第二天收盘时红柱没有继续缩短",
+  "exit_rule": "也要立即止损 止盈位置要根据行情走势 使用波浪理论或其他技术形态判断 也有有效期",
+  "stop_rule": "要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是",
+  "target_rule": "也要立即止损 止盈位置要根据行情走势 使用波浪理论或其他技术形态判断 也有有效期",
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是"
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损 同理底背离做多 在第二天收盘时红柱没有继续缩短"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "要以第三个波峰 的高点价格 作为止损 底背离做多时 是以第三个波谷的 低点价格作为止损 同时非常重要的是"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

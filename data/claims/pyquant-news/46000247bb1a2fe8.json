@@ -45,11 +45,20 @@
     "direction": "long",
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Positive sentiment triggers a buy signal, while negative sentiment triggers a sell signal."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
-  "confidence": 0.3,
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

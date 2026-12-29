@@ -1,0 +1,68 @@
+{
+  "claim_id": "bf19991b885a01d3",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xZby8mARo_w",
+  "source_url": "https://www.youtube.com/watch?v=xZby8mARo_w",
+  "published_at": null,
+  "title": "The One Scalping Strategy I Use Every Day (Stupid Simple & Stress-free)",
+  "language": "en",
+  "quoted_text": "And again institutional traders are actually looking for that liquidity to open trade on the opposite side. So we want to flow with them and we want to be placing our longs and buy orders around this area. Now to summarize what happened, the market opened and went straight towards the upper part of the box and then immediately sellers stepped in, pushed the price lower.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So we want to flow with them and we want to be placing our longs and buy orders around this area.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5568,
+    7940
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And again institutional traders are actually looking for that liquidity to open trade on the opposite side."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

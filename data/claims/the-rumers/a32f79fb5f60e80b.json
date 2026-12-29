@@ -1,0 +1,64 @@
+{
+  "claim_id": "a32f79fb5f60e80b",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pcYO-yzAtrQ",
+  "source_url": "https://www.youtube.com/watch?v=pcYO-yzAtrQ",
+  "published_at": null,
+  "title": "The OPEN CANDLE REVERSAL Strategy I Use Every Morning",
+  "language": "en",
+  "quoted_text": "Whenever this market opens, you are only going to get one of two moves. Either it immediately shoots straight up to the high or straight up or straight down to the low, excuse me. And if it does so, and that's immediate, we immediately want to sell up here, we immediately want to buy. Nothing more, no indicators needed, just sell it or just buy it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And if it does so, and that's immediate, we immediately want to sell up here, we immediately want to buy. Nothing more, no indicators needed, just sell it or just buy it.",
+  "exit_rule": "And if it does so, and that's immediate, we immediately want to sell up here, we immediately want to buy. Nothing more, no indicators needed, just sell it or just buy it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7829,
+    10179
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Whenever this market opens, you are only going to get one of two moves."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

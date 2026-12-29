@@ -1,0 +1,77 @@
+{
+  "claim_id": "38d00ebb488c7480",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "MA9VZz5KDI8",
+  "source_url": "https://www.youtube.com/watch?v=MA9VZz5KDI8",
+  "published_at": null,
+  "title": "The OVERNIGHT TRADING STRATEGY Nobody Talks About (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "They're extremely simple. What we want to do is we want to wait for the price to reach one of these zones. So, if the price reaches one of the upper zones, I'm looking to sell. But if the price reaches one of these lower zones, I'm looking to buy.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "ES"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "But if the price reaches one of these lower zones, I'm looking to buy.",
+  "exit_rule": "So, if the price reaches one of the upper zones, I'm looking to sell.",
+  "stop_rule": "Now, because the market is about to close, I want to prepare and open a trade as soon as the price starts going below the low of this red candlestick, our pitchfork, and the stop-loss will be placed slightly above.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10834,
+    13081
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But if the price reaches one of these lower zones, I'm looking to buy."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now, because the market is about to close, I want to prepare and open a trade as soon as the price starts going below the low of this red candlestick, our pitchfork, and the stop-loss will be placed slightly above."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

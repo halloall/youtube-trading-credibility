@@ -1,0 +1,86 @@
+{
+  "claim_id": "ae4dc0b24e53887c",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "V5Y43HLmJT0",
+  "source_url": "https://www.youtube.com/watch?v=V5Y43HLmJT0",
+  "published_at": null,
+  "title": "The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)",
+  "language": "en",
+  "quoted_text": "As we can see, we have a few more red candles straight into our magic line and we have now one green candlestick. So now what I want to see is that the price goes above the high of this green candlestick and this is going to be my entry. my long entry and in this case the stop loss can be placed slightly below.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So now what I want to see is that the price goes above the high of this green candlestick and this is going to be my entry. my long entry and in this case the stop loss can be placed slightly below.",
+  "exit_rule": "And we also see here a week on the top of this candlestick, which is why I'm going to go ahead and close the trade and book the profits.",
+  "stop_rule": "my long entry and in this case the stop loss can be placed slightly below.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12375,
+    14687
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "my long entry and in this case the stop loss can be placed slightly below."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "my long entry and in this case the stop loss can be placed slightly below."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And we also see here a week on the top of this candlestick, which is why I'm going to go ahead and close the trade and book the profits."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

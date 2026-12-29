@@ -1,0 +1,74 @@
+{
+  "claim_id": "bf5f264451528244",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "nvLfAiP3CR8",
+  "source_url": "https://www.youtube.com/watch?v=nvLfAiP3CR8",
+  "published_at": "2026-12-26T03:31:18Z",
+  "title": "专访交易之王 Livermore ！！利弗莫尔 5 大交易策略全公开，关键点策略，最小阻力策略，金字塔加仓策略，关联品种策略，六栏记录法！利佛摩尔亲传小资金发家的手法｜《话很投机》系列第二期",
+  "language": "zh-Hans",
+  "quoted_text": "最怪的是 出了这么大的事 股票几乎没跌 朋友还劝我 别跟市场对着干 我就坐着 仓位也没平 又过了一天 市场才开始松动 于是我又加了5000股 再跌 就又加了1万股 几天时间我就赚了25万美元 那次就是凭感觉 到今天我也说不清 光凭感觉 我心里可没底 你后来再做空 靠的是什么 那回有理由了 我看出来要大跌 可是卖早了嘛 中间反弹了几次 本钱又没了 方向对了 时间不对 这个做法得改 改了 看准了也先不动 等市场自己先动 我再跟上去 等市场自己先动 这个动 你是怎么看出来的 比如一只股票 在120到130之间来回震荡很长时间",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "震荡",
+  "entry_rule": "到今天我也说不清 光凭感觉 我心里可没底 你后来再做空 靠的是什么 那回有理由了 我看出来要大跌",
+  "exit_rule": "我就叫他斯特拉顿吧 他把价格一路往上拉 我做空了1000万蒲式耳 要平仓 就得买回来 可我一买 我直接按市价买 1000万全平了 卖出去的燕麦 我再买回来 只亏了3000美元 玉米我是亏着平的",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "最怪的是 出了这么大的事 股票几乎没跌 朋友还劝我 别跟市场对着干 我就坐着 仓位也没平 又过了一天",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1026,
+    3288
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可是卖早了嘛 中间反弹了几次 本钱又没了 方向对了 时间不对 这个做法得改 改了 看准了也先不动"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我就叫他斯特拉顿吧 他把价格一路往上拉 我做空了1000万蒲式耳 要平仓 就得买回来 可我一买"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -43,13 +43,13 @@
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
-      "indicator": null,
-      "operator": null,
+      "indicator": "RSI",
+      "operator": "above",
       "period": null,
       "value": null,
-      "unit": null,
+      "unit": "price",
       "fraction": null,
-      "text": "The exit is set at a minimum of 65 and a maximum of 90 with 5 as intervals."
+      "text": "The exit level is when the RSI (n-days) crosses above the exit level."
     }
   },
   "testability": "partly_testable",

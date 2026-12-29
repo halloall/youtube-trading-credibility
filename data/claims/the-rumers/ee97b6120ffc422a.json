@@ -1,0 +1,73 @@
+{
+  "claim_id": "ee97b6120ffc422a",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pcYO-yzAtrQ",
+  "source_url": "https://www.youtube.com/watch?v=pcYO-yzAtrQ",
+  "published_at": null,
+  "title": "The OPEN CANDLE REVERSAL Strategy I Use Every Morning",
+  "language": "en",
+  "quoted_text": "Somewhere in that neighborhood it would be. So, if this can kind of just break down there, just give us some hint of selling, we can go for the short. Now, if it just kind of remounts and pops through the high, I'm not looking to to trade this.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, if this can kind of just break down there, just give us some hint of selling, we can go for the short.",
+  "exit_rule": "So, if this can kind of just break down there, just give us some hint of selling, we can go for the short.",
+  "stop_rule": "You could stop out above the high here, but let's go ahead and stay with a very tight risk.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22576,
+    24820
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if it just kind of remounts and pops through the high, I'm not looking to to trade this."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You could stop out above the high here, but let's go ahead and stay with a very tight risk."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

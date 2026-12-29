@@ -1,0 +1,64 @@
+{
+  "claim_id": "a59424e7c1659d03",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "MA9VZz5KDI8",
+  "source_url": "https://www.youtube.com/watch?v=MA9VZz5KDI8",
+  "published_at": null,
+  "title": "The OVERNIGHT TRADING STRATEGY Nobody Talks About (Simple & Proven)",
+  "language": "en",
+  "quoted_text": "And in a moment, I will show you why these areas are so important. So, here are the basic rules. If the price moves down after the US equity close and reaches one of the two zones that we marked, I'm only looking to buy. If the price moves up after the close and reaches one of the upper zones that we marked, I'm only looking to sell. So, sell at the upper lines and buy at the lower lines.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price moves down after the US equity close and reaches one of the two zones that we marked, I'm only looking to buy. So, sell at the upper lines and buy at the lower lines.",
+  "exit_rule": "If the price moves up after the close and reaches one of the upper zones that we marked, I'm only looking to sell. So, sell at the upper lines and buy at the lower lines.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5501,
+    7892
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price moves down after the US equity close and reaches one of the two zones that we marked, I'm only looking to buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

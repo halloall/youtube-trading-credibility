@@ -1,0 +1,74 @@
+{
+  "claim_id": "205b7314d3a4f673",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "d8du4fMvOQU",
+  "source_url": "https://www.youtube.com/watch?v=d8du4fMvOQU",
+  "published_at": null,
+  "title": "Turning Loss Into Gain - Market Alchemy",
+  "language": "en",
+  "quoted_text": "We have one, two, three, four, five, six, seven candlesticks it took to get to here. Once we clear this high or not so much the high but the consequent cushion that wick once we clear that on a closing basis, I want less than seven candlesticks to get to that buy side. That's all I'm saying.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Once we clear this high or not so much the high but the consequent cushion that wick once we clear that on a closing basis, I want less than seven candlesticks to get to that buy side.",
+  "exit_rule": "You'd probably want to close the trade and say, \"Okay, I'm done.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22481,
+    24773
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Once we clear this high or not so much the high but the consequent cushion that wick once we clear that on a closing basis, I want less than seven candlesticks to get to that buy side."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You'd probably want to close the trade and say, \"Okay, I'm done."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

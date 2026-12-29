@@ -1,0 +1,69 @@
+{
+  "claim_id": "63cc8d08f0d99194",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7M-AO01cAZ8",
+  "source_url": "https://www.youtube.com/watch?v=7M-AO01cAZ8",
+  "published_at": null,
+  "title": "NQ Futures Review & Commentary \\ June 03, 2026",
+  "language": "en",
+  "quoted_text": "See that? Right there. So the fill on the short is right at the consequent encroachment of the inversion fair value gap within the context and narrative of looking for lower prices because of SMT because we traded above Monday's old all-time high again. And then we traded up into this. Now, if had I been able to sit in front of the charts, I would have the lapse the trade here with a partial.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So the fill on the short is right at the consequent encroachment of the inversion fair value gap within the context and narrative of looking for lower prices because of SMT because we traded above Monday's old all-time high again.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3789,
+    6184
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So the fill on the short is right at the consequent encroachment of the inversion fair value gap within the context and narrative of looking for lower prices because of SMT because we traded above Monday's old all-time high again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

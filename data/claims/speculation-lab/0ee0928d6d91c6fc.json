@@ -1,0 +1,83 @@
+{
+  "claim_id": "0ee0928d6d91c6fc",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "HRCwZPlBATQ",
+  "source_url": "https://www.youtube.com/watch?v=HRCwZPlBATQ",
+  "published_at": null,
+  "title": "以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略",
+  "language": "zh-Hans",
+  "quoted_text": "当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单 这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住 交易不是游戏",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单",
+  "exit_rule": "这时候最好立即离场 不要指望它会突破 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位",
+  "stop_rule": "这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 第二种超级信号是骑行形态的四重轮动",
+  "target_rule": null,
+  "risk_rule": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 并将其余仓位的止损移动至盈亏平衡点 这就是账交易系统的所有环节 一定记住",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    892,
+    2165
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "当快速的930指标从低位快速反弹至80超买线附近时入场做空 如果是持有多单"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线 就意味着背离结构本身已经失效"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

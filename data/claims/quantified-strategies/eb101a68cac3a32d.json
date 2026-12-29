@@ -1,0 +1,77 @@
+{
+  "claim_id": "eb101a68cac3a32d",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "c54a62e1f58bc483",
+  "source_url": "https://quantifiedstrategies.substack.com/p/weekly-rsi-vs-daily-rsi-which-works",
+  "published_at": "2026-06-10T10:15:04Z",
+  "title": "Weekly RSI vs. Daily RSI: Which Works Better for Trading Strategies?",
+  "language": "en",
+  "quoted_text": "RSI moves between 0 and 100, and traders commonly use it to identify whether a market may be overbought or oversold. Traditionally, an RSI reading above 70 is considered overbought, while a reading below 30 is considered oversold. Obviously, a low RSI does not automatically mean you should buy, and a high RSI does not automatically mean you should sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Obviously, a low RSI does not automatically mean you should buy, and a high RSI does not automatically mean you should sell.",
+  "exit_rule": "The exit level is when the RSI (n-days) crosses above the exit level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1860
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Obviously, a low RSI does not automatically mean you should buy, and a high RSI does not automatically mean you should"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The exit level is when the RSI (n-days) crosses above the exit level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

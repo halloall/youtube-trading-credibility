@@ -1,0 +1,64 @@
+{
+  "claim_id": "284dc9a079b0be99",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "hxdAOfcp6gE",
+  "source_url": "https://www.youtube.com/watch?v=hxdAOfcp6gE",
+  "published_at": null,
+  "title": "Futures Commentary & Motivational Lecture \\ June 24, 2026",
+  "language": "en",
+  "quoted_text": "So, what we have here is price jumping up, failing to get right there. And that little low right there, if it can trade below that, anywhere in here is a valid short on a stop sell stop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And that little low right there, if it can trade below that, anywhere in here is a valid short on a stop sell stop.",
+  "exit_rule": "And that little low right there, if it can trade below that, anywhere in here is a valid short on a stop sell stop.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    33034,
+    35220
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And that little low right there, if it can trade below that, anywhere in here is a valid short on a stop sell stop."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "fbc924f4bc24c5c2",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xZby8mARo_w",
+  "source_url": "https://www.youtube.com/watch?v=xZby8mARo_w",
+  "published_at": null,
+  "title": "The One Scalping Strategy I Use Every Day (Stupid Simple & Stress-free)",
+  "language": "en",
+  "quoted_text": "And by the way, this right here represents the after hours activity and this is the pre-market activity. So remember what we discussed at the very beginning. We want to be looking for sells or short sell positions around this zone or for a long position around the lower part of the box. I will not open a trade if the price stays around the midpoint of our box.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We want to be looking for sells or short sell positions around this zone or for a long position around the lower part of the box.",
+  "exit_rule": "We want to be looking for sells or short sell positions around this zone or for a long position around the lower part of the box.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6809,
+    9171
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I will not open a trade if the price stays around the midpoint of our box."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

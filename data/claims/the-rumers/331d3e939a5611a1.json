@@ -1,0 +1,67 @@
+{
+  "claim_id": "331d3e939a5611a1",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xZby8mARo_w",
+  "source_url": "https://www.youtube.com/watch?v=xZby8mARo_w",
+  "published_at": null,
+  "title": "The One Scalping Strategy I Use Every Day (Stupid Simple & Stress-free)",
+  "language": "en",
+  "quoted_text": "Are we going to sustain this area or are we going to reach this area? We have the exact same rules. If we reach the upper part of our box, I will be looking for a short sell position. And if the price stays around this lower part of the box and I see a good setup, I will be looking for a long setup. Now, I'm going to hit the replay button.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If we reach the upper part of our box, I will be looking for a short sell position.",
+  "exit_rule": "If we reach the upper part of our box, I will be looking for a short sell position.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10708,
+    13049
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And if the price stays around this lower part of the box and I see a good setup, I will be looking for a long setup."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

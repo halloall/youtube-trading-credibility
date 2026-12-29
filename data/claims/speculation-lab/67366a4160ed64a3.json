@@ -1,0 +1,77 @@
+{
+  "claim_id": "67366a4160ed64a3",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "nvLfAiP3CR8",
+  "source_url": "https://www.youtube.com/watch?v=nvLfAiP3CR8",
+  "published_at": "2026-12-26T03:31:18Z",
+  "title": "专访交易之王 Livermore ！！利弗莫尔 5 大交易策略全公开，关键点策略，最小阻力策略，金字塔加仓策略，关联品种策略，六栏记录法！利佛摩尔亲传小资金发家的手法｜《话很投机》系列第二期",
+  "language": "zh-Hans",
+  "quoted_text": "我来了 欢迎来到投机实验室 Jesse Livermore 利弗莫尔 各位知道吧 就是传说做交易赚的钱 顶得上美国政府全年收入2.6% 最后又亏完的那位 我把他请过来了 有本书叫 股票作手回忆录 100年了还在印 都成了每个交易员的入行必读课本 写的就是他 1907年美国大恐慌 他做空了很多品种 到10月24号那天收盘 他赚了有100多万美元 放到今天 差不多是2亿多人民币 那天 连华尔街最大的银行都托人去找他 拜托他别再做空 再卖市场就崩了 1929年大崩盘 也传说是他带头做的空 你那些方法啊 我们做交易的人到今天还在用",
+  "asset_class": "crypto",
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "100年了还在印 都成了每个交易员的入行必读课本 写的就是他 1907年美国大恐慌 他做空了很多品种 拜托他别再做空 再卖市场就崩了 1929年大崩盘 也传说是他带头做的空 你那些方法啊 我们做交易的人到今天还在用",
+  "exit_rule": "里头电报机响了 店员扭过头去听 我不敢再等了 把7张单子拍上去 喊了声平仓 钱还没领到手 后头就有人喊",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "我来了 欢迎来到投机实验室 Jesse Livermore 利弗莫尔 各位知道吧 就是传说做交易赚的钱 顶得上美国政府全年收入2.6% 最后又亏完的那位 我把他请过来了 有本书叫 股票作手回忆录",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.6,
+    "multiple": null,
+    "trade_count": null,
+    "period": "1907年",
+    "raw": [
+      "2.6%",
+      "1907年"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1264
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "到10月24号那天收盘 他赚了有100多万美元 放到今天 差不多是2亿多人民币 那天 连华尔街最大的银行都托人去找他"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "里头电报机响了 店员扭过头去听 我不敢再等了 把7张单子拍上去 喊了声平仓 钱还没领到手 后头就有人喊"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,64 @@
+{
+  "claim_id": "6607f49480af1e25",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "59Elm8myGEc",
+  "source_url": "https://www.youtube.com/watch?v=59Elm8myGEc",
+  "published_at": "2026-10-02T19:47:18Z",
+  "title": "NonFarm Payroll October 2026 Lecture",
+  "language": "en",
+  "quoted_text": "And before it gets there, you're already predicting You're already predicting a retracement deeper in the range, which is nice because this next new leg here is going to have what resting below it? People that went in and went long, they're going to have sell stops right there. So shorts that can short from up here have willing sellers at a lower price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "So shorts that can short from up here have willing sellers at a lower price.",
+  "exit_rule": "People that went in and went long, they're going to have sell stops right there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9560,
+    11915
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And before it gets there, you're already predicting You're already predicting a retracement deeper in the range, which is nice because this next new leg here is going to have what resting below it?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

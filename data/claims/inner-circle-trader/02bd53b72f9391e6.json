@@ -1,0 +1,66 @@
+{
+  "claim_id": "02bd53b72f9391e6",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2bke4YH6ZuE",
+  "source_url": "https://www.youtube.com/watch?v=2bke4YH6ZuE",
+  "published_at": null,
+  "title": "Post US Holiday Monday Followup",
+  "language": "en",
+  "quoted_text": "And I'll be looking for that, you know, in Asia tonight and if I wake up in the middle of night and check London out, I'll look and see if it's doing if it's doing anything that would gravitate towards that price level. And again, not trying to twist your arm and make you think, uh, maybe you should look for shorts to get down there. I'm just saying that I'm watching to see that.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And again, not trying to twist your arm and make you think, uh, maybe you should look for shorts to get down there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5998,
+    8380
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And I'll be looking for that, you know, in Asia tonight and if I wake up in the middle of night and check London out, I'll look and see if it's doing if it's doing anything that would gravitate towards that price level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

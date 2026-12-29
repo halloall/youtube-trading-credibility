@@ -1,0 +1,67 @@
+{
+  "claim_id": "5b6d97380196f601",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "486N8ow3U2A",
+  "source_url": "https://www.youtube.com/watch?v=486N8ow3U2A",
+  "published_at": null,
+  "title": "ICT Technical Review \\ NQ Futures March \\ February 03, 2026",
+  "language": "en",
+  "quoted_text": "I'm not interested in that. I want to know what I'm looking for and then key off of a very specific price level and I'm trading against the direction of where the market's going to go. So, if I'm bearish, I want to sell short when the market's going up into some kind of inefficiency, some kind of a premium array or take out an old high. Okay?",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, if I'm bearish, I want to sell short when the market's going up into some kind of inefficiency, some kind of a premium array or take out an old high.",
+  "exit_rule": "So, if I'm bearish, I want to sell short when the market's going up into some kind of inefficiency, some kind of a premium array or take out an old high.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8737,
+    11081
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if I'm bearish, I want to sell short when the market's going up into some kind of inefficiency, some kind of a premium array or take out an old high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

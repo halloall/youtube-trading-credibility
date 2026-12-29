@@ -1,0 +1,81 @@
+{
+  "claim_id": "ab00b25c7f7119d5",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "482f77c71ca3ac66",
+  "source_url": "https://quantifiedstrategies.substack.com/p/best-etf-for-mean-reversion-strategies",
+  "published_at": "2026-10-21T07:48:03Z",
+  "title": "Best ETF for Mean Reversion Strategies? We Ran 6,000 Backtests Across 75 ETFs",
+  "language": "en",
+  "quoted_text": "1.55 across the qualified ETF and exit combinations. Other strong approaches included: large declines below a short moving average four consecutive declining closes large short-term percentage declines RSI weakness while the ETF remained above a long-term trend filter",
+  "asset_class": "etf",
+  "assets": [
+    "USO"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "large declines below a short moving average",
+  "exit_rule": "The other exits were fairly close:",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6144,
+    8418
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "USO",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "large declines below a short moving average"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The other exits were fairly close:"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

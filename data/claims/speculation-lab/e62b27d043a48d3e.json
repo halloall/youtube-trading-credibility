@@ -1,0 +1,86 @@
+{
+  "claim_id": "e62b27d043a48d3e",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "UD4XwSs_0r8",
+  "source_url": "https://www.youtube.com/watch?v=UD4XwSs_0r8",
+  "published_at": null,
+  "title": "我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易",
+  "language": "zh-Hans",
+  "quoted_text": "然后跌不动横住再说 接着 等一根K线涨过前一根的最高价 价格一越过去就买 不用等这根K线收完 止损就放在这次回调的最低点 止盈的第一个目标是当天最高价附近 入场之前 要看盈亏比至少是一比一 最好是两倍 因为看好的空间 实际通常吃不到一半 两倍的空间吃到一半 赚的才能跟亏的差不多 仓位不能太大",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "止盈的第一个目标是当天最高价附近 入场之前",
+  "exit_rule": "止盈的第一个目标是当天最高价附近 入场之前",
+  "stop_rule": "跌到止损舍得卖 涨起来也拿的住才可以 第三步是卖出 价格如果跌破回调的低点 持仓的理由就没了",
+  "target_rule": "止盈的第一个目标是当天最高价附近 入场之前",
+  "risk_rule": "赚的才能跟亏的差不多 仓位不能太大",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "等一根K线涨过前一根的最高价 价格一越过去就买 不用等这根K线收完 止损就放在这次回调的最低点 止盈的第一个目标是当天最高价附近 入场之前",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2061
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "等一根K线涨过前一根的最高价 价格一越过去就买 不用等这根K线收完 止损就放在这次回调的最低点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "跌到止损舍得卖 涨起来也拿的住才可以 第三步是卖出 价格如果跌破回调的低点 持仓的理由就没了"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈的第一个目标是当天最高价附近 入场之前"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

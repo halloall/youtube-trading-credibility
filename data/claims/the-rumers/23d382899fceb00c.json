@@ -1,0 +1,68 @@
+{
+  "claim_id": "23d382899fceb00c",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "pQH097AFVaM",
+  "source_url": "https://www.youtube.com/watch?v=pQH097AFVaM",
+  "published_at": null,
+  "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+  "language": "en",
+  "quoted_text": "This shows us that sellers are stepping in and confirms our short idea. And it works the exact same way in reverse. If the price is approaching the lower part of our box, and in a perfect world we see three to five red candlesticks in a row, this means this is emotional selling. In this case, we want to wait. We're waiting for one green candlestick first.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This shows us that sellers are stepping in and confirms our short idea.",
+  "exit_rule": "If the price is approaching the lower part of our box, and in a perfect world we see three to five red candlesticks in a row, this means this is emotional selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8091,
+    10448
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price is approaching the lower part of our box, and in a perfect world we see three to five red candlesticks in a row, this means this is emotional selling."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

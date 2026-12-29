@@ -158,7 +158,9 @@ If the owner later wants higher recall or better field filling, add an optional 
 A claim record is structured input, not a full rule card. The backtest pipeline still needs the explicit choices that `docs/strategies/macd-triple-divergence.md` lists: data venue, bar alignment, indicator parameters, entries, stops, targets, sizing, costs, and robustness variants. A `testable` claim has enough fields for that card-writing step; a `partly_testable` claim goes to human review first.
 
 
-## Blog prose diagnosis (2026-12-29)
+## Blog prose diagnosis (2026-12-29, first pass)
+
+This is the first, 20-post pass. The later 60-post sample and second reader pass are in "15-post sample per written creator (2026-12-29)" below.
 
 ### Why 344 claims became 0 testable
 
@@ -204,3 +206,61 @@ Required fields for a testable rule: asset, timeframe, entry condition, and exit
 - `src/claims/cluster.py`: blog clusters with entry + exit are eligible for spec generation even without a separate stop.
 - `scripts/backtest/make_specs.py`: parses `20-period moving average` periods; for blog claims without a stop uses the documented plain default signal-bar extreme stop; handles discretionary bounce exits with the existing `close_in_profit` block; blocked specs still record why no existing block fits.
 - Skip filter: all five channels are scanned (`scan: true`); no post-level skip was active on the 20 posts. Sentence skipping only removed promo/no-rule text; no rule sentence was dropped as news/opinion. No loosening was needed beyond the parser/negation fixes above.
+
+
+## 15-post sample per written creator (2026-12-29)
+
+This is the second written-prose pass. It starts from the stored manifest at `075fde49` (8,380 claims, 604 testable) and asks why four tracked written-only creators are still gray: The Algorithmic Advantage (80 free posts stored), PyQuant News (408), HangukQuant Research (153), Algomatic Trading Database (64). For each creator, 15 free posts were sampled evenly across the chronological list and read whole (60 posts total; only stored free text, no paid posts, no network). Quotes below are real source sentences; `docs/claims.md` records the shapes, not a substitute for the stored post.
+
+### Sentence shapes by creator
+
+| Creator | Entry in words | Named indicator / period | Stop | Exit / holding time | Named asset / timeframe | Result of the 15-post sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Algorithmic Advantage | "if a market is above its one-year moving average, they go long; if below, they go short." (`f85aa53a2d6c805d`) | "one-year moving average" (same quote); "Entry and exit rules are clearly defined using Keltner Channels and Donchian Channels (a combined approach – whichever is hit first)." (`3b6bb9aee7af0bc5`) | No concrete numeric/price stop in the sample; the Gary Antonacci post discusses "volatility-targeted position sizing", which is sizing, not a stop. | No executable exit sentence in the sample; the Keltner/Donchian sentence names entry and exit channels but gives no rule levels. No explicit holding time. | "this model trades 22 futures markets across currencies, bonds, and commodities." (`f85aa53a2d6c805d`) — no single ticker and no bar timeframe tied to the rule. | Most sampled posts are interviews/research/Part Time Trader essays. No new complete testable rule in these 15. The existing 2 testable claims come from a post that explicitly names SPX/VIX/SPY, daily bars, entry and exit (`54906bf20717604f`). |
+| PyQuant News | "At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts." (`e3e22de47fd85faf`); "The strategy buys when the z-score drops below -1.5 and exits when the price returns to its average (the z-score crosses above 0)." (`26a9b9bbc8060e1f`) | "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA." (`ec991f5a5907fdda` — this post names no asset, so it stays `partly_testable`) | "we'll implement a 20% trailing stop loss (TSL)." (`67a2ba44a847a464`, already testable TSLA 1h) | "At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT." (`e3e22de47fd85faf`); "Hold through the last day." (same post) | TLT and SPY; "trading day each month" (`e3e22de47fd85faf`) and "On the daily chart" in several tutorials. | Many tutorials name no asset (e.g. `ec991f5a5907fdda`, `8aeb04336c5a561f`, `58ca97c432a4182c`) and honestly stay partial. Real rules with asset + timeframe + entry + exit now parse: TLT/SPY swap, SPY z-score, MSFT/SPY moving-average examples, AAPL MACD/MA tutorials, BTC 1h MA cross. |
+| HangukQuant Research | "we want to go long the most negative FR pair, so we get paid funding." (`2d5364a4a6dcc851`) | "A reasonable approach would be to take the Bollinger band of the price basis, which we can take as a proxy for both the price and funding arbitrage as exit rule." (`2d5364a4a6dcc851`) — indicator named, no period | No stop rule in the sampled posts. | The Bollinger sentence is an exit idea, not a fully specified exit; no holding time. | No single ticker or bar timeframe is tied to a rule; the post discusses generic funding pairs (BIN/HYP, ema_diff/fr_diff). | All 15 sampled posts are infrastructure, execution notes, promotions or research. No post states a complete testable rule. HangukQuant stays 0 testable out of 153 free posts; this is an honest no-rule result, not a parser failure. |
+| Algomatic Trading Database | "The strategy buys when:" followed by "The MACD line is above 0", "The MACD histogram forms a \"hook\" (changes direction after a pullback)", "A Hull Moving Average then confirms the short-term trend." (`6db27042d10066c0`); "It buys when 10-day momentum crosses above zero and exits when the close rises above the high of five days earlier, with ATR-based position sizing." (`f93db0285d7a22e1`) | "10-day momentum" (`f93db0285d7a22e1`); MACD and Hull Moving Average (`6db27042d10066c0`, no periods stated in that post) | No stop in `6db27042d10066c0` or `f93db0285d7a22e1`; "ATR-based position sizing" is sizing, not a stop. A premium teaser mentions "ATR-based stop loss." without enough free detail. | "Sell after three bullish days in a row, OR" / "Sell after 10 trading days" (`6db27042d10066c0`); "exits when the close rises above the high of five days earlier" (`f93db0285d7a22e1`) | GOLD (`6db27042d10066c0`), daily from "10 trading days"/"3-Day or 10-Day Exit"; "trades the Nasdaq 100 CFD on daily bars, long only." (`f93db0285d7a22e1`) | Real rule posts exist and are now parsed. Marketing teasers stay out: "This daily swing system buys oversold pullbacks in an up-trend and exits on either a quick rebound or a moving-average cross." / "All rules and code in welcome mail when you subscribe." (`bec31bece2f82875`) and "Enters deep dips in strong uptrends, exits on quick rebounds." (`ef63c8f1ad95ea69`) have no concrete period/level and are premium teasers. |
+
+### Patterns added (blog prose only)
+
+All new patterns apply only when `source_type == "blog"`; video/telegram/post parsing keeps the old patterns. Paid/premium windows stay skipped. Testability is unchanged: asset + timeframe + entry + (exit or stop).
+
+| Phrase shape | Maps to | Claim fields filled | Real example |
+| --- | --- | --- | --- |
+| Third-person written action verbs: `buys`, `enters`, `goes long`, `goes short`, `sells`, `exits` | entry or exit action | `entry_rule` / `exit_rule`; `rules_normalised.entry_blocks` / `target_rule` (`exit_condition`); `direction` | "The strategy buys when:" (`6db27042d10066c0`); "When the 14-day moving average crosses over a 50-day moving average, the strategy buys 100 shares." / "it sells them." (`fdc16e05b20f9122`); "It buys when 10-day momentum crosses above zero and exits when..." (`f93db0285d7a22e1`) |
+| Signal-noun phrasing: `buy signal`, `sell signal`, `it's a sell signal`, `counts as a sell signal`, `sell signal occurs` | entry/exit action; `sell signal` and `crosses above/below` count as target/exit content | `entry_rule` / `exit_rule`; `rules_normalised.target_rule` (`exit_condition`) | "A buy signal occurs when the 50-day SMA crosses above the 200-day SMA, and a sell signal occurs when the 50-day SMA crosses below the 200-day SMA." (`ec991f5a5907fdda`); "Conversely, when it crosses below, it's a sell signal." (`e0d1214a40baa636`); "The reverse counts as a sell signal." (`91194b36b0279496`) |
+| Multi-trade close: `close both trades`, `close both positions`, `close all positions`, `close the trades` | exit action | `exit_rule`; `rules_normalised.target_rule` (`exit_condition`); no look-ahead added | "At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT." (`e3e22de47fd85faf`) |
+| Written shorthand `short-term average` / `long-term average` | moving-average condition (MA) | condition content and crossover block; fills `entry_blocks` | "buys when the short-term average crosses above the long-term average" (`91194b36b0279496`) |
+
+Guards kept and added with these phrases:
+- An entry clause is separated from an exit clause in the same sentence (`"buys when ... and exits when ..."`), so an exit-side word such as "rebound" cannot satisfy the entry condition. This keeps vague teasers (`bec31...`, `ef63...`) out.
+- Hyphenated words such as `re-enters` do not match `enters`; the generic noun phrase `buy/sell signals` does not match the action verb `buy`.
+- A free post window that explicitly says the rule is premium (`Access via Premium subscription`, `Premium members get full access to the exact rules`, `Premium members will receive`, `Upgrade to Premium to unlock`, `All rules and code in welcome mail when you subscribe`) is skipped, so paid teasers do not become free testable claims.
+- The 8-per-channel/20-overall clustering selection cap is untouched. No specs were written and no backtests were run.
+
+### Extraction before and after
+
+Before = stored `data/claims/manifest.json` at `075fde49`; after = full blog re-extraction `scripts/claims/extract.py --source blog --force --export-parquet` in this pass (all five written channels; video/telegram claim records were left as stored). Candidates and claims are the stored claim records; the testable definition is the same blog rule (asset + timeframe + entry + exit or stop), and the stricter non-blog rule is unchanged.
+
+| Measure | Before (`075fde49` stored) | After full re-extract |
+| --- | ---: | ---: |
+| Total claims / candidates | 8,380 | 8,522 |
+| Testable claims | 604 | 642 |
+| Partly testable | 2,732 | 2,726 |
+| Not testable | 5,044 | 5,154 |
+| PyQuant News: claims / testable | 931 / 12 | 963 / 26 |
+| Algomatic Trading Database: claims / testable | 382 / 16 | 406 / 22 |
+| The Algorithmic Advantage: claims / testable | 310 / 2 | 348 / 2 |
+| HangukQuant Research: claims / testable | 71 / 0 | 73 / 0 |
+
+The blog re-extract also refreshed previously stored blog claims that were behind the current stored post set and added 18 testable claims in Quantified Strategies (another written channel, 92 -> 110). On the four creators the new testable rules are in PyQuant News (8 new testable source posts, net +14 claims) and Algomatic Trading Database (2 new testable source posts, net +6 claims); The Algorithmic Advantage stays at its 2 existing testable claims and HangukQuant stays at 0. New testable rule records include:
+
+- PyQuant News: `e3e22de47fd85faf` TLT/SPY daily long-short swap; `26a9b9bbc8060e1f` SPY daily z-score; `91194b36b0279496` MSFT daily short/long-average crossover; `fdc16e05b20f9122` SPY daily 14/50 MA cross; `031bbf9300ebddca` AAPL daily MACD 12/26/9 cross; `e0d1214a40baa636` BTC 1h short/long MA cross; `e0454ebf20931fba` AAPL daily short/long MA cross; `ed5a05fba2144364` BTC/ETH daily 50/200 MA cross.
+- Algomatic Trading Database: `6db27042d10066c0` GOLD daily MACD/Hull hook with 3-day/10-day exits; `f93db0285d7a22e1` QQQ daily 10-day momentum with five-day-high exit.
+- Existing testable posts also gained new windows from the broadened prose shapes (for example `ad0cada53a5fb199`, `8cd2d77446ebc0bc`, `233480a8ab11684c`, `f6a6412324c34b78` in Algomatic; `7f74b2e916b723b3` in PyQuant). These are repeat claim records, not new strategies.
+
+The new claims are written as structured rule records / rule cards in `data/claims/` (quote, entry blocks, exit/stop, asset, timeframe, direction) and were put through the existing pipeline up to clustering. `specs/` and the backtest engine were not touched, the 8-per-channel selection cap was not lifted, and no backtests were run. Clustering rebuilt `data/claims/clusters.json` and `clusters.md`: 200 clusters from 642 testable claims overall. Per the four creators: **PyQuant News 11 clusters** (from 26 testable claims), **Algomatic Trading Database 10 clusters** (from 22), **The Algorithmic Advantage 2 clusters** (from 2), **HangukQuant Research 0 clusters**. The per-channel selection cap remains 8.
+
+### Tests added
+
+`tests/claims/test_blog_prose.py` now covers the new shapes (`close both trades`, third-person `buys`/`exits`, signal nouns, `short-term average`, premium teaser skip) and has a positive and a negative fixture post in the style of each of the four creators: PyQuant tutorial, Algomatic strategy/portfolio promo, Algorithmic Advantage research note and HangukQuant execution note.

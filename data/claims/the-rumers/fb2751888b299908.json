@@ -1,0 +1,66 @@
+{
+  "claim_id": "fb2751888b299908",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "avCqX8ephOU",
+  "source_url": "https://www.youtube.com/watch?v=avCqX8ephOU",
+  "published_at": null,
+  "title": "How to Stop Taking DUMB Trades in Choppy Markets (Live Trading)",
+  "language": "en",
+  "quoted_text": "Why? Because amateur traders put their stop losses there and institutional traders know that. They use their orders to create a pocket of liquidity to fill their buy orders, which is why I'm interested to buy. On the other hand, if the price reaches the upper line, I'm only looking to sell or to short. Why?",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "They use their orders to create a pocket of liquidity to fill their buy orders, which is why I'm interested to buy.",
+  "exit_rule": "On the other hand, if the price reaches the upper line, I'm only looking to sell or to short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3308,
+    5616
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "On the other hand, if the price reaches the upper line, I'm only looking to sell or to short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

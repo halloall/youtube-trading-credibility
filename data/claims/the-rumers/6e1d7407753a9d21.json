@@ -1,0 +1,74 @@
+{
+  "claim_id": "6e1d7407753a9d21",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "hRwrPxyi3J0",
+  "source_url": "https://www.youtube.com/watch?v=hRwrPxyi3J0",
+  "published_at": null,
+  "title": "What Nobody Understands About Candlesticks — Until It’s Too Late",
+  "language": "en",
+  "quoted_text": "So, understanding the power of the John Wick. Now, if that's at the top, you just flip the chart upside down. And the same thing would be that way via a short. Again, most important part is what? Anytime a large candle gets retraced before it can finish, it really represents the highest level of emotional significance and that's how you make money.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And the same thing would be that way via a short.",
+  "exit_rule": "and this is not an exiting class but normally what I look to do is at least get about 50% to 100% of that that range.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13271,
+    15621
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Anytime a large candle gets retraced before it can finish, it really represents the highest level of emotional significance and that's how you make money."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "and this is not an exiting class but normally what I look to do is at least get about 50% to 100% of that that range."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

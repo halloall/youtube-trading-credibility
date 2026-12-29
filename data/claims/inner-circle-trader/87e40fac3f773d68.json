@@ -1,0 +1,66 @@
+{
+  "claim_id": "87e40fac3f773d68",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "IF7dEkgWoO0",
+  "source_url": "https://www.youtube.com/watch?v=IF7dEkgWoO0",
+  "published_at": null,
+  "title": "Post CPI NQ Futures Commentary \\ Monday Analysis Delivered - 07/15/2026",
+  "language": "en",
+  "quoted_text": "And I went short, you watched that execution. You can see it uh yesterday's information. Then we used the body here indicating that we are now respecting this as an inversion fair value gap because we had a close outside of it right there. Make it a little bit bigger. See that candlestick closed below first instance of fair value gap.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And I went short, you watched that execution.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    442,
+    2778
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "See that candlestick closed below first instance of fair value gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

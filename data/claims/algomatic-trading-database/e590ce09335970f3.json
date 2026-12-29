@@ -1,0 +1,55 @@
+{
+  "claim_id": "e590ce09335970f3",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "22d46d7f5ea388a9",
+  "source_url": "https://algomatictrading.substack.com/p/if-i-started-algo-trading-from-zero",
+  "published_at": "2026-12-13T08:02:01Z",
+  "title": "If I Started Algo Trading From Zero in 2027",
+  "language": "en",
+  "quoted_text": "It is to find something different. If your first strategy buys index pullbacks, the second should make money at different times, such as a trend following strategy on gold or another commodity. The two will often lose in different periods and that alone makes the combined result smoother.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If your first strategy buys index pullbacks, the second should make money at different times, such as a trend following strategy on gold or another commodity.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

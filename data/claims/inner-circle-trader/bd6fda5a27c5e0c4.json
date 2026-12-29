@@ -1,0 +1,59 @@
+{
+  "claim_id": "bd6fda5a27c5e0c4",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "PP1-i0ti_tQ",
+  "source_url": "https://www.youtube.com/watch?v=PP1-i0ti_tQ",
+  "published_at": null,
+  "title": "ICT Price Action Chronicles - Market On Close Macro",
+  "language": "en",
+  "quoted_text": "Whatever you think the target is, okay? Go one. If in this case, if you're aiming for it from here to go down to get out of a short position, [sighs] you can do a couple handles above that low and be pleased once it smashes through it and learn by putting yourself into it multiple times how to trust hanging on to it a little bit longer. You can put it right at that low or one tick below.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If in this case, if you're aiming for it from here to go down to get out of a short position, [sighs] you can do a couple handles above that low and be pleased once it smashes through it and learn by putting yourself into it multiple times how to trust hanging on to it a little bit longer.",
+  "exit_rule": "Whatever you think the target is, okay?",
+  "stop_rule": null,
+  "target_rule": "Whatever you think the target is, okay?",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If in this case, if you're aiming for it from here to go down to get out of a short position, [sighs] you can do a couple handles above that low and be pleased once it smashes through it and learn by putting yourself into it multiple times how to trust hanging on to it a little bit longer."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.0,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

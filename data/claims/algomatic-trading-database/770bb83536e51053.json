@@ -1,0 +1,52 @@
+{
+  "claim_id": "770bb83536e51053",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "d6fcfb8ae31ea659",
+  "source_url": "https://algomatictrading.substack.com/p/10-volatility-filters-every-serious",
+  "published_at": "2025-07-29T13:02:23Z",
+  "title": "10 Volatility Filters Every Serious Trader Needs",
+  "language": "en",
+  "quoted_text": "Crucially, it accounts for price gaps and limit moves, offering a more comprehensive measure of volatility than simple daily range. Dynamic Stop-Losses: Higher ATR values indicate higher volatility, suggesting larger price movements and the need for wider stop-losses to avoid premature exits.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Dynamic Stop-Losses: Higher ATR values indicate higher volatility, suggesting larger price movements and the need for wider stop-losses to avoid premature exits.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,67 @@
+{
+  "claim_id": "f2227b20d70682aa",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "ferg8JGxSzk",
+  "source_url": "https://www.youtube.com/watch?v=ferg8JGxSzk",
+  "published_at": "2026-10-31T15:03:36Z",
+  "title": "My Simple Box Trading Strategy for Small Accounts",
+  "language": "en",
+  "quoted_text": "Now, let's get into the rules. They're only three. We want to buy at the bottom of the box and we want to sell at the top of the box. If the price is in the middle, we do nothing. We do not diddle in the middle.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We want to buy at the bottom of the box and we want to sell at the top of the box.",
+  "exit_rule": "We want to buy at the bottom of the box and we want to sell at the top of the box.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2137,
+    4348
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price is in the middle, we do nothing."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

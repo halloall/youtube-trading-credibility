@@ -37,22 +37,13 @@
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Options are financial derivatives that give buyers the right, but not the obligation, to buy (call option) or sell (put option) an underlying asset at a predetermined price before or at the expiration date."
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "confidence": 0.15,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -1,0 +1,55 @@
+{
+  "claim_id": "ce3dd337a155ed56",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "a6d43cf066c0a7e1",
+  "source_url": "https://algomatictrading.substack.com/p/11-essential-exits-for-trend-following",
+  "published_at": "2026-09-13T07:00:36Z",
+  "title": "11 Essential Exits for Trend-Following Strategies",
+  "language": "en",
+  "quoted_text": "The advantage is obvious: simplicity. The disadvantage is that an 8% move means very different things in different markets. An 8% pullback might be enormous for one asset and perfectly normal for another. Unlike ATR-based exits, a percentage stop does not automatically adjust to volatility. Still, it provides a useful baseline against which more complicated trailing exits can be compared.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Unlike ATR-based exits, a percentage stop does not automatically adjust to volatility. Still, it provides a useful baseline against which more complicated trailing exits can be compared.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "8%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.15,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

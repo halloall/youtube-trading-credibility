@@ -1,0 +1,66 @@
+{
+  "claim_id": "202c5482ea886fcf",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "kozesVBKkg4",
+  "source_url": "https://www.youtube.com/watch?v=kozesVBKkg4",
+  "published_at": null,
+  "title": "2 Stupid Simple VWAP Trading Strategies",
+  "language": "en",
+  "quoted_text": "And even if you choose to buy this off the pivot right here, for example, that's a fair setup. I would want to see a little bit more, especially after a rough drop like that. But for example, let's say that you did buy that the stop is I mean what what are you losing here? You're not and you don't need very many trades for you to work. Okay, so let's do a kiss pivot trade.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And even if you choose to buy this off the pivot right here, for example, that's a fair setup. But for example, let's say that you did buy that the stop is I mean what what are you losing here?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22201,
+    24576
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I would want to see a little bit more, especially after a rough drop like that."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

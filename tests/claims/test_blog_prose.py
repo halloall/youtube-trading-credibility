@@ -155,3 +155,95 @@ def test_substack_rss_falls_back_to_allowed_sitemap_once() -> None:
         "https://example.substack.com/feed",
         "https://example.substack.com/sitemap.xml",
     ]
+
+
+def _meta_for(channel: str, channel_id: str) -> dict:
+    meta = _meta()
+    meta["channel"] = channel
+    meta["channel_id"] = channel_id
+    meta["title"] = f"{channel} fixture"
+    return meta
+
+
+def test_written_third_person_close_both_and_signal_shapes() -> None:
+    # Multi-trade close in words and the "go long/short ... close both trades" shape.
+    close_both = (
+        "The strategy trades TLT and SPY on the daily chart. "
+        "At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts. "
+        "At the close on the first trading day of the new month, close both trades and flip—now go long SPY, short TLT."
+    )
+    claims = extract_claims(close_both, _meta_for("PyQuant News", "web-pyquantnews"))
+    testable = [c for c in claims if c["testability"] == "testable"]
+    assert testable
+    assert set(testable[0]["assets"]) >= {"TLT", "SPY"}
+    assert testable[0]["timeframe"] == "daily"
+    assert "close both trades" in (testable[0]["exit_rule"] or "")
+
+    # Third-person "buys when ... exits when ..." with a real condition in each clause.
+    third_person = (
+        "Strategy #5 trades QQQ on daily bars. "
+        "It buys when 10-day momentum crosses above zero and exits when the close rises above the high of five days earlier. "
+        "ATR-based position sizing is used."
+    )
+    claims = extract_claims(third_person, _meta_for("Algomatic Trading Database", "web-algomatictrading"))
+    testable = [c for c in claims if c["testability"] == "testable"]
+    assert testable
+    assert testable[0]["assets"] == ["QQQ"]
+    assert testable[0]["timeframe"] == "daily"
+    blocks = testable[0]["rules_normalised"]["entry_blocks"]
+    assert blocks and any(b.get("block") == "crossover" for b in blocks)
+    assert not any(b.get("indicator") == "ATR" for b in blocks)
+
+    # Buy/sell signal nouns and the "reverse counts as a sell signal" shape.
+    signals = (
+        "On the daily chart, the strategy buys when the short-term average crosses above the long-term average "
+        "and the reverse counts as a sell signal. Trade SPY."
+    )
+    claims = extract_claims(signals, _meta_for("PyQuant News", "web-pyquantnews"))
+    assert any(c["testability"] == "testable" for c in claims)
+
+    # A premium teaser snippet must stay out of the free testable set.
+    paid = (
+        "On the daily chart, the strategy buys when 10-day momentum crosses above zero and exits when the close "
+        "rises above the high of five days earlier. Trade QQQ. Access via Premium subscription."
+    )
+    claims = extract_claims(paid, _meta_for("Algomatic Trading Database", "web-algomatictrading"))
+    assert not any(c["testability"] == "testable" for c in claims)
+
+
+def test_four_writer_fixture_posts_one_testable_one_not() -> None:
+    fixtures = {
+        "PyQuant News": (
+            "web-pyquantnews",
+            "On the daily chart, the strategy buys when the 14-day moving average crosses over a 50-day moving average "
+            "and sells when the 14-day moving average crosses under the 50-day moving average. Trade SPY.",
+            "This note covers Python setup and pandas data loading only. It is a library review.",
+        ),
+        "Algomatic Trading Database": (
+            "web-algomatictrading",
+            "Strategy #1 automates a Gold MACD strategy. The strategy buys when the MACD line is above 0 and the MACD histogram makes a hook. "
+            "Sell after 10 trading days. Trade GOLD on the daily chart.",
+            "Portfolio #9: Three Markets, Four Behaviors. Premium members get full access to the exact rules, parameters and implementation logic. "
+            "Free readers get ideas only.",
+        ),
+        "The Algorithmic Advantage": (
+            "web-algoadvantage",
+            "On the daily chart, if SPY is above its 200-day moving average, the strategy goes long; if below, it goes short. "
+            "Exit when the close crosses below the 200-day moving average.",
+            "In this episode we discuss trend following research, drawdowns and portfolio construction. "
+            "The guest shares lessons from a long career. Nothing here is an executable rule.",
+        ),
+        "HangukQuant Research": (
+            "web-hangukquant",
+            "On the daily bars, BTC goes long when its 20-day moving average crosses above the 50-day moving average "
+            "and exits when it crosses below. Slippage is modeled separately.",
+            "We model queue mechanics and order book fill probabilities for market making. Calibration uses exchange event logs. "
+            "Execution infrastructure matters more than the alpha model.",
+        ),
+    }
+    for channel, (channel_id, positive, negative) in fixtures.items():
+        meta = _meta_for(channel, channel_id)
+        pos_claims = extract_claims(positive, meta)
+        assert any(c["testability"] == "testable" for c in pos_claims), channel
+        neg_claims = extract_claims(negative, meta)
+        assert not any(c["testability"] == "testable" for c in neg_claims), channel

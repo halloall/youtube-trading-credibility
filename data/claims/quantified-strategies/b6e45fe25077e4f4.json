@@ -1,0 +1,79 @@
+{
+  "claim_id": "b6e45fe25077e4f4",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "dbaaec05caf0296e",
+  "source_url": "https://quantifiedstrategies.substack.com/p/forex-trading-strategies",
+  "published_at": "2026-08-19T10:00:00Z",
+  "title": "12 Forex Trading Strategies for Currency Pairs and Portfolios",
+  "language": "en",
+  "quoted_text": "Three spot currency trades 1. NZD/CAD price and RSI Our New Zealand dollar setup buys NZD against CAD when a longer-term price comparison and the Relative Strength Index (RSI) line up. RSI measures the balance of recent gains and losses. The two inputs let us ask whether a currency that has lost ground over a longer period is beginning to recover.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Our New Zealand dollar setup buys NZD against CAD when a longer-term price comparison and the Relative Strength Index (RSI) line up.",
+  "exit_rule": "Suppose you buy £10,000 at GBP/USD 1.2500 and sell at 1.2550.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    580,
+    2930
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Our New Zealand dollar setup buys NZD against CAD when a longer-term price comparison and the Relative Strength Index (RSI) line up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Suppose you buy £10,000 at GBP/USD 1.2500 and sell at 1.2550."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

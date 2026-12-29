@@ -1,0 +1,63 @@
+{
+  "claim_id": "8355dca5ba53f871",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "rbNhlJSXDaA",
+  "source_url": "https://www.youtube.com/watch?v=rbNhlJSXDaA",
+  "published_at": null,
+  "title": "Enigma FVG Projections & Protractions & Review \\ June 27, 2026",
+  "language": "en",
+  "quoted_text": "Now, this is target three, target four, and rounding out the the best support level there is here around zero. So, uh, we're going to wait and see what happens. Um I I did a short in a paper trading account. Some uh some guy says this is my signal when I said that uh Bitcoin was um he pretty much abandoned all hope. He said he says that's my signal and that was right here.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now, this is target three, target four, and rounding out the the best support level there is here around zero.",
+  "stop_rule": null,
+  "target_rule": "Now, this is target three, target four, and rounding out the the best support level there is here around zero.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, this is target three, target four, and rounding out the the best support level there is here around zero."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

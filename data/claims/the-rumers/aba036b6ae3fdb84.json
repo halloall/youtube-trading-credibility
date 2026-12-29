@@ -1,0 +1,80 @@
+{
+  "claim_id": "aba036b6ae3fdb84",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "l0j1irTKIUw",
+  "source_url": "https://www.youtube.com/watch?v=l0j1irTKIUw",
+  "published_at": null,
+  "title": "The ONLY INDICATOR I Use Everyday",
+  "language": "en",
+  "quoted_text": "Now, if I kind of go down here, take a look at what's happening. Now, you have exactly what you had before. Once it breaks that 9 EMA, it gets super aggressive. Now, I kind of want to come back right here because I think these types of intraday shifts are super important. Let's say, which I know for a lot of you, you're going to say, \"Damn, I just I'm just not ready to short something like that.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Let's say, which I know for a lot of you, you're going to say, \"Damn, I just I'm just not ready to short something like that.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And the target price becomes a break of the 9 EMA, then a follow of the 9 EMA.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21885,
+    24283
+  ],
+  "context_fill_parts": [
+    "asset",
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once it breaks that 9 EMA, it gets super aggressive."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And the target price becomes a break of the 9 EMA, then a follow of the 9 EMA."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

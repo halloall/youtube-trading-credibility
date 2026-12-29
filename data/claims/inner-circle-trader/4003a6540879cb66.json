@@ -1,0 +1,72 @@
+{
+  "claim_id": "4003a6540879cb66",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "xnbtp_j81lI",
+  "source_url": "https://www.youtube.com/watch?v=xnbtp_j81lI",
+  "published_at": "2026-09-09T19:24:52Z",
+  "title": "How New Students Should Start Part 5 \\ Back Testing Properly",
+  "language": "en",
+  "quoted_text": "And then you want to use the most realistic You don't want to say, \"I know I would have sold short right here at 29,562.25. I'm awesome.\" >> [laughter] >> That's not That's not what I'm telling you to do, okay? It is reasonable for you to say that you could hypothetically use consequent encroachment as your entry or a one tick below it. Why?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It is reasonable for you to say that you could hypothetically use consequent encroachment as your entry or a one tick below it.",
+  "exit_rule": null,
+  "stop_rule": "And if it goes higher, you can then say, \"I would have had a wonderful opportunity to add and pyramid one more contract in the upper half because it afforded me the opportunity to do so.\" And anytime it wicked above the stop loss, you would record whatever that candlestick's high is. And then risking a a stop loss up to this high plus one tick.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16207,
+    18550
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "It is reasonable for you to say that you could hypothetically use consequent encroachment as your entry or a one tick below it."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And if it goes higher, you can then say, \"I would have had a wonderful opportunity to add and pyramid one more contract in the upper half because it afforded me the opportunity to do so.\" And anytime it wicked above the stop loss, you would record whatever that candlestick's high is."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

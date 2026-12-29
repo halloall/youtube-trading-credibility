@@ -1,0 +1,61 @@
+{
+  "claim_id": "b0f5571d6c97582e",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xtN0U-j_4Jc",
+  "source_url": "https://www.youtube.com/watch?v=xtN0U-j_4Jc",
+  "published_at": null,
+  "title": "The One Line Indicator That Flat Out Delivers",
+  "language": "en",
+  "quoted_text": "So, as scalpers and quick day traders, we would take that profit on that separation. If you're fast enough, you could have shorted it using that 9 EMA as a connector or just sat back, rebought the thing off the bounce. So, I hope you understand at least a little bit better than when we started how the 9 EMA works.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If you're fast enough, you could have shorted it using that 9 EMA as a connector or just sat back, rebought the thing off the bounce.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 9.0,
+        "value": null,
+        "text": "If you're fast enough, you could have shorted it using that 9 EMA as a connector or just sat back, rebought the thing off the bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

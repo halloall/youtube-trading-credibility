@@ -1,0 +1,78 @@
+{
+  "claim_id": "794f058fb065d76c",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "iQueuGOA_mA",
+  "source_url": "https://www.youtube.com/watch?v=iQueuGOA_mA",
+  "published_at": null,
+  "title": "10月5日-比特币假期横盘调整，4小时形态透露出什么信号？",
+  "language": "zh-Hans",
+  "quoted_text": "小短空 最多一个1比1这样的小操作就行了 然后整体的方向还是相对偏多一些 如果价格再回来 再给你这个机会 你就继续考虑在这做多就行了 听懂了吗 然后日线图级别同样 在这几根连续大阳线宣告了方向之后 后面基本上就还是往上走 而周线图在上一周收出了一根阳线 这里形成了三连阳的状态 但上周的阳线明显 看到没 逐步的力度地界 所以本周很有可能也是收阳线 但是收一个小小的养现 或者说小音线 或者说十字形",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "你就继续考虑在这做多就行了 听懂了吗 然后日线图级别同样 在这几根连续大阳线宣告了方向之后",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1442
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "最多一个1比1这样的小操作就行了 然后整体的方向还是相对偏多一些 如果价格再回来 再给你这个机会"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我们保持逢低做多 找只成做多的思路 然后前高证如果能完成突破 就更好了 对吧 继续往上看 下一个目标就前期这一片"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

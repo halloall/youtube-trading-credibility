@@ -39,22 +39,13 @@
     "asset": "QQQ",
     "timeframe": null,
     "direction": "short",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Another shorts QQQ on a particular Friday and closes the position that afternoon."
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, exit or stop.",
-  "confidence": 0.4,
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "confidence": 0.25,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

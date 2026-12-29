@@ -1,0 +1,72 @@
+{
+  "claim_id": "0d95e64f2efb68d2",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "tByaPnk3fc4",
+  "source_url": "https://www.youtube.com/watch?v=tByaPnk3fc4",
+  "published_at": null,
+  "title": "ICT Price Action Chronicles - The Science Of Anticipation In Price Action",
+  "language": "en",
+  "quoted_text": "Okay, so just think for a moment. I teach my students to do this. If we were to assume we were part of the shorts here, okay, say you was one that went short and you have your stop loss just above that high. How safe are you feeling right now? where we're at right now.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If we were to assume we were part of the shorts here, okay, say you was one that went short and you have your stop loss just above that high.",
+  "exit_rule": null,
+  "stop_rule": "If we were to assume we were part of the shorts here, okay, say you was one that went short and you have your stop loss just above that high.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5434,
+    7703
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If we were to assume we were part of the shorts here, okay, say you was one that went short and you have your stop loss just above that high."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If we were to assume we were part of the shorts here, okay, say you was one that went short and you have your stop loss just above that high."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

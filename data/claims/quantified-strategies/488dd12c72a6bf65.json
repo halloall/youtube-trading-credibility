@@ -1,0 +1,77 @@
+{
+  "claim_id": "488dd12c72a6bf65",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "14ffadb7ac5b724e",
+  "source_url": "https://quantifiedstrategies.substack.com/p/trading-strategies-substack",
+  "published_at": "2026-05-18T10:00:00Z",
+  "title": "Trading Strategies on Substack: The Quantified Strategies Guide",
+  "language": "en",
+  "quoted_text": "If you try to reproduce a close-based study, write down when the signal is actually available and what price you could reasonably get. 2. Buying weakness within a longer-term uptrend Our Consecutive Down Days Strategy asks whether recent weakness within a longer uptrend is followed by a rebound.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying weakness within a longer-term uptrend",
+  "exit_rule": "The first version uses both entries and exits at the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1880,
+    4177
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you try to reproduce a close-based study, write down when the signal is actually available and what price you could reasonably get."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The first version uses both entries and exits at the close."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

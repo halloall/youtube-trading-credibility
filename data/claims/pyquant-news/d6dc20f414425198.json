@@ -46,11 +46,20 @@
         "operator": "above",
         "period": null,
         "value": null,
-        "text": "A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a sell signal."
+        "text": "A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a"
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A common strategy is the moving average crossover, where a short-term moving average crossing above a long-term moving average generates a buy signal, and crossing below generates a sell signal."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
