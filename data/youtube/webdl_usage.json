@@ -1,14 +1,14 @@
 {
   "schema": "loader.to / p.savenow.to download ledger: one request per video; free key has 25 requests on the account, then pay-as-you-go. calls[] records timestamp, video_id, format, title, success. Buckets are UTC calendar months.",
-  "updated_at": "2026-12-29T08:05:38Z",
+  "updated_at": "2026-12-29T10:51:07Z",
   "monthly_cap": 500,
   "months": {
     "2026-12": {
-      "requests": 79,
+      "requests": 83,
       "successes": 34,
-      "errors": 45,
+      "errors": 49,
       "transcripts": 19,
-      "invocations": 5,
+      "invocations": 6,
       "calls": [
         {
           "timestamp": "2026-12-29T05:29:15Z",
@@ -607,32 +607,64 @@
           "title": "9月7日-比特币被压制一周了，这周能一举冲上去吗？",
           "success": false,
           "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-29T10:36:17Z",
+          "video_id": "QnQQQFipM64",
+          "format": "mp3",
+          "title": "26年8月9日一周美股复盘，年初SPX目标价实现；上周重点个股都爆发，入秋后市场走势展望；重点个股交易计划；加密个股；SPY, QQQ, SOXX, MU, SNDK, LITE等重点个股走势技术分析",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-29T10:42:57Z",
+          "video_id": "KKbYuPu-Yeo",
+          "format": "mp3",
+          "title": "12月美股到底怎么走？存储又行了？当下的策略是什么？",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-29T10:45:33Z",
+          "video_id": "WhICgtJJSa8",
+          "format": "mp3",
+          "title": "7月6日一周美股复盘，25年上半年全球市场盘点，美债天花板，美元奇葩；BTC比特币与黄金比肩；美股及资金重点；7月美股交易要点；SPY标普，QQQ纳斯达克；TSLA特斯拉/BTC比特币等走势技术分析",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-29T10:47:59Z",
+          "video_id": "Fete5MnQfYE",
+          "format": "mp3",
+          "title": "5月25日一周美股复盘，四月抄底仓位大幅止盈；市场转中偏熊？下周交易要点及注意；SPY标普；QQQ纳斯达克走势技术分析；BTCUSD比特币/TSLA特斯拉/NVDA英伟达/PLTR等；中概股优势和风险",
+          "success": false,
+          "error": "start: Not enough balance"
         }
       ],
-      "last_run_at": "2026-12-29T08:05:38Z"
+      "last_run_at": "2026-12-29T10:51:07Z"
     }
   },
   "totals": {
-    "requests": 79,
+    "requests": 83,
     "successes": 34,
-    "errors": 45,
+    "errors": 49,
     "transcripts": 19,
-    "invocations": 5
+    "invocations": 6
   },
   "last_run": {
     "enabled": true,
     "month": "2026-12",
-    "max_requests": 439,
+    "max_requests": 20,
     "monthly_cap": 500,
-    "requests": 14,
+    "requests": 4,
     "successes": 0,
-    "errors": 14,
+    "errors": 4,
     "transcripts": 0,
-    "requests_this_month": 79,
-    "monthly_remaining": 421,
-    "run_remaining": 421,
+    "requests_this_month": 83,
+    "monthly_remaining": 417,
+    "run_remaining": 16,
     "stop_reason": "",
-    "started_at": "2026-12-29T07:50:42Z",
-    "finished_at": "2026-12-29T08:05:38Z"
+    "started_at": "2026-12-29T10:36:13Z",
+    "finished_at": "2026-12-29T10:51:07Z"
   }
 }

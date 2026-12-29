@@ -28,6 +28,7 @@ Working rules for every agent
 - [x] Full data copy in git: 527 Parquet files, 141.2 MB; data/README.md inventory; scripts/pull_data.sh sparse clone
 - [x] Data-freshness check in CI: `scripts/data/check_freshness.py` + data-freshness.yml (daily 13:00 UTC, read-only, 1 job); tests
 - [x] Daily series for the tickers new blog specs need (GLD, USO) from public sources, same layout and sanity checks (GLD 5,561 rows, USO 5,212 rows)
+- [x] Six more daily series for forward scoring (TSM, TLT, DXY, DOGE-USD, SOL-USD, BNB-USD; 0.858 MB) and EURUSD (5,987 rows, 0.132 MB), Parquet zstd 17, in the manifest; daily totals 533 symbols, 4,528,599 rows, 1962-01-02..2026-12-29
 
 ### Open data decisions for the owner
 - [?] Intraday equity gaps: refill 5m QQQ (173 missing sessions), 1m SPY (short), 1m QQQ (2 days) from another source, or accept the short windows
@@ -42,7 +43,8 @@ Working rules for every agent
 - [x] TubeAlfred client kept as an optional source, off by default (50 credits/month)
 - [x] Members-only failures marked terminal (`unavailable/members_only`, 19 videos)
 - [x] Whisper route for captions-off videos: shortest-first queue, vad_filter, beam 1, int8, 45-minute clip on long videos with `partial` flag, `--resume`, catalog and queue saved after each transcript
-- [~] Whisper backfill under way. 47 videos done in three runs (265 audio minutes, realtime factor 0.23x, 2 to 3 times faster than before). Queue 391 videos, about 130 audio hours, roughly 15 to 18 more batches
+- [~] Whisper backfill under way. 58 whisper transcripts in the catalog; four measured 90-minute batches did 57 videos (353.1 audio minutes, 75.9 wall minutes, realtime factor 0.17-0.29x, average 0.215x, 2 to 3 times faster than before)
+- [~] Whisper backfill real state (2026-12-29): queue 377 videos (304 pending/no_captions + 73 unavailable/no_captions), 128.5 effective audio hours; last batch realtime factor 0.17x (four-run average 0.215x); the 4-hour cron has not fired by itself yet (0 schedule runs, all runs are workflow_dispatch)
 - [x] Put the whisper backfill on a 4-hour schedule with a skip guard, a ledger guard and one run at a time (cron `17 */4 * * *` in youtube-backfill.yml, guards for empty queue, ledger cap and audio route failure)
 - [~] Transcript quality check: flags stored in `quality_flags.json`, 6 of 637 flagged
 - [ ] Check the 32 transient Apify item errors and 13 `failed` rows; retry them
