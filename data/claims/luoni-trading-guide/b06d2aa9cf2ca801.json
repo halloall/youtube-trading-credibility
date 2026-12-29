@@ -1,0 +1,80 @@
+{
+  "claim_id": "b06d2aa9cf2ca801",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "-oDQgONzCwY",
+  "source_url": "https://www.youtube.com/watch?v=-oDQgONzCwY",
+  "published_at": null,
+  "title": "8月21日-比特币日线三连阳，轻松突破76000，还没结束！",
+  "language": "zh-Hans",
+  "quoted_text": "很有可能会有多次测试 多次测试 小周期的多次测试 在这是有一些倾倉短空机会的 明白了 啊 致识和倾倉短空啊 因为整体方向还在多头 多头 且非常的强劲 前期水平阻力位 将来大概就是压不住的 啊 很有可能未来会被一个阳线直接完成 无情的突破 听明白了啊 来 继续再看一下 XRP啊 整体最近一致是空 对吧 我们从这一路空下来 空下来 到这前提的时候 我们开始做多 蹦蹦掌上去前期日线图这个水平阻礼位 关键的高点也完成突破 甚至这个转换位 这个转换位都完成突破 整体上也是有一种 底部要焊底把送的感觉啊 多但继续持藏",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "空下来 到这前提的时候 我们开始做多 蹦蹦掌上去前期日线图这个水平阻礼位 关键的高点也完成突破",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "咚咚咚三根杨腺 非常强 这波还是一样有多难继续持倉 下一目标前期高点 对吧 720附近 再往上突",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    334,
+    2079
+  ],
+  "context_fill_parts": [
+    "asset",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "空下来 到这前提的时候 我们开始做多 蹦蹦掌上去前期日线图这个水平阻礼位 关键的高点也完成突破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "咚咚咚三根杨腺 非常强 这波还是一样有多难继续持倉 下一目标前期高点 对吧 720附近 再往上突"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

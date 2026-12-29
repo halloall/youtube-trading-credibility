@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-29T15:18:30Z",
+  "updated_at": "2026-12-29T17:51:19Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 8522,
+    "claims": 8627,
     "channels": 9,
-    "sources_processed": 1089,
-    "sources_with_claims": 754,
-    "testable": 642,
-    "partly_testable": 2726,
-    "not_testable": 5154,
-    "pending": 642,
-    "needs_human": 7880
+    "sources_processed": 1097,
+    "sources_with_claims": 762,
+    "testable": 667,
+    "partly_testable": 2796,
+    "not_testable": 5164,
+    "pending": 667,
+    "needs_human": 7960
   },
   "by_channel": {
     "algomatic-trading-database": {
@@ -57,12 +57,12 @@
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
       "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
-      "total": 390,
-      "testable": 19,
-      "partly_testable": 338,
-      "not_testable": 33,
-      "pending": 19,
-      "needs_human": 371
+      "total": 451,
+      "testable": 22,
+      "partly_testable": 390,
+      "not_testable": 39,
+      "pending": 22,
+      "needs_human": 429
     },
     "pyquant-news": {
       "channel": "PyQuant News",
@@ -87,12 +87,12 @@
     "speculation-lab": {
       "channel": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "total": 1351,
-      "testable": 450,
-      "partly_testable": 451,
-      "not_testable": 450,
-      "pending": 450,
-      "needs_human": 901
+      "total": 1395,
+      "testable": 472,
+      "partly_testable": 469,
+      "not_testable": 454,
+      "pending": 472,
+      "needs_human": 923
     },
     "the-rumers": {
       "channel": "The Rumers",
@@ -106,65 +106,65 @@
     }
   },
   "by_testability": {
-    "testable": 642,
-    "partly_testable": 2726,
-    "not_testable": 5154
+    "testable": 667,
+    "partly_testable": 2796,
+    "not_testable": 5164
   },
   "by_source_type": {
     "blog": 2904,
     "telegram": 3,
-    "video": 5615
+    "video": 5720
   },
   "by_asset_class": {
-    "crypto": 609,
-    "equity": 371,
+    "crypto": 641,
+    "equity": 385,
     "etf": 949,
-    "futures": 530,
+    "futures": 561,
     "fx": 58,
-    "unknown": 6005
+    "unknown": 6033
   },
   "by_timeframe": {
-    "15m": 109,
-    "1h": 213,
-    "1m": 96,
-    "4h": 177,
-    "5m": 109,
-    "daily": 1496,
-    "unknown": 6215,
-    "weekly": 107
+    "15m": 125,
+    "1h": 229,
+    "1m": 98,
+    "4h": 182,
+    "5m": 111,
+    "daily": 1540,
+    "unknown": 6228,
+    "weekly": 114
   },
   "by_review": {
-    "pending": 642,
+    "pending": 667,
     "accepted": 0,
     "rejected": 0,
-    "needs_human": 7880
+    "needs_human": 7960
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-29T15:18:30Z",
-    "source": "blog",
+    "at": "2026-12-29T17:51:19Z",
+    "source": "all",
     "channel": "all",
     "limit": 0,
     "min_confidence": 0.0,
-    "force": true,
+    "force": false,
     "dry_run": false,
-    "sources_seen": 824,
-    "sources_excluded": 36,
-    "sources_skipped": 0,
+    "sources_seen": 1602,
+    "sources_excluded": 505,
+    "sources_skipped": 1089,
     "sources_quality_skipped": 0,
-    "sources_processed": 788,
-    "sources_with_claims": 470,
-    "claims_created": 2907,
-    "claims_duplicates": 419,
-    "claims_removed": 2765,
+    "sources_processed": 8,
+    "sources_with_claims": 8,
+    "claims_created": 105,
+    "claims_duplicates": 3,
+    "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 7880
+    "count": 7960
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
-    "count": 642
+    "count": 667
   }
 }

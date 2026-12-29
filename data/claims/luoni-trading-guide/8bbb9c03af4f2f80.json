@@ -1,0 +1,91 @@
+{
+  "claim_id": "8bbb9c03af4f2f80",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "INZW8VnDtM4",
+  "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+  "published_at": null,
+  "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+  "language": "zh-Hans",
+  "quoted_text": "然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 对吧 然后现在又把这个高点完成突破 局部这个N型结构发力已经形成 最现阶段的日线图也是非常偏多 非常偏多 这里你看到之前的一根趋日线 对吧 实际上现阶段是要去修正一根趋日线 很明显 是一个加速发力的一个状态",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会",
+  "exit_rule": null,
+  "stop_rule": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了",
+  "target_rule": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    334,
+    2596
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了"
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

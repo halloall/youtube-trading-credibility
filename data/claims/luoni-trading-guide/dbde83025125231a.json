@@ -1,0 +1,79 @@
+{
+  "claim_id": "dbde83025125231a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "-oDQgONzCwY",
+  "source_url": "https://www.youtube.com/watch?v=-oDQgONzCwY",
+  "published_at": null,
+  "title": "8月21日-比特币日线三连阳，轻松突破76000，还没结束！",
+  "language": "zh-Hans",
+  "quoted_text": "说不定会直接涂上去 照目前这个情况来看 8万应该比较轻松 好吧有多单继续持倉 看看历史就知道了 这跟大阳县的力度在周线涂 目前这么久都没有看到过 对吧 所以继续持有吧 继续持有吧 有多单请你拿住 来继续再看一下一台访团 一台访日线图级别完成了一个布林带的突破超级大开口 现在还远没有结束 耐心持藏吧 包括在四小时级别我们也说过了 请去高点点突破 第一根在这就是一个左侧标准的进场机会 对吧 耐心持藏 有多单的继续持藏 一台访就100往上看了 目前的一个情况和比特币一样 要去测试前期这个高点",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "耐心持藏吧 包括在四小时级别我们也说过了 请去高点点突破 第一根在这就是一个左侧标准的进场机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "咚咚咚三根杨腺 非常强 这波还是一样有多难继续持倉 下一目标前期高点 对吧 720附近 再往上突",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1806
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "耐心持藏吧 包括在四小时级别我们也说过了 请去高点点突破 第一根在这就是一个左侧标准的进场机会"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "咚咚咚三根杨腺 非常强 这波还是一样有多难继续持倉 下一目标前期高点 对吧 720附近 再往上突"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "73ba0f52cc0ab6ce",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "g65HQKVmLcQ",
+  "source_url": "https://www.youtube.com/watch?v=g65HQKVmLcQ",
+  "published_at": null,
+  "title": "加拿大短线交易员Scarface，每月收入20万美元的疤脸哥，从穷学生到开着100万美元的兰博基尼接妹妹，24岁的他靠着简单的突破回踩策略走向巅峰！#交易之神Tony #交易策略回测 #trader",
+  "language": "zh-Hans",
+  "quoted_text": "又出现了大力度的下影线 说明买方非常坚定 我们可以在K线收盘后入场多单 直损就放在最后一根K线的低点下方 目标要放到盈亏比2比1以上 还有一种情况 是开盘瞬间就有非常强动能的交易日 就是那种跳空或强趋势盘前的走势 这种不能等开盘再标注高低点 步骤就是 要先在15分钟图表标出盘前的价格 然后就是等开盘后的5分钟图表出现强势突破 这里强势的定义是必须要有决定性的速度与动能 也就是短时间的价格涨幅要大 最后是在1分钟图表完成One Candle Roo的规则 这种交易的速度非常快 通常1-3分钟就可以完成 盈亏比极高 决算很快",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "又出现了大力度的下影线 说明买方非常坚定 我们可以在K线收盘后入场多单 直损就放在最后一根K线的低点下方",
+  "exit_rule": "目标要放到盈亏比2比1以上 还有一种情况 是开盘瞬间就有非常强动能的交易日 就是那种跳空或强趋势盘前的走势",
+  "stop_rule": null,
+  "target_rule": "目标要放到盈亏比2比1以上 还有一种情况 是开盘瞬间就有非常强动能的交易日 就是那种跳空或强趋势盘前的走势",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    425,
+    2151
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "又出现了大力度的下影线 说明买方非常坚定 我们可以在K线收盘后入场多单 直损就放在最后一根K线的低点下方"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标要放到盈亏比2比1以上 还有一种情况 是开盘瞬间就有非常强动能的交易日 就是那种跳空或强趋势盘前的走势"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "d3c8f0a3a7f6f1ec",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "HQ6c61RfJfI",
+  "source_url": "https://www.youtube.com/watch?v=HQ6c61RfJfI",
+  "published_at": null,
+  "title": "8月26日-比特币冲8W被拦，这波到底是蓄力还是见顶？",
+  "language": "zh-Hans",
+  "quoted_text": "你甚至可以在这拉一个肥波的回调线 然后来测试每一个关键位置 都是你可以重新进场的机会 这波黄金小周期如果再给回调 可能就是你最后的上车机会了 回调之后再发力 基本上就一发不可收拾 因为周线图我们打开布林带 可以看到这波最少周线图 我们要去看到上轨了 差不多就4700到4800 附近了这地方测试之后下一周就是看能不能突破了 破了就基本是本钱高了 5000多以上了 好吧 重点关注啊 有多担不要着急走 耐心持藏一下 来再看一下原油啊 好多天让大家不要做了啊 这个没有今天有一个小小的机会 就是正在测试前提这个地方 可以小短多尝试一下啊",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "CL"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "你甚至可以在这拉一个肥波的回调线 然后来测试每一个关键位置 都是你可以重新进场的机会 这波黄金小周期如果再给回调",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    593,
+    2152
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "你甚至可以在这拉一个肥波的回调线 然后来测试每一个关键位置 都是你可以重新进场的机会 这波黄金小周期如果再给回调"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

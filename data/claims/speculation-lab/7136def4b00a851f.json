@@ -1,0 +1,97 @@
+{
+  "claim_id": "7136def4b00a851f",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "yQplEJEKBJk",
+  "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+  "published_at": null,
+  "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例 价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近 等高和等低点功能 会在图表中显示出类似双顶或双底的结构 若未需要也可以打开 向下看 公蕴价值缺口也是一个非常重要的功能 它可以标记图表上的不平衡区域 在任意时间周期的实体大K线、跳空",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+  "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+  "stop_rule": "不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例 也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    672,
+    1930
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "价格处在红色的订单快附近 我们就可以有两种交易选择 比如价格突破红色订单快回彩后 可以根据价格的行为在这个位置做多"
+      },
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "也可以等价格跌破红色订单快 择机入场坐空 止损可以设置在近期高点附近 或者订单快上延 指营可以选择在下方的蓝色订单快附近"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "不仅可以作为支撑阻力的位置选择 还可以用订单快来寻找潜在的指营止损 以比特币的15分钟图表为例"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

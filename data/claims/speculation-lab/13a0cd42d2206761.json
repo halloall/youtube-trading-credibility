@@ -1,0 +1,89 @@
+{
+  "claim_id": "13a0cd42d2206761",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "yQplEJEKBJk",
+  "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+  "published_at": null,
+  "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "或者连续上涨和连续下跌的K线 都属于流动性不平衡 我们可以打开固定范围成交量分布图 然后选中这部分K线 可以看到标记公蕴价值差距的区域内部 成交量比较小 说明卖单或买单严重不足 订单必须向上匹配卖单 或向下匹配买单 价格才可以继续运动 流动性不平衡 是一种明显的大资金入场信号 大机构 大资金集团的操盘算法 大概率会引导价格立即 或在将来某个时间 对这些区域进行部分 或完全的填补 让市场保持平衡 这些价格区域 也就更容易出现 很好的盈利机会 很值得关注 高点和低点MTF 可以将前一天 前一周 或前一个月的高点和低点标记出来",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "或向下匹配买单 价格才可以继续运动 流动性不平衡 是一种明显的大资金入场信号 大机构 大资金集团的操盘算法",
+  "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出",
+  "stop_rule": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    931,
+    2115
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "或者连续上涨和连续下跌的K线 都属于流动性不平衡 我们可以打开固定范围成交量分布图 然后选中这部分K线"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

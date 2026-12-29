@@ -1,0 +1,63 @@
+{
+  "claim_id": "bc5cf05ba410e2b6",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "g65HQKVmLcQ",
+  "source_url": "https://www.youtube.com/watch?v=g65HQKVmLcQ",
+  "published_at": null,
+  "title": "加拿大短线交易员Scarface，每月收入20万美元的疤脸哥，从穷学生到开着100万美元的兰博基尼接妹妹，24岁的他靠着简单的突破回踩策略走向巅峰！#交易之神Tony #交易策略回测 #trader",
+  "language": "zh-Hans",
+  "quoted_text": "Candle Roo的规则 这种交易的速度非常快 通常1-3分钟就可以完成 盈亏比极高 决算很快 但前提是 行情也必须足够快 如果开始走的比较莫及 就要果断离场 比如特斯拉这个例子 先在盘前的15分钟 图表标注好高点和低点 2分钟图表标注好高点和低点的区间 可以看到开盘瞬间Tesla强势突破了盘前高点 速度非常快 幅度也很大 非常符合强势突破的定义 之后价格快速回彩盘前结构并收回 K线完全满足万刊斗纵规则",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": "但前提是 行情也必须足够快 如果开始走的比较莫及 就要果断离场 比如特斯拉这个例子 先在盘前的15分钟",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "但前提是 行情也必须足够快 如果开始走的比较莫及 就要果断离场 比如特斯拉这个例子 先在盘前的15分钟"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

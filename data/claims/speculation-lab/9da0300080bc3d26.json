@@ -1,0 +1,83 @@
+{
+  "claim_id": "9da0300080bc3d26",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3Xfb-U-E5iQ",
+  "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+  "published_at": null,
+  "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+  "language": "zh-Hans",
+  "quoted_text": "开始等待确认信号 流程非常机械化 首先是等价格在PoI的内部 形成一个局部的摆动点 然后等价格刺破这个点 清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 最好同时有一个小级别的FVG出现 这时候我们就可以在新的POI位置入场 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点 如果预期风险回报低于1比2 可以直接放弃这笔交易 大小周期的趋势方向一致的时候 信号权重可以更高",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 最好同时有一个小级别的FVG出现 这时候我们就可以在新的POI位置入场",
+  "exit_rule": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+  "stop_rule": "清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效",
+  "target_rule": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点",
+  "risk_rule": "如果预期风险回报低于1比2 可以直接放弃这笔交易 大小周期的趋势方向一致的时候 信号权重可以更高",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1986
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "开始等待确认信号 流程非常机械化 首先是等价格在PoI的内部 形成一个局部的摆动点 然后等价格刺破这个点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "清除早期进场资金的止损 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

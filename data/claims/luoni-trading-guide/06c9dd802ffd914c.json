@@ -1,0 +1,87 @@
+{
+  "claim_id": "06c9dd802ffd914c",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "INZW8VnDtM4",
+  "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+  "published_at": null,
+  "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+  "language": "zh-Hans",
+  "quoted_text": "然后以及这里的回彩 这里这里有一些短空 非常轻松的交易 包括现在就刚才 这个地方 对吧 早上起来测试 就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了 然后现在如果再往下走 怎么办 再测试这儿 你依然可以在这去做多 如果再上去 在这依然可以做过 明白了 黄金想赚钱 考验的就是你们的执行力了 每天该有的方向位置 我都会给 希望你每天能见识打抗 对吧 然后在咱们社群的朋友 你每天就问我一嘴 有啥问题 我都会帮你解答 最后再丑一眼 AO这一波关键的50%汇谈",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "然后现在如果再往下走 怎么办 再测试这儿 你依然可以在这去做多 如果再上去 在这依然可以做过",
+  "exit_rule": null,
+  "stop_rule": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了",
+  "target_rule": "4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "明白了 黄金想赚钱 考验的就是你们的执行力了 每天该有的方向位置 我都会给 希望你每天能见识打抗 对吧 然后在咱们社群的朋友 你每天就问我一嘴 有啥问题 我都会帮你解答 最后再丑一眼 AO这一波关键的50%汇谈",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1017,
+    2678
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

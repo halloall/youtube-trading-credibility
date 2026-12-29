@@ -1,0 +1,98 @@
+{
+  "claim_id": "6ad1376f62981887",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "g65HQKVmLcQ",
+  "source_url": "https://www.youtube.com/watch?v=g65HQKVmLcQ",
+  "published_at": null,
+  "title": "加拿大短线交易员Scarface，每月收入20万美元的疤脸哥，从穷学生到开着100万美元的兰博基尼接妹妹，24岁的他靠着简单的突破回踩策略走向巅峰！#交易之神Tony #交易策略回测 #trader",
+  "language": "zh-Hans",
+  "quoted_text": "他通过长期的交易发现 价格在真正的突破后 经常会回彩阻力区附近 出现一根逆向收盘的K线 多头回彩最后一根K线经常是下跌收盘 空头回彩最后一根K线经常是上涨收盘 这根K线其实是在更小的周期 形成了一个微型的需求或供应区 表示价格再次被主导方收注 量能越大或者K线的影线越长 越说明主导方非常坚定 那就可以把它的收盘价作为非常好的入场点 所以做多的条件就是 明确阻力被多次触碰 然后等突破后价格回彩 回彩要触及之前阻力区附近的关键区域 回彩后还必须要重新收回到阻力区上方 还算确认突破 满足条件后 就可以考虑在K线收盘的时候入场",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "表示价格再次被主导方收注 量能越大或者K线的影线越长 越说明主导方非常坚定 那就可以把它的收盘价作为非常好的入场点 所以做多的条件就是 明确阻力被多次触碰 然后等突破后价格回彩 回彩要触及之前阻力区附近的关键区域",
+  "exit_rule": "可以先在日内的高点或者关键位置 减仓25%-50%防止利润回彻 剩余部分再去博取更大的利润 但前提是 行情也必须足够快 如果开始走的比较莫及 就要果断离场 比如特斯拉这个例子 先在盘前的15分钟",
+  "stop_rule": null,
+  "target_rule": "目标要放到盈亏比2比1以上 还有一种情况 是开盘瞬间就有非常强动能的交易日 就是那种跳空或强趋势盘前的走势",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1849
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所以做多的条件就是 明确阻力被多次触碰 然后等突破后价格回彩 回彩要触及之前阻力区附近的关键区域"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所以做多的条件就是 明确阻力被多次触碰 然后等突破后价格回彩 回彩要触及之前阻力区附近的关键区域"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "回彩后还必须要重新收回到阻力区上方 还算确认突破 满足条件后 就可以考虑在K线收盘的时候入场"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标要放到盈亏比2比1以上 还有一种情况 是开盘瞬间就有非常强动能的交易日 就是那种跳空或强趋势盘前的走势"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

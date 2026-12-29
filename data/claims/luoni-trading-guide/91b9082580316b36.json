@@ -1,0 +1,84 @@
+{
+  "claim_id": "91b9082580316b36",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "HQ6c61RfJfI",
+  "source_url": "https://www.youtube.com/watch?v=HQ6c61RfJfI",
+  "published_at": null,
+  "title": "8月26日-比特币冲8W被拦，这波到底是蓄力还是见顶？",
+  "language": "zh-Hans",
+  "quoted_text": "61.8% 这个是相对极限一点了 所有两个位置去做多 你的职存都统一必须在这下面 明白了 必须61.8%下面 能接受你再去做 就懂了吗 总体方向跟比特币一样 还是偏多 如果再极端深一点的话 我们这里可以拉一个上升趋势线 如果将来以太坊 还是一个持续生毁条测试到这种位置 也是一个必须去做多的位置 听懂吗 然后很多人还这个 不知道这个肥胞大蟹怎么用啊 我天天都在讲 尤其是你做裸肥交易的话 一定要用到的一个这个技术工具啊 这个咱们本周六 在咱们社群内部呃一样会进行这个干活直播课 上一次最结构是在2025年7月份",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "61.8% 这个是相对极限一点了 所有两个位置去做多 你的职存都统一必须在这下面 明白了 必须61.8%下面 如果将来以太坊 还是一个持续生毁条测试到这种位置 也是一个必须去做多的位置 听懂吗 然后很多人还这个",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "61.8% 这个是相对极限一点了 所有两个位置去做多 你的职存都统一必须在这下面 明白了 必须61.8%下面 这个咱们本周六 在咱们社群内部呃一样会进行这个干活直播课 上一次最结构是在2025年7月份",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": "2025年7月份",
+    "raw": [
+      "61.8%",
+      "一次",
+      "2025年7月份"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2065
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "61.8% 这个是相对极限一点了 所有两个位置去做多 你的职存都统一必须在这下面 明白了 必须61.8%下面"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

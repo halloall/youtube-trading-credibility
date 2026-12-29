@@ -1,0 +1,76 @@
+{
+  "claim_id": "53d2f839351cf4c7",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "INZW8VnDtM4",
+  "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+  "published_at": null,
+  "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+  "language": "zh-Hans",
+  "quoted_text": "小试图级别一太 一这样的姿态测试 再给你一个进场机会 好吧 来再看下来他比这个标标准准了 对吧 昨天我们已经给了这里回彩的 经常做多 现在浮影就继续持仓 没什么好讲的 这个日线图也是完成了前高关键 为止的颇位 然后目前的一个K线形态来讲 虽然说不像比特币一台仿那样 收了一个小星星啊 但是呢还是昨天这根阳线力度明显是减弱 对吧 没显示减弱",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "再给你一个进场机会 好吧 来再看下来他比这个标标准准了 对吧 昨天我们已经给了这里回彩的 经常做多",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1855
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "现在浮影就继续持仓 没什么好讲的 这个日线图也是完成了前高关键 为止的颇位 然后目前的一个K线形态来讲"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

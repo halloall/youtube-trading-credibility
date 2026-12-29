@@ -1,0 +1,69 @@
+{
+  "claim_id": "293423ae5da5205d",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "mdQNFXEPJu4",
+  "source_url": "https://www.youtube.com/watch?v=mdQNFXEPJu4",
+  "published_at": null,
+  "title": "10月16日-比特币下探8万后收复82000，支撑这一扎算破吗？",
+  "language": "zh-Hans",
+  "quoted_text": "而支损会比较小 然后持仓也会被动的提高了你持仓能力了 再看一下BnB试试前期 我们之前给到知识位 然后测试反弹 现在的BnB我们认为在区间去震荡调整就行了 看明白了 还会在这儿去继续的调整 所以你的机会就是直乘继续做多 上面阻力继续做空 目前是去见中部 对吧",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "还会在这儿去继续的调整 所以你的机会就是直乘继续做多 上面阻力继续做空 目前是去见中部",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    346,
+    2475
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "上面阻力继续做空 目前是去见中部"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

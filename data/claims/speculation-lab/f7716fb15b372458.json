@@ -1,0 +1,88 @@
+{
+  "claim_id": "f7716fb15b372458",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "yQplEJEKBJk",
+  "source_url": "https://www.youtube.com/watch?v=yQplEJEKBJk",
+  "published_at": null,
+  "title": "这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "这些位置作为支撑阻力的参考非常有用 如果你是日内交易者 便宜天的最高价和最低价 就能提供很好的机会 如果你是做1小时 4小时级别的中短线交易者 也可以选择前1周或前1个月的高点和低点作为参考 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 因为溢价过高 这才是正常的交易市场的运行方式 与散户的高买低卖有着本质区别 我们就可以在上升趋势中 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+  "exit_rule": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念",
+  "stop_rule": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1195,
+    2115
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

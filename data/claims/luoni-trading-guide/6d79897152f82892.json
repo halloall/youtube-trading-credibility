@@ -1,0 +1,79 @@
+{
+  "claim_id": "6d79897152f82892",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "-oDQgONzCwY",
+  "source_url": "https://www.youtube.com/watch?v=-oDQgONzCwY",
+  "published_at": null,
+  "title": "8月21日-比特币日线三连阳，轻松突破76000，还没结束！",
+  "language": "zh-Hans",
+  "quoted_text": "下一个目标 这个水平阻礼位 好吧 耐心的拿一拿啊 再看黄金一样 非常漂亮的行情啊 多但继续持藏就行了 我们昨天还说了回彩 就去看多就好了 对呀 非常标准 黄金就是传往嘴里送 没什么好讲的 传送上去 这不是发力 回来再往上走 有多单据持仓啊 然后今天周五了 周五了 周五了 你要新开仓的话 就尽量别隔周了 所有的可持仓的单子在这 只称为的 以及突破后在这 以及底部更久远的 这地方我们发力进去了 这些单子 持仓顺利隔周没问题 但是如果你是周五今天新开仓的 这种日内短线交易就建议你日内了解掉 因为周末很有可能发生一些不可控的一些因素",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这不是发力 回来再往上走 有多单据持仓啊 然后今天周五了 周五了 周五了 你要新开仓的话 就尽量别隔周了 持仓顺利隔周没问题 但是如果你是周五今天新开仓的 这种日内短线交易就建议你日内了解掉 因为周末很有可能发生一些不可控的一些因素",
+  "exit_rule": "下一个目标 这个水平阻礼位 好吧 耐心的拿一拿啊 再看黄金一样 非常漂亮的行情啊 多但继续持藏就行了",
+  "stop_rule": null,
+  "target_rule": "咚咚咚三根杨腺 非常强 这波还是一样有多难继续持倉 下一目标前期高点 对吧 720附近 再往上突",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    590,
+    2079
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所有的可持仓的单子在这 只称为的 以及突破后在这 以及底部更久远的 这地方我们发力进去了 这些单子"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "咚咚咚三根杨腺 非常强 这波还是一样有多难继续持倉 下一目标前期高点 对吧 720附近 再往上突"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

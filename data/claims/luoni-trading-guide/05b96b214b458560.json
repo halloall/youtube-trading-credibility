@@ -1,0 +1,80 @@
+{
+  "claim_id": "05b96b214b458560",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "HQ6c61RfJfI",
+  "source_url": "https://www.youtube.com/watch?v=HQ6c61RfJfI",
+  "published_at": null,
+  "title": "8月26日-比特币冲8W被拦，这波到底是蓄力还是见顶？",
+  "language": "zh-Hans",
+  "quoted_text": "小一点的高点目前是一个图 图过之后深度回彩 在更有效一点的其实我们要看的是这里 这里 然后狗逼这波回彩同样 四耳机别拉出飞波 现在正在测试50% 这里又概率起来 再深一点的就61.8 好吧 同样的道理想要去做多的话 折损必须在这 跳动了吗?大方向不变啊 还是最近的主动能在这里对吧 所以我们尽量是保持回调一个做多的思路 继续看一下黄金啊 黄金最近还是非常的顶啊 多单聚持仓就行了 日线图也是非常的强啊 但是日线图看 我们昨天在那说了啊 大概率收一个十字形对吧 说完十字形之后 现在今天又收一个音线 目前还在运行啊",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "四耳机别拉出飞波 现在正在测试50% 这里又概率起来 再深一点的就61.8 好吧 同样的道理想要去做多的话 折损必须在这 跳动了吗?大方向不变啊 还是最近的主动能在这里对吧 所以我们尽量是保持回调一个做多的思路",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    215,
+    2152
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "折损必须在这 跳动了吗?大方向不变啊 还是最近的主动能在这里对吧 所以我们尽量是保持回调一个做多的思路"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

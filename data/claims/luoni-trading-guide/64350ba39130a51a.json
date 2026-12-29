@@ -1,0 +1,90 @@
+{
+  "claim_id": "64350ba39130a51a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "INZW8VnDtM4",
+  "source_url": "https://www.youtube.com/watch?v=INZW8VnDtM4",
+  "published_at": null,
+  "title": "9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？",
+  "language": "zh-Hans",
+  "quoted_text": "呃 如果你有底部的拖单啊 线阶段已经非常高了啊 慢慢的去做一些落带的动作 然后一旦价格测试到这个前高 一定要走着日线头的前高 好吧 价格花了这里是从2025年8月份 到现在花了一年多的时间 走了这样的一个大v 测试到这之后 一定要走甚至是可以做空的 当然这个空你不要有种不前世纪的幻想 空个一比一比二就行了 然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上 每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "测试到这之后 一定要走甚至是可以做空的 当然这个空你不要有种不前世纪的幻想 空个一比一比二就行了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "一定要走着日线头的前高 好吧 价格花了这里是从2025年8月份 到现在花了一年多的时间 走了这样的一个大v 然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": "从2025年8月份",
+    "raw": [
+      "一次",
+      "从2025年8月份"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    180,
+    2439
+  ],
+  "context_fill_parts": [
+    "asset",
+    "target",
+    "target_or_exit"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "然后可能会给你多次的这种小机会 到时候会往上突破 突破你就继续往上看 明白了 新朋友把关注点上"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "每天见识打个看 我转很多财富密码的 再看一下Soul Soul同样在日线图级别 就近一次突破是这个有效高点完成突破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "这里就是第一个目标 61.8%这里就是刚好到10万 好吧"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

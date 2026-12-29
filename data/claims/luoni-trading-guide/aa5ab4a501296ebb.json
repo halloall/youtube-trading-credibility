@@ -1,0 +1,77 @@
+{
+  "claim_id": "aa5ab4a501296ebb",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "mdQNFXEPJu4",
+  "source_url": "https://www.youtube.com/watch?v=mdQNFXEPJu4",
+  "published_at": null,
+  "title": "10月16日-比特币下探8万后收复82000，支撑这一扎算破吗？",
+  "language": "zh-Hans",
+  "quoted_text": "比如说这一段会调的这个知识 那也是一样 然后现在这个位置不要看突破 这里没有突破 要我们要在4-20级别训练为 其实还在这儿 这根阳线你还不确定它收成什么样子 万一一会变成阴线的 这个地方还是要拼命的去测试 真正可以去做多的位置是这个地方 前期的这个高点才是真正有效的高点 完成它的突破 我们再考虑去做多 目前在这个尺度下",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这根阳线你还不确定它收成什么样子 万一一会变成阴线的 这个地方还是要拼命的去测试 真正可以去做多的位置是这个地方 我们再考虑去做多 目前在这个尺度下",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    652,
+    2578
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "asset"
+  ],
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "比如说这一段会调的这个知识 那也是一样 然后现在这个位置不要看突破 这里没有突破 要我们要在4-20级别训练为"
+      },
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "前期的这个高点才是真正有效的高点 完成它的突破"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

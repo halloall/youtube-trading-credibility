@@ -1,0 +1,83 @@
+{
+  "claim_id": "5e0d0bbb998e982d",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "g65HQKVmLcQ",
+  "source_url": "https://www.youtube.com/watch?v=g65HQKVmLcQ",
+  "published_at": null,
+  "title": "加拿大短线交易员Scarface，每月收入20万美元的疤脸哥，从穷学生到开着100万美元的兰博基尼接妹妹，24岁的他靠着简单的突破回踩策略走向巅峰！#交易之神Tony #交易策略回测 #trader",
+  "language": "zh-Hans",
+  "quoted_text": "回彩后还必须要重新收回到阻力区上方 还算确认突破 满足条件后 就可以考虑在K线收盘的时候入场 只损就放在这跟下跌K线下方 盈亏比预期至少要超过2比1才可以 当行情顺着预期方向运动的时候 可以先在日内的高点或者关键位置 减仓25%-50%防止利润回彻 剩余部分再去博取更大的利润 通投的规则与之相反 各位可以自己显下规则 交易的机会也有好坏之分 最理想的状态是 完全满足One CandleZone的同时 大级别周期的趋势也与要做的方向一致 量能越大",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "回彩后还必须要重新收回到阻力区上方 还算确认突破 满足条件后 就可以考虑在K线收盘的时候入场",
+  "exit_rule": "可以先在日内的高点或者关键位置 减仓25%-50%防止利润回彻 剩余部分再去博取更大的利润",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "只损就放在这跟下跌K线下方 盈亏比预期至少要超过2比1才可以 当行情顺着预期方向运动的时候 可以先在日内的高点或者关键位置 减仓25%-50%防止利润回彻 剩余部分再去博取更大的利润",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2027
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "回彩后还必须要重新收回到阻力区上方 还算确认突破 满足条件后 就可以考虑在K线收盘的时候入场"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 25.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "可以先在日内的高点或者关键位置 减仓25%-50%防止利润回彻 剩余部分再去博取更大的利润"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

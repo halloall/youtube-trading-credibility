@@ -1,0 +1,63 @@
+{
+  "claim_id": "a213277994055241",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "HQ6c61RfJfI",
+  "source_url": "https://www.youtube.com/watch?v=HQ6c61RfJfI",
+  "published_at": null,
+  "title": "8月26日-比特币冲8W被拦，这波到底是蓄力还是见顶？",
+  "language": "zh-Hans",
+  "quoted_text": "有一根大阳线完成突破 大家等待一下吧 有底部多单的还是建议继续持仓一下 不要着急走 有限货了就更不用着急了 耐心持仓 时间会给你回报的 来测看一下 一台房同样一台房目前来讲没有太多的一个交易机会 前期高点这个地方依然是被测试 价格还是在这儿排坏 我们跟比特币一样需要等一根大样线 这个样线出现确定性完成前高突破 才真正的空转多 后面空间才会很大 然后你如果有底部的多单做波段性交易的前高这就可以走了 还是建议留一点仓位不要全部走 好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊",
+  "stop_rule": null,
+  "target_rule": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊",
+  "risk_rule": "后面空间才会很大 然后你如果有底部的多单做波段性交易的前高这就可以走了 还是建议留一点仓位不要全部走",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "好吧留一点啊我们往上需要有一点点想象力的啊 前期这个高点下一个目标啊然后往上继续看就行了 一太突破之后就一百一百往上看了啊"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
