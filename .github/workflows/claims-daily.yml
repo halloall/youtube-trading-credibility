@@ -1,0 +1,156 @@
+name: Claims daily extract
+
+# Daily 10:00 UTC (after the 06:00 YouTube daily and 07:00 blog daily):
+# run the deterministic rule-based claim extractor over stored transcripts and
+# written posts, commit data/claims, upload a short summary. No secrets needed.
+# One job only; total jobs in the repo = 5 (existing) + 1 (this) = 6 (under 8).
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Source: all, youtube or blog"
+        default: "all"
+        required: false
+        type: string
+      channel:
+        description: "Channel: all, a channel id/name/slug, or a comma-separated list"
+        default: "all"
+        required: false
+        type: string
+      limit:
+        description: "Max sources to process this run (0 = no limit)"
+        default: "0"
+        required: false
+        type: string
+      min_confidence:
+        description: "Minimum confidence (0-1)"
+        default: "0"
+        required: false
+        type: string
+      force:
+        description: "Reprocess already processed sources"
+        default: false
+        required: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claims-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Run claims tests (offline)
+        run: uv run --frozen pytest tests/claims
+
+      - name: Extract claims
+        id: run
+        shell: bash
+        run: |
+          set +e
+          args=(--source "${{ inputs.source || 'all' }}"
+                --channel "${{ inputs.channel || 'all' }}"
+                --limit "${{ inputs.limit || '0' }}"
+                --min-confidence "${{ inputs.min_confidence || '0' }}"
+                --sources-config config/claims_sources.yaml
+                --export-parquet
+                --out run.json)
+          if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
+          uv run --frozen python scripts/claims/extract.py "${args[@]}" 2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Claims daily extract"
+            echo '```'
+            tail -n 40 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Write summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo ""
+            echo "### Claim counts (view=testable)"
+            echo '```'
+            uv run --frozen python scripts/claims/extract.py --report --view testable --top 5 || true
+            echo '```'
+            echo ""
+            echo "### Claim counts (all stored)"
+            echo '```'
+            uv run --frozen python scripts/claims/extract.py --report --view all --top 0 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claims-daily-summary-${{ github.run_id }}
+          path: |
+            run.log
+            run.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit data changes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/claims
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "data(claims): daily extract $(date -u +%F)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed data commit."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push data commit after 5 attempts"
+          exit 1
