@@ -10,6 +10,15 @@ known Yahoo history limits (zero volume, close-only flat bars, real >25% jumps) 
 intraday windows. One stored-data fix: 1m BTC-USD was rebuilt from Binance klines on 2026-12-29
 (see Fixes made). No other stored data was changed and no bars were filled or interpolated.
 
+## Freshness check (CI)
+
+`.github/workflows/data-freshness.yml` runs daily at 13:00 UTC and on manual dispatch (one job,
+read-only, no secrets). `scripts/data/check_freshness.py` reads `data/manifest.json` and the
+stored Parquet parts, prints the newest timestamp, age and status per group (daily equities,
+BTC 5m, BTC 1m), and exits 1 when the newest daily equity date is older than 5 trading days
+(weekday calendar, no holiday library) or the newest BTC 5m timestamp is older than 3 calendar
+days. `--max-staleness-days` overrides both limits. BTC 1m is shown for information only.
+
 ## Checks performed
 
 | Check | Rule |
@@ -127,8 +136,10 @@ No systematic bias. Stored data matches the source it was pulled from.
    (33.5 h from 2018-02-08 00:30Z). 910 zero-volume bars, 2,155 flat bars (longest run 25).
 9. **Small zero-volume counts in equity intraday:** 5m SPY 21, 5m QQQ 129, 1m SPY 2, 1m QQQ 699
    (thin minutes or Yahoo gaps in volume); prices are still valid.
-10. **Doc mismatch:** the manifest note says 13 daily rows were repaired on 2026-12-28, while
-    README/MEMORY/data notes say 14. The original count cannot be recomputed after the repair.
+10. **Repaired-row count (resolved):** the manifest note now says 14 repaired daily rows,
+    matching README/MEMORY/data notes. The earlier 13 came from `scripts/refresh.py`, which
+    replaced the full-build note with the count from its 10-day incremental window; the full
+    build repaired 14.
 11. **Calendar limit:** exchange_calendars XNYS starts 2006-12-29, so pre-2007 bars are not
     checked against exchange holidays (0 non-session dates found from 2007 on, excluding BTC-USD).
 
@@ -185,5 +196,5 @@ datetime64[ms, UTC]), 0 bars outside session hours, 0 bars on holidays, 0 off-gr
 3. **Daily BTC-USD venue:** daily is Yahoo (UTC close); 5m and 1m are Binance. Rebuild daily
    BTC-USD from Binance too if daily and intraday BTC strategies are mixed, or accept the Yahoo
    close (5m overlap shows 221 of 3,421 days > 1%, max 9.5%).
-4. **Doc mismatch:** the manifest note says 13 daily rows were repaired on 2026-12-28; README,
-   MEMORY and data notes say 14. Correct the note source or accept 13 as the recorded count.
+4. **Repaired-row count (resolved):** the manifest note was corrected to 14 to match the
+   full-build count and the other docs. No action needed.

@@ -31,8 +31,8 @@ Working rules for every agent
 - [?] Intraday equity gaps: refill 5m QQQ (173 missing sessions), 1m SPY (short), 1m QQQ (2 days) from another source, or accept the short windows
 - [?] Daily history before 2000 is partly close-only, and HUBB 1994-10-31 (+886%) and NVR 1993-10-01 (+2,633%) are unadjusted reverse splits. Suggested default OHLC backtest start: 2000-01-01
 - [?] Daily BTC-USD (Yahoo) differs from Binance on 221 days. Pick one venue as the canonical BTC price
-- [?] Note mismatch: manifest says 13 repaired daily rows, docs say 14. Pick one wording
-- [ ] Add a data-freshness check to CI: fail if the newest daily date is older than 5 trading days
+- [x] Repaired-row count fixed: manifest now says 14 repaired daily rows (full-build count), matching docs and MEMORY; the old 13 was refresh.py's 10-day incremental-window count
+- [x] Data-freshness check in CI: `scripts/data/check_freshness.py` + `.github/workflows/data-freshness.yml` (daily 13:00 UTC and manual dispatch, read-only, 1 job; total 7 jobs). Fails if the newest daily equity date is older than 5 trading days or BTC 5m is older than 3 days; `--max-staleness-days` override; tests in `tests/test_freshness.py`
 
 ## Phase 2: Content collection
 ### YouTube transcripts (in progress)
