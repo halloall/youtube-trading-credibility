@@ -1,14 +1,14 @@
 {
   "schema": "loader.to / p.savenow.to download ledger: one request per video; free key has 25 requests on the account, then pay-as-you-go. calls[] records timestamp, video_id, format, title, success. Buckets are UTC calendar months.",
-  "updated_at": "2026-12-29T10:51:07Z",
+  "updated_at": "2026-12-29T17:07:57Z",
   "monthly_cap": 500,
   "months": {
     "2026-12": {
-      "requests": 83,
+      "requests": 85,
       "successes": 34,
-      "errors": 49,
+      "errors": 51,
       "transcripts": 19,
-      "invocations": 6,
+      "invocations": 7,
       "calls": [
         {
           "timestamp": "2026-12-29T05:29:15Z",
@@ -639,32 +639,48 @@
           "title": "5月25日一周美股复盘，四月抄底仓位大幅止盈；市场转中偏熊？下周交易要点及注意；SPY标普；QQQ纳斯达克走势技术分析；BTCUSD比特币/TSLA特斯拉/NVDA英伟达/PLTR等；中概股优势和风险",
           "success": false,
           "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-29T16:37:55Z",
+          "video_id": "419ZdXdpnCs",
+          "format": "mp3",
+          "title": "比特币这一波为什么能涨15000点？实战复盘下一轮如何应对",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-29T16:55:50Z",
+          "video_id": "BEyGeWTbK_Y",
+          "format": "mp3",
+          "title": "交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易",
+          "success": false,
+          "error": "start: Not enough balance"
         }
       ],
-      "last_run_at": "2026-12-29T10:51:07Z"
+      "last_run_at": "2026-12-29T17:07:57Z"
     }
   },
   "totals": {
-    "requests": 83,
+    "requests": 85,
     "successes": 34,
-    "errors": 49,
+    "errors": 51,
     "transcripts": 19,
-    "invocations": 6
+    "invocations": 7
   },
   "last_run": {
     "enabled": true,
     "month": "2026-12",
-    "max_requests": 20,
+    "max_requests": 439,
     "monthly_cap": 500,
-    "requests": 4,
+    "requests": 2,
     "successes": 0,
-    "errors": 4,
+    "errors": 2,
     "transcripts": 0,
-    "requests_this_month": 83,
-    "monthly_remaining": 417,
-    "run_remaining": 16,
+    "requests_this_month": 85,
+    "monthly_remaining": 415,
+    "run_remaining": 415,
     "stop_reason": "",
-    "started_at": "2026-12-29T10:36:13Z",
-    "finished_at": "2026-12-29T10:51:07Z"
+    "started_at": "2026-12-29T16:31:22Z",
+    "finished_at": "2026-12-29T17:07:57Z"
   }
 }
