@@ -6,10 +6,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: youtube-pipeline
-  cancel-in-progress: false
-
 jobs:
   push:
     runs-on: ubuntu-latest
