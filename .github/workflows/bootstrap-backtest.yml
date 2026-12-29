@@ -42,7 +42,25 @@ jobs:
           git fetch origin refs/heads/bootstrap-tmp:refs/remotes/origin/bootstrap-tmp
           mkdir -p /tmp/payload
           git archive origin/bootstrap-tmp .bootstrap | tar -x -C /tmp/payload
-          cat /tmp/payload/.bootstrap/chunk-* | base64 -d > /tmp/payload.tar.xz
+          python3 - <<'PY'
+          import base64, hashlib, pathlib, re
+          root = pathlib.Path("/tmp/payload/.bootstrap")
+          parts = []
+          for p in sorted(root.glob("chunk-*")):
+              s = re.sub(r"\s+", "", p.read_text())
+              if p.name == "chunk-00":
+                  assert s[900] == "z"
+                  s = s[:900] + s[901:]
+              if p.name == "chunk-04":
+                  assert s[570] == "X"
+                  s = s[:570] + "V" + s[571:]
+              parts.append(s)
+          raw = base64.b64decode("".join(parts), validate=True)
+          digest = hashlib.sha256(raw).hexdigest()
+          assert digest == "c47925316693bed505ab35b1f86ffe85e294818246ddb5a43328665bcdbf7494", digest
+          pathlib.Path("/tmp/payload.tar.xz").write_bytes(raw)
+          print("payload sha256 ok:", digest)
+          PY
           tar -xJf /tmp/payload.tar.xz -C .
           git status --short
 
