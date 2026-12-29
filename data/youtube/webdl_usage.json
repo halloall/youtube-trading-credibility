@@ -1,0 +1,47 @@
+{
+  "schema": "loader.to / p.savenow.to download ledger: one request per video; free key has 25 requests on the account, then pay-as-you-go. calls[] records timestamp, video_id, format, title, success. Buckets are UTC calendar months.",
+  "updated_at": "2026-12-29T05:29:20Z",
+  "monthly_cap": 500,
+  "months": {
+    "2026-12": {
+      "requests": 1,
+      "successes": 1,
+      "errors": 0,
+      "transcripts": 0,
+      "invocations": 1,
+      "calls": [
+        {
+          "timestamp": "2026-12-29T05:29:15Z",
+          "video_id": "o_5O_qXXe0c",
+          "format": "mp3",
+          "title": "ARK Wrapped 2026",
+          "success": true
+        }
+      ],
+      "last_run_at": "2026-12-29T05:29:20Z"
+    }
+  },
+  "totals": {
+    "requests": 1,
+    "successes": 1,
+    "errors": 0,
+    "transcripts": 0,
+    "invocations": 1
+  },
+  "last_run": {
+    "enabled": true,
+    "month": "2026-12",
+    "max_requests": 439,
+    "monthly_cap": 500,
+    "requests": 1,
+    "successes": 1,
+    "errors": 0,
+    "transcripts": 0,
+    "requests_this_month": 1,
+    "monthly_remaining": 499,
+    "run_remaining": 438,
+    "stop_reason": "",
+    "started_at": "2026-12-29T05:29:04Z",
+    "finished_at": "2026-12-29T05:29:20Z"
+  }
+}
