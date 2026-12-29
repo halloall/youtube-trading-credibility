@@ -1243,16 +1243,9 @@ class Fetcher:
         used_proxy = False
         try:
             audio_path = None
-            # Audio sources in order: yt-dlp via free proxy (no key, no cost), then savenow API.
-            if self.proxy_pool is not None and not self.proxy_pool.exhausted:
-                audio_path = self.proxy_pool.download_audio(
-                    video_id,
-                    workdir,
-                    expected_duration=row.get("duration"),
-                )
-                if audio_path is not None:
-                    used_proxy = True
-            if audio_path is None and self.webdl is not None:
+            # Audio sources in order: savenow API (primary when --webdl-max-requests > 0),
+            # then yt-dlp via the free proxy pool as fallback when savenow fails.
+            if self.webdl is not None:
                 budget = self.webdl_budget
                 if budget is None:  # pragma: no cover - guarded by Fetcher.__init__
                     shutil.rmtree(workdir, ignore_errors=True)
@@ -1269,25 +1262,31 @@ class Fetcher:
                     self.stop_kind = "webdl_requests"
                     self.stop_reason = self.stop_reason or text
                     self.log(f"[webdl] stopped for this run: {text}")
-                    shutil.rmtree(workdir, ignore_errors=True)
-                    return None
-                try:
-                    audio_path = self.webdl.fetch_audio_file(video_id, workdir)
-                except WebdlError as exc:
-                    budget.record_call(video_id, "mp3", row.get("title") or "", False, error=exc.message)
-                    stats["webdl_errors"] += 1
-                    self.log(f"[webdl:{exc.kind}] {video_id}: {exc.message[:200]}")
-                    if exc.kind in WEBDL_STOP_KINDS:
-                        self._mark_webdl_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
-                        self.stopped = True
-                        self.stop_kind = "webdl_requests"
-                        self.stop_reason = f"webdl stopped ({exc.kind}): {exc.message[:160]}"
-                        self.log(f"[webdl] stopped for this run: {exc.kind} ({exc.message[:160]})")
-                    shutil.rmtree(workdir, ignore_errors=True)
-                    return None
-                title = str((getattr(self.webdl, "last_result", None) or {}).get("title") or row.get("title") or "")
-                budget.record_call(video_id, "mp3", title, True)
-                used_webdl = True
+                else:
+                    try:
+                        audio_path = self.webdl.fetch_audio_file(video_id, workdir)
+                    except WebdlError as exc:
+                        budget.record_call(video_id, "mp3", row.get("title") or "", False, error=exc.message)
+                        stats["webdl_errors"] += 1
+                        self.log(f"[webdl:{exc.kind}] {video_id}: {exc.message[:200]}")
+                        if exc.kind in WEBDL_STOP_KINDS:
+                            self._mark_webdl_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                            self.stopped = True
+                            self.stop_kind = "webdl_requests"
+                            self.stop_reason = f"webdl stopped ({exc.kind}): {exc.message[:160]}"
+                            self.log(f"[webdl] stopped for this run: {exc.kind} ({exc.message[:160]})")
+                    else:
+                        title = str((getattr(self.webdl, "last_result", None) or {}).get("title") or row.get("title") or "")
+                        budget.record_call(video_id, "mp3", title, True)
+                        used_webdl = True
+            if audio_path is None and self.proxy_pool is not None and not self.proxy_pool.exhausted:
+                audio_path = self.proxy_pool.download_audio(
+                    video_id,
+                    workdir,
+                    expected_duration=row.get("duration"),
+                )
+                if audio_path is not None:
+                    used_proxy = True
             if audio_path is None and self.proxy_pool is None and self.webdl is None:
                 audio_path = self.client.download_audio(video_id, workdir)
             if audio_path is None:
@@ -2739,10 +2738,13 @@ def run_backfill(
             for vid, row in fetcher.catalog.items():
                 if row.get("channel_id") != ch.id or vid in listed:
                     continue
+                whisper_ok = fetcher.whisper_active and not fetcher.whisper_broken
                 if row.get("transcript_status") not in ("pending", "failed"):
-                    continue
+                    if not (row.get("transcript_status") == "unavailable" and row.get("transcript_reason") == "no_captions" and whisper_ok):
+                        continue
                 if row.get("route") == "whisper" or row.get("transcript_reason") == "no_captions":
-                    continue
+                    if not whisper_ok:
+                        continue
                 if _is_older_than(row.get("published_at"), cutoff):
                     continue
                 direct.append((vid, ch))

@@ -445,17 +445,66 @@ def _make_fetcher(data_dir, monkeypatch, *, proxy_pool=None, webdl_audio=None, b
     return fetcher, _channel()
 
 
-def test_fallback_order_proxy_then_webdl_then_whisper(tmp_path, monkeypatch):
+def test_fallback_order_webdl_then_proxy_then_whisper(tmp_path, monkeypatch):
     transcribe_calls = _fake_transcribe(monkeypatch)
     data_dir = tmp_path / "data"
     data_dir.mkdir()
 
-    # Proxy fails immediately (no candidates); webdl supplies the audio.
     proxy_pool = make_pool(
         data_dir,
         max_tries=2,
-        list_fetcher=lambda url: ["http://a:1"],
-        probe_fn=lambda proxy, vid: False,
+        list_fetcher=lambda url: ["http://good:8086"],
+        probe_fn=lambda proxy, vid: True,
+        attempt_fn=lambda proxy, vid, workdir: make_audio(workdir / f"{vid}.m4a"),
+        duration_probe=lambda p: 34.0,
+    )
+
+    class FakeWebdl:
+        last_result = {}
+
+        def __init__(self):
+            self.calls = []
+
+        def fetch_audio_file(self, video_id, dest):
+            self.calls.append(video_id)
+            raise WebdlError("failed", "download failed")
+
+    fake_webdl = FakeWebdl()
+    from youtube.webdl import WebdlBudget
+
+    budget = WebdlBudget(data_dir, max_requests=1, monthly_cap=25, log=lambda m: None)
+    fetcher, channel = _make_fetcher(
+        data_dir, monkeypatch, proxy_pool=proxy_pool, webdl_audio=fake_webdl, budget=budget
+    )
+    row = fetcher.catalog["4a_80du_GCg"]
+    outcome = fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False)
+    assert outcome == "transcript"
+    assert fake_webdl.calls == ["4a_80du_GCg"]  # savenow tried first, failed -> proxy fallback used
+    assert len(transcribe_calls) == 1
+    transcript_file = next((data_dir / "transcripts").rglob("*.jsonl"))
+    transcript = read_jsonl(transcript_file)[0]
+    assert transcript["transcript_source"] == "whisper"
+    assert transcript["transcript_reason"] == "generated_from_audio"
+    assert transcript["text"] == "hello world from proxy audio"
+    assert fetcher.stats["proxy_transcripts"] == 1
+    assert fetcher.stats["webdl_transcripts"] == 0
+    assert fetcher.stats["webdl_errors"] == 1
+    assert budget.run_requests == 1
+    assert transcript["language"] == "en"
+
+
+def test_fallback_order_webdl_audio_skips_proxy(tmp_path, monkeypatch):
+    transcribe_calls = _fake_transcribe(monkeypatch)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+
+    proxy_pool = make_pool(
+        data_dir,
+        max_tries=2,
+        list_fetcher=lambda url: ["http://good:8086"],
+        probe_fn=lambda proxy, vid: True,
+        attempt_fn=lambda proxy, vid, workdir: (_ for _ in ()).throw(AssertionError("proxy must not be called when savenow audio succeeded")),
+        duration_probe=lambda p: 34.0,
     )
 
     class FakeWebdl:
@@ -476,56 +525,16 @@ def test_fallback_order_proxy_then_webdl_then_whisper(tmp_path, monkeypatch):
         data_dir, monkeypatch, proxy_pool=proxy_pool, webdl_audio=fake_webdl, budget=budget
     )
     row = fetcher.catalog["4a_80du_GCg"]
-    outcome = fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False)
-    assert outcome == "transcript"
-    assert fake_webdl.calls == ["4a_80du_GCg"]  # proxy failed -> webdl used
+    assert fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False) == "transcript"
+    assert fake_webdl.calls == ["4a_80du_GCg"]
     assert len(transcribe_calls) == 1
     transcript_file = next((data_dir / "transcripts").rglob("*.jsonl"))
     transcript = read_jsonl(transcript_file)[0]
     assert transcript["transcript_source"] == "whisper"
     assert transcript["transcript_reason"] == "generated_from_audio"
-    assert transcript["text"] == "hello world from proxy audio"
     assert fetcher.stats["webdl_transcripts"] == 1
     assert fetcher.stats["proxy_transcripts"] == 0
-    assert transcript["language"] == "en"
-
-
-def test_fallback_order_proxy_audio_skips_webdl(tmp_path, monkeypatch):
-    transcribe_calls = _fake_transcribe(monkeypatch)
-    data_dir = tmp_path / "data"
-    data_dir.mkdir()
-
-    proxy_pool = make_pool(
-        data_dir,
-        max_tries=2,
-        list_fetcher=lambda url: ["http://good:8086"],
-        probe_fn=lambda proxy, vid: True,
-        attempt_fn=lambda proxy, vid, workdir: make_audio(workdir / f"{vid}.m4a"),
-        duration_probe=lambda p: 34.0,
-    )
-
-    class FakeWebdl:
-        last_result = {"title": "Test video"}
-
-        def fetch_audio_file(self, video_id, dest):
-            raise AssertionError("webdl must not be called when proxy audio succeeded")
-
-    from youtube.webdl import WebdlBudget
-
-    budget = WebdlBudget(data_dir, max_requests=1, monthly_cap=25, log=lambda m: None)
-    fetcher, channel = _make_fetcher(
-        data_dir, monkeypatch, proxy_pool=proxy_pool, webdl_audio=FakeWebdl(), budget=budget
-    )
-    row = fetcher.catalog["4a_80du_GCg"]
-    assert fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False) == "transcript"
-    assert len(transcribe_calls) == 1
-    transcript_file = next((data_dir / "transcripts").rglob("*.jsonl"))
-    transcript = read_jsonl(transcript_file)[0]
-    assert transcript["transcript_source"] == "whisper"
-    assert transcript["transcript_reason"] == "generated_from_audio"
-    assert fetcher.stats["proxy_transcripts"] == 1
-    assert fetcher.stats["webdl_transcripts"] == 0
-    assert budget.run_requests == 0  # no webdl request spent
+    assert budget.run_requests == 1
 
 
 def test_fallback_order_both_audio_sources_fail_leaves_no_row(tmp_path, monkeypatch):
