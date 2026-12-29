@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T23:49:03Z",
+  "updated_at": "2026-12-29T00:06:58Z",
   "schema": {
     "catalog": "data/youtube/catalog.jsonl (one JSON row per known video, no transcript text)",
     "transcripts": "data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl (published month, UTC)",
@@ -241,8 +241,8 @@
   },
   "last_run": {
     "command": "backfill",
-    "started_at": "2026-12-28T23:47:18Z",
-    "finished_at": "2026-12-28T23:47:24Z",
+    "started_at": "2026-12-29T00:06:35Z",
+    "finished_at": "2026-12-29T00:06:39Z",
     "params": {
       "channel": "all",
       "months": 12,
@@ -250,7 +250,7 @@
       "max_list": 500,
       "whisper": false,
       "whisper_max": 5,
-      "cutoff": "2025-12-28T23:47:18Z"
+      "cutoff": "2025-12-29T00:06:35Z"
     },
     "totals": {
       "transcripts_new": 0,
