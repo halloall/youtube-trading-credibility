@@ -837,9 +837,11 @@ class Fetcher:
                     for vid in to_send:
                         self.stats_for(pending_by_id[vid].id)["apify_errors"] += 1
                         outcome_map[vid] = "batch_error"
-                    if exc.kind in APIFY_STOP_KINDS:
-                        self._mark_apify_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
-                        self.log(f"[apify] disabled for this run: {exc.kind} ({exc.message[:160]})")
+                    # Any failed actor call stops Apify for this run: auth/wallet problems will not
+                    # get better, and timeouts/5xx/network errors would just repeat on a smaller
+                    # batch. Per-video problems come back as dataset rows, not as ApifyError.
+                    self._mark_apify_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                    self.log(f"[apify] disabled for this run: {exc.kind} ({exc.message[:160]})")
                 else:
                     for vid in to_send:
                         result = fetched.get(vid) or {"result": "error", "kind": "missing", "message": "no result"}
