@@ -1,0 +1,94 @@
+# Which stored text sources feed the claim extractor (Phase 3).
+#
+# Text is still collected and stored by the YouTube and blog pipelines. This
+# config only turns claim extraction on or off. The rule extractor skips
+# market-recap, news, research and company-analysis content; it scans strategy
+# videos and written strategy notes.
+#
+# Order of precedence for a source:
+#   1. channel entry `source_types.<source_type>` (video|blog|telegram|post)
+#   2. channel entry `scan` (true/false)
+#   3. top-level `source_types.<source_type>`
+#   4. top-level `default_scan`
+#
+# Fields per channel: name, slug (from data/youtube/sources.yaml), channel_id,
+# scan, optional source_types override, note.
+version: 1
+updated: "2026-12-29"
+default_scan: true
+
+source_types:
+  video: true
+  blog: true
+  telegram: true
+  post: true
+
+channels:
+  # ---------------- strategy content: scanned ----------------
+  - name: 投机实验室 (Speculation Lab)
+    slug: speculation-lab
+    channel_id: UCjQfmtuNPsHXVMhK74hFpog
+    scan: true
+    note: "Indicator strategy videos and backtest reviews."
+  - name: 罗尼交易指南
+    slug: luoni-trading-guide
+    channel_id: UCWRAtzLosbGVt4-fDDSNPw
+    scan: true
+    note: "Short-term strategy videos and public Telegram notes (same_content)."
+  - name: The Inner Circle Trader
+    slug: inner-circle-trader
+    channel_id: UCtjxa77NqamhVC8atV85Rog
+    scan: true
+    note: "ICT strategy concepts."
+  - name: The Rumers
+    slug: the-rumers
+    channel_id: UCehQbRD_hqaurXYn0rFyNYA
+    scan: true
+    source_types:
+      video: true
+      blog: false
+      telegram: false
+      post: false
+    note: "Strategy videos scanned; The Rumers newsletter is market commentary, stored as text only."
+
+  # ---------------- market recap / news / research: stored, not scanned ----------------
+  - name: Brooks Trading Course
+    slug: brooks-trading-course
+    channel_id: UC2-JF8X_LDFEtSa3Ohfwvpg
+    scan: false
+    source_types:
+      video: false
+      blog: false
+      telegram: false
+      post: false
+    note: "Daily E-mini market reports (videos + daily analysis articles), not a rule claim."
+  - name: ARK Invest
+    slug: ark-invest
+    channel_id: UCK-zlnUfoDHzUwXcbddtnkg
+    scan: false
+    note: "Research and news commentary."
+  - name: StockTalkwithJay美股
+    slug: stocktalkwithjay
+    channel_id: UCfAcqaaxkb6LJkeOcKlbSJQ
+    scan: false
+    note: "Macro and market recap."
+  - name: 美股投资网
+    slug: tradesmax
+    channel_id: UCWyPo32TSKPr8Py7gb7NhYw
+    scan: false
+    note: "News, fundamentals and market recap, including site articles (same_content)."
+  - name: XTrader猫姐美股
+    slug: xtrader-maojie
+    channel_id: UCjuvy7VvwUGPtTnbpfYY1QQ
+    scan: false
+    note: "Stock picks and daily market recap."
+  - name: Money or Life 美股频道
+    slug: money-or-life
+    channel_id: UC9cfcOuTT9rYkyUimMjLxuw
+    scan: false
+    note: "Long-term company analysis, not a testable rule."
+  - name: 牛顿师兄
+    slug: niudun-shixiong
+    channel_id: UCveCI6CK6oPtuy24YH9ii9g
+    scan: false
+    note: "Macro and sector commentary; no stored transcript yet."

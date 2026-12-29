@@ -1,0 +1,909 @@
+"""Deterministic rule-based trading claim extractor (no API key, no network).
+
+Scans a transcript or written post, finds sentences that carry a trading rule,
+cuts a window of the rule sentence plus two sentences before and after, and
+fills a claim record that validates against schemas/claim.schema.json.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from pathlib import Path
+from typing import Any
+
+from .schema import validate_claim
+
+EXTRACTOR = "rule_based"
+EXTRACTOR_VERSION = "rules-v1"
+MAX_QUOTE_CHARS = 400
+
+# ---------------------------------------------------------------------------
+# Vocabulary (English + Chinese)
+# ---------------------------------------------------------------------------
+
+CORE_ACTION_RE = re.compile(
+    r"\b(?:buy|buying|bought|sell|selling|sold|enter|entering|entry|exit|exiting|"
+    r"go long|go short|stop[\s-]?loss|stop out|take[\s-]?profit|target)\b|"
+    r"买入|买进|卖出|卖空|进场|入场|出场|离场|开仓|平仓|做多|做空|止损|止盈|目标位|目标价|目标",
+    re.IGNORECASE,
+)
+
+POSITION_RISK_RE = re.compile(
+    r"\b(?:position\s*siz\w*|lot\s*size|risk\s+per\s+trade|position|leverage)\b|"
+    r"仓位|手数|加仓|减仓|建仓|杠杆|亏账户|风险控制|控制.{0,4}风险|每笔.{0,8}(?:风险|亏)|单笔.{0,8}风险|"
+    r"\d+\s*%\s*(?:的)?(?:账户|本金|仓位|风险)|\d+\s*%\s*(?:of\s+(?:the\s+)?)?(?:account|equity|capital)",
+    re.IGNORECASE,
+)
+
+INDICATOR_RE = re.compile(
+    r"\b(?:MACD|RSI|ATR|KDJ|EMA|SMA|VWAP|bollinger(?:\s+bands?)?|moving\s+average|"
+    r"divergence|breakout|breakdown|pullback|golden\s+cross|death\s+cross|gap\s*fill|gap|fibonacci)\b|"
+    r"均线|背离|突破|回调|金叉|死叉|布林|缺口回补|缺口|斐波那契|订单流",
+    re.IGNORECASE,
+)
+
+# Support/resistance/volume/trend are filters, not enough alone for a candidate.
+COMMENTARY_INDICATOR_RE = re.compile(
+    r"\b(?:support|resistance|volume|trend(?:ing)?)\b|支撑|阻力|成交量|趋势|指标",
+    re.IGNORECASE,
+)
+
+TRIGGER_RE = re.compile(
+    r"\b(?:when|if|after|before|once|above|below|cross|crosses|break|breaks|"
+    r"form|forms|confirm|close|closes|test|tests|bounce|retest|dip|pullback|"
+    r"divergence|breakout|trend)\b|"
+    r"当|如果|一旦|跌破|突破|站上|站下|上穿|下穿|形成|出现|回到|接近|高于|低于|收在|超过|确认|"
+    r"回调|反弹|背离|金叉|死叉|缺口|顶背离|底背离|回踩|支撑|阻力|放量|缩量",
+    re.IGNORECASE,
+)
+
+ENTRY_RE = re.compile(
+    r"\b(?:buy|buying|enter|entering|entry|go long|go short|open(?:s|ed)? (?:a )?(?:long|short|position)|"
+    r"long entry|short entry|buy signal|sell signal)\b|"
+    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|进场做多|进场做空|买入点",
+    re.IGNORECASE,
+)
+
+EXIT_RE = re.compile(
+    r"\b(?:sell|selling|exit|exiting|close(?:s|d)? (?:the )?(?:position|trade)|take[\s-]?profit|"
+    r"profit target|target|trail(?:ing)? stop)\b|"
+    r"卖出|出场|离场|平仓|止盈|清仓|减仓|获利了结|目标",
+    re.IGNORECASE,
+)
+
+STOP_RE = re.compile(
+    r"\b(?:stop[\s-]?loss|stop[\s-]?out|stop\s+at|initial stop|stops?\s+(?:at|below|above))\b|"
+    r"止损|止损位|保护止损|移动止损|保本",
+    re.IGNORECASE,
+)
+
+TARGET_RE = re.compile(
+    r"\b(?:take[\s-]?profit|profit\s+target|target|targets|price target)\b|"
+    r"止盈|目标位|目标价|目标价|目标",
+    re.IGNORECASE,
+)
+
+RISK_RE = re.compile(
+    r"\b(?:risk(?:ing)?|position\s*siz\w*|lot\s*size|risk\s+per\s+trade|"
+    r"percent of (?:the )?account|% of (?:the )?account)\b|"
+    r"仓位|风险|手数|亏账户|亏损上限|每笔.{0,6}%|百分之一|1%|\d+\s*%\s*(?:的)?(?:账户|本金|仓位|风险)",
+    re.IGNORECASE,
+)
+
+COSTS_RE = re.compile(
+    r"手续费|滑点|佣金|点差|交易成本|\bfees?\b|\bslippage\b|\bcommission\b|\bspread\b|taker",
+    re.IGNORECASE,
+)
+
+NOISE_RE = re.compile(
+    r"subscribe|like and share|notification bell|buy the .{0,30}course|affiliate|course link|"
+    r"patreon|membership|课程|订阅|点赞|打赏|会员|小铃铛|转发|免责声明|disclaimer|not financial advice|"
+    r"点击链接|扫码|加微信|qq群|discord",
+    re.IGNORECASE,
+)
+
+BIO_NEWS_RE = re.compile(
+    r"\b(?:my name is|joined .{0,20} in|born in|biography|interview|podcast|earnings|revenue|"
+    r"acquisition|acquired|ipo|rate hike|rate cut|inflation|cpi|gdp|nonfarm|president|trump|"
+    r"election|championship|welcome back)\b|"
+    r"大家好|欢迎来到|本期视频|财报|营收|任命|宣布|收购|上市|加息|降息|通胀|非农|特朗普|选举|"
+    r"采访|播客|传记|比赛|冠军|点赞|订阅",
+    re.IGNORECASE,
+)
+
+PROMO_RE = re.compile(
+    r"\b(?:subscribe|like and subscribe|course link|affiliate|membership|patreon|sponsor)\b|"
+    r"课程|订阅|会员|打赏|小铃铛|点赞收藏",
+    re.IGNORECASE,
+)
+
+LONG_RE = re.compile(
+    r"做多|买入|买进|看涨|看多|低吸|抄底|底背离|\bbuy\b|\blong\b|go long|bullish|"
+    r"golden\s+cross|金叉",
+    re.IGNORECASE,
+)
+SHORT_RE = re.compile(
+    r"做空|卖出|卖空|看跌|看空|顶背离|\bsell\b|\bshort\b|go short|bearish|"
+    r"death\s+cross|死叉",
+    re.IGNORECASE,
+)
+
+REGIME_RE = re.compile(
+    r"震荡|横盘|趋势|牛市|熊市|区间|单边|range|sideways|trending|bull market|bear market|chop",
+    re.IGNORECASE,
+)
+
+# (timeframe, regex). First match position wins.
+TIMEFRAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("1m", re.compile(r"(?<![\dA-Za-z])(?:1|一)\s*(?:分钟|m(?![\w])|min(?:ute)?s?)", re.I)),
+    ("5m", re.compile(r"(?<![\dA-Za-z])(?:5|五)\s*(?:分钟|m(?![\w])|min(?:ute)?s?)", re.I)),
+    ("15m", re.compile(r"(?<![\dA-Za-z])(?:15|十五)\s*(?:分钟|m(?![\w])|min(?:ute)?s?)", re.I)),
+    ("1h", re.compile(
+        r"(?<![\dA-Za-z])(?:1|一)\s*(?:小时|h(?![\w])|hour(?:s)?)|小时图|hourly",
+        re.I,
+    )),
+    ("4h", re.compile(
+        r"(?<![\dA-Za-z])(?:4|四)\s*(?:小时|h(?![\w])|hour(?:s)?)",
+        re.I,
+    )),
+    ("daily", re.compile(r"日线|日图|daily|day chart|每天|日k", re.I)),
+    ("weekly", re.compile(r"周线|周图|weekly|每周|周k", re.I)),
+]
+
+# Ordered alias patterns. Longer/more specific patterns come first.
+ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
+    (re.compile(r"比特币|大饼|\bbitcoin\b|\bBTC(?:-USD)?\b", re.I), "BTC", "crypto"),
+    (re.compile(r"以太坊|以太币|\bethereum\b|\bETH(?:-USD)?\b", re.I), "ETH", "crypto"),
+    (re.compile(r"索拉纳|\bsolana\b|\bSOL(?:-USD)?\b", re.I), "SOL", "crypto"),
+    (re.compile(r"狗狗币|\bdogecoin\b|\bDOGE(?:-USD)?\b", re.I), "DOGE", "crypto"),
+    (re.compile(r"币安币|\bBNB\b", re.I), "BNB", "crypto"),
+    (re.compile(r"瑞波币|\bXRP\b", re.I), "XRP", "crypto"),
+    (re.compile(r"纳指期货|纳斯达克期货|nasdaq\s*futures|\bNQ(?:=F)?\b", re.I), "NQ", "futures"),
+    (re.compile(r"标普期货|标普500期货|e-?mini|s&p\s*500\s*e-?mini|\bES(?:=F)?\b", re.I), "ES", "futures"),
+    (re.compile(r"黄金期货|\bGC(?:=F)?\b", re.I), "GC", "futures"),
+    (re.compile(r"原油|\bcrude\s*oil\b|\bCL(?:=F)?\b|\bwti\b", re.I), "CL", "futures"),
+    (re.compile(r"黄金|金价|\bgold\b|\bXAU(?:USD)?\b", re.I), "GOLD", "futures"),
+    (re.compile(r"纳指|纳斯达克(?:100)?|nasdaq|\bQQQ\b", re.I), "QQQ", "etf"),
+    (re.compile(r"标普(?:500)?|s&p\s*500|\bSPY\b", re.I), "SPY", "etf"),
+    (re.compile(r"道指|道琼斯|dow\s*jones|\bDIA\b", re.I), "DIA", "etf"),
+    (re.compile(r"罗素(?:2000)?|russell\s*2000|\bIWM\b", re.I), "IWM", "etf"),
+    (re.compile(r"美元指数|dxy|dollar\s*index", re.I), "DXY", "fx"),
+    (re.compile(r"eur\s*/?\s*usd|欧元(?:兑美元)?", re.I), "EURUSD", "fx"),
+    (re.compile(r"usd\s*/?\s*jpy|美元兑日元", re.I), "USDJPY", "fx"),
+    (re.compile(r"美光|micron|\bMU\b", re.I), "MU", "equity"),
+    (re.compile(r"英伟达|nvidia|\bNVDA\b", re.I), "NVDA", "equity"),
+    (re.compile(r"特斯拉|tesla|\bTSLA\b", re.I), "TSLA", "equity"),
+    (re.compile(r"苹果公司|apple\s+inc\.?|(?<![A-Za-z])苹果(?![酒醋])|\bAAPL\b", re.I), "AAPL", "equity"),
+    (re.compile(r"微软|microsoft|\bMSFT\b", re.I), "MSFT", "equity"),
+    (re.compile(r"谷歌|google|alphabet|\bGOOGL\b", re.I), "GOOGL", "equity"),
+    (re.compile(r"亚马逊|amazon|\bAMZN\b", re.I), "AMZN", "equity"),
+    (re.compile(r"台积电|tsmc|\bTSM\b", re.I), "TSM", "equity"),
+    (re.compile(r"奈飞|netflix|\bNFLX\b", re.I), "NFLX", "equity"),
+    (re.compile(r"超微|(?<![A-Za-z])AMD(?![A-Za-z])", re.I), "AMD", "equity"),
+    (re.compile(r"博通|broadcom|\bAVGO\b", re.I), "AVGO", "equity"),
+    (re.compile(r"美债|treasury|\bTLT\b", re.I), "TLT", "etf"),
+    (re.compile(r"coinbase|\bCOIN\b", re.I), "COIN", "equity"),
+    (re.compile(r"shopify|\bSHOP\b", re.I), "SHOP", "equity"),
+    (re.compile(r"(?<![A-Za-z])meta(?![A-Za-z])", re.I), "META", "equity"),
+    (re.compile(r"ralph|rocket\s*lab|\bRKLB\b", re.I), "RKLB", "equity"),
+]
+
+TICKER_RE = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,5}(?:-[A-Z]{1,3})?)(?![A-Za-z0-9])")
+
+TICKER_STOPWORDS = {
+    "MACD", "RSI", "ATR", "KDJ", "EMA", "SMA", "VWAP", "ETF", "ETFS", "IPO", "CEO", "CFO",
+    "CTO", "COO", "CPI", "GDP", "PPI", "NFP", "PCE", "FED", "FOMC", "USD", "US", "USA", "AI", "PE", "PB",
+    "EPS", "ROE", "ROA", "ROIC", "EBITDA", "ROI", "FCF", "CAGR", "YOY", "QOQ", "MOM", "MA", "ICT",
+    "BUY", "SELL", "STOP", "LONG", "SHORT", "ENTRY", "EXIT", "TARGET", "RR", "PNL", "TP", "SL",
+    "K", "D", "VS", "OK", "PDF", "URL", "API", "TV", "CN", "UK", "EU", "GDPR", "FAQ", "ATM", "OTC",
+    "NAV", "AUM", "APR", "APY", "YTD", "MTD", "QTD", "EOD", "EOW", "EOM", "EOY", "OHLC", "SPX",
+    "NDX", "SOX", "XAUUSD", "EURUSD", "USDJPY", "BTCUSD", "ETHUSD", "USDT", "USDC", "MEME",
+    "NFT", "DEFI", "CEX", "DEX", "SEC", "IRS", "IMF", "WHO", "OPEC", "EIA", "ECB", "BOJ", "PBOC",
+    "ES", "NQ", "GC", "CL", "DXY", "QQQ", "SPY", "DIA", "IWM", "TLT", "ADR", "POC", "OTE",
+    "RTH", "PDA", "GPU", "CPU", "RAM", "ARC", "ARK", "ORB", "FVG", "BOS", "MSS", "SMT", "DCA",
+    "ATH", "ATL", "BE", "OB", "OS", "UI", "UX", "IP", "IT", "HR", "PR", "IR", "ESG", "NY",
+    "Q1", "Q2", "Q3", "Q4", "H1", "H2", "M1", "M2", "D1", "W1", "R", "SR", "SAR", "ADX", "OBV",
+    "MFI", "CCI", "DMI", "BOLL", "ICH", "YT", "IG", "FB", "INS", "JSON", "CSV", "SQL", "ML",
+    "LLM", "GPT", "SPAC", "VC", "PS", "CNY", "RMB", "HKD", "JPY", "EUR", "GBP", "AUD", "CAD",
+    "CHF", "NZD", "XAG", "BRENT", "VIX", "DJI", "RUT", "YM", "SIBY",
+}
+
+
+def _load_universe_tickers() -> set[str] | None:
+    path = Path(__file__).resolve().parents[2] / "data" / "universe.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    symbols: set[str] = set()
+    for key in ("sp500", "nasdaq100", "extra"):
+        for symbol in data.get(key) or []:
+            symbols.add(str(symbol).upper())
+    return symbols or None
+
+
+UNIVERSE_TICKERS = _load_universe_tickers()
+
+FILTER_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("macd", re.compile(r"\bMACD\b", re.I)),
+    ("rsi", re.compile(r"\bRSI\b", re.I)),
+    ("atr", re.compile(r"\bATR\b", re.I)),
+    ("kdj", re.compile(r"\bKDJ\b", re.I)),
+    ("ema", re.compile(r"\bEMA\b", re.I)),
+    ("sma", re.compile(r"\bSMA\b", re.I)),
+    ("vwap", re.compile(r"\bVWAP\b", re.I)),
+    ("moving_average", re.compile(r"均线|moving\s+average", re.I)),
+    ("divergence", re.compile(r"背离|divergence", re.I)),
+    ("breakout", re.compile(r"突破|breakout", re.I)),
+    ("pullback", re.compile(r"回调|回踩|pullback", re.I)),
+    ("golden_cross", re.compile(r"金叉|golden\s+cross", re.I)),
+    ("death_cross", re.compile(r"死叉|death\s+cross", re.I)),
+    ("bollinger", re.compile(r"布林|bollinger", re.I)),
+    ("gap_fill", re.compile(r"缺口回补|gap\s*fill", re.I)),
+    ("gap", re.compile(r"缺口|\bgap\b", re.I)),
+    ("volume", re.compile(r"成交量|\bvolume\b", re.I)),
+    ("support", re.compile(r"支撑|\bsupport\b", re.I)),
+    ("resistance", re.compile(r"阻力|\bresistance\b", re.I)),
+    ("fibonacci", re.compile(r"斐波那契|fibonacci", re.I)),
+    ("trend", re.compile(r"趋势|\btrend(?:ing)?\b", re.I)),
+    ("order_flow", re.compile(r"订单流|order\s*flow", re.I)),
+]
+
+WIN_RATE_RE = re.compile(
+    r"(?:胜率|win\s*rate|winning\s*rate|success\s*rate)\s*"
+    r"(?:是|为|大约|大概|约|接近|达到|高达|有|about|around|of|:|：)?\s*"
+    r"(?:百分之\s*)?([零〇一二三四五六七八九十百千万两\d.]+)\s*[%％]?",
+    re.I,
+)
+WIN_RATE_CONTEXT_RE = re.compile(r"胜率|win\s*rate|winning\s*rate|success\s*rate", re.I)
+PERCENT_RE = re.compile(
+    r"(?<![\d.])(\d+(?:\.\d+)?)\s*[%％]|百分之\s*([零〇一二三四五六七八九十百千万两\d.]+)"
+)
+RETURN_CONTEXT_RE = re.compile(
+    r"收益|回报|年化|利润|盈利|赚|涨|跌|亏|return|profit|gain|loss|drawdown|pips?",
+    re.I,
+)
+RISK_CONTEXT_RE = re.compile(r"账户|本金|仓位|风险|止损|risk|account|position|stop", re.I)
+MULTIPLE_RE = re.compile(
+    r"翻了?\s*([零〇一二三四五六七八九十百千万两\d.]+)\s*倍|"
+    r"([零〇一二三四五六七八九十百千万两\d.]+)\s*倍|"
+    r"翻倍|翻了一番|(?<![A-Za-z0-9])[xX×]\s*(\d+(?:\.\d+)?)"
+)
+TRADE_COUNT_RE = re.compile(
+    r"(?:出了?|出过|一共|共|做了|交易了?|信号|出现|发生|只出过|总共|只有|约有|大约)\s*"
+    r"([零〇一二三四五六七八九十百千万两\d.]+)\s*次|"
+    r"([零〇一二三四五六七八九十百千万两\d.]+)\s*次(?:机会|交易|信号|背离)?|"
+    r"(\d+)\s+(?:trades?|signals?|entries|exits)"
+)
+PERIOD_RE = re.compile(
+    r"从\s*(?:19|20)\d{2}\s*年(?:\s*\d{1,2}\s*月)?(?:[^\s，。,;；]{0,10})?|"
+    r"(?:19|20)\d{2}\s*年\s*\d{1,2}\s*月(?:[^\s，。,;；]{0,10})?|"
+    r"(?:19|20)\d{2}\s*年(?:\s*(?:到|至|以来|至今)[^\s，。,;；]{0,8})?|"
+    r"\bfrom\s+(?:19|20)\d{2}[-/]\d{1,2}[A-Za-z0-9\-/ ]{0,12}|"
+    r"\b(?:19|20)\d{2}[-/]\d{1,2}\b"
+    , re.I,
+)
+RESULT_KEYWORDS_RE = re.compile(
+    r"胜率|收益|回报|翻倍|倍|出了|次|回测|结果|赚|亏|盈|年化|win\s*rate|return|profit|"
+    r"drawdown|winners?|losing|trades?|backtest",
+    re.I,
+)
+
+CN_DIGITS = {
+    "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+}
+CN_UNITS = {"十": 10, "百": 100, "千": 1000, "万": 10000, "亿": 100000000}
+ARABIC_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000, "亿": 100000000}
+
+
+# ---------------------------------------------------------------------------
+# Text helpers
+# ---------------------------------------------------------------------------
+
+def cjk_ratio(text: str) -> float:
+    chars = [c for c in text if not c.isspace()]
+    if not chars:
+        return 0.0
+    cjk = sum(1 for c in chars if "\u4e00" <= c <= "\u9fff")
+    return cjk / len(chars)
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split text into sentence-like units.
+
+    Punctuation and newlines end a sentence. Long Chinese clauses without
+    sentence punctuation are cut at Chinese commas. Unpunctuated Chinese
+    transcripts (spaces between phrases) are grouped into ~45-character units
+    so that a window carries enough context to test.
+    """
+    text = str(text or "").replace("\r\n", "\n").replace("\r", "\n")
+    raw_parts = re.split(r"(?<=[.!?])\s+|[。！？；;…]+\s*|\n+", text)
+    sentences: list[str] = []
+
+    def append_unit(part: str) -> None:
+        part = " ".join(part.split())
+        if not part:
+            return
+        if cjk_ratio(part) > 0.15 and len(part) > 60:
+            if " " in part:
+                words: list[str] = []
+                for word in part.split(" "):
+                    if cjk_ratio(word) > 0.15 and len(word) > 60:
+                        words.extend(word[i:i + 50] for i in range(0, len(word), 50))
+                    else:
+                        words.append(word)
+                buf: list[str] = []
+                for word in words:
+                    buf.append(word)
+                    if len(" ".join(buf)) >= 45:
+                        sentences.append(" ".join(buf))
+                        buf = []
+                if buf:
+                    sentences.append(" ".join(buf))
+            else:
+                # Cleaned Chinese transcripts can have no spaces or punctuation.
+                for start in range(0, len(part), 50):
+                    sentences.append(part[start:start + 50])
+        elif len(part) > 300 and " " in part:
+            words = part.split(" ")
+            buf = []
+            for word in words:
+                buf.append(word)
+                if len(" ".join(buf)) >= 120:
+                    sentences.append(" ".join(buf))
+                    buf = []
+            if buf:
+                sentences.append(" ".join(buf))
+        else:
+            sentences.append(part)
+
+    for part in raw_parts:
+        part = " ".join(part.split())
+        if not part:
+            continue
+        if cjk_ratio(part) > 0.15 and len(part) > 60 and ("，" in part or "," in part):
+            for sub in re.split(r"[，,]", part):
+                append_unit(sub)
+        else:
+            append_unit(part)
+    return sentences
+
+
+def window_sentences(
+    sentences: list[str],
+    index: int,
+    before: int = 2,
+    after: int = 2,
+    max_chars: int = MAX_QUOTE_CHARS,
+) -> list[str]:
+    """Return the rule sentence plus context, trimmed to max_chars at sentence breaks.
+
+    The rule sentence itself is always kept whole. Context sentences are
+    dropped from the far ends first when the quote would exceed max_chars.
+    """
+    before_list = [s.strip() for s in sentences[max(0, index - before):index] if s.strip()]
+    rule = sentences[index].strip() if 0 <= index < len(sentences) else ""
+    after_list = [
+        s.strip() for s in sentences[index + 1:index + after + 1] if s.strip()
+    ]
+
+    def joined() -> str:
+        parts = before_list + ([rule] if rule else []) + after_list
+        return " ".join(parts)
+
+    while len(joined()) > max_chars and (before_list or after_list):
+        if after_list and (len(after_list) >= len(before_list) or not before_list):
+            after_list.pop()
+        else:
+            before_list.pop(0)
+    return before_list + ([rule] if rule else []) + after_list
+
+
+def claim_window(
+    sentences: list[str],
+    index: int,
+    before: int = 2,
+    after: int = 2,
+    max_chars: int = MAX_QUOTE_CHARS,
+) -> str:
+    return " ".join(window_sentences(sentences, index, before, after, max_chars))
+
+
+def parse_number_token(token: str) -> float | int | None:
+    """Parse an Arabic or Chinese number string into a number.
+
+    Supports digit forms (``4``, ``2,222``, ``2.5``), Chinese forms
+    (``一万``, ``十万``, ``两千二百二十二``), and mixed forms (``1万``, ``10万``).
+    """
+    if token is None:
+        return None
+    raw = str(token).strip().replace(",", "").replace("，", "")
+    if not raw:
+        return None
+    raw = raw.replace(" ", "")
+    # Arabic digits with an optional Chinese magnitude suffix, e.g. 1万 / 2.5万.
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(万|亿|千|百|十)?", raw)
+    if m:
+        value = float(m.group(1))
+        if m.group(2):
+            value *= ARABIC_UNIT[m.group(2)]
+        if value.is_integer():
+            return int(value)
+        return value
+    if all(ch in CN_DIGITS for ch in raw):
+        if len(raw) == 1:
+            return CN_DIGITS[raw]
+        if "零" in raw or "〇" in raw:
+            return int("".join(str(CN_DIGITS[ch]) for ch in raw))
+        # Two or more bare digits without a unit are usually a range/list
+        # ("四五次") or a year; do not guess a single number.
+        return None
+    total = 0
+    section = 0
+    number = 0
+    saw_any = False
+    for ch in raw:
+        if ch in CN_DIGITS:
+            number = CN_DIGITS[ch]
+            saw_any = True
+        elif ch in ("十", "百", "千"):
+            unit = CN_UNITS[ch]
+            if number == 0:
+                number = 1
+            section += number * unit
+            number = 0
+            saw_any = True
+        elif ch == "万":
+            section += number
+            total += (section or 1) * 10000
+            section = 0
+            number = 0
+            saw_any = True
+        elif ch == "亿":
+            section += number
+            total = (total + section or 1) * 100000000
+            section = 0
+            number = 0
+            saw_any = True
+        else:
+            return None
+    if not saw_any:
+        return None
+    value = total + section + number
+    return int(value) if float(value).is_integer() else float(value)
+
+
+def parse_chinese_number(token: str) -> float | int | None:
+    """Public alias used by tests and docs."""
+    return parse_number_token(token)
+
+
+# ---------------------------------------------------------------------------
+# Field detection
+# ---------------------------------------------------------------------------
+
+def detect_timeframe(text: str) -> str | None:
+    hits: list[tuple[int, str]] = []
+    for tf, pattern in TIMEFRAME_PATTERNS:
+        m = pattern.search(text)
+        if m:
+            hits.append((m.start(), tf))
+    if not hits:
+        return None
+    hits.sort(key=lambda pair: pair[0])
+    return hits[0][1]
+
+
+def detect_assets(text: str) -> tuple[list[str], str | None]:
+    """Return (canonical assets in text order, asset_class)."""
+    found: list[tuple[int, str, str]] = []
+    occupied: list[tuple[int, int]] = []
+
+    def overlaps(start: int, end: int) -> bool:
+        return any(not (end <= s or start >= e) for s, e in occupied)
+
+    for pattern, canonical, asset_class in ASSET_ALIASES:
+        for m in pattern.finditer(text):
+            if overlaps(m.start(), m.end()):
+                continue
+            # Ticker-like aliases such as "Meta" must not match inside words.
+            found.append((m.start(), canonical, asset_class))
+            occupied.append((m.start(), m.end()))
+
+    for m in TICKER_RE.finditer(text):
+        ticker = m.group(1)
+        if ticker in TICKER_STOPWORDS:
+            continue
+        if UNIVERSE_TICKERS is not None and ticker not in UNIVERSE_TICKERS:
+            continue
+        if overlaps(m.start(), m.end()):
+            continue
+        found.append((m.start(), ticker, "equity"))
+        occupied.append((m.start(), m.end()))
+
+    found.sort(key=lambda item: item[0])
+    assets: list[str] = []
+    asset_class: str | None = None
+    for _, canonical, klass in found:
+        if canonical not in assets:
+            assets.append(canonical)
+        if asset_class is None:
+            asset_class = klass
+
+    if asset_class is None:
+        lower = text.lower()
+        if re.search(r"加密货币|crypto|bitcoin|币", lower):
+            asset_class = "crypto"
+        elif re.search(r"外汇|forex|\bfx\b", lower):
+            asset_class = "fx"
+        elif re.search(r"期货|futures", lower):
+            asset_class = "futures"
+        elif re.search(r"\betf\b", lower):
+            asset_class = "etf"
+    return assets, asset_class
+
+
+def detect_direction(text: str) -> str | None:
+    long_hit = bool(LONG_RE.search(text))
+    short_hit = bool(SHORT_RE.search(text))
+    if long_hit and short_hit:
+        return "both"
+    if long_hit:
+        return "long"
+    if short_hit:
+        return "short"
+    if re.search(r"震荡|横盘|观望|中性|range|sideways|neutral", text, re.I):
+        return "neutral"
+    return None
+
+
+def detect_regime(text: str) -> str | None:
+    m = REGIME_RE.search(text)
+    return m.group(0) if m else None
+
+
+def detect_filters(text: str) -> list[str]:
+    return [name for name, pattern in FILTER_PATTERNS if pattern.search(text)]
+
+
+def extract_claimed_numbers(text: str) -> dict[str, Any]:
+    numbers: dict[str, Any] = {
+        "win_rate_pct": None,
+        "return_pct": None,
+        "multiple": None,
+        "trade_count": None,
+        "period": None,
+        "raw": [],
+    }
+
+    def add_raw(value: str) -> None:
+        value = value.strip()
+        if value and value not in numbers["raw"]:
+            numbers["raw"].append(value)
+
+    # Win rate (explicit keyword).
+    for m in WIN_RATE_RE.finditer(text):
+        value = parse_number_token(m.group(1))
+        if value is not None:
+            numbers["win_rate_pct"] = float(value)
+            add_raw(m.group(0).strip())
+            break
+
+    # Percentages (Arabic or 百分之). Classify return vs risk using context.
+    for m in PERCENT_RE.finditer(text):
+        token = m.group(1) or m.group(2)
+        value = parse_number_token(token)
+        add_raw(m.group(0))
+        if value is None:
+            continue
+        start, end = m.start(), m.end()
+        context = text[max(0, start - 16): min(len(text), end + 12)]
+        if WIN_RATE_CONTEXT_RE.search(context) and numbers["win_rate_pct"] is None:
+            numbers["win_rate_pct"] = float(value)
+            continue
+        if (
+            numbers["return_pct"] is None
+            and RETURN_CONTEXT_RE.search(context)
+            and not RISK_CONTEXT_RE.search(context)
+        ):
+            numbers["return_pct"] = float(value)
+        elif numbers["return_pct"] is None and re.search(
+            r"收益率|回报率|年化", text, re.I
+        ) and RETURN_CONTEXT_RE.search(context):
+            numbers["return_pct"] = float(value)
+
+    # Multiples: 翻倍, 10倍, x3.
+    for m in MULTIPLE_RE.finditer(text):
+        raw_multiple = m.group(0)
+        add_raw(raw_multiple)
+        if numbers["multiple"] is not None:
+            continue
+        if raw_multiple in ("翻倍", "翻了一番"):
+            numbers["multiple"] = 2.0
+            continue
+        token = m.group(1) or m.group(2) or m.group(3)
+        value = parse_number_token(token)
+        if value is None:
+            continue
+        context = text[max(0, m.start() - 10): min(len(text), m.end() + 12)]
+        # "1.1倍止损幅度" is a target multiplier, not a claimed result.
+        if (
+            not m.group(1)
+            and re.search(r"止损|幅度|目标|target|risk", context, re.I)
+            and not re.search(r"翻|涨|赚|收益|回报|账户", context)
+        ):
+            continue
+        numbers["multiple"] = float(value)
+
+    # Trade counts: 出了4次, 四次, 4次.
+    for m in TRADE_COUNT_RE.finditer(text):
+        token = m.group(1) or m.group(2) or m.group(3)
+        value = parse_number_token(token)
+        if value is not None:
+            add_raw(m.group(0))
+            if numbers["trade_count"] is None:
+                numbers["trade_count"] = int(value)
+            break
+
+    # Periods: 从2022年7月, 2022年7月.
+    for m in PERIOD_RE.finditer(text):
+        raw = m.group(0).strip()
+        if raw:
+            add_raw(raw)
+            if numbers["period"] is None:
+                numbers["period"] = raw
+            break
+
+    return numbers
+
+
+def claimed_numbers_present(numbers: dict[str, Any]) -> bool:
+    return any(
+        numbers.get(key) is not None
+        for key in ("win_rate_pct", "return_pct", "multiple", "trade_count", "period")
+    )
+
+
+def _first_matching(sentences: list[str], pattern: re.Pattern[str]) -> str | None:
+    hits = [s for s in sentences if pattern.search(s) and not NOISE_RE.search(s)]
+    return " ".join(hits[:2]) if hits else None
+
+
+def _is_candidate_sentence(sentence: str) -> bool:
+    if len(sentence.strip()) < 8:
+        return False
+    if NOISE_RE.search(sentence) or PROMO_RE.search(sentence):
+        return False
+    if BIO_NEWS_RE.search(sentence):
+        has_hard_rule = bool(
+            CORE_ACTION_RE.search(sentence)
+            or STOP_RE.search(sentence)
+            or TARGET_RE.search(sentence)
+            or re.search(r"买入|卖出|进场|出场|止损|止盈", sentence)
+        )
+        if not has_hard_rule:
+            return False
+    if CORE_ACTION_RE.search(sentence):
+        return True
+    if INDICATOR_RE.search(sentence) and TRIGGER_RE.search(sentence):
+        return True
+    if POSITION_RISK_RE.search(sentence) and re.search(
+        r"\d|%|％|百分|账户|每笔|单笔|本金", sentence
+    ):
+        return True
+    return False
+
+
+def _classify_rule_fields(sentences: list[str]) -> dict[str, Any]:
+    # Stop is checked before exit so "止损" does not get swallowed as exit.
+    entry = _first_matching(sentences, ENTRY_RE)
+    stop = _first_matching(sentences, STOP_RE)
+    target = _first_matching(sentences, TARGET_RE)
+    exit_rule = _first_matching(sentences, EXIT_RE)
+    risk = _first_matching(sentences, RISK_RE)
+    return {
+        "entry_rule": entry,
+        "exit_rule": exit_rule,
+        "stop_rule": stop,
+        "target_rule": target,
+        "risk_rule": risk,
+    }
+
+
+def _normalise_signature_text(value: str | None) -> str:
+    if not value:
+        return ""
+    text = unicodedata.normalize("NFKC", str(value)).lower()
+    text = re.sub(r"[\s\W_]+", "", text, flags=re.UNICODE)
+    return text
+
+
+def claim_signature(claim: dict[str, Any]) -> str:
+    parts = [
+        str(claim.get("direction") or ""),
+        str(claim.get("regime") or ""),
+        str(claim.get("timeframe") or ""),
+        ",".join(sorted(claim.get("assets") or [])),
+        ",".join(sorted(claim.get("filters") or [])),
+        _normalise_signature_text(claim.get("entry_rule")),
+        _normalise_signature_text(claim.get("exit_rule")),
+        _normalise_signature_text(claim.get("stop_rule")),
+        _normalise_signature_text(claim.get("target_rule")),
+        _normalise_signature_text(claim.get("risk_rule")),
+    ]
+    return "|".join(parts)
+
+
+def make_claim_id(channel_key: str, claim: dict[str, Any]) -> str:
+    payload = f"{channel_key}|{claim_signature(claim)}".encode("utf-8")
+    return hashlib.sha1(payload).hexdigest()[:16]
+
+
+def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
+    has_asset = bool(claim.get("assets"))
+    has_tf = bool(claim.get("timeframe"))
+    has_entry = bool(claim.get("entry_rule"))
+    has_exit = bool(claim.get("exit_rule"))
+    has_stop = bool(claim.get("stop_rule"))
+    has_target = bool(claim.get("target_rule"))
+    has_risk = bool(claim.get("risk_rule"))
+    has_filters = bool(claim.get("filters"))
+    has_numbers = claimed_numbers_present(claim.get("claimed_numbers") or {})
+    has_direction = claim.get("direction") in ("long", "short", "both")
+
+    score = 0.10
+    score += 0.20 if has_asset else 0.0
+    score += 0.15 if has_tf else 0.0
+    score += 0.15 if has_entry else 0.0
+    score += 0.05 if has_exit else 0.0
+    score += 0.10 if has_stop else 0.0
+    score += 0.05 if has_target else 0.0
+    score += 0.05 if has_risk else 0.0
+    score += 0.05 if has_filters else 0.0
+    score += 0.10 if has_numbers else 0.0
+    score += 0.05 if has_direction else 0.0
+
+    missing: list[str] = []
+    if not has_asset and not has_tf:
+        score = min(score, 0.20)
+        testability = "not_testable"
+        reason = "No asset and no timeframe named; cannot map the rule to market data."
+    elif not has_asset or not has_tf:
+        score = min(score, 0.55)
+        if not has_asset:
+            missing.append("asset")
+        if not has_tf:
+            missing.append("timeframe")
+        if not has_entry:
+            missing.append("entry_rule")
+        if not (has_exit or has_stop or has_target):
+            missing.append("exit/stop/target rule")
+        testability = "partly_testable"
+        reason = "Missing: " + ", ".join(missing) + "."
+    elif has_entry and (has_exit or has_stop or has_target):
+        testability = "testable"
+        reason = "Names asset(s), timeframe, entry rule, and at least one exit/stop/target rule."
+    else:
+        if not has_entry:
+            missing.append("entry_rule")
+        if not (has_exit or has_stop or has_target):
+            missing.append("exit/stop/target rule")
+        testability = "partly_testable"
+        reason = "Missing: " + ", ".join(missing) + "."
+
+    confidence = round(max(0.0, min(1.0, score)), 2)
+    return confidence, testability, reason
+
+
+# ---------------------------------------------------------------------------
+# Main entry point
+# ---------------------------------------------------------------------------
+
+def _claim_from_window(
+    *,
+    meta: dict[str, Any],
+    quoted_text: str,
+    window_sentences: list[str],
+) -> dict[str, Any]:
+    assets, asset_class = detect_assets(quoted_text)
+    timeframe = detect_timeframe(quoted_text)
+    direction = detect_direction(quoted_text)
+    regime = detect_regime(quoted_text)
+    filters = detect_filters(quoted_text)
+    fields = _classify_rule_fields(window_sentences)
+    numbers = extract_claimed_numbers(quoted_text)
+
+    claimed_result: str | None = None
+    if claimed_numbers_present(numbers) or (numbers.get("raw") and RESULT_KEYWORDS_RE.search(quoted_text)):
+        result_sentences = [
+            s for s in window_sentences
+            if any(raw and raw in s for raw in numbers.get("raw", []))
+            or RESULT_KEYWORDS_RE.search(s)
+        ]
+        if result_sentences:
+            claimed_result = " ".join(result_sentences[:2]).strip()
+
+    claim: dict[str, Any] = {
+        "claim_id": "",
+        "channel": meta.get("channel") or "",
+        "channel_id": meta.get("channel_id") or "",
+        "source_type": meta.get("source_type") or "video",
+        "source_id": meta.get("source_id") or "",
+        "source_url": meta.get("source_url"),
+        "published_at": meta.get("published_at"),
+        "title": meta.get("title") or "",
+        "language": meta.get("language") or "unknown",
+        "quoted_text": quoted_text,
+        "asset_class": asset_class,
+        "assets": assets,
+        "timeframe": timeframe,
+        "direction": direction,
+        "regime": regime,
+        "entry_rule": fields["entry_rule"],
+        "exit_rule": fields["exit_rule"],
+        "stop_rule": fields["stop_rule"],
+        "target_rule": fields["target_rule"],
+        "risk_rule": fields["risk_rule"],
+        "filters": filters,
+        "costs_mentioned": bool(COSTS_RE.search(quoted_text)),
+        "claimed_result": claimed_result,
+        "claimed_numbers": numbers,
+        "testability": "partly_testable",
+        "testability_reason": "",
+        "confidence": 0.0,
+        "extractor": EXTRACTOR,
+        "extractor_version": EXTRACTOR_VERSION,
+        "review": "needs_human",
+    }
+    confidence, testability, reason = _score_claim(claim)
+    claim["confidence"] = confidence
+    claim["testability"] = testability
+    claim["testability_reason"] = reason
+    claim["review"] = "pending" if testability == "testable" and confidence >= 0.5 else "needs_human"
+    channel_key = str(claim["channel_id"] or claim["channel"])
+    claim["claim_id"] = make_claim_id(channel_key, claim)
+    return claim
+
+
+def extract_claims(
+    text: str,
+    meta: dict[str, Any],
+    *,
+    min_confidence: float = 0.0,
+) -> list[dict[str, Any]]:
+    """Extract candidate claims from one transcript or post.
+
+    ``meta`` must provide channel, channel_id, source_type, source_id,
+    source_url, published_at, title and language.
+    """
+    sentences = split_sentences(text)
+    claims: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for index, sentence in enumerate(sentences):
+        if not _is_candidate_sentence(sentence):
+            continue
+        selected_sentences = window_sentences(sentences, index)
+        quoted_text = " ".join(selected_sentences)
+        if not quoted_text:
+            continue
+        claim = _claim_from_window(
+            meta=meta,
+            quoted_text=quoted_text,
+            window_sentences=selected_sentences,
+        )
+        if claim["confidence"] < float(min_confidence):
+            continue
+        if claim["claim_id"] in seen_ids:
+            continue
+        errors = validate_claim(claim)
+        if errors:
+            raise ValueError(f"extracted claim failed schema validation: {errors[:3]}")
+        seen_ids.add(claim["claim_id"])
+        claims.append(claim)
+    return claims
