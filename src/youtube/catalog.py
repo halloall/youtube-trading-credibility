@@ -18,6 +18,9 @@ CATALOG_FIELDS = (
     "duration",
     "url",
     "description",
+    "view_count",
+    "tags",
+    "was_live",
     "language",
     "transcript_source",
     "transcript_status",
@@ -29,7 +32,18 @@ CATALOG_FIELDS = (
 TRANSCRIPT_STATUSES = ("pending", "ok", "unavailable", "failed")
 TRANSCRIPT_SOURCES = ("manual", "auto", "whisper")
 
-_METADATA_FIELDS = ("channel_id", "channel_name", "title", "published_at", "duration", "url", "description")
+_METADATA_FIELDS = (
+    "channel_id",
+    "channel_name",
+    "title",
+    "published_at",
+    "duration",
+    "url",
+    "description",
+    "view_count",
+    "tags",
+    "was_live",
+)
 
 
 def catalog_path(data_dir: Path) -> Path:
@@ -63,6 +77,33 @@ def normalize_catalog_row(row: dict) -> dict:
         out["duration"] = None
 
     out["description"] = truncate_description(out.get("description"), DESCRIPTION_MAX_CHARS)
+
+    view_count = out.get("view_count")
+    if view_count is not None and view_count != "" and not isinstance(view_count, bool):
+        try:
+            out["view_count"] = int(round(float(view_count)))
+        except (TypeError, ValueError):
+            out["view_count"] = None
+    else:
+        out["view_count"] = None
+
+    tags = out.get("tags")
+    if isinstance(tags, str):
+        tags = [part.strip() for part in tags.split(",")]
+    if isinstance(tags, (list, tuple)):
+        cleaned_tags = [str(tag).strip() for tag in tags if str(tag).strip()]
+        out["tags"] = cleaned_tags or None
+    else:
+        out["tags"] = None
+
+    was_live = out.get("was_live")
+    if isinstance(was_live, str):
+        out["was_live"] = was_live.strip().lower() in ("true", "1", "yes")
+    elif was_live is None or was_live == "":
+        out["was_live"] = None
+    else:
+        out["was_live"] = bool(was_live)
+
     if not out.get("url") and out["video_id"]:
         out["url"] = YOUTUBE_WATCH_URL.format(video_id=out["video_id"])
 

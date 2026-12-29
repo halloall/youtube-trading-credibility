@@ -6,7 +6,7 @@ Goal: keep a clean catalog of videos + transcripts for tracked trading creators,
 
 Catalog row (`data/youtube/catalog.jsonl`, one JSON object per known video, no transcript text):
 
-- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `fetched_at`, `updated_at`.
+- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `view_count`, `tags`, `was_live`, `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `fetched_at`, `updated_at`. Apify fills title, description, duration, view count, tags, was_live and (when returned) the upload date, so yt-dlp is no longer needed for metadata.
 
 Transcript row (`data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl`, month = UTC month of `published_at`, falling back to `fetched_at`):
 
@@ -18,6 +18,9 @@ Other files under `data/youtube/`:
 - `candidates.yaml`: candidate channels for later review (not fetched by the pipeline).
 - `uploads/<channel_id>.json`: cached flat-playlist listing of the channel's `/videos` tab (newest first: `video_id`, `title`, `duration`, `url`). Used as the backfill queue; upload dates are resolved from the catalog or yt-dlp metadata.
 - `manifest.json`: totals and per-channel counts (catalog rows, dated rows, transcripts by source, pending/unavailable/failed, uploads listed, date ranges) plus the last run summary (`last_run`).
+- `apify_usage.json`: Apify run ledger (1 run = 1 successful transcript = $0.00276; runs, transcripts, no_captions, errors, requests, batch_calls, invocations per UTC month; last run). Keeps repeated runs under the monthly cap (default 1,800 runs).
+- `apify_cache.jsonl`: cached Apify results (transcripts and no_captions rows, including permanent no_transcript_found) keyed by `video_id`. A repeat run reads the cache first and never pays twice; cached transcripts are pruned once the catalog row is `ok` (the text is in `transcripts/`).
+- `supadata_usage.json`: Supadata credit ledger (credits spent per UTC month, transcripts, no_captions, errors, requests, invocations, last run). Keeps repeated runs under the monthly cap (default 100 credits).
 - `tubealfred_usage.json`: TubeAlfred credit ledger (credits spent per UTC month, transcripts, no_captions, errors, requests, runs, last run). Keeps repeated runs under the monthly cap.
 - `parquet/transcripts.parquet`: optional export (`scripts/youtube/export_parquet.py`), zstd level 17. JSONL stays in git while total data is under 100 MB; if it grows past 100 MB, move transcripts to a GitHub Release asset and keep the catalog in git.
 
@@ -37,10 +40,13 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | `src/youtube/ytdlp.py` | yt-dlp wrapper: flat channel listing, metadata, ONE subtitle language per video, audio download; error classification (blocked / rate_limited / unavailable / ...), retries with backoff, optional upgrade-on-fail. |
 | `src/youtube/transcript.py` | Caption track choice: manual captions first, then auto captions; language priority = channel language, then `en`, `zh-Hans`, `zh-Hant`. Exactly one language key is requested per video. |
 | `src/youtube/whisper.py` | Opt-in fallback: yt-dlp audio -> ffmpeg 16 kHz mono WAV -> faster-whisper `small` on CPU `int8`; source = `whisper`. |
+| `src/youtube/apify.py` | Apify actor `johnvc/YoutubeTranscripts` source: up to 100 video ids per run, transcript + metadata mapping, result cache, run ledger and budget. |
+| `src/youtube/supadata.py` | Supadata AI transcript generation (`mode=generate`) for `TranscriptsDisabled` ids: 200 direct / 202 job polling, CJK/acronym text cleanup, credit ledger and budget. |
+| `src/youtube/tubealfred.py` | TubeAlfred REST transcript source (extra option, off by default): transcript mapping, credit ledger and budget. |
 | `src/youtube/manifest.py`, `exporter.py` | Manifest counts/date ranges; JSONL -> Parquet (zstd level 17). |
 | `src/youtube/runner.py`, `cli.py` | Monitor / backfill / fetch / list-uploads / export / status logic and CLI. |
 | `scripts/youtube/*.py` | Thin CLI wrappers: `channels.py`, `rss.py`, `monitor.py`, `list_uploads.py`, `fetch_transcripts.py`, `backfill.py`, `export_parquet.py`, `status.py`. |
-| `tests/youtube/` | 25 pytest tests without network: VTT cleaning (fixture VTT), RSS parsing (fixture XML), catalog dedupe, track selection, storage. |
+| `tests/youtube/` | 114 pytest tests without network: VTT cleaning, RSS parsing, catalog dedupe, track selection, storage, TubeAlfred, Apify (batch mapping, TranscriptsDisabled, 100-id split, budget stop, cache) and Supadata (200/202 paths, polling, timeout, CJK cleanup, budget). |
 
 ## Sources and limits
 
@@ -49,7 +55,9 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | YouTube RSS feed (`youtube.com/feeds/videos.xml?channel_id=...`) | free | last 15 uploads, no transcript | daily new-video check, seed metadata |
 | yt-dlp (direct in scripts) | free | may be blocked on cloud IP; needs throttling | channel uploads list + transcripts in bulk |
 | faster-whisper (local CPU) | free | slow; opt-in, capped per run | videos with no captions at all |
-| TubeAlfred REST API (transcript fallback) | 1 credit per available transcript, 0 for no captions; free plan 50/month, Creator $5/month = 3,500 | small budget | transcripts when yt-dlp is blocked; channel discovery search |
+| Apify actor `johnvc/YoutubeTranscripts` (main transcript + metadata source) | $0.00276 per successful transcript (1 "run"); error rows such as TranscriptsDisabled are free; free plan ~1,800 transcripts/month | 100 URLs per actor run | transcripts + metadata (title, description, duration, view count, tags, was_live, upload date) from cloud IPs |
+| Supadata transcript API (`mode=generate`) | 2 credits per minute of generated transcript; free plan 100 credits/month | one video per request (job polling) | AI-generated transcripts for videos Apify reports as `TranscriptsDisabled` only |
+| TubeAlfred REST API (extra option, off by default) | 1 credit per available transcript, 0 for no captions; free plan 50/month, Creator $5/month = 3,500 | small budget | optional fallback (`--source tubealfred`), channel discovery search |
 | Freebuff session on user's computer (hallo) | user's Freebuff hours | residential IP | fallback for transcripts if cloud IP is blocked |
 
 TubeAlfred balance cannot be checked with the current key (no billing.read scope). Assume <= 50 credits/month. Spend at most ~10/month on discovery search and keep the rest for gaps. Do not use TubeAlfred in bulk.
@@ -88,6 +96,43 @@ First manual dispatch of `youtube-backfill.yml` (`channel=all`, `months=12`, `ma
 
 Decision: yt-dlp direct is primary (free); TubeAlfred is wired in as the credit-safe transcript fallback (see the next section). If more capacity is needed, add Manifold as a second fallback with a user-provided key, or run the scripts from a residential machine (GitHub-hosted runners were also blocked; see the status section).
 
+## Apify + Supadata main transcript path (credit-safe)
+
+Why: yt-dlp is blocked from datacenter IPs (Buffy cloud VM and GitHub Actions both get `Sign in to confirm you're not a bot`). Apify's `johnvc/YoutubeTranscripts` actor runs on Apify infrastructure, returns transcripts plus full video metadata from the same cloud IPs, and its free plan covers about 1,800 successful transcripts per month. Supadata fills the one gap Apify reports for free: videos with captions turned off (AI-generated transcripts).
+
+### Source order (`--source`)
+
+- `auto` (default): yt-dlp first (probed once on the first pending video); when the IP is blocked or rate-limited, the rest of the run switches to Apify batches. Apify handles up to 100 ids per actor run and stores the metadata in the catalog. For ids Apify returns as `TranscriptsDisabled` (catalog reason `no_captions`), Supadata is called when `--supadata-max-credits > 0`. Whisper is last (only when `--whisper` is on and yt-dlp can download audio). TubeAlfred is off in `auto` while Apify is enabled. Permanent non-caption errors from Apify (e.g. `NoTranscriptFound`, catalog reason `no_transcript_found`) are terminal and never sent to Supadata.
+- `apify`: Apify batches only (no yt-dlp probe), with the same Supadata fallback for `TranscriptsDisabled` ids.
+- `supadata`: Supadata only, one video per request (needs catalog dates for the month window; no yt-dlp calls).
+- `tubealfred`: extra option, TubeAlfred only (`--tubealfred-max-credits`, default 0 = off).
+- `ytdlp`, `whisper`: unchanged, yt-dlp / whisper only.
+
+### Apify (`src/youtube/apify.py`)
+
+- Call: `POST https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items?token=$APIFY_TOKEN` (header `Authorization: Bearer $APIFY_TOKEN` also sent), body `{"youtube_url": ["https://www.youtube.com/watch?v=<id>", ...], "languages": ["zh-Hans", "zh-Hant", "zh", "en"]}`. Up to 100 URLs per actor run; larger batches are split into chunks of 100.
+- Cost: $0.00276 per successful transcript (one "run" in the ledger). Error rows (`error: true`, `success: false`, e.g. `error_type: "TranscriptsDisabled"`) are not charged.
+- Mapping: `non_timestamped` -> `text`, `timestamped` -> `segments` (`start`/`duration` in seconds -> `{"start", "end", "text"}`), `language_code` normalized (`zh-Hans`, `zh-Hant`, `en`), `is_generated`/`source_type` -> `transcript_source` `auto` or `manual`; same `TRANSCRIPT_FIELDS` row as yt-dlp/TubeAlfred. Metadata `title`, `description`, `channel_id`, `channel_name`, `video_duration_seconds`/`total_seconds`, `view_count`, `tags`, `was_live`, `upload_date` -> catalog fields (`view_count`, `tags`, `was_live` are catalog fields now).
+- Error rows: `TranscriptsDisabled` -> result `no_captions` with catalog `transcript_status: unavailable`, `transcript_reason: no_captions` (the only Supadata candidate); other permanent errors -> `unavailable` with the snake_case error type as reason (e.g. `no_transcript_found`); transient errors (`IpBlocked`, `RequestBlocked`, ...) are not cached, the row stays failed and is retried on a later run.
+- Cache: `data/youtube/apify_cache.jsonl` stores transcripts and no_captions rows keyed by `video_id`; a repeat run (or a rerun after a crash) reads the cache first and never pays twice. Cached transcripts are pruned once the catalog row is `ok`.
+- Budget: `--apify-max-runs N` (default 0 = Apify off; hard cap on successful transcripts in this run), `--apify-monthly-cap` (default 1800) against `data/youtube/apify_usage.json`. The batch size is capped by the remaining run and monthly budget, so spend can never exceed the cap. Ledger fields per UTC month: `runs`, `transcripts`, `no_captions`, `errors`, `requests`, `batch_calls`, `invocations`.
+
+### Supadata (`src/youtube/supadata.py`)
+
+- Call: `GET https://api.supadata.ai/v1/transcript?url=<encoded watch URL>&text=true&mode=generate`, header `x-api-key: $SUPADATA_API_KEY`. Used only for videos Apify reports as `TranscriptsDisabled` (or `--source supadata`).
+- Answers: HTTP 200 with `content` (text) + `lang`; HTTP 202 with `{"jobId": ...}` polled at `GET https://api.supadata.ai/v1/transcript/<jobId>` (status `queued`/`active` -> keep polling, `completed` -> content, `failed` -> error) with a bounded loop (default 2 s interval, 120 s timeout, max 45 polls; clear timeout message). HTTP 206 = transcript unavailable (recorded `unavailable`, reason `transcript_unavailable`, 1 credit).
+- Cost: 2 credits per minute of generated transcript. Credits are taken from the `x-billable-requests` response header when present, else estimated as `max(1, ceil(2 * duration / 60))` (unknown duration = 30 credits reserve). The estimate is reserved against the budget before the request and settled with the actual credits after.
+- Budget: `--supadata-max-credits N` (default 0 = Supadata off), `--supadata-monthly-cap` (default 100) against `data/youtube/supadata_usage.json`. 401/402/403/429 stop Supadata for the rest of the run (planned stops keep exit code 0); 5xx/network errors retry with backoff.
+- Text cleanup before storing: strips the spaces Supadata puts between CJK characters, joins split Latin acronyms (`M AC D` -> `MACD`, `A I` -> `AI`) in CJK text/acronym runs, keeps normal English spacing and phrases such as `I AM A`. Segments: one segment `[{"start": 0, "end": duration, "text": cleaned}]`; `transcript_source: auto`.
+- In `auto`/`apify` mode Supadata only runs while Apify is enabled (it is the fallback for Apify `TranscriptsDisabled` ids); `--source supadata` works without Apify.
+
+### Keys and workflow (`youtube-backfill.yml`)
+
+- Secrets: `APIFY_TOKEN`, `SUPADATA_API_KEY` (already in repository secrets). A missing key logs a warning (`APIFY_TOKEN is not set; Apify skipped` / `SUPADATA_API_KEY is not set; Supadata skipped`), disables that source and keeps exit code 0.
+- Exact workflow inputs: `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `source` (choice `auto`/`ytdlp`/`apify`/`supadata`/`tubealfred`/`whisper`, default `auto`), `apify_max_runs` (default `1800`), `supadata_max_credits` (default `50`), `tubealfred_max_credits` (default `0`), `whisper` (default `false`), `whisper_max` (default `5`).
+- Planned budget stops (`apify_credits`, `supadata_credits`, `supadata_auth/limit/...`) keep exit code 0 and print the reason in the summary. Exit code 3 stays as before (YouTube block / rate limit / failure streak) and the workflow turns it into a warning.
+- Local: `APIFY_TOKEN=... SUPADATA_API_KEY=... uv run python scripts/youtube/backfill.py --source auto --apify-max-runs 1800 --supadata-max-credits 50`.
+
 ## TubeAlfred transcript fallback (credit-safe)
 
 Why: yt-dlp is blocked from datacenter IPs (the Buffy cloud VM and GitHub Actions both get `Sign in to confirm you're not a bot`), but TubeAlfred is a read-only YouTube REST API that returns transcripts from the same cloud IPs (tested 2026-12-29: video `XGprSA41GNA` came back with the full Chinese transcript on the first try).
@@ -100,7 +145,7 @@ Why: yt-dlp is blocked from datacenter IPs (the Buffy cloud VM and GitHub Action
   - `--tubealfred-monthly-cap` (default 50): monthly cap read from the ledger `data/youtube/tubealfred_usage.json` (credits spent per UTC calendar month, updated after each run). Repeated workflow or local runs cannot overspend the monthly allowance.
   - A missing `TUBEALFRED_API_KEY` or N=0 skips the source with a clear warning; the job does not fail.
   - The run summary prints the exact credit numbers: spent this run / run cap, spent this month / monthly cap, remaining.
-- Sources: `--source auto|ytdlp|tubealfred|whisper` on `scripts/youtube/fetch_transcripts.py` and `scripts/youtube/backfill.py`. `auto` (default) = yt-dlp, then TubeAlfred when enabled, then whisper. `tubealfred` = TubeAlfred only (no yt-dlp metadata/subtitle calls; uploads without a catalog date pause that channel's scan). 401/403/402 disable TubeAlfred for the rest of the run; 429/5xx retry with backoff and then fail the request (failed requests are free).
+- Sources: `--source tubealfred` runs TubeAlfred only (no yt-dlp metadata/subtitle calls; uploads without a catalog date pause that channel's scan). `auto` uses Apify (plus Supadata for `TranscriptsDisabled`) as the fallback while Apify is enabled, so TubeAlfred in `auto` only applies when `--apify-max-runs` is 0. 401/403/402 disable TubeAlfred for the rest of the run; 429/5xx retry with backoff and then fail the request (failed requests are free).
 
 Switch it on:
 
@@ -122,24 +167,26 @@ uv run python scripts/youtube/list_uploads.py --channel "ARK Invest" --months 12
 uv run python scripts/youtube/backfill.py --months 12 --max-transcripts 150 --max-list 500
 uv run python scripts/youtube/backfill.py --channel "罗尼交易指南" --months 12 --max-transcripts 50
 uv run python scripts/youtube/backfill.py --months 12 --whisper --whisper-max 5   # opt-in audio fallback
+APIFY_TOKEN=... SUPADATA_API_KEY=... uv run python scripts/youtube/backfill.py --source auto --apify-max-runs 1800 --supadata-max-credits 50
+APIFY_TOKEN=... uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel <name> --source apify --apify-max-runs 10
+SUPADATA_API_KEY=... uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel <name> --source supadata --supadata-max-credits 30
 uv run python scripts/youtube/backfill.py --source tubealfred --tubealfred-max-credits 50  # needs TUBEALFRED_API_KEY
-uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel <name> --source tubealfred --tubealfred-max-credits 1
 uv run python scripts/youtube/fetch_transcripts.py --video-id <id> --channel all
 uv run python scripts/youtube/status.py                    # counts per channel + last run
 uv run python scripts/youtube/export_parquet.py            # data/youtube/parquet/transcripts.parquet (zstd 17)
 uv run pytest                                              # all tests, no network
 ```
 
-The same commands work through the installed CLI: `uv run youtube-extract <command> ...` (`channels`, `rss`, `list-uploads`, `monitor`, `fetch`, `backfill`, `export`, `status`, `check-ytdlp`).
+The same commands work through the installed CLI: `uv run youtube-extract <command> ...` (`channels`, `rss`, `list-uploads`, `monitor`, `fetch`, `backfill`, `export`, `status`, `check-ytdlp`). Transcript source flags on `fetch`/`backfill`/`monitor`: `--source auto|ytdlp|apify|supadata|tubealfred|whisper`, `--apify-max-runs` (default 0), `--apify-monthly-cap` (default 1800), `--supadata-max-credits` (default 0), `--supadata-monthly-cap` (default 100), `--tubealfred-max-credits` (default 0), `--tubealfred-monthly-cap` (default 50).
 
 Pip/venv alternative: `pip install -r requirements.txt` and set `PYTHONPATH=src` (the wrapper scripts already add `src/`).
 
-Exit codes: `0` = done (individual video failures are counted in the summary), `3` = stopped early by YouTube block / HTTP 429 / consecutive failures (data saved), `1` = fatal error.
+Exit codes: `0` = done (individual video failures are counted in the summary; planned budget stops such as Apify/Supadata/TubeAlfred caps also stay 0), `3` = stopped early by YouTube block / HTTP 429 / consecutive failures (data saved), `1` = fatal error.
 
 ### GitHub Actions
 
 - `.github/workflows/youtube-daily.yml`: cron `0 6 * * *` (06:00 UTC) + `workflow_dispatch` (inputs `max_transcripts`, `whisper`, `whisper_max`). Runs `monitor.py --fetch`, uploads the log artifact, commits `data/youtube/` changes with `GITHUB_TOKEN`. Exit 3 from a YouTube block becomes a workflow warning.
-- `.github/workflows/youtube-backfill.yml`: manual `workflow_dispatch` with inputs `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `source` (`auto`/`ytdlp`/`tubealfred`/`whisper`, default `auto`), `tubealfred_max_credits` (default `0` = TubeAlfred off), `whisper` (default `false`), `whisper_max` (default `5`). Runs `backfill.py --upgrade-ytdlp-on-fail`, commits `data/youtube/`. The TubeAlfred key is read from `secrets.TUBEALFRED_API_KEY`; if the secret is missing, the source is skipped with a clear warning and the job does not fail.
+- `.github/workflows/youtube-backfill.yml`: manual `workflow_dispatch` with inputs `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `source` (`auto`/`ytdlp`/`apify`/`supadata`/`tubealfred`/`whisper`, default `auto`), `apify_max_runs` (default `1800`), `supadata_max_credits` (default `50`), `tubealfred_max_credits` (default `0` = TubeAlfred off), `whisper` (default `false`), `whisper_max` (default `5`). Runs `backfill.py --upgrade-ytdlp-on-fail --apify-max-runs ... --supadata-max-credits ...`, commits `data/youtube/`. Keys are read from `secrets.APIFY_TOKEN`, `secrets.SUPADATA_API_KEY` and `secrets.TUBEALFRED_API_KEY`; if a secret is missing, that source is skipped with a clear warning and the job does not fail.
 - Both workflows run 1 job, use `astral-sh/setup-uv` with uv-managed Python 3.12, `actions/cache` for the pinned yt-dlp binary (`~/.cache/yt-dlp/yt-dlp`, key `yt-dlp-<os>-2026.12.12`), the uv cache and (backfill) the whisper model cache. They share the concurrency group `youtube-pipeline` (`cancel-in-progress: false`), so the YouTube pipeline never runs in parallel with itself and total parallel jobs stay <= 8.
 
 To continue a partially finished backfill: dispatch `youtube-backfill.yml` again (or rerun `backfill.py`). RSS + cached listings are reused; only `pending`/`failed` videos are attempted, up to `max_transcripts` per run. To cover more uploads per channel than the latest 500, pass `--max-list 0` (all uploads; slower).

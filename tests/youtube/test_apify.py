@@ -1,0 +1,772 @@
+"""Apify johnvc/YoutubeTranscripts tests. No network: the HTTP layer is mocked."""
+
+import json
+from datetime import datetime, timezone
+
+import pytest
+import yaml
+
+from youtube import runner as runner_mod
+from youtube.apify import (
+    ApifyBudget,
+    ApifyClient,
+    ApifyError,
+    cache_path,
+    fetch_batch,
+    load_cache,
+    load_usage,
+    month_key,
+    parse_dataset_items,
+    parse_item,
+    prune_cache,
+)
+from youtube.catalog import catalog_path, load_catalog, save_catalog
+from youtube.channels import Channel
+from youtube.manifest import save_uploads_cache
+from youtube.runner import (
+    Fetcher,
+    _fetcher_exit_code,
+    _process_candidates,
+    _setup_apify,
+    run_backfill,
+)
+from youtube.storage import load_all_transcripts
+from youtube.supadata import SupadataBudget, SupadataClient
+from youtube.ytdlp import YtdlpError
+
+API_KEY = "test-apify-token"
+VIDEO_ID = "XGprSA41GNA"
+NOW = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
+CUTOFF = datetime(2025, 12, 29, tzinfo=timezone.utc)
+
+
+def _json_response(status, payload, headers=None):
+    return status, headers or {}, json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+
+class FakeApifyTransport:
+    """Scripted HTTP transport: (method, url, headers, body, timeout) -> (status, headers, bytes)."""
+
+    def __init__(self, responses=None, handler=None):
+        self.responses = list(responses or [])
+        self.handler = handler
+        self.calls = []
+
+    def __call__(self, method, url, headers, body, timeout):
+        payload = json.loads(body.decode("utf-8")) if body else None
+        self.calls.append({"method": method, "url": url, "headers": headers, "body": payload, "timeout": timeout})
+        if self.handler is not None:
+            return self.handler(payload)
+        item = self.responses.pop(0) if self.responses else (500, {}, b'{"error":{"message":"no scripted response"}}')
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+def _ids_from_body(payload):
+    return [url.rsplit("=", 1)[1] for url in payload["youtube_url"]]
+
+
+def _transcript_handler(vids):
+    def handler(payload):
+        items = [
+            _item(vid, title=f"Title {vid}")
+            for vid in _ids_from_body(payload)
+            if vid in vids
+        ]
+        return _json_response(201, items)
+
+    return handler
+
+
+class FakeYtdlp:
+    """yt-dlp stand-in: metadata raises a bot-block error like the cloud IP block."""
+
+    def __init__(self, *, blocked=True):
+        self.calls = []
+        self.blocked = blocked
+
+    def sleep_between_videos(self):
+        pass
+
+    def sleep_short(self):
+        pass
+
+    def fetch_metadata(self, video_id):
+        self.calls.append(("metadata", video_id))
+        if self.blocked:
+            raise YtdlpError("blocked", "Sign in to confirm you're not a bot")
+        return {
+            "video_id": video_id,
+            "published_at": "2026-12-20T00:00:00Z",
+            "duration": 60,
+            "title": "Title",
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "description": "",
+            "subtitles": [],
+            "automatic_captions": [],
+        }
+
+    def download_subtitle(self, *args, **kwargs):  # pragma: no cover - must not be called
+        raise AssertionError("unexpected yt-dlp subtitle call")
+
+    def download_audio(self, *args, **kwargs):  # pragma: no cover - must not be called
+        raise AssertionError("unexpected yt-dlp audio call")
+
+
+def _item(video_id=VIDEO_ID, **overrides):
+    base = {
+        "video_id": video_id,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "success": True,
+        "error": False,
+        "title": "  Test  Video  title ",
+        "description": "A description",
+        "channel_id": "UCtest",
+        "channel_name": "Test Channel",
+        "video_duration_seconds": 780,
+        "total_seconds": 780,
+        "view_count": 12345,
+        "tags": ["stocks", "trading"],
+        "was_live": False,
+        "upload_date": "2026-12-20",
+        "language": "Chinese (Simplified)",
+        "language_code": "zh-Hans",
+        "is_generated": False,
+        "non_timestamped": "大家好 今天聊聊美股",
+        "timestamped": [
+            {"text": "大家好", "start": 0.5, "duration": 2.0},
+            {"text": "今天聊聊美股", "start": 2.5, "duration": 2.7},
+        ],
+    }
+    base.update(overrides)
+    return base
+
+
+def _disabled_item(video_id="nocap123456"):
+    return {
+        "video_id": video_id,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "success": False,
+        "error": True,
+        "error_type": "TranscriptsDisabled",
+        "error_message": "Subtitles are disabled for this video",
+        "is_permanent_error": True,
+    }
+
+
+def _not_found_item(video_id="notfound123"):
+    return {
+        "video_id": video_id,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "success": False,
+        "error": True,
+        "error_type": "NoTranscriptFound",
+        "error_message": "No transcript found",
+        "is_permanent_error": True,
+    }
+
+
+def _catalog_row(video_id, *, channel_id="UCtest", status="pending", published="2026-12-01T00:00:00Z", duration=300):
+    return {
+        "video_id": video_id,
+        "channel_id": channel_id,
+        "channel_name": "Test Channel",
+        "title": f"Catalog {video_id}",
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "published_at": published,
+        "duration": duration,
+        "transcript_status": status,
+    }
+
+
+CHANNEL = Channel(id="UCtest", name="Test Channel", handle="@test", lang="zh-Hans")
+
+
+# --------------------------------------------------------------------------- payload mapping
+
+
+def test_parse_item_transcript_with_metadata():
+    res = parse_item(_item())
+    assert res["result"] == "transcript"
+    assert res["video_id"] == VIDEO_ID
+    assert res["text"] == "大家好 今天聊聊美股"
+    assert res["language"] == "zh-Hans"
+    assert res["source"] == "manual" and res["is_auto_generated"] is False
+    assert res["segments"] == [
+        {"start": 0.5, "end": 2.5, "text": "大家好"},
+        {"start": 2.5, "end": 5.2, "text": "今天聊聊美股"},
+    ]
+    meta = res["meta"]
+    assert meta["title"] == "Test Video title"
+    assert meta["description"] == "A description"
+    assert meta["channel_id"] == "UCtest"
+    assert meta["channel_name"] == "Test Channel"
+    assert meta["duration"] == 780
+    assert meta["view_count"] == 12345
+    assert meta["tags"] == ["stocks", "trading"]
+    assert meta["was_live"] is False
+    assert meta["published_at"] == "2026-12-20T00:00:00Z"
+
+
+def test_parse_item_auto_captions_plain_text_only():
+    res = parse_item(
+        {
+            "url": f"https://www.youtube.com/watch?v={VIDEO_ID}",
+            "success": True,
+            "is_generated": True,
+            "language": "English",
+            "total_seconds": 120,
+            "non_timestamped": "hello  world\n again",
+            "timestamped": [],
+        }
+    )
+    assert res["result"] == "transcript"
+    assert res["video_id"] == VIDEO_ID  # taken from the url
+    assert res["source"] == "auto"
+    assert res["text"] == "hello world again"
+    assert res["segments"] == [{"start": 0.0, "end": 120.0, "text": "hello world again"}]
+    assert res["language"] == "en" or res["language"] is None
+
+
+def test_parse_item_transcripts_disabled_is_no_captions():
+    res = parse_item(_disabled_item())
+    assert res["result"] == "no_captions"
+    assert res["reason"] == "no_captions"
+    assert res["error_type"] == "TranscriptsDisabled"
+    assert res["video_id"] == "nocap123456"
+
+
+def test_parse_item_other_permanent_error_is_not_supadata_candidate():
+    res = parse_item(_not_found_item())
+    assert res["result"] == "no_captions"
+    assert res["reason"] == "no_transcript_found"
+    assert res["reason"] != "no_captions"
+
+
+def test_parse_item_transient_error_is_retryable():
+    res = parse_item(
+        {
+            "video_id": VIDEO_ID,
+            "success": False,
+            "error": True,
+            "error_type": "IpBlocked",
+            "error_message": "IP blocked",
+            "is_permanent_error": True,
+        }
+    )
+    assert res["result"] == "error"
+    assert res["kind"] == "item"
+
+
+def test_parse_dataset_items_maps_by_video_id_and_flags_missing():
+    parsed = parse_dataset_items([_item("vid1"), _disabled_item("vid2")], ["vid1", "vid2", "vid3"])
+    assert parsed["vid1"]["result"] == "transcript"
+    assert parsed["vid2"]["result"] == "no_captions"
+    assert parsed["vid3"]["result"] == "error" and parsed["vid3"]["kind"] == "missing"
+
+
+# --------------------------------------------------------------------------- client + batching
+
+
+def test_client_request_shape_and_auth_header():
+    transport = FakeApifyTransport([_json_response(201, [_item()])])
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    items = client.fetch_items([VIDEO_ID])
+
+    assert isinstance(items, list) and items[0]["video_id"] == VIDEO_ID
+    assert len(transport.calls) == 1
+    call = transport.calls[0]
+    assert call["method"] == "POST"
+    assert call["url"] == (
+        f"https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items?token={API_KEY}"
+    )
+    assert call["headers"]["Authorization"] == f"Bearer {API_KEY}"
+    assert call["body"] == {
+        "youtube_url": [f"https://www.youtube.com/watch?v={VIDEO_ID}"],
+        "languages": ["zh-Hans", "zh-Hant", "zh", "en"],
+    }
+
+
+def test_fetch_batch_splits_more_than_100_ids():
+    ids = [f"vid{i:08d}" for i in range(150)]
+    calls = []
+
+    def handler(payload):
+        chunk = _ids_from_body(payload)
+        calls.append({"ids": chunk, "languages": payload["languages"]})
+        items = [
+            {"video_id": vid, "success": True, "non_timestamped": f"text {vid}", "total_seconds": 60}
+            for vid in chunk
+        ]
+        return _json_response(201, items)
+
+    transport = FakeApifyTransport(handler=handler)
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    results = fetch_batch(client, ids)
+
+    assert [len(c["ids"]) for c in calls] == [100, 50]
+    assert calls[0]["ids"] == ids[:100] and calls[1]["ids"] == ids[100:]
+    assert calls[0]["languages"] == ["zh-Hans", "zh-Hant", "zh", "en"]
+    assert len(results) == 150
+    assert results[ids[149]]["result"] == "transcript"
+    assert results[ids[149]]["text"] == f"text {ids[149]}"
+
+
+def test_client_retries_5xx_then_succeeds_and_does_not_retry_401():
+    sleeps = []
+    transport = FakeApifyTransport(
+        [
+            (502, {}, b'{"error":{"message":"bad gateway"}}'),
+            _json_response(201, [_item()]),
+        ]
+    )
+    client = ApifyClient(API_KEY, transport=transport, sleep=sleeps.append)
+    items = client.fetch_items([VIDEO_ID])
+    assert items[0]["video_id"] == VIDEO_ID
+    assert sleeps == [10.0]
+    assert len(transport.calls) == 2
+
+    sleeps2 = []
+    transport2 = FakeApifyTransport([(401, {}, b'{"error":{"message":"Invalid token"}}')])
+    client2 = ApifyClient(API_KEY, transport=transport2, sleep=sleeps2.append)
+    with pytest.raises(ApifyError) as excinfo:
+        client2.fetch_items([VIDEO_ID])
+    assert excinfo.value.kind == "auth"
+    assert sleeps2 == [] and len(transport2.calls) == 1
+
+
+# --------------------------------------------------------------------------- budget + ledger
+
+
+def test_budget_run_cap_monthly_cap_and_cost(tmp_path):
+    data_dir = tmp_path
+    budget = ApifyBudget(data_dir, max_runs=2, monthly_cap=3, now=NOW)
+    assert budget.check() is None
+    budget.note_batch(2)
+    budget.record_no_captions()
+    budget.record_error()
+    assert budget.run_runs == 0 and budget.month_spent == 0
+    budget.record_transcript()
+    assert budget.run_runs == 1 and budget.month_spent == 1
+    assert budget.check() is None
+    budget.record_transcript()
+    assert budget.check() == "run_cap"
+    assert budget.run_remaining == 0
+    info = budget.finish()
+    assert info["runs_spent"] == 2
+    assert info["runs_spent_this_month"] == 2
+    assert info["monthly_remaining"] == 1
+    assert info["batch_calls"] == 1 and info["requests"] == 2
+    assert info["no_captions"] == 1 and info["errors"] == 1
+    assert info["estimated_cost_usd"] == pytest.approx(0.0055)
+
+    ledger = load_usage(data_dir)
+    bucket = ledger["months"][month_key(NOW)]
+    assert bucket["runs"] == 2 and bucket["transcripts"] == 2
+    assert bucket["no_captions"] == 1 and bucket["errors"] == 1
+    assert ledger["totals"]["runs"] == 2
+
+    # Monthly cap persists across runs in the same month.
+    budget2 = ApifyBudget(data_dir, max_runs=5, monthly_cap=3, now=NOW)
+    assert budget2.month_spent == 2 and budget2.month_remaining == 1
+    budget2.record_transcript()
+    assert budget2.check() == "monthly_cap"
+    budget2.finish()
+    assert load_usage(data_dir)["totals"]["runs"] == 3
+
+
+def test_budget_zero_max_runs(tmp_path):
+    budget = ApifyBudget(tmp_path, max_runs=0, monthly_cap=10, now=NOW)
+    assert budget.check() == "max_runs_zero"
+    assert budget.run_remaining == 0
+
+
+# --------------------------------------------------------------------------- setup
+
+
+def test_setup_apify_disabled_missing_key_and_enabled(tmp_path, monkeypatch):
+    logs = []
+    monkeypatch.delenv("APIFY_TOKEN", raising=False)
+    client, budget, info = _setup_apify(tmp_path, source="auto", max_runs=0, monthly_cap=1800, api_key=None, log=logs.append)
+    assert client is None and budget is None and info["enabled"] is False
+    assert "max-runs is 0" in info["disabled_reason"]
+    assert logs == []
+
+    client, budget, info = _setup_apify(tmp_path, source="apify", max_runs=0, monthly_cap=1800, api_key=None, log=logs.append)
+    assert client is None and "WARNING" in logs[0]
+
+    logs.clear()
+    client, budget, info = _setup_apify(tmp_path, source="auto", max_runs=10, monthly_cap=1800, api_key="", log=logs.append)
+    assert client is None and budget is None and info["enabled"] is False
+    assert info["disabled_reason"] == "APIFY_TOKEN is not set; Apify skipped"
+    assert logs == ["[apify] WARNING: APIFY_TOKEN is not set; Apify skipped"]
+
+    client, budget, info = _setup_apify(tmp_path, source="ytdlp", max_runs=10, monthly_cap=1800, api_key="k", log=logs.append)
+    assert client is None and info["enabled"] is False and "does not use Apify" in info["disabled_reason"]
+
+    client, budget, info = _setup_apify(tmp_path, source="auto", max_runs=10, monthly_cap=1800, api_key="k", log=logs.append)
+    assert client is not None and budget is not None and info["enabled"] is True
+    assert info["max_runs"] == 10 and info["monthly_cap"] == 1800
+
+
+# --------------------------------------------------------------------------- Fetcher batch + cache
+
+
+def test_process_apify_batch_maps_results_caches_and_does_not_pay_twice(tmp_path):
+    stats = {}
+    catalog = {
+        "vid1": _catalog_row("vid1"),
+        "vid2": _catalog_row("vid2"),
+        "vid3": _catalog_row("vid3"),
+    }
+    items = [_item("vid1"), _disabled_item("vid2"), _not_found_item("vid3")]
+    transport = FakeApifyTransport(handler=lambda payload: _json_response(201, items))
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=lambda m: None,
+    )
+    outcomes = fetcher.process_apify_batch([("vid1", CHANNEL), ("vid2", CHANNEL), ("vid3", CHANNEL)])
+    assert outcomes == [("vid1", "transcript"), ("vid2", "unavailable"), ("vid3", "unavailable")]
+    assert budget.run_runs == 1 and budget.run_batch_calls == 1 and budget.run_requests == 3
+    assert budget.month_counts["runs"] == 1
+
+    row = fetcher.catalog["vid1"]
+    assert row["transcript_status"] == "ok"
+    assert row["transcript_source"] == "manual"
+    assert row["language"] == "zh-Hans"
+    assert row["title"] == "Test Video title"
+    assert row["description"] == "A description"
+    assert row["duration"] == 780
+    assert row["view_count"] == 12345
+    assert row["tags"] == ["stocks", "trading"]
+    assert row["was_live"] is False
+    assert row["published_at"] == "2026-12-20T00:00:00Z"
+    transcripts = load_all_transcripts(tmp_path)
+    assert len(transcripts) == 1
+    assert transcripts[0]["video_id"] == "vid1"
+    assert transcripts[0]["text"] == "大家好 今天聊聊美股"
+    assert transcripts[0]["segments"][0]["text"] == "大家好"
+
+    assert fetcher.catalog["vid2"]["transcript_status"] == "unavailable"
+    assert fetcher.catalog["vid2"]["transcript_reason"] == "no_captions"
+    assert fetcher.catalog["vid3"]["transcript_status"] == "unavailable"
+    assert fetcher.catalog["vid3"]["transcript_reason"] == "no_transcript_found"
+
+    cache = load_cache(tmp_path)
+    # Transcripts and no_captions rows (including permanent no_transcript_found) are cached.
+    assert set(cache) == {"vid1", "vid2", "vid3"}
+    assert cache["vid2"]["reason"] == "no_captions" and cache["vid3"]["result"] == "no_captions"
+    assert cache_path(tmp_path).exists()
+
+    # Repeat run: cached transcript costs nothing even if the catalog row was not saved.
+    fetcher.catalog["vid1"]["transcript_status"] = "pending"
+    budget2 = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    fetcher2 = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), fetcher.catalog, {}, {},
+        source="apify", apify=client, apify_budget=budget2, log=lambda m: None,
+    )
+    outcomes2 = fetcher2.process_apify_batch([("vid1", CHANNEL), ("vid2", CHANNEL)])
+    assert outcomes2 == [("vid1", "transcript"), ("vid2", "unavailable")]
+    assert len(transport.calls) == 1  # no new actor run
+    assert budget2.run_batch_calls == 0 and budget2.run_runs == 0
+    assert fetcher2.catalog["vid1"]["transcript_status"] == "ok"
+    assert fetcher2.stats_for(CHANNEL.id)["skipped_cached"] >= 0
+
+    # prune_cache drops transcript entries already stored in transcripts/; no_captions stay.
+    removed = prune_cache(tmp_path, fetcher2.catalog)
+    assert removed == 1
+    assert set(load_cache(tmp_path)) == {"vid2", "vid3"}
+
+
+def test_process_apify_batch_stops_at_run_budget(tmp_path):
+    stats = {}
+    catalog = {vid: _catalog_row(vid) for vid in ("vid1", "vid2", "vid3")}
+    transport = FakeApifyTransport(handler=_transcript_handler({"vid1", "vid2", "vid3"}))
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=1, monthly_cap=1800, now=NOW)
+    logs = []
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=logs.append,
+    )
+    outcomes = fetcher.process_apify_batch([("vid1", CHANNEL), ("vid2", CHANNEL), ("vid3", CHANNEL)])
+    assert outcomes == [("vid1", "transcript"), ("vid2", "credits"), ("vid3", "credits")]
+    assert len(transport.calls) == 1 and _ids_from_body(transport.calls[0]["body"]) == ["vid1"]
+    assert budget.run_runs == 1 and budget.run_batch_calls == 1
+    assert fetcher.stopped is True and fetcher.stop_kind == "apify_credits"
+    assert "Apify run budget reached" in fetcher.stop_reason
+    assert _fetcher_exit_code(fetcher) == 0
+    assert fetcher.catalog["vid2"]["transcript_status"] == "pending"
+    assert fetcher.catalog["vid3"]["transcript_status"] == "pending"
+
+
+def test_process_apify_batch_records_transient_batch_error_without_charge(tmp_path):
+    stats = {}
+    catalog = {"vid1": _catalog_row("vid1")}
+    transport = FakeApifyTransport([(402, {}, b'{"error":{"message":"Not enough monthly usage"}}')])
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=lambda m: None,
+    )
+    outcomes = fetcher.process_apify_batch([("vid1", CHANNEL)])
+    assert outcomes == [("vid1", "batch_error")]
+    assert budget.run_runs == 0 and budget.run_errors == 1
+    assert fetcher.apify_stopped is True and fetcher.apify_stop_kind == "credits"
+    assert "Not enough monthly usage" in fetcher.apify_budget.stop_reason
+    assert fetcher.catalog["vid1"]["transcript_status"] == "pending"
+    assert fetcher.apify_capacity() == 0
+    assert _fetcher_exit_code(fetcher) == 0
+
+
+def test_transcripts_disabled_goes_to_supadata_only(tmp_path):
+    stats = {}
+    catalog = {vid: _catalog_row(vid, duration=300) for vid in ("vid1", "vid2", "vid3")}
+    items = [_item("vid1"), _disabled_item("vid2"), _not_found_item("vid3")]
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, items))
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):
+        sd_calls.append({"method": method, "url": url, "headers": headers})
+        return _json_response(
+            200,
+            {"content": "大家好 我 是 M AC D 指标", "lang": "zh"},
+            {"x-billable-requests": "4"},
+        )
+
+    apify_client = ApifyClient(API_KEY, transport=apify_transport, sleep=lambda s: None)
+    sd_client = SupadataClient("sd-key", transport=sd_transport, sleep=lambda s: None)
+    apify_budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    sd_budget = SupadataBudget(tmp_path, max_credits=50, monthly_cap=100, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="auto",
+        apify=apify_client,
+        apify_budget=apify_budget,
+        supadata=sd_client,
+        supadata_budget=sd_budget,
+        log=lambda m: None,
+    )
+    outcomes = fetcher.process_apify_batch([("vid1", CHANNEL), ("vid2", CHANNEL), ("vid3", CHANNEL)])
+    assert outcomes == [("vid1", "transcript"), ("vid2", "transcript"), ("vid3", "unavailable")]
+    assert len(sd_calls) == 1
+    assert "946sFU0XHCc" not in sd_calls[0]["url"]
+    assert "v%3Dvid2" in sd_calls[0]["url"] and "mode=generate" in sd_calls[0]["url"] and "text=true" in sd_calls[0]["url"]
+    assert sd_calls[0]["headers"]["x-api-key"] == "sd-key"
+    assert sd_budget.run_credits == 4 and sd_budget.run_transcripts == 1
+    assert apify_budget.run_runs == 1  # only vid1 cost an Apify run
+    row2 = fetcher.catalog["vid2"]
+    assert row2["transcript_status"] == "ok" and row2["transcript_source"] == "auto"
+    transcript = [t for t in load_all_transcripts(tmp_path) if t["video_id"] == "vid2"][0]
+    assert transcript["text"] == "大家好我是 MACD 指标"
+    assert "M AC D" not in transcript["text"]
+    # NoTranscriptFound is not a Supadata candidate.
+    assert fetcher.catalog["vid3"]["transcript_status"] == "unavailable"
+    assert fetcher.catalog["vid3"]["transcript_reason"] == "no_transcript_found"
+    assert fetcher.stats_for(CHANNEL.id)["supadata_transcripts"] == 1
+    assert fetcher.stats_for(CHANNEL.id)["apify_transcripts"] == 1
+
+
+def test_supadata_budget_exhaustion_stops_apify_run(tmp_path):
+    stats = {}
+    catalog = {"vid2": _catalog_row("vid2", duration=780)}
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_disabled_item("vid2")]))
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):  # pragma: no cover - must not be called
+        sd_calls.append(url)
+        return _json_response(200, {"content": "x", "lang": "en"})
+
+    apify_client = ApifyClient(API_KEY, transport=apify_transport, sleep=lambda s: None)
+    sd_client = SupadataClient("sd-key", transport=sd_transport, sleep=lambda s: None)
+    apify_budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    sd_budget = SupadataBudget(tmp_path, max_credits=5, monthly_cap=100, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="auto",
+        apify=apify_client,
+        apify_budget=apify_budget,
+        supadata=sd_client,
+        supadata_budget=sd_budget,
+        log=lambda m: None,
+    )
+    outcomes = fetcher.process_apify_batch([("vid2", CHANNEL)])
+    assert outcomes == [("vid2", "unavailable")]
+    assert sd_calls == []  # estimate 26 credits > remaining 5
+    assert sd_budget.run_credits == 0 and sd_budget.run_requests == 0
+    assert fetcher.stopped is True and fetcher.stop_kind == "supadata_credits"
+    assert _fetcher_exit_code(fetcher) == 0
+    assert fetcher.catalog["vid2"]["transcript_status"] == "unavailable"
+    assert fetcher.catalog["vid2"]["transcript_reason"] == "no_captions"
+
+
+# --------------------------------------------------------------------------- auto switch
+
+
+def test_process_candidates_auto_switches_to_apify_when_ytdlp_blocked(tmp_path):
+    stats = {}
+    catalog = {"vid1": _catalog_row("vid1"), "vid2": _catalog_row("vid2")}
+    transport = FakeApifyTransport(handler=_transcript_handler({"vid1", "vid2"}))
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    ytdlp = FakeYtdlp(blocked=True)
+    logs = []
+    fetcher = Fetcher(
+        tmp_path, ytdlp, catalog, {}, stats,
+        source="auto", apify=client, apify_budget=budget, log=logs.append,
+    )
+    candidates = [("vid1", CHANNEL), ("vid2", CHANNEL)]
+    _process_candidates(fetcher, candidates, source="auto", max_attempts=10, stats=stats, log=logs.append)
+
+    assert ytdlp.calls == [("metadata", "vid1")]  # one probe only
+    assert len(transport.calls) == 1
+    assert _ids_from_body(transport.calls[0]["body"]) == ["vid1", "vid2"]  # probe is retried in the batch
+    assert budget.run_runs == 2 and budget.run_batch_calls == 1
+    assert fetcher.catalog["vid1"]["transcript_status"] == "ok"
+    assert fetcher.catalog["vid2"]["transcript_status"] == "ok"
+    assert stats[CHANNEL.id]["attempts"] == 2
+    assert fetcher.stopped is False
+    assert fetcher.whisper_active is False
+    assert any("switching to Apify batch mode" in line for line in logs)
+
+
+def test_process_candidates_auto_keeps_ytdlp_when_not_blocked(tmp_path):
+    stats = {}
+    catalog = {"vid1": _catalog_row("vid1"), "vid2": _catalog_row("vid2")}
+    transport = FakeApifyTransport(handler=_transcript_handler({"vid1", "vid2"}))
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    ytdlp = FakeYtdlp(blocked=False)
+    fetcher = Fetcher(
+        tmp_path, ytdlp, catalog, {}, stats,
+        source="auto", apify=client, apify_budget=budget, log=lambda m: None,
+    )
+    _process_candidates(
+        fetcher, [("vid1", CHANNEL), ("vid2", CHANNEL)], source="auto", max_attempts=10, stats=stats, log=lambda m: None
+    )
+    assert transport.calls == []  # no Apify spend
+    assert budget.run_batch_calls == 0 and budget.run_runs == 0
+    assert ("metadata", "vid1") in ytdlp.calls and ("metadata", "vid2") in ytdlp.calls
+    assert fetcher.catalog["vid1"]["transcript_status"] == "unavailable"
+    assert stats[CHANNEL.id]["attempts"] == 2
+
+
+def test_run_backfill_auto_blocked_uses_apify_batches_and_supadata(tmp_path, monkeypatch):
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump(
+            {
+                "channels": [
+                    {"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "en"},
+                    {"name": "Chan Two", "id": "UCchan2", "handle": "@two", "lang": "zh-Hans"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    ids = {"UCchan1": ["vidA1000001", "vidA2000001"], "UCchan2": ["vidB1000001", "vidB2000001"]}
+    for cid, vids in ids.items():
+        save_uploads_cache(tmp_path, cid, f"Chan {cid}", [{"video_id": v} for v in vids], limit=500)
+    rows = [
+        _catalog_row(vid, channel_id=cid, published="2026-12-01T00:00:00Z", duration=300)
+        for cid, vids in ids.items()
+        for vid in vids
+    ]
+    save_catalog(catalog_path(tmp_path), rows)
+
+    apify_items = [
+        _item("vidA1000001", title="A1", upload_date="2026-12-20"),
+        _disabled_item("vidB1000001"),
+        _item("vidA2000001", title="A2", upload_date="2026-12-21"),
+        _not_found_item("vidB2000001"),
+    ]
+    apify_transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [it for it in apify_items if it["video_id"] in _ids_from_body(payload)])
+    )
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):
+        sd_calls.append(url)
+        return _json_response(
+            200,
+            {"content": "第一 条 视频 M AC D 指标", "lang": "zh"},
+            {"x-billable-requests": "8"},
+        )
+
+    ytdlp = FakeYtdlp(blocked=True)
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: ytdlp)
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=apify_transport, sleep=lambda s: None, log=log),
+    )
+    monkeypatch.setattr(
+        runner_mod,
+        "SupadataClient",
+        lambda api_key=None, log=None: SupadataClient(api_key, transport=sd_transport, sleep=lambda s: None, log=log),
+    )
+
+    logs = []
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="auto",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        supadata_max_credits=10,
+        supadata_api_key="sd-key",
+        log=logs.append,
+    )
+    assert exit_code == 0
+    assert len(apify_transport.calls) == 1
+    assert sorted(_ids_from_body(apify_transport.calls[0]["body"])) == sorted(
+        ["vidA1000001", "vidA2000001", "vidB1000001", "vidB2000001"]
+    )
+    assert len(sd_calls) == 1 and "v%3DvidB1000001" in sd_calls[0]
+
+    transcripts = load_all_transcripts(tmp_path)
+    assert sorted(t["video_id"] for t in transcripts) == ["vidA1000001", "vidA2000001", "vidB1000001"]
+    by_vid = {t["video_id"]: t for t in transcripts}
+    assert by_vid["vidA1000001"]["transcript_source"] == "manual"
+    assert by_vid["vidB1000001"]["transcript_source"] == "auto"
+    assert by_vid["vidB1000001"]["text"] == "第一条视频 MACD 指标"
+
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidA1000001"]["transcript_status"] == "ok"
+    assert catalog["vidA1000001"]["title"] == "A1"
+    assert catalog["vidA1000001"]["view_count"] == 12345
+    assert catalog["vidA1000001"]["tags"] == ["stocks", "trading"]
+    assert catalog["vidA1000001"]["published_at"] == "2026-12-20T00:00:00Z"
+    assert catalog["vidB2000001"]["transcript_status"] == "unavailable"
+    assert catalog["vidB2000001"]["transcript_reason"] == "no_transcript_found"
+
+    assert summary["apify"]["enabled"] is True
+    assert summary["apify"]["runs_spent"] == 2
+    assert summary["apify"]["batch_calls"] == 1
+    assert summary["apify"]["requests"] == 4
+    assert summary["apify"]["estimated_cost_usd"] == pytest.approx(0.0055)
+    assert summary["supadata"]["credits_spent"] == 8
+    assert summary["supadata"]["transcripts"] == 1
+    assert summary["channels"]["UCchan1"]["apify_transcripts"] == 2
+    assert summary["channels"]["UCchan1"]["attempts"] == 2
+    assert summary["channels"]["UCchan2"]["supadata_transcripts"] == 1
+    assert summary["channels"]["UCchan2"]["no_captions"] == 1
+    assert summary["channels"]["UCchan2"]["attempts"] == 2
+    assert summary["tubealfred"]["enabled"] is False
+
+    apify_ledger = load_usage(tmp_path)
+    assert apify_ledger["totals"]["runs"] == 2 and apify_ledger["totals"]["batch_calls"] == 1
+    assert apify_ledger["last_run"]["runs_spent"] == 2
+    from youtube.supadata import load_usage as load_sd_usage
+
+    sd_ledger = load_sd_usage(tmp_path)
+    assert sd_ledger["totals"]["credits_spent"] == 8 and sd_ledger["totals"]["transcripts"] == 1
+    assert (tmp_path / "manifest.json").exists()

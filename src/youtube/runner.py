@@ -13,6 +13,9 @@ from typing import Callable, Iterable
 from .catalog import catalog_path, load_catalog, merge_catalog, save_catalog
 from .channels import Channel, load_channels, select_channels
 from .constants import (
+    APIFY_BATCH_SIZE,
+    APIFY_DEFAULT_MONTHLY_CAP,
+    APIFY_TOKEN_ENV,
     BLOCKED_THRESHOLD,
     DEFAULT_MAX_LIST,
     DEFAULT_MAX_TRANSCRIPTS,
@@ -21,13 +24,33 @@ from .constants import (
     MAX_RETRIES,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
+    SUPADATA_API_KEY_ENV,
+    SUPADATA_DEFAULT_MONTHLY_CAP,
     TUBEALFRED_DEFAULT_MONTHLY_CAP,
     WHISPER_COMPUTE_TYPE,
     WHISPER_MAX_PER_RUN,
     WHISPER_MODEL,
+    YOUTUBE_WATCH_URL,
     YTDLP_PINNED_VERSION,
     default_channels_file,
     default_data_dir,
+)
+from .apify import (
+    STOP_KINDS as APIFY_STOP_KINDS,
+    ApifyBudget,
+    ApifyClient,
+    ApifyError,
+    fetch_batch as apify_fetch_batch,
+    load_cache as load_apify_cache,
+    prune_cache as prune_apify_cache,
+    save_cache as save_apify_cache,
+)
+from .supadata import (
+    STOP_KINDS as SUPADATA_STOP_KINDS,
+    SupadataBudget,
+    SupadataClient,
+    SupadataError,
+    estimate_credits as supadata_estimate_credits,
 )
 from .manifest import build_manifest, load_uploads_cache, save_manifest, save_uploads_cache
 from .rss import fetch_channel_rss
@@ -35,9 +58,7 @@ from .storage import load_transcript_index, upsert_transcript
 from .transcript import build_transcript_row, select_track_from_metadata
 from .tubealfred import (
     LANGS_FOR_REQUEST,
-    SOURCES as TUBEALFRED_SOURCES,
     STOP_KINDS as TUBEALFRED_STOP_KINDS,
-    TUBEALFRED_API_KEY_ENV,
     TubeAlfredBudget,
     TubeAlfredClient,
     TubeAlfredError,
@@ -57,6 +78,10 @@ from .ytdlp import YtdlpClient, YtdlpError
 
 Logger = Callable[[str], None]
 
+# Transcript sources accepted by --source. auto = yt-dlp, then Apify (batch), Supadata
+# for Apify TranscriptsDisabled ids, whisper last. TubeAlfred stays an extra option.
+SOURCES = ("auto", "ytdlp", "apify", "supadata", "tubealfred", "whisper")
+
 
 def _new_channel_stats() -> dict:
     return {
@@ -67,6 +92,12 @@ def _new_channel_stats() -> dict:
         "manual": 0,
         "auto": 0,
         "whisper": 0,
+        "apify_transcripts": 0,
+        "apify_no_captions": 0,
+        "apify_errors": 0,
+        "supadata_transcripts": 0,
+        "supadata_no_captions": 0,
+        "supadata_errors": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
         "tubealfred_errors": 0,
@@ -140,6 +171,11 @@ class Fetcher:
         whisper_compute_type: str = WHISPER_COMPUTE_TYPE,
         tubealfred: TubeAlfredClient | None = None,
         tubealfred_budget: TubeAlfredBudget | None = None,
+        apify: ApifyClient | None = None,
+        apify_budget: ApifyBudget | None = None,
+        apify_cache: dict[str, dict] | None = None,
+        supadata: SupadataClient | None = None,
+        supadata_budget: SupadataBudget | None = None,
         blocked_threshold: int = BLOCKED_THRESHOLD,
         failure_threshold: int = FAILURE_THRESHOLD,
         log: Logger = print,
@@ -149,8 +185,8 @@ class Fetcher:
         self.catalog = catalog
         self.transcript_index = transcript_index
         self.stats = stats
-        self.source = source if source in TUBEALFRED_SOURCES else "auto"
-        self.whisper_active = (bool(whisper) or self.source == "whisper") and self.source != "tubealfred"
+        self.source = source if source in SOURCES else "auto"
+        self.whisper_active = (bool(whisper) or self.source == "whisper") and self.source not in ("tubealfred", "supadata")
         self.whisper_enabled = self.whisper_active
         self.whisper_remaining = max(0, int(whisper_max)) if self.whisper_active else 0
         self.whisper_used = 0
@@ -167,7 +203,29 @@ class Fetcher:
         self.stop_kind = ""
         self.stop_reason = ""
         self.log = log
-        uses_tubealfred = self.source in ("auto", "tubealfred")
+        uses_apify = self.source in ("auto", "apify")
+        self.apify = (
+            apify
+            if uses_apify and apify is not None and apify_budget is not None and apify_budget.max_runs > 0
+            else None
+        )
+        self.apify_budget = apify_budget if self.apify is not None else None
+        self.apify_cache = (
+            apify_cache if apify_cache is not None else (load_apify_cache(self.data_dir) if self.apify is not None else {})
+        )
+        self.apify_cache_dirty = False
+        self.apify_stopped = False
+        self.apify_stop_kind = ""
+        uses_supadata = self.source in ("auto", "apify", "supadata")
+        self.supadata = (
+            supadata
+            if uses_supadata and supadata is not None and supadata_budget is not None and supadata_budget.max_credits > 0
+            else None
+        )
+        self.supadata_budget = supadata_budget if self.supadata is not None else None
+        self.supadata_stopped = False
+        self.supadata_stop_kind = ""
+        uses_tubealfred = self.source in ("auto", "tubealfred") and not (self.source == "auto" and self.apify is not None)
         self.tubealfred = (
             tubealfred
             if uses_tubealfred and tubealfred is not None and tubealfred_budget is not None and tubealfred_budget.max_credits > 0
@@ -393,7 +451,7 @@ class Fetcher:
         self, exc: YtdlpError, video_id: str, channel: Channel, row: dict | None, stats: dict, *, cutoff=None
     ) -> str | None:
         """auto mode: try TubeAlfred after a yt-dlp error; None means keep normal yt-dlp error handling."""
-        if self.source != "auto" or self.tubealfred is None:
+        if self.source != "auto" or self.tubealfred is None or self.apify is not None:
             return None
         row = row or {}
         if cutoff is not None:
@@ -406,6 +464,441 @@ class Fetcher:
             self.log(f"[tubealfred] fallback after yt-dlp {exc.kind} on {video_id}: {outcome}")
             return outcome
         return None
+
+    # ------------------------------------------------------------------ apify + supadata
+    def _mark_apify_stopped(self, kind: str, reason: str) -> None:
+        self.apify_stopped = True
+        if not self.apify_stop_kind:
+            self.apify_stop_kind = kind
+        if self.apify_budget is not None and not self.apify_budget.stop_reason:
+            self.apify_budget.stop_reason = reason
+
+    def _save_apify_cache(self) -> None:
+        if self.apify_cache_dirty and self.apify is not None:
+            save_apify_cache(self.data_dir, self.apify_cache)
+            self.apify_cache_dirty = False
+
+    def apify_capacity(self) -> int:
+        """How many video ids the next Apify batch may carry (<= 100, inside the run budget)."""
+        if self.apify is None or self.apify_budget is None or self.apify_stopped:
+            return 0
+        budget = self.apify_budget
+        if budget.check() is not None:
+            return 0
+        return max(0, min(APIFY_BATCH_SIZE, budget.run_remaining, budget.month_remaining))
+
+    def stop_apify_budget(self) -> str:
+        budget = self.apify_budget
+        if budget is None:
+            return ""
+        if self.apify_stopped and self.stop_kind == "apify_credits":
+            return self.stop_reason
+        reason = budget.stop_reason or budget.check() or "run_cap"
+        text = (
+            f"Apify run budget reached ({reason}): spent {budget.run_runs}/{budget.max_runs} runs this run, "
+            f"{budget.month_spent}/{budget.monthly_cap} this month"
+        )
+        self._mark_apify_stopped("credits", text)
+        self.stopped = True
+        self.stop_kind = "apify_credits"
+        self.stop_reason = text
+        self.log(f"[apify] stopped for this run: {text}")
+        return text
+
+    def _mark_supadata_stopped(self, kind: str, reason: str) -> None:
+        self.supadata_stopped = True
+        if not self.supadata_stop_kind:
+            self.supadata_stop_kind = kind
+        if self.supadata_budget is not None and not self.supadata_budget.stop_reason:
+            self.supadata_budget.stop_reason = reason
+
+    def _supadata_request(self, video_id: str, channel: Channel, row: dict, stats: dict) -> tuple[str, str]:
+        """Call Supadata once for a captions-disabled video (AI generation, mode=generate).
+
+        Returns (outcome, detail): 'transcript', 'unavailable' (no speech / 206),
+        'credits' (budget or plan limit reached), 'error', 'disabled'.
+        """
+        client = self.supadata
+        budget = self.supadata_budget
+        if client is None or budget is None:
+            return "disabled", ""
+        if self.supadata_stopped:
+            return "credits", self.supadata_stop_kind or "stopped"
+        estimate = supadata_estimate_credits(row.get("duration"))
+        reason = budget.check_for(estimate)
+        if reason is not None:
+            text = (
+                f"Supadata credit budget reached ({reason}): spent {budget.run_credits}/{budget.max_credits} this run, "
+                f"{budget.month_spent}/{budget.monthly_cap} this month; next video needs ~{estimate} credits"
+            )
+            self._mark_supadata_stopped("credits", text)
+            self.log(f"[supadata] stopped for this run: {text}")
+            return "credits", reason
+        language = channel.lang if channel.lang in LANGS_FOR_REQUEST else None
+        budget.note_request(estimate)
+        try:
+            result = client.fetch_transcript(video_id, lang=language, duration_seconds=row.get("duration"))
+        except SupadataError as exc:
+            budget.record_error()
+            stats["supadata_errors"] += 1
+            self.log(f"[supadata:{exc.kind}] {video_id}: {exc.message[:200]}")
+            if exc.kind in SUPADATA_STOP_KINDS:
+                self._mark_supadata_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                self.log(f"[supadata] disabled for this run: {exc.kind} ({exc.message[:160]})")
+            return "error", exc.message
+        fetched_at = utcnow_iso()
+        row = row or {}
+        credits_value = result.get("credits")
+        credits = int(credits_value) if credits_value is not None else estimate
+        credits_source = result.get("credits_source") or ("estimate" if credits_value is None else "header")
+        channel_name = row.get("channel_name") or channel.name
+        if result.get("result") == "no_captions":
+            budget.record_no_captions(credits)
+            stats["supadata_no_captions"] += 1
+            stats["no_captions"] += 1
+            self.log(
+                f"[no-captions:supadata] {channel.name} | {video_id} | {result.get('reason') or 'empty'} | {credits} credits "
+                f"({credits_source}) | this run {budget.run_credits}/{budget.max_credits}, "
+                f"this month {budget.month_spent}/{budget.monthly_cap}"
+            )
+            return "unavailable", result.get("reason") or "empty_content"
+        budget.record_transcript(credits)
+        source = "auto"
+        transcript_lang = result.get("language") or language
+        transcript_row = build_transcript_row(
+            video_id=video_id,
+            channel_id=channel.id,
+            channel_name=channel_name,
+            title=row.get("title") or "",
+            published_at=row.get("published_at"),
+            duration=row.get("duration"),
+            url=row.get("url"),
+            description=row.get("description"),
+            language=transcript_lang,
+            transcript_source=source,
+            fetched_at=fetched_at,
+            text=result["text"],
+            segments=result["segments"],
+        )
+        upsert_transcript(self.data_dir, transcript_row)
+        self.transcript_index[video_id] = {"transcript_source": source, "language": transcript_lang}
+        self._merge(
+            [
+                {
+                    "video_id": video_id,
+                    "channel_id": channel.id,
+                    "channel_name": channel_name,
+                    "transcript_status": "ok",
+                    "transcript_source": source,
+                    "language": transcript_lang,
+                    "fetched_at": fetched_at,
+                    "transcript_reason": None,
+                    "updated_at": fetched_at,
+                }
+            ]
+        )
+        stats["transcripts_new"] += 1
+        stats[source] += 1
+        stats["supadata_transcripts"] += 1
+        self.consecutive_failures = 0
+        self.consecutive_blocks = 0
+        self.log(
+            f"[ok:supadata] {channel.name} | {video_id} | {transcript_lang} | {len(result['text'])} chars | "
+            f"{credits} credits ({credits_source}) | this run {budget.run_credits}/{budget.max_credits}, "
+            f"this month {budget.month_spent}/{budget.monthly_cap}"
+        )
+        return "transcript", ""
+
+    def _process_supadata_only(self, video_id: str, channel: Channel, row: dict | None, stats: dict, *, cutoff=None) -> str:
+        """--source supadata: Supadata only; no yt-dlp metadata/subtitle/audio calls."""
+        row = row or {}
+        published = row.get("published_at")
+        if cutoff is not None and not published:
+            return "needs_metadata"
+        if _is_older_than(published, cutoff):
+            return "old"
+        outcome, detail = self._supadata_request(video_id, channel, row, stats)
+        if outcome in ("transcript", "unavailable"):
+            return outcome
+        budget = self.supadata_budget
+        if outcome == "credits":
+            self.stopped = True
+            self.stop_kind = "supadata_credits"
+            if budget is not None:
+                self.stop_reason = (
+                    f"Supadata credit budget reached ({detail}): spent {budget.run_credits}/{budget.max_credits} this run, "
+                    f"{budget.month_spent}/{budget.monthly_cap} this month"
+                )
+            else:
+                self.stop_reason = f"Supadata stopped ({detail})"
+            return "credits"
+        if outcome == "disabled":
+            return "cached"
+        if self.supadata_stopped:
+            self.stopped = True
+            self.stop_kind = f"supadata_{self.supadata_stop_kind or 'error'}"
+            self.stop_reason = f"Supadata stopped ({self.supadata_stop_kind}): {detail[:200]}"
+            return "credits"
+        return self._record_failure(f"supadata error: {detail}", video_id, channel, stats, kind="supadata")
+
+    def _apply_apify_result(
+        self,
+        video_id: str,
+        channel: Channel,
+        result: dict,
+        stats: dict,
+        *,
+        from_cache: bool = False,
+        cutoff=None,
+        already_unavailable: bool = False,
+    ) -> str:
+        """Apply one Apify result: catalog metadata, transcript or no_captions, then Supadata / whisper."""
+        fetched_at = utcnow_iso()
+        row = self.catalog.get(video_id) or {}
+        meta = result.get("meta") or {}
+        update: dict = {
+            "video_id": video_id,
+            "channel_id": channel.id,
+            "channel_name": meta.get("channel_name") or row.get("channel_name") or channel.name,
+            "title": meta.get("title") or row.get("title") or "",
+            "url": row.get("url") or YOUTUBE_WATCH_URL.format(video_id=video_id),
+            "updated_at": fetched_at,
+        }
+        for key in ("description", "published_at", "duration", "view_count", "tags", "was_live"):
+            if meta.get(key) not in (None, ""):
+                update[key] = meta[key]
+        self._merge([update])
+        row = self.catalog.get(video_id) or {}
+        old = _is_older_than(row.get("published_at"), cutoff)
+        channel_name = row.get("channel_name") or channel.name
+        kind = result.get("result")
+        if kind == "transcript":
+            source = result.get("source") if result.get("source") in ("manual", "auto") else "auto"
+            transcript_lang = result.get("language") or (channel.lang or None)
+            transcript_row = build_transcript_row(
+                video_id=video_id,
+                channel_id=channel.id,
+                channel_name=channel_name,
+                title=row.get("title") or "",
+                published_at=row.get("published_at"),
+                duration=row.get("duration"),
+                url=row.get("url"),
+                description=row.get("description"),
+                language=transcript_lang,
+                transcript_source=source,
+                fetched_at=fetched_at,
+                text=result["text"],
+                segments=result["segments"],
+            )
+            upsert_transcript(self.data_dir, transcript_row)
+            self.transcript_index[video_id] = {"transcript_source": source, "language": transcript_lang}
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": channel_name,
+                        "transcript_status": "ok",
+                        "transcript_source": source,
+                        "language": transcript_lang,
+                        "fetched_at": fetched_at,
+                        "transcript_reason": None,
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            stats["transcripts_new"] += 1
+            stats[source] += 1
+            stats["apify_transcripts"] += 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            budget = self.apify_budget
+            cost = (
+                f"runs this run {budget.run_runs}/{budget.max_runs}, this month {budget.month_spent}/{budget.monthly_cap}, "
+                f"est ${budget.estimated_cost_usd:.4f}"
+                if budget is not None
+                else "no budget"
+            )
+            self.log(
+                f"[ok:apify] {channel.name} | {video_id} | {source} | {transcript_lang} | {len(result['text'])} chars | "
+                f"{len(result['segments'])} segments{' | cached' if from_cache else ''} | {cost}"
+            )
+            return "old" if old else "transcript"
+        if kind == "no_captions":
+            reason = str(result.get("reason") or "no_captions")
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": channel_name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": reason,
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            stats["apify_no_captions"] += 1
+            title = str(row.get("title") or "")[:70]
+            self.log(
+                f"[no-captions:apify] {channel.name} | {video_id} | {result.get('error_type') or reason} | {title}"
+                f"{' | cached' if from_cache else ''}"
+            )
+            if old:
+                return "old"
+            outcome = "unavailable"
+            if reason == "no_captions" and self.supadata is not None and not self.supadata_stopped and not already_unavailable:
+                sd_outcome, _sd_detail = self._supadata_request(video_id, channel, row, stats)
+                if sd_outcome == "transcript":
+                    outcome = "transcript"
+            if outcome == "unavailable":
+                can_whisper = self.whisper_active and self.whisper_remaining > 0 and not self.whisper_broken
+                if can_whisper:
+                    whisper_outcome = self._whisper_video(video_id, channel, row, stats, first_request=False)
+                    if whisper_outcome == "transcript":
+                        return "transcript"
+                stats["no_captions"] += 1
+                self.consecutive_failures = 0
+                self.consecutive_blocks = 0
+            return outcome
+        # kind == "error": transient per-video error; not cached, retried on the next run.
+        stats["apify_errors"] += 1
+        message = result.get("message") or result.get("error_type") or "Apify item error"
+        return self._record_failure(f"apify error: {message}", video_id, channel, stats, kind="apify")
+
+    def process_apify_batch(self, items: list[tuple[str, Channel]], *, cutoff=None) -> list[tuple[str, str]]:
+        """Process up to 100 (video_id, channel) pairs through Apify in one actor run.
+
+        Uses the result cache first (never pays twice), charges the run budget only
+        for successful transcripts, then falls back to Supadata for TranscriptsDisabled
+        ids (when enabled) and whisper last (when enabled).  Returns [(video_id, outcome)]
+        in input order; outcomes: 'transcript', 'unavailable', 'failed', 'old',
+        'skipped_cached', 'credits' (budget exhausted), 'batch_error' (actor call failed,
+        rows stay pending), 'disabled'.
+        """
+        outcome_map: dict[str, str] = {}
+        if self.apify is None or self.apify_budget is None:
+            return [(vid, "disabled") for vid, _ in items]
+        already_unavailable = {
+            vid for vid, _ in items if (self.catalog.get(vid) or {}).get("transcript_status") == "unavailable"
+        }
+        client, budget = self.apify, self.apify_budget
+        pending: list[tuple[str, Channel]] = []
+        for video_id, channel in items:
+            row = self.catalog.get(video_id)
+            if video_id in self.transcript_index or (row and row.get("transcript_status") == "ok"):
+                info = self.transcript_index.get(video_id)
+                if info and row and row.get("transcript_status") != "ok":
+                    # Transcript already on disk but the catalog row was not marked yet.
+                    self._merge(
+                        [
+                            {
+                                "video_id": video_id,
+                                "channel_id": channel.id,
+                                "channel_name": row.get("channel_name") or channel.name,
+                                "transcript_status": "ok",
+                                "transcript_source": info.get("transcript_source") or "auto",
+                                "language": info.get("language"),
+                            }
+                        ]
+                    )
+                self.stats_for(channel.id)["skipped_cached"] += 1
+                outcome_map[video_id] = "skipped_cached"
+                continue
+            pending.append((video_id, channel))
+        if not pending:
+            return [(vid, outcome_map.get(vid, "skipped_cached")) for vid, _ in items]
+
+        reason = budget.check()
+        if self.apify_stopped or reason is not None:
+            if not self.apify_stopped:
+                self.stop_apify_budget()
+            for vid, _ in pending:
+                outcome_map[vid] = "credits"
+            return [(vid, outcome_map.get(vid, "credits")) for vid, _ in items]
+
+        fresh: dict[str, dict] = {}
+        missing = [vid for vid, _ in pending if vid not in self.apify_cache]
+        if missing:
+            room = min(len(missing), budget.run_remaining, budget.month_remaining, APIFY_BATCH_SIZE)
+            to_send = missing[:room]
+            deferred = missing[room:]
+            if to_send:
+                budget.note_batch(len(to_send))
+                try:
+                    fetched = apify_fetch_batch(client, to_send)
+                except ApifyError as exc:
+                    budget.record_error()
+                    self.log(
+                        f"[apify:{exc.kind}] batch of {len(to_send)} failed: {exc.message[:200]} "
+                        "(0 runs charged; videos stay pending)"
+                    )
+                    pending_by_id = dict(pending)
+                    for vid in to_send:
+                        self.stats_for(pending_by_id[vid].id)["apify_errors"] += 1
+                        outcome_map[vid] = "batch_error"
+                    if exc.kind in APIFY_STOP_KINDS:
+                        self._mark_apify_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                        self.log(f"[apify] disabled for this run: {exc.kind} ({exc.message[:160]})")
+                else:
+                    for vid in to_send:
+                        result = fetched.get(vid) or {"result": "error", "kind": "missing", "message": "no result"}
+                        kind = result.get("result")
+                        if kind == "transcript":
+                            budget.record_transcript()
+                            entry = {**result, "cached_at": utcnow_iso()}
+                            self.apify_cache[vid] = entry
+                            fresh[vid] = entry
+                            self.apify_cache_dirty = True
+                        elif kind == "no_captions":
+                            budget.record_no_captions()
+                            entry = {**result, "cached_at": utcnow_iso()}
+                            self.apify_cache[vid] = entry
+                            fresh[vid] = entry
+                            self.apify_cache_dirty = True
+                        else:
+                            budget.record_error()
+                            fresh[vid] = result
+                    self._save_apify_cache()
+            for vid in deferred:
+                outcome_map[vid] = "credits"
+            if deferred:
+                self.stop_apify_budget()
+
+        for video_id, channel in pending:
+            if video_id in outcome_map:
+                continue
+            stats = self.stats_for(channel.id)
+            if video_id in fresh:
+                result, from_cache = fresh[video_id], False
+            elif video_id in self.apify_cache:
+                result, from_cache = self.apify_cache[video_id], True
+            else:
+                outcome_map[video_id] = "credits" if self.apify_stopped else "batch_error"
+                continue
+            outcome_map[video_id] = self._apply_apify_result(
+                video_id,
+                channel,
+                result,
+                stats,
+                from_cache=from_cache,
+                cutoff=cutoff,
+                already_unavailable=video_id in already_unavailable,
+            )
+            if self.supadata is not None and self.supadata_stopped and not self.stopped:
+                sd_budget = self.supadata_budget
+                sd_kind = self.supadata_stop_kind or "credits"
+                self.stopped = True
+                self.stop_kind = f"supadata_{sd_kind}"
+                self.stop_reason = (
+                    f"Supadata stopped ({sd_kind}): spent {sd_budget.run_credits}/{sd_budget.max_credits} this run, "
+                    f"{sd_budget.month_spent}/{sd_budget.monthly_cap} this month"
+                    if sd_budget is not None
+                    else f"Supadata stopped ({sd_kind})"
+                )
+                self.log(f"[supadata] run stops after this batch: {self.stop_reason}")
+        self._save_apify_cache()
+        return [(vid, outcome_map.get(vid, "batch_error")) for vid, _ in items]
 
     # ------------------------------------------------------------------ processing
     def process_video(self, video_id: str, channel: Channel, *, cutoff=None) -> str:
@@ -432,6 +925,8 @@ class Fetcher:
 
         if self.source == "tubealfred":
             return self._process_tubealfred_only(video_id, channel, row, stats, cutoff=cutoff)
+        if self.source == "supadata":
+            return self._process_supadata_only(video_id, channel, row, stats, cutoff=cutoff)
 
         whisper_only = self.source == "whisper" or bool(
             row and row.get("transcript_status") == "unavailable" and can_whisper
@@ -556,6 +1051,12 @@ class Fetcher:
         self.log(f"[no-captions] {channel.name} | {video_id} | {title}")
         return "unavailable"
 
+    def disable_whisper(self, reason: str) -> None:
+        if self.whisper_active:
+            self.whisper_active = False
+            self.whisper_error = reason
+            self.log(f"[whisper] disabled for this run: {reason}")
+
     def _whisper_video(self, video_id: str, channel: Channel, row: dict, stats: dict, *, first_request: bool) -> str | None:
         if first_request:
             self.client.sleep_between_videos()
@@ -634,9 +1135,10 @@ class Fetcher:
 
 def _base_summary(command: str, started_at: str, params: dict, stats: dict[str, dict], notes: list[str]) -> dict:
     total_keys = (
-        "transcripts_new", "manual", "auto", "whisper", "tubealfred_transcripts", "tubealfred_no_captions",
-        "tubealfred_errors", "no_captions", "unavailable_videos", "failed", "blocked_errors", "rate_limited_errors",
-        "attempts", "rss_new",
+        "transcripts_new", "manual", "auto", "whisper", "apify_transcripts", "apify_no_captions", "apify_errors",
+        "supadata_transcripts", "supadata_no_captions", "supadata_errors", "tubealfred_transcripts",
+        "tubealfred_no_captions", "tubealfred_errors", "no_captions", "unavailable_videos", "failed",
+        "blocked_errors", "rate_limited_errors", "attempts", "rss_new",
     )
     totals = {key: sum(int(s.get(key) or 0) for s in stats.values()) for key in total_keys}
     totals["remaining_backlog"] = sum(int(s.get("remaining_backlog") or 0) for s in stats.values())
@@ -700,6 +1202,48 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
             )
         else:
             lines.append(f"TubeAlfred: off ({ta.get('disabled_reason') or 'not enabled'})")
+    apify = summary.get("apify")
+    if isinstance(apify, dict):
+        if apify.get("enabled"):
+            lines.append(
+                "Apify runs: this run {run}/{mx} | this month {month}/{cap} (remaining {rem}) | batch calls {bc} | "
+                "transcripts {tr} | no captions {nc} | errors {err} | requests {req} | est. cost ${cost:.4f} | state: {state}".format(
+                    run=apify.get("runs_spent", 0),
+                    mx=apify.get("max_runs", 0),
+                    month=apify.get("runs_spent_this_month", 0),
+                    cap=apify.get("monthly_cap", 0),
+                    rem=apify.get("monthly_remaining", 0),
+                    bc=apify.get("batch_calls", 0),
+                    tr=apify.get("transcripts", 0),
+                    nc=apify.get("no_captions", 0),
+                    err=apify.get("errors", 0),
+                    req=apify.get("requests", 0),
+                    cost=float(apify.get("estimated_cost_usd") or 0.0),
+                    state=("stopped: " + str(apify.get("stop_reason"))) if apify.get("stop_reason") else "ok",
+                )
+            )
+        else:
+            lines.append(f"Apify: off ({apify.get('disabled_reason') or 'not enabled'})")
+    supadata = summary.get("supadata")
+    if isinstance(supadata, dict):
+        if supadata.get("enabled"):
+            lines.append(
+                "Supadata credits: this run {run}/{mx} | this month {month}/{cap} (remaining {rem}) | "
+                "transcripts {tr} | no captions {nc} | errors {err} | requests {req} | state: {state}".format(
+                    run=supadata.get("credits_spent", 0),
+                    mx=supadata.get("max_credits", 0),
+                    month=supadata.get("credits_spent_this_month", 0),
+                    cap=supadata.get("monthly_cap", 0),
+                    rem=supadata.get("monthly_remaining", 0),
+                    tr=supadata.get("transcripts", 0),
+                    nc=supadata.get("no_captions", 0),
+                    err=supadata.get("errors", 0),
+                    req=supadata.get("requests", 0),
+                    state=("stopped: " + str(supadata.get("stop_reason"))) if supadata.get("stop_reason") else "ok",
+                )
+            )
+        else:
+            lines.append(f"Supadata: off ({supadata.get('disabled_reason') or 'not enabled'})")
     if summary.get("blocked") or summary.get("rate_limited") or summary.get("stop_reason"):
         lines.append(f"STATUS: STOPPED ({summary.get('stop_kind') or 'error'}) - {summary.get('stop_reason')}")
     else:
@@ -715,7 +1259,7 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
         remaining = s.get("remaining_backlog")
         lines.append(
             "  - {label} [{cid}]: rss {rss} (new {new}) | listed {listed} | transcripts {tn} "
-            "(manual {m}, auto {a}, whisper {w}) | no-captions {nc} | failed {f} | blocked {b} | "
+            "(manual {m}, auto {a}, whisper {w}) | apify {ap} | supadata {sd} | no-captions {nc} | failed {f} | blocked {b} | "
             "attempts {at} | remaining backlog {rem}{extra}".format(
                 label=label,
                 cid=cid,
@@ -726,6 +1270,8 @@ def format_summary(summary: dict, channel_names: dict[str, str] | None = None) -
                 m=s.get("manual", 0),
                 a=s.get("auto", 0),
                 w=s.get("whisper", 0),
+                ap=s.get("apify_transcripts", 0),
+                sd=s.get("supadata_transcripts", 0),
                 nc=s.get("no_captions", 0) + s.get("unavailable_videos", 0),
                 f=s.get("failed", 0),
                 b=s.get("blocked_errors", 0),
@@ -748,7 +1294,7 @@ def _fetcher_exit_code(fetcher: Fetcher) -> int:
     """
     if not fetcher.stopped:
         return 0
-    if fetcher.stop_kind == "credits" or fetcher.stop_kind.startswith("tubealfred_"):
+    if fetcher.stop_kind == "credits" or fetcher.stop_kind.startswith(("tubealfred_", "apify_", "supadata_")):
         return 0
     return 3
 
@@ -804,6 +1350,299 @@ def _setup_tubealfred(
             "no TubeAlfred credits can be spent this run"
         )
     return client, budget, info
+
+
+def _setup_apify(
+    data_dir: Path,
+    *,
+    source: str,
+    max_runs: int,
+    monthly_cap: int,
+    api_key: str | None,
+    log: Logger,
+) -> tuple[ApifyClient | None, ApifyBudget | None, dict]:
+    """Create the Apify client + run ledger when the source is enabled.
+
+    Off by default: --apify-max-runs 0 (default) keeps Apify off.  A missing
+    APIFY_TOKEN logs a warning and skips the source without failing the run.
+    """
+    info: dict = {
+        "enabled": False,
+        "source": source,
+        "max_runs": max(0, int(max_runs)),
+        "monthly_cap": max(0, int(monthly_cap)),
+        "runs_spent": 0,
+        "runs_spent_this_month": 0,
+        "monthly_remaining": max(0, int(monthly_cap)),
+        "batch_calls": 0,
+        "transcripts": 0,
+        "no_captions": 0,
+        "errors": 0,
+        "requests": 0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_this_month_usd": 0.0,
+        "stop_reason": "",
+    }
+    if source not in ("auto", "apify"):
+        info["disabled_reason"] = f"source={source} does not use Apify"
+        return None, None, info
+    if int(max_runs) <= 0:
+        info["disabled_reason"] = "--apify-max-runs is 0 (source is off)"
+        if source == "apify":
+            log("[apify] WARNING: --apify-max-runs is 0, so Apify is off; pass --apify-max-runs N to enable it")
+        return None, None, info
+    key = (api_key if api_key is not None else os.environ.get(APIFY_TOKEN_ENV, "")).strip()
+    if not key:
+        reason = "APIFY_TOKEN is not set; Apify skipped"
+        info["disabled_reason"] = reason
+        log(f"[apify] WARNING: {reason}")
+        return None, None, info
+    budget = ApifyBudget(data_dir, max_runs=max_runs, monthly_cap=monthly_cap, log=log)
+    client = ApifyClient(token=key, log=log)
+    info["enabled"] = True
+    if budget.month_remaining <= 0:
+        log(
+            f"[apify] WARNING: monthly cap reached ({budget.month_spent}/{budget.monthly_cap} runs in {budget.month}); "
+            "no Apify runs can be spent this run"
+        )
+    return client, budget, info
+
+
+def _setup_supadata(
+    data_dir: Path,
+    *,
+    source: str,
+    max_credits: int,
+    monthly_cap: int,
+    api_key: str | None,
+    log: Logger,
+) -> tuple[SupadataClient | None, SupadataBudget | None, dict]:
+    """Create the Supadata client + credit ledger when the source is enabled.
+
+    Off by default: --supadata-max-credits 0 keeps Supadata off.  A missing
+    SUPADATA_API_KEY logs a warning and skips the source without failing the run.
+    """
+    info: dict = {
+        "enabled": False,
+        "source": source,
+        "max_credits": max(0, int(max_credits)),
+        "monthly_cap": max(0, int(monthly_cap)),
+        "credits_spent": 0,
+        "credits_spent_this_month": 0,
+        "monthly_remaining": max(0, int(monthly_cap)),
+        "transcripts": 0,
+        "no_captions": 0,
+        "errors": 0,
+        "requests": 0,
+        "stop_reason": "",
+    }
+    if source not in ("auto", "apify", "supadata"):
+        info["disabled_reason"] = f"source={source} does not use Supadata"
+        return None, None, info
+    if int(max_credits) <= 0:
+        info["disabled_reason"] = "--supadata-max-credits is 0 (source is off)"
+        if source == "supadata":
+            log("[supadata] WARNING: --supadata-max-credits is 0, so Supadata is off; pass --supadata-max-credits N to enable it")
+        return None, None, info
+    key = (api_key if api_key is not None else os.environ.get(SUPADATA_API_KEY_ENV, "")).strip()
+    if not key:
+        reason = "SUPADATA_API_KEY is not set; Supadata skipped"
+        info["disabled_reason"] = reason
+        log(f"[supadata] WARNING: {reason}")
+        return None, None, info
+    budget = SupadataBudget(data_dir, max_credits=max_credits, monthly_cap=monthly_cap, log=log)
+    client = SupadataClient(api_key=key, log=log)
+    info["enabled"] = True
+    if budget.month_remaining <= 0:
+        log(
+            f"[supadata] WARNING: monthly cap reached ({budget.month_spent}/{budget.monthly_cap} credits in {budget.month}); "
+            "no Supadata credits can be spent this run"
+        )
+    return client, budget, info
+
+
+def _auto_tubealfred_off(
+    source: str,
+    tubealfred_client: TubeAlfredClient | None,
+    tubealfred_budget: TubeAlfredBudget | None,
+    ta_info: dict,
+    apify_client: ApifyClient | None,
+    log: Logger,
+) -> tuple[TubeAlfredClient | None, TubeAlfredBudget | None, dict]:
+    """In auto mode Apify is the fallback; TubeAlfred stays off unless --source tubealfred."""
+    if source != "auto" or apify_client is None or tubealfred_client is None:
+        return tubealfred_client, tubealfred_budget, ta_info
+    log("[tubealfred] off in auto mode while Apify is enabled (use --source tubealfred to force it)")
+    info = {**ta_info, "enabled": False, "disabled_reason": "auto mode uses Apify as the fallback; TubeAlfred is off"}
+    return None, None, info
+
+
+def _setup_paid_sources(
+    data_dir: Path,
+    *,
+    source: str,
+    tubealfred_max_credits: int,
+    tubealfred_monthly_cap: int,
+    tubealfred_api_key: str | None,
+    apify_max_runs: int,
+    apify_monthly_cap: int,
+    apify_api_key: str | None,
+    supadata_max_credits: int,
+    supadata_monthly_cap: int,
+    supadata_api_key: str | None,
+    log: Logger,
+) -> dict:
+    """Set up TubeAlfred, Apify and Supadata clients, budgets, summary dicts and notes."""
+    tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+        data_dir,
+        source=source,
+        max_credits=tubealfred_max_credits,
+        monthly_cap=tubealfred_monthly_cap,
+        api_key=tubealfred_api_key,
+        log=log,
+    )
+    apify_client, apify_budget, apify_info = _setup_apify(
+        data_dir,
+        source=source,
+        max_runs=apify_max_runs,
+        monthly_cap=apify_monthly_cap,
+        api_key=apify_api_key,
+        log=log,
+    )
+    supadata_client, supadata_budget, supadata_info = _setup_supadata(
+        data_dir,
+        source=source,
+        max_credits=supadata_max_credits,
+        monthly_cap=supadata_monthly_cap,
+        api_key=supadata_api_key,
+        log=log,
+    )
+    tubealfred_client, tubealfred_budget, ta_info = _auto_tubealfred_off(
+        source, tubealfred_client, tubealfred_budget, ta_info, apify_client, log
+    )
+    notes: list[str] = []
+    if supadata_client is not None and apify_client is None and source in ("auto", "apify"):
+        note = "Supadata in auto/apify mode is only used for Apify TranscriptsDisabled videos; Apify is off, so Supadata is idle"
+        log(f"[supadata] WARNING: {note}")
+        notes.append(note)
+    for label, src, client_obj, src_info in (
+        ("TubeAlfred", "tubealfred", tubealfred_client, ta_info),
+        ("Apify", "apify", apify_client, apify_info),
+        ("Supadata", "supadata", supadata_client, supadata_info),
+    ):
+        if source == src and client_obj is None:
+            notes.append(f"{label} source skipped: {src_info.get('disabled_reason')}")
+            log(f"[{src}] source skipped: {src_info.get('disabled_reason')}")
+    return {
+        "tubealfred": (tubealfred_client, tubealfred_budget, ta_info),
+        "apify": (apify_client, apify_budget, apify_info),
+        "supadata": (supadata_client, supadata_budget, supadata_info),
+        "notes": notes,
+        "transcripts_off": (source in ("tubealfred", "apify", "supadata") and (tubealfred_client, apify_client, supadata_client)[("tubealfred", "apify", "supadata").index(source)] is None),
+    }
+
+
+def _whisper_allowed(fetcher: Fetcher) -> bool:
+    return fetcher.whisper_active and fetcher.whisper_remaining > 0 and not fetcher.whisper_broken
+
+
+def _take_next_candidate(
+    channels: list[Channel],
+    listings: dict[str, list[dict]],
+    cursors: dict[str, int],
+    done: dict[str, bool],
+    catalog: dict[str, dict],
+    cutoff,
+    whisper_allowed: bool,
+) -> tuple[Channel, dict, int] | None:
+    """Take the next candidate upload in round-robin order across the active channels."""
+    for ch in channels:
+        if done.get(ch.id):
+            continue
+        uploads = listings.get(ch.id)
+        if not uploads:
+            done[ch.id] = True
+            continue
+        cursor, entry, is_done = _next_candidate(uploads, cursors.get(ch.id, 0), catalog, cutoff, whisper_allowed)
+        cursors[ch.id] = cursor
+        if is_done or entry is None:
+            done[ch.id] = True
+            continue
+        return ch, entry, cursor
+    return None
+
+
+def _process_candidates(
+    fetcher: Fetcher,
+    candidates: list[tuple[str, Channel]],
+    *,
+    source: str,
+    max_attempts: int,
+    stats: dict[str, dict],
+    log: Logger,
+    cutoff=None,
+) -> None:
+    """Process a linear candidate list: yt-dlp per video, or Apify batches in auto/apify mode."""
+    index = 0
+    attempts = 0
+    total = len(candidates)
+    batch_mode = fetcher.apify is not None and source == "apify"
+    if fetcher.apify is not None and source == "auto":
+        # Probe yt-dlp once on the first pending candidate; when the IP is blocked, use Apify batches.
+        probe_index = None
+        for i, (vid, _ch) in enumerate(candidates):
+            row = fetcher.catalog.get(vid)
+            if vid in fetcher.transcript_index or (row and row.get("transcript_status") == "ok"):
+                continue
+            probe_index = i
+            break
+        if probe_index is not None:
+            vid, ch = candidates[probe_index]
+            outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
+            if outcome == "old":
+                stats[ch.id]["skipped_old"] += 1
+            elif outcome in ("transcript", "unavailable", "failed"):
+                attempts += 1
+                stats[ch.id]["attempts"] += 1
+            if outcome in ("blocked", "rate_limited") or fetcher.stop_kind in ("blocked", "rate_limited"):
+                fetcher.stopped = False
+                fetcher.stop_kind = ""
+                fetcher.stop_reason = ""
+                fetcher.consecutive_blocks = 0
+                fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
+                batch_mode = True
+                index = probe_index  # the probe video goes through Apify too
+                log("[apify] yt-dlp is blocked on this IP; switching to Apify batch mode for the remaining videos")
+            else:
+                index = probe_index + 1
+                log("[apify] yt-dlp works on this IP; keeping yt-dlp as the transcript source (no Apify spend)")
+    if batch_mode:
+        while index < total and not fetcher.stopped and attempts < max_attempts:
+            capacity = min(APIFY_BATCH_SIZE, max_attempts - attempts, fetcher.apify_capacity())
+            if capacity <= 0:
+                fetcher.stop_apify_budget()
+                break
+            batch = candidates[index : index + capacity]
+            index += len(batch)
+            results = fetcher.process_apify_batch(batch, cutoff=cutoff)
+            channel_by_id = {vid: ch for vid, ch in batch}
+            for vid, outcome in results:
+                ch = channel_by_id[vid]
+                if outcome == "old":
+                    stats[ch.id]["skipped_old"] += 1
+                elif outcome in ("transcript", "unavailable", "failed"):
+                    attempts += 1
+                    stats[ch.id]["attempts"] += 1
+        return
+    while index < total and not fetcher.stopped and attempts < max_attempts:
+        vid, ch = candidates[index]
+        index += 1
+        outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
+        if outcome == "old":
+            stats[ch.id]["skipped_old"] += 1
+        elif outcome in ("transcript", "unavailable", "failed"):
+            attempts += 1
+            stats[ch.id]["attempts"] += 1
 
 
 def _make_client(*, ytdlp_bin, sleep_min, sleep_max, max_retries, upgrade_on_fail, log) -> YtdlpClient:
@@ -874,6 +1713,12 @@ def run_monitor(
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
     tubealfred_api_key: str | None = None,
+    apify_max_runs: int = 0,
+    apify_monthly_cap: int = APIFY_DEFAULT_MONTHLY_CAP,
+    apify_api_key: str | None = None,
+    supadata_max_credits: int = 0,
+    supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
+    supadata_api_key: str | None = None,
     dry_run: bool = False,
     out_path: str | Path | None = None,
     sleep_min: float = SLEEP_MIN_SECONDS,
@@ -918,7 +1763,18 @@ def run_monitor(
     summary = _base_summary(
         "monitor",
         started_at,
-        {"channel": channel_spec, "fetch": fetch, "max_transcripts": max_transcripts, "whisper": whisper, "source": source, "tubealfred_max_credits": tubealfred_max_credits},
+        {
+            "channel": channel_spec,
+            "fetch": fetch,
+            "max_transcripts": max_transcripts,
+            "whisper": whisper,
+            "source": source,
+            "tubealfred_max_credits": tubealfred_max_credits,
+            "apify_max_runs": apify_max_runs,
+            "apify_monthly_cap": apify_monthly_cap,
+            "supadata_max_credits": supadata_max_credits,
+            "supadata_monthly_cap": supadata_monthly_cap,
+        },
         stats,
         notes,
     )
@@ -935,15 +1791,27 @@ def run_monitor(
             upgrade_on_fail=upgrade_on_fail,
             log=log,
         )
-        tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+        sources = _setup_paid_sources(
             data_dir,
             source=source,
-            max_credits=tubealfred_max_credits,
-            monthly_cap=tubealfred_monthly_cap,
-            api_key=tubealfred_api_key,
+            tubealfred_max_credits=tubealfred_max_credits,
+            tubealfred_monthly_cap=tubealfred_monthly_cap,
+            tubealfred_api_key=tubealfred_api_key,
+            apify_max_runs=apify_max_runs,
+            apify_monthly_cap=apify_monthly_cap,
+            apify_api_key=apify_api_key,
+            supadata_max_credits=supadata_max_credits,
+            supadata_monthly_cap=supadata_monthly_cap,
+            supadata_api_key=supadata_api_key,
             log=log,
         )
+        tubealfred_client, tubealfred_budget, ta_info = sources["tubealfred"]
+        apify_client, apify_budget, apify_info = sources["apify"]
+        supadata_client, supadata_budget, supadata_info = sources["supadata"]
+        notes.extend(sources["notes"])
         summary["tubealfred"] = ta_info
+        summary["apify"] = apify_info
+        summary["supadata"] = supadata_info
         transcript_index = load_transcript_index(data_dir)
         fetcher = Fetcher(
             data_dir,
@@ -956,6 +1824,10 @@ def run_monitor(
             whisper_max=whisper_max,
             tubealfred=tubealfred_client,
             tubealfred_budget=tubealfred_budget,
+            apify=apify_client,
+            apify_budget=apify_budget,
+            supadata=supadata_client,
+            supadata_budget=supadata_budget,
             log=log,
         )
         # New videos first (newest first), then pending rows from earlier runs.
@@ -977,14 +1849,7 @@ def run_monitor(
             candidates.append((row["video_id"], by_id[row["channel_id"]]))
             seen.add(row["video_id"])
 
-        attempts = 0
-        for vid, ch in candidates:
-            if fetcher.stopped or attempts >= max_transcripts:
-                break
-            outcome = fetcher.process_video(vid, ch, cutoff=None)
-            if outcome in ("transcript", "unavailable", "failed"):
-                attempts += 1
-                stats[ch.id]["attempts"] += 1
+        _process_candidates(fetcher, candidates, source=source, max_attempts=max_transcripts, stats=stats, log=log)
         catalog = fetcher.catalog
         summary["whisper_used"] = fetcher.whisper_used
         summary["whisper_error"] = fetcher.whisper_error or None
@@ -993,6 +1858,10 @@ def run_monitor(
         summary["stop_kind"] = fetcher.stop_kind
         summary["stop_reason"] = fetcher.stop_reason
         summary["tubealfred"] = tubealfred_budget.finish() if tubealfred_budget is not None else ta_info
+        if apify_budget is not None:
+            summary["apify"] = apify_budget.finish()
+            prune_apify_cache(data_dir, catalog)
+        summary["supadata"] = supadata_budget.finish() if supadata_budget is not None else supadata_info
         exit_code = _fetcher_exit_code(fetcher)
         summary["totals"] = _base_summary("monitor", started_at, {}, stats, notes)["totals"]
         for cid, s in stats.items():
@@ -1147,6 +2016,12 @@ def run_backfill(
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
     tubealfred_api_key: str | None = None,
+    apify_max_runs: int = 0,
+    apify_monthly_cap: int = APIFY_DEFAULT_MONTHLY_CAP,
+    apify_api_key: str | None = None,
+    supadata_max_credits: int = 0,
+    supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
+    supadata_api_key: str | None = None,
     dry_run: bool = False,
     sleep_min: float = SLEEP_MIN_SECONDS,
     sleep_max: float = SLEEP_MAX_SECONDS,
@@ -1179,6 +2054,10 @@ def run_backfill(
         "whisper_max": whisper_max,
         "tubealfred_max_credits": tubealfred_max_credits,
         "tubealfred_monthly_cap": tubealfred_monthly_cap,
+        "apify_max_runs": apify_max_runs,
+        "apify_monthly_cap": apify_monthly_cap,
+        "supadata_max_credits": supadata_max_credits,
+        "supadata_monthly_cap": supadata_monthly_cap,
         "cutoff": to_utc_iso(cutoff),
     }
     summary = _base_summary("backfill", started_at, params, stats, notes)
@@ -1186,6 +2065,8 @@ def run_backfill(
 
     if dry_run:
         summary["tubealfred"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
+        summary["apify"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
+        summary["supadata"] = {"enabled": False, "source": source, "disabled_reason": "dry-run"}
         log(format_summary(summary, {ch.id: ch.name for ch in channels}))
         return summary, exit_code
 
@@ -1212,7 +2093,7 @@ def run_backfill(
                     uploads = cache["uploads"]
             elif cache_limit >= max_list or not cache_truncated:
                 uploads = cache["uploads"]
-        source = "cache"
+        listing_source = "cache"
         if uploads is None:
             try:
                 uploads = client.list_uploads(ch.id, limit=max_list if max_list > 0 else 100000)
@@ -1228,27 +2109,36 @@ def run_backfill(
                     notes.append("Stopped listing after YouTube rate limit (HTTP 429).")
                     break
                 continue
-            source = "yt-dlp"
+            listing_source = "yt-dlp"
             save_uploads_cache(data_dir, ch.id, ch.name, uploads, limit=max_list)
             time.sleep(1.5)
         listings[ch.id] = uploads
         stats[ch.id]["uploads_listed"] = len(uploads)
-        log(f"[list] {ch.name}: {len(uploads)} uploads ({source})")
+        log(f"[list] {ch.name}: {len(uploads)} uploads ({listing_source})")
 
-    # Phase 2: round-robin over channels; resolve dates via metadata and fetch transcripts.
-    tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+    # Phase 2: round-robin over channels; fetch transcripts via yt-dlp / Apify batches / Supadata / TubeAlfred / whisper.
+    sources = _setup_paid_sources(
         data_dir,
         source=source,
-        max_credits=tubealfred_max_credits,
-        monthly_cap=tubealfred_monthly_cap,
-        api_key=tubealfred_api_key,
+        tubealfred_max_credits=tubealfred_max_credits,
+        tubealfred_monthly_cap=tubealfred_monthly_cap,
+        tubealfred_api_key=tubealfred_api_key,
+        apify_max_runs=apify_max_runs,
+        apify_monthly_cap=apify_monthly_cap,
+        apify_api_key=apify_api_key,
+        supadata_max_credits=supadata_max_credits,
+        supadata_monthly_cap=supadata_monthly_cap,
+        supadata_api_key=supadata_api_key,
         log=log,
     )
+    tubealfred_client, tubealfred_budget, ta_info = sources["tubealfred"]
+    apify_client, apify_budget, apify_info = sources["apify"]
+    supadata_client, supadata_budget, supadata_info = sources["supadata"]
+    notes.extend(sources["notes"])
     summary["tubealfred"] = ta_info
-    transcripts_off = skip_transcripts or (source == "tubealfred" and tubealfred_client is None)
-    if source == "tubealfred" and tubealfred_client is None:
-        notes.append(f"TubeAlfred source skipped: {ta_info.get('disabled_reason')}")
-        log(f"[tubealfred] source skipped: {ta_info.get('disabled_reason')}")
+    summary["apify"] = apify_info
+    summary["supadata"] = supadata_info
+    transcripts_off = skip_transcripts or sources["transcripts_off"]
     if not transcripts_off and listings:
         transcript_index = load_transcript_index(data_dir)
         fetcher = Fetcher(
@@ -1262,13 +2152,87 @@ def run_backfill(
             whisper_max=whisper_max,
             tubealfred=tubealfred_client,
             tubealfred_budget=tubealfred_budget,
+            apify=apify_client,
+            apify_budget=apify_budget,
+            apify_cache=load_apify_cache(data_dir) if apify_client is not None else None,
+            supadata=supadata_client,
+            supadata_budget=supadata_budget,
             log=log,
         )
         cursors = {ch.id: 0 for ch in channels}
         done = {ch.id: ch.id not in listings for ch in channels}
         attempts = 0
+        apify_batch_mode = fetcher.apify is not None and source == "apify"
+
+        if fetcher.apify is not None and source == "auto":
+            # Probe yt-dlp once on the first pending candidate; when the IP is blocked, use Apify batches.
+            probe = _take_next_candidate(
+                channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher)
+            )
+            if probe is not None:
+                p_ch, p_entry, p_cursor = probe
+                p_vid = p_entry["video_id"]
+                p_row = fetcher.catalog.get(p_vid)
+                if p_row and p_row.get("published_at") and _is_older_than(p_row.get("published_at"), cutoff):
+                    stats[p_ch.id]["skipped_old"] += 1
+                    done[p_ch.id] = True
+                else:
+                    outcome = fetcher.process_video(p_vid, p_ch, cutoff=cutoff)
+                    if outcome == "old":
+                        stats[p_ch.id]["skipped_old"] += 1
+                        done[p_ch.id] = True
+                        log(f"[backfill] {p_ch.name}: reached uploads older than cutoff")
+                    elif outcome in ("transcript", "unavailable", "failed"):
+                        attempts += 1
+                        stats[p_ch.id]["attempts"] += 1
+                    if outcome in ("blocked", "rate_limited") or fetcher.stop_kind in ("blocked", "rate_limited"):
+                        fetcher.stopped = False
+                        fetcher.stop_kind = ""
+                        fetcher.stop_reason = ""
+                        fetcher.consecutive_blocks = 0
+                        fetcher.disable_whisper("yt-dlp is blocked on this IP; whisper needs yt-dlp for audio")
+                        cursors[p_ch.id] = p_cursor - 1  # reprocess the probe video through Apify
+                        done[p_ch.id] = False
+                        apify_batch_mode = True
+                        log("[apify] yt-dlp is blocked on this IP; switching to Apify batch mode")
+                    else:
+                        log("[apify] yt-dlp works on this IP; keeping yt-dlp as the transcript source (no Apify spend)")
 
         while not fetcher.stopped and attempts < max_transcripts:
+            if apify_batch_mode:
+                capacity = min(APIFY_BATCH_SIZE, max_transcripts - attempts, fetcher.apify_capacity())
+                if capacity <= 0:
+                    fetcher.stop_apify_budget()
+                    break
+                batch: list[tuple[str, Channel]] = []
+                while len(batch) < capacity:
+                    took = _take_next_candidate(
+                        channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher)
+                    )
+                    if took is None:
+                        break
+                    ch, entry, _cursor = took
+                    row = fetcher.catalog.get(entry["video_id"])
+                    if row and row.get("published_at") and _is_older_than(row.get("published_at"), cutoff):
+                        stats[ch.id]["skipped_old"] += 1
+                        done[ch.id] = True
+                        log(f"[backfill] {ch.name}: reached uploads older than cutoff")
+                        continue
+                    batch.append((entry["video_id"], ch))
+                if not batch:
+                    break
+                results = fetcher.process_apify_batch(batch, cutoff=cutoff)
+                channel_by_id = {vid: ch for vid, ch in batch}
+                for vid, outcome in results:
+                    ch = channel_by_id[vid]
+                    if outcome == "old":
+                        stats[ch.id]["skipped_old"] += 1
+                        done[ch.id] = True
+                        log(f"[backfill] {ch.name}: reached uploads older than cutoff")
+                    elif outcome in ("transcript", "unavailable", "failed"):
+                        attempts += 1
+                        stats[ch.id]["attempts"] += 1
+                continue
             active = [ch for ch in channels if not done.get(ch.id)]
             if not active:
                 break
@@ -1280,7 +2244,7 @@ def run_backfill(
                 if uploads is None:
                     done[ch.id] = True
                     continue
-                whisper_allowed = fetcher.whisper_active and fetcher.whisper_remaining > 0 and not fetcher.whisper_broken
+                whisper_allowed = _whisper_allowed(fetcher)
                 cursor, entry, is_done = _next_candidate(
                     uploads, cursors[ch.id], fetcher.catalog, cutoff, whisper_allowed
                 )
@@ -1365,6 +2329,11 @@ def run_backfill(
 
     if tubealfred_budget is not None:
         summary["tubealfred"] = tubealfred_budget.finish()
+    if apify_budget is not None:
+        summary["apify"] = apify_budget.finish()
+        prune_apify_cache(data_dir, catalog)
+    if supadata_budget is not None:
+        summary["supadata"] = supadata_budget.finish()
     summary["totals"] = _base_summary("backfill", started_at, params, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)
@@ -1389,6 +2358,12 @@ def run_fetch_ids(
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
     tubealfred_api_key: str | None = None,
+    apify_max_runs: int = 0,
+    apify_monthly_cap: int = APIFY_DEFAULT_MONTHLY_CAP,
+    apify_api_key: str | None = None,
+    supadata_max_credits: int = 0,
+    supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
+    supadata_api_key: str | None = None,
     sleep_min: float = SLEEP_MIN_SECONDS,
     sleep_max: float = SLEEP_MAX_SECONDS,
     max_retries: int = MAX_RETRIES,
@@ -1440,24 +2415,37 @@ def run_fetch_ids(
             "whisper": whisper,
             "tubealfred_max_credits": tubealfred_max_credits,
             "tubealfred_monthly_cap": tubealfred_monthly_cap,
+            "apify_max_runs": apify_max_runs,
+            "apify_monthly_cap": apify_monthly_cap,
+            "supadata_max_credits": supadata_max_credits,
+            "supadata_monthly_cap": supadata_monthly_cap,
         },
         stats,
         notes,
     )
     exit_code = 0
-    tubealfred_client, tubealfred_budget, ta_info = _setup_tubealfred(
+    sources = _setup_paid_sources(
         data_dir,
         source=source,
-        max_credits=tubealfred_max_credits,
-        monthly_cap=tubealfred_monthly_cap,
-        api_key=tubealfred_api_key,
+        tubealfred_max_credits=tubealfred_max_credits,
+        tubealfred_monthly_cap=tubealfred_monthly_cap,
+        tubealfred_api_key=tubealfred_api_key,
+        apify_max_runs=apify_max_runs,
+        apify_monthly_cap=apify_monthly_cap,
+        apify_api_key=apify_api_key,
+        supadata_max_credits=supadata_max_credits,
+        supadata_monthly_cap=supadata_monthly_cap,
+        supadata_api_key=supadata_api_key,
         log=log,
     )
+    tubealfred_client, tubealfred_budget, ta_info = sources["tubealfred"]
+    apify_client, apify_budget, apify_info = sources["apify"]
+    supadata_client, supadata_budget, supadata_info = sources["supadata"]
+    notes.extend(sources["notes"])
     summary["tubealfred"] = ta_info
-    if source == "tubealfred" and tubealfred_client is None:
-        notes.append(f"TubeAlfred source skipped: {ta_info.get('disabled_reason')}")
-        log(f"[tubealfred] source skipped: {ta_info.get('disabled_reason')}")
-    if resolved and not (source == "tubealfred" and tubealfred_client is None):
+    summary["apify"] = apify_info
+    summary["supadata"] = supadata_info
+    if resolved and not sources["transcripts_off"]:
         client = _make_client(
             ytdlp_bin=ytdlp_bin,
             sleep_min=sleep_min,
@@ -1477,16 +2465,13 @@ def run_fetch_ids(
             whisper_max=whisper_max,
             tubealfred=tubealfred_client,
             tubealfred_budget=tubealfred_budget,
+            apify=apify_client,
+            apify_budget=apify_budget,
+            supadata=supadata_client,
+            supadata_budget=supadata_budget,
             log=log,
         )
-        attempts = 0
-        for vid, ch in resolved:
-            if fetcher.stopped or attempts >= max_transcripts:
-                break
-            outcome = fetcher.process_video(vid, ch, cutoff=None)
-            if outcome in ("transcript", "unavailable", "failed"):
-                attempts += 1
-                stats[ch.id]["attempts"] += 1
+        _process_candidates(fetcher, resolved, source=source, max_attempts=max_transcripts, stats=stats, log=log)
         catalog = fetcher.catalog
         summary["whisper_used"] = fetcher.whisper_used
         summary["whisper_error"] = fetcher.whisper_error or None
@@ -1497,6 +2482,11 @@ def run_fetch_ids(
         exit_code = _fetcher_exit_code(fetcher)
     if tubealfred_budget is not None:
         summary["tubealfred"] = tubealfred_budget.finish()
+    if apify_budget is not None:
+        summary["apify"] = apify_budget.finish()
+        prune_apify_cache(data_dir, catalog)
+    if supadata_budget is not None:
+        summary["supadata"] = supadata_budget.finish()
     summary["totals"] = _base_summary("fetch", started_at, {}, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)

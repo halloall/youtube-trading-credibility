@@ -11,12 +11,14 @@ from pathlib import Path
 from .catalog import catalog_path, load_catalog
 from .channels import Channel, load_channels, select_channels
 from .constants import (
+    APIFY_DEFAULT_MONTHLY_CAP,
     DEFAULT_MAX_LIST,
     DEFAULT_MAX_TRANSCRIPTS,
     DEFAULT_MONITOR_MAX_TRANSCRIPTS,
     MAX_RETRIES,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
+    SUPADATA_DEFAULT_MONTHLY_CAP,
     TUBEALFRED_DEFAULT_MONTHLY_CAP,
     WHISPER_MAX_PER_RUN,
     YTDLP_PINNED_VERSION,
@@ -53,9 +55,37 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
 def _add_transcript_source_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--source",
-        choices=("auto", "ytdlp", "tubealfred", "whisper"),
+        choices=("auto", "ytdlp", "apify", "supadata", "tubealfred", "whisper"),
         default="auto",
-        help="Transcript source: auto = yt-dlp, then TubeAlfred when enabled, then whisper (default: auto)",
+        help=(
+            "Transcript source: auto = yt-dlp, then Apify batches, then Supadata for Apify "
+            "TranscriptsDisabled ids, then whisper; apify = Apify batches only; supadata = Supadata only; "
+            "tubealfred = extra option, off by default (default: auto)"
+        ),
+    )
+    parser.add_argument(
+        "--apify-max-runs",
+        type=int,
+        default=0,
+        help="Max Apify runs (successful transcripts, $0.00276 each) to spend in this run (default 0 = Apify off)",
+    )
+    parser.add_argument(
+        "--apify-monthly-cap",
+        type=int,
+        default=APIFY_DEFAULT_MONTHLY_CAP,
+        help=f"Monthly Apify run cap from the ledger (default {APIFY_DEFAULT_MONTHLY_CAP})",
+    )
+    parser.add_argument(
+        "--supadata-max-credits",
+        type=int,
+        default=0,
+        help="Max Supadata credits (2 credits/minute of generated transcript) to spend in this run (default 0 = Supadata off)",
+    )
+    parser.add_argument(
+        "--supadata-monthly-cap",
+        type=int,
+        default=SUPADATA_DEFAULT_MONTHLY_CAP,
+        help=f"Monthly Supadata credit cap from the ledger (default {SUPADATA_DEFAULT_MONTHLY_CAP})",
     )
     parser.add_argument(
         "--tubealfred-max-credits",
@@ -299,6 +329,10 @@ def _cmd_fetch(args) -> int:
         whisper_max=args.whisper_max,
         tubealfred_max_credits=args.tubealfred_max_credits,
         tubealfred_monthly_cap=args.tubealfred_monthly_cap,
+        apify_max_runs=args.apify_max_runs,
+        apify_monthly_cap=args.apify_monthly_cap,
+        supadata_max_credits=args.supadata_max_credits,
+        supadata_monthly_cap=args.supadata_monthly_cap,
         sleep_min=args.sleep_min,
         sleep_max=args.sleep_max,
         max_retries=args.max_retries,
@@ -324,6 +358,10 @@ def _cmd_backfill(args) -> int:
         whisper_max=args.whisper_max,
         tubealfred_max_credits=args.tubealfred_max_credits,
         tubealfred_monthly_cap=args.tubealfred_monthly_cap,
+        apify_max_runs=args.apify_max_runs,
+        apify_monthly_cap=args.apify_monthly_cap,
+        supadata_max_credits=args.supadata_max_credits,
+        supadata_monthly_cap=args.supadata_monthly_cap,
         dry_run=args.dry_run,
         sleep_min=args.sleep_min,
         sleep_max=args.sleep_max,

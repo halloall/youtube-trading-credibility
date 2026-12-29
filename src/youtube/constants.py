@@ -69,6 +69,41 @@ TUBEALFRED_BACKOFF_MAX = 120.0
 TUBEALFRED_DEFAULT_MONTHLY_CAP = 50
 TUBEALFRED_USAGE_FILENAME = "tubealfred_usage.json"
 
+# Apify actor johnvc/YoutubeTranscripts: transcript + video metadata source.
+# $0.00276 per successful transcript ("run" unit); error rows (TranscriptsDisabled ...) are free.
+# Free plan: $5 monthly usage credit = about 1,800 successful transcripts per month.
+APIFY_TOKEN_ENV = "APIFY_TOKEN"
+APIFY_BASE_URL = "https://api.apify.com"
+APIFY_ACTOR_ID = "johnvc~YoutubeTranscripts"
+APIFY_RUN_SYNC_PATH = "/v2/acts/{actor}/run-sync-get-dataset-items"
+APIFY_LANGUAGES = ("zh-Hans", "zh-Hant", "zh", "en")
+APIFY_BATCH_SIZE = 100
+APIFY_TIMEOUT_SECONDS = 300.0
+APIFY_MAX_RETRIES = 2
+APIFY_BACKOFF_BASE = 10.0
+APIFY_BACKOFF_MAX = 60.0
+APIFY_DEFAULT_MONTHLY_CAP = 1800
+APIFY_COST_PER_RUN_USD = 0.00276
+APIFY_USAGE_FILENAME = "apify_usage.json"
+APIFY_CACHE_FILENAME = "apify_cache.jsonl"
+
+# Supadata AI transcript generation (mode=generate), only for TranscriptsDisabled videos.
+# 2 credits per minute of generated transcript; free plan: 100 credits per month.
+SUPADATA_API_KEY_ENV = "SUPADATA_API_KEY"
+SUPADATA_BASE_URL = "https://api.supadata.ai"
+SUPADATA_TRANSCRIPT_PATH = "/v1/transcript"
+SUPADATA_TIMEOUT_SECONDS = 40.0
+SUPADATA_MAX_RETRIES = 3
+SUPADATA_BACKOFF_BASE = 10.0
+SUPADATA_BACKOFF_MAX = 120.0
+SUPADATA_DEFAULT_MONTHLY_CAP = 100
+SUPADATA_CREDITS_PER_MINUTE = 2.0
+SUPADATA_POLL_INTERVAL_SECONDS = 2.0
+SUPADATA_POLL_TIMEOUT_SECONDS = 120.0
+SUPADATA_POLL_MAX_ATTEMPTS = 45
+SUPADATA_UNKNOWN_DURATION_ESTIMATE = 30
+SUPADATA_USAGE_FILENAME = "supadata_usage.json"
+
 # HTTP behaviour for the RSS fetcher.
 RSS_TIMEOUT_SECONDS = 25
 RSS_RETRIES = 2
