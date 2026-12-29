@@ -1143,3 +1143,157 @@ def test_run_backfill_auto_probe_ignores_cached_no_captions_rows(tmp_path, monke
     catalog = load_catalog(catalog_path(tmp_path))
     assert catalog["vidA1000001"]["transcript_status"] == "ok"
     assert catalog["vidA1000001"]["transcript_reason"] is None
+
+
+# --------------------------------------------------------------------------- route field + direct by-id pass
+
+
+def test_captions_off_route_is_whisper_when_monthly_credits_are_short(tmp_path):
+    stats = {}
+    catalog = {"vid2": _catalog_row("vid2", duration=300)}
+    apify_transport = FakeApifyTransport(handler=lambda payload: _json_response(201, [_disabled_item("vid2")]))
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):  # pragma: no cover - must not be called
+        sd_calls.append(url)
+        return _json_response(200, {"content": "x", "lang": "en"})
+
+    apify_client = ApifyClient(API_KEY, transport=apify_transport, sleep=lambda s: None)
+    sd_client = SupadataClient("sd-key", transport=sd_transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    sd_budget = SupadataBudget(tmp_path, max_credits=50, monthly_cap=100, now=NOW)
+    sd_budget.month_counts["credits_spent"] = 98  # 2 credits left, video needs 10
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="auto", apify=apify_client, apify_budget=budget,
+        supadata=sd_client, supadata_budget=sd_budget, log=lambda m: None,
+    )
+    assert fetcher.process_apify_batch([("vid2", CHANNEL)]) == [("vid2", "unavailable")]
+    assert sd_calls == []  # Supadata stops at once (monthly_cap), no request
+    assert fetcher.supadata_stopped is True and fetcher.supadata_stop_kind == "credits"
+    row = fetcher.catalog["vid2"]
+    assert row["transcript_status"] == "pending"
+    assert row["transcript_reason"] == "no_captions"
+    assert row["route"] == "whisper"
+
+    # Fresh month: the month can cover the estimate, but the run cap cannot -> queued for Supadata.
+    other = tmp_path / "fresh"
+    other.mkdir()
+    fetcher2 = Fetcher(
+        other, FakeYtdlp(blocked=True), {"vid3": _catalog_row("vid3", duration=300)}, {}, {},
+        source="auto",
+        apify=ApifyClient(API_KEY, transport=FakeApifyTransport(handler=lambda payload: _json_response(201, [_disabled_item("vid3")])), sleep=lambda s: None),
+        apify_budget=ApifyBudget(other, max_runs=10, monthly_cap=1800, now=NOW),
+        supadata=sd_client,
+        supadata_budget=SupadataBudget(other, max_credits=5, monthly_cap=100, now=NOW),
+        log=lambda m: None,
+    )
+    assert fetcher2.process_apify_batch([("vid3", CHANNEL)]) == [("vid3", "unavailable")]
+    assert fetcher2.catalog["vid3"]["route"] == "supadata"
+
+
+def test_whisper_routed_captions_off_row_is_not_sent_to_supadata(tmp_path):
+    stats = {}
+    row = {
+        **_catalog_row("vid2", duration=300),
+        "transcript_status": "pending",
+        "transcript_reason": "no_captions",
+        "route": "whisper",
+    }
+    save_cache(
+        tmp_path,
+        {"vid2": {"video_id": "vid2", "result": "no_captions", "reason": "no_captions", "error_type": "TranscriptsDisabled", "meta": {"title": "x", "duration": 300}, "cached_at": "2026-12-29T01:00:00Z"}},
+    )
+    sd_calls = []
+
+    def sd_transport(method, url, headers, body, timeout):  # pragma: no cover - must not be called
+        sd_calls.append(url)
+        return _json_response(200, {"content": "x", "lang": "en"})
+
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), {"vid2": row}, {}, stats,
+        source="auto",
+        apify=ApifyClient(API_KEY, transport=FakeApifyTransport(handler=lambda p: _json_response(201, [])), sleep=lambda s: None),
+        apify_budget=ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW),
+        apify_cache=load_cache(tmp_path),
+        supadata=SupadataClient("sd-key", transport=sd_transport, sleep=lambda s: None),
+        supadata_budget=SupadataBudget(tmp_path, max_credits=50, monthly_cap=100, now=NOW),
+        log=lambda m: None,
+    )
+    assert fetcher.process_apify_batch([("vid2", CHANNEL)]) == [("vid2", "unavailable")]
+    assert sd_calls == []  # whisper route never spends Supadata credits
+    out = fetcher.catalog["vid2"]
+    assert out["transcript_status"] == "pending" and out["transcript_reason"] == "no_captions"
+    assert out["route"] == "whisper"
+
+
+def test_next_candidate_skips_whisper_routed_captions_off_rows_for_supadata():
+    row = {
+        **_catalog_row("vid1"),
+        "transcript_status": "pending",
+        "transcript_reason": "no_captions",
+        "route": "whisper",
+    }
+    catalog = {"vid1": row, "vid2": _catalog_row("vid2")}
+    uploads = [{"video_id": "vid1"}, {"video_id": "vid2"}]
+    cursor, entry, done = _next_candidate(uploads, 0, catalog, None, False, True)
+    assert entry == {"video_id": "vid2"} and done is False
+    # Only whisper-routed rows left and Supadata allowed: scan ends, the row stays queued.
+    assert _next_candidate([{"video_id": "vid1"}], 0, catalog, None, False, True)[1] is None
+    # Local whisper still takes it when enabled.
+    assert _next_candidate(uploads, 0, catalog, None, True, True)[1] == {"video_id": "vid1"}
+
+
+def test_run_backfill_direct_pass_fetches_unlisted_pending_rows_by_id(tmp_path, monkeypatch):
+    """Catalog pending rows missing from the flat uploads listing (RSS-only ids) are fetched by
+    video id through the same Apify batch call, before the listing scan."""
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump({"channels": [{"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "zh-Hans"}]}),
+        encoding="utf-8",
+    )
+    save_uploads_cache(tmp_path, "UCchan1", "Chan One", [{"video_id": "vidA1000001"}, {"video_id": "vidA2000001"}], limit=500)
+    rows = [
+        _catalog_row("vidA1000001", channel_id="UCchan1", duration=300),
+        _catalog_row("vidA2000001", channel_id="UCchan1", duration=300),
+        _catalog_row("vidRSS000001", channel_id="UCchan1", published="2026-12-10T00:00:00Z", duration=300),
+        # Out of range / whisper-routed / already ok rows are not part of the direct pass.
+        _catalog_row("vidRSSOLD001", channel_id="UCchan1", published="2024-01-01T00:00:00Z", duration=300),
+        {**_catalog_row("vidRSSWH001", channel_id="UCchan1", duration=300), "transcript_status": "pending", "transcript_reason": "no_captions", "route": "whisper"},
+        {**_catalog_row("vidRSSOK001", channel_id="UCchan1", duration=300), "transcript_status": "ok", "transcript_source": "auto", "language": "zh-Hans"},
+    ]
+    save_catalog(catalog_path(tmp_path), rows)
+    apify_transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(201, [_item(vid, upload_date="2026-12-21") for vid in _ids_from_body(payload)])
+    )
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod, "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=apify_transport, sleep=lambda s: None, log=log),
+    )
+    logs = []
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="auto",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        log=logs.append,
+    )
+    assert exit_code == 0
+    bodies = [_ids_from_body(call["body"]) for call in apify_transport.calls]
+    # Direct pass first: only the unlisted pending row, sent by video id; then the listing batch.
+    assert bodies == [["vidRSS000001"], ["vidA1000001", "vidA2000001"]], bodies
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidRSS000001"]["transcript_status"] == "ok"
+    assert catalog["vidRSS000001"]["route"] is None
+    assert catalog["vidRSS000001"]["title"] == "Test Video title"
+    assert catalog["vidRSSWH001"]["transcript_status"] == "pending" and catalog["vidRSSWH001"]["route"] == "whisper"
+    assert catalog["vidRSSOLD001"]["transcript_status"] == "pending"
+    assert summary["channels"]["UCchan1"]["attempts"] == 3
+    assert summary["apify"]["requests"] == 3 and summary["apify"]["runs_spent"] == 3
+    assert any("direct: 1 catalog rows not in the uploads listing" in line for line in logs)

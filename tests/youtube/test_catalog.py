@@ -121,3 +121,36 @@ def test_save_and_load_catalog_roundtrip_sort_order(tmp_path):
     # Loading again is stable.
     save_catalog(path, loaded)
     assert list(load_catalog(path)) == list(loaded)
+
+
+def test_catalog_route_normalization_and_merge():
+    assert normalize_catalog_row({"video_id": "v1", "route": "whisper"})["route"] == "whisper"
+    assert normalize_catalog_row({"video_id": "v1", "route": "supadata"})["route"] == "supadata"
+    assert normalize_catalog_row({"video_id": "v1", "route": "captions"})["route"] == "captions"
+    assert normalize_catalog_row({"video_id": "v1", "route": "bogus"})["route"] is None
+    assert normalize_catalog_row({"video_id": "v1", "route": ""})["route"] is None
+
+    existing = {
+        "v1": {"video_id": "v1", "channel_id": "c1", "transcript_status": "pending", "route": "captions"},
+        "v2": {"video_id": "v2", "channel_id": "c1", "transcript_status": "pending", "transcript_reason": "no_captions", "route": "whisper"},
+    }
+    merged, _ = merge_catalog(
+        existing,
+        [
+            # plain metadata refresh keeps the route
+            {"video_id": "v1", "channel_id": "c1", "title": "New title", "transcript_status": "pending"},
+            # transcript update replaces the route (ok clears it)
+            {"video_id": "v2", "transcript_status": "ok", "transcript_source": "auto", "language": "en"},
+        ],
+    )
+    assert merged["v1"]["title"] == "New title" and merged["v1"]["route"] == "captions"
+    assert merged["v2"]["transcript_status"] == "ok" and merged["v2"]["route"] is None
+
+    # pending/no_captions update carries the new route
+    merged2, _ = merge_catalog(
+        {"v3": {"video_id": "v3", "channel_id": "c1", "transcript_status": "unavailable", "transcript_reason": "no_captions"}},
+        [{"video_id": "v3", "transcript_status": "pending", "transcript_reason": "no_captions", "route": "whisper"}],
+    )
+    assert merged2["v3"]["transcript_status"] == "pending"
+    assert merged2["v3"]["transcript_reason"] == "no_captions"
+    assert merged2["v3"]["route"] == "whisper"

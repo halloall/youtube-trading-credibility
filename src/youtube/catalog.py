@@ -25,12 +25,18 @@ CATALOG_FIELDS = (
     "transcript_source",
     "transcript_status",
     "transcript_reason",
+    "route",
     "fetched_at",
     "updated_at",
 )
 
 TRANSCRIPT_STATUSES = ("pending", "ok", "unavailable", "failed")
 TRANSCRIPT_SOURCES = ("manual", "auto", "whisper")
+# Route for a pending/failed row: which pass picks it up next.
+#   captions  - normal captions path (yt-dlp / Apify batch by video id)
+#   supadata  - captions-off row queued for Supadata AI transcript
+#   whisper   - captions-off row queued for the free audio route (yt-dlp via free proxies, then whisper)
+TRANSCRIPT_ROUTES = ("captions", "supadata", "whisper")
 
 _METADATA_FIELDS = (
     "channel_id",
@@ -57,11 +63,11 @@ def normalize_catalog_row(row: dict) -> dict:
         out[field] = row.get(field)
 
     out["video_id"] = str(out.get("video_id") or "").strip()
-    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "fetched_at", "updated_at"):
+    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "route", "fetched_at", "updated_at"):
         if out.get(field) is not None:
             out[field] = str(out[field]).strip()
         if out.get(field) == "":
-            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "fetched_at", "updated_at") else ""
+            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "route", "fetched_at", "updated_at") else ""
 
     out["published_at"] = to_utc_iso(out.get("published_at")) if out.get("published_at") else None
     out["fetched_at"] = to_utc_iso(out.get("fetched_at")) if out.get("fetched_at") else None
@@ -113,6 +119,8 @@ def normalize_catalog_row(row: dict) -> dict:
     source = out.get("transcript_source")
     if source not in TRANSCRIPT_SOURCES:
         out["transcript_source"] = None
+    if out.get("route") not in TRANSCRIPT_ROUTES:
+        out["route"] = None
     return out
 
 
@@ -205,9 +213,10 @@ def merge_catalog(existing: dict[str, dict], incoming: Iterable[dict]) -> tuple[
                         cur[field] = value
                     elif field == "transcript_source" and incoming_status in ("ok", "pending"):
                         cur[field] = None
-                # transcript_reason is replaced together with the transcript fields
-                # (for example no_captions on unavailable, cleared again on ok).
+                # transcript_reason and route are replaced together with the transcript fields
+                # (for example route whisper on pending/no_captions, cleared again on ok).
                 cur["transcript_reason"] = row.get("transcript_reason") or None
+                cur["route"] = row.get("route") if row.get("route") in TRANSCRIPT_ROUTES else None
         if row.get("updated_at"):
             cur["updated_at"] = row["updated_at"]
 

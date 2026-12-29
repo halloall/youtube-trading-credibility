@@ -125,6 +125,7 @@ def rss_row_to_catalog(rss_row: dict, channel: Channel) -> dict:
         "url": rss_row.get("url"),
         "description": truncate_description(rss_row.get("description") or ""),
         "transcript_status": "pending",
+        "route": "captions",
         "updated_at": utcnow_iso(),
     }
 
@@ -150,6 +151,7 @@ def _meta_to_catalog_update(meta: dict, channel: Channel, *, mark_pending_if_new
     }
     if mark_pending_if_new:
         update["transcript_status"] = "pending"
+        update["route"] = "captions"
     return update
 
 
@@ -254,6 +256,7 @@ class Fetcher:
                     "channel_id": channel.id,
                     "channel_name": channel.name,
                     "transcript_status": "failed",
+                    "route": "captions",
                     "updated_at": utcnow_iso(),
                 }
             ]
@@ -641,6 +644,19 @@ class Fetcher:
             return "credits"
         return self._record_failure(f"supadata error: {detail}", video_id, channel, stats, kind="supadata")
 
+    def _captions_off_route(self, row: dict) -> str:
+        """Route for a captions-off row that stays pending.
+
+        ``supadata`` while this month's credits can still cover the video estimate,
+        otherwise ``whisper`` (the free audio route: yt-dlp via free proxies, then whisper).
+        """
+        budget = self.supadata_budget
+        if budget is None:
+            return "whisper"
+        if budget.month_remaining >= supadata_estimate_credits((row or {}).get("duration")):
+            return "supadata"
+        return "whisper"
+
     def _apply_apify_result(
         self,
         video_id: str,
@@ -746,18 +762,24 @@ class Fetcher:
                 )
                 return "old"
             if reason == "no_captions" and self.supadata is not None:
-                # TranscriptsDisabled: AI generation (Supadata) is the only fallback.  When Supadata
-                # cannot run right now (stopped/limit/budget) the row stays pending: the Apify
-                # result is cached (free), so a later run retries Supadata without a new Apify run.
+                # TranscriptsDisabled: AI generation (Supadata) or the free whisper route.  When
+                # Supadata cannot run right now (stopped/limit/budget) the row stays pending: the
+                # Apify result is cached (free), so a later run retries without a new Apify run.
+                # route says which pass picks the row up next: 'supadata' while this month's
+                # credits cover the estimate, else 'whisper'.  Rows already routed to whisper are
+                # never sent to Supadata (no credits spent on them).
+                routed_whisper = row.get("route") == "whisper"
+                pending_route = "whisper" if routed_whisper else self._captions_off_route(row)
                 pending_update = {
                     "video_id": video_id,
                     "channel_id": channel.id,
                     "channel_name": channel_name,
                     "transcript_status": "pending",
                     "transcript_reason": "no_captions",
+                    "route": pending_route,
                     "updated_at": fetched_at,
                 }
-                if self.supadata_stopped:
+                if routed_whisper or self.supadata_stopped:
                     self._merge([pending_update])
                     return "unavailable"
                 sd_outcome, sd_detail = self._supadata_request(video_id, channel, row, stats)
@@ -2051,6 +2073,12 @@ def _next_candidate(
         if captions_off:
             if _is_older_than((row or {}).get("published_at"), cutoff):
                 return cursor, None, True
+            if (row or {}).get("route") == "whisper":
+                # Routed to the free whisper pass (yt-dlp via free proxies + whisper): not a
+                # Supadata candidate; local whisper still takes it when enabled.
+                if whisper_allowed:
+                    return cursor, entry, False
+                continue
             # A queued captions-off row is a candidate only when Supadata can afford its estimated
             # credits right now (``supadata_remaining=None`` means no per-video budget check).
             affordable = supadata_allowed and (
@@ -2300,6 +2328,57 @@ def run_backfill(
                         log("[apify] yt-dlp is blocked on this IP; switching to Apify batch mode")
                     else:
                         log("[apify] yt-dlp works on this IP; keeping yt-dlp as the transcript source (no Apify spend)")
+
+        # Direct pass: catalog rows of the selected channels that are not in their channel's
+        # uploads listing (for example RSS-seeded videos missing from the flat listing).  They
+        # are fetched by video id through the same Apify batch call (or yt-dlp when it works),
+        # so backfill does not depend on the RSS seed matching the listing.
+        direct: list[tuple[str, Channel]] = []
+        for ch in channels:
+            uploads = listings.get(ch.id)
+            if uploads is None:
+                continue
+            listed = {e.get("video_id") for e in uploads if e.get("video_id")}
+            for vid, row in fetcher.catalog.items():
+                if row.get("channel_id") != ch.id or vid in listed:
+                    continue
+                if row.get("transcript_status") not in ("pending", "failed"):
+                    continue
+                if row.get("route") == "whisper" or row.get("transcript_reason") == "no_captions":
+                    continue
+                if _is_older_than(row.get("published_at"), cutoff):
+                    continue
+                direct.append((vid, ch))
+        if direct and not fetcher.stopped:
+            log(f"[backfill] direct: {len(direct)} catalog rows not in the uploads listing")
+            if fetcher.apify is not None and (apify_batch_mode or source == "apify"):
+                d_index = 0
+                while d_index < len(direct) and not fetcher.stopped and attempts < max_transcripts:
+                    capacity = min(APIFY_BATCH_SIZE, max_transcripts - attempts, fetcher.apify_capacity())
+                    if capacity <= 0:
+                        fetcher.stop_apify_budget()
+                        break
+                    batch = direct[d_index : d_index + capacity]
+                    d_index += len(batch)
+                    results = fetcher.process_apify_batch(batch, cutoff=cutoff)
+                    channel_by_id = {vid: ch for vid, ch in batch}
+                    for vid, outcome in results:
+                        ch = channel_by_id[vid]
+                        if outcome == "old":
+                            stats[ch.id]["skipped_old"] += 1
+                        elif outcome in ("transcript", "unavailable", "failed"):
+                            attempts += 1
+                            stats[ch.id]["attempts"] += 1
+            else:
+                for vid, ch in direct:
+                    if fetcher.stopped or attempts >= max_transcripts:
+                        break
+                    outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
+                    if outcome == "old":
+                        stats[ch.id]["skipped_old"] += 1
+                    elif outcome in ("transcript", "unavailable", "failed"):
+                        attempts += 1
+                        stats[ch.id]["attempts"] += 1
 
         while not fetcher.stopped and attempts < max_transcripts:
             if apify_batch_mode:

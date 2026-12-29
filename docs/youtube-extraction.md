@@ -6,7 +6,7 @@ Goal: keep a clean catalog of videos + transcripts for tracked trading creators,
 
 Catalog row (`data/youtube/catalog.jsonl`, one JSON object per known video, no transcript text):
 
-- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `view_count`, `tags`, `was_live`, `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `fetched_at`, `updated_at`. Apify fills title, description, duration, view count, tags, was_live and (when returned) the upload date, so yt-dlp is no longer needed for metadata.
+- `video_id`, `channel_id`, `channel_name`, `title`, `published_at` (UTC ISO `YYYY-MM-DDTHH:MM:SSZ`), `duration` (seconds), `url`, `description` (short, <= 500 chars), `view_count`, `tags`, `was_live`, `language` (selected transcript language), `transcript_source` (`manual` / `auto` / `whisper`), `transcript_status` (`pending` / `ok` / `unavailable` / `failed`), `transcript_reason` (`no_captions` / `no_transcript_found` / ...), `route` (`captions` / `supadata` / `whisper`; which pass picks a pending/failed row up next), `fetched_at`, `updated_at`. Apify fills title, description, duration, view count, tags, was_live and (when returned) the upload date, so yt-dlp is no longer needed for metadata.
 
 Transcript row (`data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl`, month = UTC month of `published_at`, falling back to `fetched_at`):
 
@@ -191,7 +191,7 @@ Exit codes: `0` = done (individual video failures are counted in the summary; pl
 - `.github/workflows/youtube-backfill.yml`: manual `workflow_dispatch` with inputs `channel` (default `all`), `months` (default `12`), `max_transcripts` (default `150`), `source` (`auto`/`ytdlp`/`apify`/`supadata`/`tubealfred`/`whisper`, default `auto`), `apify_max_runs` (default `1800`), `supadata_max_credits` (default `50`), `tubealfred_max_credits` (default `0` = TubeAlfred off), `whisper` (default `false`), `whisper_max` (default `5`). Runs `backfill.py --upgrade-ytdlp-on-fail --apify-max-runs ... --supadata-max-credits ...`, commits `data/youtube/`. Keys are read from `secrets.APIFY_TOKEN`, `secrets.SUPADATA_API_KEY` and `secrets.TUBEALFRED_API_KEY`; if a secret is missing, that source is skipped with a clear warning and the job does not fail.
 - Both workflows run 1 job, use `astral-sh/setup-uv` with uv-managed Python 3.12, `actions/cache` for the pinned yt-dlp binary (`~/.cache/yt-dlp/yt-dlp`, key `yt-dlp-<os>-2026.12.12`), the uv cache and (backfill) the whisper model cache. They share the concurrency group `youtube-pipeline` (`cancel-in-progress: false`), so the YouTube pipeline never runs in parallel with itself and total parallel jobs stay <= 8.
 
-To continue a partially finished backfill: dispatch `youtube-backfill.yml` again (or rerun `backfill.py`). RSS + cached listings are reused; only `pending`/`failed` videos are attempted, up to `max_transcripts` per run. To cover more uploads per channel than the latest 500, pass `--max-list 0` (all uploads; slower).
+To continue a partially finished backfill: dispatch `youtube-backfill.yml` again (or rerun `backfill.py`). RSS + cached listings are reused; only `pending`/`failed` videos are attempted, up to `max_transcripts` per run. Catalog `pending`/`failed` rows that are not in the channel's uploads listing (for example RSS-only ids) are fetched first by video id through the same Apify batch call; `scripts/youtube/fetch_transcripts.py --from-file <ids> --source apify` does a one-off by-video-id fetch through the same call. To cover more uploads per channel than the latest 500, pass `--max-list 0` (all uploads; slower).
 
 ## Pipeline stages
 
@@ -211,6 +211,8 @@ To continue a partially finished backfill: dispatch `youtube-backfill.yml` again
 | Daily 08:00 ET (later phase) | English brief of red-list non-EN/ZH videos | Buffy |
 
 ## Backfill status (as of 2026-12-29 03:55 UTC)
+
+- Route per pending row (`route` field): `captions` = pending/failed row without a captions-off result, picked up by the normal captions path (yt-dlp probe, then Apify batch by video id, including catalog rows missing from the uploads listing); `supadata` = captions-off row queued for Supadata when this month's credits still cover the video estimate; `whisper` = captions-off row queued for the free audio path (yt-dlp through free proxies, then whisper), never sent to Supadata. `ok` and `unavailable` rows have `route: null`.
 
 Runs 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 of `youtube-backfill.yml` (`source=auto`, `apify_max_runs=1800`, `supadata_max_credits=50`, `channel=all`, `months=12`, `max_transcripts=150`; one job at a time). yt-dlp is blocked on every runner, so every run goes Apify batches -> Supadata for `TranscriptsDisabled` only.
 
