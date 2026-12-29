@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T09:47:42Z",
+  "updated_at": "2026-12-29T15:36:31Z",
   "skipped": [
     {
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -165,11 +165,51 @@
       "channel_id": "web-quantifiedstrategies",
       "channel_name": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
+      "type": "rss",
+      "base_url": "https://quantifiedstrategies.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://quantifiedstrategies.substack.com/feed"
+    },
+    {
+      "channel_id": "web-quantifiedstrategies",
+      "channel_name": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
       "type": "html_index",
       "base_url": "https://www.quantifiedstrategies.com/",
       "free": "free",
       "match": "different_content",
       "reason": "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
+    },
+    {
+      "channel_id": "web-algomatictrading",
+      "channel_name": "Algomatic Trading Database",
+      "channel_slug": "algomatic-trading-database",
+      "type": "rss",
+      "base_url": "https://algomatictrading.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://algomatictrading.substack.com/feed"
+    },
+    {
+      "channel_id": "web-algoadvantage",
+      "channel_name": "The Algorithmic Advantage",
+      "channel_slug": "algorithmic-advantage",
+      "type": "rss",
+      "base_url": "https://algoadvantage.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://algoadvantage.substack.com/feed"
+    },
+    {
+      "channel_id": "web-hangukquant",
+      "channel_name": "HangukQuant Research",
+      "channel_slug": "hangukquant-research",
+      "type": "rss",
+      "base_url": "https://hangukquant.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://hangukquant.substack.com/feed"
     }
   ]
 }
