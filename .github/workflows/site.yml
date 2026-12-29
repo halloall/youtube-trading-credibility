@@ -1,5 +1,9 @@
 name: Build and publish public site
 
+# Single job: rebuild scorecards, generate site/ and deploy the site/ artifact
+# to GitHub Pages (workflow build type). Total repo jobs stay at 8 (limit 8).
+# No secrets are used beyond the built-in GITHUB_TOKEN permissions below.
+
 on:
   workflow_dispatch:
   push:
@@ -7,6 +11,8 @@ on:
     paths:
       - "data/scorecards/index.json"
       - "data/backtest/summary.json"
+      - "data/forward/**"
+      - "docs/forward-returns.md"
       - "specs/**"
       - "docs/strategies/**"
       - "docs/scoring.md"

@@ -1,0 +1,79 @@
+name: Forward returns (manual)
+
+# Manual single-job workflow: score forward returns, rebuild the static site
+# and commit data/forward + site. The site workflow then deploys the new site.
+# Total repo jobs become 8 (limit 8).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forward-returns
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run full test suite (offline)
+        run: uv run --frozen python -m pytest -q
+
+      - name: Score forward returns
+        run: uv run --frozen python scripts/forward/score_calls.py
+
+      - name: Rebuild public site
+        run: uv run --frozen python scripts/site/build_site.py
+
+      - name: Commit forward results and rebuilt site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forward site
+          if git diff --cached --quiet; then
+            echo "No forward or site changes to commit."
+            exit 0
+          fi
+          git commit -m "Update forward-return scoring and rebuilt site"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not push forward-return updates after 3 attempts." >&2
+          exit 1
