@@ -20,9 +20,9 @@ jobs:
         run: |
           set -euo pipefail
           cat .freebuff/freshness.p* | base64 -d > /tmp/changes.tar.gz
-          tar xzf /tmp/changes.tar.gz -C .
-          git rm -rf .freebuff .github/workflows/tmp-push-freshness.yml
-          git add TODO.md docs/data-quality.md data/manifest.json scripts/data/check_freshness.py .github/workflows/data-freshness.yml tests/test_freshness.py
+          tar xzf /tmp/changes.tar.gz -C . --exclude=.github/workflows/data-freshness.yml
+          git rm -f .freebuff/freshness.p*
+          git add TODO.md docs/data-quality.md data/manifest.json scripts/data/check_freshness.py tests/test_freshness.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Add data freshness CI check and resolve manifest note"
