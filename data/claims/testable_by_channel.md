@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2026-12-29T07:50:21Z
+Generated: 2026-12-29T07:57:46Z
 Total testable claims: 473
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 1 testable
