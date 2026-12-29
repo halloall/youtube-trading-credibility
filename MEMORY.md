@@ -2,6 +2,12 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (strategy backtest #1: MACD triple divergence, video 946sFU0XHCc)
+
+- Added `src/backtest/` (detector/simulator `macd_triple_divergence.py`, `suite.py`, `report.py`), CLI `scripts/backtest_macd.py`, offline tests `tests/test_backtest_macd.py` (25), rule card `docs/strategies/macd-triple-divergence.md`, results `docs/strategies/macd-triple-divergence-results.md` + `.json`, manual workflow `.github/workflows/backtest-macd.yml` (1 job, uv + Python 3.12, repo data only, uploads results JSON + trade CSV, run-page summary). Added missing `exchange-calendars>=4.11,<5` to `pyproject.toml`/`uv.lock` (fixed existing deep_validate tests); `.gitignore` adds `out/`.
+- Data: repo 5m BTC-USD resampled offline to UTC-aligned 4h (20,509 bars) and 15m (327,833 bars); no network data. Rule: MACD(12,26,9) histogram, below/above-zero trough/peak, clearly lower low >=0.1% and shallower histogram >=10%, ignore shallower troughs at higher lows, reset on zero cross, second shortening bar confirms, next-open entry, stop = confirmation bar low/high, target 1.1R, one position, 0.05%/side taker + $0.01 tick slippage, fixed-notional and 1%-risk (1x cap).
+- Results (costs on): 4h 2022-07+: 106 signals (94 double / 12 triple), 104 trades, 11 triple trades, 6 triple winners; +0.6% (1% risk) / +5.7% fixed; no costs +10.6% / +16.1%. 15m 2022-07+: 1469 signals (1350 / 119), 1453 trades, 118 triple trades, 46 winners; -79.4% (risk) / -157.4% fixed; 15m 2017-08 fixed -318.2%; no costs -12.0%. Creator claims (4 triples all winners; 15m profitable before fees) do not hold; 15m loses after fees. Exactly 4 triple signals only at >=20% depth threshold (3 traded, 1 winner; excludes the video's Feb 2025 example, reproduced as a winning triple under primary). Details in results md/JSON.
+
 ## 2026-12-29 (1m BTC rebuilt from Binance; full data in git)
 
 - Rebuilt 1m BTC-USD from Binance BTCUSDT 1m klines (data-api.binance.vision) for the same range 2026-01-15T00:00Z..2026-12-28T23:21Z, same schema, path and UTC timestamps. New: 501,082 rows = all 501,082 expected bars of the 24/7 grid, 0 zero-volume bars, 0 flat bars, 0 gaps, 0 OHLC violations, daily-vs-intraday close >1% on 0/348 days (max 0.36%). Old Yahoo/fork: 476,683 rows, 312,936 zero-volume (65.6%), 107,602 flat (22.6%, longest run 106,368), 24,399 missing bars, 14,399 gap runs, longest gap 8,204 bars (136.7 h), 1/343 overlap days >1% (max 1.4%).
@@ -63,5 +69,5 @@ Built the market data pipeline and full local datasets.
 - Decisions: data in GitHub if small, GitHub Releases if >100MB, HuggingFace for large public sets; GitHub Actions for heavy jobs (<=8 parallel); backtesting.py or faster custom; uv, ta-lib, numba, numpy, multicore; GitHub Pages for red/black list at the end; independent Freebuff sessions at ultra effort for heavy coding.
 - yt-dlp 2026.12.12 tested working from Buffy cloud (one subtitle language at a time; HTTP 429 on multiple).
 - Seed channel registry created: data/youtube/channels.yaml, 11 channels resolved via yt-dlp search + RSS, all active in Nov-Dec 2026. Speculation Lab = @speculation (zh-Hans); @speculationlab inactive since 2022.
-- Gold data for 罗尼交易指南: syncster HF set has futures/1m/GC.parquet (gold futures) and SI, ES, NQ; crypto/1m/BTCUSD.parquet.
+- Gold data for 罗尼交易指南: syncster HF set has futures/1m/GC.parquet and SI, ES, NQ; crypto/1m/BTCUSD.parquet.
 - Next: YouTube extractor scripts + backfill; market data pipeline running; classification in ultra sessions.
