@@ -4,6 +4,7 @@
     "claim_id": "447493867ff60685",
     "channel": "投机实验室",
     "title": "胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！",
+    "direction_source": "quoted",
     "source_url": "https://www.youtube.com/watch?v=8xEw0IlH5O8",
     "published_at": null,
     "claim_quote": "不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR 比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天 趁第一波涨势先卖掉三分之一到一半 同时把止损挪到买入价 剩下的用均线跟 涨得快的看十日线 慢的看二十日线 等它第一次收盘跌破这条线 再全部卖掉 盘中跌破不算 收盘前十几分钟 看它确定要收在均线下面了再卖 看他做的特斯拉这笔交易 二零二零年的特斯拉显示的都是当时的价格 特斯拉后来拆过两次股 现在软件上看要除以十五",
@@ -19,7 +20,7 @@
       ]
     },
     "spec_path": "specs/447493867ff60685.yaml",
-    "generated_at": "2026-12-29T05:06:11+00:00",
+    "generated_at": "2026-12-29T06:23:48+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "447493867ff60685",
@@ -90,6 +91,7 @@
         "Long only, no leverage, 1% risk per trade capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.",
         "Duplicate excerpt from the same video as 242f92a1d357b3f2 with the same full rule set; not an independent test."
       ],
+      "direction_source": "quoted",
       "spec_path": "/workspace/chats/6de365c40e0d9d083047007b/specs/447493867ff60685.yaml"
     },
     "data": {
@@ -159,7 +161,8 @@
     "skipped_invalid_stop": 1,
     "skipped_stop_too_wide": 43,
     "skipped_no_equity": 0,
-    "skipped_no_next_bar": 0
+    "skipped_no_next_bar": 0,
+    "skipped_invalid_target": 0
   },
   "benchmark": {
     "label": "buy_and_hold",
@@ -287,7 +290,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 31,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -1523,7 +1527,8 @@
         "skipped_invalid_stop": 1,
         "skipped_stop_too_wide": 12,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -1998,7 +2003,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2061,7 +2067,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 3,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2124,7 +2131,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 1,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2187,7 +2195,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 4,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2250,7 +2259,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 5,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2313,7 +2323,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2376,7 +2387,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 1,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2439,7 +2451,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 5,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2502,7 +2515,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 1,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2565,7 +2579,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 2,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2628,7 +2643,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 6,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 1
+        "skipped_no_next_bar": 1,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2691,7 +2707,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 3,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2754,7 +2771,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 2,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2817,7 +2835,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2880,7 +2899,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 4,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -2943,7 +2963,8 @@
         "skipped_invalid_stop": 0,
         "skipped_stop_too_wide": 3,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -3006,7 +3027,8 @@
         "skipped_invalid_stop": 1,
         "skipped_stop_too_wide": 3,
         "skipped_no_equity": 0,
-        "skipped_no_next_bar": 0
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0
       },
       "benchmark": {
         "label": "buy_and_hold",

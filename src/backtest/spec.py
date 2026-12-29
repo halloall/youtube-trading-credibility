@@ -14,7 +14,7 @@ class SpecError(ValueError):
     """Raised when a strategy spec is missing a field or has an invalid value."""
 
 
-ALLOWED_VENUES = ("binance_btc", "yahoo")
+ALLOWED_VENUES = ("binance_btc", "yahoo", "nasdaq_intraday")
 ALLOWED_TIMEFRAMES = ("5m", "15m", "1h", "4h", "1d")
 ALLOWED_SIDES = ("long", "short", "both")
 ALLOWED_ENTRY_TIMINGS = ("next_open", "close_of_bar")
@@ -28,12 +28,22 @@ ALLOWED_ENTRY_BLOCKS = (
     "close_beyond_prev_extreme",
     "macd_triple_divergence",
     "qullamaggie_breakout",
+    "ma_cross",
+    "price_vs_ma",
+    "rsi_threshold",
+    "rsi_cross",
+    "ema_ribbon",
+    "ema_filter",
+    "support_resistance",
+    "breakout",
+    "pullback",
+    "price_action",
 )
-ALLOWED_EXIT_BLOCKS = ("close_in_profit", "qullamaggie_manage")
+ALLOWED_EXIT_BLOCKS = ("close_in_profit", "qullamaggie_manage", "ema_exit")
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
 ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr")
-ALLOWED_TARGET_BLOCKS = ("none", "r_ladder")
+ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
 CLAIM_ID_RE = re.compile(r"^[a-f0-9]{16}$")
@@ -91,6 +101,11 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         rule_source in ALLOWED_RULE_SOURCES,
         f"rule_source must be one of {ALLOWED_RULE_SOURCES}",
     )
+    if "direction_source" in spec:
+        _require(
+            spec.get("direction_source") in ("quoted", "inferred"),
+            "direction_source must be 'quoted' or 'inferred'",
+        )
 
     status = spec.get("status", "ready")
     _require(status in ("ready", "blocked"), "status must be 'ready' or 'blocked'")
@@ -177,6 +192,53 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "close_beyond_prev_extreme":
             mode = block.get("mode", "reversal")
             _require(mode == "reversal", f"{prefix}.mode must be 'reversal'")
+        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action"):
+            if kind == "ma_cross":
+                _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
+                fast = block.get("fast_period")
+                slow = block.get("slow_period")
+                _require(_is_int(fast) and fast >= 1, f"{prefix}.fast_period must be a positive integer")
+                _require(_is_int(slow) and slow > fast, f"{prefix}.slow_period must be greater than fast_period")
+                _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction must be bullish, bearish or auto")
+            elif kind == "price_vs_ma":
+                _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
+                _require(_is_int(block.get("period")) and block.get("period") >= 1, f"{prefix}.period must be a positive integer")
+                _require(block.get("relation", "auto") in ("above", "below", "cross_above", "cross_below", "auto"), f"{prefix}.relation is invalid")
+            elif kind == "rsi_threshold":
+                _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be >= 2")
+                _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+                _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"{prefix}.value must be between 0 and 100")
+            elif kind == "rsi_cross":
+                _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be >= 2")
+                _require(_is_number(block.get("level")) and 0 < float(block.get("level")) < 100, f"{prefix}.level must be between 0 and 100")
+                _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction must be bullish, bearish or auto")
+            elif kind == "ema_ribbon":
+                periods = block.get("periods")
+                _require(isinstance(periods, list) and len(periods) >= 2, f"{prefix}.periods must be a list of at least two integers")
+                _require(all(_is_int(x) and x >= 1 for x in periods), f"{prefix}.periods must be positive integers")
+                _require(all(a < b for a, b in zip(periods, periods[1:])), f"{prefix}.periods must be strictly increasing")
+                _require(block.get("direction", "auto") in ("bullish", "bearish", "auto"), f"{prefix}.direction must be bullish, bearish or auto")
+            elif kind == "ema_filter":
+                _require(_is_int(block.get("period")) and block.get("period") >= 1, f"{prefix}.period must be a positive integer")
+                _require(block.get("relation", "auto") in ("above", "below", "cross_above", "cross_below", "auto"), f"{prefix}.relation is invalid")
+            elif kind == "support_resistance":
+                _require(_is_int(block.get("lookback")) and block.get("lookback") >= 2, f"{prefix}.lookback must be >= 2")
+                _require(block.get("level", "auto") in ("support", "resistance", "high", "low", "auto"), f"{prefix}.level is invalid")
+                _require(block.get("mode", "auto") in ("breakout", "bounce", "auto"), f"{prefix}.mode must be breakout, bounce or auto")
+                for pname in ("pivot_left", "pivot_right"):
+                    if pname in block:
+                        _require(_is_int(block.get(pname)) and block.get(pname) >= 1, f"{prefix}.{pname} must be a positive integer")
+            elif kind == "breakout":
+                _require(_is_int(block.get("lookback")) and block.get("lookback") >= 1, f"{prefix}.lookback must be a positive integer")
+                _require(block.get("level", "auto") in ("high", "low", "auto"), f"{prefix}.level must be high, low or auto")
+            elif kind == "pullback":
+                _require(block.get("target", "ma") in ("ma", "level"), f"{prefix}.target must be ma or level")
+                _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
+                _require(_is_int(block.get("ma_period", 20)) and block.get("ma_period", 20) >= 1, f"{prefix}.ma_period must be a positive integer")
+                _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
+                _require(block.get("level", "auto") in ("support", "resistance", "auto"), f"{prefix}.level is invalid")
+            elif kind == "price_action":
+                _require(block.get("pattern", "close_beyond_range") in ("engulfing", "close_beyond_range"), f"{prefix}.pattern must be engulfing or close_beyond_range")
         elif kind == "qullamaggie_breakout":
             gain_lookback = block.get("gain_lookback", 60)
             base_days = block.get("base_days", 20)
@@ -213,6 +275,10 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         assert isinstance(block, dict)
         _require(block.get("block") in ALLOWED_EXIT_BLOCKS, f"exit[{idx}] has unknown exit block: {block.get('block')!r}")
         _require_block_basis(block, f"exit[{idx}]")
+        if block.get("block") == "ema_exit":
+            _require(block.get("ma_type", "ema") in ("sma", "ema"), f"exit[{idx}].ma_type must be sma or ema")
+            _require(_is_int(block.get("period", 9)) and block.get("period", 9) >= 1, f"exit[{idx}].period must be a positive integer")
+            _require(block.get("relation", "auto") in ("above", "below", "auto"), f"exit[{idx}].relation is invalid")
         if block.get("block") == "qullamaggie_manage":
             partial_after_bars = block.get("partial_after_bars", 5)
             partial_fraction = block.get("partial_fraction", 0.5)
@@ -247,6 +313,10 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     target_kind = target.get("block")
     _require(target_kind in ALLOWED_TARGET_BLOCKS, f"target has unknown block: {target_kind!r}")
     _require_block_basis(target, "target")
+    if target_kind == "swing_level":
+        _require(target.get("level", "auto") in ("high", "low", "auto"), "target.level must be high, low or auto")
+        _require(_is_int(target.get("lookback", 20)) and target.get("lookback", 20) >= 1, "target.lookback must be a positive integer")
+        _require(_is_int(target.get("pivot", 2)) and target.get("pivot", 2) >= 1, "target.pivot must be a positive integer")
     if target_kind == "r_ladder":
         legs = target.get("legs")
         _require(isinstance(legs, list) and len(legs) > 0, "target.legs must be a non-empty list")
@@ -279,10 +349,10 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     max_leverage = sizing.get("max_leverage", 1.0)
     _require(_is_number(max_leverage) and max_leverage > 0, "sizing.max_leverage must be positive")
     _require(max_leverage <= 1.0, "sizing.max_leverage must be <= 1.0 (spot BTC cap / stock no-leverage mode)")
-    if venue == "yahoo":
-        _require(leverage_mode == "no_leverage", "yahoo/stocks specs must use sizing.leverage_mode: no_leverage")
-    else:
+    if venue == "binance_btc":
         _require(leverage_mode == "spot_1x", "binance_btc specs must use sizing.leverage_mode: spot_1x")
+    else:
+        _require(leverage_mode == "no_leverage", f"{venue} specs must use sizing.leverage_mode: no_leverage")
 
     costs = spec["costs"]
     _require(isinstance(costs, dict), "costs must be a mapping")

@@ -6,8 +6,11 @@ status: blocked
 rule_source: quoted
 asset: META
 timeframe: 15m
-blocker: rule
-blocked_reason: No existing backtest entry block matches the claim entry rule (generic / no indicator).
+blocker: data
+blocked_reason: No stored '15m' data for META; the engine has no intraday series for this asset.
+direction_source: quoted
+needed_data:
+- META 15m bars for the rule window.
 notes:
 - So this in fact right here would be a power of tower candle completely engulfing. Now, because this one wasn't monstrous
   like that one, the entry would be right on the break of this candle. So, what I would do in this case is I would buy that.

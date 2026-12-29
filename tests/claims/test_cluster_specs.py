@@ -230,7 +230,7 @@ def test_unsupported_indicator_is_blocked_with_indicator_name():
     rep = _claim(
         "1111111111111111",
         entry_blocks=[
-            {"block": "indicator_condition", "indicator": "RSI", "operator": "below", "value": 30, "text": "RSI below 30"}
+            {"block": "indicator_condition", "indicator": "VWAP", "operator": "above", "value": None, "text": "price holds VWAP"}
         ],
         stop_rule=_stop_low(),
         target_rule=_target_2r(),
@@ -238,8 +238,58 @@ def test_unsupported_indicator_is_blocked_with_indicator_name():
     spec = make_specs.generate_spec(_cluster(rep), root=ROOT)
     assert spec["status"] == "blocked"
     assert spec["blocker"] == "indicator"
-    assert spec["indicator"] == "RSI"
-    assert "RSI" in spec["blocked_reason"]
+    assert spec["indicator"] == "VWAP"
+    assert "VWAP" in spec["blocked_reason"]
+
+
+def test_direction_inferred_and_vague_fields_use_documented_plain_defaults():
+    rep = _claim(
+        "3333333333333333",
+        direction=None,
+        entry_blocks=[
+            {
+                "block": "breakout",
+                "indicator": "price",
+                "operator": "breaks_below",
+                "period": None,
+                "value": None,
+                "text": "跌破前低支撑做空",
+            }
+        ],
+        stop_rule={"block": "price_level", "indicator": "high", "operator": "above", "value": None, "text": "止损放在前高上方"},
+        target_rule={"block": "price_level", "indicator": "low", "operator": "below", "value": None, "text": "目标前低"},
+    )
+    spec = make_specs.generate_spec(_cluster(rep), root=ROOT)
+    assert spec["status"] == "ready"
+    assert spec["side"] == "short"
+    assert spec["direction_source"] == "inferred"
+    assert spec["rule_source"] == "mixed"
+    assert spec["entry"][0]["block"] == "breakout"
+    assert spec["entry"][0]["level"] == "low"
+    assert spec["entry"][0]["lookback"] == 20
+    assert "Plain default" in spec["entry"][0]["basis"]
+    assert spec["stop"]["block"] == "signal_bar_extreme"
+    assert "Plain default" in spec["stop"]["basis"]
+    assert spec["target"]["block"] == "r_ladder"
+    assert spec["target"]["legs"] == [{"r_multiple": 2.0, "fraction": 1.0}]
+    assert "Plain default" in spec["target"]["basis"]
+
+
+def test_uninferable_direction_stays_blocked():
+    rep = _claim(
+        "4444444444444444",
+        direction=None,
+        entry_blocks=[
+            {"block": "price_action", "indicator": "level", "operator": "above", "text": "价格突破区间"},
+            {"block": "price_action", "indicator": "level", "operator": "below", "text": "价格跌破区间"},
+        ],
+        stop_rule=_stop_low(),
+        target_rule=_target_2r(),
+    )
+    spec = make_specs.generate_spec(_cluster(rep), root=ROOT)
+    assert spec["status"] == "blocked"
+    assert spec["blocker"] == "rule"
+    assert "Direction" in spec["blocked_reason"]
 
 
 def test_missing_market_data_is_blocked_as_data():

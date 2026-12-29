@@ -3,9 +3,8 @@
 
 Reads data/claims/clusters.json, picks the top eligible clusters per channel
 (cap 8 per channel, 20 overall), and writes specs/<representative_claim_id>.yaml
-for new representatives. Claims that need an indicator or rule block the
-engine does not have are written as `status: blocked` with a concrete blocker;
-missing numeric thresholds are never invented.
+for new representatives. Missing indicators become `status: blocked` with
+`blocker: indicator`; vague rule fields use documented plain defaults.
 """
 
 from __future__ import annotations
@@ -44,19 +43,7 @@ NAMED_INDICATORS = {
     "DIVERGENCE",
     "CROSS",
 }
-PRICE_TERMS = {
-    "",
-    "price",
-    "high",
-    "low",
-    "close",
-    "open",
-    "entry",
-    "range",
-    "level",
-    "value_area",
-    "order_block",
-}
+ENTRY_SUPPORTED = {"ADX", "STOCH_RSI", "MACD", "EMA", "SMA", "MA", "RSI", "SUPPORT_RESISTANCE", "CROSS"}
 TIMEFRAME_MAP = {
     "1m": "1m",
     "5m": "5m",
@@ -67,6 +54,10 @@ TIMEFRAME_MAP = {
     "1d": "1d",
     "weekly": "weekly",
 }
+ABOVE_OPS = {"above", "breaks_above", "cross_above", "break_above", "crosses_above"}
+BELOW_OPS = {"below", "breaks_below", "cross_below", "break_below", "crosses_below"}
+LONG_WORDS = ("做多", "买入", "买点", "多头", "long", "buy", "bullish", "涨过", "向上")
+SHORT_WORDS = ("做空", "卖出", "空单", "空头", "short", "sell", "bearish", "跌破", "破位", "向下")
 
 
 class SpecBlock(Exception):
@@ -104,41 +95,174 @@ def _as_int(value: Any) -> int | None:
 
 
 def _one_line(value: Any, limit: int = 400) -> str:
-    text = " ".join(str(value or "").split())
-    return text[:limit]
+    return " ".join(str(value or "").split())[:limit]
 
 
-def _entry_indicator_names(rn: dict[str, Any]) -> set[str]:
-    names: set[str] = set()
-    for block in rn.get("entry_blocks") or []:
-        ind = str(block.get("indicator") or "").strip().upper()
-        if ind in NAMED_INDICATORS:
-            names.add(ind)
-    return names
+def _cn_number(text: str) -> int | None:
+    digits = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    if not text:
+        return None
+    if "十" in text:
+        parts = text.split("十", 1)
+        tens = digits.get(parts[0], 1) if parts[0] else 1
+        ones = digits.get(parts[1], 0) if len(parts) > 1 and parts[1] else 0
+        return tens * 10 + ones
+    if len(text) == 1 and text in digits:
+        return digits[text]
+    return None
+
+
+def _parse_periods(text: str) -> list[int]:
+    # Prefer numbers attached directly to a moving-average name, so price
+    # examples elsewhere in the quoted sentence cannot become the period.
+    attached = [int(x) for x in re.findall(r"(?:EMA|SMA|MA|ema|sma|ma)\s*(\d+)", text)]
+    attached += [int(x) for x in re.findall(r"(?<![A-Za-z0-9])(\d+)\s*(?:EMA|SMA|MA|ema|sma|ma)", text)]
+    for tok in re.findall(r"([一二两三四五六七八九十]+)\s*(?:EMA|SMA|MA|ema|sma|ma)", text):
+        n = _cn_number(tok)
+        if n:
+            attached.append(n)
+    if attached:
+        return sorted(set(v for v in attached if 1 <= v <= 500))
+    vals = [int(x) for x in re.findall(r"(?<![A-Za-z])(\d+)\s*(?:日|根|天|bar|bars)", text, re.I)]
+    for tok in re.findall(r"[一二两三四五六七八九十]+", text):
+        n = _cn_number(tok)
+        if n and 1 <= n <= 500:
+            vals.append(n)
+    return sorted(set(v for v in vals if 1 <= v <= 500))
+
+
+def _parse_default_ma_periods(text: str) -> list[int]:
+    vals = _parse_periods(text)
+    return vals or [20]
+
+
+def _parse_macd_params(text: str) -> tuple[int, int, int] | None:
+    m = re.search(
+        r"(?:快线|fast)[^0-9]{0,12}(\d+).*?(?:慢线|slow)[^0-9]{0,12}(\d+).*?(?:平滑|信号|signal)[^0-9]{0,12}(\d+)",
+        text,
+        re.I,
+    )
+    if not m:
+        m = re.search(r"MACD[^0-9]{0,18}(\d+)[^0-9]{1,12}(\d+)[^0-9]{1,12}(\d+)", text, re.I)
+    if m:
+        fast, slow, signal = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if fast < slow:
+            return fast, slow, signal
+    if "默认" in text or "default" in text.lower() or re.search(r"十二.*二十六.*九|12.*26.*9", text):
+        return 12, 26, 9
+    return None
 
 
 def _unsupported_indicator_names(rn: dict[str, Any]) -> list[str]:
-    """Named indicators used in parts with no matching engine block."""
     unsupported: set[str] = set()
     for block in rn.get("entry_blocks") or []:
         ind = str(block.get("indicator") or "").strip().upper()
         text = str(block.get("text") or "").lower()
         if ind == "RSI" and ("stoch" in text or "随机" in text):
             continue
-        if ind in NAMED_INDICATORS and ind not in ("ADX", "STOCH_RSI", "MACD", "EMA"):
+        if ind in NAMED_INDICATORS and ind not in ENTRY_SUPPORTED:
             unsupported.add(ind)
     stop = rn.get("stop_rule") or {}
     stop_ind = str(stop.get("indicator") or "").strip().upper()
-    if stop_ind in NAMED_INDICATORS and stop_ind != "ATR":
+    if stop_ind in NAMED_INDICATORS and stop_ind not in ("ATR",):
         unsupported.add(stop_ind)
     target = rn.get("target_rule") or {}
     target_ind = str(target.get("indicator") or "").strip().upper()
-    if target_ind in NAMED_INDICATORS:
+    if str(target.get("block") or "").lower() == "exit_condition" and target_ind in ("EMA", "SMA", "MA"):
+        pass
+    elif target_ind in NAMED_INDICATORS:
         unsupported.add(target_ind)
     return sorted(unsupported)
 
 
-def _map_entry_blocks(rn: dict[str, Any], chart_tf: str | None, side: str) -> tuple[list[dict[str, Any]], list[str]]:
+def infer_direction(rn: dict[str, Any]) -> tuple[str | None, str | None]:
+    """Return (direction, source). Quoted direction wins; else infer from rule."""
+    quoted = str(rn.get("direction") or "").strip().lower()
+    if quoted in ("long", "short", "both"):
+        return quoted, "quoted"
+    ops: set[str] = set()
+    for block in rn.get("entry_blocks") or []:
+        if not isinstance(block, dict):
+            continue
+        kind = str(block.get("block") or "").lower()
+        ind = str(block.get("indicator") or "").strip().upper()
+        if kind == "price_action" and ind in ("RANGE",):
+            continue
+        op = str(block.get("operator") or "").strip().lower()
+        if op in ABOVE_OPS:
+            ops.add("long")
+        elif op in BELOW_OPS:
+            ops.add("short")
+    if ops:
+        if ops == {"long"}:
+            return "long", "inferred"
+        if ops == {"short"}:
+            return "short", "inferred"
+        return None, None
+    texts = " ".join(
+        str(b.get("text") or "")
+        for b in (rn.get("entry_blocks") or [])
+        if isinstance(b, dict) and str(b.get("block") or "").lower() not in ("divergence",)
+    ).lower()
+    has_long = any(w in texts for w in LONG_WORDS)
+    has_short = any(w in texts for w in SHORT_WORDS)
+    if has_long and not has_short:
+        return "long", "inferred"
+    if has_short and not has_long:
+        return "short", "inferred"
+    return None, None
+
+
+def _map_ma_block(
+    *,
+    ind_name: str,
+    op: str,
+    text: str,
+    side: str,
+    basis: str,
+    notes: list[str],
+) -> dict[str, Any]:
+    periods = _parse_periods(text)
+    is_ema = ind_name == "EMA" or "ema" in text.lower()
+    if is_ema and (len(periods) >= 2 or "排列" in text or "ribbon" in text.lower()):
+        if len(periods) < 2:
+            periods = [10, 20, 50]
+            notes.append("EMA ribbon periods were not numeric in the claim; plain default 10/20/50 used in basis.")
+            basis = basis + " Plain default ribbon periods 10/20/50 because the claim gives no numbers."
+        direction = "bullish" if side == "long" else "bearish"
+        if op in BELOW_OPS:
+            direction = "bearish"
+        elif op in ABOVE_OPS:
+            direction = "bullish"
+        return {"block": "ema_ribbon", "basis": basis, "periods": periods[:5], "direction": direction}
+    period = periods[0] if periods else 20
+    if not periods:
+        notes.append("MA period was not numeric in the claim; plain default 20 used in basis.")
+        basis = basis + " Plain default 20-period MA because the claim gives no period."
+    if is_ema:
+        relation = "above" if side == "long" else "below"
+        if op in ABOVE_OPS:
+            relation = "cross_above" if "cross" in op or op == "breaks_above" else "above"
+        elif op in BELOW_OPS:
+            relation = "cross_below" if "cross" in op or op == "breaks_below" else "below"
+        return {"block": "ema_filter", "basis": basis, "period": period, "relation": relation}
+    relation = "above" if side == "long" else "below"
+    if op in ABOVE_OPS:
+        relation = "cross_above" if "cross" in op or op == "breaks_above" else "above"
+    elif op in BELOW_OPS:
+        relation = "cross_below" if "cross" in op or op == "breaks_below" else "below"
+    return {
+        "block": "price_vs_ma",
+        "basis": basis,
+        "ma_type": "sma",
+        "period": period,
+        "relation": relation,
+    }
+
+
+def _map_entry_blocks(
+    rn: dict[str, Any], chart_tf: str | None, side: str
+) -> tuple[list[dict[str, Any]], list[str]]:
     blocks: list[dict[str, Any]] = []
     notes: list[str] = []
     seen: set[str] = set()
@@ -152,77 +276,26 @@ def _map_entry_blocks(rn: dict[str, Any], chart_tf: str | None, side: str) -> tu
     for raw_block in rn.get("entry_blocks") or []:
         if not isinstance(raw_block, dict):
             continue
-        kind = str(raw_block.get("block") or "")
+        kind = str(raw_block.get("block") or "").strip().lower()
         ind = str(raw_block.get("indicator") or "").strip().upper()
         op = str(raw_block.get("operator") or "").strip().lower()
-        text = _one_line(raw_block.get("text"))
+        text = _one_line(raw_block.get("text"), 1200)
         lower = text.lower()
         basis = f"Cluster representative rule: {text}" if text else "Cluster representative rule."
 
-        if ind == "ADX":
-            value = _as_number(raw_block.get("value"))
-            if value is None:
-                raise SpecBlock("rule", "ADX entry condition has no numeric threshold in the claim.")
-            if op in ("above", "breaks_above", "cross_above"):
-                spec_op = ">"
-            elif op in ("below", "breaks_below", "cross_below"):
-                spec_op = "<"
-            else:
-                raise SpecBlock("rule", f"ADX comparison operator is not clear ({op or 'missing'}).")
-            spec_block: dict[str, Any] = {
-                "block": "adx",
-                "basis": basis,
-                "op": spec_op,
-                "value": value,
-            }
-            period = _as_int(raw_block.get("period"))
-            if period is not None and period >= 2:
-                spec_block["period"] = period
-            else:
-                notes.append("ADX period was not stated in the claim; the engine default period is used.")
-            add(spec_block)
-            continue
-
-        if ind in ("STOCH_RSI", "RSI") and (
-            ind == "STOCH_RSI" or "stoch" in lower or "随机" in lower
-        ):
-            value = _as_number(raw_block.get("value"))
-            if value is None:
-                raise SpecBlock("rule", "Stoch RSI entry condition has no numeric oversold/overbought threshold in the claim.")
-            if op in ("cross_above", "above", "breaks_above") or "金叉" in text or "cross" in lower and "above" in lower:
-                direction = "bullish"
-            elif op in ("cross_below", "below", "breaks_below") or "死叉" in text or "cross" in lower and "below" in lower:
-                direction = "bearish"
-            else:
-                direction = "bullish" if side == "long" else "bearish"
-            spec_block = {
-                "block": "stoch_rsi_cross",
-                "basis": basis,
-                "oversold": value,
-                "direction": direction,
-            }
-            period = _as_int(raw_block.get("period"))
-            if period is not None and period >= 2:
-                spec_block["rsi_period"] = period
-                spec_block["stoch_period"] = period
-            else:
-                notes.append("Stoch RSI period values were not stated in the claim; engine defaults are used.")
-            add(spec_block)
-            continue
-
-        if ind == "MACD" and (kind == "divergence" or "diverg" in lower or "背离" in text):
-            fast = slow = signal = None
-            m = re.search(
-                r"(?:快线|fast)[^0-9]{0,12}(\d+).*?(?:慢线|slow)[^0-9]{0,12}(\d+).*?(?:平滑|信号|signal)[^0-9]{0,12}(\d+)",
-                text,
-                re.I,
-            )
-            if not m:
-                m = re.search(r"MACD[^0-9]{0,18}(\d+)[^0-9]{1,12}(\d+)[^0-9]{1,12}(\d+)", text, re.I)
-            if m:
-                fast, slow, signal = int(m.group(1)), int(m.group(2)), int(m.group(3))
-            if not (fast and slow and signal and fast < slow):
-                raise SpecBlock("rule", "MACD divergence entry has no explicit fast/slow/signal parameters in the claim.")
+        if kind == "generic":
+            raise SpecBlock("rule", "Entry rule is only a generic mention with no executable condition.")
+        if kind == "divergence":
+            if ind not in ("MACD", "") and not ("macd" in lower or "背离" in text):
+                continue
+            if ind == "" and "macd" not in lower and "背离" not in text:
+                continue
+            params = _parse_macd_params(text)
+            if params is None:
+                params = (12, 26, 9)
+                notes.append("MACD parameters were implicit; plain default 12/26/9 used in basis.")
+                basis = basis + " Plain default MACD parameters 12/26/9 because the claim gives no numbers."
+            fast, slow, signal = params
             add(
                 {
                     "block": "macd_triple_divergence",
@@ -233,51 +306,223 @@ def _map_entry_blocks(rn: dict[str, Any], chart_tf: str | None, side: str) -> tu
                     "confirmation_bars": 2,
                 }
             )
-            notes.append("MACD divergence mapped to the existing triple-divergence rule card.")
             continue
-
-        if ind == "EMA":
-            # Only the higher-timeframe EMA block exists in the engine.
-            tf_match = re.search(r"\b(5m|15m|1h|4h|1d)\b", text, re.I)
-            htf = TIMEFRAME_MAP.get(tf_match.group(1).lower()) if tf_match else None
-            if htf is None:
-                for word, mapped in (("四小时", "4h"), ("4小时", "4h"), ("日线", "1d"), ("daily", "1d"), ("小时", "1h")):
-                    if word in text.lower():
-                        htf = mapped
-                        break
-            if htf is None or htf == chart_tf:
-                raise SpecBlock("rule", "EMA entry condition needs a higher timeframe that is not stated in the claim.")
-            period = _as_int(raw_block.get("period"))
-            if period is None or period <= 0:
-                raise SpecBlock("rule", "EMA entry condition has no explicit period in the claim.")
-            if op in ("above", "breaks_above", "cross_above"):
-                relation = "above"
-            elif op in ("below", "breaks_below", "cross_below"):
-                relation = "below"
+        if kind == "pullback":
+            if "均线" in text or "ma" in lower or "ema" in lower:
+                periods = _parse_periods(text)
+                period = periods[-1] if periods else 20
+                if not periods:
+                    notes.append("Pullback MA period was not numeric; plain default 20 used in basis.")
+                    basis = basis + " Plain default 20-period SMA pullback because the claim gives no period."
+                add(
+                    {
+                        "block": "pullback",
+                        "basis": basis,
+                        "target": "ma",
+                        "ma_type": "ema" if "ema" in lower else "sma",
+                        "ma_period": period,
+                        "lookback": 20,
+                    }
+                )
             else:
-                relation = "above" if side == "long" else "below"
+                lookback = 20
+                level = "support" if side == "long" else ("resistance" if side == "short" else "auto")
+                add(
+                    {
+                        "block": "pullback",
+                        "basis": basis + " Plain default nearest swing support/resistance with a 20-bar lookback.",
+                        "target": "level",
+                        "level": "auto",
+                        "lookback": lookback,
+                        "ma_type": "sma",
+                        "ma_period": 20,
+                    }
+                )
+            continue
+        if kind == "indicator_condition":
+            if ind in ("ADX",):
+                value = _as_number(raw_block.get("value"))
+                if value is None:
+                    raise SpecBlock("rule", "ADX entry condition has no numeric threshold in the claim.")
+                spec_op = ">" if op in ABOVE_OPS else ("<" if op in BELOW_OPS else None)
+                if spec_op is None:
+                    raise SpecBlock("rule", f"ADX comparison operator is not clear ({op or 'missing'}).")
+                item: dict[str, Any] = {"block": "adx", "basis": basis, "op": spec_op, "value": value}
+                period = _as_int(raw_block.get("period"))
+                if period is not None and period >= 2:
+                    item["period"] = period
+                add(item)
+                continue
+            if ind in ("STOCH_RSI", "RSI") and (ind == "STOCH_RSI" or "stoch" in lower or "随机" in text):
+                value = _as_number(raw_block.get("value"))
+                if value is None:
+                    value = 20.0
+                    notes.append("Stoch RSI oversold value was not numeric; plain default 20 used in basis.")
+                    basis = basis + " Plain default Stoch RSI 20 threshold because the claim gives no number."
+                direction = "bullish"
+                if op in BELOW_OPS or "死叉" in text or "cross_below" in lower:
+                    direction = "bearish" if side == "short" else "bullish"
+                elif "金叉" in text or "cross_above" in lower:
+                    direction = "bullish"
+                add(
+                    {
+                        "block": "stoch_rsi_cross",
+                        "basis": basis,
+                        "oversold": value,
+                        "direction": direction,
+                    }
+                )
+                continue
+            if ind == "RSI":
+                if "背离" in text or "diverg" in lower:
+                    notes.append("RSI divergence mention ignored because it has no numeric threshold.")
+                    continue
+                value = _as_number(raw_block.get("value"))
+                if op in ("cross_above", "cross_below") or "金叉" in text or "死叉" in text or "cross" in lower:
+                    level = value if value is not None else (30.0 if side == "long" else 70.0)
+                    direction = "bullish" if side == "long" else "bearish"
+                    if op == "cross_above" or "金叉" in text:
+                        direction = "bullish"
+                    elif op == "cross_below" or "死叉" in text:
+                        direction = "bearish"
+                    item = {"block": "rsi_cross", "basis": basis, "period": 14, "level": level, "direction": direction}
+                    add(item)
+                    continue
+                threshold = value
+                if threshold is None:
+                    if op in BELOW_OPS or side == "long":
+                        threshold = 30.0
+                    else:
+                        threshold = 70.0
+                    notes.append("RSI threshold was not numeric; plain default 30/70 used in basis.")
+                    basis = basis + " Plain default RSI 30/70 threshold because the claim gives no number."
+                spec_op = "<" if op in BELOW_OPS else ">"
+                add({"block": "rsi_threshold", "basis": basis, "period": 14, "op": spec_op, "value": threshold})
+                continue
+            if ind in ("EMA", "MA", "SMA"):
+                add(_map_ma_block(ind_name=ind, op=op, text=text, side=side, basis=basis, notes=notes))
+                continue
+            if ind == "MACD":
+                if "背离" in text or "diverg" in lower or "macd" in lower:
+                    params = _parse_macd_params(text)
+                    if params is None:
+                        params = (12, 26, 9)
+                        basis = basis + " Plain default MACD parameters 12/26/9 because the claim gives no numbers."
+                    fast, slow, signal = params
+                    add(
+                        {
+                            "block": "macd_triple_divergence",
+                            "basis": basis,
+                            "fast": fast,
+                            "slow": slow,
+                            "signal": signal,
+                            "confirmation_bars": 2,
+                        }
+                    )
+                    continue
+                notes.append("MACD mention without a separate condition ignored.")
+                continue
+            if ind == "SUPPORT_RESISTANCE":
+                add(
+                    {
+                        "block": "support_resistance",
+                        "basis": basis + " Plain default 20-bar swing-pivot lookback.",
+                        "lookback": 20,
+                        "level": "auto",
+                        "mode": "auto",
+                    }
+                )
+                continue
+            notes.append(f"Informational condition ignored ({kind} / {ind or 'no indicator'}).")
+            continue
+        if kind == "breakout":
+            if ind in ("MA", "EMA", "SMA"):
+                add(_map_ma_block(ind_name=ind, op=op, text=text, side=side, basis=basis, notes=notes))
+                continue
+            if ind and ind not in ("PRICE", "HIGH", "LOW", "CLOSE", "OPEN", "RANGE", ""):
+                raise SpecBlock("rule", f"Unsupported breakout indicator: {ind}.")
+            lookback = 20
+            level = "high" if op in ABOVE_OPS else ("low" if op in BELOW_OPS else "auto")
+            if op not in ABOVE_OPS and op not in BELOW_OPS:
+                level = "high" if side == "long" else "low"
+            nums = [int(n) for n in re.findall(r"(\d+)\s*(?:根|日|天|bar|bars)", text, re.I)]
+            if nums:
+                lookback = max(2, nums[0])
             add(
                 {
-                    "block": "htf_ema",
-                    "basis": basis,
-                    "timeframe": htf,
-                    "period": period,
-                    "relation": relation,
+                    "block": "breakout",
+                    "basis": basis + " Plain default 20-bar breakout lookback when the claim gives no number."
+                    if not nums
+                    else basis,
+                    "lookback": lookback,
+                    "level": level,
                 }
             )
             continue
+        if kind == "price_action":
+            if ind in ("SUPPORT_RESISTANCE", "SUPPORT", "RESISTANCE", "LEVEL"):
+                level = "resistance" if ("resistance" in lower or op in ABOVE_OPS or side == "short") else "support"
+                mode = "breakout" if op in BELOW_OPS and side == "long" else "bounce"
+                add(
+                    {
+                        "block": "support_resistance",
+                        "basis": basis + " Plain default 20-bar swing-pivot lookback.",
+                        "lookback": 20,
+                        "level": level,
+                        "mode": mode,
+                    }
+                )
+                continue
+            if ind in ("RANGE",):
+                notes.append("Range comment without a concrete price-action trigger ignored.")
+                continue
+            pattern = "engulfing" if ("engulf" in lower or "吞没" in text) else "close_beyond_range"
+            add(
+                {
+                    "block": "price_action",
+                    "basis": basis,
+                    "pattern": pattern,
+                }
+            )
+            continue
+        if kind == "crossover":
+            if ind in ("RSI", "STOCH_RSI"):
+                value = _as_number(raw_block.get("value"))
+                level = value if value is not None else 30.0
+                direction = "bullish" if op in ABOVE_OPS or side == "long" else "bearish"
+                add({"block": "rsi_cross", "basis": basis, "period": 14, "level": level, "direction": direction})
+                continue
+            periods = _parse_periods(text) or [10, 20]
+            fast, slow = (periods[0], periods[1]) if len(periods) >= 2 else (periods[0], periods[0] * 2)
+            direction = "bullish" if side == "long" else "bearish"
+            add(
+                {
+                    "block": "ma_cross",
+                    "basis": basis,
+                    "ma_type": "ema" if ind == "EMA" else "sma",
+                    "fast_period": fast,
+                    "slow_period": slow,
+                    "direction": direction,
+                }
+            )
+            continue
+        notes.append(f"Unsupported entry block ignored: {kind}.")
+        if kind not in ("breakout", "pullback", "indicator_condition", "price_action", "divergence", "crossover"):
+            raise SpecBlock("rule", f"No existing backtest entry block matches the claim entry rule ({kind or 'unknown'} / {ind or 'no indicator'}).")
 
-        raise SpecBlock(
-            "rule",
-            f"No existing backtest entry block matches the claim entry rule ({kind or 'unknown'} / {ind or 'no indicator'}).",
-        )
+    # Breakout and pullback are often two translations of one "breakout then
+    # pullback" sentence. Keep the pullback resume rule to avoid requiring both
+    # conditions on the same bar.
+    if any(b.get("block") == "pullback" for b in blocks) and any(b.get("block") == "breakout" for b in blocks):
+        blocks = [b for b in blocks if b.get("block") != "breakout"]
+        notes.append("Breakout and pullback were stated together; kept the pullback resume entry.")
 
     if not blocks:
         raise SpecBlock("rule", "Entry rule has no supported executable block.")
     return blocks, notes
 
 
-def _map_stop(stop: dict[str, Any], side: str) -> dict[str, Any]:
+def _map_stop(stop: dict[str, Any], side: str, notes: list[str]) -> dict[str, Any]:
     block = str(stop.get("block") or "").strip().lower()
     ind = str(stop.get("indicator") or "").strip().lower()
     op = str(stop.get("operator") or "").strip().lower()
@@ -285,9 +530,11 @@ def _map_stop(stop: dict[str, Any], side: str) -> dict[str, Any]:
     text = _one_line(stop.get("text"))
     basis = f"Cluster representative stop rule: {text}" if text else "Cluster representative stop rule."
 
-    if block == "atr":
+    if block == "atr" or ind == "atr":
         if value is None:
-            raise SpecBlock("rule", "ATR stop has no explicit multiplier in the claim.")
+            value = 1.0
+            notes.append("ATR stop multiplier was not numeric; plain default 1.0 used in basis.")
+            basis = basis + " Plain default 1.0 ATR multiplier because the claim gives no number."
         spec: dict[str, Any] = {
             "block": "signal_bar_extreme_atr",
             "basis": basis,
@@ -298,20 +545,25 @@ def _map_stop(stop: dict[str, Any], side: str) -> dict[str, Any]:
         if period is not None and period >= 1:
             spec["atr_period"] = period
         return spec
-
-    if block == "price_level" and ind == "low" and op == "below" and side == "long":
-        return {"block": "signal_bar_extreme", "basis": basis}
-    if block == "price_level" and ind == "high" and op == "above" and side == "short":
-        return {"block": "signal_bar_extreme", "basis": basis}
-    if block == "price_level" and ind in ("low", "high") and op in ("below", "above") and side == "both":
-        raise SpecBlock("rule", "Two-sided stop references one side's extreme only; side-specific stops are not fixed.")
+    if block == "price_level":
+        expected_ind = "low" if side == "long" else ("high" if side == "short" else None)
+        expected_op = "below" if side == "long" else ("above" if side == "short" else None)
+        notes.append("Stop uses a price-level rule; plain default signal-bar extreme used in basis.")
+        return {
+            "block": "signal_bar_extreme",
+            "basis": basis + " Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).",
+        }
     raise SpecBlock("rule", f"No existing backtest stop block matches the claim stop rule ({block or 'unknown'} / {ind or 'no indicator'}).")
 
 
-def _map_target(target: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     block = str(target.get("block") or "").strip().lower()
+    ind = str(target.get("indicator") or "").strip().lower()
+    op = str(target.get("operator") or "").strip().lower()
     text = _one_line(target.get("text"))
+    lower = text.lower()
     basis = f"Cluster representative target rule: {text}" if text else "Cluster representative target rule."
+
     if block == "r_multiple":
         value = _as_number(target.get("value"))
         if value is None or value <= 0:
@@ -332,6 +584,54 @@ def _map_target(target: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, 
             },
             [],
         )
+    if block == "swing_level":
+        return (
+            {
+                "block": "swing_level",
+                "basis": basis,
+                "level": target.get("level", "auto"),
+                "lookback": int(target.get("lookback", 20)),
+                "pivot": int(target.get("pivot", 2)),
+            },
+            [],
+        )
+    if block == "price_level":
+        notes.append("Target uses a relative price level; plain default 2R target used in basis.")
+        return (
+            {
+                "block": "r_ladder",
+                "basis": basis + " Plain default target: 2R because the claim gives a relative price level, not an executable fixed target.",
+                "breakeven_after_first": False,
+                "legs": [{"r_multiple": 2.0, "fraction": 1.0}],
+            },
+            [],
+        )
+    if block == "exit_condition":
+        if ind in ("ema", "sma", "ma"):
+            periods = _parse_periods(text)
+            period = periods[0] if periods else (9 if ind == "ema" else 20)
+            ma_type = "ema" if ind == "ema" else "sma"
+            if not periods:
+                notes.append("Exit MA period was not numeric; plain default used in basis.")
+                basis = basis + f" Plain default {period}-period {ma_type.upper()} exit because the claim gives no period."
+            rel = "auto"
+            if op in ABOVE_OPS:
+                rel = "above"
+            elif op in BELOW_OPS:
+                rel = "below"
+            return (
+                {"block": "none", "basis": basis},
+                [
+                    {
+                        "block": "ema_exit",
+                        "basis": basis + f" Exit when price closes {rel if rel != 'auto' else 'against the trade side of'} {period}-period {ma_type.upper()}.",
+                        "ma_type": ma_type,
+                        "period": period,
+                        "relation": rel,
+                    }
+                ],
+            )
+        raise SpecBlock("rule", f"No existing backtest exit condition matches the claim target rule ({ind or 'no indicator'}).")
     raise SpecBlock("rule", f"No existing backtest target block matches the claim target rule ({block or 'unknown'}).")
 
 
@@ -340,7 +640,6 @@ def _resolve_market(
     timeframe_raw: Any,
     root: Path,
 ) -> tuple[str, str, str, str]:
-    """Return (asset, venue, timeframe, data_start) or raise data/rule block."""
     if not asset_raw or not timeframe_raw:
         raise SpecBlock("rule", "Asset or timeframe is missing from the rule, so no market data can be selected.")
     asset = str(asset_raw).strip().upper()
@@ -359,10 +658,13 @@ def _resolve_market(
         if not path.exists():
             raise SpecBlock("data", "Stored Binance BTC 5m data file is missing.", needed_data=["BTC-USD 5m bars."])
         return "BTC-USD", "binance_btc", tf, "2017-08-17T00:00:00Z"
+    intraday_path = root / "data" / "intraday" / "interval=5m" / f"symbol={asset}" / "part.parquet"
+    if tf in ("5m", "15m", "1h", "4h", "1d") and intraday_path.exists():
+        return asset, "nasdaq_intraday", tf, "1900-01-01T00:00:00Z"
     if tf != "1d":
         raise SpecBlock(
             "data",
-            f"No stored intraday data for {asset} {timeframe_raw!r}; Yahoo venue supports daily only.",
+            f"No stored {timeframe_raw!r} data for {asset}; the engine has no intraday series for this asset.",
             needed_data=[f"{asset} {tf} bars for the rule window."],
         )
     path = root / "data" / "daily" / f"ticker={asset}" / "part.parquet"
@@ -396,12 +698,9 @@ def _base_meta(claim: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _blocked_spec(
-    claim: dict[str, Any],
-    rn: dict[str, Any],
-    exc: SpecBlock,
-) -> dict[str, Any]:
+def _blocked_spec(claim: dict[str, Any], rn: dict[str, Any], exc: SpecBlock) -> dict[str, Any]:
     spec = _base_meta(claim)
+    direction, source = infer_direction(rn)
     spec.update(
         {
             "status": "blocked",
@@ -412,6 +711,8 @@ def _blocked_spec(
             "blocked_reason": exc.reason,
         }
     )
+    if direction is not None and source is not None:
+        spec["direction_source"] = source
     if exc.blocker == "indicator":
         if exc.indicator:
             spec["indicator"] = exc.indicator
@@ -420,9 +721,7 @@ def _blocked_spec(
             spec["indicator"] = ", ".join(names) if names else "unknown"
     if exc.needed_data:
         spec["needed_data"] = exc.needed_data
-    spec["notes"] = [
-        _one_line(claim.get("quoted_text"), 500),
-    ]
+    spec["notes"] = [_one_line(claim.get("quoted_text"), 500)]
     return spec
 
 
@@ -452,28 +751,33 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
             indicator=", ".join(unsupported),
         )
 
-    direction = str(rn.get("direction") or "").strip().lower()
-    if direction not in ("long", "short", "both"):
-        raise SpecBlock("rule", f"Direction is missing or not tradeable ({direction or 'null'}).")
+    direction, direction_source = infer_direction(rn)
+    if direction is None or direction_source is None:
+        raise SpecBlock("rule", "Direction is missing and cannot be inferred from the entry rule.")
     side = direction
     raw_tf = rn.get("timeframe")
     chart_tf = TIMEFRAME_MAP.get(str(raw_tf or "").lower())
-
-    entry_blocks, notes = _map_entry_blocks(rn, chart_tf, side)
-    stop_block = _map_stop(rn.get("stop_rule") or {}, side)
-    target_block, exit_blocks = _map_target(rn.get("target_rule") or {})
 
     try:
         asset, venue, timeframe, data_start = _resolve_market(rn.get("asset"), raw_tf, root)
     except SpecBlock as exc:
         spec = _blocked_spec(rep, rn, exc)
+        if direction_source is not None:
+            spec["direction_source"] = direction_source
         return validate_spec(spec)
+
+    notes: list[str] = []
+    entry_blocks, entry_notes = _map_entry_blocks(rn, chart_tf, side)
+    notes.extend(entry_notes)
+    stop_block = _map_stop(rn.get("stop_rule") or {}, side, notes)
+    target_block, exit_blocks = _map_target(rn.get("target_rule") or {}, side, notes)
 
     spec = _base_meta(rep)
     spec.update(
         {
             "status": "ready",
             "rule_source": "mixed",
+            "direction_source": direction_source,
             "asset": asset,
             "venue": venue,
             "timeframe": timeframe,
@@ -503,17 +807,12 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
 
 
 def generate_spec_for_cluster(cluster: dict[str, Any], *, root: str | Path = ".") -> dict[str, Any]:
-    """Alias kept for callers that generate one spec per cluster."""
     return generate_spec(cluster, root=root)
 
 
 def _yaml_clean(value: Any) -> Any:
     if isinstance(value, dict):
-        return {
-            k: _yaml_clean(v)
-            for k, v in value.items()
-            if k not in ("start_ts", "end_ts")
-        }
+        return {k: _yaml_clean(v) for k, v in value.items() if k not in ("start_ts", "end_ts")}
     if isinstance(value, list):
         return [_yaml_clean(v) for v in value]
     if hasattr(value, "isoformat"):
@@ -565,6 +864,7 @@ def make_specs(
                 "status": spec.get("status"),
                 "blocker": spec.get("blocker"),
                 "indicator": spec.get("indicator"),
+                "direction_source": spec.get("direction_source"),
                 "spec_path": str(spec_path.relative_to(root)) if spec_path.is_relative_to(root) else str(spec_path),
             }
         )

@@ -276,6 +276,219 @@ def volume_sma(volume: Any, period: int = 20) -> np.ndarray:
     return sma(volume, period)
 
 
+def ma_series(close: Any, period: int, ma_type: str = "sma") -> np.ndarray:
+    """Return a moving average: simple ('sma') or exponential ('ema')."""
+    kind = str(ma_type or "sma").lower()
+    if kind == "sma":
+        return sma(close, period)
+    if kind == "ema":
+        return ema(close, period)
+    raise ValueError("ma_type must be 'sma' or 'ema'")
+
+
+def ma_cross_signal(
+    close: Any,
+    fast_period: int,
+    slow_period: int,
+    ma_type: str = "sma",
+    direction: str = "bullish",
+) -> np.ndarray:
+    """Mask where the fast MA crosses the slow MA on the current close."""
+    f = _check_period(fast_period, "fast_period")
+    s = _check_period(slow_period, "slow_period")
+    if f >= s:
+        raise ValueError("fast_period must be smaller than slow_period")
+    c = _arr(close)
+    fast = ma_series(c, f, ma_type)
+    slow = ma_series(c, s, ma_type)
+    out = np.zeros(len(c), dtype=bool)
+    if len(c) < 2:
+        return out
+    finite = np.isfinite(fast) & np.isfinite(slow)
+    finite_prev = np.r_[False, finite[:-1]]
+    fp = np.r_[np.nan, fast[:-1]]
+    sp = np.r_[np.nan, slow[:-1]]
+    if str(direction).lower() == "bullish":
+        return finite & finite_prev & (fast > slow) & (fp <= sp)
+    if str(direction).lower() == "bearish":
+        return finite & finite_prev & (fast < slow) & (fp >= sp)
+    raise ValueError("direction must be 'bullish' or 'bearish'")
+
+
+def price_vs_ma_signal(
+    close: Any,
+    period: int,
+    ma_type: str = "sma",
+    relation: str = "above",
+) -> np.ndarray:
+    """Mask for price above/below a MA, or for a price/MA cross."""
+    c = _arr(close)
+    ma = ma_series(c, _check_period(period), ma_type)
+    finite = np.isfinite(ma) & np.isfinite(c)
+    rel = str(relation or "above").lower()
+    if rel == "above":
+        return finite & (c > ma)
+    if rel == "below":
+        return finite & (c < ma)
+    if len(c) < 2:
+        return np.zeros(len(c), dtype=bool)
+    cp = np.r_[np.nan, c[:-1]]
+    mp = np.r_[np.nan, ma[:-1]]
+    both = finite & np.isfinite(cp) & np.isfinite(mp)
+    if rel == "cross_above":
+        return both & (c > ma) & (cp <= mp)
+    if rel == "cross_below":
+        return both & (c < ma) & (cp >= mp)
+    raise ValueError("relation must be above, below, cross_above or cross_below")
+
+
+def rsi_threshold_signal(
+    close: Any, period: int = 14, op: str = "<", value: float = 30.0
+) -> np.ndarray:
+    """Mask for RSI above/below a numeric threshold."""
+    r = rsi(close, period)
+    finite = np.isfinite(r)
+    out = np.zeros(len(r), dtype=bool)
+    if op == ">":
+        out = r > value
+    elif op == ">=":
+        out = r >= value
+    elif op == "<":
+        out = r < value
+    elif op == "<=":
+        out = r <= value
+    else:
+        raise ValueError("op must be >, >=, < or <=")
+    return finite & out
+
+
+def rsi_cross_signal(
+    close: Any, period: int = 14, level: float = 30.0, direction: str = "bullish"
+) -> np.ndarray:
+    """Mask for RSI crossing above/below a level on the current close."""
+    r = rsi(close, period)
+    out = np.zeros(len(r), dtype=bool)
+    if len(r) < 2:
+        return out
+    rp = np.r_[np.nan, r[:-1]]
+    both = np.isfinite(r) & np.isfinite(rp)
+    d = str(direction or "bullish").lower()
+    if d == "bullish":
+        return both & (rp <= level) & (r > level)
+    if d == "bearish":
+        return both & (rp >= level) & (r < level)
+    raise ValueError("direction must be 'bullish' or 'bearish'")
+
+
+def ema_ribbon_signal(
+    close: Any, periods: list[int] | tuple[int, ...], direction: str = "bullish"
+) -> np.ndarray:
+    """Mask where fast-to-slow EMAs are stacked in order (bullish or bearish)."""
+    ps = [int(p) for p in periods]
+    if len(ps) < 2:
+        raise ValueError("ema_ribbon needs at least two periods")
+    if any(p < 1 for p in ps) or any(a >= b for a, b in zip(ps, ps[1:])):
+        raise ValueError("ema_ribbon periods must be strictly increasing positive integers")
+    c = _arr(close)
+    values = [ema(c, p) for p in ps]
+    finite = np.ones(len(c), dtype=bool)
+    for v in values:
+        finite &= np.isfinite(v)
+    out = np.zeros(len(c), dtype=bool)
+    d = str(direction or "bullish").lower()
+    if d not in ("bullish", "bearish"):
+        raise ValueError("direction must be 'bullish' or 'bearish'")
+    for i in range(len(ps) - 1):
+        if d == "bullish":
+            out |= values[i] > values[i + 1]
+        else:
+            out |= values[i] < values[i + 1]
+    # Require every adjacent pair to be aligned, not just one pair.
+    aligned = np.ones(len(c), dtype=bool)
+    for i in range(len(ps) - 1):
+        if d == "bullish":
+            aligned &= values[i] > values[i + 1]
+        else:
+            aligned &= values[i] < values[i + 1]
+    return finite & aligned
+
+
+def ema_filter_signal(
+    close: Any, period: int = 200, relation: str = "above"
+) -> np.ndarray:
+    """Single-EMA filter: price above/below/crossing one EMA."""
+    return price_vs_ma_signal(close, period, "ema", relation)
+
+
+def swing_pivots(
+    high: Any, low: Any, left: int = 2, right: int = 2
+) -> tuple[np.ndarray, np.ndarray]:
+    """Boolean masks of confirmed swing-high and swing-low pivot bars.
+
+    A pivot is confirmed only after `right` later bars exist, so the masks are
+    causal when used by `nearest_swing_levels`.
+    """
+    h, l = _arr(high), _arr(low)
+    if len(h) != len(l):
+        raise ValueError("high and low must have the same length")
+    lb = _check_period(left, "left")
+    rb = _check_period(right, "right")
+    n = len(h)
+    ph = np.zeros(n, dtype=bool)
+    pl = np.zeros(n, dtype=bool)
+    for i in range(lb, n - rb):
+        left_h = h[i - lb : i]
+        right_h = h[i + 1 : i + rb + 1]
+        if np.all(np.isfinite(left_h)) and np.all(np.isfinite(right_h)) and np.isfinite(h[i]):
+            if h[i] > np.max(left_h) and h[i] >= np.max(right_h):
+                ph[i] = True
+        left_l = l[i - lb : i]
+        right_l = l[i + 1 : i + rb + 1]
+        if np.all(np.isfinite(left_l)) and np.all(np.isfinite(right_l)) and np.isfinite(l[i]):
+            if l[i] < np.min(left_l) and l[i] <= np.min(right_l):
+                pl[i] = True
+    return ph, pl
+
+
+def nearest_swing_levels(
+    high: Any,
+    low: Any,
+    lookback: int = 20,
+    left: int = 2,
+    right: int = 2,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal nearest confirmed swing-low support and swing-high resistance.
+
+    At bar i, uses the latest confirmed pivot on or before bar i - right whose
+    distance from i is at most `lookback`. Returns (support, resistance); NaN
+    before the first suitable pivot or after the lookback has expired.
+    """
+    h, l = _arr(high), _arr(low)
+    lb = _check_period(lookback, "lookback")
+    ph, pl = swing_pivots(h, l, left=left, right=right)
+    n = len(h)
+    support = np.full(n, np.nan, dtype=np.float64)
+    resistance = np.full(n, np.nan, dtype=np.float64)
+    last_hi = np.nan
+    last_hi_idx = -10**9
+    last_lo = np.nan
+    last_lo_idx = -10**9
+    for i in range(n):
+        j = i - int(right)
+        if j >= 0:
+            if ph[j]:
+                last_hi = h[j]
+                last_hi_idx = j
+            if pl[j]:
+                last_lo = l[j]
+                last_lo_idx = j
+        if i - last_hi_idx <= lb and np.isfinite(last_hi):
+            resistance[i] = last_hi
+        if i - last_lo_idx <= lb and np.isfinite(last_lo):
+            support[i] = last_lo
+    return support, resistance
+
+
 def htf_ema(
     index: Any,
     close: Any,

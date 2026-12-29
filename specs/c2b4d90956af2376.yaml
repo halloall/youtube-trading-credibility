@@ -2,13 +2,48 @@ claim_id: c2b4d90956af2376
 channel: 投机实验室
 title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
 source_url: https://www.youtube.com/watch?v=XGprSA41GNA
-status: blocked
-rule_source: quoted
-asset: BTC
+status: ready
+rule_source: mixed
+direction_source: inferred
+asset: BTC-USD
+venue: binance_btc
 timeframe: 1d
-blocker: rule
-blocked_reason: Direction is missing or not tradeable (null).
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: breakout
+  basis: 'Cluster representative rule: 剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多 Plain default 20-bar breakout
+    lookback when the claim gives no number.'
+  lookback: 20
+  level: low
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas Plain default target: 2R because
+    the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 一段涨得不多的趋势里最多进两次 拿日线看 二零二零年九月 比特币回踩到一万附近的隧道 照规则是一半在一比一出掉 剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多 大的那一段都拿住了
-  再看二零二五年四小时的两笔 七月初价格回到隧道 十万五千九进场 下一根就跌破了隧道 但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走 两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道
-  十一万七千二进场 三天后跌破 这次那根量很大
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 34.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.

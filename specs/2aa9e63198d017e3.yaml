@@ -1,72 +1,51 @@
-# Strategy spec: claim 2aa9e63198d017e3 (投机实验室, video XGprSA41GNA).
-# Claim: BTC 1h long only. Enter at the close of the bar where price is above
-# the 4h 200 EMA, ADX > 50, and Stoch RSI was below 20 then %K crosses above %D.
-#
-# Plain-reading choices where the claim leaves detail open (also repeated in
-# notes below and in docs/strategies/2aa9e63198d017e3.md):
-# 1. 4h 200 EMA is computed on closed 4h buckets and mapped to 1h bars by their
-#    close time; a 1h bar uses only a 4h bucket already complete at its close.
-# 2. ADX is standard Wilder ADX(14) > 50. The claim mentions a community-version
-#    ADX with a different formula but does not state it; standard ADX is used.
-# 3. Stoch RSI is standard (14,14,3,3): %K was <20 on the previous bar and %K
-#    crosses strictly above %D on the signal bar (K_prev <= D_prev, K > D).
-# 4. Entry timing: claim says "就在这根收盘进场" (enter at that close), so the
-#    signal is evaluated at the bar close and filled at that same close; the
-#    engine skips stop/target checks on the entry bar and starts them next bar.
-# 5. Stop: claim says "below the stop line on the chart" without defining the
-#    line, so the plain reading is the low of the signal/entry bar. Long only.
-# 6. Take profit in two batches "like Vegas": the video's Vegas example takes
-#    half at 1R and holds the rest, while this claim's examples mention 1:1 and
-#    1:2. Plain reading: sell 50% at 1R, move the stop to the entry fill
-#    (breakeven), sell the remaining 50% at 2R.
-# 7. One position at a time; a new signal while a position is open is skipped.
-# 8. Data: Binance BTC 5m resampled to 1h since 2017-08-17; no missing data.
 claim_id: 2aa9e63198d017e3
 channel: 投机实验室
-title: "真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉"
-source_url: "https://www.youtube.com/watch?v=XGprSA41GNA"
+title: 真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉
+source_url: https://www.youtube.com/watch?v=XGprSA41GNA
 status: ready
 rule_source: mixed
 asset: BTC-USD
 venue: binance_btc
 timeframe: 1h
 data:
-  start: "2017-08-17T00:00:00Z"
+  start: '2017-08-17T00:00:00Z'
   end: null
 side: long
 entry_timing: close_of_bar
 entry:
-  - block: htf_ema
-    basis: "Transcript: price above the 4h 200 EMA; plain reading maps closed 4h buckets to the 1h close with no look-ahead."
-    timeframe: 4h
-    period: 200
-    relation: above
-  - block: adx
-    basis: "Transcript: ADX above 50 using the community version; plain reading is standard Wilder ADX(14) > 50 because the custom formula is not stated."
-    period: 14
-    op: ">"
-    value: 50
-  - block: stoch_rsi_cross
-    basis: "Transcript: Stoch RSI below 20 then lines cross; plain reading is standard Stoch RSI(14,14,3,3) with %K < 20 on the prior bar and %K crossing above %D."
-    rsi_period: 14
-    stoch_period: 14
-    k_period: 3
-    d_period: 3
-    oversold: 20
-    direction: bullish
+- block: htf_ema
+  basis: 'Transcript: price above the 4h 200 EMA; plain reading maps closed 4h buckets to the 1h close with no look-ahead.'
+  timeframe: 4h
+  period: 200
+  relation: above
+- block: adx
+  basis: 'Transcript: ADX above 50 using the community version; plain reading is standard Wilder ADX(14) > 50 because the
+    custom formula is not stated.'
+  period: 14
+  op: '>'
+  value: 50
+- block: stoch_rsi_cross
+  basis: 'Transcript: Stoch RSI below 20 then lines cross; plain reading is standard Stoch RSI(14,14,3,3) with %K < 20 on
+    the prior bar and %K crossing above %D.'
+  rsi_period: 14
+  stoch_period: 14
+  k_period: 3
+  d_period: 3
+  oversold: 20
+  direction: bullish
 exit: []
 stop:
   block: signal_bar_extreme
-  basis: "Transcript: stop below the on-screen stop line; plain reading is the signal bar low because the line is not defined."
+  basis: 'Transcript: stop below the on-screen stop line; plain reading is the signal bar low because the line is not defined.'
 target:
   block: r_ladder
-  basis: "Transcript: take profit in two batches like Vegas; plain reading is 50% at 1R, stop to entry, 50% at 2R."
+  basis: 'Transcript: take profit in two batches like Vegas; plain reading is 50% at 1R, stop to entry, 50% at 2R.'
   breakeven_after_first: true
   legs:
-    - r_multiple: 1.0
-      fraction: 0.5
-    - r_multiple: 2.0
-      fraction: 0.5
+  - r_multiple: 1.0
+    fraction: 0.5
+  - r_multiple: 2.0
+    fraction: 0.5
 sizing:
   mode: fixed_risk
   risk_pct: 1.0
@@ -78,11 +57,14 @@ costs:
   slippage_ticks: 1
   tick_size: 0.01
 notes:
-  - "4h 200 EMA is computed on closed 4h buckets and mapped to 1h bars by close time; no look-ahead."
-  - "ADX is standard Wilder ADX(14) > 50; the unspecified community-version ADX formula is not rebuilt."
-  - "Stoch RSI(14,14,3,3): %K was below 20 on the previous bar and crosses strictly above %D at the signal close."
-  - "Entry timing is close-of-bar because the claim says enter at that close; fills use that close, with intrabar stop/target checks starting on the next bar."
-  - "Stop is the signal bar low because the claim's on-screen stop line is not defined; long only."
-  - "Two profit batches: 50% at 1R, move stop to entry fill, remaining 50% at 2R; the exact Vegas second target is not stated in the claim."
-  - "One position at a time; signals while a position is open are skipped."
-  - "1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage."
+- 4h 200 EMA is computed on closed 4h buckets and mapped to 1h bars by close time; no look-ahead.
+- ADX is standard Wilder ADX(14) > 50; the unspecified community-version ADX formula is not rebuilt.
+- 'Stoch RSI(14,14,3,3): %K was below 20 on the previous bar and crosses strictly above %D at the signal close.'
+- Entry timing is close-of-bar because the claim says enter at that close; fills use that close, with intrabar stop/target
+  checks starting on the next bar.
+- Stop is the signal bar low because the claim's on-screen stop line is not defined; long only.
+- 'Two profit batches: 50% at 1R, move stop to entry fill, remaining 50% at 2R; the exact Vegas second target is not stated
+  in the claim.'
+- One position at a time; signals while a position is open are skipped.
+- 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
+direction_source: quoted

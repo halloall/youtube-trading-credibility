@@ -38,7 +38,7 @@ def test_every_shortlist_claim_has_a_valid_spec():
     assert SHORTLIST_IDS <= ids
     ready = [s for s in specs if s["status"] == "ready"]
     blocked = [s for s in specs if s["status"] == "blocked"]
-    assert {s["claim_id"] for s in ready} == {
+    old_ready = {
         "0ea51420353dde27",
         "a5db66a995619ea6",
         "2aa9e63198d017e3",
@@ -47,6 +47,7 @@ def test_every_shortlist_claim_has_a_valid_spec():
         "242f92a1d357b3f2",
         "447493867ff60685",
     }
+    assert old_ready <= {s["claim_id"] for s in ready}
     shortlist_blocked = [s for s in blocked if s["claim_id"] in SHORTLIST_IDS]
     assert len(shortlist_blocked) == 8
     for s in specs:

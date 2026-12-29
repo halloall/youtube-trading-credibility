@@ -6,8 +6,11 @@ status: blocked
 rule_source: quoted
 asset: CL
 timeframe: weekly
-blocker: rule
-blocked_reason: No existing backtest entry block matches the claim entry rule (breakout / no indicator).
+blocker: data
+blocked_reason: No stored 'weekly' data for CL; the engine has no intraday series for this asset.
+direction_source: quoted
+needed_data:
+- CL weekly bars for the rule window.
 notes:
 - 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不 说了我们在这挂单的空吧简直就是纯送啊多单在这止盈啊基本上是一个吃满的状态从这吃到这然后空单再进场对不 对很轻松啊然后想要再去做多的话怎么看啊这一段我又给你拉了一个飞波的回调线等
   50 % 吧 50 % 到 61. 8 % 这两个位置如果能测试到再去做多它然后就是如果极限的回调再次跌下来再次测试这个水平支撑位我们在下面再多

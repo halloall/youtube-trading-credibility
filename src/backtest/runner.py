@@ -61,19 +61,45 @@ def load_claim(root: str | Path, claim_id: str) -> dict[str, Any]:
     """Load a claim record from data/claims/index.jsonl + per-claim JSON."""
     root = Path(root)
     index_path = root / "data" / "claims" / "index.jsonl"
-    if not index_path.exists():
-        raise FileNotFoundError(f"claim index not found: {index_path}")
     row = None
-    with index_path.open(encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
-            item = json.loads(line)
-            if item.get("claim_id") == claim_id:
-                row = item
-                break
+    if index_path.exists():
+        with index_path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                item = json.loads(line)
+                if item.get("claim_id") == claim_id:
+                    row = item
+                    break
     if row is None:
+        # Retired/shortlist claims can still have an existing result or spec.
+        # Reuse that metadata so run_all can rerun every ready spec even when
+        # the original claim record is no longer in the current claim index.
+        result_path = root / "data" / "backtest" / f"{claim_id}.json"
+        if result_path.exists():
+            meta = json.loads(result_path.read_text(encoding="utf-8")).get("meta", {})
+            return {
+                "claim_id": claim_id,
+                "channel": meta.get("channel"),
+                "title": meta.get("title"),
+                "source_url": meta.get("source_url"),
+                "published_at": meta.get("published_at"),
+                "quoted_text": meta.get("claim_quote"),
+                "claimed_numbers": meta.get("claim_claimed_numbers"),
+            }
+        spec_path = root / "specs" / f"{claim_id}.yaml"
+        if spec_path.exists():
+            raw = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
+            return {
+                "claim_id": claim_id,
+                "channel": raw.get("channel"),
+                "title": raw.get("title"),
+                "source_url": raw.get("source_url"),
+                "published_at": None,
+                "quoted_text": None,
+                "claimed_numbers": None,
+            }
         raise ValueError(f"claim_id {claim_id!r} not found in data/claims/index.jsonl")
     slug = row.get("channel_slug")
     if not slug:
@@ -388,6 +414,7 @@ SUMMARY_COLUMNS = [
     "asset",
     "timeframe",
     "rule_source",
+    "direction_source",
     "trades",
     "win_rate",
     "profit_factor",
@@ -420,8 +447,8 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
         f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | rule_source | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
-        "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "| claim_id | channel | asset | timeframe | rule_source | direction_source | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for row in summary.get("specs", []):
         pct = row.get("random_control_percentile")
@@ -432,6 +459,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             str(row.get("asset") or "—"),
             str(row.get("timeframe") or "—"),
             str(row.get("rule_source") or "—"),
+            str(row.get("direction_source") or "—"),
             "—" if row.get("trades") is None else str(row.get("trades")),
             _pct(row.get("win_rate")),
             "—" if row.get("trades") is None else _pf(row.get("profit_factor")),
@@ -486,6 +514,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 "asset": raw.get("asset"),
                 "timeframe": raw.get("timeframe"),
                 "rule_source": raw.get("rule_source"),
+                "direction_source": raw.get("direction_source") or ("quoted" if raw.get("side") else None),
                 "blocker": raw.get("blocker") if spec_status == "blocked" else None,
                 "needed_data": raw.get("needed_data") if spec_status == "blocked" else None,
                 "status": spec_status,
@@ -555,6 +584,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                 "timeframe": r.get("timeframe"),
                 "spec_path": r["spec_path"],
                 "rule_source": r.get("rule_source"),
+                "direction_source": r.get("direction_source"),
                 "blocker": r.get("blocker"),
                 "blocked_reason": r["blocked_reason"],
                 "needed_data": r.get("needed_data"),
@@ -596,6 +626,7 @@ def build_result(
         "claim_id": spec["claim_id"],
         "channel": spec["channel"],
         "title": spec.get("title") or claim.get("title"),
+        "direction_source": spec.get("direction_source") or ("quoted" if spec.get("side") else None),
         "source_url": spec.get("source_url") or claim.get("source_url"),
         "published_at": claim.get("published_at"),
         "claim_quote": claim.get("quoted_text"),

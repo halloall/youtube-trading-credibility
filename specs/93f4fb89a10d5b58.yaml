@@ -1,66 +1,38 @@
-# Strategy spec: claim 93f4fb89a10d5b58 (投机实验室, video 3Fxp9ZWWD3A).
-# Claim: Larry Williams outside-bar reversal on Binance BTC daily.
-#
-# Plain-reading choices where the claim leaves detail open (also repeated in
-# notes below and in docs/strategies/93f4fb89a10d5b58.md):
-# 1. Venue: Binance-resampled daily bars built from the repo's 5m BTC-USD file
-#    (UTC 00:00 buckets), because the video says it retested Binance BTC daily
-#    and the shortlist says to use Binance-resampled daily rather than Yahoo.
-#    The final partial UTC day (5m file ends 23:15 UTC) is kept and documented.
-# 2. The three long conditions from the video transcript: (a) outside bar
-#    (high > previous high and low < previous low); (b) body >= 2.0x the
-#    previous bar's body; (c) reversal close beyond the previous extreme:
-#    close < previous low for a long signal, close > previous high for a short
-#    signal. The quote's "30x" is one example; the stated rule is 2x or more.
-# 3. Entry: next bar's open, as stated ("第二天开盘买进"/"做空").
-# 4. Stop: outside-bar low minus 1 ATR(14) for longs, outside-bar high plus
-#    1 ATR(14) for shorts. ATR is the simple average of true range over 14 bars
-#    (the video describes the average daily high-low range of the past 14 days;
-#    true range also includes gaps and is the standard ATR definition).
-# 5. Exit: at the first daily close strictly in profit versus the entry fill
-#    (long: close > entry; short: close < entry); otherwise hold until the stop.
-#    Stop is checked intrabar on the entry day too; if stop and a close exit
-#    both occur on the same bar, stop is checked first.
-# 6. Both long and short are traded because the video adds shorts. Shorts are
-#    modeled at 1x notional (spot BTC cannot short without margin; no borrow or
-#    funding cost is modeled). One position at a time; signals while a position
-#    is open are skipped ("一次只拿一笔").
-# 7. Data window: full Binance 5m history from 2017-08-17; no missing OHLC data.
 claim_id: 93f4fb89a10d5b58
 channel: 投机实验室
-title: "11376%收益率的交易冠军！！... Larry 外包线策略"
-source_url: "https://www.youtube.com/watch?v=3Fxp9ZWWD3A"
+title: 11376%收益率的交易冠军！！... Larry 外包线策略
+source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
 status: ready
 rule_source: mixed
 asset: BTC-USD
 venue: binance_btc
 timeframe: 1d
 data:
-  start: "2017-08-17T00:00:00Z"
+  start: '2017-08-17T00:00:00Z'
   end: null
 side: both
 entry_timing: next_open
 entry:
-  - block: outside_bar
-    basis: "Transcript: outside bar means high > previous high and low < previous low."
-  - block: body_multiple
-    basis: "Transcript: body at least 2x the previous bar's body (the quoted 30x is an example)."
-    multiple: 2.0
-  - block: close_beyond_prev_extreme
-    basis: "Transcript: reversal close beyond the previous extreme (long close < prior low, short close > prior high)."
-    mode: reversal
+- block: outside_bar
+  basis: 'Transcript: outside bar means high > previous high and low < previous low.'
+- block: body_multiple
+  basis: 'Transcript: body at least 2x the previous bar''s body (the quoted 30x is an example).'
+  multiple: 2.0
+- block: close_beyond_prev_extreme
+  basis: 'Transcript: reversal close beyond the previous extreme (long close < prior low, short close > prior high).'
+  mode: reversal
 exit:
-  - block: close_in_profit
-    basis: "Transcript: exit at the first daily close in profit versus entry; plain reading checks stop first on the same bar."
+- block: close_in_profit
+  basis: 'Transcript: exit at the first daily close in profit versus entry; plain reading checks stop first on the same bar.'
 stop:
   block: signal_bar_extreme_atr
-  basis: "Transcript: stop at outside-bar high/low minus/plus 1 ATR(14); plain reading uses SMA ATR of true range."
+  basis: 'Transcript: stop at outside-bar high/low minus/plus 1 ATR(14); plain reading uses SMA ATR of true range.'
   atr_period: 14
   atr_mult: 1.0
   atr_method: sma
 target:
   block: none
-  basis: "Transcript states no price target; exit is the first profitable close or the stop."
+  basis: Transcript states no price target; exit is the first profitable close or the stop.
 sizing:
   mode: fixed_risk
   risk_pct: 1.0
@@ -72,11 +44,16 @@ costs:
   slippage_ticks: 1
   tick_size: 0.01
 notes:
-  - "Binance BTC daily is built from the repo's 5m file with UTC 00:00 buckets (no Yahoo daily), matching the video's venue statement; the final partial day is kept and counted."
-  - "Three conditions: outside bar, body >= 2.0x previous body, and close beyond the prior extreme in reversal direction (long close < prior low; short close > prior high)."
-  - "Entry is at the next bar open as stated in the claim."
-  - "Stop is outside-bar low/high minus/plus 1 ATR(14); ATR is the simple 14-bar average of true range."
-  - "Exit is the first daily close strictly in profit versus entry fill (long close > entry, short close < entry); otherwise hold until stop. Stop is checked before the close exit on the same bar."
-  - "Long and short both traded; shorts are modeled at 1x notional with no borrow/funding cost because spot BTC cannot short without margin."
-  - "One position at a time; a signal while a position is open is skipped."
-  - "1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage."
+- Binance BTC daily is built from the repo's 5m file with UTC 00:00 buckets (no Yahoo daily), matching the video's venue statement;
+  the final partial day is kept and counted.
+- 'Three conditions: outside bar, body >= 2.0x previous body, and close beyond the prior extreme in reversal direction (long
+  close < prior low; short close > prior high).'
+- Entry is at the next bar open as stated in the claim.
+- Stop is outside-bar low/high minus/plus 1 ATR(14); ATR is the simple 14-bar average of true range.
+- Exit is the first daily close strictly in profit versus entry fill (long close > entry, short close < entry); otherwise
+  hold until stop. Stop is checked before the close exit on the same bar.
+- Long and short both traded; shorts are modeled at 1x notional with no borrow/funding cost because spot BTC cannot short
+  without margin.
+- One position at a time; a signal while a position is open is skipped.
+- 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
+direction_source: quoted

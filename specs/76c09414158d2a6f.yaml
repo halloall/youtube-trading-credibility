@@ -6,8 +6,11 @@ status: blocked
 rule_source: quoted
 asset: IWM
 timeframe: 1h
-blocker: rule
-blocked_reason: Direction is missing or not tradeable (null).
+blocker: data
+blocked_reason: No stored '1h' data for IWM; the engine has no intraday series for this asset.
+direction_source: inferred
+needed_data:
+- IWM 1h bars for the rule window.
 notes:
 - We slightly broke above, which could be just institutional traders grabbing liquidity. So that right here is a valid setup.
   So in order for me to enter, I want to see one red candlestick first, which is happening here. We have one red candlestick

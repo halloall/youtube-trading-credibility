@@ -6,8 +6,11 @@ status: blocked
 rule_source: quoted
 asset: IWM
 timeframe: 1h
-blocker: rule
-blocked_reason: No existing backtest entry block matches the claim entry rule (price_action / PRICE).
+blocker: data
+blocked_reason: No stored '1h' data for IWM; the engine has no intraday series for this asset.
+direction_source: quoted
+needed_data:
+- IWM 1h bars for the rule window.
 notes:
 - We have one red candlestick and I want to enter as soon as the price starts going below the low of this candlestick. In
   this case, the stop-loss can be placed slightly above. So that right here would be our entry and the stop-loss above. Now,

@@ -102,6 +102,34 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
             **resample_info,
         }
         return bars, meta
+    if venue == "nasdaq_intraday":
+        path = root / "data" / "intraday" / "interval=5m" / f"symbol={asset}" / "part.parquet"
+        if not path.exists():
+            raise FileNotFoundError(f"market data file not found: {path}")
+        raw = pd.read_parquet(path)
+        if "timestamp" not in raw.columns:
+            raise ValueError("5m intraday file must have a timestamp column")
+        raw = raw.sort_values("timestamp").drop_duplicates("timestamp", keep="last")
+        raw = raw.set_index("timestamp")
+        raw.index = pd.DatetimeIndex(raw.index)
+        if raw.index.tz is None:
+            raw.index = raw.index.tz_localize("UTC")
+        else:
+            raw.index = raw.index.tz_convert("UTC")
+        raw = raw[["open", "high", "low", "close", "volume"]].astype(float)
+        bars, resample_info = _resample_binance(raw, timeframe)
+        meta = {
+            "venue": venue,
+            "asset": asset,
+            "timeframe": timeframe,
+            "source_path": str(path.relative_to(root)),
+            "source_rows": int(len(raw)),
+            "source_first_timestamp": raw.index[0].isoformat() if len(raw) else None,
+            "source_last_timestamp": raw.index[-1].isoformat() if len(raw) else None,
+            "resampling": "UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated",
+            **resample_info,
+        }
+        return bars, meta
     if venue == "yahoo":
         if timeframe != "1d":
             raise ValueError("yahoo venue supports only daily data")
@@ -305,6 +333,123 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         if side == "long":
             return finite & (c < lp)
         return finite & (c > hp)
+    if kind == "ma_cross":
+        direction = block.get("direction", "auto")
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        return ind.ma_cross_signal(
+            c,
+            int(block["fast_period"]),
+            int(block["slow_period"]),
+            str(block.get("ma_type", "sma")),
+            str(direction),
+        )
+    if kind == "price_vs_ma":
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above" if side == "long" else "below"
+        return ind.price_vs_ma_signal(
+            c, int(block["period"]), str(block.get("ma_type", "sma")), str(relation)
+        )
+    if kind == "rsi_threshold":
+        return ind.rsi_threshold_signal(
+            c, int(block["period"]), str(block["op"]), float(block["value"])
+        )
+    if kind == "rsi_cross":
+        direction = block.get("direction", "auto")
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        return ind.rsi_cross_signal(
+            c, int(block["period"]), float(block["level"]), str(direction)
+        )
+    if kind == "ema_ribbon":
+        direction = block.get("direction", "auto")
+        if direction == "auto":
+            direction = "bullish" if side == "long" else "bearish"
+        return ind.ema_ribbon_signal(c, [int(p) for p in block["periods"]], str(direction))
+    if kind == "ema_filter":
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above" if side == "long" else "below"
+        return ind.ema_filter_signal(c, int(block["period"]), str(relation))
+    if kind == "support_resistance":
+        lookback = int(block.get("lookback", 20))
+        left = int(block.get("pivot_left", 2))
+        right = int(block.get("pivot_right", 2))
+        support, resistance = ind.nearest_swing_levels(
+            ctx["high"], ctx["low"], lookback=lookback, left=left, right=right
+        )
+        level = block.get("level", "auto")
+        mode = block.get("mode", "auto")
+        cp = _prev(c)
+        finite_c = np.isfinite(c) & np.isfinite(cp)
+        if side == "long":
+            use_level = "support" if level in ("support", "low") else ("resistance" if level in ("resistance", "high") else "resistance")
+            if level == "auto":
+                use_level = "support" if mode == "bounce" else "resistance"
+            if use_level == "support":
+                sup = support
+                if mode == "breakout":
+                    return finite_c & np.isfinite(sup) & (c < sup) & (cp >= sup)
+                return np.isfinite(sup) & (ctx["low"] <= sup) & (c > sup)
+            res = resistance
+            if mode == "bounce":
+                return np.isfinite(res) & (ctx["high"] >= res) & (c < res)
+            return finite_c & np.isfinite(res) & (c > res) & (cp <= res)
+        use_level = "resistance" if level in ("resistance", "high") else ("support" if level in ("support", "low") else "support")
+        if level == "auto":
+            use_level = "resistance" if mode == "bounce" else "support"
+        if use_level == "resistance":
+            res = resistance
+            if mode == "breakout":
+                return finite_c & np.isfinite(res) & (c > res) & (cp <= res)
+            return np.isfinite(res) & (ctx["high"] >= res) & (c < res)
+        sup = support
+        if mode == "bounce":
+            return np.isfinite(sup) & (ctx["low"] <= sup) & (c > sup)
+        return finite_c & np.isfinite(sup) & (c < sup) & (cp >= sup)
+    if kind == "breakout":
+        lookback = int(block.get("lookback", 20))
+        level = block.get("level", "auto")
+        if level == "auto":
+            level = "high" if side == "long" else "low"
+        cp = _prev(c)
+        if level == "high":
+            prior = ind.swing_high(ctx["high"], lookback, include_current=False)
+            return np.isfinite(prior) & np.isfinite(cp) & (c > prior) & (cp <= prior)
+        prior = ind.swing_low(ctx["low"], lookback, include_current=False)
+        return np.isfinite(prior) & np.isfinite(cp) & (c < prior) & (cp >= prior)
+    if kind == "pullback":
+        target = block.get("target", "ma")
+        if target == "ma":
+            period = int(block.get("ma_period", 20))
+            ma = ind.ma_series(c, period, str(block.get("ma_type", "sma")))
+            if side == "long":
+                return np.isfinite(ma) & (ctx["low"] <= ma) & (c > ma)
+            return np.isfinite(ma) & (ctx["high"] >= ma) & (c < ma)
+        lookback = int(block.get("lookback", 20))
+        support, resistance = ind.nearest_swing_levels(ctx["high"], ctx["low"], lookback=lookback)
+        level = block.get("level", "auto")
+        if side == "long":
+            lvl = support if level in ("auto", "support") else resistance
+            return np.isfinite(lvl) & (ctx["low"] <= lvl) & (c > lvl)
+        lvl = resistance if level in ("auto", "resistance") else support
+        return np.isfinite(lvl) & (ctx["high"] >= lvl) & (c < lvl)
+    if kind == "price_action":
+        pattern = block.get("pattern", "close_beyond_range")
+        if pattern == "engulfing":
+            o = ctx["open"]
+            po = _prev(o)
+            pc = _prev(c)
+            finite = np.isfinite(po) & np.isfinite(pc)
+            if side == "long":
+                return finite & (pc < po) & (c > o) & (o <= pc) & (c >= po)
+            return finite & (pc > po) & (c < o) & (o >= pc) & (c <= po)
+        hp, lp = _prev(ctx["high"]), _prev(ctx["low"])
+        finite = np.isfinite(hp) & np.isfinite(lp)
+        if side == "long":
+            return finite & (c > hp)
+        return finite & (c < lp)
     raise ValueError(f"unknown entry block: {kind}")
 
 
@@ -365,6 +510,15 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     ctx["q_ma"] = (
         ind.sma(c, int(q_manage.get("trail_ma_period", 10))) if q_manage is not None else None
     )
+    ema_exit = next((b for b in spec["exit"] if b.get("block") == "ema_exit"), None)
+    if ema_exit is None:
+        ctx["exit_ema_ma"] = None
+        ctx["exit_ema_relation"] = None
+    else:
+        ma_type = str(ema_exit.get("ma_type", "ema"))
+        period = int(ema_exit.get("period", 9))
+        ctx["exit_ema_ma"] = ind.ma_series(c, period, ma_type)
+        ctx["exit_ema_relation"] = ema_exit.get("relation", "auto")
     signals: dict[str, np.ndarray] = {}
     for s in sides:
         mask = np.ones(ctx["n"], dtype=bool)
@@ -397,16 +551,56 @@ def _stop_price(ctx: dict[str, Any], side: str, sig_bar: int) -> float:
     raise ValueError(f"unknown stop block: {kind}")
 
 
-def _target_ladder(ctx: dict[str, Any], side: str, entry_ref: float, stop_ref: float) -> list[dict[str, Any]]:
+def _target_ladder(
+    ctx: dict[str, Any], side: str, entry_ref: float, stop_ref: float, sig_bar: int
+) -> list[dict[str, Any]]:
     target = ctx["spec"]["target"]
     kind = target["block"]
     if kind == "none":
         return []
-    if kind != "r_ladder":
-        raise ValueError(f"unknown target block: {kind}")
     sign = 1.0 if side == "long" else -1.0
     risk = abs(entry_ref - stop_ref)
     legs: list[dict[str, Any]] = []
+    if kind == "swing_level":
+        level = target.get("level", "auto")
+        if level == "auto":
+            level = "high" if side == "long" else "low"
+        lookback = int(target.get("lookback", 20))
+        pivot = int(target.get("pivot", 2))
+        cache = ctx.setdefault("_sr_cache", {})
+        key = (pivot,)
+        if key not in cache:
+            cache[key] = ind.swing_pivots(ctx["high"], ctx["low"], left=pivot, right=pivot)
+        ph, pl = cache[key]
+        start = max(0, sig_bar - lookback)
+        end = min(len(ctx["close"]), sig_bar - pivot + 1)
+        price = np.nan
+        if risk > 0 and end > start:
+            if level == "high":
+                idxs = np.flatnonzero(ph[start:end]) + start
+                vals = ctx["high"][idxs]
+                vals = vals[np.isfinite(vals) & (vals > float(entry_ref))]
+                if len(vals):
+                    price = float(np.min(vals))
+            else:
+                idxs = np.flatnonzero(pl[start:end]) + start
+                vals = ctx["low"][idxs]
+                vals = vals[np.isfinite(vals) & (vals < float(entry_ref))]
+                if len(vals):
+                    price = float(np.max(vals))
+        if not np.isfinite(price) or risk <= 0:
+            return []
+        legs.append(
+            {
+                "price": price,
+                "r_multiple": float(abs(price - entry_ref) / risk),
+                "fraction": 1.0,
+                "filled": False,
+            }
+        )
+        return legs
+    if kind != "r_ladder":
+        raise ValueError(f"unknown target block: {kind}")
     for leg in target["legs"]:
         legs.append(
             {
@@ -546,6 +740,7 @@ def simulate_context(
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0,
     }
     exposure_bars = 0
     close_exposure_bars = 0
@@ -583,7 +778,13 @@ def simulate_context(
         size = float(min(size_risk, size_cap))
         if not np.isfinite(size) or size <= 0:
             return None, "skipped_no_equity"
-        targets = _target_ladder(ctx, side, float(entry_raw), stop_ref)
+        targets = _target_ladder(ctx, side, float(entry_raw), stop_ref, int(sig_bar))
+        if spec["target"].get("block") == "swing_level":
+            if not targets:
+                return None, "skipped_invalid_target"
+            tgt_price = float(targets[0]["price"])
+            if (sign > 0 and tgt_price <= float(entry_raw)) or (sign < 0 and tgt_price >= float(entry_raw)):
+                return None, "skipped_invalid_target"
         target_spec = spec["target"]
         entry_fee = fee_rate * size * entry_fill
         return {
@@ -788,6 +989,16 @@ def simulate_context(
                                     exit_leg(pos, i, pos["remaining_size"], float(c[i]), "ma_trail_exit")
                                     close_position(pos, i)
                                     position = None
+                    exit_ma = ctx.get("exit_ema_ma")
+                    if position is not None and exit_ma is not None and np.isfinite(exit_ma[i]):
+                        rel = ctx.get("exit_ema_relation", "auto")
+                        if rel == "auto":
+                            rel = "below" if pos["side"] == "long" else "above"
+                        ema_fire = (c[i] < exit_ma[i]) if rel == "below" else (c[i] > exit_ma[i])
+                        if ema_fire:
+                            exit_leg(pos, i, pos["remaining_size"], float(c[i]), "ema_exit")
+                            close_position(pos, i)
+                            position = None
                     if position is not None and ctx["exit_close_in_profit"] and sign * (c[i] - pos["entry_fill"]) > 0:
                         exit_leg(pos, i, pos["remaining_size"], float(c[i]), "close_in_profit")
                         close_position(pos, i)
@@ -894,7 +1105,12 @@ def buy_and_hold(ctx: dict[str, Any], start_idx: int, end_idx: int) -> dict[str,
     with np.errstate(divide="ignore", invalid="ignore"):
         dd = np.where(peaks > 0, (peaks - full) / peaks, 0.0)
     max_dd = float(np.max(dd)) if len(dd) else 0.0
-    annualized = float((final / initial) ** (1.0 / years) - 1.0) if final > 0 and years > 0 else None
+    annualized = None
+    if final > 0 and years > 0:
+        try:
+            annualized = float((final / initial) ** (1.0 / years) - 1.0)
+        except OverflowError:
+            annualized = None
     return {
         "label": "buy_and_hold",
         "entry_ts": idx[start_idx].isoformat(),

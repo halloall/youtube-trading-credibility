@@ -7,7 +7,8 @@ rule_source: quoted
 asset: null
 timeframe: 15m
 blocker: rule
-blocked_reason: No existing backtest entry block matches the claim entry rule (price_action / HIGH).
+blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+direction_source: quoted
 notes:
 - And then the stop would be above the high of those candles. And then of course on the other one moving in the other direction
   here coming after a red I would enter about 50% right here. This would be my long entry stop between the low. Now if you
