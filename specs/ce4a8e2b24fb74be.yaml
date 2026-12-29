@@ -1,0 +1,61 @@
+claim_id: ce4a8e2b24fb74be
+channel: 投机实验室
+title: '这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易'
+source_url: https://www.youtube.com/watch?v=_sMLV6bSS6s
+source_type: video
+status: no_signal
+signal_count: 0
+rule_source: mixed
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: breakout
+  basis: 'Cluster representative rule: 就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效 Plain default 20-bar breakout lookback
+    when the claim gives no number.'
+  lookback: 20
+  level: low
+- block: support_resistance
+  basis: 'Cluster representative rule: 就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效 Plain default 20-bar swing-pivot lookback.'
+  lookback: 20
+  level: support
+  mode: bounce
+- block: breakout
+  basis: 'Cluster representative rule: 但是有个基本原则 就是所有的突破 都要当成真突破去做 不要去猜这是真突还是假突 市场可能一年就一两波 Plain default 20-bar breakout lookback
+    when the claim gives no number.'
+  lookback: 20
+  level: high
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损 Plain default: signal-bar
+    extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈 Plain default target: 2R because
+    the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 2.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.

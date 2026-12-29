@@ -1,6 +1,6 @@
 # Forward-return scoring
 
-Generated: 2026-12-29T08:28:23+00:00
+Generated: 2026-12-29T08:38:33+00:00
 Price data through: 2026-12-28
 
 **Fees:** No fees or slippage are applied to forward returns.
@@ -19,20 +19,20 @@ A horizon with fewer than **30** scored calls is too small to mean anything. The
 
 ## Input counts
 
-- `claims_total`: 5525
-- `directional_claims`: 2190
-- `directional_with_stored_asset`: 368
-- `directional_without_stored_asset`: 1822
-- `directional_missing_source_date`: 38
-- `eligible_claims`: 330
-- `eligible_calls`: 375
+- `claims_total`: 5759
+- `directional_claims`: 2306
+- `directional_with_stored_asset`: 431
+- `directional_without_stored_asset`: 1875
+- `directional_missing_source_date`: 90
+- `eligible_claims`: 341
+- `eligible_calls`: 386
 - `multi_asset_claims`: 40
-- `scored_calls_by_horizon`: 1w=359, 1m=293, 1q=171, 1y=47
-- `date_source_split`: claim=128, video=247, post=0, none=38 (none = excluded claims with a stored asset but no date source)
+- `scored_calls_by_horizon`: 1w=362, 1m=293, 1q=171, 1y=47
+- `date_source_split`: claim=139, video=247, post=0, none=90 (none = excluded claims with a stored asset but no date source)
 - Directional claims with a stored asset but no source date, by channel:
   - The Inner Circle Trader: 5
-  - 投机实验室: 9
-  - 罗尼交易指南: 24
+  - 投机实验室: 14
+  - 罗尼交易指南: 71
 
 ## Per channel
 
@@ -99,11 +99,11 @@ A horizon with fewer than **30** scored calls is too small to mean anything. The
 | 1 quarter (63 trading days) | 64 | 46.9% | +1.72% | +0.00% | 121 open | Approximate t-like statistic = 2.82 from 64 scored calls; this is a rough signal, not proof. |
 | 1 year (252 trading days) | 3 | 0.0% | +0.00% | +0.00% | 182 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
 
-### 罗尼交易指南 (22 calls)
+### 罗尼交易指南 (33 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 10 | 40.0% | -2.03% | -2.08% | 6 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: only 10 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 7 | 14.3% | -3.41% | -4.77% | 9 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: only 7 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 0 | — | — | — | 16 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 16 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 13 | 46.2% | -1.85% | -2.08% | 14 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: only 13 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 7 | 14.3% | -3.41% | -4.77% | 20 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: only 7 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 27 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 27 open, 6 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |

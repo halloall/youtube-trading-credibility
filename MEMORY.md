@@ -2,6 +2,14 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-29 (Next no-spec batch: 8 new specs, tested claims 16 -> 19)
+
+- Batch selection: current clusters file has 151 clusters (116 without a spec). Only 12 no-spec clusters were expressible with existing blocks; all are 投机实验室. Applied same cap (top 8 per channel, up to 20 overall) to select 8 specs: `e51a061daccde2a2`, `934503589fb9492a`, `f4e64b9a6d77dce8`, `458bc40e7e2b9c42`, `16de0bd7621a1d1e`, `8477b0908b514df5`, `44180427e6edbc57`, `ce4a8e2b24fb74be`. Other channels' no-spec clusters need missing data, index-inclusion calendar, order flow or discretionary judgement; no new data sources and no new blocks were added.
+- Results (200 random runs, same costs/stops/1% risk): `e51a061daccde2a2` QQQ 1d long 45 trades -9.38% pctl 0.20 counted (score 34.54); `f4e64b9a6d77dce8` BTC-USD 1d both 51 trades +0.98% pctl 0.65 counted (score 42.37); `16de0bd7621a1d1e` BTC-USD 4h long 507 trades +84.04% pctl 0.78 counted (score 45.29); `44180427e6edbc57` BTC-USD 4h both 1 trade +1.54% pctl 0.825 not counted (<20 trades); `458bc40e7e2b9c42` BTC-USD 4h short no_signal (0 trades); `ce4a8e2b24fb74be` BTC-USD 1d both no_signal (0 trades).
+- Blocked new specs: `934503589fb9492a` (BTC 5m, discretionary stable pullback/first divergence/leader/box-top 3% conditions), `8477b0908b514df5` (QQQ 5m, order-flow imbalance/IVB signals not in engine). Unselected expressible no-spec clusters due per-channel cap: `fe0a406f1e5cf480`, `e7d3fe95a2d1caa4`, `06c48249a8651d8e`, `ae6d1e89509f7e62`.
+- Summary now 51 specs = 23 done, 4 no_signal, 24 blocked; multiple-testing count 23 (was 19). Tested claims: QS 5, 投机实验室 11 (was 8), 罗尼 3, other 5 channels 0 (total 19, was 16); counted trades 10,196 (was 9,593). Bands: QS black 18.35, 投机实验室 black 13.52, 罗尼交易指南 black 6.95, five channels gray; thresholds unchanged.
+- Rebuilt scorecards, forward calls (386 eligible calls; 5,759 claims checked) and site (39 pages). TODO ticked for the 4-hour whisper schedule and GLD/USO daily series. Full pytest passed. Git push went through the connected GitHub integration temp workflow with pull --rebase before push (no local git credentials); youtube-backfill.yml and youtube data untouched.
+
 ## 2026-12-29 (Unblock 27 blocked specs: 6 blocks, GLD/USO daily, 5 new results)
 
 - Wrote `docs/backtest-status.md` with all 27 previously blocked specs grouped by cause (id, channel, one-line claim, exact missing piece, state after pass).

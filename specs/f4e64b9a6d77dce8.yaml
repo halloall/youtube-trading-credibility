@@ -1,0 +1,57 @@
+claim_id: f4e64b9a6d77dce8
+channel: 投机实验室
+title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
+source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: macd_triple_divergence
+  basis: 'Cluster representative rule: 的不同颜色柱体变化就会被忽略 设置为0的时候就是之 前的连续背离状态 非常灵活 接着说入场时机 Plain default MACD parameters 12/26/9
+    because the claim gives no numbers.'
+  fast: 12
+  slow: 26
+  signal: 9
+  confirmation_bars: 2
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 也要立即止损 止盈位置要根据行情走势 使用波浪理论或其他技术形态判断 也有有效期，最好是相应级别的15—50 根K线 Plain default target:
+    2R because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 4.'
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.

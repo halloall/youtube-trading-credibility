@@ -1,6 +1,31 @@
-# Blocked backtest specs and unlock report (2026-12-29)
+# Backtest status and blocked-spec reports (2026-12-29)
 
-Current totals from `data/backtest/summary.json`: **43 specs** = **19 done**, **2 no signal**, **22 blocked**. This pass ran the **5 specs** that became ready; the other **22** stay blocked. The table below lists all **27 specs that were blocked before this pass**, grouped by cause, with the exact missing piece and the state after this pass.
+## Current status after the second batch
+
+`data/backtest/summary.json`: **51 specs** = **23 done**, **4 no signal**, **24 blocked**, **0 not run**. Multiple-testing count: **23** (was 19).
+
+Tested claims by channel (from `data/scorecards/index.json`, specs with status done, at least 20 trades and not duplicates): Quantified Strategies 5, 投机实验室 11 (was 8), 罗尼交易指南 3, The Rumers 0, The Algorithmic Advantage 0, Algomatic Trading Database 0, HangukQuant Research 0, PyQuant News 0. Total tested claims: **19** (was 16). Total counted trades: **10,196** (was 9,593).
+
+### Second batch: clusters with no spec yet
+
+The stored cluster file has **151 clusters** (116 with no spec). Only **12** of those no-spec clusters had a rule that the current engine blocks can express. All 12 are from 投机实验室; the other channels' no-spec clusters need missing data, an index-inclusion calendar, order flow or discretionary judgement. I applied the same cap as before (top 8 per channel, up to 20 overall) to the expressible clusters, so the batch is **8 specs, all 投机实验室**.
+
+| Spec id | Asset / timeframe | Side | Status | One-line result or reason |
+| --- | --- | --- | --- | --- |
+| `e51a061daccde2a2` | QQQ 1d | long | done | 45 trades, -9.38% return, random percentile 0.20; counted (score 34.54). |
+| `f4e64b9a6d77dce8` | BTC-USD 1d | both | done | 51 trades, +0.98% return, random percentile 0.65; counted (score 42.37). |
+| `16de0bd7621a1d1e` | BTC-USD 4h | long | done | 507 trades, +84.04% return, random percentile 0.78; counted (score 45.29). |
+| `44180427e6edbc57` | BTC-USD 4h | both | done | 1 trade, +1.54% return, random percentile 0.825; **not counted** (fewer than 20 trades). |
+| `458bc40e7e2b9c42` | BTC-USD 4h | short | no_signal | 0 signals, 0 trades; combined entry conditions produced no signal. |
+| `ce4a8e2b24fb74be` | BTC-USD 1d | both | no_signal | 0 signals, 0 trades; combined long/short breakout and support conditions produced no signal. |
+| `934503589fb9492a` | BTC 5m | long | blocked | Pullback entry relies on discretionary `stable pullback`, `first divergence`, `leader`, `not too high` and box-top 3% conditions; a fixed 20-bar swing pullback would guess. |
+| `8477b0908b514df5` | QQQ 5m | both | blocked | Entry needs order-flow imbalance/IVB signals; the engine has no order-flow block, and a generic pullback block would guess. |
+
+Four other expressible no-spec clusters were not selected because the per-channel cap of 8 was full: `fe0a406f1e5cf480`, `e7d3fe95a2d1caa4`, `06c48249a8651d8e`, `ae6d1e89509f7e62`. They remain without specs.
+
+### Earlier blocked-spec report
+
+Before the first unlock pass, **27 specs** were blocked. The table below lists those 27 grouped by cause, with the exact missing piece and the state after the first pass. The **22** that stayed blocked are still blocked now; the second batch added 2 more blocked specs above, for **24 blocked** total.
 
 ## 1. Rule is not executable (no action or numeric definition) — 6 specs
 

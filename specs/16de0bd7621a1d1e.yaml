@@ -1,0 +1,50 @@
+claim_id: 16de0bd7621a1d1e
+channel: 投机实验室
+title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
+source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 4h
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: breakout
+  basis: 'Cluster representative rule: 第三步是入场选择 选定币种之后 有三种入场方式比较好用 第一种是突破开仓 震荡行情 一定不能做 Plain default 20-bar breakout lookback
+    when the claim gives no number.'
+  lookback: 20
+  level: high
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 000美金 甚至达到最终目标156 Plain default target: 2R because the claim gives a relative
+    price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 3.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.

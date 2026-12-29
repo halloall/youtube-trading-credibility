@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:28:23+00:00",
+  "generated_at": "2026-12-29T08:38:33+00:00",
   "price_data_through": "2026-12-28",
   "horizons": [
     {
@@ -31,22 +31,22 @@
     "crypto": "BTC-USD"
   },
   "date_source_split": {
-    "claim": 128,
+    "claim": 139,
     "video": 247,
     "post": 0,
-    "none": 38
+    "none": 90
   },
   "input_counts": {
-    "claims_total": 5525,
-    "directional_claims": 2190,
-    "directional_with_stored_asset": 368,
-    "directional_without_stored_asset": 1822,
-    "directional_missing_source_date": 38,
-    "eligible_claims": 330,
-    "eligible_calls": 375,
+    "claims_total": 5759,
+    "directional_claims": 2306,
+    "directional_with_stored_asset": 431,
+    "directional_without_stored_asset": 1875,
+    "directional_missing_source_date": 90,
+    "eligible_claims": 341,
+    "eligible_calls": 386,
     "multi_asset_claims": 40,
     "scored_calls_by_horizon": {
-      "1w": 359,
+      "1w": 362,
       "1m": 293,
       "1q": 171,
       "1y": 47
@@ -55,8 +55,8 @@
   "excluded": {
     "missing_source_date_by_channel": {
       "The Inner Circle Trader": 5,
-      "投机实验室": 9,
-      "罗尼交易指南": 24
+      "投机实验室": 14,
+      "罗尼交易指南": 71
     },
     "missing_source_date_note": "Directional claims with a stored asset and no claim date, no source video upload date, and no blog/Telegram post date are not scored. The none count in date_source_split is the number of these excluded claims."
   },
@@ -589,31 +589,31 @@
     {
       "name": "罗尼交易指南",
       "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
-      "calls": 22,
+      "calls": 33,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 10,
-          "scored_calls": 10,
-          "open_calls": 6,
+          "n": 13,
+          "scored_calls": 13,
+          "open_calls": 14,
           "no_next_bar_calls": 6,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.4,
-          "average_excess_return": -0.020264796431085686,
+          "hit_rate": 0.46153846153846156,
+          "average_excess_return": -0.018501629786029147,
           "median_excess_return": -0.020782245964600432,
-          "average_raw_return": 0.012392224402285401,
-          "median_raw_return": -0.0024315893737604233,
-          "t_like": -5.326826322411098,
+          "average_raw_return": 0.014805395491136361,
+          "median_raw_return": 0.020274612367508604,
+          "t_like": -5.644100616425777,
           "small_sample": true,
-          "confidence_note": "Too small to mean anything: only 10 scored calls at this horizon (minimum 30)."
+          "confidence_note": "Too small to mean anything: only 13 scored calls at this horizon (minimum 30)."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
           "n": 7,
           "scored_calls": 7,
-          "open_calls": 9,
+          "open_calls": 20,
           "no_next_bar_calls": 6,
           "missing_benchmark_calls": 0,
           "hit_rate": 0.14285714285714285,
@@ -630,7 +630,7 @@
           "trading_days": 63,
           "n": 0,
           "scored_calls": 0,
-          "open_calls": 16,
+          "open_calls": 27,
           "no_next_bar_calls": 6,
           "missing_benchmark_calls": 0,
           "hit_rate": null,
@@ -647,7 +647,7 @@
           "trading_days": 252,
           "n": 0,
           "scored_calls": 0,
-          "open_calls": 16,
+          "open_calls": 27,
           "no_next_bar_calls": 6,
           "missing_benchmark_calls": 0,
           "hit_rate": null,

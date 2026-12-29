@@ -1,0 +1,58 @@
+claim_id: e51a061daccde2a2
+channel: 投机实验室
+title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
+source_url: https://www.youtube.com/watch?v=80Opy64nU8E
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: macd_triple_divergence
+  basis: 'Cluster representative rule: 快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 Plain default MACD parameters
+    12/26/9 because the claim gives no numbers.'
+  fast: 12
+  slow: 26
+  signal: 9
+  confirmation_bars: 2
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 Plain default target:
+    2R because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 9.'
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- RSI divergence mention ignored because it has no numeric threshold.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- RSI divergence mention ignored because it has no numeric threshold.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
