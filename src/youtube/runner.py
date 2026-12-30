@@ -1279,7 +1279,10 @@ class Fetcher:
             # Audio download or whisper gave no transcript this time (for example the free
             # proxy pool found no working proxy).  Keep the captions-off or blocked row
             # queued so a later run retries it; do not turn it into a terminal unavailable row.
-            kept_status = row.get("transcript_status") if row.get("transcript_status") in ("pending", "unavailable") else "unavailable"
+            if row.get("transcript_reason") == "no_captions":
+                kept_status = row.get("transcript_status") if row.get("transcript_status") in ("pending", "unavailable") else "unavailable"
+            else:
+                kept_status = row.get("transcript_status") if row.get("transcript_status") in ("pending", "failed") else "pending"
             update = {
                 "video_id": video_id,
                 "channel_id": channel.id,
@@ -1396,6 +1399,17 @@ class Fetcher:
                 )
                 if audio_path is not None:
                     used_proxy = True
+                    # Keep the verified audio at the top of the cache workdir so a
+                    # later run can reuse it after an interrupted transcription.
+                    src = Path(audio_path)
+                    if src.parent != workdir:
+                        target = workdir / src.name
+                        try:
+                            shutil.move(str(src), str(target))
+                            shutil.rmtree(src.parent, ignore_errors=True)
+                            audio_path = target
+                        except OSError:
+                            pass
                 elif (
                     self.source == "whisper"
                     and row.get("transcript_reason") != "captions_blocked"
