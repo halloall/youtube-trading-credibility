@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T00:54:39Z",
+  "updated_at": "2026-12-30T01:09:15Z",
   "schema": {
     "catalog": "data/youtube/catalog.jsonl (one JSON row per known video, no transcript text)",
     "transcripts": "data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl (published month, UTC)",
@@ -412,8 +412,8 @@
   },
   "last_run": {
     "command": "backfill",
-    "started_at": "2026-12-30T00:54:28Z",
-    "finished_at": "2026-12-30T00:54:31Z",
+    "started_at": "2026-12-30T01:09:05Z",
+    "finished_at": "2026-12-30T01:09:10Z",
     "params": {
       "channel": "UC8RPLwZ7_EgF4kR0KlBQEOQ,UCE07m5dviDYGkJsnvXJNvBg,UC0kZJEdb71gpMuJ9q04WyYg,UCZrzu9pvaTEvxITTATBq2fQ,UCxrzgR-F4jG2ISilVvAZZkA,UCQ_ur3qOQhzPLpX5zNk9lWQ,UC04-HvUvHG4hpMnQx07ObYQ,UCph2WI_i_AVpsxsDfSZ3w6w,UCBUH38E0ngqvmTqdchWunwQ",
       "months": 12,
@@ -434,7 +434,7 @@
       "webdl_monthly_cap": 500,
       "proxy_max_tries": 8,
       "proxy_pool_size": 120,
-      "cutoff": "2025-12-30T00:54:28Z"
+      "cutoff": "2025-12-30T01:09:05Z"
     },
     "totals": {
       "transcripts_new": 0,
@@ -455,17 +455,17 @@
       "tubealfred_errors": 0,
       "no_captions": 0,
       "unavailable_videos": 0,
-      "failed": 53,
+      "failed": 0,
       "blocked_errors": 0,
       "rate_limited_errors": 0,
-      "attempts": 53,
+      "attempts": 0,
       "rss_new": 0,
-      "remaining_backlog": 966
+      "remaining_backlog": 1066
     },
     "blocked": false,
     "rate_limited": false,
-    "stop_kind": "failures",
-    "stop_reason": "Stopped after 53 consecutive failures (apify error: Apify returned no dataset row for this video)",
+    "stop_kind": "apify_credits",
+    "stop_reason": "Apify run budget reached (credits: Free monthly allowance reached for this Actor. This run returned no results because the allowance was already used up. Free Apify accounts get $2.00 of usage on): spent 0/150 runs this run, 699/1800 this month",
     "channels": {
       "UC8RPLwZ7_EgF4kR0KlBQEOQ": {
         "rss_entries": 15,
@@ -489,13 +489,13 @@
         "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
-        "failed": 1,
+        "failed": 0,
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 1,
-        "remaining_backlog": 281,
+        "attempts": 0,
+        "remaining_backlog": 295,
         "done_scanning": false
       },
       "UCE07m5dviDYGkJsnvXJNvBg": {
@@ -526,7 +526,7 @@
         "skipped_cached": 0,
         "skipped_old": 0,
         "attempts": 0,
-        "remaining_backlog": 32,
+        "remaining_backlog": 46,
         "done_scanning": false
       },
       "UC0kZJEdb71gpMuJ9q04WyYg": {
@@ -551,13 +551,13 @@
         "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
-        "failed": 9,
+        "failed": 0,
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 9,
-        "remaining_backlog": 90,
+        "attempts": 0,
+        "remaining_backlog": 104,
         "done_scanning": false
       },
       "UCZrzu9pvaTEvxITTATBq2fQ": {
@@ -582,13 +582,13 @@
         "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
-        "failed": 13,
+        "failed": 0,
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 13,
-        "remaining_backlog": 17,
+        "attempts": 0,
+        "remaining_backlog": 30,
         "done_scanning": false
       },
       "UCxrzgR-F4jG2ISilVvAZZkA": {
@@ -613,14 +613,14 @@
         "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
-        "failed": 15,
+        "failed": 0,
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 15,
-        "remaining_backlog": 0,
-        "done_scanning": true
+        "attempts": 0,
+        "remaining_backlog": 1,
+        "done_scanning": false
       },
       "UCQ_ur3qOQhzPLpX5zNk9lWQ": {
         "rss_entries": 15,
@@ -644,13 +644,13 @@
         "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
-        "failed": 1,
+        "failed": 0,
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 1,
-        "remaining_backlog": 24,
+        "attempts": 0,
+        "remaining_backlog": 37,
         "done_scanning": false
       },
       "UC04-HvUvHG4hpMnQx07ObYQ": {
@@ -675,13 +675,13 @@
         "tubealfred_errors": 0,
         "no_captions": 0,
         "unavailable_videos": 0,
-        "failed": 14,
+        "failed": 0,
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
         "skipped_old": 0,
-        "attempts": 14,
-        "remaining_backlog": 70,
+        "attempts": 0,
+        "remaining_backlog": 83,
         "done_scanning": false
       },
       "UCph2WI_i_AVpsxsDfSZ3w6w": {
@@ -710,10 +710,10 @@
         "blocked_errors": 0,
         "rate_limited_errors": 0,
         "skipped_cached": 0,
-        "skipped_old": 1,
+        "skipped_old": 0,
         "attempts": 0,
-        "remaining_backlog": 104,
-        "done_scanning": true
+        "remaining_backlog": 109,
+        "done_scanning": false
       },
       "UCBUH38E0ngqvmTqdchWunwQ": {
         "rss_entries": 15,
@@ -743,7 +743,7 @@
         "skipped_cached": 0,
         "skipped_old": 0,
         "attempts": 0,
-        "remaining_backlog": 348,
+        "remaining_backlog": 361,
         "done_scanning": false
       }
     },
@@ -775,13 +775,13 @@
       "batch_calls": 1,
       "transcripts": 0,
       "no_captions": 0,
-      "errors": 53,
+      "errors": 1,
       "requests": 53,
       "estimated_cost_usd": 0.0,
       "estimated_cost_this_month_usd": 1.9292,
-      "stop_reason": "",
-      "started_at": "2026-12-30T00:54:32Z",
-      "finished_at": "2026-12-30T00:54:38Z"
+      "stop_reason": "credits: Free monthly allowance reached for this Actor. This run returned no results because the allowance was already used up. Free Apify accounts get $2.00 of usage on",
+      "started_at": "2026-12-30T01:09:11Z",
+      "finished_at": "2026-12-30T01:09:14Z"
     },
     "supadata": {
       "enabled": false,
