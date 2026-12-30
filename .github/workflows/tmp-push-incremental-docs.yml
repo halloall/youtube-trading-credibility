@@ -1,0 +1,169 @@
+name: Temporary push (incremental docs)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmp-push-incremental-docs
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Write docs and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          from pathlib import Path
+
+          new_doc = '''# Incremental backtest batch runner
+
+The nightly workflow `.github/workflows/backtest-incremental.yml` runs at 11:30 UTC,
+after the 10:00 UTC claims update, so new testable claims are picked up the same day.
+It uses one job (35-minute timeout), no secrets and no paid spend. Its concurrency
+group `backtest-pipeline` is shared with the manual `.github/workflows/backtest.yml`
+workflow, so only one heavy backtest job runs at a time. The runner's default wall
+cap is 25 minutes (`--max-wall-minutes`, also a `workflow_dispatch` input); specs
+not reached inside the cap stay ready and are finished at the start of the next
+batch before any new clusters are selected.
+
+## Selection and limits
+
+`scripts/backtest/incremental.py` calls `src/backtest/incremental.py`. Existing
+limits from `src/backtest/priority.py` are reused without change:
+
+- `BATCH_CAP = 40` new specs per run.
+- `NON_CREDIBLE_PER_CHANNEL_CAP = 8` new specs per non-credible creator per run.
+- Credible creators (forward red or backtest gray/red band, per
+  `docs/test-priority.md`) have no per-channel cap.
+- Priority order, black-band repeat holdback and coverage checks come from the
+  existing `build_queue` and `select_top_clusters` policy.
+
+The runner bootstraps state from every existing spec and result first. It skips
+any cluster covered by an existing spec, a state cluster id, or any state member
+claim id. Specs are built with `scripts/backtest/make_specs.py`; blocked specs
+are recorded, ready specs are run with the existing engine, then
+`data/backtest/summary.json`, the results index and scorecards (only when at
+least one spec ran) are refreshed. If nothing is new and no ready spec is
+pending, the run is a no-op and writes nothing.
+
+## State and results index
+
+- `data/backtest/incremental_state.json` (schema `backtest-incremental-state-v1`)
+  records per-claim and per-cluster records: cluster id, spec path, status
+  (`done`, `no_signal`, `blocked`, `not_run`, `error`), `tested` flag and run
+  timestamps. A tested claim is never tested twice, even if its cluster id changes.
+- `data/backtest/results_index.parquet` has one row per spec (including blocked
+  and not-run specs, with nullable metrics), compressed with zstd level 17.
+  Columns: `claim_id`, `cluster_id`, `channel`, `spec_path`, `run_status`,
+  `trades`, `trades_2bp`, `win_rate_5bp`, `profit_factor_5bp`,
+  `total_return_5bp`, `max_drawdown_5bp`, `random_control_percentile_5bp`,
+  `in_sample_return_5bp`, `out_of_sample_return_5bp`, `profit_factor_2bp`,
+  `total_return_2bp`, `max_drawdown_2bp`, `random_control_percentile_2bp`,
+  `in_sample_return_2bp`, `out_of_sample_return_2bp`, `generated_at`.
+
+After the first run the index has **245 rows** in **24,745 bytes**.
+
+## First batch (2026-12-30)
+
+Actions run `52790279791` succeeded; data commit `08ca2aae`.
+
+- Waiting before: **175 clusters**, all non-credible `投机实验室`.
+- Picked: **8 clusters / 24 claims** (`03f9535c9f3f7d33` and 7 others).
+- Created: **8 specs** = **7 blocked** (rule) + **1 ready**.
+- Ran: **1 spec**, `03f9535c9f3f7d33` (QQQ 1d long): 776 trades, PF 0.945 at
+  5 bp / 1.028 at 2 bp, return -19.98% / +11.33%, max drawdown 53.14% / 49.39%,
+  random-control percentile 29.0%, in-sample -27.05% / -8.60%, out-of-sample
+  +9.36% / +21.43%.
+- Summary: **245 specs = 105 done, 2 no signal, 138 blocked, 0 not run**.
+- State: 245 claims / 232 clusters. Waiting after: **167 clusters**.
+
+### Scorecards at 5 bp and 2 bp
+
+Band totals are unchanged at both cost levels: 6 black, 6 gray, 0 red before and
+after. Changed rows:
+
+| Channel | Tested claims | Trades | Score 5 bp | Band 5 bp | Score 2 bp | Band 2 bp |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| 投机实验室 | 22 -> 23 | 26,513 -> 27,289 | 0.00 -> 0.00 | black -> black | 0.00 -> 0.00 | black -> black |
+| PyQuant News | 8 -> 8 | 3,510 -> 3,510 | 21.65 -> 21.62 | black -> black | 26.11 -> 26.08 | black -> black |
+
+PyQuant News moved slightly only because multiple-testing attempts N went from
+104 to 105. The other 10 channels are unchanged at both cost levels.
+
+## Tests
+
+`tests/test_backtest_incremental.py` covers the 40/8 caps and credible-creator
+policy, state skipping a tested claim after a cluster id change, spec creation
+and ready execution, no-op re-run with unchanged file hashes, wall-cap deferral
+and pending resume, and index schema/values/zstd compression.
+'''
+          Path("docs/backtest-incremental.md").write_text(new_doc, encoding="utf-8")
+
+          todo = Path("TODO.md")
+          t = todo.read_text(encoding="utf-8")
+          old = "- [ ] Nightly or weekly batch runner that tests all new claims and stores results in a results index"
+          new = "- [x] Nightly incremental batch runner (`backtest-incremental.yml`, 11:30 UTC, 25 min wall cap, shared `backtest-pipeline` lock) with state file `data/backtest/incremental_state.json` and zstd-17 index `data/backtest/results_index.parquet`; first run picked 8 clusters / 24 claims, created 8 specs (7 blocked, 1 ready), ran 1 spec (`03f9535c9f3f7d33`, 776 trades), index 245 rows / 24,745 bytes, summary 245 = 105 done, 2 no_signal, 138 blocked; bands unchanged at 5 bp and 2 bp (6 black / 6 gray). 167 waiting clusters remain (8 per night)"
+          if old in t:
+              todo.write_text(t.replace(old, new, 1), encoding="utf-8")
+
+          memory = Path("MEMORY.md")
+          m = memory.read_text(encoding="utf-8")
+          marker = "## 2026-12-30 (Incremental nightly backtest runner:"
+          if marker not in m:
+              entry = '''## 2026-12-30 (Incremental nightly backtest runner: first batch 8 clusters / 24 claims, 8 specs, 1 run; index 245 rows zstd:17; bands unchanged)
+
+- Read `AGENTS.md`, `MEMORY.md`, `TODO.md` and `docs/test-priority.md`; rebased on `origin/main` before start and again before push. No cap, threshold, cost or band setting changed (`BATCH_CAP=40`, `NON_CREDIBLE_PER_CHANNEL_CAP=8`, credible-creator policy unchanged); no paid spend; `src/claims` and `docs/claims.md` untouched.
+- Added `src/backtest/incremental.py`, CLI `scripts/backtest/incremental.py`, offline tests `tests/test_backtest_incremental.py` (5 tests: 40/8 caps and credible creators uncapped, state skips a tested claim after cluster id change, spec creation/run/no-op hash check, wall-cap deferral and pending resume, index schema/values/zstd), and `.github/workflows/backtest-incremental.yml` (nightly 11:30 UTC after claims-daily 10:00 UTC; one job, 35 min timeout, default 25 min wall cap; `workflow_dispatch` input `max_wall_minutes`; shared `backtest-pipeline` concurrency group with `.github/workflows/backtest.yml`). Runner finishes pending ready specs before selecting new clusters; wall-capped specs defer to the next batch; state `data/backtest/incremental_state.json` (schema v1, 245 claims / 232 clusters); index `data/backtest/results_index.parquet` (one row per spec including blocked/not-run, 21 columns, 245 rows, 24,745 bytes, zstd level 17).
+- First run: workflow_dispatch run **52790279791** succeeded on `156e487d`; data commit **`08ca2aae`**: 175 waiting clusters (all non-credible `投机实验室`) -> picked **8 clusters / 24 claims**; created **8 specs** (7 blocked rule, 1 ready); **ran 1 spec** `03f9535c9f3f7d33` (QQQ 1d long): 776 trades, PF 0.9445 at 5 bp / 1.0281 at 2 bp, return -19.98% / +11.33%, max DD 53.14% / 49.39%, random pctl 29.0%, IS -27.05% / -8.60%, OOS +9.36% / +21.43%. Summary **245 specs = 105 done, 2 no_signal, 138 blocked, 0 not_run**; results index **245 rows / 24,745 bytes**; 167 waiting clusters remain (all `投机实验室`).
+- Scorecards at both cost levels (rules unchanged): band counts unchanged (5 bp and 2 bp each 6 black, 6 gray, 0 red before and after). `投机实验室` stayed black with 0.00 / 0.00, tested claims 22 -> 23, trades 26,513 -> 27,289; PyQuant News stayed black, score 21.65 -> 21.62 at 5 bp and 26.11 -> 26.08 at 2 bp (multiple-testing N 104 -> 105), 8 tested / 3,510 trades unchanged; other 10 channels unchanged. Site/data files committed by Actions: 8 specs, new result JSON/strategy card, summary, state, index, scorecards.
+- Owner decisions: at 8 non-credible specs per night the remaining 167 waiting clusters need about 21 more nightly runs; 7 of the 8 first-batch specs are blocked on rule gaps (only 1 ready). Caps were not changed; owner can decide whether pace or rule unblocking needs a separate piece. Docs: `docs/backtest-incremental.md`, `docs/backtest-status.md`, `TODO.md`, `MEMORY.md`.
+- Checks before push: full `.venv/bin/python -m pytest -q` exit 0 (450 passed); `.venv/bin/python scripts/validate.py --samples` exit 0 (samples 3 files/620 rows/0; daily 537/4,550,447/0; intraday 12/5,606,977/0). Pushed code via temporary branch `tmp-incremental-code` and temporary workflow, then deleted the temp workflow and branch in a cleanup commit (`156e487d`); no temp workflow remains on main. Docs pushed through a temporary workflow, then deleted that workflow in a second commit.
+
+'''
+              head = "# MEMORY.md\n\nLiving log of project state. Newest entries at the top.\n\n"
+              if head in m and m.count(head) == 1:
+                  m = m.replace(head, head + entry, 1)
+              else:
+                  m = head + entry + m[m.index(head) + len(head):]
+              memory.write_text(m, encoding="utf-8")
+
+          status = Path("docs/backtest-status.md")
+          s = status.read_text(encoding="utf-8")
+          old_head = "# Backtest status and blocked-spec reports (2026-12-30; surrounding-sentence context pass update)\n\n"
+          new_head = "# Backtest status and blocked-spec reports (2026-12-30; incremental batch runner update)\n\n## Incremental batch runner (2026-12-30): 245 specs = 105 done, 2 no signal, 138 blocked; index 245 rows\n\nNightly workflow `.github/workflows/backtest-incremental.yml` (11:30 UTC, 25 min wall cap, shared `backtest-pipeline` lock) ran its first batch in Actions run `52790279791` (data commit `08ca2aae`): **8 clusters / 24 claims** picked from 175 waiting clusters, **8 specs created** (7 blocked rule, 1 ready), **1 spec run** (`03f9535c9f3f7d33`, QQQ 1d long, 776 trades, PF 0.9445 at 5 bp / 1.0281 at 2 bp). `data/backtest/summary.json`: **245 specs = 105 done, 2 no_signal, 138 blocked, 0 not_run**. State: 245 claims / 232 clusters; **167 waiting clusters remain** (all `投机实验室`). Results index `data/backtest/results_index.parquet`: **245 rows / 24,745 bytes**, zstd level 17, 21 columns (claim id, cluster id, spec path, run status, trades, PF and 5 bp / 2 bp metrics). Scorecard bands unchanged at both cost levels (6 black, 6 gray, 0 red before and after); `投机实验室` stayed black 0.00 / 0.00 with 22 -> 23 tested claims and 26,513 -> 27,289 trades; PyQuant News stayed black with 21.65 -> 21.62 at 5 bp / 26.11 -> 26.08 at 2 bp (N 104 -> 105). Details and limits are in `docs/backtest-incremental.md`; the sections below are historical.\n\n"
+          if old_head in s:
+              status.write_text(s.replace(old_head, new_head, 1), encoding="utf-8")
+          PY
+          git add docs/backtest-incremental.md docs/backtest-status.md MEMORY.md TODO.md
+          if git diff --cached --quiet; then
+            echo "No docs changes to push."
+            exit 0
+          fi
+          git commit -m "docs: incremental backtest batch runner and first batch"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed incremental docs."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push incremental docs after 5 attempts"
+          exit 1
