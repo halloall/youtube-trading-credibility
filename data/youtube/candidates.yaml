@@ -1,92 +1,515 @@
-# Candidate channels from discovery (YouTube search, related channels, RSS, bio links).
+# Candidate channels from discovery (related channels, free blog/Substack feeds, channel pages).
 # Status: candidate only. The owner decides whether to promote any channel into channels.yaml.
-# 9 candidates were promoted into channels.yaml on 2026-12-29; 24 remain here.
+# rule_score = 0..4: asset, timeframe, entry, exit/stop found in free text; rule_evidence has quotes + links.
 candidates:
 - name: Algovibes
   id: UC87aeHqMrlR6ED0w2SVi5nw
   handle: '@Algovibes'
+  link: https://www.youtube.com/channel/UC87aeHqMrlR6ED0w2SVi5nw
   lang: en
   kind: day trading strategies, backtests
-  latest_upload: 2026-12-28
+  upload_count: 396
+  latest_upload: '2026-12-29'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Ethereum Crashed 50%. I Still Can't Break This Strategy.
+    url: https://www.youtube.com/watch?v=ybVxPVJVpdA
+    source: video_title
+    title: Ethereum Crashed 50%. I Still Can't Break This Strategy.
+    date: 1d ago
+  - component: timeframe
+    quote: 'ghts in the comments.
+
+
+      🔬 Want the full research? Every notebook, complete code, monthly research drops
+      — join the Algovibes Research Lab (link below).
+
+
+      ⚠️ Not financial advice. Videos on trading, c'
+    url: https://www.youtube.com/channel/UC87aeHqMrlR6ED0w2SVi5nw
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 106
+  source: candidate
 - name: TheOneLanceB
   id: UCzksXiC-Ju-DTIZmMiaOVfQ
   handle: '@TheOneLanceB'
+  link: https://www.youtube.com/channel/UCzksXiC-Ju-DTIZmMiaOVfQ
   lang: en
   kind: swing trading strategies
+  upload_count: 840
   latest_upload: 2026-12-28
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Optimal Trading Strategies for Each Stock Market Environment
+    url: https://www.youtube.com/watch?v=k39nAY4CBCU
+    source: video_title
+    title: Optimal Trading Strategies for Each Stock Market Environment
+    date: 3w ago
+  - component: timeframe
+    quote: How to Make Money with Funded Trader Programs ($100M Trader Explains)
+    url: https://www.youtube.com/watch?v=Iyk1G5qgt00
+    source: video_title
+    title: How to Make Money with Funded Trader Programs ($100M Trader Explains)
+    date: 10d ago
+  last_checked: '2026-12-30'
+  score: 116
+  source: candidate
+  written_sources:
+  - type: rss
+    url: https://theonelanceb.com/feed
+    free: free
+    posts_seen: 10
+  - type: rss
+    url: https://theonelanceb.com/rss
+    free: free
+    posts_seen: 10
+  x_accounts:
+  - https://x.com/TheOneLanceB
 - name: Louis Trading
   id: UCJJ2W0jG0SQPV4_z0wMjL8Q
   handle: '@LouisSMC'
+  link: https://www.youtube.com/channel/UCJJ2W0jG0SQPV4_z0wMjL8Q
   lang: zh-Hans
   kind: gold 1m strategy
-  latest_upload: 2026-12-16
+  upload_count: 457
+  latest_upload: '2026-12-30'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: entry
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: '欢迎来到我的YouTube频道！这里专注于 黄金日内交易（XAUUSD Day Trading），通过 M15 时间框架 精准把握市场节奏，结合
+      SMC（聪明钱概念）、支撑与阻力分析 以及 突破交易策略，打造 胜率高达80%的稳定系统。
+
+
+      我会带你深入学习：
+
+      * 如何'
+    url: https://www.youtube.com/channel/UCJJ2W0jG0SQPV4_z0wMjL8Q
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: '欢迎来到我的YouTube频道！这里专注于 黄金日内交易（XAUUSD Day Trading），通过 M15 时间框架 精准把握市场节奏，结合
+      SMC（聪明钱概念）、支撑与阻力分析 以及 突破交易策略，打造 胜率高达80%的稳定系统。
+
+
+      我会带你深入学习：
+
+      * 如何识别'
+    url: https://www.youtube.com/channel/UCJJ2W0jG0SQPV4_z0wMjL8Q
+    source: channel_description
+    title: channel description
+  - component: entry
+    quote: '撑与阻力分析 以及 突破交易策略，打造 胜率高达80%的稳定系统。
+
+
+      我会带你深入学习：
+
+      * 如何识别关键支撑与阻力区
+
+      * 判断趋势方向与突破信号
+
+      * 把握回调入场的最佳时机
+
+      * 建立高效稳定的交易计划，实现长期盈利
+
+
+      无论你是新手还是进阶交易者，这里都有最实战的黄金日内策略教学与市场实盘解析，帮助你掌握交易核心逻辑，在纽约盘中抓住爆发机会！
+
+
+      📅 每日更新最新黄金走势与交易思路，'
+    url: https://www.youtube.com/channel/UCJJ2W0jG0SQPV4_z0wMjL8Q
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 116
+  source: candidate
 - name: TradingLab
   id: UCCbv0qixG-cyokxEY3kELtg
   handle: '@TradingLabOfficial'
+  link: https://www.youtube.com/channel/UCCbv0qixG-cyokxEY3kELtg
   lang: en
   kind: price action strategies
+  upload_count: 247
   latest_upload: 2026-12-21
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Is Now a Good Time To Buy NVDA?
+    url: https://www.youtube.com/watch?v=w86EHCpH-W0
+    source: video_title
+    title: Is Now a Good Time To Buy NVDA?
+    date: 1mo ago
+  - component: timeframe
+    quote: Give Me 11 Minutes and You’ll Never Take a Bad Entry Again
+    url: https://www.youtube.com/watch?v=eNbEt7j4iyw
+    source: video_title
+    title: Give Me 11 Minutes and You’ll Never Take a Bad Entry Again
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  score: 106
+  source: candidate
 - name: LEI (TheMarketMemo)
   id: UCZyTcQHJGKkGeotf0vWA7Rg
   handle: '@TheMarketMemo'
+  link: https://www.youtube.com/channel/UCZyTcQHJGKkGeotf0vWA7Rg
   lang: zh-Hant
   kind: trend trading
-  latest_upload: 2026-12-26
+  upload_count: 84
+  latest_upload: '2026-12-27'
+  videos_last_12mo: 25
+  rule_signal: true
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: 'Investment Face-to-Face EP01: Investing for Working Professionals & Stock
+      Selection Logic | 3 Cor...'
+    url: https://www.youtube.com/watch?v=SF87DNiAuKA
+    source: video_title
+    title: 'Investment Face-to-Face EP01: Investing for Working Professionals & Stock
+      Selection Logic | 3 Cor...'
+    date: 10d ago
+  last_checked: '2026-12-30'
+  score: 98
+  source: candidate
+  x_accounts:
+  - https://x.com/TheMarketMemo
 - name: 阳光财经
   id: UC2I5em6UyBpQiO-8ZW0nV3w
   handle: '@SUNNYFINANCE'
+  link: https://www.youtube.com/channel/UC2I5em6UyBpQiO-8ZW0nV3w
   lang: zh-Hans
   kind: US stocks / macro research
-  latest_upload: 2026-12-25
+  upload_count: 1400
+  latest_upload: '2026-12-30'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: 美股2027机构交叉推荐的8只股。
+    url: https://www.youtube.com/watch?v=L7CBnJGmb4Q
+    source: video_title
+    title: 美股2027机构交叉推荐的8只股。
+    date: 1h ago
+  last_checked: '2026-12-30'
+  score: 94
+  source: candidate
+  x_accounts:
+  - https://x.com/sunnyfinance1
 - name: D的財富鏈
   id: UCVGYz_TsbJRiDykog88EFQg
   handle: '@DWealthChain'
+  link: https://www.youtube.com/channel/UCVGYz_TsbJRiDykog88EFQg
   lang: zh-Hant
   kind: US stock picks (AI theme)
-  latest_upload: 2026-12-26
+  upload_count: 210
+  latest_upload: '2026-12-26'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: 2027，必投资产排行榜！【D的财富链】｜美股投资
+    url: https://www.youtube.com/watch?v=6vpshMIfftw
+    source: video_title
+    title: 2027，必投资产排行榜！【D的财富链】｜美股投资
+    date: 4d ago
+  last_checked: '2026-12-30'
+  score: 96
+  source: candidate
 - name: mio来了
   id: UCnKF3a8uDDkLBc9V5hTTM6Q
   handle: '@投資入門必修課'
+  link: https://www.youtube.com/channel/UCnKF3a8uDDkLBc9V5hTTM6Q
   lang: zh-Hant
   kind: moving average strategy
-  latest_upload: 2026-12-24
+  upload_count: 130
+  latest_upload: '2026-12-25'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: entry
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: '簡單的方式，教你看懂 K線圖、蜡烛图、支撑壓力線、影線變化、趨勢判斷、量價分析，並結合 總體經濟與公司基本面，幫助你找到買入與賣出的最佳時機。
+
+
+      📈 內容涵蓋 股票市場、美股、ETF、比特幣（BTC）、以太坊（ETH） 等多種資產類別，適合投資新手與進階交易者。
+
+
+      我們會深入講解 三重底、雙頂雙底、頭肩頂、旗形、三角形、吞沒形態、烏雲蓋頂 等經典型態，也會分析 財報、產業趨勢、總體'
+    url: https://www.youtube.com/channel/UCnKF3a8uDDkLBc9V5hTTM6Q
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: '想知道目前有哪些合作平台，以及各家可以拿到什麼福利，歡迎加入 Mio  Discord 社群 查看最新資訊！
+
+
+
+      非常喜欢的一句话，与君共勉：
+
+      【残酷的真相】
+
+      每天，是选择努力一点点，
+
+      还是偷懒一点点，
+
+      这就是关键的分岔口。
+
+
+      (1 + 0.01)³⁶⁵ = 37.78
+
+      (1 - 0.01)³⁶⁵ = 0.026
+
+
+      每天只差 1%，
+
+      一年之后，差距就是 天壤之别。
+
+
+      只差1%，你会'
+    url: https://www.youtube.com/channel/UCnKF3a8uDDkLBc9V5hTTM6Q
+    source: channel_description
+    title: channel description
+  - component: entry
+    quote: 3種雙頂完整教學｜雙頂＋道氏理論＋流動性獵取，看懂假突破與做空時機｜輝達跌破166美元，88美元有可能嗎？BTC、輝達 NVDA 圖表分析
+    url: https://www.youtube.com/watch?v=CsO-ORKPvHE
+    source: video_title
+    title: 3種雙頂完整教學｜雙頂＋道氏理論＋流動性獵取，看懂假突破與做空時機｜輝達跌破166美元，88美元有可能嗎？BTC、輝達 NVDA 圖表分析
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  score: 118
+  source: candidate
+  x_accounts:
+  - https://x.com/miolaile
 - name: DayDreamCapital
   id: UCbn2JyNWYLa2Aw2ayU3yUIw
   handle: '@DayDreamCapital'
+  link: https://www.youtube.com/channel/UCbn2JyNWYLa2Aw2ayU3yUIw
   lang: zh-Hant
   kind: short-term trading guide
-  latest_upload: 2026-12-28
+  upload_count: 171
+  latest_upload: '2026-12-30'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: '賣點，用真實數據回測給你看
+
+      ・市場傳奇：巴菲特、查理·芒格、傑西·利弗莫爾、保羅·都鐸·瓊斯等投資人物紀錄片
+
+      ・大師語錄與專題：價值投資與交易心法的原文深讀
+
+      ・美股熱點｜大佬怎麼看：頂級基金經理、交易員的最新訪談片段與解讀
+
+
+      內容僅供教育與研究參考，不構成任何投資建議。
+
+
+      Investing legends, trading methods and market data, exp'
+    url: https://www.youtube.com/channel/UCbn2JyNWYLa2Aw2ayU3yUIw
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 96
+  source: candidate
 - name: 已泰
   id: UCLIFrck8EUhjRySvJAALa9Q
   handle: '@Yitalks'
+  link: https://www.youtube.com/channel/UCLIFrck8EUhjRySvJAALa9Q
   lang: zh-Hant
   kind: 5m intraday strategy (EMA + Williams fractals)
-  latest_upload: 2026-12-20
+  upload_count: 96
+  latest_upload: '2026-12-21'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: exit_or_stop
+  rule_score: 4
+  rule_evidence:
+  - component: asset
+    quote: '分享AI、出海与投资的思考
+
+
+      ⚠️免责声明： 内容仅供参考，非投资建议。请独立判断，风险自负，谨防诈骗。
+
+      期货和外汇交易包含重大风险，并非适合每位投资者。投资者有可能损失全部或更多的初始投资。风险资本是指在不会危及个人财务安全或生活方式的情况下可能损失的资金。只有风险资本才能用于交易，只有有足够风险资本的人才能考虑交易。过去的业'
+    url: https://www.youtube.com/channel/UCLIFrck8EUhjRySvJAALa9Q
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）
+    url: https://www.youtube.com/watch?v=f-YB3Qdw_EU
+    source: video_title
+    title: 【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）
+    date: 1y ago
+  - component: entry
+    quote: 【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）
+    url: https://www.youtube.com/watch?v=f-YB3Qdw_EU
+    source: video_title
+    title: 【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）
+    date: 1y ago
+  - component: exit_or_stop
+    quote: 【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）
+    url: https://www.youtube.com/watch?v=f-YB3Qdw_EU
+    source: video_title
+    title: 【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）
+    date: 1y ago
+  last_checked: '2026-12-30'
+  score: 126
+  source: candidate
 - name: Zac美股笔记
   id: UCawshLsWXrFnYhAlnmn0h2A
   handle: '@Zac-Stock-Journal'
+  link: https://www.youtube.com/channel/UCawshLsWXrFnYhAlnmn0h2A
   lang: zh-Hans
   kind: US stock picks / levels
-  latest_upload: 2026-12-27
+  upload_count: 117
+  latest_upload: '2026-12-28'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: '现年57岁却只入市三年多的美股新手，分享学习美股投资的心得。
+
+
+      Zac，1969年生人。生于北京，现居新加坡。离退休的日子不远了，退休后干什么呢？学学美股投资和交易是个不错的选项，坐在家里就能做，也不耗费体力，还能赚钱。
+
+
+      2022年底买了人生第一张'
+    url: https://www.youtube.com/channel/UCawshLsWXrFnYhAlnmn0h2A
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 96
+  source: candidate
 - name: Raghee Horner
   id: UC8YRFsqXIjtDIpfpfqyC0hg
   handle: '@ragheehorner'
+  link: https://www.youtube.com/channel/UC8YRFsqXIjtDIpfpfqyC0hg
   lang: en
   kind: price action trading
+  upload_count: 2000
   latest_upload: 2026-12-28
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: entry
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: 'Learn to Read the Market. Spot Opportunities. Build Your Trading Edge.
+
+
+      Learn stocks, ETFs, options, futures & forex with Raghee. Get weekly LIVE coaching,
+      in-depth courses, chart analysis, and'
+    url: https://www.youtube.com/channel/UC8YRFsqXIjtDIpfpfqyC0hg
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 'ur Trading Edge.
+
+
+      Learn stocks, ETFs, options, futures & forex with Raghee. Get weekly LIVE coaching,
+      in-depth courses, chart analysis, and practical trading strategies. Build your
+      skills and deve'
+    url: https://www.youtube.com/channel/UC8YRFsqXIjtDIpfpfqyC0hg
+    source: channel_description
+    title: channel description
+  - component: entry
+    quote: Master the Opening Range Breakout (ORB) Strategy | Day Trading Step-by-Step
+    url: https://www.youtube.com/watch?v=1q82HzE7ru4
+    source: video_title
+    title: Master the Opening Range Breakout (ORB) Strategy | Day Trading Step-by-Step
+    date: 8mo ago
+  last_checked: '2026-12-30'
+  score: 108
+  source: candidate
 - name: Matthew Manuel
   id: UCFasPY5wDBF_2dabVUDWQXg
   handle: '@MatthewManuel1'
+  link: https://www.youtube.com/channel/UCFasPY5wDBF_2dabVUDWQXg
   lang: en
   kind: swing trading for beginners
+  upload_count: 934
   latest_upload: 2026-12-28
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: exit_or_stop
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: I Only Needed $23… But SPY Made Me Work for It
+    url: https://www.youtube.com/watch?v=8yX_9EVEfbs
+    source: video_title
+    title: I Only Needed $23… But SPY Made Me Work for It
+    date: 2mo ago
+  - component: exit_or_stop
+    quote: How to set a Stop-Loss Trading Options
+    url: https://www.youtube.com/watch?v=cp8siyeWiEE
+    source: video_title
+    title: How to set a Stop-Loss Trading Options
+    date: 4mo ago
+  last_checked: '2026-12-30'
+  score: 102
+  source: candidate
 - name: EllyDTrades
   id: UCGv_7EUJY6QVJMTFMPHnPgQ
   handle: '@makemoneytradingoptions'
+  link: https://www.youtube.com/channel/UCGv_7EUJY6QVJMTFMPHnPgQ
   lang: en
   kind: options / strategy backtests
-  latest_upload: 2026-12-25
-
+  upload_count: 338
+  latest_upload: '2026-12-25'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
+  rule_signal: true
+  rule_phrase: timeframe
+  rule_score: 1
+  rule_evidence:
+  - component: timeframe
+    quote: The ONLY 2 Indicators I use for Swing Trading (Full Guide)
+    url: https://www.youtube.com/watch?v=34XwGpafNms
+    source: video_title
+    title: The ONLY 2 Indicators I use for Swing Trading (Full Guide)
+    date: 6mo ago
+  last_checked: '2026-12-30'
+  score: 98
+  source: candidate
+  x_accounts:
+  - https://x.com/EllyDtrades
 - name: Price Action Trading
   id: UCYR9nWL8WhD6gr64yRg3PtQ
   handle: '@PriceActionTradingLive'
@@ -94,11 +517,23 @@ candidates:
   lang: en
   kind: ''
   upload_count: 336
+  latest_upload: '2026-12-27'
   last_upload: '2026-12-26'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: breakout
-  score: 92
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: 'Gold Price Prediction 2027: Crash or Comeback?  #gold #xauusd #trading'
+    url: https://www.youtube.com/watch?v=nQXB2mgN5YA
+    source: video_title
+    title: 'Gold Price Prediction 2027: Crash or Comeback?  #gold #xauusd #trading'
+    date: 3d ago
+  last_checked: '2026-12-30'
+  score: 102
   source: youtube_channel_search:price action trading
   search_terms:
   - price action trading
@@ -110,11 +545,32 @@ candidates:
   lang: en
   kind: ''
   upload_count: 155
+  latest_upload: '2026-12-22'
   last_upload: '2026-12-21'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: backtest
-  score: 92
+  rule_phrase: asset
+  rule_score: 1
+  rule_evidence:
+  - component: asset
+    quote: 'gien auf Basis harter Daten.
+
+
+      Mein Ziel: Dir helfen, die passende Strategie für Forex, Krypto oder Aktien
+      zu finden.
+
+
+      Anfragen: max@analyse.trading
+
+
+      Disclaimer: Die auf diesem Kanal präsentierten'
+    url: https://www.youtube.com/channel/UCYTE8Y6z35_AfaeJLIz2LQA
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 102
   source: youtube_channel_search:trading strategy backtest
   search_terms:
   - trading strategy backtest
@@ -126,11 +582,50 @@ candidates:
   lang: zh-Hant
   kind: ''
   upload_count: 74
+  latest_upload: '2026-12-17'
   last_upload: '2026-12-16'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: 做多
-  score: 92
+  rule_phrase: exit_or_stop
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: 【交易解剖系列】 如何用 「多時框分析」抓出 原油 1:60++ 盈虧比？ ｜5分鐘精準進場策略大公開
+    url: https://www.youtube.com/watch?v=zgVlK7UBNTY
+    source: video_title
+    title: 【交易解剖系列】 如何用 「多時框分析」抓出 原油 1:60++ 盈虧比？ ｜5分鐘精準進場策略大公開
+    date: 9mo ago
+  - component: timeframe
+    quote: '场打脸。
+
+
+      到今天能稳定盈利。
+
+      并通过交易和教学累积财富。
+
+      我走过这条路，知道不是每个人都能轻松走过来。
+
+      跟许多在市场中挣扎的交易者一样，我也曾报读过大量课程，每天看很多技术分析，但还是输得更惨......
+
+      经历多次惨败后，我深入研究了ICT、Smart Money Concepts、机构订单流，终于找到了过去每次失败的原因。
+
+      这些原因也是绝大多数散户长期亏钱的原因。
+
+
+      真相是：'
+    url: https://www.youtube.com/channel/UCGTDHRerNo4eIyaliexDxtA
+    source: channel_description
+    title: channel description
+  - component: exit_or_stop
+    quote: 日內交易止盈策略｜ICT系列第九集
+    url: https://www.youtube.com/watch?v=Q371XdV3apE
+    source: video_title
+    title: 日內交易止盈策略｜ICT系列第九集
+    date: 8mo ago
+  last_checked: '2026-12-30'
+  score: 122
   source: youtube_channel_search:交易策略 回测
   search_terms:
   - 交易策略 回测
@@ -141,12 +636,30 @@ candidates:
   link: https://www.youtube.com/channel/UCCl8tAFXFe2IgJU6cjSd62Q
   lang: zh-Hans
   kind: ''
-  upload_count: 619
+  upload_count: 620
+  latest_upload: '2026-12-22'
   last_upload: '2026-12-29'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: 买入
-  score: 92
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: "\U0001F4C8很高兴认识你，我是王传君，你可以叫我美股猫叔｜带你走进真正的华尔街美股市场！\n\n一位拥有15年美股交易与研究经验的专业分析师。专注于美股技术面、基本面和选项交易策略，致力于用实战逻辑和专业知识，帮助投资者在复杂多变的美股市场中稳中求胜。\
+      \ \n\n\U0001F50D频道内容覆盖：热"
+    url: https://www.youtube.com/channel/UCCl8tAFXFe2IgJU6cjSd62Q
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: "与市场洞察。用专业视角解读行情，用真实策略指导交易。拒绝空谈、不玩纸上谈兵，专注实战，只为带做对交易，透过表面现象直击本质。\n\n \U0001F4CC\
+      \ 记得订阅频道，打开小铃铛，每天一起掌握最新市场动态，提升认知交易！"
+    url: https://www.youtube.com/channel/UCCl8tAFXFe2IgJU6cjSd62Q
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 112
   source: youtube_channel_search:XTrader猫姐美股
   search_terms:
   - XTrader猫姐美股
@@ -158,11 +671,29 @@ candidates:
   lang: zh-Hans
   kind: ''
   upload_count: 219
+  latest_upload: '2026-12-29'
   last_upload: '2026-12-28'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: 均线
-  score: 92
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: 比特币大跌，这张清算地图能做成策略吗？
+    url: https://www.youtube.com/watch?v=tLf2CpfneO0
+    source: video_title
+    title: 比特币大跌，这张清算地图能做成策略吗？
+    date: 2w ago
+  - component: timeframe
+    quote: 把24小时滚动窗口写成策略，拆解Roll-Out策略原型
+    url: https://www.youtube.com/watch?v=PcYCIbrnWUg
+    source: video_title
+    title: 把24小时滚动窗口写成策略，拆解Roll-Out策略原型
+    date: 3mo ago
+  last_checked: '2026-12-30'
+  score: 112
   source: youtube_channel_search:量化交易 策略
   search_terms:
   - 量化交易 策略
@@ -173,12 +704,49 @@ candidates:
   link: https://www.youtube.com/channel/UC6WClMPoj6kuZCG556SWnBg
   lang: zh-Hans
   kind: ''
-  upload_count: 810
+  upload_count: 811
+  latest_upload: '2026-12-24'
   last_upload: '2026-12-23'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: 入场
-  score: 88
+  rule_phrase: exit_or_stop
+  rule_score: 4
+  rule_evidence:
+  - component: asset
+    quote: 'Hi, I’m Feng, a full-time futures trader focused on MNQ and NQ — Nasdaq
+      index futures.
+
+
+      My trading journey wasn’t always smooth. Like many trad'
+    url: https://www.youtube.com/channel/UC6WClMPoj6kuZCG556SWnBg
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: ICT训练营第7课｜伦敦时段交易策略：日线 Bias、亚盘流动性与入场模型
+    url: https://www.youtube.com/watch?v=eCn4Tcq98go
+    source: video_title
+    title: ICT训练营第7课｜伦敦时段交易策略：日线 Bias、亚盘流动性与入场模型
+    date: 2mo ago
+  - component: entry
+    quote: How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit
+      Logic | ICT Bootcamp Lesson 9
+    url: https://www.youtube.com/watch?v=tPUlR4Q30e4
+    source: video_title
+    title: How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit
+      Logic | ICT Bootcamp Lesson 9
+    date: 1mo ago
+  - component: exit_or_stop
+    quote: 'MNQ Nasdaq Futures Double Short Trade Review: Liquidity Sweep Entry, FVG,
+      and Trailing Stop | Lao...'
+    url: https://www.youtube.com/watch?v=bMx1JumAW9M
+    source: video_title
+    title: 'MNQ Nasdaq Futures Double Short Trade Review: Liquidity Sweep Entry, FVG,
+      and Trailing Stop | Lao...'
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  score: 128
   source: youtube_channel_search:期货 交易策略
   search_terms:
   - 期货 交易策略
@@ -190,11 +758,47 @@ candidates:
   lang: zh-Hans
   kind: ''
   upload_count: 32
+  latest_upload: '2026-12-16'
   last_upload: '2026-12-14'
+  videos_last_12mo: 28
   captions: null
   rule_signal: true
-  rule_phrase: 买入
-  score: 88
+  rule_phrase: exit_or_stop
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: '穿透投资迷雾，探索投资本质，建立理性的投资认知，寻找长期投资之道。
+
+
+      本频道不仅研究买什么股票，更关注市场涨跌背后的真正驱动力、投资策略的底层逻辑，以及破除投资认知的种种迷思和误区。注重实证，数据和理性分析。
+
+
+      频道内容涵盖美股、ETF、基金、期权等投资工具，以及长期投资、中期布局和短线交易策略。同时，也会探讨被'
+    url: https://www.youtube.com/channel/UCe30h_Xj3jlQUKESq9OPU2w
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: '力、投资策略的底层逻辑，以及破除投资认知的种种迷思和误区。注重实证，数据和理性分析。
+
+
+      频道内容涵盖美股、ETF、基金、期权等投资工具，以及长期投资、中期布局和短线交易策略。同时，也会探讨被动收入、财务自由、提前退休等个人理财话题。
+
+
+      我为本频道专门建立了一个初始资金为 $40,000 的真实投资账户，采用杠铃投资策略：
+
+
+      ⛨  75% 防守端：以稳健高股息的价值股为主，追求稳定现'
+    url: https://www.youtube.com/channel/UCe30h_Xj3jlQUKESq9OPU2w
+    source: channel_description
+    title: channel description
+  - component: exit_or_stop
+    quote: $O还是$ADC？我最终买了ADC｜减仓$ACN【🔄 杠铃策略交易｜2026.10.5】
+    url: https://www.youtube.com/watch?v=ql2OrTC65mk
+    source: video_title
+    title: $O还是$ADC？我最终买了ADC｜减仓$ACN【🔄 杠铃策略交易｜2026.10.5】
+    date: 2mo ago
+  last_checked: '2026-12-30'
+  score: 118
   source: youtube_channel_search:美股 交易策略
   search_terms:
   - 美股 交易策略
@@ -206,11 +810,42 @@ candidates:
   lang: zh-Hans
   kind: ''
   upload_count: 10000
+  latest_upload: '2026-12-24'
   last_upload: '2026-12-23'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: 抄底
-  score: 86
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: '・北美最大財經資訊教育平台・
+
+
+      中文投資網ChineseInvestors.com成立於1999年，是北美地區唯一一家，兼具專業與教育性質的美股服務機構，關注金融市場創新趨勢的公司。
+
+
+
+      我們提供：
+
+
+      1）繁體和簡體中文的實時市場投資評論、分析、採訪和相關的教育課程服務；
+
+      2）掌握金融圈最新最具有潛力的投資與動態，實盤交易展示；
+
+      3）針對想要上市的小型公司提供專'
+    url: https://www.youtube.com/channel/UCPgM9Mc_fHYoSz9iKzDaMMw
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 11/23 [Wall Street Weekly] How to Save Yourself When Facing a Market Crash
+    url: https://www.youtube.com/watch?v=QhjpIbPtC1w
+    source: video_title
+    title: 11/23 [Wall Street Weekly] How to Save Yourself When Facing a Market Crash
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  score: 106
   source: youtube_channel_search:美股投资网
   x_accounts:
   - https://x.com/BrantChinesefn
@@ -224,11 +859,30 @@ candidates:
   lang: en
   kind: ''
   upload_count: 3700
+  latest_upload: '2026-12-29'
   last_upload: '2026-12-28'
+  videos_last_12mo: 30
+  videos_last_12mo_capped: true
   captions: null
   rule_signal: true
-  rule_phrase: breakdown
-  score: 86
+  rule_phrase: timeframe
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Breaking News Sends Stock Up 100% in 15-minutes
+    url: https://www.youtube.com/watch?v=5Jbxx8d6emg
+    source: video_title
+    title: Breaking News Sends Stock Up 100% in 15-minutes
+    date: 7d ago
+  - component: timeframe
+    quote: "Ross is a day trader is best known for turning $583.15 into over $20 million\
+      \ day trading. His results are NOT typical. \n\nSubscribe for Daily Recaps,\
+      \ Watch Lists, and Trading Strategy Lessons.\n\nYou s"
+    url: https://www.youtube.com/channel/UCBayuhgYpKNbhJxfExYkPfA
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  score: 106
   source: youtube_channel_search:day trading strategy
   x_accounts:
   - https://x.com/warriortrading
@@ -242,14 +896,921 @@ candidates:
   lang: en
   kind: ''
   upload_count: 3
+  latest_upload: '2026-11-30'
   last_upload: '2026-11-06'
+  videos_last_12mo: 3
   captions: null
-  rule_signal: true
-  rule_phrase: entry
-  score: 82
+  rule_signal: false
+  rule_phrase: null
+  rule_score: 0
+  rule_evidence: []
+  last_checked: '2026-12-30'
+  score: 47
   source: related:投机实验室 (Speculation Lab)
   related_to: 投机实验室 (Speculation Lab)
   discovered_at: '2026-12-29'
+- name: Financial Wisdom
+  id: UC3z9dDPBBClk-9IJJlXuMQg
+  handle: '@FinancialWisdom'
+  link: https://www.youtube.com/channel/UC3z9dDPBBClk-9IJJlXuMQg
+  lang: other
+  kind: ''
+  upload_count: 216
+  last_upload: '2026-12-25'
+  captions: null
+  rule_signal: true
+  rule_phrase: entry
+  score: 120
+  source: related:Algovibes
+  x_accounts:
+  - https://x.com/FWisdomTV
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year
+    url: https://www.youtube.com/watch?v=_SITixqxJkM
+    source: video_title
+    title: How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year
+    date: 12d ago
+  - component: timeframe
+    quote: How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year
+    url: https://www.youtube.com/watch?v=_SITixqxJkM
+    source: video_title
+    title: How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year
+    date: 12d ago
+  - component: entry
+    quote: The Only Swing Trading Strategy You Need | Weekly Breakout Strategy
+    url: https://www.youtube.com/watch?v=BrU_CeRB5qY
+    source: video_title
+    title: The Only Swing Trading Strategy You Need | Weekly Breakout Strategy
+    date: 2mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Data Trader
+  id: UCwIsRM8qBXobpAnzVJ0c4IQ
+  handle: '@DataTraders'
+  link: https://www.youtube.com/channel/UCwIsRM8qBXobpAnzVJ0c4IQ
+  lang: other
+  kind: ''
+  upload_count: 57
+  last_upload: '2026-09-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: entry
+  score: 106
+  source: related:The Rumers
+  rule_score: 3
+  rule_evidence:
+  - component: asset
+    quote: This Candlestick Pattern Will Change The Way You Trade (Works on Crypto,
+      Forex & Stocks)
+    url: https://www.youtube.com/watch?v=9oOINaZfvzM
+    source: video_title
+    title: This Candlestick Pattern Will Change The Way You Trade (Works on Crypto,
+      Forex & Stocks)
+    date: 4y ago
+  - component: timeframe
+    quote: The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)
+    url: https://www.youtube.com/watch?v=ExvoIqNglOk
+    source: video_title
+    title: The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)
+    date: 9mo ago
+  - component: entry
+    quote: Best Breakout Trading Strategy (MUST KNOW)
+    url: https://www.youtube.com/watch?v=nVNSAoFKKOk
+    source: video_title
+    title: Best Breakout Trading Strategy (MUST KNOW)
+    date: 5y ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 12
+  discovered_at: '2026-12-30'
+- name: Natalie Brunell
+  id: UCru3nlhzHrbgK21x0MdB_eg
+  handle: '@nataliebrunell'
+  link: https://www.youtube.com/channel/UCru3nlhzHrbgK21x0MdB_eg
+  lang: other
+  kind: ''
+  upload_count: 1300
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 118
+  source: related:罗尼交易指南
+  written_sources:
+  - type: rss
+    url: https://thenewsblock.substack.com/feed
+    free: free
+    posts_seen: 20
+  - type: rss
+    url: https://nataliebrunell.substack.com/feed
+    free: free
+    posts_seen: 20
+  x_accounts:
+  - https://x.com/natbrunell
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: 'Natalie Brunell is an author, podcast host, Bitcoin educator, and former
+      TV journalist who covers money, markets, technology, and the changing global
+      economy.
+
+
+      S'
+    url: https://www.youtube.com/channel/UCru3nlhzHrbgK21x0MdB_eg
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: as stolen from the world’s biggest exchange, and most of it was gone in
+      roughly 20 minutes . Binance says the hack may have started with a DevOps engineer’s
+      compromised laptop , but reported that no e
+    url: https://thenewsblock.substack.com/p/news-block-the-biggest-hack-ever
+    source: video_description
+    title: 'News Block: The Biggest Hack Ever, and Bitwise’s $1.6 Million Bitcoin
+      Call'
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: NaNa说美股
+  id: UCFhJ8ZFg9W4kLwFTBBNIjOw
+  handle: '@NaNaShuoMeiGu'
+  link: https://www.youtube.com/channel/UCFhJ8ZFg9W4kLwFTBBNIjOw
+  lang: other
+  kind: ''
+  upload_count: 1800
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 114
+  source: related:XTrader猫姐美股
+  written_sources:
+  - type: rss
+    url: https://nanashuomeigu.com/feed
+    free: free
+    posts_seen: 10
+  - type: rss
+    url: https://nanashuomeigu.com/rss
+    free: free
+    posts_seen: 10
+  x_accounts:
+  - https://x.com/ChengNana2
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: '加入会员，每周得到会员专享信息，了解市场变动，分享个股操作，学习技术知识。
+
+      加入会员的链接：
+
+      https://www.youtube.com/c/nanashuomeigu/join
+
+
+      🟥每日市场信息点击官网：➡️ https://nanashuomeigu.com
+
+      🟥赞助'
+    url: https://www.youtube.com/channel/UCFhJ8ZFg9W4kLwFTBBNIjOw
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: '加入会员，每周得到会员专享信息，了解市场变动，分享个股操作，学习技术知识。
+
+      加入会员的链接：
+
+      https://www.youtube.com/c/nanashuomeigu/join
+
+
+      🟥每日市场信息点击官网：➡️ https://n'
+    url: https://www.youtube.com/channel/UCFhJ8ZFg9W4kLwFTBBNIjOw
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Mind Math Money
+  id: UCTdlDD6JgJeplt4axozFmSQ
+  handle: '@MindMathMoney'
+  link: https://www.youtube.com/channel/UCTdlDD6JgJeplt4axozFmSQ
+  lang: other
+  kind: ''
+  upload_count: 599
+  last_upload: '2026-12-29'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 110
+  source: related:Simple Swing Trading
+  x_accounts:
+  - https://x.com/MindMathMoney
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: echnical analysis, finance, day trading, and swing trading. Whether you're
+      into forex, crypto, or stocks, I believe you'll find value in my content.
+    url: https://www.youtube.com/channel/UCTdlDD6JgJeplt4axozFmSQ
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: MASTER Fibonacci Trading in 85 Minutes (Complete Strategy Course)
+    url: https://www.youtube.com/watch?v=ryq0FBCyOLM
+    source: video_title
+    title: MASTER Fibonacci Trading in 85 Minutes (Complete Strategy Course)
+    date: 2mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: PropFirmTrader
+  id: UC1rLYUaIXsKROTqAJ-k882Q
+  handle: '@Prop-Firm-Trader'
+  link: https://www.youtube.com/channel/UC1rLYUaIXsKROTqAJ-k882Q
+  lang: other
+  kind: ''
+  upload_count: 553
+  last_upload: '2026-12-29'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 110
+  source: related:Day Trading Geek
+  x_accounts:
+  - https://x.com/marketswithmags
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: ding psychology, avoid revenge trading, and build a process you can repeat
+      - in futures, forex, crypto and beyond.
+    url: https://www.youtube.com/channel/UC1rLYUaIXsKROTqAJ-k882Q
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 1,000+ Hours Testing ONE Nasdaq Strategy in 50 Minutes ($700K+ Payout Trader)
+    url: https://www.youtube.com/watch?v=-pBW_lO3j84
+    source: video_title
+    title: 1,000+ Hours Testing ONE Nasdaq Strategy in 50 Minutes ($700K+ Payout Trader)
+    date: 4w ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Bullmarket Lifestyle by Daniel Wilhelmi
+  id: UC3cAbmdQafYWGdrUguDHGaQ
+  handle: '@BullmarketLifestyle'
+  link: https://www.youtube.com/channel/UC3cAbmdQafYWGdrUguDHGaQ
+  lang: other
+  kind: ''
+  upload_count: 593
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 108
+  source: related:Price Action Trading
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Bullmarket Lifestyle is a YouTube channel dedicated to trading strategies
+      for stocks, crypto, and commodities. Daniel Wilhelmi, the head of trading, focuses
+      on swing trading. In the show "Hot St
+    url: https://www.youtube.com/channel/UC3cAbmdQafYWGdrUguDHGaQ
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: ocks, crypto, and commodities. Daniel Wilhelmi, the head of trading, focuses
+      on swing trading. In the show "Hot Stocks of the Day," Daniel discusses market
+      opportunities, shares his perspective on profit
+    url: https://www.youtube.com/channel/UC3cAbmdQafYWGdrUguDHGaQ
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Christopher Creamer | Orderflow Trader
+  id: UC_gLIbMvRSx5abw9cjGmaBQ
+  handle: '@thraxxtrades'
+  link: https://www.youtube.com/channel/UC_gLIbMvRSx5abw9cjGmaBQ
+  lang: other
+  kind: ''
+  upload_count: 237
+  last_upload: '2026-12-28'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 108
+  source: related:Simple Swing Trading
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: 'I’m an orderflow futures trader focused on execution, structure, and prop
+      firm payouts.
+
+
+      I help serious traders stop system hopping an'
+    url: https://www.youtube.com/channel/UC_gLIbMvRSx5abw9cjGmaBQ
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 'st live breakdowns and real execution.
+
+
+      On this channel, you’ll see how I trade daily, how I manage risk, and how I
+      approach prop firms the right way so you can build consistency and scale payout'
+    url: https://www.youtube.com/channel/UC_gLIbMvRSx5abw9cjGmaBQ
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Theta Profits
+  id: UCzGARfberQ8nRRbsjK90BHg
+  handle: '@ThetaProfits'
+  link: https://www.youtube.com/channel/UCzGARfberQ8nRRbsjK90BHg
+  lang: other
+  kind: ''
+  upload_count: 214
+  last_upload: '2026-12-28'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 108
+  source: related:Matthew Manuel
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: He sells options on silver with zero upside risk. Here's how.
+    url: https://www.youtube.com/watch?v=ta5W2rQGLFc
+    source: video_title
+    title: He sells options on silver with zero upside risk. Here's how.
+    date: 3w ago
+  - component: timeframe
+    quote: 'Dale Perryman’s 0DTE Iron Fly Strategy: From $1.5M to $4M in Profits'
+    url: https://www.youtube.com/watch?v=kNR2r8Nj3qI
+    source: video_title
+    title: 'Dale Perryman’s 0DTE Iron Fly Strategy: From $1.5M to $4M in Profits'
+    date: 2mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Tom Vorwald
+  id: UCAR0K4mcBgTnWbo_FtTkXlA
+  handle: '@TomVorwald'
+  link: https://www.youtube.com/channel/UCAR0K4mcBgTnWbo_FtTkXlA
+  lang: other
+  kind: ''
+  upload_count: 222
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 108
+  source: related:Trading Strategie Analyse
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Vernetzung mit internationalen Anlegern aus.Unser Fachgebiet ist der Handel
+      mit Futures. Unser Erfolgsrezept besteht hierbei aus der jeweils passenden Kombination
+      verschiedenster Handelsansätze, di
+    url: https://www.youtube.com/channel/UCAR0K4mcBgTnWbo_FtTkXlA
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 'ens von unserem kompetenten Scalper getroffen. Exakte Analysen unterstützen
+      uns Intraday für ein erfolgreiches Swing- und Momentum-Trading.
+
+
+      Unser Team zeichnet sich sowohl durch jahrelange Erfahrun'
+    url: https://www.youtube.com/channel/UCAR0K4mcBgTnWbo_FtTkXlA
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: TradingKey 美股財經
+  id: UCIIcSp0vkdJLfTgElnY71YQ
+  handle: '@TradingKey_ZH'
+  link: https://www.youtube.com/channel/UCIIcSp0vkdJLfTgElnY71YQ
+  lang: other
+  kind: ''
+  upload_count: 649
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 108
+  source: related:罗尼的图表
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: '歡迎來到TradingKey美股財經，投資人身邊的專業美股智囊團！我們用影片拆解投資邏輯與商業本質，新手也能輕鬆看懂；想更進一步，可搭配Smart
+      Picks量化工具，用數據幫你篩選值得研究的美股。
+
+
+      【我們的使命】 簡單、清晰、易懂，幫助你在資訊紛雜'
+    url: https://www.youtube.com/channel/UCIIcSp0vkdJLfTgElnY71YQ
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: '有機構級的分析支持。
+
+
+      【🌟TradingKey Pro】整合15大類、400+個量化因子，Smart Picks以智慧評分系統與AI資產配置最佳化模型為基礎，每月從全市場篩選值得關注的標的，也涵蓋大型投行較少研究的公司。瞭解更多，可點擊下方官方網站。
+
+
+      【立即訂閱，掌握美股一手財經資訊】按下訂閱並開啟小鈴鐺，分享給身邊關心美股投資的朋友，一起提早佈局市場紅利！
+
+
+      【免責聲明】本頻'
+    url: https://www.youtube.com/channel/UCIIcSp0vkdJLfTgElnY71YQ
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: George Gammon
+  id: UCpvyOqtEc86X8w8_Se0t4-w
+  handle: '@GeorgeGammon'
+  link: https://www.youtube.com/channel/UCpvyOqtEc86X8w8_Se0t4-w
+  lang: other
+  kind: ''
+  upload_count: 983
+  last_upload: '2026-12-24'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 106
+  source: related:Price Action Trading
+  x_accounts:
+  - https://x.com/GeorgeGammon
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: "ffiliate link  \n \nhttps://paypal.me/GeorgeGammonSupport?locale.x=en_US\n\
+      \nhttps://amzn.to/2Duz8CE\n\nFollow me on Twitter! https://www.Twitter.com/GeorgeGammon"
+    url: https://www.youtube.com/channel/UCpvyOqtEc86X8w8_Se0t4-w
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 'BREAKING: Their Secret Plan Could 10x The Gold Price Overnight'
+    url: https://www.youtube.com/watch?v=a7DbdpkY_Gg
+    source: video_title
+    title: 'BREAKING: Their Secret Plan Could 10x The Gold Price Overnight'
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Humbled Trader
+  id: UCcIvNGMBSQWwo1v3n-ZRBCw
+  handle: '@HumbledTraderOfficial'
+  link: https://www.youtube.com/channel/UCcIvNGMBSQWwo1v3n-ZRBCw
+  lang: other
+  kind: ''
+  upload_count: 1000
+  last_upload: '2026-12-20'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 106
+  source: related:Trade with Pat
+  x_accounts:
+  - https://x.com/HumbledTrader18
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: that here. This is a channel made by a day trader for day traders who are
+      REAL. Stock market trading and investing is hard. Seeing all the fluff out there
+      on social media creates unrealistic expe
+    url: https://www.youtube.com/channel/UCcIvNGMBSQWwo1v3n-ZRBCw
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 'er.
+
+
+      Are you tired of all the Lambos, the luxury travel and partying you see in day
+      trading ads?
+
+
+      I am too! And I promise you won''t see any of that here. This is a channel made
+      by a day trader for day'
+    url: https://www.youtube.com/channel/UCcIvNGMBSQWwo1v3n-ZRBCw
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Chart Fanatics
+  id: UC2GyeAMRDA4cRIiISejML2g
+  handle: '@chart-fanatics'
+  link: https://www.youtube.com/channel/UC2GyeAMRDA4cRIiISejML2g
+  lang: other
+  kind: ''
+  upload_count: 1200
+  last_upload: '2026-12-21'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 104
+  source: related:The Rumers
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Pass Prop Firms Using This ICT & Orderflow Futures Trading Strategy ($600k+)
+    url: https://www.youtube.com/watch?v=KkTTCKr-3Ew
+    source: video_title
+    title: Pass Prop Firms Using This ICT & Orderflow Futures Trading Strategy ($600k+)
+    date: 6mo ago
+  - component: timeframe
+    quote: $15M Scalper Shares His EXACT Strategy To BEAT Market Algorithms (LIVE
+      TRADING)
+    url: https://www.youtube.com/watch?v=wym1NAroAuQ
+    source: video_title
+    title: $15M Scalper Shares His EXACT Strategy To BEAT Market Algorithms (LIVE
+      TRADING)
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: EarningsBeats
+  id: UCm7uW8Ekk0b-7n02F-C4ApQ
+  handle: '@EarningsBeats'
+  link: https://www.youtube.com/channel/UCm7uW8Ekk0b-7n02F-C4ApQ
+  lang: other
+  kind: ''
+  upload_count: 984
+  last_upload: '2026-12-24'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 104
+  source: related:Brooks Trading Course
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: ats.com provides educational products and services designed to help both
+      active stock traders and those seeking to establish a portfolio. In both cases,
+      our vision is quite simple. We want to emp
+    url: https://www.youtube.com/channel/UCm7uW8Ekk0b-7n02F-C4ApQ
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: Could Seasonality Rescue The Bearish Technical Conditions?
+    url: https://www.youtube.com/watch?v=EmcMznNBSmc
+    source: video_title
+    title: Could Seasonality Rescue The Bearish Technical Conditions?
+    date: 8mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Options With Ravish
+  id: UC45qUbfYR9AmwR18sxS2eNQ
+  handle: '@OptionsWithRavish'
+  link: https://www.youtube.com/channel/UC45qUbfYR9AmwR18sxS2eNQ
+  lang: other
+  kind: ''
+  upload_count: 34
+  last_upload: '2026-12-29'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 104
+  source: related:Matthew Manuel
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: 'Stock Repair Strategy: Turn Losing Trades Into Winners With This Options
+      Trick!'
+    url: https://www.youtube.com/watch?v=MvfNDr3nZsQ
+    source: video_title
+    title: 'Stock Repair Strategy: Turn Losing Trades Into Winners With This Options
+      Trick!'
+    date: 10mo ago
+  - component: timeframe
+    quote: After 10 Years Trading Options, This Is My Weekly Income System
+    url: https://www.youtube.com/watch?v=mUnJbJIdkKM
+    source: video_title
+    title: After 10 Years Trading Options, This Is My Weekly Income System
+    date: 2w ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Booming Bulls
+  id: UC2sIhf108S02F0Qlb2a88eQ
+  handle: '@BoomingBulls'
+  link: https://www.youtube.com/channel/UC2sIhf108S02F0Qlb2a88eQ
+  lang: other
+  kind: ''
+  upload_count: 3100
+  last_upload: '2026-12-26'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 102
+  source: related:The Rumers
+  x_accounts:
+  - https://x.com/anishsthakur
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Psychology Behind My $1,20,000+ Gold & Bitcoin Trade
+    url: https://www.youtube.com/watch?v=w1TaB99-r_Q
+    source: video_title
+    title: Psychology Behind My $1,20,000+ Gold & Bitcoin Trade
+    date: 10d ago
+  - component: timeframe
+    quote: How to Use VWAP for Intraday Trading? || Beginner’s Guide
+    url: https://www.youtube.com/watch?v=T04vDiuAG4w
+    source: video_title
+    title: How to Use VWAP for Intraday Trading? || Beginner’s Guide
+    date: 1mo ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Investor's Business Daily
+  id: UC5fZv7bPcF5j2RsfO-9OiLA
+  handle: '@investorsbusinessdaily'
+  link: https://www.youtube.com/channel/UC5fZv7bPcF5j2RsfO-9OiLA
+  lang: other
+  kind: ''
+  upload_count: 5500
+  last_upload: '2026-12-22'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 102
+  source: related:Louis Trading
+  x_accounts:
+  - https://x.com/IBDinvestors
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: 'en by a passion for investing, Investor’s Business Daily provides comprehensive
+      stock market news and insights for every type of investor. Get one-of-a-kind
+      investing video content featuring:
+
+
+      -'
+    url: https://www.youtube.com/channel/UC5fZv7bPcF5j2RsfO-9OiLA
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: Driven by a passion for investing, Investor’s Business Daily provides comprehensive
+      stock market news and insights for every type of investor. Get one-of-a-kind
+      investing
+    url: https://www.youtube.com/channel/UC5fZv7bPcF5j2RsfO-9OiLA
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Investors Underground
+  id: UCt4n6w2o4dexydr77KXJ4mw
+  handle: '@investorsunderground'
+  link: https://www.youtube.com/channel/UCt4n6w2o4dexydr77KXJ4mw
+  lang: other
+  kind: ''
+  upload_count: 1800
+  last_upload: '2026-12-28'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 102
+  source: related:TheOneLanceB
+  x_accounts:
+  - https://x.com/IUTraders
+  - https://x.com/investorslive
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: "d has been a reputable voice in the trading community since 2008. \n\n\
+      Day trading stocks? Learn from the best. \n\nOur team shares time-tested strategies\
+      \ from successful traders so you can shorten you"
+    url: https://www.youtube.com/channel/UCt4n6w2o4dexydr77KXJ4mw
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: "s Underground has been a reputable voice in the trading community since\
+      \ 2008. \n\nDay trading stocks? Learn from the best. \n\nOur team shares time-tested\
+      \ strategies from successful traders so you can shor"
+    url: https://www.youtube.com/channel/UCt4n6w2o4dexydr77KXJ4mw
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: SMB Capital
+  id: UCg3B_joekBGJ1s_4fRjsMKA
+  handle: '@smbcapital'
+  link: https://www.youtube.com/channel/UCg3B_joekBGJ1s_4fRjsMKA
+  lang: other
+  kind: ''
+  upload_count: 2600
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 102
+  source: related:Brooks Trading Course
+  x_accounts:
+  - https://x.com/smbcapital
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: al is a Proprietary Trading firm located in NYC that specializes in day
+      trading equities. Our training programs were designed to help you develop the
+      trading skills to become a consistently profitab
+    url: https://www.youtube.com/channel/UCg3B_joekBGJ1s_4fRjsMKA
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: How to exit trades SO good your results change overnight
+    url: https://www.youtube.com/watch?v=yPujI390lB4
+    source: video_title
+    title: How to exit trades SO good your results change overnight
+    date: 13d ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Titans Of Tomorrow
+  id: UCCJT5NPcIw78xNYTqjh4jJA
+  handle: '@titans.of.tomorrow'
+  link: https://www.youtube.com/channel/UCCJT5NPcIw78xNYTqjh4jJA
+  lang: other
+  kind: ''
+  upload_count: 1600
+  last_upload: '2026-12-23'
+  captions: null
+  rule_signal: true
+  rule_phrase: exit_or_stop
+  score: 102
+  source: related:The Inner Circle Trader
+  x_accounts:
+  - https://x.com/TheJJKinahan
+  - https://x.com/Tomunderwater
+  rule_score: 2
+  rule_evidence:
+  - component: timeframe
+    quote: '$7.5M Payout Trader: Perps Are The Next Prop Firm Boom! This ‘80/20''
+      Strategy Makes $4k/wk!'
+    url: https://www.youtube.com/watch?v=PTao3VQj-54
+    source: video_title
+    title: '$7.5M Payout Trader: Perps Are The Next Prop Firm Boom! This ‘80/20''
+      Strategy Makes $4k/wk!'
+    date: 1mo ago
+  - component: exit_or_stop
+    quote: 'I Flew To A Real Market Makers’ Pit To Ask: Who’s Really Hunting Our Stop
+      Loss?'
+    url: https://www.youtube.com/watch?v=6azdID42Pxc
+    source: video_title
+    title: 'I Flew To A Real Market Makers’ Pit To Ask: Who’s Really Hunting Our Stop
+      Loss?'
+    date: 4w ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: Everything Money
+  id: UChBVf9YnourrEDTsbbwJPRA
+  handle: '@EverythingMoney'
+  link: https://www.youtube.com/channel/UChBVf9YnourrEDTsbbwJPRA
+  lang: other
+  kind: ''
+  upload_count: 3200
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 100
+  source: related:Swing Trading and Coffee
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: ucation YouTube channel that teaches how to help build long-term wealth
+      through stocks, real estate, and business development. Paul Gabrail is a disciplined
+      investor who loves teaching the proper
+    url: https://www.youtube.com/channel/UChBVf9YnourrEDTsbbwJPRA
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: disciplined investment education YouTube channel that teaches how to help
+      build long-term wealth through stocks, real estate, and business development.
+      Paul Gabrail is a disciplined investor who love
+    url: https://www.youtube.com/channel/UChBVf9YnourrEDTsbbwJPRA
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 29
+  discovered_at: '2026-12-30'
+- name: Gareth Soloway
+  id: UCwTu6kD2igaLMpxswtcdxlg
+  handle: '@GarethSolowayProTrader'
+  link: https://www.youtube.com/channel/UCwTu6kD2igaLMpxswtcdxlg
+  lang: other
+  kind: ''
+  upload_count: 1900
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 100
+  source: related:Swing Trading and Coffee
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: e teaches retail investors the institutional approach to building wealth
+      across stocks, crypto, and commodities. Join him at VerifiedInvesting.com for
+      exclusive daily videos and real-time swing tr
+    url: https://www.youtube.com/channel/UCwTu6kD2igaLMpxswtcdxlg
+    source: channel_description
+    title: channel description
+  - component: timeframe
+    quote: 'Bloomberg, Yahoo! Finance, and Kitco.
+
+
+      Verified Investing''s published, audited swing-trade success rate stands at
+      80% since 2007 (95% on crypto swings; 94% on day trades).
+
+
+      Gareth''s mission is t'
+    url: https://www.youtube.com/channel/UCwTu6kD2igaLMpxswtcdxlg
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: 寰宇新聞 頻道
+  id: UCp2f7tGJGN6R9Muxipem8Nw
+  handle: '@globalnewstw'
+  link: https://www.youtube.com/channel/UCp2f7tGJGN6R9Muxipem8Nw
+  lang: other
+  kind: ''
+  upload_count: 89000
+  last_upload: '2026-12-30'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 100
+  source: related:StockTalkwithJay美股
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Did the US bomb Cuba for this deal? They're fighting a war ignoring oil
+      prices and instead seizin...
+    url: https://www.youtube.com/watch?v=poqQh4HsLxI
+    source: video_title
+    title: Did the US bomb Cuba for this deal? They're fighting a war ignoring oil
+      prices and instead seizin...
+    date: 13h ago
+  - component: timeframe
+    quote: '！
+
+      點這邊👉https://www.youtube.com/channel/UCp2f7tGJGN6R9Muxipem8Nw/join
+
+
+      【寰宇全視界】謝忠岳
+
+      每周六、周日 20:00 寰宇新聞台YouTube頻道👉https://lihi3.me/j2PtY
+
+      每周六、周日 22:00 寰宇全視界YouTube頻道👉https://lihi3.me/49DEY
+
+
+      【環球大戰線】葉思'
+    url: https://www.youtube.com/channel/UCp2f7tGJGN6R9Muxipem8Nw
+    source: channel_description
+    title: channel description
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
+- name: 鈔錢部署–華視優選
+  id: UCA_hK5eRICBdSOLlXKESvEg
+  handle: '@CTSFeatured'
+  link: https://www.youtube.com/channel/UCA_hK5eRICBdSOLlXKESvEg
+  lang: other
+  kind: ''
+  upload_count: 2300
+  last_upload: '2026-12-29'
+  captions: null
+  rule_signal: true
+  rule_phrase: timeframe
+  score: 100
+  source: related:AI賦能:量化交易策略Lab(原財富自由大師的頻道)
+  rule_score: 2
+  rule_evidence:
+  - component: asset
+    quote: Will the Taiwan Stock Crisis End in January? 3 Stages of an AI Financial
+      Tsunami; Nvidia, TSMC, a...
+    url: https://www.youtube.com/watch?v=QQ1POe4QOsY
+    source: video_title
+    title: Will the Taiwan Stock Crisis End in January? 3 Stages of an AI Financial
+      Tsunami; Nvidia, TSMC, a...
+    date: 5d ago
+  - component: timeframe
+    quote: Is 00981A Still Worth Holding Long-Term? 1 Strategy to Profit from Year
+      of the Goat AI Overseas T...
+    url: https://www.youtube.com/watch?v=eqoTE463hko
+    source: video_title
+    title: Is 00981A Still Worth Holding Long-Term? 1 Strategy to Profit from Year
+      of the Goat AI Overseas T...
+    date: 3w ago
+  last_checked: '2026-12-30'
+  videos_last_12mo: 30
+  discovered_at: '2026-12-30'
 skipped:
 - name: Henry秒懂美股
   reason: inactive since 2026-09
