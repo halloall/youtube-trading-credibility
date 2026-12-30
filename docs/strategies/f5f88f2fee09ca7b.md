@@ -4,13 +4,13 @@ Source claim: The Rumers (`f5f88f2fee09ca7b`), video/source: https://www.youtube
 Claim quote (truncated): "So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy. So, now I have one first green candlestick."
 
 Spec: [specs/f5f88f2fee09ca7b.yaml](../../specs/f5f88f2fee09ca7b.yaml). Machine-readable results: [data/backtest/f5f88f2fee09ca7b.json](../../data/backtest/f5f88f2fee09ca7b.json).
-Generated: 2026-12-30T03:49:28+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T04:03:35+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 
 - **Cost assumption:** headline = 5 bp per side commission/fee + 1 tick (0.01) adverse slippage per fill; optimistic = 2 bp per side commission/fee + the same 1 tick slippage (round-trip commission 4 bp).
-- **Primary run (5 bp per side):** 131 trades, 44 wins, win rate 33.59%, profit factor 0.66, expectancy -0.50R, total return -15.88% at 1.0% risk per trade, max drawdown 20.03%, average hold 3.8 bars (3.8 h), exposure 24.15%.
-- **Optimistic run (2 bp per side):** 131 trades, win rate 38.17%, profit factor 0.79, total return -9.13%, max drawdown 14.28%, random-control percentile 32.0%, in-sample -7.09%, out-of-sample -1.70%.
+- **Primary run (5 bp per side):** 131 trades, 44 wins, win rate 33.59%, profit factor 0.66, expectancy -0.50R, total return -15.89% at 1.0% risk per trade, max drawdown 20.04%, average hold 3.8 bars (3.8 h), exposure 24.18%.
+- **Optimistic run (2 bp per side):** 131 trades, win rate 38.17%, profit factor 0.79, total return -9.14%, max drawdown 14.29%, random-control percentile 35.0%, in-sample -7.10%, out-of-sample -1.70%.
 
 ## Cost comparison
 
@@ -18,13 +18,13 @@ Headline stays the published number. A rule that only works at 2 bp per side is 
 
 | Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Random percentile | In-sample return | Out-of-sample return | Total fees |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 bp + 1 tick (headline) | 131 | 0.66 | -15.88% | 20.03% | 32.0 | -12.07% | -3.85% | 1188.34 |
-| 2 bp + 1 tick (optimistic) | 131 | 0.79 | -9.13% | 14.28% | 32.0 | -7.09% | -1.70% | 493.39 |
+| 5 bp + 1 tick (headline) | 131 | 0.66 | -15.89% | 20.04% | 35.0 | -12.08% | -3.85% | 1188.20 |
+| 2 bp + 1 tick (optimistic) | 131 | 0.79 | -9.14% | 14.29% | 35.0 | -7.10% | -1.70% | 493.33 |
 
-- **Buy-and-hold benchmark (same window):** total return 7.57%, max drawdown 19.96%, annualised 6.45%; strategy annualised return -13.77%.
-- **Random-entry control (200 runs):** random median total return -11.11% (p05 -26.50% .. p95 1.47%); actual result is at percentile 32.0 of random runs; random median win rate 41.22%.
-- **Walk-forward 70/30:** in-sample (to 2026-08-24 13:00:00) 93 trades, return -12.07%, PF 0.63; out-of-sample 38 trades, return -3.85%, PF 0.75.
-- **Year by year:** 0/2 positive years; best 2025 -2.78%, worst 2026 -13.48%.
+- **Buy-and-hold benchmark (same window):** total return 7.57%, max drawdown 19.96%, annualised 6.45%; strategy annualised return -13.78%.
+- **Random-entry control (200 runs):** random median total return -11.91% (p05 -26.11% .. p95 5.45%); actual result is at percentile 35.0 of random runs; random median win rate 41.22%.
+- **Walk-forward 70/30:** in-sample (to 2026-08-24 13:00:00) 93 trades, return -12.08%, PF 0.63; out-of-sample 38 trades, return -3.85%, PF 0.75.
+- **Year by year:** 0/2 positive years; best 2025 -2.79%, worst 2026 -13.48%.
 - **Blocked:** no — this spec is `status: ready`; every input is OHLCV-derived from stored repo data.
 
 ## Default interpretation
@@ -45,20 +45,20 @@ This result uses a **default interpretation** (`interpretation: default`). The c
 ## Data and bars
 
 - Venue/asset: `nasdaq_intraday` / `QQQ`; timeframe `1h`; side `long`; entry timing `next_open`.
-- Source file: `data/intraday/interval=5m/symbol=QQQ/part.parquet` (22712 source rows; 2025-10-28T13:30:00+00:00 .. 2026-12-28T20:55:00+00:00).
+- Source file: `data/intraday/interval=5m/symbol=QQQ/part.parquet` (22710 source rows; 2025-10-28T13:30:00+00:00 .. 2026-12-28T20:55:00+00:00).
 - Resampling: UTC epoch, left-labelled, left-closed; open=first, high=max, low=min, close=last, volume=sum; partial buckets kept, no bars fabricated.
-- Bars used: 2041; window: 2025-10-28T13:00:00+00:00 .. 2026-12-28T21:00:00+00:00 (end exclusive in spec; last bar + timeframe shown); first bar 2025-10-28T13:00:00+00:00; last bar 2026-12-28T20:00:00+00:00.
-- Partial buckets kept: 295 (exchange gaps and/or the unfinished final bucket; no bars fabricated).
+- Bars used: 2039; window: 2025-10-28T13:00:00+00:00 .. 2026-12-28T21:00:00+00:00 (end exclusive in spec; last bar + timeframe shown); first bar 2025-10-28T13:00:00+00:00; last bar 2026-12-28T20:00:00+00:00.
+- Partial buckets kept: 293 (exchange gaps and/or the unfinished final bucket; no bars fabricated).
 - Costs: fee 0.050% per side, adverse slippage 1.0 tick(s) of 0.01; sizing fixed risk 1.0% of equity, notional capped at 1.0x (no_leverage).
 - Conservative intrabar rule: when both the stop and a target are touched in the same bar, the stop is assumed to hit first for all remaining size; a breakeven stop moved after a partial target is active from the next bar.
-- Exposure counts bars touched by an open position (entry and exit bars included; a same-day daily trade counts as one bar). End-of-bar exposure (position still open at the bar close) is 17.74%.
+- Exposure counts bars touched by an open position (entry and exit bars included; a same-day daily trade counts as one bar). End-of-bar exposure (position still open at the bar close) is 17.75%.
 
 ## Main results
 
 | Strategy | Trades | Wins | Win rate | Profit factor | Expectancy (R) | Median R | Total return | Max DD | Avg hold (bars) | Exposure |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Strategy (costs on) | 131 | 44 | 33.59% | 0.66 | -0.50 | -1.16 | -15.88% | 20.03% | 3.8 | 24.15% |
-| Buy-and-hold benchmark | 1 | — | — | — | — | — | 7.57% | 19.96% | 2041 | 100.0% |
+| Strategy (costs on) | 131 | 44 | 33.59% | 0.66 | -0.50 | -1.16 | -15.89% | 20.04% | 3.8 | 24.18% |
+| Buy-and-hold benchmark | 1 | — | — | — | — | — | 7.57% | 19.96% | 2039 | 100.0% |
 
 Benchmark detail: bought at 630.33 on 2025-10-28 13:00:00, marked at 678.69 on 2026-12-28 21:00:00, fees 0.0010 on 1x initial equity; annualised 6.45%.
 R-multiple note: median R -1.16, median win R 0.93, median loss R -1.33; average win/loss in account % 0.77% / -0.58%.
@@ -70,7 +70,7 @@ Split time: 2026-08-24T13:00:00+00:00 (70% in-sample / 30% out-of-sample by elap
 
 | Segment | Start | End | Trades | Win rate | Profit factor | Expectancy (R) | Median R | Total return | Max DD | Benchmark return |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| In-sample (70%) | 2025-10-28 13:00:00 | 2026-08-24 13:00:00 | 93 | 34.41% | 0.63 | -0.54 | -1.15 | -12.07% | 13.38% | 13.05% |
+| In-sample (70%) | 2025-10-28 13:00:00 | 2026-08-24 13:00:00 | 93 | 34.41% | 0.63 | -0.54 | -1.15 | -12.08% | 13.39% | 13.05% |
 | Out-of-sample (30%) | 2026-08-24 13:00:00 | 2026-12-28 21:00:00 | 38 | 31.58% | 0.75 | -0.37 | -1.13 | -3.85% | 8.33% | -4.46% |
 
 ## Year by year
@@ -79,21 +79,21 @@ Each year is simulated independently with fresh initial equity; an open position
 
 | Year | Bars | Trades | Win rate | Profit factor | Expectancy (R) | Median R | Total return | Max DD | Benchmark return |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2025 | 311 | 20 | 20.00% | 0.62 | -0.70 | -1.23 | -2.78% | 4.31% | -2.65% |
+| 2025 | 309 | 20 | 20.00% | 0.62 | -0.71 | -1.23 | -2.79% | 4.32% | -2.65% |
 | 2026 | 1730 | 111 | 36.04% | 0.67 | -0.47 | -1.13 | -13.48% | 17.02% | 9.35% |
 
 ## Random-entry control (200 runs)
 
-Method: Random entry bars drawn uniformly in the same window, same side mix and same hold-time multiset as actual trades; fixed exit after matched hold; no stop/target; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Seed: 20261229. Positive random runs: 16/200.
+Method: Random entry bars drawn uniformly in the same window, same side mix and same hold-time multiset as actual trades; fixed exit after matched hold; no stop/target; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Seed: 20261229. Positive random runs: 22/200.
 Percentile = share of random runs at or below the actual result (higher means the actual entry timing beat more random runs).
 
 | Metric | Actual | Random mean | Random median | Random p05 | Random p95 | Percentile |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Total return | -15.88% | -11.87% | -11.11% | -26.50% | 1.47% | 32.0% |
-| Win rate | 33.59% | 41.79% | 41.22% | 34.35% | 49.66% | 4.5% |
-| Profit factor | 0.66 | 0.73 | 0.73 | 0.45 | 1.04 | 38.0% |
-| Expectancy (R) | -0.50 | -0.35 | -0.35 | -0.84 | 0.06 | 29.0% |
-| Max drawdown | 20.03% | 17.13% | 16.18% | 8.62% | 29.20% | 73.0% |
+| Total return | -15.89% | -11.75% | -11.91% | -26.11% | 5.45% | 35.0% |
+| Win rate | 33.59% | 41.71% | 41.22% | 35.84% | 48.89% | 2.0% |
+| Profit factor | 0.66 | 0.74 | 0.71 | 0.46 | 1.16 | 39.5% |
+| Expectancy (R) | -0.50 | -0.35 | -0.35 | -0.77 | 0.16 | 29.5% |
+| Max drawdown | 20.04% | 17.30% | 16.86% | 8.29% | 27.95% | 67.5% |
 
 ## Trades (131)
 
@@ -111,7 +111,7 @@ All fills include the spec's fees and adverse slippage; R is net PnL divided by 
 | 8 | 2025-11-18 18:00:00 | 2025-11-20 14:00:00 | long | 600.42 | 594.10 | 612.47 | target_1 | 1.808 | 1.81 | 1.866 | 1.87 | 11 |
 | 9 | 2025-11-24 16:00:00 | 2025-11-25 14:00:00 | long | 601.49 | 598.69 | 598.68 | stop_loss | -0.568 | -1.22 | -0.508 | -1.09 | 6 |
 | 10 | 2025-11-25 18:00:00 | 2025-11-25 18:00:00 | long | 606.65 | 604.40 | 606.67 | target_1 | -0.097 | -0.26 | -0.037 | -0.10 | 1 |
-| 11 | 2025-12-01 17:00:00 | 2025-12-01 17:00:00 | long | 618.00 | 615.28 | 619.31 | target_1 | 0.112 | 0.25 | 0.172 | 0.39 | 1 |
+| 11 | 2025-12-01 17:00:00 | 2025-12-01 17:00:00 | long | 618.00 | 615.28 | 619.23 | target_1 | 0.099 | 0.22 | 0.159 | 0.36 | 1 |
 | 12 | 2025-12-02 20:00:00 | 2025-12-03 14:00:00 | long | 622.89 | 621.20 | 619.59 | stop_loss | -0.630 | -2.32 | -0.570 | -2.10 | 2 |
 | 13 | 2025-12-03 16:00:00 | 2025-12-03 19:00:00 | long | 621.27 | 619.38 | 623.74 | target_1 | 0.297 | 0.98 | 0.357 | 1.18 | 4 |
 | 14 | 2025-12-04 17:00:00 | 2025-12-04 19:00:00 | long | 623.24 | 619.96 | 619.95 | stop_loss | -0.628 | -1.19 | -0.568 | -1.08 | 3 |

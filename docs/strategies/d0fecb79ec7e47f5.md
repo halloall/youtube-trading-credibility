@@ -4,7 +4,7 @@ Source claim: Quantified Strategies (`d0fecb79ec7e47f5`), video/source: https://
 Claim quote (truncated): "The weekday filter is applied in the long Treasury market. Comparing it with equity weekday effects helps separate a bond-specific result from a general calendar pattern. 123. QQQ third-Friday short. The public test shorts at the third Friday’s open and covers at that session’s close. It reports 322 trades and a 1.7 profit factor, with costs unspecified. 124."
 
 Spec: [specs/d0fecb79ec7e47f5.yaml](../../specs/d0fecb79ec7e47f5.yaml). Machine-readable results: [data/backtest/d0fecb79ec7e47f5.json](../../data/backtest/d0fecb79ec7e47f5.json).
-Generated: 2026-12-30T03:49:16+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T04:03:25+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

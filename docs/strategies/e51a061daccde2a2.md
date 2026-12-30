@@ -4,7 +4,7 @@ Source claim: 投机实验室 (`e51a061daccde2a2`), video/source: https://www.yo
 Claim quote (truncated): "快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 进入交易的第一步是先找位置 在日线和一小时图上标出支撑和阻力 价格到了这些地方 不提前挂限价单去接 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手 一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
 
 Spec: [specs/e51a061daccde2a2.yaml](../../specs/e51a061daccde2a2.yaml). Machine-readable results: [data/backtest/e51a061daccde2a2.json](../../data/backtest/e51a061daccde2a2.json).
-Generated: 2026-12-30T03:49:26+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T04:03:33+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

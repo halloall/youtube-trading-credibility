@@ -144,7 +144,7 @@ Working rules for every agent
 - [x] Added persistent `data/youtube/audio_cache/<video_id>/` reuse, `--whisper-max-videos`, and `unavailable/audio_unavailable` only after 3 exhausted proxy attempts for whisper rows
 - [x] First batch: 3 transcripts stored (布欧 2, AI賦能 1), 8.3 audio min transcribed, 8 rows unavailable after 3 tries, 523 rows left in the whisper queue overall (99 in these 8 channels); no leftover audio cache
 - [ ] Drain remaining queue. Blocker: free proxy pool yielded 3 successes in 30 queued-video attempts; refresh before each batch and keep audio cache for slow whisper runs
-- [x] Rebuilt claims, clusters, specs, backtests, scorecards, forward bands and site from the new text
+- [x] Rebuilt claims, clusters, specs (217 = 82 ready, 130 blocked, 5 no-signal), backtests, scorecards, forward bands and site from the new text (rerun after the merged Chinese precision guards)
 
 ## Next up (in order)
 1. Whisper backfill: put it on a 4-hour schedule and drain the 523-video queue.
