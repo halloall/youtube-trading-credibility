@@ -9,9 +9,8 @@ rule_source: quoted
 asset: BTC-USD
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote says the Bitcoin breakout buys strength near an upper price
-  band but gives no band period, standard-deviation width, exit rule, or short-entry
-  rule for the extracted both direction.
+blocked_reason: The post describes only qualitative upper-band long and lower-band short Bitcoin breakouts
+  and states no band period/width or recovery exit threshold.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-08-19.'

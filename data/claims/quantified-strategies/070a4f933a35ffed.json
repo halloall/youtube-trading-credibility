@@ -14,11 +14,11 @@
     "SPY"
   ],
   "timeframe": "daily",
-  "direction": "both",
+  "direction": "long",
   "regime": null,
-  "entry_rule": "Buying an oversold pullback during a long-term uptrend is not the same situation as buying an oversold market during a major bear trend.",
-  "exit_rule": "Exit when RSI(2) rises above 70",
-  "stop_rule": null,
+  "entry_rule": "At the daily close, RSI(2) is below 9 while SPY is above its 200-day moving average; buy at the next session’s open.",
+  "exit_rule": "Exit at the close when RSI(2) rises above 70.",
+  "stop_rule": "None stated (documented signal-bar extreme stop default).",
   "target_rule": null,
   "risk_rule": null,
   "filters": [
@@ -47,11 +47,11 @@
     "target_or_exit",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "Among thresholds with a meaningful sample size, RSI below 9 produced one of the strongest combinations.",
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {

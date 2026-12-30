@@ -48,8 +48,8 @@
     "asset",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "如果离上一个突破高点的盈亏比超过1 就可以在价格触及这个位置的时候 只赢25%到50%的仓位 如果盈亏比不足 就可以等到一个关键阻力位时 平调部分仓位 剩下的可以拿住 博取更高的手艺",
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
@@ -94,8 +94,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Target/exit is explicit, but the engine still lacks the partial swing-level exit and bull-flag/SMT entry block needed to run it.",
+  "short_reason": "Target/exit is explicit, but the engine still lacks the partial swing-level exit and bull-flag/SMT entry block needed to run it.",
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

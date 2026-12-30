@@ -7,9 +7,8 @@ status: blocked
 rule_source: quoted
 asset: ES
 blocker: rule
-blocked_reason: Quote gives RSI overbought at 70 near previous-high resistance but
-  no RSI period, no numeric entry trigger, no stop distance and no timeframe; the
-  short target is only “previous low”.
+blocked_reason: The transcript never states a numeric RSI period (only 'standard settings'), so the RSI
+  entry block cannot be parameterized; the rest of the rule is explicit.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-09-06.'

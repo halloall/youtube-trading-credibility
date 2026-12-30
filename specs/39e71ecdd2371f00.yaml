@@ -5,12 +5,16 @@ source_url: https://www.youtube.com/watch?v=zspMXJVbfAY
 source_type: video
 status: blocked
 rule_source: quoted
-asset: null
+asset: YM
 timeframe: 15m
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close
+  above the prior high), and no matching engine block exists.
 direction_source: quoted
 notes:
-- When the price crossed that 15-minute candle, which was 49 521, that is the entry. The moment it pushes above the candle,
-  that's the entry. So in this case, we would buy it. Now remember, this is a little bit late on the entry, but what we're
-  going to do is place that stop loss right underneath the big buyer. Now, I've mentioned this so many times in my last videos.
+- When the price crossed that 15-minute candle, which was 49 521, that is the entry. The moment it pushes
+  above the candle, that's the entry. So in this case, we would buy it. Now remember, this is a little
+  bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer.
+  Now, I've mentioned this so many times in my last videos.
+- 'Context review 2026-12-30: field_source quote — So, let''s go back to the YM chart and let me show
+  you exactly how you''re going to dial down this entry.'

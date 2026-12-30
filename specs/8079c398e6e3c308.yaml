@@ -9,10 +9,11 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: Excerpt only describes a SPY pullback after a new high in a list of price-action studies; it gives no numeric
-  entry trigger, exit or N-day lookback.
+blocked_reason: The SPY new-high-then-pullback entry describes only the sequence and gives no numeric
+  new-high or pullback trigger, N-day lookback or exit rule.
 direction_source: quoted
 notes:
-- Its 3,194 trades averaged 0.65%, and many companies can hit lows on the same selloff. Individual stocks hitting an N-day
-  low study. 25. SPY pullback after making a new high SPY first makes a new high, then pulls back. That sequence distinguishes
-  buying weakness after recent strength from buying every market decline. SPY pullback after making a new high study.
+- Its 3,194 trades averaged 0.65%, and many companies can hit lows on the same selloff. Individual stocks
+  hitting an N-day low study. 25. SPY pullback after making a new high SPY first makes a new high, then
+  pulls back. That sequence distinguishes buying weakness after recent strength from buying every market
+  decline. SPY pullback after making a new high study.

@@ -9,11 +9,11 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: Rule uses a VIX breakout as a SPY signal and exits at 11:30; VIX daily and SPY intraday data are now stored,
-  but the quote does not state the breakout threshold or window, so the entry is not executable.
+blocked_reason: The VIX-breakout section says only that a breakout can flag a change in conditions and
+  gives no breakout threshold or lookback window.
 notes:
-- The setup is a simple way to compare early-session reversals following late buying or selling. Original long and short equity
-  curve 50. VIX breakout as a SPY signal The VIX measures expected volatility, and a breakout can flag a change in market
-  conditions. This strategy uses that move to time a trade in SPY.
+- The setup is a simple way to compare early-session reversals following late buying or selling. Original
+  long and short equity curve 50. VIX breakout as a SPY signal The VIX measures expected volatility, and
+  a breakout can flag a change in market conditions. This strategy uses that move to time a trade in SPY.
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted

@@ -9,10 +9,10 @@ rule_source: quoted
 asset: BTC
 timeframe: 1d
 blocker: rule
-blocked_reason: Bitcoin upper-band breakout excerpt gives no band period/width, no middle-average period and no exit rule;
-  thresholds would be guessed.
+blocked_reason: The post calls the trigger a move above Bitcoin's upper Bollinger band around a moving
+  average but states no band period, width/multiplier, middle-average period or exit rule.
 direction_source: quoted
 notes:
-- Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of its value from peak
-  to trough in the backtest. The rule buys a market already moving fast enough to break its upper price band. A brief holding
-  period can still include a large loss.
+- Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of
+  its value from peak to trough in the backtest. The rule buys a market already moving fast enough to
+  break its upper price band. A brief holding period can still include a large loss.

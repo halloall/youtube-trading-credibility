@@ -10,7 +10,9 @@
   "language": "zh-Hans",
   "quoted_text": "一分钟图上 掉头的那根大阴线跌出一个缺口 之前上涨留下的一个缺口也被收穿 这就是反转缺口 两点二十三分 对应北京时间下午两点二十三分 她用市价单做空四手 成交在两万八千五百八十九 止损按规矩放在刚才的最高点上面 目标是下面那一串小低点 价格往下走了以后 她把止损挪了两次 第二次挪到保本 十分钟以后价格跌到两万八千五百三十八附近 她就全部平仓 将近五十一个点 赚了四千零六十五美元 她走了以后价格又跌了八十多个点 可到了四点多 又涨回了她的进场价上面",
   "asset_class": null,
-  "assets": [],
+  "assets": [
+    "NQ"
+  ],
   "timeframe": "1m",
   "direction": "short",
   "regime": null,
@@ -34,13 +36,13 @@
       "两次"
     ]
   },
-  "filled_from_context": false,
+  "filled_from_context": true,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "她只做纳指期货，一天只做两段 伦敦时段和纽约时段",
   "rules_normalised": {
-    "asset": null,
+    "asset": "NQ",
     "timeframe": "1m",
     "direction": "short",
     "entry_blocks": [
@@ -83,8 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Asset NQ and timeframe 1m are explicit, but the claim rules still capture only one example trade and the engine lacks an IFVG/liquidity-sweep block; stored NQ 1m data also ends 2025-07-25.",
+  "short_reason": "Asset NQ and timeframe 1m are explicit, but the claim rules still capture only one example trade and the engine lacks an IFVG/liquidity-sweep block; stored NQ 1m data also ends 2025-07-25.",
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

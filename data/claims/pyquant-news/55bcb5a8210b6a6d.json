@@ -16,9 +16,9 @@
   "timeframe": "daily",
   "direction": "long",
   "regime": null,
-  "entry_rule": "You don’t need to manually calculate how many shares to buy.",
-  "exit_rule": "SetHoldings(\"AAPL\", 1.0) tells QuantConnect to target a portfolio weight of 100% in Apple, subject to your available cash, brokerage rules, and any existing positions.",
-  "stop_rule": null,
+  "entry_rule": "Buy AAPL at 100% portfolio allocation when flat; resolution Daily.",
+  "exit_rule": "Buy-and-hold; no exit stated.",
+  "stop_rule": "None stated.",
   "target_rule": "SetHoldings(\"AAPL\", 1.0) tells QuantConnect to target a portfolio weight of 100% in Apple, subject to your available cash, brokerage rules, and any existing positions.",
   "risk_rule": null,
   "filters": [],
@@ -42,11 +42,11 @@
   "context_fill_parts": [
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "Here it checks whether you already own anything, and if not, it targets a full allocation to Apple.",
   "rules_normalised": {
     "asset": "AAPL",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {
@@ -72,8 +72,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one.",
+  "short_reason": "The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

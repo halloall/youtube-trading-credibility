@@ -9,9 +9,8 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote names “SPY afternoon momentum with a distance-to-average filter”
-  but the text moves straight to a different Bitcoin study and gives no entry, filter
-  or exit rule for SPY.
+blocked_reason: The text moves from the SPY afternoon-momentum study title straight to Bitcoin and states
+  no entry trigger, distance threshold, average period or exit rule for SPY.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-10.'

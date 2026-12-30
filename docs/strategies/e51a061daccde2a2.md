@@ -4,7 +4,7 @@ Source claim: 投机实验室 (`e51a061daccde2a2`), video/source: https://www.yo
 Claim quote (truncated): "快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 进入交易的第一步是先找位置 在日线和一小时图上标出支撑和阻力 价格到了这些地方 不提前挂限价单去接 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手 一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
 
 Spec: [specs/e51a061daccde2a2.yaml](../../specs/e51a061daccde2a2.yaml). Machine-readable results: [data/backtest/e51a061daccde2a2.json](../../data/backtest/e51a061daccde2a2.json).
-Generated: 2026-12-30T04:03:33+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T05:51:03+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 
@@ -44,6 +44,7 @@ Headline stays the published number. A rule that only works at 2 bp per side is 
 
 - Venue/asset: `yahoo` / `QQQ`; timeframe `1d`; side `long`; entry timing `next_open`.
 - Source file: `data/daily/ticker=QQQ/part.parquet` (6994 source rows; None .. None).
+- Close-only rule: OHLC blocks skip close-only rows (open==high==low==close); when pre-2000 close-only rows exist the OHLC window starts at 2000-01-01.
 - Bars used: 6994; window: 1999-03-10T00:00:00+00:00 .. 2026-12-29T00:00:00+00:00 (end exclusive in spec; last bar + timeframe shown); first bar 1999-03-10T00:00:00+00:00; last bar 2026-12-28T00:00:00+00:00.
 - Costs: fee 0.050% per side, adverse slippage 1.0 tick(s) of 0.01; sizing fixed risk 1.0% of equity, notional capped at 1.0x (no_leverage).
 - Conservative intrabar rule: when both the stop and a target are touched in the same bar, the stop is assumed to hit first for all remaining size; a breakeven stop moved after a partial target is active from the next bar.

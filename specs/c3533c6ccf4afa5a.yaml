@@ -6,11 +6,17 @@ source_type: video
 status: blocked
 rule_source: quoted
 asset: ES
-timeframe: null
-blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+timeframe: 1h
+blocker: both
+blocked_reason: No stored ES intraday bars exist and the rule additionally requires 15m confirmation data,
+  so the spec remains data-blocked.
 direction_source: quoted
 notes:
-- We don't want to start forcing trades or looking for shorts. We want to wait for the price to calm down and to build a new
-  structure. In a few hours later, the price is back down into our breakout area. So, this breakout area becomes our new structure.
-  We want to go with the trend and look for long setups at that zone.
+- We don't want to start forcing trades or looking for shorts. We want to wait for the price to calm down
+  and to build a new structure. In a few hours later, the price is back down into our breakout area. So,
+  this breakout area becomes our new structure. We want to go with the trend and look for long setups
+  at that zone.
+- 'Context review 2026-12-30: field_source quote — This right here is the ES futures and the one-hour
+  chart.'
+needed_data:
+- ES 1h and 15m OHLCV bars

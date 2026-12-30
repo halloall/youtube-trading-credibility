@@ -9,10 +9,15 @@ rule_source: quoted
 asset: TLT
 timeframe: 1d
 blocker: rule
-blocked_reason: Extracted text is code-template prose with no entry price, signal or exit rule.
+blocked_reason: The TLT/SPY month-end swap needs a paired two-asset calendar block, and the exact offset
+  for the seven-days-before-month-end leg is not stated.
 notes:
-- 'This cell sets up blank templates with all dates for tracking trade entry and exit signals for both long and short positions
-  on each asset. This cell fills in our trading signal templates: opening long and short trades at the planned times. This
-  cell fills in our templates for when we will close out long and short trades.'
+- 'This cell sets up blank templates with all dates for tracking trade entry and exit signals for both
+  long and short positions on each asset. This cell fills in our trading signal templates: opening long
+  and short trades at the planned times. This cell fills in our templates for when we will close out long
+  and short trades.'
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+- 'Context review 2026-12-30: field_source quote — It’s built around going long TLT, short SPY at the
+  end of each month and unwinding at the start of the new month to capture mean reversion from institutional
+  “window dressing.”'
 direction_source: quoted

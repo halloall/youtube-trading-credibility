@@ -9,9 +9,10 @@ rule_source: quoted
 asset: null
 timeframe: 15m
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: No asset or ticker is named anywhere in the stored video transcript, so no market data
+  can be selected.
 direction_source: quoted
 notes:
-- Why? Because big institutional traders are putting their buy orders exactly there. So for our entry confirmation, we want
-  to switch to the 15 minute chart. Now, we want to wait for one green candlestick first. This is going to show us that buyers
-  are stepping in ready to flip the price.
+- Why? Because big institutional traders are putting their buy orders exactly there. So for our entry
+  confirmation, we want to switch to the 15 minute chart. Now, we want to wait for one green candlestick
+  first. This is going to show us that buyers are stepping in ready to flip the price.

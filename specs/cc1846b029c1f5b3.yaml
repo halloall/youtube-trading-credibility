@@ -9,8 +9,9 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: No single tradeable ticker or executable entry rule is given; the clip is discretionary
+  scalping on hot Korean stocks and needs Level-2 order-book/tick data.
 direction_source: quoted
 notes:
-- 马上就能赚 还有一个买点 他专门提醒不能碰 多半出在盘中临时冒出来的急涨鼓上 盘口开始变得整整奇奇 看着就要涨 这时候人最想冲进去 该买的是回落那一下 但是九成多的人就是在这一下买进去的 很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这买10次有7、8次
-  接着就是急跌 所以光借掉这一条就算成功了一半 热门骨要是当天急跌 也不再往下砸的时候接 等它跌不动
+- 马上就能赚 还有一个买点 他专门提醒不能碰 多半出在盘中临时冒出来的急涨鼓上 盘口开始变得整整奇奇 看着就要涨 这时候人最想冲进去 该买的是回落那一下 但是九成多的人就是在这一下买进去的 很多书上把这叫突破买入
+  他说在韩国这叫冲动交易 在这买10次有7、8次 接着就是急跌 所以光借掉这一条就算成功了一半 热门骨要是当天急跌 也不再往下砸的时候接 等它跌不动

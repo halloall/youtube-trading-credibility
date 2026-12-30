@@ -13,7 +13,7 @@
   "assets": [
     "ES"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": "long",
   "regime": null,
   "entry_rule": "We don't want to start forcing trades or looking for shorts.",
@@ -46,12 +46,12 @@
     "target_or_exit",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "This right here is the ES futures and the one-hour chart.",
   "rules_normalised": {
     "asset": "ES",
-    "timeframe": null,
-    "direction": "short",
+    "timeframe": "1h",
+    "direction": "long",
     "entry_blocks": [
       {
         "block": "breakout",
@@ -92,8 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "No stored ES intraday bars exist and the rule additionally requires 15m confirmation data, so the spec remains data-blocked.",
+  "short_reason": "No stored ES intraday bars exist and the rule additionally requires 15m confirmation data, so the spec remains data-blocked.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

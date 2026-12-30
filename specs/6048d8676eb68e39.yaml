@@ -9,10 +9,13 @@ rule_source: quoted
 asset: FTSE
 timeframe: 1d
 blocker: indicator
-blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: RSI.'
+blocked_reason: The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5%
+  stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator
+  cannot be configured.
 direction_source: quoted
 indicator: RSI
 notes:
-- 'This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss
-  for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course, any strategy
-  is just theory until it faces historical data. Here''s a summary of my backtesting setup and results:'
+- 'This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss:
+  5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What
+  the Numbers Say Of course, any strategy is just theory until it faces historical data. Here''s a summary
+  of my backtesting setup and results:'

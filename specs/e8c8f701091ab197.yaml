@@ -9,10 +9,11 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: No asset or ticker is named anywhere in the stored transcript; it only refers generically
+  to the futures market.
 direction_source: quoted
 notes:
-- I first go to the daily chart and draw a box around the previous day's high and low. This is my road map and it shows me
-  where smart money is positioned. If the price is at the bottom of the box, I'm only looking to buy and my target is the
-  top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the
-  bottom of the box.
+- I first go to the daily chart and draw a box around the previous day's high and low. This is my road
+  map and it shows me where smart money is positioned. If the price is at the bottom of the box, I'm only
+  looking to buy and my target is the top of the box. On the other hand, if the price is at the top of
+  the box, I'm only looking to sell and my target is at the bottom of the box.

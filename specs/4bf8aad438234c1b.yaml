@@ -4,14 +4,64 @@ title: 'Strategy #4: A Mean-Reversion Strategy Using Linear Regression'
 source_url: https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy
 source_type: blog
 published_at: '2025-05-28T10:30:53Z'
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
 asset: QQQ
 timeframe: 1d
-blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (no indicator).
 direction_source: quoted
 notes:
-- 'Finding a simple, reliable, and easy to understand strategy is the key. Strategy Overview This strategy focuses on capturing
-  short-term pullbacks using a "hook" formation identified by the linear regression slope. I am also going to show you two
-  completely different exits that work for both Sp500 and Nasdaq100. Here''s the core strategy Entry:'
+- 'Article core rules: calculate the 3-period linear regression slope of typical price ((high+low+close)/3);
+  hook = current slope higher than yesterday and yesterday lower than the day before; current candle must
+  be red; enter long at market; exit when close is above the 5-period moving average.'
+- Two exit variants are given (close above 5-period MA, or close above typical price); this spec uses
+  the first. The optional “avoid Fridays” filter is described as unnecessary and is not applied.
+- The article mentions ATR bands without numeric parameters; no ATR threshold is invented. A default signal-bar
+  extreme stop is used for fixed-risk sizing and shown with the default badge.
+- The article says the strategy is shown for S&P 500 / Nasdaq and works across both; QQQ daily bars are
+  used from the claim asset.
+- 'Context review 2026-12-30: field_source quote — Exit the trade when the price closes above 5-period
+  moving average. Exit the trade when the close is above the typical price.'
+- 'Duplicate rule test: same source_url, asset, timeframe and blocks as already-ready 72f7f1619a73a26d;
+  scorecard dedup treats one row as the counted test.'
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+  exit_ma_type: sma
+venue: yahoo
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: linreg_hook
+  basis: 'Hook in the 3-period linear regression slope of typical price: current slope > yesterday slope
+    and yesterday slope < day-before-yesterday slope, with a red candle (close < open); enter long at
+    market (next open).'
+  period: 3
+  require_red: true
+exit:
+- block: ema_exit
+  basis: Exit when the close is above the 5-period moving average (first of two stated exit variants;
+    SMA used).
+  ma_type: sma
+  period: 5
+  relation: above
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the quote states no numeric stop-loss; the article mentions ATR-based
+    bands but gives no values, so use the entry signal bar low as the documented default.'
+target:
+  block: none
+  basis: Exit is set by the stated 5-period moving-average close; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01

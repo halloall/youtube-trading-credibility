@@ -9,10 +9,12 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Exit says today’s close exceeds the high X days ago; X is a placeholder, not a number.
+blocked_reason: The post leaves the exit high lookback as placeholder X with no numeric value, while the
+  stated 10-day period applies only to the momentum entry.
 notes:
-- 'Strategy Overview This approach lives on two lines of code: Entry: Go long when 10-day Momentum crosses above 0. Exit:
-  Close the position when today’s close exceeds the high X days ago. What is the momentum indicator? It’s very simple, it’s
-  already integrated in ProRealTime but this is how it works: That’s it, no moving averages, no filters, no overfitting.'
+- 'Strategy Overview This approach lives on two lines of code: Entry: Go long when 10-day Momentum crosses
+  above 0. Exit: Close the position when today’s close exceeds the high X days ago. What is the momentum
+  indicator? It’s very simple, it’s already integrated in ProRealTime but this is how it works: That’s
+  it, no moving averages, no filters, no overfitting.'
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted

@@ -9,9 +9,8 @@ rule_source: quoted
 asset: BTC-USD
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote describes the same Bitcoin breakout with no band parameters
-  or short-entry rule; the extracted short direction has no executable sell trigger
-  in the quote.
+blocked_reason: The post only says the lower-band short sells after a downside break and buys back as
+  price recovers, without a band period/width or recovery exit threshold.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-08-19.'

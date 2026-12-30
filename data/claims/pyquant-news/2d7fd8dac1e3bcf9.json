@@ -14,10 +14,10 @@
     "BTC"
   ],
   "timeframe": "1h",
-  "direction": "both",
+  "direction": "long",
   "regime": "range",
-  "entry_rule": "Strategy development involves creating rules for when to enter and exit trades. A classic strategy uses moving averages to determine buy and sell signals.",
-  "exit_rule": "Conversely, when it crosses below, it's a sell signal. elif df['Position'].iloc[i] == -1: # Sell Signal",
+  "entry_rule": "Buy when SMA(50) crosses above SMA(200).",
+  "exit_rule": "Sell/close the long when SMA(50) crosses below SMA(200); stored code has no short entry.",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -45,12 +45,12 @@
     "asset",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "When a short-term moving average crosses above a long-term moving average, it's a buy signal. Conversely, when it crosses below, it's a sell signal.",
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "1h",
-    "direction": "both",
+    "direction": "long",
     "entry_blocks": [
       {
         "block": "generic",

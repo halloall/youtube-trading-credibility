@@ -7,8 +7,11 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: both
-blocked_reason: "QQQ 5m gap is now filled: stored QQQ 5m covers all 293 sessions 2025-10-28..2026-12-28 after filling 2026-01-26..2026-10-01 from derived syncster QQQ 1m bars. The spec still stays blocked: the 20k-contract volume filter needs Micro E-mini Nasdaq-100 (MNQ) 5m volume, which is not stored and was not found free (only NQ, not MNQ, exists on syncster), and the rule needs order-flow footprint/delta absorption, value-area/POC and options GEX levels that the engine lacks."
+blocked_reason: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC
+  and options GEX data.
 needed_data:
-  - "Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for 2025-10-28..2026-12-28 for the 20k-contract filter; no proxy data (NQ volume is not MNQ volume)."
+- Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for 2025-10-28..2026-12-28 for the 20k-contract filter;
+  no proxy data (NQ volume is not MNQ volume).
 notes:
-- 'Data note 2026-12-29: filled QQQ 5m missing sessions from HF syncster QQQ 1m resampled to 5m (derived bars only, license other); existing QQQ 5m rows kept on overlap.'
+- 'Data note 2026-12-29: filled QQQ 5m missing sessions from HF syncster QQQ 1m resampled to 5m (derived
+  bars only, license other); existing QQQ 5m rows kept on overlap.'

@@ -8,9 +8,10 @@ rule_source: quoted
 asset: null
 timeframe: 1m
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: No single tradeable ticker is named (only discretionary small-cap examples) and the rule
+  requires news, float and order-book screening data.
 direction_source: inferred
 notes:
-- 出一个就要减仓 至少先卖一部分 一是大卖单 比如买一价上挂着一千股 卖一价上突然挂出十万股 价格想涨过去 得有人把这十万股全吃掉 就很难 已经涨了一大段的股票很难做到 看到这种单子就要离场 如果是刚入场看到这种情况就更得走 这很容易被套住
-  二是有隐藏卖家 这么高的热度关注度 持续有人在买 但价格就是不见涨也不见跌 那可能是有人在这个价藏着卖单在出货 三是逐笔成交中 按买衣价或更低价格成交的记录突然增多 买衣价格也在下移 一大片红 就可能是有人按买衣价甚至更低在砸盘 说明这次突破有可能是假的
-  四是价格冲高后明显回落
+- 出一个就要减仓 至少先卖一部分 一是大卖单 比如买一价上挂着一千股 卖一价上突然挂出十万股 价格想涨过去 得有人把这十万股全吃掉 就很难 已经涨了一大段的股票很难做到 看到这种单子就要离场 如果是刚入场看到这种情况就更得走
+  这很容易被套住 二是有隐藏卖家 这么高的热度关注度 持续有人在买 但价格就是不见涨也不见跌 那可能是有人在这个价藏着卖单在出货 三是逐笔成交中 按买衣价或更低价格成交的记录突然增多 买衣价格也在下移
+  一大片红 就可能是有人按买衣价甚至更低在砸盘 说明这次突破有可能是假的 四是价格冲高后明显回落

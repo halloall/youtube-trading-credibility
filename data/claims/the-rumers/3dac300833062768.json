@@ -10,7 +10,9 @@
   "language": "en",
   "quoted_text": "We broke straight through that resistance area and now I want to see if we get a confirmation. If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that. Now that I'm in the trade, I'm just going to drag the stop loss here slightly above and let this trade play out.",
   "asset_class": null,
-  "assets": [],
+  "assets": [
+    "NQ"
+  ],
   "timeframe": "1h",
   "direction": "short",
   "regime": null,
@@ -42,10 +44,10 @@
     "target_or_exit",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "So, that right here is the NQ futures and the one-hour chart.",
   "rules_normalised": {
-    "asset": null,
+    "asset": "NQ",
     "timeframe": "1h",
     "direction": "short",
     "entry_blocks": [
@@ -80,8 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.",
+  "short_reason": "No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

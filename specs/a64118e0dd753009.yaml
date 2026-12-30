@@ -8,7 +8,8 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1m
 blocker: rule
-blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+blocked_reason: The entry requires order-flow footprint/delta absorption and value-area signals that are
+  not stored and have no engine block.
 notes:
-- 这天行情就偏多 纽约开盘后 价格从两万五千点附近往下砸 先挂了一张单子 等价格拐头往上就买 结果卖方接着往下砸穿 就撤了单 没进场 开盘十几分钟后 价格跌到了这一波的价值区下沿附近 卖单一直往下砸 价格却跌不下去 价格在这一波的价值区下沿
-  开盘最乱的一段也已经过去了 卖单还被吸收了 三个条件都对上 这就是 AAA 从一手开始买
+- 这天行情就偏多 纽约开盘后 价格从两万五千点附近往下砸 先挂了一张单子 等价格拐头往上就买 结果卖方接着往下砸穿 就撤了单 没进场 开盘十几分钟后 价格跌到了这一波的价值区下沿附近 卖单一直往下砸 价格却跌不下去
+  价格在这一波的价值区下沿 开盘最乱的一段也已经过去了 卖单还被吸收了 三个条件都对上 这就是 AAA 从一手开始买

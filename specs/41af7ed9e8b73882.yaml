@@ -9,9 +9,14 @@ rule_source: quoted
 asset: SPY
 timeframe: weekly
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit
+  Friday/third-Friday holiday rule), and no matching engine block exists.
 direction_source: quoted
 notes:
-- 'Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading up to expiration,
-  often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration
-  week and selling them at the close of the expiration day. Backtesting this strategy has revealed several key insights:'
+- 'Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading
+  up to expiration, often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks
+  at the open of the options expiration week and selling them at the close of the expiration day. Backtesting
+  this strategy has revealed several key insights:'
+- 'Context review 2026-12-30: field_source quote — In the United States, and in most EU countries, standard
+  monthly stock options expire on the third Friday of every month, which is more precisely defined as
+  the Friday before the third Saturday.'

@@ -9,10 +9,12 @@ rule_source: quoted
 asset: BTC
 timeframe: 1m
 blocker: indicator
-blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: RSI.'
+blocked_reason: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80
+  exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.
 direction_source: quoted
 indicator: RSI
 notes:
-- 'From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion idea on a liquid
-  US equity ETF. Buy after two-period RSI crosses below 10, enter on the next bar, and exit on a recovery signal when RSI
-  crosses above 80. Only one position can be open at a time. Our one-minute dataset ran from July 1998 through September 2026.'
+- 'From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion
+  idea on a liquid US equity ETF. Buy after two-period RSI crosses below 10, enter on the next bar, and
+  exit on a recovery signal when RSI crosses above 80. Only one position can be open at a time. Our one-minute
+  dataset ran from July 1998 through September 2026.'

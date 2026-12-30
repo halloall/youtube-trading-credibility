@@ -16,8 +16,8 @@
   "timeframe": "daily",
   "direction": "long",
   "regime": null,
-  "entry_rule": "The result is an example of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules, exit rules, indicator settings and equity curves.",
-  "exit_rule": "Four Nasdaq-100 ETF backtests with exact entry and exit rules, indicator settings, and equity curves.",
+  "entry_rule": "At the daily close require RSI(3) < 22, the 100-day EMA higher than five trading sessions ago, and the close at least 1% below its 10-day rolling VWAP; buy at the next session open.",
+  "exit_rule": "Starting the session after entry, sell at the close when RSI(3) is above 55; hold one position at a time.",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -43,11 +43,11 @@
     "exit",
     "target_or_exit"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "At the daily close, check all three conditions: • RSI(3) is below 22. • The 100-day EMA is higher than it was five trading sessions ago. • QQQ closes at least 1% below its 10-day rolling VWAP. Buy at the next session’s open. Starting the session after entry, sell at the close when RSI(3) is above 55. Hold one position at a time.",
   "rules_normalised": {
     "asset": "QQQ",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {

@@ -13,13 +13,13 @@
   "assets": [
     "QQQ"
   ],
-  "timeframe": null,
+  "timeframe": "5m",
   "direction": "both",
   "regime": null,
-  "entry_rule": "You sell at the top, you buy at the bottom, stay the hell out of the middle.",
+  "entry_rule": "QQQ 5m box theory: box is the previous day’s high and low; sell at upper part, buy at lower part, do nothing in middle.",
   "exit_rule": "You sell at the top, you buy at the bottom, stay the hell out of the middle.",
-  "stop_rule": "So, what I'm going to do here for an example is I'm just going to hit the sell button, and I'm going to take a stop loss and place it slightly above the high of day.",
-  "target_rule": null,
+  "stop_rule": "Stop slightly above high of day (short) or below low of day (long).",
+  "target_rule": "Target the middle or opposite side of the box.",
   "risk_rule": null,
   "filters": [],
   "costs_mentioned": false,
@@ -41,11 +41,11 @@
     "stop"
   ],
   "field_source": "quote",
-  "field_source_sentence": "You sell at the top, you buy at the bottom, stay the hell out of the middle.",
+  "field_source_sentence": "So from there, what we're going to do to dial down the perfect entry is pick a smaller time frame. And for this video today, I'm going to use the five minutes because I always use the five minutes.",
   "rules_normalised": {
     "asset": "QQQ",
-    "timeframe": null,
-    "direction": "long",
+    "timeframe": "5m",
+    "direction": "both",
     "entry_blocks": [
       {
         "block": "price_action",
@@ -78,8 +78,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.",
+  "short_reason": "The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

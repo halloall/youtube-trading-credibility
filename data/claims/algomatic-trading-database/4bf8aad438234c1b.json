@@ -14,10 +14,10 @@
     "QQQ"
   ],
   "timeframe": "daily",
-  "direction": "short",
+  "direction": "long",
   "regime": null,
-  "entry_rule": "Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position.",
-  "exit_rule": "I am also going to show you two completely different exits that work for both Sp500 and Nasdaq100.",
+  "entry_rule": "Calculate the 3-period linear regression slope of typical price; hook = current slope > yesterday slope and yesterday slope < day-before-yesterday slope, with a red candle; enter long at the next open.",
+  "exit_rule": "Exit when the close is above the 5-period moving average (first stated variant; alternative typical-price exit listed in quote).",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -34,15 +34,15 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
+  "filled_from_context": true,
   "context_fill_range": null,
   "context_fill_parts": [],
   "field_source": "quote",
-  "field_source_sentence": "Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position.",
+  "field_source_sentence": "Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price.",
   "rules_normalised": {
     "asset": "QQQ",
-    "timeframe": "daily",
-    "direction": "short",
+    "timeframe": "1d",
+    "direction": "long",
     "entry_blocks": [
       {
         "block": "linreg_hook",

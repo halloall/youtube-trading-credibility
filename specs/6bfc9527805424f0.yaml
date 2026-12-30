@@ -9,12 +9,14 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1d
 blocker: rule
-blocked_reason: "Engine now has Hull MA and MACD histogram-hook blocks, but the full stored post does not state the HMA period, the MACD fast/slow/signal values or the histogram pullback length; it only says to 'consider optimizing the MACD and Hull MA periods' and omits the code block. Choosing values would guess, so the spec stays blocked."
+blocked_reason: The post states the MACD-above-zero/histogram-hook/Hull MA entry and 3-day-or-10-day exits,
+  but gives no MACD fast/slow/signal periods, histogram pullback length or Hull MA period, and the code
+  block is absent.
 notes:
-- 'Here''s the key: We''re using the MACD indicator to find momentum upticks in gold. The strategy buys when: The MACD line
-  is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the
-  short-term trend. The MACD line above zero establishes the overall bullish bias. The histogram "hook" pinpoints short-term
-  positive momentum.'
+- 'Here''s the key: We''re using the MACD indicator to find momentum upticks in gold. The strategy buys
+  when: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback)
+  A Hull Moving Average then confirms the short-term trend. The MACD line above zero establishes the overall
+  bullish bias. The histogram "hook" pinpoints short-term positive momentum.'
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted
 indicator: Hull Moving Average

@@ -9,10 +9,12 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: "Quote is the post-inclusion strategy on constituent stocks (buy when included and sell after N days) and does not state N (the article tests holding periods 1..21 days); a historical Nasdaq-100 additions calendar with a source per row and daily bars for added/delisted constituents are not stored (the article uses Norgate data), so the spec stays blocked."
+blocked_reason: The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration),
+  but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not
+  stored.
 direction_source: quoted
 notes:
-- Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index changes, because
-  we trade after the stock has officially entered the index. The purpose of the backtest is to determine whether stocks continue
-  to appreciate after index inclusion or whether they experience a price reversal once the compulsory buying pressure from
-  index funds and ETFs disappears.
+- Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index
+  changes, because we trade after the stock has officially entered the index. The purpose of the backtest
+  is to determine whether stocks continue to appreciate after index inclusion or whether they experience
+  a price reversal once the compulsory buying pressure from index funds and ETFs disappears.

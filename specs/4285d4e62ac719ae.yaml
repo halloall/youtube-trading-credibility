@@ -4,14 +4,73 @@ title: 'A Crude Oil Trading Strategy: Weakness And Rebound'
 source_url: https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness
 source_type: blog
 published_at: '2026-12-18T07:32:32Z'
-status: blocked
+status: ready
 rule_source: quoted
-asset: CL
+asset: USO
+venue: yahoo
 timeframe: 1d
-blocker: rule
-blocked_reason: Entry sentence describes market behavior but gives no executable buy or sell action.
 direction_source: quoted
 notes:
-- 'However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart
-  below: Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading
-  strategy? The strategy has the following performance statistics:'
+- 'Rule quote: Short USO at the close before futures expiration. Cover the short position at the close
+  of the first trading day after expiration and immediately go long. Sell the long position at the close
+  of the next day.'
+- 'Two separate positions in one run: leg one is short USO at the close of the trading day before WTI
+  crude-oil futures expiration (offset -1) and covers at the close of the first trading day after expiration
+  (offset +1); leg two goes long at that same close and exits at the close of the next trading day (one-bar
+  time exit).'
+- WTI expiration is 3 CME business days before the 25th of the month before delivery, computed with exchange_calendars
+  CME and matched to stored USO trading bars.
+- Close fills, 1x notional per leg, 0.05% fee per side and 1 tick adverse slippage are used; the claim
+  states no stop-loss or target, so each leg closes only on its stated calendar/time exit.
+- 'Context review 2026-12-30: field_source quote — Short USO at the close before futures expiration. Cover
+  the short position at the close of the first trading day after expiration and immediately go long. Sell
+  the long position at the close of the next day.'
+- Asset corrected from CL to USO because the stored article explicitly says USO in the rule sentence.
+- 'Duplicate rule test: same source_url, asset, timeframe and blocks as already-ready ccef35102b853e9f;
+  scorecard dedup treats one row as the counted test.'
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+side: both
+entry_timing: close_of_bar
+entry:
+- block: sequential_legs
+  basis: Short USO at the close before WTI expiration, cover at the close of the first trading day after
+    expiration, then go long immediately and sell at the close of the next trading day.
+  legs:
+  - side: short
+    entry:
+      block: futures_expiration_entry
+      exchange: WTI
+      offset: -1
+    exit:
+      block: futures_expiration_exit
+      exchange: WTI
+      offset: 1
+  - side: long
+    entry:
+      block: after_previous_exit
+    exit:
+      block: time_exit
+      bars: 1
+exit:
+- block: sequential_legs_exit
+  basis: Leg one exits at the close of the first trading day after WTI expiration; leg two exits at the
+    close of the day after it enters.
+stop:
+  block: sequence_none
+  basis: The claim states no stop-loss and gives explicit exit dates for both legs, so each leg closes
+    only on its stated exit.
+target:
+  block: none
+  basis: Exit is set by the stated calendar/time rules; no fixed price target.

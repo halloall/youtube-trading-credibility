@@ -9,9 +9,15 @@ rule_source: quoted
 asset: SPY
 timeframe: 5m
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The entry needs a fair-value-gap block that marks the three-candle midpoint, waits up
+  to 12 bars and enters on the next open, and no matching engine block exists.
 direction_source: quoted
 notes:
-- Mark its midpoint at the close of candle three. Wait up to 12 bars for the first midpoint touch or crossing. Cancel the
-  setup if it expires. After a touch, go long for a bullish gap or short for a bearish gap at the next five-minute open. Exit
-  at the close of the sixth bar, counting the entry bar as bar one. Use a time exit with no stop or target.
+- Mark its midpoint at the close of candle three. Wait up to 12 bars for the first midpoint touch or crossing.
+  Cancel the setup if it expires. After a touch, go long for a bullish gap or short for a bearish gap
+  at the next five-minute open. Exit at the close of the sixth bar, counting the entry bar as bar one.
+  Use a time exit with no stop or target.
+- 'Context review 2026-12-30: field_source quote — Take three consecutive five-minute candles. A bullish
+  fair value gap forms when the third candle’s low exceeds the first candle’s high. A bearish fair value
+  gap forms when the third candle’s high is below the first candle’s low. Use the wicks and wait for the
+  third candle to close. The middle candle may have traded through the zone.'

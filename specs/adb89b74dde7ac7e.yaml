@@ -6,11 +6,16 @@ source_type: video
 status: blocked
 rule_source: quoted
 asset: QQQ
-timeframe: null
+timeframe: 5m
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side
+  target block, and neither exists.
 direction_source: quoted
 notes:
-- And then I'm going to move the chart over here where we can see and kind of open it up nice and big for everyone. So, let's
-  say based off the information we've collected in this video, the simple stuff. You sell at the top, you buy at the bottom,
-  stay the hell out of the middle. Where is the price of the NASDAQ trading right now? It's at the top.
+- And then I'm going to move the chart over here where we can see and kind of open it up nice and big
+  for everyone. So, let's say based off the information we've collected in this video, the simple stuff.
+  You sell at the top, you buy at the bottom, stay the hell out of the middle. Where is the price of the
+  NASDAQ trading right now? It's at the top.
+- 'Context review 2026-12-30: field_source quote — So from there, what we''re going to do to dial down
+  the perfect entry is pick a smaller time frame. And for this video today, I''m going to use the five
+  minutes because I always use the five minutes.'

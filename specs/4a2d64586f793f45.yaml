@@ -7,11 +7,15 @@ rule_source: quoted
 asset: META
 timeframe: 15m
 blocker: rule
-blocked_reason: "META 15m regular-session bars are now stored (2016-01-04..2026-10-23), but the rule still needs exact candle and setup definitions the engine lacks: a power-of-tower (engulfing) or John Wick (hammer/inverted hammer) candle on a 5-minute sub-timeframe, a first-15-minute opening range >= 20% of daily ATR(14), entry on a following candle breaking the candle extreme, and a target of 50-100% of the range (a range, not one number)."
+blocked_reason: The engine still lacks an exact power-of-tower/John Wick 5-minute entry block, no stored
+  META 5m bars exist (only 15m), the ATR period is not stated, and the target is a 50–100% range rather
+  than one number.
 direction_source: quoted
 notes:
-- 'So this in fact right here would be a power of tower candle completely engulfing. Now, because this one wasn''t monstrous
-  like that one, the entry would be right on the break of this candle. So, what I would do in this case is I would buy that.
-  Now, this is going to be a replay buy, so it won''t be 100% accurate on the entry, but the entry would be right here at about
-  694.'
-- 'Data note 2026-12-29: added META 15m regular-session bars from HF syncster-data/historical-market-data META 1m (derived bars only, license other). The rule uses a 5-minute entry chart; no META 5m file is stored, and the candle pattern definitions are not numeric in the claim.'
+- So this in fact right here would be a power of tower candle completely engulfing. Now, because this
+  one wasn't monstrous like that one, the entry would be right on the break of this candle. So, what I
+  would do in this case is I would buy that. Now, this is going to be a replay buy, so it won't be 100%
+  accurate on the entry, but the entry would be right here at about 694.
+- 'Data note 2026-12-29: added META 15m regular-session bars from HF syncster-data/historical-market-data
+  META 1m (derived bars only, license other). The rule uses a 5-minute entry chart; no META 5m file is
+  stored, and the candle pattern definitions are not numeric in the claim.'

@@ -4,7 +4,7 @@ Source claim: Quantified Strategies (`d0fecb79ec7e47f5`), video/source: https://
 Claim quote (truncated): "The weekday filter is applied in the long Treasury market. Comparing it with equity weekday effects helps separate a bond-specific result from a general calendar pattern. 123. QQQ third-Friday short. The public test shorts at the third Friday’s open and covers at that session’s close. It reports 322 trades and a 1.7 profit factor, with costs unspecified. 124."
 
 Spec: [specs/d0fecb79ec7e47f5.yaml](../../specs/d0fecb79ec7e47f5.yaml). Machine-readable results: [data/backtest/d0fecb79ec7e47f5.json](../../data/backtest/d0fecb79ec7e47f5.json).
-Generated: 2026-12-30T04:03:25+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T05:50:54+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 
@@ -39,6 +39,7 @@ Headline stays the published number. A rule that only works at 2 bp per side is 
 
 - Venue/asset: `yahoo` / `QQQ`; timeframe `1d`; side `short`; entry timing `next_open`.
 - Source file: `data/daily/ticker=QQQ/part.parquet` (6994 source rows; None .. None).
+- Close-only rule: OHLC blocks skip close-only rows (open==high==low==close); when pre-2000 close-only rows exist the OHLC window starts at 2000-01-01.
 - Bars used: 6994; window: 1999-03-10T00:00:00+00:00 .. 2026-12-29T00:00:00+00:00 (end exclusive in spec; last bar + timeframe shown); first bar 1999-03-10T00:00:00+00:00; last bar 2026-12-28T00:00:00+00:00.
 - Costs: fee 0.050% per side, adverse slippage 1.0 tick(s) of 0.01; sizing fixed risk 1.0% of equity, notional capped at 1.0x (no_leverage).
 - Conservative intrabar rule: when both the stop and a target are touched in the same bar, the stop is assumed to hit first for all remaining size; a breakeven stop moved after a partial target is active from the next bar.

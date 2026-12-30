@@ -16,19 +16,19 @@ side: short
 entry_timing: close_of_bar
 entry:
 - block: breakout
-  basis: 'Cluster representative rule: 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 Plain default 20-bar breakout
-    lookback when the claim gives no number.'
+  basis: 'Cluster representative rule: 赢亏比会大于2 在0.5入场 赢亏比会大于1 当价格的收盘价跌破0.2的时候 价格就已经释放了大部分的动能 Plain default
+    20-bar breakout lookback when the claim gives no number.'
   lookback: 20
   level: low
 exit: []
 stop:
   block: signal_bar_extreme
-  basis: 'Cluster representative stop rule: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 Plain default: signal-bar
-    extreme stop (the claim gives no exact executable numeric price level).'
+  basis: 'Cluster representative stop rule: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 Plain
+    default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
 target:
   block: r_ladder
-  basis: 'Cluster representative target rule: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 Plain default target:
-    2R because the claim gives a relative price level, not an executable fixed target.'
+  basis: 'Cluster representative target rule: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位
+    Plain default target: 2R because the claim gives a relative price level, not an executable fixed target.'
   breakeven_after_first: false
   legs:
   - r_multiple: 2.0
@@ -49,6 +49,11 @@ notes:
 - 'Source videos: 1; latest claim date: 2026-02-07.'
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
-blocker: rule
-blocked_reason: Entry uses a discretionary OTE/Fibonacci retracement model (0.2 and 0.5 ratio references) without the swing
-  anchors, confirmation trigger or numeric stop/target definition; a 20-bar breakout and 2R target would guess the rule.
+- 'Context review 2026-12-30: field_source quote — 空担的入场位置必须在0.5到0.705这个溢价区间 入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近
+  也就是在0.705入场 赢亏比会大于2 在0.5入场 赢亏比会大于1'
+blocker: both
+blocked_reason: The swing anchors, confirmation trigger and Fib levels are explicit, but a new OTE/Fib
+  entry block and stored EURUSD 15m/30m data are still needed.
+needed_data:
+- EURUSD 15m and 30m OHLCV bars
+- OTE/Fibonacci entry block

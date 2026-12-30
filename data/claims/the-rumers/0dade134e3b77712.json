@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": "both",
   "regime": null,
   "entry_rule": "Remember, I showed you how to use the 1-hour chart trend to determine whether you want to buy or sell.",
@@ -46,11 +46,11 @@
     "target_or_exit",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "Remember, we want to connect the previous swing high and the previous swing low on the 1-hour chart.",
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "1h",
     "direction": "both",
     "entry_blocks": [
       {
@@ -84,8 +84,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.",
+  "short_reason": "No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -15,7 +15,7 @@
     "BTC",
     "GOLD"
   ],
-  "timeframe": null,
+  "timeframe": "5m",
   "direction": "long",
   "regime": null,
   "entry_rule": "Now, this is not an entry class, but I just want to give you a straightforward way to make a trade on this. When I see this type of candle, what I want to do is I want to buy whenever that candle is breached on the following one.",
@@ -44,10 +44,10 @@
     "asset"
   ],
   "field_source": "quote",
-  "field_source_sentence": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
+  "field_source_sentence": "At one point in time, now by the way, this is a 5-minute chart on Tesla.",
   "rules_normalised": {
     "asset": "TSLA",
-    "timeframe": null,
+    "timeframe": "5m",
     "direction": "long",
     "entry_blocks": [
       {
@@ -81,8 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked.",
+  "short_reason": "No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

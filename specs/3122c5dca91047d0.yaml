@@ -9,12 +9,14 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: indicator
-blocked_reason: "Rule uses ProRealCode's RSI Divergence indicator with settings [3, 40, 70, 20]; the stored article and quote do not define the divergence plot, pivot lookback or +/-1 exit signal (the code block is absent), so the generic rsi_divergence block (which needs an explicit lookback and RSI period) cannot be configured honestly."
+blocked_reason: The stored post gives RSI Divergence settings [3, 40, 70, 20] and the +/-1 exit meaning
+  but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot
+  be configured.
 notes:
-- 'No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies, you should
-  really subscribe! The RSI Divergence indicator is very simple, you can find it in the ProRealCode forum. Long Entry: 10-day
-  Moving Average is higher today than yesterday. A bullish RSI Divergence signal appears (using ProRealCode''s indicator with
-  settings [3, 40, 70, 20]).'
+- 'No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated
+  strategies, you should really subscribe! The RSI Divergence indicator is very simple, you can find it
+  in the ProRealCode forum. Long Entry: 10-day Moving Average is higher today than yesterday. A bullish
+  RSI Divergence signal appears (using ProRealCode''s indicator with settings [3, 40, 70, 20]).'
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted
 indicator: RSI divergence

@@ -7,10 +7,15 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1m
 blocker: both
-blocked_reason: "Stored QQQ 1m still covers only 2026-01-12..2026-12-28 with sessions 2026-02-02 and 2026-02-03 missing; an HF syncster QQQ 1m series covers those dates but its license is 'other' so raw 1m bars cannot be copied into the repo. Order-flow/options data is absent, and the plain-price IVB version still needs a value-area/POC volume-profile block and exact opening-range/value-area rules that the engine lacks."
+blocked_reason: The two missing QQQ 1m sessions, order-flow/options data and a value-area/POC engine block
+  are unavailable, and the transcript cannot fill them.
 needed_data:
-  - "QQQ 1m bars covering 2026-01-02..2026-12-28 including the missing sessions 2026-02-02 and 2026-02-03 (and any earlier QQQ 1m history the rule needs)."
-  - "NQ futures 1m bars for the same window if the rule uses futures open/initial balance; stored NQ 1m ends 2025-07-25."
-  - "Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data."
+- QQQ 1m bars covering 2026-01-02..2026-12-28 including the missing sessions 2026-02-02 and 2026-02-03
+  (and any earlier QQQ 1m history the rule needs).
+- NQ futures 1m bars for the same window if the rule uses futures open/initial balance; stored NQ 1m ends
+  2025-07-25.
+- Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them; no proxy data.
 notes:
-- 'Data note 2026-12-29: NQ 1m added for 2015-01-01..2025-07-25; QQQ 5m gap filled from derived syncster bars; QQQ 1m missing sessions and order-flow data are not filled because syncster 1m is raw under license other.'
+- 'Data note 2026-12-29: NQ 1m added for 2015-01-01..2025-07-25; QQQ 5m gap filled from derived syncster
+  bars; QQQ 1m missing sessions and order-flow data are not filled because syncster 1m is raw under license
+  other.'

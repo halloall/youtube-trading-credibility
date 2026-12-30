@@ -8,10 +8,11 @@ rule_source: quoted
 asset: RKLB
 timeframe: null
 blocker: indicator
-blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: EMA.'
+blocked_reason: The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states
+  a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized.
 direction_source: quoted
 indicator: EMA
 notes:
-- Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed
-  short, you guessed right. We sold this. I'll put the stuff right up here on the top. And of course the target now becomes
-  because a lot of traders struggle with targets.
+- Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this
+  case, if you guessed short, you guessed right. We sold this. I'll put the stuff right up here on the
+  top. And of course the target now becomes because a lot of traders struggle with targets.

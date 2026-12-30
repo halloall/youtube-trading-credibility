@@ -14,7 +14,7 @@
     "BTC"
   ],
   "timeframe": "15m",
-  "direction": "neutral",
+  "direction": "long",
   "regime": "横盘",
   "entry_rule": "开仓均价拉到了零点零六二九 平仓均价零点零八二八 5倍杠杆 一共赚了118万U 再看一个二波的例子",
   "exit_rule": "开仓均价拉到了零点零六二九 平仓均价零点零八二八 5倍杠杆 一共赚了118万U 再看一个二波的例子",
@@ -48,12 +48,12 @@
     "stop",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "只做顺势的交易 逆势的单子不做 主升浪里只做多单 涨上去了也不要去摸顶做空 宁愿一整轮都踏空",
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "15m",
-    "direction": null,
+    "direction": "long",
     "entry_blocks": [
       {
         "block": "price_action",
@@ -126,8 +126,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only leader-pivot entry block is not implemented.",
+  "short_reason": "Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only leader-pivot entry block is not implemented.",
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

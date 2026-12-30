@@ -8,10 +8,14 @@ status: blocked
 rule_source: quoted
 asset: BTC
 timeframe: 1d
-blocker: rule
-blocked_reason: 'Unsupported breakout indicator: LEVEL.'
+blocker: indicator
+blocked_reason: Periods and rules are explicit, but the engine still lacks a dynamic EMA676 close-stop
+  and partial 1R exit block, and the current spec maps to an unsupported LEVEL block.
 direction_source: quoted
+indicator: Vegas tunnel (EMA 12/144/169/576/676)
 notes:
-- 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向 再用十二这条短均线过滤假突破
-  这五条线半神 MACD 里都带着 十二那条自己勾上就行 隧道在大方向线上面 十二这条线又在隧道上面才算多头 这时候就只做多 多头的时候 价格每回落到隧道附近 就是进场的位置 跌破隧道先别急着出 要先看那根的成交量 量特别大 到了前面平均的三倍
-  说明有大资金在砸盘
+- 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和
+  六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行 隧道在大方向线上面 十二这条线又在隧道上面才算多头 这时候就只做多 多头的时候 价格每回落到隧道附近
+  就是进场的位置 跌破隧道先别急着出 要先看那根的成交量 量特别大 到了前面平均的三倍 说明有大资金在砸盘
+- 'Context review 2026-12-30: field_source quote — 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和
+  六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行'

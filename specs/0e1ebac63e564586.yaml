@@ -9,9 +9,8 @@ rule_source: quoted
 asset: ES
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote is a general discussion of gap fade/continuation data timing
-  and begins “1. ES intraday gap-down reversal” without giving the entry, stop or
-  exit rules.
+blocked_reason: Section 1 gives only trade counts and results for the ES intraday gap-down reversal; the
+  stored text does not state the qualifying gap, entry time, stop or exit.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-11-22.'

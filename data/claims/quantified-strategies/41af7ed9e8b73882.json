@@ -40,8 +40,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "In the United States, and in most EU countries, standard monthly stock options expire on the third Friday of every month, which is more precisely defined as the Friday before the third Saturday.",
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "weekly",
@@ -70,8 +70,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit Friday/third-Friday holiday rule), and no matching engine block exists.",
+  "short_reason": "The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit Friday/third-Friday holiday rule), and no matching engine block exists.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

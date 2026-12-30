@@ -8,7 +8,9 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+blocked_reason: No specific stock ticker is named and the extracted entry block is an exit sentence, so
+  the spec still has no asset or executable entry.
 notes:
-- 那么止损范围就不应该超过5% 如果一只股票的ATR是100美金 那么止损范围就不应该超过100美金 如果止损幅度很大 就要把仓位调小 这些在开仓前就要计算好 确保风险回报比的合理性 防止盈亏比失衡 在走势爆发5天左右的时候 如如果价格突破了一些关键位置
-  就可以把1/3的仓位指营 锁定这部分利润 然后将止损价格移到入场价位置 这样就可以关闭风险 剩余部分在跌破EMA10的时候只赢1/3 跌破EMA20的时候就只赢全部舱位 这种突破策略的潜力非常大 他提供了巨大的风险回报 但是如果你考虑使用这套策略
+- 那么止损范围就不应该超过5% 如果一只股票的ATR是100美金 那么止损范围就不应该超过100美金 如果止损幅度很大 就要把仓位调小 这些在开仓前就要计算好 确保风险回报比的合理性 防止盈亏比失衡 在走势爆发5天左右的时候
+  如如果价格突破了一些关键位置 就可以把1/3的仓位指营 锁定这部分利润 然后将止损价格移到入场价位置 这样就可以关闭风险 剩余部分在跌破EMA10的时候只赢1/3 跌破EMA20的时候就只赢全部舱位
+  这种突破策略的潜力非常大 他提供了巨大的风险回报 但是如果你考虑使用这套策略

@@ -10,7 +10,9 @@
   "language": "en",
   "quoted_text": "This was a power of tower. Now, for an advanced trader, I'll give you a little cheat code. If you're really good at this, you can enter a little qu a little earlier if you see it on that 15minute candle. But let's go ahead and stick to the rules. In this case, what I want to see is I want to see the price go below the body of that candle right here.",
   "asset_class": null,
-  "assets": [],
+  "assets": [
+    "AAPL"
+  ],
   "timeframe": "15m",
   "direction": null,
   "regime": null,
@@ -39,9 +41,9 @@
     "stop"
   ],
   "field_source": "quote",
-  "field_source_sentence": "And the target price comes back down to the base of the range just like that.",
+  "field_source_sentence": "So, for this one, I'm going to be using Apple. What's the first thing we do? What is step number one? We move whatever we're trading to a 15-minute chart.",
   "rules_normalised": {
-    "asset": null,
+    "asset": "AAPL",
     "timeframe": "15m",
     "direction": null,
     "entry_blocks": [
@@ -76,8 +78,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "No stored AAPL 15m or 5m bars exist (only daily AAPL), so the spec remains data-blocked.",
+  "short_reason": "No stored AAPL 15m or 5m bars exist (only daily AAPL), so the spec remains data-blocked.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

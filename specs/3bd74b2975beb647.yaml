@@ -9,9 +9,15 @@ rule_source: quoted
 asset: TLT
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry sentence describes market behavior but gives no executable buy or sell action.
+blocked_reason: The month-start short/cover-after-five-days and seven-days-before-month-end long calendar
+  schedule is not expressible with the existing calendar blocks, and the exact trading-day offsets are
+  required.
 direction_source: quoted
 notes:
-- VectorBT makes it simple to run sophisticated backtests. Here we assume trades at the closing prices. Once we run the backtest,
-  we get a nice summary of the results. We pass in the closing prices, long entries and exits, short entries and short exits.
-  The results are promising. Over 5,060 trading days, the strategy trades 483 times.
+- VectorBT makes it simple to run sophisticated backtests. Here we assume trades at the closing prices.
+  Once we run the backtest, we get a nice summary of the results. We pass in the closing prices, long
+  entries and exits, short entries and short exits. The results are promising. Over 5,060 trading days,
+  the strategy trades 483 times.
+- 'Context review 2026-12-30: field_source quote — Here, we get short the first trading day of every month
+  and buy back the position after five trading days. We then get long seven days before the end of the
+  month and exit the position on the last trading day of the month.'

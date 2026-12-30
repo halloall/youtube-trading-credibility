@@ -5,9 +5,17 @@ source_url: https://www.youtube.com/watch?v=1yrYWtxD6EA
 source_type: video
 status: blocked
 rule_source: quoted
-blocker: rule
-blocked_reason: Quote only gives a VWAP or 2:1 target and stop above the day’s high;
-  it gives no asset, direction, entry trigger or timeframe.
+blocker: both
+blocked_reason: No stored META 5m bars exist (only 15m), the ATR period is not stated, and the stop/target
+  include VWAP/2:1 alternatives.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.'
+- 'Context review 2026-12-30: field_source quote — Now, the first example we''re going to be using for
+  a separator trade, we''re going to use the stock Meta. And for now, I''m going to remain here on a five-minute
+  chart.'
+asset: META
+timeframe: 5m
+needed_data:
+- META 5m OHLCV bars
+- ATR period for the 20% daily ATR VWAP extension

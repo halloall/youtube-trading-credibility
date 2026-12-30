@@ -9,8 +9,9 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1d
 blocker: rule
-blocked_reason: 'Quote is a high-level summary of the linear-regression hook strategy with no numeric period, exit level or
-  stop; the detailed Strategy #4 spec (72f7f1619a73a26d) carries the numeric rule.'
+blocked_reason: The post only summarizes the linear-regression hook strategy and gives no numeric period,
+  exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d.
 notes:
-- The goal? Detect momentum exhaustion before price snaps back. Identify a “hook” in the linear regression slope Enter after
-  controlled pullbacks Multiple exit variants (trend-based & price-based) Works across indices and exits Very low market exposure
+- The goal? Detect momentum exhaustion before price snaps back. Identify a “hook” in the linear regression
+  slope Enter after controlled pullbacks Multiple exit variants (trend-based & price-based) Works across
+  indices and exits Very low market exposure

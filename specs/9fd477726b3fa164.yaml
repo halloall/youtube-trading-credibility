@@ -4,15 +4,64 @@ title: 4 QQQ trading strategies (Backtested with Settings)
 source_url: https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
 source_type: blog
 published_at: '2026-11-12T20:56:00Z'
-status: blocked
-rule_source: quoted
-asset: QQQ
-timeframe: 1d
-blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
 direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_threshold
+  period: 3
+  op: <
+  value: 22.0
+  basis: 'At the daily close: RSI(3) is below 22.'
+- block: ema_vs_past
+  period: 100
+  lookback: 5
+  relation: above
+  basis: 'At the daily close: the 100-day EMA is higher than it was five trading sessions ago.'
+- block: rolling_vwap_discount
+  period: 10
+  pct: 1.0
+  relation: below
+  basis: 'At the daily close: QQQ closes at least 1% below its 10-day rolling VWAP.'
+exit:
+- block: rsi_exit
+  period: 3
+  op: '>'
+  value: 55.0
+  basis: Starting the session after entry, sell at the close when RSI(3) is above 55.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- The other required QQQ to close at a meaningful discount to its recent volume-weighted average price. The result is an example
-  of how much the context around an entry can change a backtest. Below are four QQQ trading strategies with their entry rules,
-  exit rules, indicator settings and equity curves. The first two buy weakness on daily bars. The third looks for an intraday
-  rebound.
+- 'Default interpretation: the claim gives no stop-loss, so the signal-bar low is used as the stop. Entry
+  timing (next session open) and all three entry conditions and the RSI(3) exit are stated.'
+- 'Context review 2026-12-30: field_source quote — At the daily close, check all three conditions: • RSI(3)
+  is below 22. • The 100-day EMA is higher than it was five trading sessions ago. • QQQ closes at least
+  1% below its 10-day rolling VWAP. Buy at the next session’s open. Starting the session after entry,
+  sell at the close when RSI(3) is above 55. Hold one position at a time.'
+- 'Duplicate rule test: same source_url, asset, timeframe and blocks as already-ready 1d4909dc59397bb2;
+  scorecard dedup treats one row as the counted test.'

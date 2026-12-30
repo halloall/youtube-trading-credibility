@@ -9,10 +9,11 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The excerpt contrasts traders buying above and below an average but gives no specific
+  average period, direction or exit rule tied to the claim.
 direction_source: quoted
 notes:
-- 'Moving average trading strategies can use the same line to do opposite things. One trader buys SPY as it climbs back above
-  an average. Another buys below it and sells on that same recovery. Before choosing between a 20-day and a 200-day setting,
-  decide what job the line has: getting into a trend, buying a dip, taking a profit or deciding how much of a portfolio to
-  hold.'
+- 'Moving average trading strategies can use the same line to do opposite things. One trader buys SPY
+  as it climbs back above an average. Another buys below it and sells on that same recovery. Before choosing
+  between a 20-day and a 200-day setting, decide what job the line has: getting into a trend, buying a
+  dip, taking a profit or deciding how much of a portfolio to hold.'

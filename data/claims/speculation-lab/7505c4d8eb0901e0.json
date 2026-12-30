@@ -52,11 +52,11 @@
     "asset",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行",
   "rules_normalised": {
     "asset": "BTC",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {
@@ -98,8 +98,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Periods and rules are explicit, but the engine still lacks a dynamic EMA676 close-stop and partial 1R exit block, and the current spec maps to an unsupported LEVEL block.",
+  "short_reason": "Periods and rules are explicit, but the engine still lacks a dynamic EMA676 close-stop and partial 1R exit block, and the current spec maps to an unsupported LEVEL block.",
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

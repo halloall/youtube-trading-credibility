@@ -8,9 +8,10 @@ rule_source: quoted
 asset: YM
 timeframe: 5m
 blocker: rule
-blocked_reason: Quote describes a five-minute YM VWAP-extension trade with stop above the day's high and target at VWAP or
-  2:1, but gives no numeric VWAP-extension entry trigger and no entry timing; YM 5m data is now stored, so only the rule gap
-  remains.
+blocked_reason: The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target
+  are ambiguous between examples.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.'
+- 'Context review 2026-12-30: field_source quote — If the if the instrument is extended above or below
+  the VWAP by 20% of that number, that''s adequate enough.'

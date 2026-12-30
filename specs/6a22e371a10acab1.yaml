@@ -8,8 +8,10 @@ rule_source: quoted
 asset: BTC
 timeframe: 15m
 blocker: rule
-blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+blocked_reason: Direction is explicit, but the current spec uses a single SOL example rule on BTC and
+  the general long-only leader-pivot entry block is not implemented.
 notes:
-- 开仓均价拉到了零点零六二九 平仓均价零点零八二八 5倍杠杆 一共赚了118万U 再看一个二波的例子 2023年10月底 大饼涨到3万5以后在高位横盘 SOL是他当时排在第一位的龙头 SOL大涨以后在34下面横了五天 两次冲到箱顶附近都没有过去
-  回踩到31上下 落在箱体下面的三分之一里 踩稳了 他的判断是 这是标准的大级别突破 小级别怎么介入的问题 盘整结束以后至少能看到38 他进了两笔 一笔开在回踩以后小结构突破的位置 一笔开在回踩踩稳 往上走的位置 10月30日SOL冲过了箱顶
-  两天后涨到了38 39 他觉得这里压力不小
+- 开仓均价拉到了零点零六二九 平仓均价零点零八二八 5倍杠杆 一共赚了118万U 再看一个二波的例子 2023年10月底 大饼涨到3万5以后在高位横盘 SOL是他当时排在第一位的龙头 SOL大涨以后在34下面横了五天
+  两次冲到箱顶附近都没有过去 回踩到31上下 落在箱体下面的三分之一里 踩稳了 他的判断是 这是标准的大级别突破 小级别怎么介入的问题 盘整结束以后至少能看到38 他进了两笔 一笔开在回踩以后小结构突破的位置
+  一笔开在回踩踩稳 往上走的位置 10月30日SOL冲过了箱顶 两天后涨到了38 39 他觉得这里压力不小
+- 'Context review 2026-12-30: field_source quote — 只做顺势的交易 逆势的单子不做 主升浪里只做多单 涨上去了也不要去摸顶做空 宁愿一整轮都踏空'

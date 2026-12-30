@@ -8,7 +8,9 @@ rule_source: quoted
 asset: BTC
 timeframe: 1d
 blocker: rule
-blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+blocked_reason: The ICT POI/liquidity-sweep entry trigger is not explicit enough to code; context shows
+  both long and short examples but no mechanical entry rule.
 notes:
-- 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 在ICT体系中 结构破坏是趋势恢复的新号
-  在上升趋势中 价格突破前一个波段高点 并收盘在上方 下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表 标记出最近一次的波段 用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势
+- 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏
+  在ICT体系中 结构破坏是趋势恢复的新号 在上升趋势中 价格突破前一个波段高点 并收盘在上方 下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表 标记出最近一次的波段
+  用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势

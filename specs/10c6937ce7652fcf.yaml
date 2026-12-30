@@ -9,8 +9,9 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+blocked_reason: The text does not state a numeric gap-down threshold, and it names NQ rather than QQQ
+  daily.
 notes:
-- Nasdaq-100 futures have recently been strong, then open sharply lower. Does some of that overnight decline reverse during
-  the first hour? The published test bought at the session open and held for 60 minutes. It did not require a full gap fill
-  to show a profit.
+- Nasdaq-100 futures have recently been strong, then open sharply lower. Does some of that overnight decline
+  reverse during the first hour? The published test bought at the session open and held for 60 minutes.
+  It did not require a full gap fill to show a profit.

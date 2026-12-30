@@ -18,7 +18,7 @@
   "regime": null,
   "entry_rule": "Even when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single expiration day remain negative.",
   "exit_rule": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.",
-  "stop_rule": null,
+  "stop_rule": "blog default signal-bar extreme (post states no explicit stop)",
   "target_rule": null,
   "risk_rule": null,
   "filters": [
@@ -38,14 +38,14 @@
       "0.60%"
     ]
   },
-  "filled_from_context": false,
+  "filled_from_context": true,
   "context_fill_range": null,
   "context_fill_parts": [],
   "field_source": "quote",
   "field_source_sentence": "A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.",
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {
@@ -71,8 +71,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit Friday/third-Friday holiday rule), and no matching engine block exists.",
+  "short_reason": "The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit Friday/third-Friday holiday rule), and no matching engine block exists.",
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

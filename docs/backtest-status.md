@@ -1,4 +1,223 @@
-# Backtest status and blocked-spec reports (2026-12-29; owner-decisions update 2026-12-30)
+# Backtest status and blocked-spec reports (2026-12-30; blocked-context review update)
+
+## Blocked-spec context review (2026-12-30): 217 specs = 95 done, 2 no signal, 120 blocked; site 131 pages
+
+`data/backtest/summary.json`: **217 specs** = **95 done**, **2 no signal**, **120 blocked** (88 rule, 13 data, 10 indicator, 9 both), **0 not run**. Multiple-testing attempts N = **95**. The 130 previously blocked specs were re-read only from stored transcripts, blog posts and Telegram text within about 4,000 characters either side of each quote; no downloads, no new sources and no paid spend. **10 specs became ready** (all `field_source: quote`, 0 `post_header`), **32 more blocked claims/specs received partial quote fills but stay blocked**, and **88 stay blocked with unchanged fields**. No threshold, cap, band rule, dedup rule or cost changed. `src/marketdb`, `data/daily`, `data/intraday`, `data/manifest`, `src/youtube`, `data/youtube`, `src/forward` and `data/forward` were not touched.
+
+### Unblocked specs and the field they came from
+
+| Spec | Channel | Original group | Filled from creator text | `field_source` |
+| --- | --- | --- | --- | --- |
+| `070a4f933a35ffed` | Quantified Strategies | period_or_threshold | RSI(2) period, entry below 9, direction long, 200-day MA filter, next-open timing, exit RSI(2) above 70 | quote |
+| `99f40652e5f09068` | PyQuant News | period_or_threshold | long SMA period 200 and long direction (short period 50 was already quoted) | quote |
+| `c46f294ab4230d8a` | 投机实验室 | entry_block | direction long, full triple-divergence entry, stop and 1.1R exit; MACD 12/26/9 is a marked default interpretation | quote |
+| `12dbe5d5ce9a591c` | Quantified Strategies | entry_block | full QQQ RSI(3)/EMA100/10-day VWAP entry and RSI(3)>55 exit; duplicate of 1d4909dc59397bb2 | quote |
+| `9fd477726b3fa164` | Quantified Strategies | entry_block | full QQQ RSI(3)/EMA100/10-day VWAP entry and RSI(3)>55 exit; duplicate of 1d4909dc59397bb2 | quote |
+| `e64e69f71fef67a9` | Quantified Strategies | entry_block | SPY DeMarker(5)<10 entry and close-above-yesterday-high exit; duplicate of bc70096a4b6f2493 | quote |
+| `992699b95352972a` | Quantified Strategies | entry_block | QQQ Cutler RSI 3-day <10 entry and close-above-prior-close exit; legacy spec, duplicate of 3e5764b3d4ffed5d | quote |
+| `4285d4e62ac719ae` | Quantified Strategies | entry_block | asset USO (was CL), short before WTI expiration then long first trading day after; duplicate of ccef35102b853e9f | quote |
+| `4bf8aad438234c1b` | Algomatic Trading Database | stop_or_target | direction long, 3-period linreg hook entry, close-above-5-SMA exit; duplicate of 72f7f1619a73a26d | quote |
+| `2d7fd8dac1e3bcf9` | PyQuant News | entry_block | SMA 50/200 periods, 1h timeframe, long-only direction and crossover entry/exit; duplicate of 7be39b3ee9ba48ff | quote |
+
+All 10 became ready from **`quote`** (0 from `post_header`). Every recorded `field_source_sentence` is an exact substring of the stored source text after whitespace normalisation. Seven of the ten are duplicate rule tests of already-tested rules; the scorecard counts one row per duplicate key and applies the unchanged duplicate-rule penalty. `c46f294ab4230d8a` counts as a new 投机实验室 test; `070a4f933a35ffed` counts as a new Quantified Strategies test; `99f40652e5f09068` has 13 trades and is below the 20-trade count minimum. `4285d4e62ac719ae` changed from CL to USO because the creator explicitly names USO; `2d7fd8dac1e3bcf9` is long-only because the stored code buys on the fast-above-slow cross and sells to close, with no short entry. `992699b95352972a` has no claim JSON/index row, so `field_source: quote` and the sentence are recorded in its spec.
+
+### Newly run spec results (5 bp / 2 bp per side)
+
+| Spec | Channel | Asset / timeframe | Trades | Return 5 bp | Profit factor 5 bp | Counted? |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| `070a4f933a35ffed` | Quantified Strategies | SPY / 1d | 306 | -9.45% | 0.92 | yes, new counted claim |
+| `99f40652e5f09068` | PyQuant News | AAPL / 1d | 13 | 466.04% | 16.39 | no, below 20 trades |
+| `c46f294ab4230d8a` | 投机实验室 | BTC-USD / 4h | 129 | 33.47% | 1.58 | yes, new counted claim |
+| `12dbe5d5ce9a591c` | Quantified Strategies | QQQ / 1d | 323 | -19.08% | 0.85 | no, duplicate of 1d4909dc59397bb2 |
+| `9fd477726b3fa164` | Quantified Strategies | QQQ / 1d | 323 | -19.08% | 0.85 | no, duplicate of 1d4909dc59397bb2 |
+| `e64e69f71fef67a9` | Quantified Strategies | SPY / 1d | 17 | -1.33% | 0.77 | no, duplicate; also below 20 trades |
+| `992699b95352972a` | Quantified Strategies | QQQ / 1d | 177 | -10.01% | 0.86 | no, duplicate of 3e5764b3d4ffed5d |
+| `4285d4e62ac719ae` | Quantified Strategies | USO / 1d | 498 | 17.20% | 1.03 | no, duplicate of ccef35102b853e9f |
+| `4bf8aad438234c1b` | Algomatic Trading Database | QQQ / 1d | 373 | -35.73% | 0.71 | no, duplicate of 72f7f1619a73a26d |
+| `2d7fd8dac1e3bcf9` | PyQuant News | BTC-USD / 1h | 269 | 319.74% | 1.97 | no, duplicate of 7be39b3ee9ba48ff |
+
+### Scorecards at both cost levels (rules, caps and thresholds unchanged)
+
+| Channel | Tested claims | Trades | Score 5 bp | Band 5 bp | Score 2 bp | Band 2 bp | Change |
+| --- | ---: | ---: | ---: | --- | ---: | --- | --- |
+| The Algorithmic Advantage | 1 | 196 | 58.13 | gray | 60.56 | gray | unchanged; 1 claim, 196 trades |
+| PyQuant News | 6 | 2639 | 22.26 | black | 25.83 | black | was 27.65/31.22 black, 6 claims, 2,639 trades; duplicate penalty 5 -> 10 |
+| Algomatic Trading Database | 4 | 1288 | 12.39 | black | 20.44 | black | was 17.39/25.44 black, 4 claims, 1,288 trades; duplicate penalty 5 -> 10 |
+| The Rumers | 5 | 1486 | 11.39 | black | 20.00 | black | unchanged scores and bands; 5 claims, 1,486 trades |
+| 罗尼交易指南 | 3 | 2353 | 6.95 | black | 9.17 | black | unchanged scores and bands; 3 claims, 2,353 trades |
+| Quantified Strategies | 33 | 23492 | 0.00 | black | 5.14 | black | was 2.11/9.90 black, 32 claims, 23,186 trades; duplicate penalty stays at the 20 cap |
+| 投机实验室 | 21 | 25867 | 0.00 | black | 0.00 | black | was 0.00/0.00 black, 20 claims, 25,738 trades; duplicate penalty stays at the 20 cap |
+| The Inner Circle Trader | 0 | 0 | — | gray | — | gray | unchanged; 0 tested claims |
+| HangukQuant Research | 0 | 0 | — | gray | — | gray | unchanged; 0 tested claims |
+
+**Band changes: none at either 5 bp or 2 bp per side.** Scores changed where multiple-testing N rose from 85 to 95 and where duplicate-rule penalties rose; every channel keeps its prior band. Forward bands rebuilt with no band or row-value change. Site rebuilt: 131 pages, 30 channels, 73 tested claims, 57,321 trades, 95 tested-rule rows, 99 rule cards.
+
+### Blocked specs grouped by reason (all 130 reviewed)
+
+Group counts: **needs exact period or threshold 23**, **needs stop or target 11**, **needs an entry block 71**, **needs an indicator 9**, **needs data 16**. After the quote fills: 10 ready and 120 still blocked. Each blocked reason below is the one-sentence exact missing item; an unblocked row keeps its original missing field for the grouping record.
+
+#### Needs exact period or threshold (23)
+
+| Spec | Channel | Missing field | Outcome after quote review |
+| --- | --- | --- | --- |
+| `070a4f933a35ffed` | Quantified Strategies | RSI entry threshold/lookback, direction and RSI(2) exit threshold | Unblocked (field_source: quote) |
+| `10c6937ce7652fcf` | Quantified Strategies | numeric opening gap-down threshold (and NQ vs QQQ asset/timeframe) | The text does not state a numeric gap-down threshold, and it names NQ rather than QQQ daily. |
+| `1964df721b64778a` | Quantified Strategies | eligible weekday, IBS threshold, entry timing and previous-high lookback | The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback. |
+| `1a738d761dc090f6` | Quantified Strategies | SMA periods, fixed holding period, direction for the 20-day EMA study and which study applies | The stored text describes a SPY 20-day EMA study and downward/upward SMA crosses with a fixed hold but states no SMA periods, holding length, EMA-study direction or which study the rule uses. |
+| `34886288fa24e0e4` | Quantified Strategies | VIX breakout threshold and lookback window | The VIX-breakout section says only that a breakout can flag a change in conditions and gives no breakout threshold or lookback window. |
+| `368b44bc7323a92d` | Quantified Strategies | 52-week-high entry threshold, holding period, exit and rebalance rules | The article defines distance from the 52-week high but gives no entry threshold, holding period, exit rule or rebalance rule for the study. |
+| `3752d7c70de0ed63` | Quantified Strategies | VIX breakout threshold and lookback window for the short signal | The VIX-breakout section gives no breakout threshold or lookback window for the SPY short entry. |
+| `8079c398e6e3c308` | Quantified Strategies | new-high/pullback lookback, entry threshold and exit rule | The SPY new-high-then-pullback entry describes only the sequence and gives no numeric new-high or pullback trigger, N-day lookback or exit rule. |
+| `82b09a70151586df` | Quantified Strategies | Bollinger band period and width/multiplier, middle-average period and exit rule/threshold | The post calls the trigger a move above Bitcoin's upper Bollinger band around a moving average but states no band period, width/multiplier, middle-average period or exit rule. |
+| `9ff1a89390a267ad` | Quantified Strategies | SMA period(s) and fixed holding-period length | The post describes buying either an SMA downward cross or upward cross and exiting after a fixed holding period, but states neither the SMA period nor the holding-period length. |
+| `aabf672662394194` | Quantified Strategies | Bollinger band period/width, middle-average period and exit threshold | The post describes only a Bitcoin upper-band breakout with a central-average exit reference and gives no band period/width, middle-average period or exit threshold. |
+| `b20b3bed1dd401f8` | Quantified Strategies | RSI period and oversold entry threshold | The post names an RSI-pullback setup that buys weakness and exits above the previous session's high, but states neither the RSI lookback nor the oversold threshold. |
+| `d107a6244f95cd06` | Quantified Strategies | Bollinger band period/width and middle-average exit threshold (long and short are separate tests) | The post describes only qualitative upper-band long and lower-band short Bitcoin breakouts and states no band period/width or recovery exit threshold. |
+| `d66ee8fb44a53a92` | Quantified Strategies | Bollinger band period/width and recovery exit threshold for the lower-band short | The post only says the lower-band short sells after a downside break and buys back as price recovers, without a band period/width or recovery exit threshold. |
+| `d984144ef4209d2f` | Quantified Strategies | 3-day RSI oversold threshold and close-based recovery exit threshold | The post states the 3-day RSI, next-open entry and close-based recovery exit, but gives neither the oversold threshold nor the recovery exit level. |
+| `f7b257ac02d48bb2` | Quantified Strategies | breakout lookback period and exit rule (200-day trend filter is stated) | The quote states the 200-day trend filter and says price must be above the long average before a breakout, but gives no breakout lookback and no exit rule. |
+| `77c49dd516ddb9d9` | PyQuant News | short-term and long-term SMA periods | The stored article gives a short/long SMA crossover rule with reverse-cross exit but states neither SMA period in the text or code. |
+| `99f40652e5f09068` | PyQuant News | long-term SMA period | Unblocked (field_source: quote) |
+| `0d1e7f02ea4e3a74` | The Rumers | Numeric VWAP-extension threshold and entry timing (20% of daily ATR; next candle breaks prior candle high/low) | The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target are ambiguous between examples. |
+| `9d27f260b2d41899` | The Rumers | RSI period (no numeric period stated; only 'standard settings') | The transcript never states a numeric RSI period (only 'standard settings'), so the RSI entry block cannot be parameterized; the rest of the rule is explicit. |
+| `6bfc9527805424f0` | Algomatic Trading Database | MACD fast/slow/signal periods, histogram pullback length and Hull MA period | The post states the MACD-above-zero/histogram-hook/Hull MA entry and 3-day-or-10-day exits, but gives no MACD fast/slow/signal periods, histogram pullback length or Hull MA period, and the code block is absent. |
+| `f6f28751b9f7c62d` | Algomatic Trading Database | exit high lookback X (days) | The post leaves the exit high lookback as placeholder X with no numeric value, while the stated 10-day period applies only to the momentum entry. |
+| `f23b2e4713493d16` | 投机实验室 | ADX numeric threshold | The ADX threshold is 50, but the claim quote points at the preceding Vegas section and the custom community-ADX line plus the chart stop line are undefined. |
+
+#### Needs stop or target (11)
+
+| Spec | Channel | Missing field | Outcome after quote review |
+| --- | --- | --- | --- |
+| `58ab545adf0dfe81` | Quantified Strategies | ATR stop lookback/multiplier and bullish/bearish opening-range definition | The article gives a 5-minute opening-range bracket, relative-volume > 100%, top-20 stocks-in-play filter and end-of-day exit, but an ATR-based stop has no ATR lookback or multiplier (and no single-stock SPY rule). |
+| `d2d9bf1272112636` | Quantified Strategies | executable calendar entry at the open of options expiration week and exit at the close of expiration day | The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit Friday/third-Friday holiday rule), and no matching engine block exists. |
+| `69995e3a5f9e4241` | PyQuant News | exit/target block (hold position until the next support/resistance signal flips it) | The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV. |
+| `66fbcf8c11e589a2` | The Rumers | Executable target/exit block for 'target back to the high' (high of day/range high; no lookback stated) | The target “back to the high” has no stated lookback, and the quote example is on 5m while the spec is set to 1d. |
+| `962a2382a8d74440` | The Rumers | Executable target/exit block (only a previously marked support zone is stated; no numeric level or lookback) | The text gives only a discretionary previously marked support zone as the take-profit target (no numeric level or lookback), so no reproducible target block exists. |
+| `4bf8aad438234c1b` | Algomatic Trading Database | exit/target rule (close above 5-period moving average or typical price) | Unblocked (field_source: quote) |
+| `075f5b1c6a06b2ba` | 罗尼交易指南 | entry-anchored exit/target and executable entry trigger/stop | The crude-oil commentary only points to a Fibonacci 50%/61.8% pullback watch area and gives no reproducible entry-anchored target, entry trigger or stop. |
+| `7dd7a2e59fa9c354` | 罗尼交易指南 | entry-anchored target/exit rule and matching asset | The quoted passage discusses a different product around its price levels and gives a 1:1/1:2 short target without an entry-anchored target or executable entry/stop for GOLD. |
+| `8bbb9c03af4f2f80` | 罗尼交易指南 | entry-anchored target/exit rule for GOLD | The quote actually discusses a different market (SOL) and gives extension targets (100%/161.8%) without an entry price, stop or reproducible exit rule for GOLD. |
+| `22b65b03c9dadd2f` | 投机实验室 | fixed/engine-mappable target or exit rule (take-profit at next hand-drawn support/resistance line) | The target is only the next manually drawn support/resistance line, so no fixed price or engine-mappable exit condition is stated. |
+| `379ba5de8f0d8d81` | 投机实验室 | engine-mappable target/exit rule for partial take-profit at previous breakout high/key resistance | Target/exit is explicit, but the engine still lacks the partial swing-level exit and bull-flag/SMT entry block needed to run it. |
+
+#### Needs an entry block (71)
+
+| Spec | Channel | Missing field | Outcome after quote review |
+| --- | --- | --- | --- |
+| `0e1ebac63e564586` | Quantified Strategies | ES gap-down reversal entry trigger, stop and exit rules | Section 1 gives only trade counts and results for the ES intraday gap-down reversal; the stored text does not state the qualifying gap, entry time, stop or exit. |
+| `12dbe5d5ce9a591c` | Quantified Strategies | executable QQQ strategy entry and exit rules | Unblocked (field_source: quote) |
+| `41af7ed9e8b73882` | Quantified Strategies | executable OPEX-week entry and exit timing | The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit Friday/third-Friday holiday rule), and no matching engine block exists. |
+| `4285d4e62ac719ae` | Quantified Strategies | short/long entry and exit actions | Unblocked (field_source: quote) |
+| `50d350904572417b` | Quantified Strategies | specific SPY moving-average period, direction and exit rule | The excerpt contrasts traders buying above and below an average but gives no specific average period, direction or exit rule tied to the claim. |
+| `5964ba0d8dcba120` | Quantified Strategies | executable fair-value-gap entry block | The entry needs a fair-value-gap block that marks the three-candle midpoint, waits up to 12 bars and enters on the next open, and no matching engine block exists. |
+| `7c1be617e41ab824` | Quantified Strategies | SPY afternoon-momentum entry trigger, distance-to-average filter parameters and exit | The text moves from the SPY afternoon-momentum study title straight to Bitcoin and states no entry trigger, distance threshold, average period or exit rule for SPY. |
+| `992699b95352972a` | Quantified Strategies | one executable entry/exit rule (quote only lists three QQQ study summaries) | Unblocked (field_source: quote) |
+| `9fd477726b3fa164` | Quantified Strategies | executable entry and exit rule (quote is only the article's summary list) | Unblocked (field_source: quote) |
+| `a007832cdf55d720` | Quantified Strategies | band formula: 25-day average high-low range, 10-day high and 2.5x multiplier | Entry needs a composite block: 10-day high minus 2.5 times the 25-day average range with IBS below 0.3, and no matching engine block exists. |
+| `e64e69f71fef67a9` | Quantified Strategies | individual executable entry and exit rules behind the five-strategy portfolio summary | Unblocked (field_source: quote) |
+| `f0d296ec90d2c781` | Quantified Strategies | strategy entry, exit and band/level rules (quote is a data-timing illustration) | The quote is only an example about Bitcoin daily close timing around a hypothetical $70,000 level, and the stored text provides no strategy entry, exit or band parameters. |
+| `f3a68dbb70375802` | Quantified Strategies | confirmation trigger after RSI drops below 30 (and a fixed trend moving-average period; context only says 'like the 200-day') | The post gives the 5-day RSI, an RSI below 30 pullback and an RSI 50 exit, but does not define the confirmation trigger required to enter or fix the trend moving-average period. |
+| `2d7fd8dac1e3bcf9` | PyQuant News | executable MA crossover entry rule (SMA periods 50/200 and crossover direction) | Unblocked (field_source: quote) |
+| `3bd74b2975beb647` | PyQuant News | executable calendar entry and exit schedule (month-start short and seven-days-before-month-end long) | The month-start short/cover-after-five-days and seven-days-before-month-end long calendar schedule is not expressible with the existing calendar blocks, and the exact trading-day offsets are required. |
+| `55bcb5a8210b6a6d` | PyQuant News | executable entry rule (buy Apple daily and hold) | The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one. |
+| `60ed419f58f29bf4` | PyQuant News | executable month-end TLT/SPY entry and exit schedule | The TLT/SPY month-end swap needs a paired two-asset calendar block, and the exact offset for the seven-days-before-month-end leg is not stated. |
+| `e7c0dd3354c26112` | PyQuant News | executable month-end TLT/SPY entry and exit schedule | The TLT/SPY month-end swap needs a paired two-asset calendar block, and the exact offset for the seven-days-before-month-end leg is not stated. |
+| `0dade134e3b77712` | The Rumers | Timeframe (1h) | No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked. |
+| `12347f0f41fb8cd8` | The Rumers | Timeframe (1h) and RSI period | The RSI period is not stated (only “standard settings”) and no stored ES 1h or 15m bars exist, so the spec remains blocked. |
+| `1d06f47299b8080d` | The Rumers | Asset (AAPL) | No stored AAPL 15m or 5m bars exist (only daily AAPL), so the spec remains data-blocked. |
+| `381dc039380965f2` | The Rumers | Asset is TSM (not AMD) and timeframe is not stated | The TSM example never states a chart timeframe, and the stored data has no TSM intraday bars. |
+| `39e71ecdd2371f00` | The Rumers | Asset (YM) | The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists. |
+| `3dac300833062768` | The Rumers | Asset (NQ) | No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked. |
+| `4207323825924254` | The Rumers | Timeframe (5m) | No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked. |
+| `48ea91169b62dd9a` | The Rumers | Timeframe (5m) | The chart timeframe is not stated inside the ±4,000-character context window, so the spec cannot select a dataset. |
+| `4a2d64586f793f45` | The Rumers | 5-minute power-of-tower/John Wick entry setup and single numeric target (text gives 50–100% of range) | The engine still lacks an exact power-of-tower/John Wick 5-minute entry block, no stored META 5m bars exist (only 15m), the ATR period is not stated, and the target is a 50–100% range rather than one number. |
+| `4aead28691501412` | The Rumers | Timeframe and executable entry (quote is retrospective TSM commentary, not a rule) | The quoted passage is retrospective TSM commentary ('short selling is the dumbest possible thing') and the ±4000 window never states TSM's chart timeframe or a fresh entry trigger for this quote. |
+| `6526f7ad1e5b84ea` | The Rumers | Timeframe (5m) | No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked. |
+| `6d2d37c2099ab0f1` | The Rumers | Asset, direction, entry trigger and timeframe (Meta short, 5m, next candle breaks prior red low) | No stored META 5m bars exist (only 15m), the ATR period is not stated, and the stop/target include VWAP/2:1 alternatives. |
+| `7265874122edaca4` | The Rumers | Asset | No asset or ticker is named anywhere in the stored video transcript, so no market data can be selected. |
+| `adb89b74dde7ac7e` | The Rumers | Timeframe (5m) and executable box entry/target | The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists. |
+| `c3533c6ccf4afa5a` | The Rumers | Timeframe (1h bias with 15m entry confirmation) | No stored ES intraday bars exist and the rule additionally requires 15m confirmation data, so the spec remains data-blocked. |
+| `e8c8f701091ab197` | The Rumers | Asset | No asset or ticker is named anywhere in the stored transcript; it only refers generically to the futures market. |
+| `e94db514f94d59e6` | The Rumers | Executable entry, exit and timeframe for the quoted breakout remark | The quoted passage only recalls buying breakouts early in the speaker's career and gives no executable entry, exit or timeframe for that remark; the later RSI strategy does not define this old quote (and still omits a numeric RSI period). |
+| `f2eb96cd35bb62a1` | The Rumers | Asset (AAPL) | No stored AAPL 15m or 5m bars exist, and this setup duplicates 1d06f47299b8080d. |
+| `fcbcf704904da589` | The Rumers | Executable pitchfork entry trigger and stop (three-to-five red candles + green candle break) | The entry is a chart-pattern sequence (pitchfork) not yet represented by an existing entry block, and context names ENQ futures with a 5-minute entry rather than QQQ 1h. |
+| `580589a7dfcb1b44` | The Inner Circle Trader | chart timeframe and repeatable entry trigger | The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger. |
+| `775eef2485eeb021` | The Inner Circle Trader | chart timeframe and repeatable entry trigger | The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ. |
+| `4db51ce26cac1524` | Algomatic Trading Database | numeric entry, exit and stop rules (post is only a strategy summary) | The post is only a bullet summary of the FTSE RSI-divergence strategy and states no numeric entry, exit or stop rules. |
+| `8fa4366805a035b1` | Algomatic Trading Database | executable linear-regression hook period, exit and stop levels | The post only summarizes the linear-regression hook strategy and gives no numeric period, exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d. |
+| `0665fe0baeeda459` | 罗尼交易指南 | executable entry trigger, stop and target | The gold commentary only names a resistance/trendline short area and gives no executable entry trigger, stop distance or target. |
+| `15a0e1be6d4ee4e7` | 罗尼交易指南 | asset-consistent executable entry trigger, stop and exit | The quote is Bitcoin commentary and the nearby ETH remarks only describe a discretionary trendline/Fibonacci pullback with no executable entry trigger, stop or exit on 4h. |
+| `71a036839ceda9d3` | 罗尼交易指南 | executable entry trigger, stop and target | The 4-hour passage describes a trendline breakdown/retest and range top without a numeric entry trigger, stop or target, and part of the quoted window refers to another product rather than BTC. |
+| `7fbcd28d7060e30e` | 罗尼交易指南 | executable entry trigger, stop and target | The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target. |
+| `828481f65ad47b1b` | 罗尼交易指南 | direction and executable weekly entry/exit rule | The excerpt mixes long and short ETH remarks on small intraday timeframes and states no weekly direction or executable entry, stop or exit for ETH. |
+| `8cc20ee4a5e2223e` | 罗尼交易指南 | executable entry trigger, stop and target | The crude-oil section only says to wait for a Fibonacci 50%/61.8% pullback and gives no executable entry trigger, stop distance or target. |
+| `8e845fcbc489dd7e` | 罗尼交易指南 | direction and executable 4h entry/stop/exit rule | The quote mixes bullish small-timeframe retest remarks with 4-hour range-top short comments and gives no single direction, numeric entry trigger, stop or target. |
+| `b6c033757dba3b7f` | 罗尼交易指南 | timeframe (weekly not stated) and executable entry/stop/target | The crude-oil excerpt refers to a small-timeframe Fibonacci pullback, does not state a weekly chart, and gives no numeric entry trigger, stop or target. |
+| `d81a435260975a9d` | 罗尼交易指南 | numeric entry trigger, stop and target | The gold commentary is discretionary: it says to short a shallow high breakout/triple pressure but gives no numeric entry trigger, stop distance or target. |
+| `16883c57d299fbed` | 投机实验室 | chart timeframe and executable order-flow/value-profile confirmation | The transcript names EURUSD/USDJPY and the New York session but no chart timeframe, and its entry needs live order-flow/low-volume-node confirmation the engine cannot evaluate. |
+| `1ba34fb5609c1898` | 投机实验室 | asset or scan universe (no single ticker; video uses crypto daily gainers and stocks) | No single asset is named; the creator says to scan crypto daily gainers or stocks, so a market series cannot be selected without guessing. |
+| `1d95ad66bb2012ee` | 投机实验室 | asset/ticker and correct executable entry block (direction long is explicit in context) | No specific stock ticker is named and the extracted entry block is an exit sentence, so the spec still has no asset or executable entry. |
+| `1f79f64c794c7db5` | 投机实验室 | asset/scan universe and executable entry trigger (PEOPLE is only an example) | This is a ten-trader crypto compilation; PEOPLE appears only as one example and the quote gives no single asset or numeric entry trigger. |
+| `29701cf3e07336d8` | 投机实验室 | executable entry condition (subjective 'good price'/Vegas-channel discretion) | The video gives bear-market commentary and says to wait for a subjectively good price or resistance zone; it has no fixed entry trigger, stop or target. |
+| `2b30fb9c7de0d80a` | 投机实验室 | asset (Nasdaq futures NQ; timeframe 1m already quoted) | Asset NQ and timeframe 1m are explicit, but the claim rules still capture only one example trade and the engine lacks an IFVG/liquidity-sweep block; stored NQ 1m data also ends 2025-07-25. |
+| `3f4910ea6fc35ff9` | 投机实验室 | asset (examples WTI and DAX only) and volume-profile/value-area box entry block | No single asset is named (examples are WTI crude and DAX futures), and the PBD value-area/box logic needs a volume-profile block the engine lacks. |
+| `4188bc31ba3ce08a` | 投机实验室 | OTE/Fibonacci entry block with swing anchors, displacement confirmation, and Fib stop/target | The swing anchors, confirmation trigger and Fib levels are explicit, but a new OTE/Fib entry block and stored EURUSD 15m/30m data are still needed. |
+| `62fabcf407558fbb` | 投机实验室 | asset or scan universe (no single ticker; crypto and stock examples) | The rule is a generic short scan across crypto daily gainers or stocks and names no single asset, so no market series can be selected. |
+| `6a22e371a10acab1` | 投机实验室 | direction (long-only momentum) | Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only leader-pivot entry block is not implemented. |
+| `7f0e337371e892c5` | 投机实验室 | executable ICT POI/sweep entry trigger | The ICT POI/liquidity-sweep entry trigger is not explicit enough to code; context shows both long and short examples but no mechanical entry rule. |
+| `8477b0908b514df5` | 投机实验室 | order-flow footprint/delta imbalance entry trigger | The entry requires order-flow footprint/delta imbalance and value-area signals that the engine and stored data do not provide. |
+| `9cf3bd72ebe969ea` | 投机实验室 | tradeable asset ticker | No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data. |
+| `a64118e0dd753009` | 投机实验室 | order-flow footprint/absorption entry trigger | The entry requires order-flow footprint/delta absorption and value-area signals that are not stored and have no engine block. |
+| `b6303b2784f99fa5` | 投机实验室 | direction | Direction is explicit, but the 5m pivot entry (low followed by three bars that hold it, then a bullish close above the prior high) has no matching engine block. |
+| `b998bd3bfdc8412c` | 投机实验室 | tradeable asset ticker | No specific tradeable ticker is named; the rule screens a discretionary hot-sector stock universe with EMA/AVWAP and multi-timeframe conditions. |
+| `ba1d93ebe1fd19db` | 投机实验室 | tradeable Forex pair and executable FVG trigger | No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model. |
+| `c46f294ab4230d8a` | 投机实验室 | direction | Unblocked (field_source: quote) |
+| `cc1846b029c1f5b3` | 投机实验室 | tradeable asset ticker and executable open/entry rule | No single tradeable ticker or executable entry rule is given; the clip is discretionary scalping on hot Korean stocks and needs Level-2 order-book/tick data. |
+| `daf9ffa034ac3465` | 投机实验室 | executable entry and exit rule | The quoted passage is a trader story about a discretionary bull-flag bet with no explicit entry trigger, stop or exit. |
+| `eabf8a3475c19c76` | 投机实验室 | asset ticker | No tradeable asset ticker is named for the otherwise explicit daily outside-bar rules. |
+
+#### Needs an indicator (9)
+
+| Spec | Channel | Missing field | Outcome after quote review |
+| --- | --- | --- | --- |
+| `7c65c9220b6d7f42` | The Rumers | EMA separator entry block (9 EMA period is stated; no numeric extension threshold or timeframe) | The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized. |
+| `3122c5dca91047d0` | Algomatic Trading Database | ProRealCode RSI Divergence plot/pivot lookback definition | The stored post gives RSI Divergence settings [3, 40, 70, 20] and the +/-1 exit meaning but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured. |
+| `6048d8676eb68e39` | Algomatic Trading Database | ProRealCode RSI Divergence plot/pivot lookback definition | The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured. |
+| `ab029c390a2674bd` | Algomatic Trading Database | ProRealCode RSI Divergence plot/pivot lookback definition | The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ). |
+| `e6f037e942fc87b0` | Algomatic Trading Database | ProRealCode RSI Divergence plot/pivot lookback definition | The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ). |
+| `ea5f0ca4c3070e77` | Algomatic Trading Database | ProRealCode RSI Divergence plot/pivot lookback definition | The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured. |
+| `1f7d5f1e9df4a0ff` | 投机实验室 | supported LEVEL/key-level breakout block with bull/bear-flag and four-index SMT divergence filter | The rule needs a bull/bear-flag and four-index SMT divergence model plus a supported LEVEL block, which the engine lacks and the transcript does not turn into a clean single-asset trigger. |
+| `6e4d703c654981c1` | 投机实验室 | VWAP intraday indicator block (and QQQ intraday data for parabolic short) | The parabolic short needs intraday VWAP and 10/20-day MA exits, but the engine has no VWAP block and the claim is mapped to daily QQQ. |
+| `7505c4d8eb0901e0` | 投机实验室 | supported Vegas-tunnel entry block (EMA144/169 tunnel, EMA576/676 direction, EMA12 filter) | Periods and rules are explicit, but the engine still lacks a dynamic EMA676 close-stop and partial 1R exit block, and the current spec maps to an unsupported LEVEL block. |
+
+#### Needs data (16)
+
+| Spec | Channel | Missing field | Outcome after quote review |
+| --- | --- | --- | --- |
+| `4780868ba7dbd38f` | Quantified Strategies | historical Nasdaq-100 additions calendar with a source per row and daily bars for added/delisted constituents | The article tests entry points from 1 to 21 trading days before inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents. |
+| `5f20080ff1a1c2b7` | Quantified Strategies | historical Nasdaq-100 additions calendar with source and daily bars for added/delisted constituents | The article tests pre-inclusion entries 1 to 21 days before inclusion using Norgate historical constituents, but the repo stores no per-row additions calendar or added/delisted constituent daily bars. |
+| `87b46f83d5bd132c` | Quantified Strategies | historical Nasdaq-100 additions calendar and daily bars for added/delisted constituents; fixed holding period N | The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration), but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored. |
+| `981f993b53252bfe` | Quantified Strategies | historical Nasdaq-100 additions calendar and daily bars for added/delisted constituents; fixed holding period N | The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored. |
+| `9ba4ba09b0d19c74` | Quantified Strategies | historical Nasdaq-100 additions calendar and daily bars for added/delisted constituents (N=5 is stated in the quote/context) | The quote states a 5-day hold after inclusion and the context gives the entry rules, but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored. |
+| `b1277aff0ab481be` | Quantified Strategies | exact US equity ETF ticker and July 1998-September 2026 1-minute history | The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80 exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample. |
+| `8939411ec25d22be` | The Rumers | Stored 1h GOLD/GLD bars | No stored 1h gold series exists (stored GLD is daily only), so the rule cannot be run without new data. |
+| `06c9dd802ffd914c` | 罗尼交易指南 | stored GLD 15m data | No stored GLD 15m price series exists, and the discretionary 15-minute gold commentary also gives no executable entry trigger, stop or target. |
+| `133d61d8098dad49` | 投机实验室 | weekly BTC data (stored Binance BTC series has no weekly bars); exact large/small timeframe pair too | No stored weekly BTC series exists, and the transcript only lists example timeframes (weekly/daily/4h with 1h/15m/5m) rather than one executable pair. |
+| `1476abb0f1665be8` | 投机实验室 | QQQ 1m bars for missing sessions 2026-02-02 and 2026-02-03, order-flow/options data, and value-area/POC block | The two missing QQQ 1m sessions, order-flow/options data and a value-area/POC engine block are unavailable, and the transcript cannot fill them. |
+| `4d0bb112c0f237eb` | 投机实验室 | NVDA 4h price data (stored NVDA is daily only) | No NVDA 4h series is stored, so the explicit Supertrend/AI long rule cannot run without new data. |
+| `7c516c7303459e38` | 投机实验室 | NQ 30-second and 2026 1m bars; divergence pivot lookback | Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block. |
+| `843aff8604e1485e` | 投机实验室 | stored NQ 5m bars | No stored NQ 5-minute price series exists. |
+| `9de8c230f77bfd60` | 投机实验室 | stored NQ daily bars | No stored NQ daily price series exists. |
+| `c81acb0abd8f34c9` | 投机实验室 | MNQ 5m volume and order-flow/options GEX data | Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data. |
+| `daa6bc9c8d34da4d` | 投机实验室 | order-flow footprint/delta, volume-profile and options GEX data | Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable. |
+
+### What is still blocked and what the owner can unblock
+
+- **Stored data needed (13 data + parts of 9 both):** NQ 1h bars; ES 1h and 15m bars; AAPL 15m/5m bars; TSLA 5m bars; META 5m bars; TSM intraday bars; EURUSD 15m/30m bars; NQ 1m bars covering the creator’s current test period after 2025-07-25; and SPY support/resistance levels from the MenthorQ Gamma chart (not OHLCV).
+- **Engine blocks needed:** fair-value-gap midpoint entry; options-expiration-week calendar; 10-day-high minus 2.5×25-day average-range with IBS filter; TLT/SPY paired month-end calendar; trade-box entry and midpoint/opposite-side target; pitchfork candle-sequence; sneaky-pivot sequence; OTE/Fibonacci entry; IFVG/liquidity-sweep; dynamic EMA676 close-stop with partial 1R exit; partial swing-level exit with bull-flag/SMT entry.
+- **Rule detail still unstated:** ATR period for the 20%-of-daily-ATR VWAP extension; RSI period for ES (“standard settings” only); TSM timeframe; YM stop/target choice between examples; “back to the high” target lookback; seven-day-before-month-end offset in the TLT/SPY rule; ADX community-indicator and stop-line definitions; and the discretionary 罗尼/Inner Circle posts with no executable entry, stop or target.
+- **Owner review:** confirm the documented plain MACD 12/26/9 default for the 半神 MACD test `c46f294ab4230d8a` (marked `interpretation: default`), and decide whether the repo should fund or skip the missing intraday datasets above. Duplicate specs are run as separate result rows and excluded from counted means by the unchanged scorecard dedup rule.
+
 
 ## Owner decisions and rerun pass (2026-12-30): 217 specs = 85 done, 2 no signal, 130 blocked; site 116 pages
 

@@ -9,9 +9,13 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+blocked_reason: The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit
+  Friday/third-Friday holiday rule), and no matching engine block exists.
 direction_source: quoted
 notes:
-- 'Win Rate: A low 51.4%. Average Loss: The average loss on these days is -0.77%, while the average win is only 0.60%. Even
-  when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single
-  expiration day remain negative. Trading Strategy Ideas: The May 2022 Monthly Edge'
+- 'Win Rate: A low 51.4%. Average Loss: The average loss on these days is -0.77%, while the average win
+  is only 0.60%. Even when adding a technical filter, such as only buying if the SPY is above its 50-day
+  moving average, the returns for the single expiration day remain negative. Trading Strategy Ideas: The
+  May 2022 Monthly Edge'
+- 'Context review 2026-12-30: field_source quote — A simple quantified strategy involves buying S&P 500
+  stocks at the open of the options expiration week and selling them at the close of the expiration day.'

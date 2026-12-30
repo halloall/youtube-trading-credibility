@@ -18,7 +18,7 @@
   "regime": "range",
   "entry_rule": "If SPY closes under that band you calculated and the IBS is lower than 0.3, you go long at the close. The green and red arrows show you where you buy and sell:",
   "exit_rule": "The exit is simple. You sell when the close is higher than yesterday’s high.",
-  "stop_rule": null,
+  "stop_rule": "blog default signal-bar extreme (post states no explicit stop)",
   "target_rule": null,
   "risk_rule": null,
   "filters": [],
@@ -40,12 +40,12 @@
   "context_fill_parts": [
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "First, calculate the average of the High minus the Low over the last 25 days. This gives you the average daily range. Then you calculate a band that is 2.5 times lower than the high of the last 10 days using that 25-day average range.",
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": "daily",
-    "direction": "long",
+    "timeframe": "1d",
+    "direction": "both",
     "entry_blocks": [
       {
         "block": "price_action",
@@ -70,8 +70,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Entry needs a composite block: 10-day high minus 2.5 times the 25-day average range with IBS below 0.3, and no matching engine block exists.",
+  "short_reason": "Entry needs a composite block: 10-day high minus 2.5 times the 25-day average range with IBS below 0.3, and no matching engine block exists.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -8,10 +8,17 @@ status: blocked
 rule_source: quoted
 asset: SPY
 timeframe: 1d
-blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (price).
+blocker: data
+blocked_reason: The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels
+  cannot be rebuilt from stored OHLCV.
 direction_source: quoted
 notes:
-- Next, we define our trading strategy based on support and resistance levels. We create a copy of our data and add a 'position'
-  column. We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support. We then
-  forward-fill our positions to maintain them until the next signal.
+- Next, we define our trading strategy based on support and resistance levels. We create a copy of our
+  data and add a 'position' column. We set our position to -1 (sell) when SPY price is above resistance
+  and 1 (buy) when it's below support. We then forward-fill our positions to maintain them until the next
+  signal.
+- 'Context review 2026-12-30: field_source quote — We set our position to -1 (sell) when SPY price is
+  above resistance and 1 (buy) when it''s below support. We then forward-fill our positions to maintain
+  them until the next signal.'
+needed_data:
+- SPY support/resistance levels from the MenthorQ Gamma chart

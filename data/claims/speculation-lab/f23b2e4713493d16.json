@@ -46,12 +46,12 @@
     "target_or_exit",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "我们的门槛定在五十 只做最猛的那一段",
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
-    "direction": null,
+    "direction": "neutral",
     "entry_blocks": [
       {
         "block": "breakout",
@@ -92,8 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The ADX threshold is 50, but the claim quote points at the preceding Vegas section and the custom community-ADX line plus the chart stop line are undefined.",
+  "short_reason": "The ADX threshold is 50, but the claim quote points at the preceding Vegas section and the custom community-ADX line plus the chart stop line are undefined.",
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

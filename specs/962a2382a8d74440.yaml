@@ -8,9 +8,11 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1h
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (price).
+blocked_reason: The text gives only a discretionary previously marked support zone as the take-profit
+  target (no numeric level or lookback), so no reproducible target block exists.
 direction_source: quoted
 notes:
-- In reverse, if we're looking to sell around the upper lines that we drew, I want to see a few green candlesticks in a row
-  in a perfect world followed by one red candlestick. And once the price starts getting below the low of that first red candlestick,
-  this is my short sell entry and the stop-loss can be placed slightly above our first red candlestick.
+- In reverse, if we're looking to sell around the upper lines that we drew, I want to see a few green
+  candlesticks in a row in a perfect world followed by one red candlestick. And once the price starts
+  getting below the low of that first red candlestick, this is my short sell entry and the stop-loss can
+  be placed slightly above our first red candlestick.

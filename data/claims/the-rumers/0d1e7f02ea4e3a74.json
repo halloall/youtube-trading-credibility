@@ -14,7 +14,7 @@
   "timeframe": "daily",
   "direction": "long",
   "regime": null,
-  "entry_rule": "It reversed to the buy side for this.",
+  "entry_rule": "YM 5m: require price above VWAP by 20% of daily ATR; wait for red candles; enter next candle takes out prior candle high (long) or low (short); stop above/below high/low of day; target VWAP or 2:1.",
   "exit_rule": null,
   "stop_rule": "The stop loss goes above the high of the day.",
   "target_rule": "And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area.",
@@ -43,11 +43,11 @@
     "target",
     "target_or_exit"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "If the if the instrument is extended above or below the VWAP by 20% of that number, that's adequate enough.",
   "rules_normalised": {
     "asset": null,
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {
@@ -81,8 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target are ambiguous between examples.",
+  "short_reason": "The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target are ambiguous between examples.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -17,19 +17,19 @@ side: long
 entry_timing: next_open
 entry:
 - block: breakout
-  basis: 'Cluster representative rule: 机性就更强一些了来看一下这个 ZC 啊这个产品之前的四小时你如果看这个上升趋势线的话在这儿看其实是都已经跌破了对吧四小时的跌破回彩再往下 Plain default
-    20-bar breakout lookback when the claim gives no number.'
+  basis: 'Cluster representative rule: 机性就更强一些了来看一下这个 ZC 啊这个产品之前的四小时你如果看这个上升趋势线的话在这儿看其实是都已经跌破了对吧四小时的跌破回彩再往下
+    Plain default 20-bar breakout lookback when the claim gives no number.'
   lookback: 20
   level: low
 exit: []
 stop:
   block: signal_bar_extreme
-  basis: 'Cluster representative stop rule: 个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 Plain default: signal-bar extreme
-    stop (the claim gives no exact executable numeric price level).'
+  basis: 'Cluster representative stop rule: 个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 Plain default:
+    signal-bar extreme stop (the claim gives no exact executable numeric price level).'
 target:
   block: r_ladder
-  basis: 'Cluster representative target rule: 多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回 Plain default target: 2R
-    because the claim gives a relative price level, not an executable fixed target.'
+  basis: 'Cluster representative target rule: 多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回 Plain
+    default target: 2R because the claim gives a relative price level, not an executable fixed target.'
   breakeven_after_first: false
   legs:
   - r_multiple: 2.0
@@ -51,5 +51,5 @@ notes:
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
 blocker: rule
-blocked_reason: Quote is commentary on a 4-hour descending trendline breakdown and retest; it gives no numeric entry trigger,
-  stop or target, and the auto-generated long 20-bar low breakout contradicts the quoted breakdown context.
+blocked_reason: The 4-hour passage describes a trendline breakdown/retest and range top without a numeric
+  entry trigger, stop or target, and part of the quoted window refers to another product rather than BTC.

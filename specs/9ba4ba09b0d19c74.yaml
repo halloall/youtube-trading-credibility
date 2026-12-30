@@ -9,8 +9,9 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The quote states a 5-day hold after inclusion and the context gives the entry rules, but
+  the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.
 direction_source: quoted
 notes:
-- 'Almost all the days are negative, especially until day 15. Buying and holding for 5 days returns the following equity curve:
-  Clearly, just a few huge losers make up most of the losses.'
+- 'Almost all the days are negative, especially until day 15. Buying and holding for 5 days returns the
+  following equity curve: Clearly, just a few huge losers make up most of the losses.'

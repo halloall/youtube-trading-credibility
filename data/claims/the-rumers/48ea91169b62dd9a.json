@@ -45,8 +45,8 @@
     "target_or_exit",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "So make sure you're using a 1-hour or less, and as you can see, I've got the 5 minutes.",
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
@@ -83,8 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The chart timeframe is not stated inside the ±4,000-character context window, so the spec cannot select a dataset.",
+  "short_reason": "The chart timeframe is not stated inside the ±4,000-character context window, so the spec cannot select a dataset.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

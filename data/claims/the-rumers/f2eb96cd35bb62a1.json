@@ -10,7 +10,9 @@
   "language": "en",
   "quoted_text": "In this case, what I want to see is I want to see the price go below the body of that candle right here. Okay, I just need to see the next candle move into this area and that would create my short, right? So, if I kind of move that tape forward just one more candle and we take a look at what we have, you'll see that the very next candle has blown right through the base there.",
   "asset_class": null,
-  "assets": [],
+  "assets": [
+    "AAPL"
+  ],
   "timeframe": "15m",
   "direction": "short",
   "regime": null,
@@ -40,9 +42,9 @@
     "timeframe"
   ],
   "field_source": "quote",
-  "field_source_sentence": "And the target price comes back down to the base of the range just like that.",
+  "field_source_sentence": "So, for this one, I'm going to be using Apple. What's the first thing we do? What is step number one? We move whatever we're trading to a 15-minute chart.",
   "rules_normalised": {
-    "asset": null,
+    "asset": "AAPL",
     "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
@@ -77,8 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "No stored AAPL 15m or 5m bars exist, and this setup duplicates 1d06f47299b8080d.",
+  "short_reason": "No stored AAPL 15m or 5m bars exist, and this setup duplicates 1d06f47299b8080d.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

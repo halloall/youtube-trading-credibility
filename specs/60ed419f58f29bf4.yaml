@@ -9,10 +9,14 @@ rule_source: quoted
 asset: TLT
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The TLT/SPY month-end swap needs a paired two-asset calendar block, and the exact offset
+  for the seven-days-before-month-end leg is not stated.
 direction_source: quoted
 notes:
-- This cell fills in our templates for when we will close out long and short trades. This cell organizes all trading signals
-  into a clear table, making further analysis more straightforward. All our trading signals are now collected into a well-labeled
-  DataFrame, with separate columns for entries and exits on both tickers and both long and short directions. This is the input
-  that vectorbt expects.
+- This cell fills in our templates for when we will close out long and short trades. This cell organizes
+  all trading signals into a clear table, making further analysis more straightforward. All our trading
+  signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits
+  on both tickers and both long and short directions. This is the input that vectorbt expects.
+- 'Context review 2026-12-30: field_source quote — It’s built around going long TLT, short SPY at the
+  end of each month and unwinding at the start of the new month to capture mean reversion from institutional
+  “window dressing.”'

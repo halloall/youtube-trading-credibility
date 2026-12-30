@@ -9,9 +9,13 @@ rule_source: quoted
 asset: AAPL
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk
+  trade without inventing one.
 direction_source: quoted
 notes:
-- SetHoldings("AAPL", 1.0) tells QuantConnect to target a portfolio weight of 100% in Apple, subject to your available cash,
-  brokerage rules, and any existing positions. You don’t need to manually calculate how many shares to buy. This style of
-  code is event-driven, which means your functions run when something happens, such as a new price update arriving.
+- SetHoldings("AAPL", 1.0) tells QuantConnect to target a portfolio weight of 100% in Apple, subject to
+  your available cash, brokerage rules, and any existing positions. You don’t need to manually calculate
+  how many shares to buy. This style of code is event-driven, which means your functions run when something
+  happens, such as a new price update arriving.
+- 'Context review 2026-12-30: field_source quote — Here it checks whether you already own anything, and
+  if not, it targets a full allocation to Apple.'

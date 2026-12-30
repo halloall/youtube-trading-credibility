@@ -9,9 +9,8 @@ rule_source: quoted
 asset: BTC-USD
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote names a Bitcoin upper-band breakout with middle-average exit
-  but gives no band period/width, no middle-average period and no exit threshold;
-  the excerpt does not define a complete rule for either side.
+blocked_reason: The post describes only a Bitcoin upper-band breakout with a central-average exit reference
+  and gives no band period/width, middle-average period or exit threshold.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-10.'

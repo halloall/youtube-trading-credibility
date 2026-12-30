@@ -43,11 +43,11 @@
     "timeframe",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "空担的入场位置必须在0.5到0.705这个溢价区间 入场后第一个指引位可以挂在斐波纳期的零线位置 直损就设置在一周附近 也就是在0.705入场 赢亏比会大于2 在0.5入场 赢亏比会大于1",
   "rules_normalised": {
     "asset": "EURUSD",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": null,
     "entry_blocks": [
       {
@@ -89,8 +89,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The swing anchors, confirmation trigger and Fib levels are explicit, but a new OTE/Fib entry block and stored EURUSD 15m/30m data are still needed.",
+  "short_reason": "The swing anchors, confirmation trigger and Fib levels are explicit, but a new OTE/Fib entry block and stored EURUSD 15m/30m data are still needed.",
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

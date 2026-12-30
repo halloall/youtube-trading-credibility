@@ -18,8 +18,8 @@
   "regime": null,
   "entry_rule": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
   "exit_rule": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
-  "stop_rule": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
-  "target_rule": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
+  "stop_rule": "Stop goes below the low of day.",
+  "target_rule": "Target back to the high (high of day/range high).",
   "risk_rule": null,
   "filters": [],
   "costs_mentioned": false,
@@ -45,7 +45,7 @@
   "field_source_sentence": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
   "rules_normalised": {
     "asset": "TSLA",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {
@@ -79,8 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The target “back to the high” has no stated lookback, and the quote example is on 5m while the spec is set to 1d.",
+  "short_reason": "The target “back to the high” has no stated lookback, and the quote example is on 5m while the spec is set to 1d.",
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

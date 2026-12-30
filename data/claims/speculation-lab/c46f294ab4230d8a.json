@@ -14,12 +14,12 @@
     "BTC"
   ],
   "timeframe": "4h",
-  "direction": null,
+  "direction": "long",
   "regime": null,
-  "entry_rule": "得有耐心 再回到二月底那段 二十七号先出的是双背离 八万六千二进场 止损八万两千七 可价格接着往下砸 半天就打了止损 它越跌 柱子越浅 跌到七万八千多的时候 第三个波谷出来了 变成了三背离 这次八万四千进场",
-  "exit_rule": "止损七万七千七 两天后涨到九万零九百多 止盈出场 同一段下跌 双背离亏了 三背离赚了 四小时图上四年多一共只出过四次三背离",
-  "stop_rule": "得有耐心 再回到二月底那段 二十七号先出的是双背离 八万六千二进场 止损八万两千七 可价格接着往下砸 半天就打了止损 它越跌 柱子越浅 跌到七万八千多的时候 第三个波谷出来了 变成了三背离 这次八万四千进场",
-  "target_rule": "跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候 先出一半 剩下的照上面的规矩拿着 后面几个指标的止盈 也都这么做 还有就是 均线缠在一起 方向看不清的时候少做",
+  "entry_rule": "Three successively lower lows with three successively shallower MACD histogram troughs below zero; wait for the second shortening histogram bar to close; enter at the next open.",
+  "exit_rule": "Take profit at 1.1 times the stop distance and close the full position.",
+  "stop_rule": "Confirmation candle low minus one ATR (ATR uses the most recent 14 bars).",
+  "target_rule": "1.1R full exit.",
   "risk_rule": null,
   "filters": [
     "atr",
@@ -47,12 +47,12 @@
     "target_or_exit",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "柱子开始缩短的第一根先别动 等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认那根的最低点 再往下减一个 ATR 止盈到止损幅度的一点一倍就全平",
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
-    "direction": null,
+    "direction": "long",
     "entry_blocks": [
       {
         "block": "divergence",

@@ -14,10 +14,10 @@
     "SPY"
   ],
   "timeframe": "daily",
-  "direction": "both",
+  "direction": "long",
   "regime": null,
-  "entry_rule": "We trade all strategies simultaneously, allocating 100% of equity to a single position and ignoring new buy signals if a trade is already open. Since all strategies share the same sell signal, there are no conflicts when exiting.",
-  "exit_rule": "Since all strategies share the same sell signal, there are no conflicts when exiting.",
+  "entry_rule": "Using a 5-day DeMarker lookback, enter when DeMarker drops below 10.",
+  "exit_rule": "Exit when the close rises above yesterday’s high.",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -43,11 +43,11 @@
     "asset",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "Using a 5-day lookback period, we enter a trade when the DeMarker indicator drops below 10 and exit when the close rises above yesterday’s high.",
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {

@@ -7,9 +7,11 @@ rule_source: quoted
 asset: CL
 timeframe: weekly
 blocker: rule
-blocked_reason: "Stored CL daily bars can be resampled to weekly, but the claim does not state a weekly chart: the video title and quote talk about a small-timeframe pullback, and the same video's CL break-retest cluster is already tested at daily as 45e03c54e4d4f62c. Resampling to weekly would guess the timeframe; the quote also gives no numeric stop or target."
+blocked_reason: The crude-oil excerpt refers to a small-timeframe Fibonacci pullback, does not state a
+  weekly chart, and gives no numeric entry trigger, stop or target.
 direction_source: quoted
 notes:
-- 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不 说了我们在这挂单的空吧简直就是纯送啊多单在这止盈啊基本上是一个吃满的状态从这吃到这然后空单再进场对不 对很轻松啊然后想要再去做多的话怎么看啊这一段我又给你拉了一个飞波的回调线等
-  50 % 吧 50 % 到 61. 8 % 这两个位置如果能测试到再去做多它然后就是如果极限的回调再次跌下来再次测试这个水平支撑位我们在下面再多
-- 'Data note 2026-12-29: no weekly file was added. Stored CL daily (data/daily/ticker=CL) can be resampled with the engine weekly path, but the claim is not a weekly strategy; see docs/backtest-status.md.'
+- 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不 说了我们在这挂单的空吧简直就是纯送啊多单在这止盈啊基本上是一个吃满的状态从这吃到这然后空单再进场对不
+  对很轻松啊然后想要再去做多的话怎么看啊这一段我又给你拉了一个飞波的回调线等 50 % 吧 50 % 到 61. 8 % 这两个位置如果能测试到再去做多它然后就是如果极限的回调再次跌下来再次测试这个水平支撑位我们在下面再多
+- 'Data note 2026-12-29: no weekly file was added. Stored CL daily (data/daily/ticker=CL) can be resampled
+  with the engine weekly path, but the claim is not a weekly strategy; see docs/backtest-status.md.'

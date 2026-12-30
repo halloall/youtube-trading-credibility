@@ -9,9 +9,8 @@ rule_source: quoted
 asset: TLT
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote names a weak-Monday low-IBS weekday pullback and previous-high
-  exit but gives no eligible weekday, IBS threshold, entry timing, or previous-high
-  lookback.
+blocked_reason: The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives
+  no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-01-01.'

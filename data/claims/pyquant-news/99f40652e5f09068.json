@@ -14,10 +14,10 @@
     "AAPL"
   ],
   "timeframe": "daily",
-  "direction": "both",
+  "direction": "long",
   "regime": null,
-  "entry_rule": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below.",
-  "exit_rule": "The Simple Moving Average (SMA) crossover strategy involves buying when a short-term SMA crosses above a long-term SMA and selling when it crosses below.",
+  "entry_rule": "Buy when SMA(50) crosses above SMA(200).",
+  "exit_rule": "Sell/close the long when SMA(50) crosses below SMA(200).",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -43,11 +43,11 @@
   "context_fill_parts": [
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "params = ( ('short_period', 50), ('long_period', 200), )",
   "rules_normalised": {
     "asset": "AAPL",
-    "timeframe": "daily",
+    "timeframe": "1d",
     "direction": "long",
     "entry_blocks": [
       {

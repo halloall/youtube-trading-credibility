@@ -15,7 +15,7 @@
     "ETH"
   ],
   "timeframe": "5m",
-  "direction": null,
+  "direction": "long",
   "regime": null,
   "entry_rule": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区",
   "exit_rule": "止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关 上方空间不够的单子不做 离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下",
@@ -46,12 +46,12 @@
   "context_fill_parts": [
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "只做顺势的交易 逆势的单子不做 主升浪里只做多单 涨上去了也不要去摸顶做空 宁愿一整轮都踏空",
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "5m",
-    "direction": null,
+    "direction": "long",
     "entry_blocks": [
       {
         "block": "price_action",
@@ -92,8 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Direction is explicit, but the 5m pivot entry (low followed by three bars that hold it, then a bullish close above the prior high) has no matching engine block.",
+  "short_reason": "Direction is explicit, but the 5m pivot entry (low followed by three bars that hold it, then a bullish close above the prior high) has no matching engine block.",
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -9,9 +9,12 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: "Quote describes buying the constituent stock at the open and selling at the close on the last trading day before Nasdaq-100 inclusion (one-day test) or buying at the close N trading days before inclusion (N tested 1..21); the extracted asset is QQQ, which is not the stock being added. A historical additions calendar with a source per row and daily bars for added/delisted constituents are not stored; the source article uses Norgate historical constituents, so the spec stays blocked."
+blocked_reason: The article tests entry points from 1 to 21 trading days before inclusion using Norgate
+  historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted
+  constituents.
 direction_source: quoted
 notes:
-- Sell at the close on the last trading day before official index inclusion. We test entry points ranging from 1 to 21 trading
-  days before inclusion. For the one-day test, we buy at the open and sell at the close on the day before inclusion. We allocate
-  5% of our equity to each position and include commissions of 0.03% per transaction. This means a lot of idle capital
+- Sell at the close on the last trading day before official index inclusion. We test entry points ranging
+  from 1 to 21 trading days before inclusion. For the one-day test, we buy at the open and sell at the
+  close on the day before inclusion. We allocate 5% of our equity to each position and include commissions
+  of 0.03% per transaction. This means a lot of idle capital

@@ -6,11 +6,16 @@ source_type: video
 status: blocked
 rule_source: quoted
 asset: ES
-timeframe: null
-blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+timeframe: 1h
+blocker: both
+blocked_reason: The RSI period is not stated (only “standard settings”) and no stored ES 1h or 15m bars
+  exist, so the spec remains blocked.
 direction_source: quoted
 notes:
-- Remember, we're sticking with that time frame. And as we can see, we're right here at the 70 RSI overbought. And so now,
-  we want to be looking for a short entry. But before that, we want to know if we are at an important resistance area. And
-  as we can see here, this was the previous high.
+- Remember, we're sticking with that time frame. And as we can see, we're right here at the 70 RSI overbought.
+  And so now, we want to be looking for a short entry. But before that, we want to know if we are at an
+  important resistance area. And as we can see here, this was the previous high.
+- 'Context review 2026-12-30: field_source quote — And that right here is the ES one hour chart.'
+needed_data:
+- ES 1h and 15m OHLCV bars
+- numeric RSI period

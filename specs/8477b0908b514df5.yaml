@@ -8,9 +8,10 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: rule
-blocked_reason: Entry needs order-flow imbalance/IVB signals; the engine has no order-flow block, and a generic pullback block
-  would guess.
+blocked_reason: The entry requires order-flow footprint/delta imbalance and value-area signals that the
+  engine and stored data do not provide.
 direction_source: quoted
 notes:
-- 价格一直在它的价值区里面来回 就不能做 价格要有一根五分钟 K 线收在价值区外面 才算走出去 这叫失衡 失衡才有趋势 往上走出去就只做多 往下走出去就只做空 第一次冲出去不追 因为可能是假突破 要等价格回踩一下 再跟着它第二次往外推 第二步找位置
-  从这一波起涨的低点 拉到它涨到的最高点 画成交量分布 里面成交特别少、凹进去的那一档 叫低成交量节点 价格经常会回来补它 做空就反过来 在节点前面一点设一个价格提醒 不提前挂限价单
+- 价格一直在它的价值区里面来回 就不能做 价格要有一根五分钟 K 线收在价值区外面 才算走出去 这叫失衡 失衡才有趋势 往上走出去就只做多 往下走出去就只做空 第一次冲出去不追 因为可能是假突破 要等价格回踩一下
+  再跟着它第二次往外推 第二步找位置 从这一波起涨的低点 拉到它涨到的最高点 画成交量分布 里面成交特别少、凹进去的那一档 叫低成交量节点 价格经常会回来补它 做空就反过来 在节点前面一点设一个价格提醒
+  不提前挂限价单

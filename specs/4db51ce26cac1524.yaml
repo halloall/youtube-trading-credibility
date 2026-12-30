@@ -9,10 +9,12 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Extracted text is a bullet summary with no numeric entry, exit, stop or timeframe.
+blocked_reason: The post is only a bullet summary of the FTSE RSI-divergence strategy and states no numeric
+  entry, exit or stop rules.
 notes:
-- Most US-focused strategies fail on the FTSE. This one doesn’t. Instead of chasing trends, this strategy exploits range-bound
-  behavior using RSI divergence and just four rules. Use RSI divergence to spot exhaustion Trade with the FTSE’s natural mean-reverting
-  behavior Simple MA filters define directional bias Separate risk profiles for long and short trades
+- Most US-focused strategies fail on the FTSE. This one doesn’t. Instead of chasing trends, this strategy
+  exploits range-bound behavior using RSI divergence and just four rules. Use RSI divergence to spot exhaustion
+  Trade with the FTSE’s natural mean-reverting behavior Simple MA filters define directional bias Separate
+  risk profiles for long and short trades
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted

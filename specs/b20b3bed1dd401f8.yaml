@@ -9,11 +9,12 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry says 'buys weakness' with no numeric RSI threshold or executable entry condition.
+blocked_reason: The post names an RSI-pullback setup that buys weakness and exits above the previous session's
+  high, but states neither the RSI lookback nor the oversold threshold.
 notes:
-- A sharply oversold RSI reading can flag a promising dip, but it doesn’t tell you when the rebound has run its course. This
-  setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit). The close-entry test averaged
-  0.8% per trade, dropping to 0.6% with entry at the next open. That difference shows how much of the rebound can occur before
-  the next opening bell.
+- A sharply oversold RSI reading can flag a promising dip, but it doesn’t tell you when the rebound has
+  run its course. This setup buys weakness and waits for SPY to close above the previous session’s high
+  (the QS Exit). The close-entry test averaged 0.8% per trade, dropping to 0.6% with entry at the next
+  open. That difference shows how much of the rebound can occur before the next opening bell.
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted

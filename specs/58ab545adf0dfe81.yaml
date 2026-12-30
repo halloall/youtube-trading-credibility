@@ -9,9 +9,9 @@ rule_source: quoted
 asset: SPY
 timeframe: 5m
 blocker: rule
-blocked_reason: Quote only states that a 5-minute opening range defines the range
-  and that scalp holds can be one minute; it gives no short entry, stop, target or
-  exit rule.
+blocked_reason: The article gives a 5-minute opening-range bracket, relative-volume > 100%, top-20 stocks-in-play
+  filter and end-of-day exit, but an ATR-based stop has no ATR lookback or multiplier (and no single-stock
+  SPY rule).
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-02-03.'

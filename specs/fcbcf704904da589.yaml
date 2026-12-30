@@ -8,9 +8,14 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1h
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: The entry is a chart-pattern sequence (pitchfork) not yet represented by an existing entry
+  block, and context names ENQ futures with a 5-minute entry rather than QQQ 1h.
 direction_source: quoted
 notes:
-- And for that, I use the so-called pitchfork candlestick formation. How does that look like? If the price starts approaching
-  our lower lines, remember we want to look for a buy. And I want to see in a perfect world three to five red candles in a
-  row followed by one green candlestick. This green candlestick must happen around our lower line.
+- And for that, I use the so-called pitchfork candlestick formation. How does that look like? If the price
+  starts approaching our lower lines, remember we want to look for a buy. And I want to see in a perfect
+  world three to five red candles in a row followed by one green candlestick. This green candlestick must
+  happen around our lower line.
+- 'Context review 2026-12-30: field_source quote — And as soon as the price starts going above the high
+  of our first green candlestick, this is my entry. and the stop loss can be placed slightly below that
+  green candlestick.'

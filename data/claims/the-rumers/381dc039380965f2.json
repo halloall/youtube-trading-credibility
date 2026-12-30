@@ -11,7 +11,7 @@
   "quoted_text": "I marked the highs and lows of the previous day and much like we saw there with AMD. It is above the box and like I said in this case what I tend to do is move the box up towards the pre-market high. Nonetheless, buying shouldn't be the principle right at the open. Okay, but let's kind of move this down to where everybody can see it. And I fast forwarded through.",
   "asset_class": "equity",
   "assets": [
-    "AMD"
+    "TSM"
   ],
   "timeframe": null,
   "direction": null,
@@ -41,9 +41,9 @@
     "stop"
   ],
   "field_source": "quote",
-  "field_source_sentence": "And then we would target the very base of this box.",
+  "field_source_sentence": "Let's take a look at this TSM.",
   "rules_normalised": {
-    "asset": "AMD",
+    "asset": "TSM",
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
@@ -78,8 +78,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The TSM example never states a chart timeframe, and the stored data has no TSM intraday bars.",
+  "short_reason": "The TSM example never states a chart timeframe, and the stored data has no TSM intraday bars.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

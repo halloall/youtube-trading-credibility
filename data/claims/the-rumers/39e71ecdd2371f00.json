@@ -10,7 +10,9 @@
   "language": "en",
   "quoted_text": "When the price crossed that 15-minute candle, which was 49 521, that is the entry. The moment it pushes above the candle, that's the entry. So in this case, we would buy it. Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer. Now, I've mentioned this so many times in my last videos.",
   "asset_class": null,
-  "assets": [],
+  "assets": [
+    "YM"
+  ],
   "timeframe": "15m",
   "direction": "long",
   "regime": null,
@@ -39,10 +41,10 @@
     "target",
     "target_or_exit"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "So, let's go back to the YM chart and let me show you exactly how you're going to dial down this entry.",
   "rules_normalised": {
-    "asset": null,
+    "asset": "YM",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
@@ -77,8 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.",
+  "short_reason": "The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

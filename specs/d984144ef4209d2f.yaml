@@ -9,8 +9,8 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: Quote names a three-period RSI with next-open entry and a close-based
-  recovery exit, but gives no oversold threshold and no recovery exit level.
+blocked_reason: The post states the 3-day RSI, next-open entry and close-based recovery exit, but gives
+  neither the oversold threshold nor the recovery exit level.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2025-10-15.'

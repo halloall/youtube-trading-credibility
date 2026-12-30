@@ -13,7 +13,7 @@
   "assets": [
     "ES"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": "short",
   "regime": null,
   "entry_rule": "And so now, we want to be looking for a short entry.",
@@ -47,11 +47,11 @@
     "target_or_exit",
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "And that right here is the ES one hour chart.",
   "rules_normalised": {
     "asset": "ES",
-    "timeframe": null,
+    "timeframe": "1h",
     "direction": "short",
     "entry_blocks": [
       {
@@ -85,8 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The RSI period is not stated (only “standard settings”) and no stored ES 1h or 15m bars exist, so the spec remains blocked.",
+  "short_reason": "The RSI period is not stated (only “standard settings”) and no stored ES 1h or 15m bars exist, so the spec remains blocked.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

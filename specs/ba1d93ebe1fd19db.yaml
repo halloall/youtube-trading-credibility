@@ -8,9 +8,10 @@ rule_source: quoted
 asset: null
 timeframe: 5m
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only
+  as a general model.
 direction_source: inferred
 notes:
-- 消耗掉这里的流动性 第三步是切换到5分钟图表 等待趋势结构发生转变 价格只跌回升 并直接突破前一个波段的高点 这表示下跌趋势中更低的高点 与更低的低点的结构已经被破坏 价格大概率由空转多 条件满足后 我们就进入第四步 寻找供应价值缺口FVG
-  形势之前讲过 大致有三种 表示市场在此区间的成交突然减少 形成单向缺口 而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大 当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方
-  或前低附近
+- 消耗掉这里的流动性 第三步是切换到5分钟图表 等待趋势结构发生转变 价格只跌回升 并直接突破前一个波段的高点 这表示下跌趋势中更低的高点 与更低的低点的结构已经被破坏 价格大概率由空转多 条件满足后
+  我们就进入第四步 寻找供应价值缺口FVG 形势之前讲过 大致有三种 表示市场在此区间的成交突然减少 形成单向缺口 而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大
+  当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近

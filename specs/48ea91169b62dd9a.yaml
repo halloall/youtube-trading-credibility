@@ -8,10 +8,13 @@ rule_source: quoted
 asset: QQQ
 timeframe: null
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: The chart timeframe is not stated inside the ±4,000-character context window, so the spec
+  cannot select a dataset.
 direction_source: quoted
 notes:
-- Again, this should be very easy for everyone who's watching. Is the current price above the 9 EMA or is the current price
-  below the 9 EMA? It is above the 9 EMA, and that means what? We want to buy, remain buy, continue buying, never think about
-  selling until that asset has crossed the 9 EMA again. So, what I'm going to do like I did the last time is we would just
-  buy this right here.
+- Again, this should be very easy for everyone who's watching. Is the current price above the 9 EMA or
+  is the current price below the 9 EMA? It is above the 9 EMA, and that means what? We want to buy, remain
+  buy, continue buying, never think about selling until that asset has crossed the 9 EMA again. So, what
+  I'm going to do like I did the last time is we would just buy this right here.
+- 'Context review 2026-12-30: field_source quote — So make sure you''re using a 1-hour or less, and as
+  you can see, I''ve got the 5 minutes.'

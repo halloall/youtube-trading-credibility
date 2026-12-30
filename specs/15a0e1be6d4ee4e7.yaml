@@ -9,9 +9,11 @@ rule_source: quoted
 asset: ETH
 timeframe: 4h
 blocker: rule
-blocked_reason: "ETH 4h bars are now stored (2017-08-17..2026-12-29), but the quote only says to watch a support/resistance flip and a 61.8% Fibonacci pullback on a small timeframe; it gives no executable entry trigger, stop distance or exit."
+blocked_reason: The quote is Bitcoin commentary and the nearby ETH remarks only describe a discretionary
+  trendline/Fibonacci pullback with no executable entry trigger, stop or exit on 4h.
 direction_source: inferred
 notes:
-- 的一个水平支撑阻力转换 非常标准的回彩你在这个地方也是可以拉出菲波那契回调线把它发现净准测试 61. 8 % 小周期你就遵循这些逻辑去进场就好了然后呢昨天还有一部分人可能会去等这个动作啊等测试然后再发力这个地方 现在没有给到啊直接上去那你也可以认为小视图直接在这加速对吧然后呢价格测试前高之后啊影线尖尖啊其实已经
-  算是小小的向上破了一下啊破了一下立马掉下来啊这一段基本上是拉了有四千个点 4 000 个点
-- 'Data note 2026-12-29: added ETH-USD 4h bars from Binance public klines ETHUSDT (20,513 rows, 2017-08-17..2026-12-29). The rule itself stays blocked.'
+- 的一个水平支撑阻力转换 非常标准的回彩你在这个地方也是可以拉出菲波那契回调线把它发现净准测试 61. 8 % 小周期你就遵循这些逻辑去进场就好了然后呢昨天还有一部分人可能会去等这个动作啊等测试然后再发力这个地方
+  现在没有给到啊直接上去那你也可以认为小视图直接在这加速对吧然后呢价格测试前高之后啊影线尖尖啊其实已经 算是小小的向上破了一下啊破了一下立马掉下来啊这一段基本上是拉了有四千个点 4 000 个点
+- 'Data note 2026-12-29: added ETH-USD 4h bars from Binance public klines ETHUSDT (20,513 rows, 2017-08-17..2026-12-29).
+  The rule itself stays blocked.'

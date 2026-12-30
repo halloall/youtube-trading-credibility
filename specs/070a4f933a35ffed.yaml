@@ -4,13 +4,58 @@ title: What Is the Best RSI Oversold Level? We Tested 1 Through 50
 source_url: https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level
 source_type: blog
 published_at: '2026-10-19T08:18:41Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: Quote says “RSI 9 is simply the best level” without stating the entry
-  threshold or direction, or the lookback for the RSI(2) exit above 70.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_threshold
+  period: 2
+  op: <
+  value: 9.0
+  basis: At the daily close, RSI(2) is below 9 (RSI below 9 produced one of the strongest combinations).
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: SPY must be above its 200-day moving average.
+exit:
+- block: rsi_exit
+  period: 2
+  op: '>'
+  value: 70.0
+  basis: Exit when RSI(2) rises above 70.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated RSI(2) rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-10-19.'
+- 'Context review 2026-12-30: field_source quote — Among thresholds with a meaningful sample size, RSI
+  below 9 produced one of the strongest combinations.'
+- 'Rule: long SPY daily when RSI(2) < 9 and SPY is above its 200-day SMA; enter at the next open; exit
+  at the close when RSI(2) > 70. The RSI(2) exit sentence is also in the stored context.'
+- 'Default interpretation: the claim gives no stop, so the signal-bar low is used; entry timing and all
+  thresholds are quoted.'

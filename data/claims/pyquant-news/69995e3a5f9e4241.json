@@ -16,9 +16,9 @@
   "timeframe": "daily",
   "direction": "both",
   "regime": null,
-  "entry_rule": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.",
-  "exit_rule": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.",
-  "stop_rule": null,
+  "entry_rule": "Long SPY when price is below stored support; short when price is above stored resistance; signals shifted one trading day forward.",
+  "exit_rule": "Forward-fill the position until the next opposite support/resistance signal.",
+  "stop_rule": "None stated.",
   "target_rule": null,
   "risk_rule": null,
   "filters": [
@@ -44,11 +44,11 @@
     "timeframe"
   ],
   "field_source": "quote",
-  "field_source_sentence": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.",
+  "field_source_sentence": "We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support. We then forward-fill our positions to maintain them until the next signal.",
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": "daily",
-    "direction": "long",
+    "timeframe": "1d",
+    "direction": "both",
     "entry_blocks": [
       {
         "block": "price_action",
@@ -81,8 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.",
+  "short_reason": "The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

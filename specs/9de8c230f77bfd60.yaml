@@ -8,10 +8,11 @@ rule_source: quoted
 asset: NQ
 timeframe: 1d
 blocker: data
-blocked_reason: No stored daily data file for ticker NQ.
+blocked_reason: No stored NQ daily price series exists.
 direction_source: quoted
 needed_data:
 - NQ daily bars for the rule window.
 notes:
-- MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点 拉到新的那个高点 新高那头是零 往下是二十三点六 三十八点二 五十 六十一点八 价格掉头往下 跌破二十三点六那条线一跳
-  就进场做空 一跳就是价格能动的最小一格 纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳 进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进
+- MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点 拉到新的那个高点 新高那头是零 往下是二十三点六 三十八点二 五十
+  六十一点八 价格掉头往下 跌破二十三点六那条线一跳 就进场做空 一跳就是价格能动的最小一格 纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳
+  进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进

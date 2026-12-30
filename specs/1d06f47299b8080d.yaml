@@ -5,12 +5,17 @@ source_url: https://www.youtube.com/watch?v=6WfTIyJ-YzQ
 source_type: video
 status: blocked
 rule_source: quoted
-asset: null
+asset: AAPL
 timeframe: 15m
-blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocker: data
+blocked_reason: No stored AAPL 15m or 5m bars exist (only daily AAPL), so the spec remains data-blocked.
 direction_source: inferred
 notes:
-- This was a power of tower. Now, for an advanced trader, I'll give you a little cheat code. If you're really good at this,
-  you can enter a little qu a little earlier if you see it on that 15minute candle. But let's go ahead and stick to the rules.
-  In this case, what I want to see is I want to see the price go below the body of that candle right here.
+- This was a power of tower. Now, for an advanced trader, I'll give you a little cheat code. If you're
+  really good at this, you can enter a little qu a little earlier if you see it on that 15minute candle.
+  But let's go ahead and stick to the rules. In this case, what I want to see is I want to see the price
+  go below the body of that candle right here.
+- 'Context review 2026-12-30: field_source quote — So, for this one, I''m going to be using Apple. What''s
+  the first thing we do? What is step number one? We move whatever we''re trading to a 15-minute chart.'
+needed_data:
+- AAPL 15m or 5m OHLCV bars

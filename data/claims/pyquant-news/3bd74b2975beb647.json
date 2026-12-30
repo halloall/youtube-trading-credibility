@@ -18,7 +18,7 @@
   "regime": null,
   "entry_rule": "We pass in the closing prices, long entries and exits, short entries and short exits.",
   "exit_rule": "Here, we get short the first trading day of every month and buy back the position after five trading days.",
-  "stop_rule": null,
+  "stop_rule": "None stated (blog default signal-bar extreme stop applies).",
   "target_rule": null,
   "risk_rule": null,
   "filters": [],
@@ -41,11 +41,11 @@
     "asset"
   ],
   "field_source": "quote",
-  "field_source_sentence": "Here, we get short the first trading day of every month and buy back the position after five trading days.",
+  "field_source_sentence": "Here, we get short the first trading day of every month and buy back the position after five trading days. We then get long seven days before the end of the month and exit the position on the last trading day of the month.",
   "rules_normalised": {
     "asset": "TLT",
-    "timeframe": "daily",
-    "direction": "short",
+    "timeframe": "1d",
+    "direction": "both",
     "entry_blocks": [
       {
         "block": "price_action",
@@ -70,8 +70,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "The month-start short/cover-after-five-days and seven-days-before-month-end long calendar schedule is not expressible with the existing calendar blocks, and the exact trading-day offsets are required.",
+  "short_reason": "The month-start short/cover-after-five-days and seven-days-before-month-end long calendar schedule is not expressible with the existing calendar blocks, and the exact trading-day offsets are required.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

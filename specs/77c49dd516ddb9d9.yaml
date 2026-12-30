@@ -9,10 +9,11 @@ rule_source: quoted
 asset: MSFT
 timeframe: 1d
 blocker: rule
-blocked_reason: Article names a simple moving average crossover with reverse-cross exit, but does not state the short or long
-  SMA periods in the text or code; choosing periods would guess.
+blocked_reason: The stored article gives a short/long SMA crossover rule with reverse-cross exit but states
+  neither SMA period in the text or code.
 direction_source: quoted
 notes:
-- Here's a working example that ties everything together. This strategy uses a simple moving average crossover. It calculates
-  two averages of recent closing prices (one short-term, one long-term) and buys when the short-term average crosses above
-  the long-term average. That crossover suggests recent prices are rising faster than the longer trend.
+- Here's a working example that ties everything together. This strategy uses a simple moving average crossover.
+  It calculates two averages of recent closing prices (one short-term, one long-term) and buys when the
+  short-term average crosses above the long-term average. That crossover suggests recent prices are rising
+  faster than the longer trend.

@@ -9,7 +9,9 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: indicator
-blocked_reason: "Rule uses ProRealCode's RSI Divergence indicator with settings [3, 40, 70, 20]; the stored article and quote do not define the divergence plot, pivot lookback or +/-1 exit signal (the code block is absent), so the generic rsi_divergence block (which needs an explicit lookback and RSI period) cannot be configured honestly."
+blocked_reason: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
+  and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the
+  indicator cannot be configured (and the article is about FTSE 100, not QQQ).
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-05-16.'

@@ -9,15 +9,15 @@
   "title": "A Crude Oil Trading Strategy: Weakness And Rebound",
   "language": "en",
   "quoted_text": "However, crude oil also exhibits weakness on expiration day and the following trading day, as illustrated in the chart below: Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading strategy? The strategy has the following performance statistics:",
-  "asset_class": "futures",
+  "asset_class": "etf",
   "assets": [
-    "CL"
+    "USO"
   ],
   "timeframe": "daily",
   "direction": "both",
   "regime": null,
-  "entry_rule": "Can we exploit both the weakness around expiration and the subsequent rebound by combining a short and a long trading strategy?",
-  "exit_rule": "Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day.",
+  "entry_rule": "Short USO at the close before futures expiration; cover at the close of the first trading day after expiration and immediately go long.",
+  "exit_rule": "Sell the long position at the close of the next day; the short covers at the first trading day after expiration.",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -41,12 +41,12 @@
     "exit",
     "target_or_exit"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "Short USO at the close before futures expiration. Cover the short position at the close of the first trading day after expiration and immediately go long. Sell the long position at the close of the next day.",
   "rules_normalised": {
-    "asset": "CL",
-    "timeframe": "daily",
-    "direction": "short",
+    "asset": "USO",
+    "timeframe": "1d",
+    "direction": "both",
     "entry_blocks": [
       {
         "block": "price_action",

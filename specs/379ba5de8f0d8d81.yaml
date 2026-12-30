@@ -8,9 +8,12 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (no indicator).
+blocked_reason: Target/exit is explicit, but the engine still lacks the partial swing-level exit and bull-flag/SMT
+  entry block needed to run it.
 direction_source: quoted
 notes:
-- 可以看到 关键位在百元整数位附近 这种位置的市场情绪一般都比较亢奋 这时不要进场 等价格冲高回落后 在切换到2分钟图表 当价格走出标准的牛旗形态 并且收出带有长下影线的K线 我们才可以认为 之前的阻力已经变成了支撑 有多头在护盘 当价格突破这个牛旗的上沿时
-  就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方 因为盈亏比没超过1 所以不能在上一个突破的高点附近指引 至少要拿到1盈亏比以上 进入空头的规则相反 首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹
-  当重新接近关键位附近时
+- 可以看到 关键位在百元整数位附近 这种位置的市场情绪一般都比较亢奋 这时不要进场 等价格冲高回落后 在切换到2分钟图表 当价格走出标准的牛旗形态 并且收出带有长下影线的K线 我们才可以认为 之前的阻力已经变成了支撑
+  有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方 因为盈亏比没超过1 所以不能在上一个突破的高点附近指引 至少要拿到1盈亏比以上 进入空头的规则相反
+  首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时
+- 'Context review 2026-12-30: field_source quote — 如果离上一个突破高点的盈亏比超过1 就可以在价格触及这个位置的时候 只赢25%到50%的仓位 如果盈亏比不足
+  就可以等到一个关键阻力位时 平调部分仓位 剩下的可以拿住 博取更高的手艺'
