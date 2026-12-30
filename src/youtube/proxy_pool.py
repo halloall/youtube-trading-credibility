@@ -218,6 +218,7 @@ def usable_proxies(
         ok_age = _age_seconds(entry.get("last_ok"), moment)
         return (
             recent_download,
+            -int(entry.get("downloads") or 0),
             -int(entry.get("successes") or 0),
             int(entry.get("failures") or 0),
             ok_age if ok_age is not None else 1e12,
@@ -1036,6 +1037,11 @@ class ProxyPool:
         return self.probe_list(video_id, refresh=False)
 
     # ------------------------------------------------------------ download
+    def entry_downloads(self, proxy: str) -> int:
+        """Successful audio downloads recorded for one proxy (0 = not proven yet)."""
+        entries = self._pool.get("proxies") or {}
+        return int(_normalize_entry(entries.get(proxy)).get("downloads") or 0)
+
     def download_audio(
         self,
         video_id: str,
@@ -1044,7 +1050,13 @@ class ProxyPool:
         expected_duration: float | None = None,
         max_tries: int | None = None,
     ) -> Path | None:
-        """Try up to max_tries pooled proxies; each proxy gets one retry before failing."""
+        """Try up to max_tries pooled proxies.
+
+        A proxy with no successful download yet gets the configured attempts
+        (initial try + retry).  A proxy that already delivered a full audio file
+        gets one try per video: on failure it is recorded, benched and the next
+        proxy is tried instead of retrying the same proxy.
+        """
         self.last_attempts = 0
         self.last_error = ""
         if self.max_tries <= 0:
@@ -1062,7 +1074,9 @@ class ProxyPool:
                 break
             attempted += 1
             proxy_error = ""
-            for attempt_index in range(1, self.attempts_per_proxy + 1):
+            proven = self.entry_downloads(proxy) >= 1
+            proxy_attempts = 1 if proven else self.attempts_per_proxy
+            for attempt_index in range(1, proxy_attempts + 1):
                 self.tried += 1
                 workdir = Path(tempfile.mkdtemp(prefix="yt-proxy-", dir=str(directory)))
                 try:
@@ -1076,7 +1090,7 @@ class ProxyPool:
                         proxy_error = reason
                         self.log(
                             f"[proxy] {proxy} download rejected for {video_id} "
-                            f"(try {attempt_index}/{self.attempts_per_proxy}): {reason}"
+                            f"(try {attempt_index}/{proxy_attempts}): {reason}"
                         )
                         shutil.rmtree(workdir, ignore_errors=True)
                         continue
@@ -1090,13 +1104,13 @@ class ProxyPool:
                     proxy_error = exc.message
                     self.log(
                         f"[proxy:{exc.kind}] {proxy} failed for {video_id} "
-                        f"(try {attempt_index}/{self.attempts_per_proxy}): {exc.message[:160]}"
+                        f"(try {attempt_index}/{proxy_attempts}): {exc.message[:160]}"
                     )
                 except Exception as exc:  # noqa: BLE001
                     proxy_error = str(exc)
                     self.log(
                         f"[proxy] {proxy} failed for {video_id} "
-                        f"(try {attempt_index}/{self.attempts_per_proxy}): {str(exc)[:160]}"
+                        f"(try {attempt_index}/{proxy_attempts}): {str(exc)[:160]}"
                     )
                 shutil.rmtree(workdir, ignore_errors=True)
             last_proxy_error = proxy_error or "download failed"

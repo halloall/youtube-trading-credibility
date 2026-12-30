@@ -197,3 +197,37 @@ def test_write_whisper_queue_updates_file(tmp_path):
     assert path == tmp_path / "whisper_queue.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     assert [item["video_id"] for item in data["items"]] == ["v1"]
+
+
+def test_whisper_order_prefers_shorter_effective_audio():
+    from youtube.report import whisper_work_rows
+
+    catalog = {
+        "vThreeHour": {
+            "video_id": "vThreeHour",
+            "channel_id": "UCa",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "duration": 10800,  # clipped to 45 min
+            "published_at": "2026-12-05T00:00:00Z",
+        },
+        "vTwoHour": {
+            "video_id": "vTwoHour",
+            "channel_id": "UCa",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "duration": 7200,  # clipped to 45 min
+            "published_at": "2026-12-06T00:00:00Z",
+        },
+        "vShort": {
+            "video_id": "vShort",
+            "channel_id": "UCa",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "duration": 200,
+            "published_at": "2026-12-01T00:00:00Z",
+        },
+    }
+    rows = whisper_work_rows(catalog)
+    # Shortest effective audio first; clipped long videos tie and fall back to newest.
+    assert [row["video_id"] for row in rows] == ["vShort", "vTwoHour", "vThreeHour"]

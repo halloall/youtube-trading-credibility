@@ -82,14 +82,21 @@ def whisper_effective_seconds(row: dict) -> int | None:
 
 
 def whisper_duration_sort_key(row: dict) -> tuple:
-    """Shortest first (unknown duration last), then newest, then video id."""
+    """Shortest effective audio first (unknown duration last), then newest, then video id.
+
+    Videos longer than the long-video threshold count as the clipped audio length,
+    so a 3-hour video and a 2-hour video tie at the 45-minute clip instead of
+    ordering by raw duration.
+    """
     duration = row.get("duration")
     known = 0
     seconds = 0.0
     if duration is not None:
         try:
-            seconds = float(duration)
-            known = 1 if seconds >= 0 else 0
+            raw = float(duration)
+            known = 1 if raw >= 0 else 0
+            if known:
+                seconds = float(whisper_effective_seconds(row) or 0)
         except (TypeError, ValueError):
             known = 0
     published = str(row.get("published_at") or "")

@@ -399,3 +399,91 @@ def test_pool_refresh_with_verify_audio_calls_audio_test(tmp_path):
     assert pool_obj.candidates("vid") == ["http://good:1"]
     assert set(seen) == {"http://good:1", "http://bad:2"}
     assert all(vid for vid in seen.values())
+
+
+def test_usable_proxies_ranks_more_successful_downloads_first(tmp_path):
+    pool = {
+        "proxies": {
+            "http://tested-only:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": STAMP,
+                "successes": 2,
+                "downloads": 1,
+                "failures": 0,
+                "consecutive_failures": 0,
+            },
+            "http://proven:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": STAMP,
+                "successes": 4,
+                "downloads": 3,
+                "failures": 0,
+                "consecutive_failures": 0,
+            },
+            "http://never-downloaded:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "successes": 9,
+                "downloads": 0,
+                "failures": 0,
+                "consecutive_failures": 0,
+            },
+        }
+    }
+    assert usable_proxies(pool, NOW) == [
+        "http://proven:1",
+        "http://tested-only:1",
+        "http://never-downloaded:1",
+    ]
+
+
+def test_proven_proxy_fails_once_then_next_proxy_is_tried_without_retry(tmp_path):
+    pool = {
+        "last_refresh": {"at": STAMP},
+        "proxies": {
+            "http://proven:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": STAMP,
+                "successes": 2,
+                "downloads": 1,
+                "failures": 0,
+                "consecutive_failures": 0,
+            },
+            "http://fresh:2": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "successes": 1,
+                "downloads": 0,
+                "failures": 0,
+                "consecutive_failures": 0,
+            },
+        },
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    attempted: list[str] = []
+
+    def attempt_fn(proxy, video_id, workdir):
+        attempted.append(proxy)
+        if proxy == "http://proven:1":
+            raise RuntimeError("second download failed")
+        return make_audio(workdir / f"{video_id}.m4a")
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=2,
+        pool_size=10,
+        attempt_fn=attempt_fn,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    path = pool_obj.download_audio("vid", tmp_path / "work", expected_duration=34)
+    assert path is not None
+    # The proven proxy gets one try only; the failure is recorded and the next proxy runs.
+    assert attempted == ["http://proven:1", "http://fresh:2"]
+    saved = load_pool(tmp_path)["proxies"]
+    assert saved["http://proven:1"]["failures"] == 1
+    assert saved["http://proven:1"]["last_failed"] == STAMP
+    assert saved["http://fresh:2"]["downloads"] == 1
