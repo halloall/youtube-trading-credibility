@@ -850,6 +850,27 @@ class Fetcher:
                     ]
                 )
                 return "old"
+            if reason == "no_captions" and self.supadata is None:
+                # Captions are off and Supadata is disabled/out of budget: queue the free whisper
+                # route instead of spending paid credits or marking the row terminal.
+                self._merge(
+                    [
+                        {
+                            "video_id": video_id,
+                            "channel_id": channel.id,
+                            "channel_name": channel_name,
+                            "transcript_status": "pending",
+                            "transcript_reason": "no_captions",
+                            "route": "whisper",
+                            "updated_at": fetched_at,
+                        }
+                    ]
+                )
+                self._persist_after_transcript()
+                stats["no_captions"] += 1
+                self.consecutive_failures = 0
+                self.consecutive_blocks = 0
+                return "unavailable"
             if reason == "no_captions" and self.supadata is not None:
                 # TranscriptsDisabled: AI generation (Supadata) first, then savenow API audio
                 # + whisper (savenow first, free proxy pool fallback) when Supadata is capped /

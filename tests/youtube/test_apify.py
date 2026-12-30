@@ -452,8 +452,9 @@ def test_process_apify_batch_maps_results_caches_and_does_not_pay_twice(tmp_path
     assert transcripts[0]["text"] == "大家好 今天聊聊美股"
     assert transcripts[0]["segments"][0]["text"] == "大家好"
 
-    assert fetcher.catalog["vid2"]["transcript_status"] == "unavailable"
+    assert fetcher.catalog["vid2"]["transcript_status"] == "pending"
     assert fetcher.catalog["vid2"]["transcript_reason"] == "no_captions"
+    assert fetcher.catalog["vid2"]["route"] == "whisper"
     assert fetcher.catalog["vid3"]["transcript_status"] == "unavailable"
     assert fetcher.catalog["vid3"]["transcript_reason"] == "no_transcript_found"
 
