@@ -93,7 +93,7 @@ jobs:
             https://envs.sh/O1L3D0at.bin
           )
           i=0
-          for u in "${{parts[@]}}"; do
+          for u in "${parts[@]}"; do
             curl -fsSL --retry 3 --max-time 120 "$u" -o "/tmp/blocked_part_$i"
             i=$((i+1))
           done
