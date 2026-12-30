@@ -9,6 +9,7 @@
   "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
   "language": "en",
   "quoted_text": "Calculate share count and apply position and portfolio exposure limits. Decide in advance how to handle an adverse gap, a stopped trade and a new valid signal. Log breakout and pullback trades separately, including failures and costs. The Financial Wisdom weekly breakout framework is a separate rules-based implementation.",
+  "context": "Calculate share count and apply position and portfolio exposure limits. Decide in advance how to handle an adverse gap, a stopped trade and a new valid signal. The Financial Wisdom weekly breakout framework is a separate rules-based implementation. Do not mix its completed-weekly-candle rules with an intraday opening-range or reclaim entry and then treat the result as the same tested strategy.",
   "asset_class": null,
   "assets": [],
   "timeframe": "weekly",
@@ -34,11 +35,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    11491,
+    11579
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The Financial Wisdom weekly breakout framework is a separate rules-based implementation.",
+  "context_fill_quotes": {
+    "timeframe": "The Financial Wisdom weekly breakout framework is a separate rules-based implementation."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The Financial Wisdom weekly breakout framework is a separate rules-based implementation."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",

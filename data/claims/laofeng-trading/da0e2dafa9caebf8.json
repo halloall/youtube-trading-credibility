@@ -9,6 +9,7 @@
   "title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
   "language": "zh-Hans",
   "quoted_text": "如果价格在溢价区域扫过上方高点后 5 分钟结构向下转变 等待向下位移 再把 PM 低点或相对等低点设为第一目标 如果价格没有形成位移 只是在区间中来回震荡 就把结果记为“无交易”",
+  "context": "5 分钟结构向下转变 等待向下位移 如果价格没有形成位移 只是在区间中来回震荡",
   "asset_class": "equity",
   "assets": [
     "PM"
@@ -32,11 +33,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    2324,
+    2334
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "5 分钟结构向下转变",
+  "context_fill_quotes": {
+    "timeframe": "5 分钟结构向下转变"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "5 分钟结构向下转变"
+    }
+  },
   "rules_normalised": {
     "asset": "PM",
     "timeframe": "5m",
@@ -57,7 +72,7 @@
   "testability": "partly_testable",
   "testability_reason": "Missing: entry condition.",
   "missing_field": "entry condition",
-  "short_reason": "No explicit entry condition statement in the quote or checked context; left short, nothing inferred.",
+  "short_reason": "No explicit entry condition statement in the quote or its two-sentence context; left short, nothing inferred.",
   "policy_reason": null,
   "merged_count": 1,
   "confidence": 0.55,

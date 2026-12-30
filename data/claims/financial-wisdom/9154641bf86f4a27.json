@@ -9,6 +9,7 @@
   "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
   "language": "en",
   "quoted_text": "Intraday reversals can be difficult to execute around work commitments, spreads or fast price movement a strategy that looks appealing on daily charts may require more monitoring than you can reliably provide. Historical Example: APPS Shows Why a Failed Breakout Still Matters Our Qullamaggie breakout case study includes Digital Turbine, APPS, in July 2020.",
+  "context": "Intraday reversals can be difficult to execute around work commitments, spreads or fast price movement a strategy that looks appealing on daily charts may require more monitoring than you can reliably provide. Our Qullamaggie breakout case study includes Digital Turbine, APPS, in July 2020. The guide describes a first breakout attempt that failed quickly, followed by renewed tightening, higher lows and a second expansion.",
   "asset_class": null,
   "assets": [],
   "timeframe": "daily",
@@ -32,11 +33,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    5219,
+    5325
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "a strategy that looks appealing on daily charts may require more monitoring than you can reliably provide.",
+  "context_fill_quotes": {
+    "timeframe": "a strategy that looks appealing on daily charts may require more monitoring than you can reliably provide."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "a strategy that looks appealing on daily charts may require more monitoring than you can reliably provide."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",

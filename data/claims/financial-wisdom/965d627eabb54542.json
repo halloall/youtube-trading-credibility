@@ -1,0 +1,94 @@
+{
+  "claim_id": "965d627eabb54542",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "da2463f7a70eaefa",
+  "source_url": "https://www.financialwisdomtv.com/post/how-to-use-r-multiples-manage-breakout-trade",
+  "published_at": "2026-11-05T10:45:02Z",
+  "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "If price reaches the stop, record the actual fill—not the theoretical stop price—as the realised result. The Trading Blueprint contains a real chart example in SII.US. The illustrated entry was $47.23 on 14 April 2025. Price progressed through +6R while the protective stop advanced through stages S1 to S5.",
+  "context": "If price reaches the stop, record the actual fill—not the theoretical stop price—as the realised result. The Trading Blueprint contains a real chart example in SII.US. Price progressed through +6R while the protective stop advanced through stages S1 to S5. The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The illustrated entry was $47.23 on 14 April 2025.",
+  "exit_rule": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes.",
+  "stop_rule": "Price progressed through +6R while the protective stop advanced through stages S1 to S5.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6588,
+    6833
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Price progressed through +6R while the protective stop advanced through stages S1 to S5.",
+  "context_fill_quotes": {
+    "stop": "Price progressed through +6R while the protective stop advanced through stages S1 to S5.",
+    "exit": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Price progressed through +6R while the protective stop advanced through stages S1 to S5."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Price progressed through +6R while the protective stop advanced through stages S1 to S5."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.7,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

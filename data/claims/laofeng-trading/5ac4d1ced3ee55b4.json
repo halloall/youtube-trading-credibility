@@ -1,0 +1,71 @@
+{
+  "claim_id": "5ac4d1ced3ee55b4",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "ac5695de85a7b8dd",
+  "source_url": "https://www.laofengtrading.com/archives/3057",
+  "published_at": "2026-09-19T16:18:38Z",
+  "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+  "language": "zh-Hans",
+  "quoted_text": "或新闻让原本的区间环境失效 没有必要为了证明模型有效而持有失效交易 八、最容易犯的六个错误 把背离当入场：背离只告诉你先看谁 不告诉你现在就买或卖 把最弱市场直接当空头：滞后市场可能只是等待更好的折价 不代表趋势一定向下",
+  "context": "没有必要为了证明模型有效而持有失效交易 八、最容易犯的六个错误 不告诉你现在就买或卖 把最弱市场直接当空头：滞后市场可能只是等待更好的折价",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "区间",
+  "entry_rule": "把背离当入场:背离只告诉你先看谁",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "把背离当入场:背离只告诉你先看谁"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

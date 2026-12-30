@@ -1,0 +1,86 @@
+{
+  "claim_id": "e16668125f32bb74",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "8624d3da9b0b2656",
+  "source_url": "https://www.laofengtrading.com/archives/2578",
+  "published_at": "2026-05-20T07:22:05Z",
+  "title": "Tradeify Select vs Growth 区别分析：规则、回撤、出金与适合人群",
+  "language": "zh-Hans",
+  "quoted_text": "1. 你的策略有较大日内浮动 如果你做的是 ICT、流动性扫单、MSS、FVG、Order Block 这类交易 有时候入场后会经历较明显的盘中回撤 只要你对 EOD 风险有控制 Select 没有 Daily Loss Limit 的特性会更舒服 2.",
+  "context": "你的策略有较大日内浮动 如果你做的是 ICT、流动性扫单、MSS、FVG、Order Block 这类交易 只要你对 EOD 风险有控制 Select 没有 Daily Loss Limit 的特性会更舒服",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "只要你对 EOD 风险有控制",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "只要你对 EOD 风险有控制",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4017,
+    4066
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "只要你对 EOD 风险有控制",
+  "context_fill_quotes": {
+    "entry_condition": "只要你对 EOD 风险有控制",
+    "timeframe": "Select 没有 Daily Loss Limit 的特性会更舒服"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "只要你对 EOD 风险有控制"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Select 没有 Daily Loss Limit 的特性会更舒服"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果你做的是 ICT、流动性扫单、MSS、FVG、Order Block 这类交易"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

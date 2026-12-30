@@ -9,6 +9,7 @@
   "title": "Stockopedia StockRank Strategy | Financial Wisdom",
   "language": "en",
   "quoted_text": "Background and Core Ideas That lag can potentially create opportunity. Buy the Leap, Not the Creep One of the clearest findings from the study was that gradual rank improvements did not produce a meaningful edge. Small weekly increases of perhaps 5 to 10 points were largely irrelevant.",
+  "context": "Background and Core Ideas That lag can potentially create opportunity. One of the clearest findings from the study was that gradual rank improvements did not produce a meaningful edge. Small weekly increases of perhaps 5 to 10 points were largely irrelevant.",
   "asset_class": null,
   "assets": [],
   "timeframe": "weekly",
@@ -30,11 +31,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    4603,
+    4676
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Small weekly increases of perhaps 5 to 10 points were largely irrelevant.",
+  "context_fill_quotes": {
+    "timeframe": "Small weekly increases of perhaps 5 to 10 points were largely irrelevant."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Small weekly increases of perhaps 5 to 10 points were largely irrelevant."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",

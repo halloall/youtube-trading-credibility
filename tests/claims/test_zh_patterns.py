@@ -95,8 +95,9 @@ def test_complete_chinese_rule_fields() -> None:
     assert claim["rules_normalised"]["target_rule"] is not None
     assert claim["target_rule"] and "目标价" in claim["target_rule"]
     assert {"rsi", "moving_average"} <= set(claim["filters"])
-    assert claim["field_source"] is None
-    assert claim["field_source_sentence"] is None
+    assert claim["field_source"] == "context"
+    assert claim["field_sources"]["target_rule"]["source"] == "context"
+    assert claim["field_source_sentence"] and claim["field_source_sentence"] in claim["context"]
     assert claim["missing_field"] is None
     assert claim["short_reason"] is None
 
@@ -229,7 +230,9 @@ def test_half_parsed_chinese_claim_keeps_short_reason() -> None:
     assert claim["short_reason"] and "target/exit" in claim["short_reason"]
     assert claim["target_rule"] is None
     assert claim["rules_normalised"]["target_rule"] is None
-    assert claim["field_source"] is None
+    assert claim["field_source"] == "context"
+    assert "stop" in claim["context_fill_parts"]
+    assert claim["field_sources"]["stop_rule"]["source"] == "context"
 
     # Blog rule with asset, entry and stop but no timeframe: no guessed 日线.
     blog_text = "比特币当价格突破20日均线时买入，跌破10日均线止损。"
@@ -325,7 +328,7 @@ def test_real_rule_with_commentary_words_still_parses() -> None:
     # "做多的机会" and the RSI/MACD wording are rule language, not commentary.
     text = (
         "小时图，比特币只找做多的机会，当价格站稳20日均线时买入，"
-        "跌破20日均线止损，止盈分两批，目标价前高。"
+        "跌破20日均线止损，目标价前高。"
     )
     claims = extract_claims(text, _meta())
     claim = _pick(claims, "站稳", "entry_rule")

@@ -1138,66 +1138,346 @@ def detect_post_header_fields(
     return assets, asset_class, timeframe
 
 
-def _merge_from_context(
-    context_text: str,
+_CONTEXT_OTHER_TRADE_RE = re.compile(
+    r"\b(?:for example|for instance|e\.g\.|another (?:trade|example|setup|strategy|case)|"
+    r"in (?:this|that|one) example|example\s*\d+|case study|suppose|imagine|back in \d{4}|"
+    r"when i (?:bought|sold|traded|entered|exited)|my (?:previous|last|recent) (?:trade|position)|"
+    r"this (?:example|trade) (?:was|is) (?:a )?(?:different|another)|"
+    r"different (?:trade|ticker|setup|stock|instrument)|separately,|elsewhere,)\b|"
+    r"另一个|另一笔|另一单|举个例子|假设|案例|当时我|我以前|上次|不同(?:的)?(?:股票|品种|交易)",
+    re.I,
+)
+_CONTEXT_TRADE_CONTEXT_RE = re.compile(
+    r"\b(?:trade|trades|trading|setup|strategy|rule|rules|entry|enter|buy|sell|long|short|"
+    r"stop|target|exit|chart|timeframe|position|signal|breakout|pullback|candle|bar|price|"
+    r"stock|ticker|instrument|market|pair|contract|backtest|test|daily|weekly|hourly|"
+    r"minutes?|hours?)\b|"
+    r"交易|策略|规则|入场|进场|止损|止盈|目标|出场|图表|图|周期|K线|价格|股票|品种|均线|突破|回调|"
+    r"日线|周线|小时|分钟",
+    re.I,
+)
+_ENTRY_LONG_ACTION_RE = re.compile(
+    r"\b(?:buy|buys|buying|go\s+long|enter\s+long|long\s+entry|initiate\s+(?:a\s+)?long)\b|"
+    r"买入|买进|做多|开多|多头",
+    re.I,
+)
+_ENTRY_SHORT_ACTION_RE = re.compile(
+    r"\b(?:sell\s+short|short\s+sell|go\s+short|enter\s+short|short\s+entry|"
+    r"initiate\s+(?:a\s+)?short|shorting|short\s+(?:the\s+)?(?:stock|shares|position|trade|setup))\b|"
+    r"做空|卖空|开空|空头",
+    re.I,
+)
+
+
+def surrounding_context_sentences(
+    sentences: list[str], index: int, before: int = 2, after: int = 2
+) -> tuple[list[str], list[str]]:
+    """Return the two sentences before and two after, within the same post."""
+    before_list = [s.strip() for s in sentences[max(0, index - before):index] if s.strip()]
+    after_list = [s.strip() for s in sentences[index + 1:index + after + 1] if s.strip()]
+    return before_list, after_list
+
+
+def _explicit_entry_direction(text: str | None) -> str | None:
+    text = str(text or "")
+    long_hit = bool(_ENTRY_LONG_ACTION_RE.search(text))
+    short_hit = bool(_ENTRY_SHORT_ACTION_RE.search(text))
+    if long_hit and short_hit:
+        return "both"
+    if long_hit:
+        return "long"
+    if short_hit:
+        return "short"
+    return None
+
+
+def _detect_context_timeframe(sentence: str) -> str | None:
+    text = normalize_for_detection(sentence)
+    primary = detect_timeframe(sentence)
+    if not primary:
+        return None
+    spans: list[tuple[int, int, str]] = []
+    for tf, pattern in TIMEFRAME_PATTERNS:
+        for match in pattern.finditer(text):
+            spans.append((match.start(), match.end(), tf))
+    primary_spans = [(start, end) for start, end, tf in spans if tf == primary]
+    if not primary_spans:
+        return primary
+    # Overlapping matches in the same region (e.g. 小时 inside 四小时 in
+    # Chinese) are one timeframe, not an ambiguity; a non-overlapping second
+    # timeframe is ambiguous and stays missing.
+    for start, end, tf in spans:
+        if tf == primary:
+            continue
+        if any(not (end <= p_start or start >= p_end) for p_start, p_end in primary_spans):
+            continue
+        return None
+    return primary
+
+
+def _context_sentence_is_question_or_advice(sentence: str) -> bool:
+    stripped = sentence.strip()
+    if stripped.endswith(("?", "？")):
+        return True
+    if re.match(r"(?i)^(?:what|why|how|where|when|who|which)\b", stripped) and not re.search(
+        r"\b(?:buy|sell|enter|exit|stop|target|take)\b", stripped, re.I
+    ):
+        return True
+    if re.match(r"(?i)^(?:if|when)\s+you\b|^(?:如果你|当你)", stripped):
+        return True
+    return False
+
+
+def _context_sentence_status(
+    sentence: str, guard_assets: list[str], entry_direction: str | None
+) -> str:
+    """Classify one context sentence as usable, a question, or a different trade."""
+    if _context_sentence_is_question_or_advice(sentence):
+        return "skip"
+    if _CONTEXT_OTHER_TRADE_RE.search(sentence):
+        return "other"
+    ctx_assets, _ = detect_assets(sentence)
+    if ctx_assets and guard_assets:
+        if set(ctx_assets) - set(guard_assets):
+            return "other"
+    ctx_direction = _explicit_entry_direction(sentence)
+    if entry_direction in ("long", "short"):
+        if ctx_direction in ("long", "short", "both") and ctx_direction != entry_direction:
+            return "other"
+    return "ok"
+
+
+_STOP_DISTANCE_RE = re.compile(
+    r"\b(?:stop[\s-]*(?:loss\s+)?(?:distance|width|size)|distance\s+to\s+(?:the\s+)?stop)\b|"
+    r"止损(?:距离|幅度|空间)|亏损幅度",
+    re.I,
+)
+_TARGET_WORD_RE = re.compile(r"\b(?:target|targets|take[\s-]?profit|profit\s+target)\b|止盈|目标价|获利", re.I)
+
+
+def _pick_context_candidate(
+    candidates: list[tuple[int, int, str, Any]], field: str
+) -> tuple[int, int, str, Any] | None:
+    """Pick the nearest sentence only when the context states one value."""
+    if not candidates:
+        return None
+    ordered = sorted(candidates, key=lambda item: (item[0], item[1]))
+    if field == "entry":
+        signatures = {
+            json.dumps(item[3].get("entry_blocks"), sort_keys=True, ensure_ascii=False)
+            for item in ordered
+        }
+    elif field in ("stop", "target", "exit"):
+        key = "stop_normalised" if field == "stop" else "target_normalised"
+        signatures = {
+            json.dumps(item[3].get(key), sort_keys=True, ensure_ascii=False)
+            for item in ordered
+        }
+    elif field == "asset":
+        signatures = {tuple(item[3]) for item in ordered}
+    else:
+        signatures = {item[3] for item in ordered}
+    if len(signatures) > 1:
+        return None
+    return ordered[0]
+
+
+def _fill_missing_from_context(
+    *,
+    before_context: list[str],
+    after_context: list[str],
     analysis: dict[str, Any],
     assets: list[str],
     asset_class: str | None,
     timeframe: str | None,
-    prose: bool = False,
-) -> tuple[list[str], str | None, str | None, list[str]]:
-    """Fill only missing parts from a widened context slice; never overwrite."""
-    filled: list[str] = []
-    if not context_text.strip():
-        return assets, asset_class, timeframe, filled
-    context_sentences = split_sentences(context_text)
-    ctx = analyze_rule_sentences(context_sentences, prose=prose)
-    if not analysis.get("has_entry") and ctx.get("has_entry"):
+    claim_sentence: str,
+    prose: bool,
+) -> tuple[
+    list[str],
+    str | None,
+    str | None,
+    list[str],
+    dict[str, str],
+    dict[str, dict[str, str | None]],
+    list[str],
+]:
+    """Fill only missing fields from the two-sentence context, with provenance.
+
+    Every fill comes from one plain context sentence about the same trade.
+    A different ticker, an example/other-trade sentence, an opposite entry
+    direction, a question or ambiguous repeated context stops the lookup.
+    """
+    if _CONTEXT_OTHER_TRADE_RE.search(claim_sentence):
+        return assets, asset_class, timeframe, [], {}, {}, []
+    entry_direction = _explicit_entry_direction(claim_sentence)
+    if entry_direction is None and analysis.get("entry_rule"):
+        entry_direction = _explicit_entry_direction(str(analysis.get("entry_rule")))
+    candidates: dict[str, list[tuple[int, int, str, Any]]] = {
+        "entry": [],
+        "stop": [],
+        "target": [],
+        "exit": [],
+        "asset": [],
+        "timeframe": [],
+    }
+    guard_assets = list(assets)
+    for side_index, side in enumerate((list(reversed(before_context)), list(after_context))):
+        for distance, sentence in enumerate(side, start=1):
+            if not sentence.strip():
+                continue
+            status = _context_sentence_status(sentence, guard_assets, entry_direction)
+            if status == "other":
+                break
+            if status in ("skip", "ambiguous"):
+                continue
+            ctx_assets, _ = detect_assets(sentence)
+            if ctx_assets and not guard_assets:
+                guard_assets = list(ctx_assets)
+            if (
+                not assets
+                and ctx_assets
+                and (
+                    _CONTEXT_TRADE_CONTEXT_RE.search(sentence)
+                    or _detect_context_timeframe(sentence) is not None
+                    or len(sentence.split()) <= 6
+                )
+            ):
+                candidates["asset"].append((distance, side_index, sentence, list(ctx_assets)))
+            ran = analyze_rule_sentences([sentence], prose=prose)
+            if not analysis.get("has_entry") and ran.get("has_entry"):
+                blocks = ran.get("entry_blocks") or ran.get("condition_blocks")
+                if blocks:
+                    candidates["entry"].append((distance, side_index, sentence, ran))
+            if (
+                not analysis.get("has_stop")
+                and ran.get("has_stop")
+                and ran.get("stop_normalised")
+                and not (_STOP_DISTANCE_RE.search(sentence) and _TARGET_WORD_RE.search(sentence))
+            ):
+                candidates["stop"].append((distance, side_index, sentence, ran))
+            if not analysis.get("has_target_or_exit") and ran.get("has_target_or_exit") and ran.get("target_normalised"):
+                if ran.get("has_target"):
+                    candidates["target"].append((distance, side_index, sentence, ran))
+                if ran.get("has_exit"):
+                    candidates["exit"].append((distance, side_index, sentence, ran))
+            if timeframe is None:
+                ctx_tf = _detect_context_timeframe(sentence)
+                if ctx_tf and _CONTEXT_TRADE_CONTEXT_RE.search(sentence):
+                    candidates["timeframe"].append((distance, side_index, sentence, ctx_tf))
+
+    filled_parts: list[str] = []
+    fill_quotes: dict[str, str] = {}
+    field_sources: dict[str, dict[str, str | None]] = {}
+    used_sentences: list[str] = []
+
+    def record(part: str, field_name: str, sentence: str) -> None:
+        if part not in filled_parts:
+            filled_parts.append(part)
+        fill_quotes[part] = sentence
+        field_sources[field_name] = {"source": "context", "quote": sentence}
+        if sentence not in used_sentences:
+            used_sentences.append(sentence)
+
+    entry_pick = _pick_context_candidate(candidates["entry"], "entry")
+    if entry_pick is None and not analysis.get("has_entry"):
+        # A split entry can span the claim sentence and a nearby context
+        # sentence (e.g. "calculate RSI ... a reading below 10 signals a
+        # purchase"). Analyze that bounded window, but keep the context action
+        # sentence as the field quote and stay off other-trade context.
+        all_sentences = before_context + [claim_sentence] + after_context
+        all_status_ok = True
+        for sentence in before_context + after_context:
+            status = _context_sentence_status(sentence, guard_assets, entry_direction)
+            if status == "other":
+                all_status_ok = False
+                break
+        combined_ran = analyze_rule_sentences(all_sentences, prose=prose) if all_status_ok else {}
+        blocks = combined_ran.get("entry_blocks") or combined_ran.get("condition_blocks")
+        if combined_ran.get("has_entry") and blocks:
+            quoted_sentence: str | None = None
+            best_distance = 99
+            for side_index, side in enumerate((list(reversed(before_context)), list(after_context))):
+                for distance, sentence in enumerate(side, start=1):
+                    status = _context_sentence_status(sentence, guard_assets, entry_direction)
+                    if status != "ok":
+                        continue
+                    sent_ran = analyze_rule_sentences([sentence], prose=prose)
+                    if sent_ran.get("has_entry_action") and distance < best_distance:
+                        quoted_sentence = sentence
+                        best_distance = distance
+            if quoted_sentence is None:
+                for side_index, side in enumerate((list(reversed(before_context)), list(after_context))):
+                    for distance, sentence in enumerate(side, start=1):
+                        if distance >= best_distance:
+                            continue
+                        status = _context_sentence_status(sentence, guard_assets, entry_direction)
+                        if status == "ok":
+                            quoted_sentence = sentence
+                            best_distance = distance
+            if quoted_sentence is not None:
+                entry_pick = (best_distance, 0, quoted_sentence, combined_ran)
+    if entry_pick is not None:
+        _, _, sentence, ran = entry_pick
         analysis["has_entry"] = True
+        analysis["has_entry_action"] = True
         analysis["has_condition"] = True
-        analysis["entry_blocks"] = ctx.get("entry_blocks")
-        if not analysis.get("entry_rule"):
-            analysis["entry_rule"] = ctx.get("entry_rule")
-        filled.append("entry_condition")
-    elif (
-        not analysis.get("has_entry")
-        and analysis.get("has_entry_action")
-        and ctx.get("has_condition")
-        and ctx.get("condition_blocks")
-    ):
-        analysis["has_entry"] = True
-        analysis["has_condition"] = True
-        analysis["entry_blocks"] = ctx.get("condition_blocks")
-        filled.append("entry_condition")
-    if not analysis.get("has_stop") and ctx.get("has_stop"):
+        analysis["entry_blocks"] = ran.get("entry_blocks") or ran.get("condition_blocks")
+        analysis["condition_blocks"] = ran.get("condition_blocks") or analysis["entry_blocks"]
+        analysis["entry_rule"] = ran.get("entry_rule") or sentence
+        record("entry_condition", "entry_rule", sentence)
+
+    stop_pick = _pick_context_candidate(candidates["stop"], "stop")
+    if stop_pick is not None:
+        _, _, sentence, ran = stop_pick
         analysis["has_stop"] = True
-        analysis["stop_rule"] = ctx.get("stop_rule")
-        analysis["stop_normalised"] = ctx.get("stop_normalised")
-        filled.append("stop")
-    if not analysis.get("has_target_or_exit") and ctx.get("has_target_or_exit"):
-        if ctx.get("has_target"):
-            analysis["has_target"] = True
-            analysis["target_rule"] = ctx.get("target_rule")
-            filled.append("target")
-        if ctx.get("has_exit"):
-            analysis["has_exit"] = True
-            analysis["exit_rule"] = ctx.get("exit_rule")
-            filled.append("exit")
-        if not analysis.get("has_target_or_exit"):
-            filled.append("target_or_exit")
+        analysis["stop_rule"] = sentence
+        analysis["stop_normalised"] = ran.get("stop_normalised")
+        record("stop", "stop_rule", sentence)
+
+    target_pick = _pick_context_candidate(candidates["target"], "target")
+    exit_pick = _pick_context_candidate(candidates["exit"], "exit")
+    if target_pick is not None or exit_pick is not None:
         analysis["has_target_or_exit"] = True
-        analysis["target_normalised"] = ctx.get("target_normalised")
-    ctx_assets, ctx_class = detect_assets(context_text)
-    if not assets and ctx_assets:
+        analysis["has_target"] = target_pick is not None
+        analysis["has_exit"] = exit_pick is not None
+        if target_pick is not None:
+            _, _, sentence, ran = target_pick
+            analysis["target_rule"] = sentence
+            record("target", "target_rule", sentence)
+            analysis["target_normalised"] = ran.get("target_normalised")
+        if exit_pick is not None:
+            _, _, sentence, ran = exit_pick
+            analysis["exit_rule"] = sentence
+            if target_pick is None:
+                analysis["target_normalised"] = ran.get("target_normalised")
+            record("exit", "exit_rule", sentence)
+
+    asset_pick = _pick_context_candidate(candidates["asset"], "asset") if not assets else None
+    if asset_pick is not None:
+        _, _, sentence, value = asset_pick
+        ctx_assets = list(value)
+        ctx_class = detect_assets(sentence)[1]
         assets = ctx_assets
         asset_class = asset_class or ctx_class
-        filled.append("asset")
-    if timeframe is None:
-        ctx_tf = detect_timeframe(context_text)
-        if ctx_tf:
-            timeframe = ctx_tf
-            filled.append("timeframe")
-    return assets, asset_class, timeframe, filled
+        record("asset", "assets", sentence)
+
+    timeframe_pick = (
+        _pick_context_candidate(candidates["timeframe"], "timeframe") if timeframe is None else None
+    )
+    if timeframe_pick is not None:
+        _, _, sentence, value = timeframe_pick
+        timeframe = str(value)
+        record("timeframe", "timeframe", sentence)
+
+    return (
+        assets,
+        asset_class,
+        timeframe,
+        filled_parts,
+        fill_quotes,
+        field_sources,
+        used_sentences,
+    )
 
 
 def _claim_from_window(
@@ -1206,69 +1486,102 @@ def _claim_from_window(
     quoted_text: str,
     window_sentences: list[str],
     source_text: str | None = None,
+    claim_sentence: str | None = None,
+    before_context: list[str] | None = None,
+    after_context: list[str] | None = None,
 ) -> dict[str, Any]:
-    assets, asset_class = detect_assets(quoted_text)
-    timeframe = detect_timeframe(quoted_text)
+    rule_sentence = (
+        claim_sentence
+        if claim_sentence is not None
+        else (window_sentences[-1] if window_sentences else quoted_text)
+    )
+    before_ctx = list(before_context or [])
+    after_ctx = list(after_context or [])
+    context_text = " ".join(before_ctx + after_ctx)
+    assets, asset_class = detect_assets(rule_sentence)
+    timeframe = detect_timeframe(rule_sentence)
     direction = detect_direction(quoted_text)
     regime = detect_regime(quoted_text)
     filters = detect_filters(quoted_text)
     prose = meta.get("source_type") == "blog"
-    analysis = analyze_rule_sentences(window_sentences, prose=prose)
+    analysis = analyze_rule_sentences([rule_sentence], prose=prose)
+    if (
+        analysis.get("has_stop")
+        and _STOP_DISTANCE_RE.search(str(analysis.get("stop_rule") or ""))
+        and _TARGET_WORD_RE.search(rule_sentence)
+    ):
+        analysis["has_stop"] = False
+        analysis["stop_rule"] = None
+        analysis["stop_normalised"] = None
     numbers = extract_claimed_numbers(quoted_text)
+
+    field_source: str | None = None
+    field_source_sentence: str | None = None
+    fill_quotes: dict[str, str] = {}
+    field_sources: dict[str, dict[str, str | None]] = {}
+    header_assets, header_class, header_tf = detect_post_header_fields(
+        meta.get("title"), source_text, quoted_text
+    )
+    header_used = False
+    if not assets and header_assets:
+        assets = header_assets
+        asset_class = asset_class or header_class
+        field_sources["assets"] = {"source": "post_header", "quote": None}
+        field_source = "post_header"
+        header_used = True
+    if timeframe is None and header_tf:
+        timeframe = header_tf
+        field_sources["timeframe"] = {"source": "post_header", "quote": None}
+        field_source = "post_header"
+        header_used = True
 
     filled_from_context = False
     context_fill_range: list[int] | None = None
     filled_parts: list[str] = []
-
-    def missing_parts() -> bool:
-        return (
-            not analysis.get("has_entry")
-            or not analysis.get("has_stop")
-            or not analysis.get("has_target_or_exit")
-            or not assets
-            or timeframe is None
+    used_context_sentences: list[str] = []
+    if before_ctx or after_ctx:
+        (
+            assets,
+            asset_class,
+            timeframe,
+            filled_parts,
+            fill_quotes,
+            context_sources,
+            used_context_sentences,
+        ) = _fill_missing_from_context(
+            before_context=before_ctx,
+            after_context=after_ctx,
+            analysis=analysis,
+            assets=assets,
+            asset_class=asset_class,
+            timeframe=timeframe,
+            claim_sentence=rule_sentence,
+            prose=prose,
         )
-
-    if source_text is not None and analysis.get("has_entry") and missing_parts():
-        span = _find_quote_span(source_text, quoted_text)
-        if span is not None:
-            quote_start, quote_end = span
-            after_start, after_end = quote_end, min(len(source_text), quote_end + 1000)
-            before_start, before_end = max(0, quote_start - 1000), quote_start
-            after_used = False
-            before_used = False
-            if after_end > after_start:
-                after_used = True
-                assets, asset_class, timeframe, added = _merge_from_context(
-                    source_text[after_start:after_end], analysis, assets, asset_class, timeframe, prose=prose
-                )
-                filled_parts.extend(p for p in added if p not in filled_parts)
-            if missing_parts() and before_end > before_start:
-                before_used = True
-                assets, asset_class, timeframe, added = _merge_from_context(
-                    source_text[before_start:before_end], analysis, assets, asset_class, timeframe, prose=prose
-                )
-                filled_parts.extend(p for p in added if p not in filled_parts)
-            if filled_parts:
-                filled_from_context = True
-                context_fill_range = [
-                    before_start if before_used else quote_start,
-                    after_end if after_used else quote_end,
+        for key, value in context_sources.items():
+            field_sources[key] = value
+    if filled_parts:
+        filled_from_context = True
+        field_source = "post_header" if header_used else "context"
+        field_source_sentence = used_context_sentences[0] if used_context_sentences else None
+        if source_text is not None and context_text:
+            span = _find_quote_span(source_text, context_text)
+            if span is not None:
+                context_fill_range = [span[0], span[1]]
+            else:
+                spans = [
+                    found
+                    for found in (
+                        _find_quote_span(source_text, sent) for sent in used_context_sentences
+                    )
+                    if found is not None
                 ]
-
-    field_source: str | None = None
-    field_source_sentence: str | None = None
-    header_assets, header_class, header_tf = detect_post_header_fields(
-        meta.get("title"), source_text, quoted_text
-    )
-    if not assets and header_assets:
-        assets = header_assets
-        asset_class = asset_class or header_class
-        field_source = "post_header"
-    if timeframe is None and header_tf:
-        timeframe = header_tf
-        field_source = "post_header"
-    if field_source is None and header_tf and timeframe == header_tf:
+                if spans:
+                    context_fill_range = [
+                        min(found[0] for found in spans),
+                        max(found[1] for found in spans),
+                    ]
+    elif field_source is None and header_tf and timeframe == header_tf:
         field_source = "post_header"
 
     reviewed = get_reviewed_fill(
@@ -1321,17 +1634,29 @@ def _claim_from_window(
         if fill_applied:
             field_source = "quote"
             field_source_sentence = reviewed_sentence
+            reviewed_key = {
+                "entry": "entry_rule",
+                "exit": "exit_rule",
+                "target": "target_rule",
+                "stop": "stop_rule",
+                "timeframe": "timeframe",
+                "asset": "assets",
+            }.get(str(reviewed_field))
+            if reviewed_key:
+                field_sources[reviewed_key] = {"source": "quote", "quote": reviewed_sentence}
 
-    fields = _classify_rule_fields(window_sentences, analysis, prose=prose)
+    fields = _classify_rule_fields([rule_sentence], analysis, prose=prose)
     for part in filled_parts:
-        if part == "stop" and analysis.get("stop_rule"):
-            fields["stop_rule"] = analysis.get("stop_rule")
-        elif part == "target" and analysis.get("target_rule"):
-            fields["target_rule"] = analysis.get("target_rule")
-        elif part == "exit" and analysis.get("exit_rule"):
-            fields["exit_rule"] = analysis.get("exit_rule")
-        elif part == "entry_condition" and analysis.get("entry_rule"):
-            fields["entry_rule"] = analysis.get("entry_rule")
+        if part == "stop" and fill_quotes.get("stop"):
+            fields["stop_rule"] = fill_quotes["stop"]
+        elif part == "target" and fill_quotes.get("target"):
+            fields["target_rule"] = fill_quotes["target"]
+        elif part == "exit" and fill_quotes.get("exit"):
+            fields["exit_rule"] = fill_quotes["exit"]
+        elif part == "entry_condition" and fill_quotes.get("entry_condition"):
+            fields["entry_rule"] = fill_quotes["entry_condition"]
+    if not fields["risk_rule"]:
+        fields["risk_rule"] = _classify_rule_fields(window_sentences, prose=prose)["risk_rule"]
     if fill_applied:
         if reviewed_field == "entry":
             fields["entry_rule"] = reviewed_sentence
@@ -1372,6 +1697,7 @@ def _claim_from_window(
         "title": meta.get("title") or "",
         "language": meta.get("language") or "unknown",
         "quoted_text": quoted_text,
+        "context": context_text,
         "asset_class": asset_class,
         "assets": assets,
         "timeframe": timeframe,
@@ -1391,6 +1717,8 @@ def _claim_from_window(
         "context_fill_parts": filled_parts,
         "field_source": field_source,
         "field_source_sentence": field_source_sentence,
+        "context_fill_quotes": fill_quotes,
+        "field_sources": field_sources,
         "rules_normalised": rules_normalised,
         "testability": "partly_testable",
         "testability_reason": "",
@@ -1423,7 +1751,7 @@ def _claim_from_window(
                 )
             else:
                 claim["short_reason"] = (
-                    f"No explicit {missing} statement in the quote or checked context; "
+                    f"No explicit {missing} statement in the quote or its two-sentence context; "
                     f"left short, nothing inferred."
                 )
     claim["review"] = "pending" if testability == "testable" and confidence >= 0.5 else "needs_human"
@@ -1449,12 +1777,15 @@ def extract_claims(
     for index, sentence in enumerate(sentences):
         if not _is_candidate_sentence(sentence, prose=meta.get("source_type") == "blog"):
             continue
+        before_context, after_context = surrounding_context_sentences(sentences, index)
         if meta.get("source_type") == "blog":
             selected_sentences = window_sentences(sentences, index, before=3, after=3)
-            if any(PAID_WINDOW_RE.search(s) for s in selected_sentences):
+            paid_check = selected_sentences + before_context + after_context
+            if any(PAID_WINDOW_RE.search(s) for s in paid_check):
                 continue
         else:
             selected_sentences = window_sentences(sentences, index)
+            paid_check = selected_sentences
         quoted_text = " ".join(selected_sentences)
         if not quoted_text:
             continue
@@ -1463,6 +1794,9 @@ def extract_claims(
             quoted_text=quoted_text,
             window_sentences=selected_sentences,
             source_text=text,
+            claim_sentence=sentence,
+            before_context=before_context,
+            after_context=after_context,
         )
         if claim["confidence"] < float(min_confidence):
             continue

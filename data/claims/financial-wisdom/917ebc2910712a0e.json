@@ -1,0 +1,86 @@
+{
+  "claim_id": "917ebc2910712a0e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "28db1603a8cde619",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-swing-trading-strategy-entries-risk-and-watchlists",
+  "published_at": "2026-12-24T11:28:29Z",
+  "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Martin then looks for a potential reversal at another relevant level and a trigger on a shorter intraday chart. The video presents a SanDisk example in which an initial attempt was stopped out before a later entry. That distinction matters: an extreme reading can persist or become more extreme, and a stock that has fallen sharply is not automatically cheap or ready to bounce.",
+  "context": "Here the starting point is an unusually extended move away from a reference such as the daily 9 EMA. Martin then looks for a potential reversal at another relevant level and a trigger on a shorter intraday chart. That distinction matters: an extreme reading can persist or become more extreme, and a stock that has fallen sharply is not automatically cheap or ready to bounce. Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The video presents a SanDisk example in which an initial attempt was stopped out before a later entry.",
+  "exit_rule": "Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9092,
+    9594
+  ],
+  "context_fill_parts": [
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move.",
+  "context_fill_quotes": {
+    "exit": "Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move.",
+    "timeframe": "Martin then looks for a potential reversal at another relevant level and a trigger on a shorter intraday chart."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Martin then looks for a potential reversal at another relevant level and a trigger on a shorter intraday chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

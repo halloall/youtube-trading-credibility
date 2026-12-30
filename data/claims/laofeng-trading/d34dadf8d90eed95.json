@@ -1,0 +1,90 @@
+{
+  "claim_id": "d34dadf8d90eed95",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "cff7942bd92c7e37",
+  "source_url": "https://www.laofengtrading.com/archives/2557",
+  "published_at": "2026-05-13T07:55:32Z",
+  "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+  "language": "zh-Hans",
+  "quoted_text": "例如长上影线、低周期再次破位 就可以开始规划空头入场 一个简单计划可能是： 入场：价格回调至 Bearish FVG 后出现低周期确认 止损：扫流动性高点上方 目标一：日内中间区域或前低 目标二：前一日低点或下方流动性池",
+  "context": "就可以开始规划空头入场 一个简单计划可能是： 止损：扫流动性高点上方 目标一：日内中间区域或前低",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "入场:价格回调至 Bearish FVG 后出现低周期确认",
+  "exit_rule": null,
+  "stop_rule": "止损：扫流动性高点上方",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2920,
+    2931
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "止损：扫流动性高点上方",
+  "context_fill_quotes": {
+    "stop": "止损：扫流动性高点上方"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "止损：扫流动性高点上方"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "入场:价格回调至 Bearish FVG 后出现低周期确认"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损:扫流动性高点上方"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

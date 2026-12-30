@@ -1,0 +1,63 @@
+{
+  "claim_id": "3bf7c2126fee4061",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "ac5695de85a7b8dd",
+  "source_url": "https://www.laofengtrading.com/archives/3057",
+  "published_at": "2026-09-19T16:18:38Z",
+  "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+  "language": "zh-Hans",
+  "quoted_text": "之后该滞后市场回撤到折价区域 1. 先确认滞后者和未完成目标 假设ES和YM都突破前高 NQ只形成较低的高点 先在NQ上标出它此前没有触及的买方流动性 不要因为NQ看起来落后就直接买入",
+  "context": "1. 先确认滞后者和未完成目标 NQ只形成较低的高点 先在NQ上标出它此前没有触及的买方流动性",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

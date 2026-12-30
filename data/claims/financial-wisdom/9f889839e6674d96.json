@@ -9,6 +9,7 @@
   "title": "Stockopedia StockRank Strategy | Financial Wisdom",
   "language": "en",
   "quoted_text": "Summary Can a sudden improvement in a company’s fundamentals provide a genuine market edge? This article examines a major Stockopedia study covering almost 6,000 StockRank jumps over 12 years. The research found that stocks making sharp weekly jumps into the highest-ranking group could significantly outperform both the wider market and stocks that already held high StockRank scores.",
+  "context": "Summary Can a sudden improvement in a company’s fundamentals provide a genuine market edge? The research found that stocks making sharp weekly jumps into the highest-ranking group could significantly outperform both the wider market and stocks that already held high StockRank scores. The strongest results came from Quality-driven jumps of around 10 to 40 points, particularly in neglected small- and mid-cap companies.",
   "asset_class": null,
   "assets": [],
   "timeframe": "weekly",
@@ -30,11 +31,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    908,
+    1100
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The research found that stocks making sharp weekly jumps into the highest-ranking group could significantly outperform both the wider market and stocks that already held high StockRank scores.",
+  "context_fill_quotes": {
+    "timeframe": "The research found that stocks making sharp weekly jumps into the highest-ranking group could significantly outperform both the wider market and stocks that already held high StockRank scores."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The research found that stocks making sharp weekly jumps into the highest-ranking group could significantly outperform both the wider market and stocks that already held high StockRank scores."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",
@@ -57,7 +72,7 @@
   "missing_field": null,
   "short_reason": null,
   "policy_reason": null,
-  "merged_count": 2,
+  "merged_count": 3,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -1,6 +1,6 @@
 # Blog-to-video matches
 
-Generated: 2026-12-30T08:21:39+00:00
+Generated: 2026-12-30T09:27:36+00:00
 
 Confidence rule: same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15.
 
@@ -8,7 +8,7 @@ Confidence rule: same creator (channel id or normalised channel name) AND score 
 | --- | ---: |
 | Posts checked | 1033 |
 | Posts whose creator has stored videos with text | 174 |
-| Videos with transcript text | 804 |
+| Videos with transcript text | 811 |
 | Matched pairs | 7 |
 | Pairs with a testable claim on both sides | 0 |
 

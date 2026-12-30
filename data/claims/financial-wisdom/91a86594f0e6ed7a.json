@@ -1,0 +1,75 @@
+{
+  "claim_id": "91a86594f0e6ed7a",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "f19678c23faa4c7c",
+  "source_url": "https://www.financialwisdomtv.com/post/stockopedia-stockrank-strategy-how-fundamental-breakouts-can-find-winning-stocks",
+  "published_at": "2026-09-14T20:57:47Z",
+  "title": "Stockopedia StockRank Strategy | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Fixed 12-Month Exit Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank. Sell on the first weekly reading below 80. This improved performance significantly. The basic 90/80 framework reportedly generated around 16.5% net, while the optimised 20-stock portfolio achieved approximately 18.3% net CAGR.",
+  "context": "Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Sell on the first weekly reading below 80. This improved performance significantly.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy when a stock jumps into a 90+ StockRank.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "13.5%",
+      "16.5%",
+      "18.3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11885,
+    11927
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Sell on the first weekly reading below 80.",
+  "context_fill_quotes": {
+    "timeframe": "Sell on the first weekly reading below 80."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Sell on the first weekly reading below 80."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

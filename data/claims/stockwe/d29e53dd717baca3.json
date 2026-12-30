@@ -1,0 +1,97 @@
+{
+  "claim_id": "d29e53dd717baca3",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "da1ca5be1c473458",
+  "source_url": "https://www.stockwe.com/doc/dciodfc05a02",
+  "published_at": "2026-12-29T17:27:37Z",
+  "title": "艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%",
+  "language": "zh-Hans",
+  "quoted_text": "华尔街对Alphabet整体仍持乐观态度 根据Barchart的数据 54位分析师对Alphabet股票给出的综合评级为“强力买入” 平均目标价为393.96美元 以当前约290美元的股价计算 这意味着约36%的潜在上涨空间 分析师给出的最高目标价为515美元",
+  "context": "根据Barchart的数据 54位分析师对Alphabet股票给出的综合评级为“强力买入” 以当前约290美元的股价计算 这意味着约36%的潜在上涨空间",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "54位分析师对Alphabet股票给出的综合评级为“强力买入”",
+  "exit_rule": "平均目标价为393.96美元",
+  "stop_rule": null,
+  "target_rule": "平均目标价为393.96美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这意味着约36%的潜在上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 36.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "36%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1779,
+    1810
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "54位分析师对Alphabet股票给出的综合评级为“强力买入”",
+  "context_fill_quotes": {
+    "entry_condition": "54位分析师对Alphabet股票给出的综合评级为“强力买入”"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "54位分析师对Alphabet股票给出的综合评级为“强力买入”"
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "以当前约290美元的股价计算"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 393.96,
+      "unit": "price",
+      "fraction": null,
+      "text": "平均目标价为393.96美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

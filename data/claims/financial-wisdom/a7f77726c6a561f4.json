@@ -1,0 +1,82 @@
+{
+  "claim_id": "a7f77726c6a561f4",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "f19678c23faa4c7c",
+  "source_url": "https://www.financialwisdomtv.com/post/stockopedia-stockrank-strategy-how-fundamental-breakouts-can-find-winning-stocks",
+  "published_at": "2026-09-14T20:57:47Z",
+  "title": "Stockopedia StockRank Strategy | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "The exit strategy was arguably just as important as the entry. Stockopedia compared two main approaches. Fixed 12-Month Exit Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank. Sell on the first weekly reading below 80.",
+  "context": "Stockopedia compared two main approaches. Fixed 12-Month Exit This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy the stock and sell exactly one year later.",
+  "exit_rule": "Fixed 12-Month Exit",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "13.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11717,
+    11736
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fixed 12-Month Exit",
+  "context_fill_quotes": {
+    "exit": "Fixed 12-Month Exit"
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Fixed 12-Month Exit"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Fixed 12-Month Exit"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

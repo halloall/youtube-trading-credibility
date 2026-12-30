@@ -1,7 +1,7 @@
 # Testable claim clusters
 
-Generated: 2026-12-30T08:21:40+00:00
-Testable claims: 838; clusters: 424.
+Generated: 2026-12-30T09:27:37+00:00
+Testable claims: 816; clusters: 406.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
@@ -37,39 +37,12 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_d02cbfe0ad4b | 1 | 1 | 2025-12-03 | 7388f86b6412614c | SPY | daily | short | If SPX 3-day RSI < 20 (strongly oversold) and VIX term-structure still in contango, initiate a small short VIX ETF position (or equivalent options spread). Exit when RSI crosses back above ~50, or when term-structure flips into backwarda... |
 | cl_268e11d67e9a | 1 | 1 | 2025-12-03 | b7a254a0e673c208 | SPY | daily | long | When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hold until next day’s early afternoon (pre-announcement). When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hol... |
 
-## Financial Wisdom (financial-wisdom) - 3 clusters
-
-| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
-| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
-| cl_1cd5ac99e811 | 2 | 1 | 2026-01-03 | ec55f6b3333ba724 | NVDA | weekly | long | When supply dries up, it takes only modest institutional buying to trigger a breakout. Ideal stop-loss distance: <15% |
-| cl_172ab42fe0eb | 1 | 1 | 2026-03-05 | cf461dcc67c71af3 | QQQ | daily | long | An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying. The stop loss is typically placed at the low of the day when enteri... |
-| cl_3f5c4d82acd3 | 1 | 1 | 2026-03-05 | 0c4d17086333369a | QQQ | daily | - | Retail traders with accounts under $100,000 can often participate in moves that institutions cannot access efficiently. The stop-loss is placed at the low of the day. |
-
 ## The Inner Circle Trader (inner-circle-trader) - 2 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
 | cl_0340b04ffd50 | 2 | 1 | 2026-08-28 | 580589a7dfcb1b44 | NQ | - | long | That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. And that's that's the reason why I should have had my stop loss at that p... |
 | cl_59f72f053caf | 1 | 1 | 2026-07-20 | 775eef2485eeb021 | QQQ | - | short | [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at... |
-
-## Laofeng Trading (laofeng-trading) - 14 clusters
-
-| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
-| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
-| cl_ea7041612909 | 2 | 1 | 2026-05-13 | db7d3334a3ea1ee4 | GOLD | daily | short | 目标二:前一日低点或下方流动性池 而是完整链条:扫流动性 → MSS → 回调 POI → 低周期确认 → 风险控制 止损:扫流动性高点上方 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| cl_d06368562d8a | 2 | 1 | 2026-09-14 | 37ea56377f96bfda | PM | 1h | - | 没有明确目标:收盘前的管理时间很少 止损应放在最近的有效摆动高点上方 再把 PM 低点或相对等低点设为第一目标 |
-| cl_daf6d398a3e1 | 2 | 1 | 2026-09-19 | 56e1ad175eecad89 | NQ | weekly | long | 必要时再等回踩FVG或订单块 止损应放在导致判断失效的摆动低点或价格反应区之外 |
-| cl_e865a8b89fd9 | 1 | 1 | 2026-09-14 | 3072ae430fb1c962 | PM | 5m | - | 下方能看见相对等低点、PM 低点或前一个摆动低点等卖方流动性 或者放在最后一小时区间高点上方 止损应放在最近的有效摆动高点上方 再把 PM 低点或相对等低点设为第一目标 |
-| cl_6155f1b406ed | 1 | 1 | 2026-09-14 | bea65cf62d7fb2e1 | PM | 5m | short | 价格可能从日内区间的溢价区域重新寻找下方卖方流动性 止损应放在最近的有效摆动高点上方 再把 PM 低点或相对等低点设为第一目标 |
-| cl_6a4832210a4b | 1 | 1 | 2026-09-14 | b57653de6ad0f4c3 | PM | 1h | long | 这个低点有机会成为当天低点参考 止损应放在最近的有效摆动高点上方 再把 PM 低点或相对等低点设为第一目标 |
-| cl_9be5fefe2bdf | 1 | 1 | 2026-05-13 | bf79b6784c139509 | EURUSD | daily | - | 等待回调到 POI 那么止损通常应放在扫流动性的高点上方 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| cl_570be84103ac | 1 | 1 | 2026-05-13 | 47cd9c3fe1434001 | GOLD | daily | - | 每一个高低点都当成流动性 那么止损通常应放在扫流动性的高点上方 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| cl_9f462ddee16c | 1 | 1 | 2026-05-13 | 0ec1f05a43771b83 | EURUSD | 1m | - | 价格回调进入 FVG 或 Order Block 那么止损通常应放在扫流动性的高点上方 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| cl_59fcdbf12002 | 1 | 1 | 2026-05-13 | c3c0cf2d0e903439 | LH | 1m | short | 后续价格回调到这个区域时 支撑位下方的止损 |
-| cl_982e1bc259ab | 1 | 1 | 2026-09-19 | f9a09c7af7ab89d5 | NQ | weekly | short | 等待滞后市场反弹进入溢价 止损放在使看跌假设失效的摆动高点或价格反应区之外 |
-| cl_19d2be4ec77e | 1 | 1 | 2026-05-13 | 4f54d6ae617af738 | LH | 1m | - | 而是作为回调入场区域 那么止损通常应放在扫流动性的高点上方 |
-| cl_f2ed90914c68 | 1 | 1 | 2026-09-05 | f404427bb63f1bae | CME | daily | - | 当价格接近 CME 当日价格涨跌停限制的 2% 范围内时 或者通过快速开平仓规避收盘限制 |
-| cl_d47471259a88 | 1 | 1 | 2026-09-19 | 7a45881e132db95b | NQ | weekly | - | 必要时再等回踩FVG或订单块 止损应放在导致判断失效的摆动低点或价格反应区之外 |
 
 ## 罗尼交易指南 (luoni-trading-guide) - 17 clusters
 
@@ -443,12 +416,6 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_ca91573223d1 | 1 | 1 | 2026-10-24 | 084bdad74d8da868 | QQQ | 1m | - | 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 |
 | cl_8d2a5a817c85 | 1 | 1 | 2026-10-14 | 88a2d0f9296b6ac3 | - | 5m | long | 六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点 他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R |
 | cl_45b18c06eb9e | 1 | 1 | - | e401bca843663e6b | BTC | - | - | 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损 也就是假如你计划在6万开多 5万9止损 那你的预期盈利至少是3 以认为大概率会回调或见顶 另一个是被动止盈 被动止盈是右侧交易 就是等行情跌出趋势再去止盈 |
-
-## 美股大数据 (stockwe) - 1 clusters
-
-| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
-| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
-| cl_eedab69092cd | 1 | 1 | 2026-12-29 | 15c845217dff2ee2 | GOOGL | daily | long | 以当前约290美元的股价计算 平均目标价为393.96美元 |
 
 ## The Rumers (the-rumers) - 32 clusters
 

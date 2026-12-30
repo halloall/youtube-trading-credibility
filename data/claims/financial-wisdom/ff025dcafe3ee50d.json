@@ -1,0 +1,94 @@
+{
+  "claim_id": "ff025dcafe3ee50d",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "da2463f7a70eaefa",
+  "source_url": "https://www.financialwisdomtv.com/post/how-to-use-r-multiples-manage-breakout-trade",
+  "published_at": "2026-11-05T10:45:02Z",
+  "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Can R multiples be used for short trades? Yes. The calculation is mirrored: original risk is the initial stop above entry, downward milestones are measured in R, and the reviewed stop sits above the qualifying candle’s upper wick. Explore the Financial Wisdom Trading Blueprint",
+  "context": "Can R multiples be used for short trades? Yes. Explore the Financial Wisdom Trading Blueprint The Trading Blueprint connects breakout screening, entry structure, initial risk, position sizing and ongoing R-multiple management in one weekly process.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Yes.",
+  "exit_rule": null,
+  "stop_rule": "The calculation is mirrored: original risk is the initial stop above entry, downward milestones are measured in R, and the reviewed stop sits above the qualifying candle’s upper wick.",
+  "target_rule": null,
+  "risk_rule": "The calculation is mirrored: original risk is the initial stop above entry, downward milestones are measured in R, and the reviewed stop sits above the qualifying candle’s upper wick.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11006,
+    11398
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Yes.",
+  "context_fill_quotes": {
+    "entry_condition": "Yes.",
+    "timeframe": "The Trading Blueprint connects breakout screening, entry structure, initial risk, position sizing and ongoing R-multiple management in one weekly process."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Yes."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The Trading Blueprint connects breakout screening, entry structure, initial risk, position sizing and ongoing R-multiple management in one weekly process."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "entry",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "The Trading Blueprint connects breakout screening, entry structure, initial risk, position sizing and ongoing R-multiple management in one weekly process."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The calculation is mirrored: original risk is the initial stop above entry, downward milestones are measured in R, and the reviewed stop sits above the qualifying candle’s upper wick."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

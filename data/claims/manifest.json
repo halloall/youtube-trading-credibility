@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T08:20:51Z",
+  "updated_at": "2026-12-30T09:28:53Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
@@ -7,11 +7,11 @@
     "channels": 18,
     "sources_processed": 1300,
     "sources_with_claims": 887,
-    "testable": 838,
-    "partly_testable": 3982,
-    "not_testable": 4656,
-    "pending": 838,
-    "needs_human": 8638
+    "testable": 816,
+    "partly_testable": 3954,
+    "not_testable": 4706,
+    "pending": 816,
+    "needs_human": 8660
   },
   "by_channel": {
     "algomatic-trading-database": {
@@ -37,12 +37,12 @@
     "data-trader": {
       "channel": "Data Trader",
       "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
-      "total": 5,
+      "total": 6,
       "testable": 0,
-      "partly_testable": 4,
+      "partly_testable": 5,
       "not_testable": 1,
       "pending": 0,
-      "needs_human": 5
+      "needs_human": 6
     },
     "day-trading-geek": {
       "channel": "Day Trading Geek",
@@ -57,12 +57,12 @@
     "financial-wisdom": {
       "channel": "Financial Wisdom",
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
-      "total": 154,
-      "testable": 4,
-      "partly_testable": 68,
-      "not_testable": 82,
-      "pending": 4,
-      "needs_human": 150
+      "total": 153,
+      "testable": 0,
+      "partly_testable": 53,
+      "not_testable": 100,
+      "pending": 0,
+      "needs_human": 153
     },
     "hangukquant-research": {
       "channel": "HangukQuant Research",
@@ -87,12 +87,12 @@
     "laofeng-trading": {
       "channel": "老冯交易 | Laofeng Trading",
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "total": 131,
-      "testable": 17,
-      "partly_testable": 54,
-      "not_testable": 60,
-      "pending": 17,
-      "needs_human": 114
+      "total": 129,
+      "testable": 0,
+      "partly_testable": 42,
+      "not_testable": 87,
+      "pending": 0,
+      "needs_human": 129
     },
     "luntrading": {
       "channel": "交易倫 - AT",
@@ -158,11 +158,11 @@
       "channel": "美股大数据",
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
       "total": 39,
-      "testable": 1,
-      "partly_testable": 35,
-      "not_testable": 3,
-      "pending": 1,
-      "needs_human": 38
+      "testable": 0,
+      "partly_testable": 33,
+      "not_testable": 6,
+      "pending": 0,
+      "needs_human": 39
     },
     "swing-trading-and-coffee": {
       "channel": "Swing Trading and Coffee",
@@ -187,51 +187,51 @@
     "trade-with-pat": {
       "channel": "Trade with Pat",
       "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
-      "total": 1,
+      "total": 3,
       "testable": 0,
       "partly_testable": 0,
-      "not_testable": 1,
+      "not_testable": 3,
       "pending": 0,
-      "needs_human": 1
+      "needs_human": 3
     }
   },
   "by_testability": {
-    "testable": 838,
-    "partly_testable": 3982,
-    "not_testable": 4656
+    "testable": 816,
+    "partly_testable": 3954,
+    "not_testable": 4706
   },
   "by_source_type": {
-    "blog": 3341,
-    "telegram": 14,
+    "blog": 3338,
+    "telegram": 17,
     "video": 6121
   },
   "by_asset_class": {
-    "crypto": 797,
-    "equity": 514,
-    "etf": 1099,
-    "futures": 1298,
-    "fx": 88,
-    "unknown": 5680
+    "crypto": 800,
+    "equity": 493,
+    "etf": 1097,
+    "futures": 1287,
+    "fx": 83,
+    "unknown": 5716
   },
   "by_timeframe": {
-    "15m": 220,
-    "1h": 281,
-    "1m": 118,
+    "15m": 216,
+    "1h": 279,
+    "1m": 115,
     "4h": 208,
-    "5m": 169,
-    "daily": 1898,
-    "unknown": 6375,
-    "weekly": 207
+    "5m": 167,
+    "daily": 1867,
+    "unknown": 6424,
+    "weekly": 200
   },
   "by_review": {
-    "pending": 838,
+    "pending": 816,
     "accepted": 0,
     "rejected": 0,
-    "needs_human": 8638
+    "needs_human": 8660
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-30T08:20:51Z",
+    "at": "2026-12-30T09:28:53Z",
     "source": "blog",
     "channel": "all",
     "ids_filter": [
@@ -377,10 +377,10 @@
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 8638
+    "count": 8660
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
-    "count": 838
+    "count": 816
   }
 }

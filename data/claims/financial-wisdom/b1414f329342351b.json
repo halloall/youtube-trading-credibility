@@ -9,6 +9,7 @@
   "title": "Stockopedia StockRank Strategy | Financial Wisdom",
   "language": "en",
   "quoted_text": "Over a 12-year period, Stockopedia analysed almost 6,000 StockRank jumps and examined what happened when shares experienced sudden weekly improvements in their overall ranking. Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules.",
+  "context": "Over a 12-year period, Stockopedia analysed almost 6,000 StockRank jumps and examined what happened when shares experienced sudden weekly improvements in their overall ranking. Practical Checkpoint Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules.",
   "asset_class": null,
   "assets": [],
   "timeframe": "weekly",
@@ -30,11 +31,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    2476,
+    2652
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Over a 12-year period, Stockopedia analysed almost 6,000 StockRank jumps and examined what happened when shares experienced sudden weekly improvements in their overall ranking.",
+  "context_fill_quotes": {
+    "timeframe": "Over a 12-year period, Stockopedia analysed almost 6,000 StockRank jumps and examined what happened when shares experienced sudden weekly improvements in their overall ranking."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Over a 12-year period, Stockopedia analysed almost 6,000 StockRank jumps and examined what happened when shares experienced sudden weekly improvements in their overall ranking."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",
@@ -56,7 +71,7 @@
   "missing_field": null,
   "short_reason": null,
   "policy_reason": null,
-  "merged_count": 3,
+  "merged_count": 2,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

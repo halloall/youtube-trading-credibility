@@ -1,0 +1,77 @@
+{
+  "claim_id": "6567abfa67e01569",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "3e8df8bed23931a8",
+  "source_url": "https://www.financialwisdomtv.com/post/nasdaq-trend-following-strategy-less-exposure-lower-drawdown",
+  "published_at": "2026-11-18T18:22:49Z",
+  "title": "NASDAQ Trend-Following Strategy: Less Exposure, Lower Drawdown",
+  "language": "en",
+  "quoted_text": "Buy-and-hold exposure is simple: an investor participates in almost every advance and every decline. A tactical trend process makes a different trade-off. It accepts that it may enter after a move has begun, leave before the final high and occasionally exit only to re-enter later. In exchange, it attempts to avoid remaining fully committed when the market’s observed trend has weakened.",
+  "context": "Buy-and-hold exposure is simple: an investor participates in almost every advance and every decline. A tactical trend process makes a different trade-off. In exchange, it attempts to avoid remaining fully committed when the market’s observed trend has weakened. That matters because risk accumulates through both position size and time.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It accepts that it may enter after a move has begun, leave before the final high and occasionally exit only to re-enter later.",
+  "exit_rule": "It accepts that it may enter after a move has begun, leave before the final high and occasionally exit only to re-enter later.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It accepts that it may enter after a move has begun, leave before the final high and occasionally exit only to re-enter later."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

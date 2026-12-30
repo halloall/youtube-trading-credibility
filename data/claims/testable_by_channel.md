@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2026-12-30T08:20:51Z
-Total testable claims: 838
+Generated: 2026-12-30T09:28:53Z
+Total testable claims: 816
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 34 testable
 
@@ -57,14 +57,9 @@ No testable claims.
 
 No testable claims.
 
-## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 4 testable
+## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 0 testable
 
-| claim_id | asset | timeframe | one-line rule |
-| --- | --- | --- | --- |
-| 433b5b021f093656 | NVDA | weekly | entry: When supply dries up, it takes only modest institutional buying to trigger a breakout. / stop: Ideal stop-loss distance: <15% |
-| ec55f6b3333ba724 | NVDA | weekly | entry: When supply dries up, it takes only modest institutional buying to trigger a breakout. / stop: Ideal stop-loss distance: <15% |
-| 0c4d17086333369a | QQQ | daily | entry: Retail traders with accounts under $100,000 can often participate in moves that institutions cannot access efficiently. / stop: The stop-loss is placed at the low of the day. |
-| cf461dcc67c71af3 | QQQ | daily | entry: An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying. / stop: The stop loss is typically placed at the low of the day when entering on an opening range breakout. |
+No testable claims.
 
 ## HangukQuant Research (hangukquant-research, web-hangukquant) - 0 testable
 
@@ -78,27 +73,9 @@ No testable claims.
 | 73e9d41f62ddd389 | NQ | - | entry: That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. / stop: And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's going to go there, it... |
 | 775eef2485eeb021 | QQQ | - | entry: [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? / stop: And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at least 10% of you are contemplating doing something similar to th... |
 
-## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 17 testable
+## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
 
-| claim_id | asset | timeframe | one-line rule |
-| --- | --- | --- | --- |
-| 0ec1f05a43771b83 | EURUSD | 1m | entry: 价格回调进入 FVG 或 Order Block / stop: 那么止损通常应放在扫流动性的高点上方 / target/exit: 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| 47cd9c3fe1434001 | GOLD | daily | entry: 每一个高低点都当成流动性 / stop: 那么止损通常应放在扫流动性的高点上方 / target/exit: 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| 4f54d6ae617af738 | LH | 1m | entry: 而是作为回调入场区域 / stop: 那么止损通常应放在扫流动性的高点上方 |
-| a2eaf407044f6af7 | GOLD | daily | entry: 而是等待价格回调到刚才下跌留下的 Bearish FVG 或 Bearish Order Block 如果回调区域出现拒绝反应 / stop: 止损:扫流动性高点上方 / target/exit: 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| bf79b6784c139509 | EURUSD | daily | entry: 等待回调到 POI / stop: 那么止损通常应放在扫流动性的高点上方 / target/exit: 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| c3c0cf2d0e903439 | LH | 1m | entry: 后续价格回调到这个区域时 / stop: 支撑位下方的止损 |
-| db7d3334a3ea1ee4 | GOLD | daily | entry: 目标二:前一日低点或下方流动性池 而是完整链条:扫流动性 → MSS → 回调 POI → 低周期确认 → 风险控制 / stop: 止损:扫流动性高点上方 / target/exit: 例如日内低点、前低、未回补 FVG 或更高周期目标位 |
-| f404427bb63f1bae | CME | daily | entry: 当价格接近 CME 当日价格涨跌停限制的 2% 范围内时 / target/exit: 或者通过快速开平仓规避收盘限制 |
-| 07f088d18bd5b6ca | PM | 1h | entry: 复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理 / stop: 复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理 / target/exit: 再把 PM 低点或相对等低点设为第一目标 |
-| 3072ae430fb1c962 | PM | 5m | entry: 下方能看见相对等低点、PM 低点或前一个摆动低点等卖方流动性 或者放在最后一小时区间高点上方 / stop: 止损应放在最近的有效摆动高点上方 / target/exit: 再把 PM 低点或相对等低点设为第一目标 |
-| 37ea56377f96bfda | PM | 1h | entry: 没有明确目标:收盘前的管理时间很少 / stop: 止损应放在最近的有效摆动高点上方 / target/exit: 再把 PM 低点或相对等低点设为第一目标 |
-| b57653de6ad0f4c3 | PM | 1h | entry: 这个低点有机会成为当天低点参考 / stop: 止损应放在最近的有效摆动高点上方 / target/exit: 再把 PM 低点或相对等低点设为第一目标 |
-| bea65cf62d7fb2e1 | PM | 5m | entry: 价格可能从日内区间的溢价区域重新寻找下方卖方流动性 / stop: 止损应放在最近的有效摆动高点上方 / target/exit: 再把 PM 低点或相对等低点设为第一目标 |
-| 56e1ad175eecad89 | NQ | weekly | entry: 必要时再等回踩FVG或订单块 / stop: 止损应放在导致判断失效的摆动低点或价格反应区之外 |
-| 7a45881e132db95b | NQ | weekly | entry: 必要时再等回踩FVG或订单块 / stop: 止损应放在导致判断失效的摆动低点或价格反应区之外 |
-| ea15245325a74695 | NQ | weekly | entry: 必要时再等回踩FVG或订单块 / stop: 止损应放在导致判断失效的摆动低点或价格反应区之外 |
-| f9a09c7af7ab89d5 | NQ | weekly | entry: 等待滞后市场反弹进入溢价 / stop: 止损放在使看跌假设失效的摆动高点或价格反应区之外 |
+No testable claims.
 
 ## 交易倫 - AT (luntrading, UCGTDHRerNo4eIyaliexDxtA) - 0 testable
 
@@ -860,11 +837,9 @@ No testable claims.
 | 857750b35e730757 | BTC | 1m | entry: 这一点非常值得学 但是钱一抽走 强平价就会往上抬 现在比他的开仓价还高出十八块 十一月十五号清晨 / stop: 但是很多人的止损已经被扫掉了 所以大户的爆仓价在哪里 一定要提前知道 三是刚刚动了什么 加仓了 / target/exit: 下午平掉再接着做空 到了晚上十点 又翻回去做多 忙到十点半 前后开了六次仓 平掉的单子一共亏了四十万美元 |
 | f85a76f2d66ab8df | BTC | 1m | entry: 比特币这一轮大跌也是一样 九月二十三号比特币还在八万四 链上最大的那批大户就已经翻空了 后来价格一路砸到四万零八百 / stop: 两分钟以后价格又弹了回去 但是很多人的止损已经被扫掉了 所以大户的爆仓价在哪里 一定要提前知道 / target/exit: 账面就赚了两千九百万美元 非常的强 他连止盈单都挂好了 要等比特币跌破三万两千四才会触发 跟他对着干的是比特币抄底 |
 
-## 美股大数据 (stockwe, UCZrzu9pvaTEvxITTATBq2fQ) - 1 testable
+## 美股大数据 (stockwe, UCZrzu9pvaTEvxITTATBq2fQ) - 0 testable
 
-| claim_id | asset | timeframe | one-line rule |
-| --- | --- | --- | --- |
-| 15c845217dff2ee2 | GOOGL | daily | entry: 以当前约290美元的股价计算 / target/exit: 平均目标价为393.96美元 |
+No testable claims.
 
 ## Swing Trading and Coffee (swing-trading-and-coffee, UC8RPLwZ7_EgF4kR0KlBQEOQ) - 0 testable
 

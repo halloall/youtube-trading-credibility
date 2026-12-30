@@ -1,4 +1,27 @@
-# Backtest status and blocked-spec reports (2026-12-30; written-source claims pass update)
+# Backtest status and blocked-spec reports (2026-12-30; surrounding-sentence context pass update)
+
+## Surrounding-sentence context pass (2026-12-30): 217 specs = 102 done, 2 no signal, 113 blocked; site 138 pages
+
+`data/backtest/summary.json`: **217 specs** = **102 done**, **2 no signal**, **113 blocked** (81 rule, 13 data, 10 indicator, 9 both), **0 not run**. Multiple-testing attempts N = **102**. The 124 written posts were re-extracted with the strict two-sentence-before/two-sentence-after lookup context (`context`, `context_fill_quotes`, `field_sources`, `field_source: context`): **322 claims**, **0 testable**, 127 partly_testable, 195 not_testable (was 22 / 155 / 145). The old 22 testable claims relied mostly on the former broad +/-1000-character context fill; their missing fields sit farther than two sentences away, so they are left missing rather than guessed. **101 claims / 125 field fills** came from same-trade context (`entry_condition` 44, `timeframe` 31, `stop` 26, `exit` 12, `asset` 8, `target` 4).
+
+- **Specs:** `scripts/backtest/make_specs.py` selected/created **0 specs, 0 ready, 0 run** at 5 bp and 2 bp. The 10 blocked specs created in the previous written-source pass (`0ec1f05a43771b83`, `15c845217dff2ee2`, `3072ae430fb1c962`, `37ea56377f96bfda`, `47cd9c3fe1434001`, `b57653de6ad0f4c3`, `bea65cf62d7fb2e1`, `bf79b6784c139509`, `db7d3334a3ea1ee4`, `f404427bb63f1bae`) referenced claim IDs removed by this re-extraction; all 10 stale blocked specs were deleted, returning the summary to the pre-pass 217 specs and 113 blocked. No threshold, cap, band rule, dedup rule or cost constant changed; no paid spend, logins or X; `src/youtube`, `data/youtube`, `data/blog`, `src/forward`, `data/forward`, `src/marketdb`, `data/daily` and `data/intraday` were not edited.
+- **Clusters:** `scripts/claims/match_blogs.py` found 7 pairs (0 both testable); `build_clusters.py --idea-window-days 14` gives **406 clusters on 816 testable claims** (was 424 on 838). The six new written creators have 0 testable claims and 0 clusters.
+- **Scorecards at both cost levels (rules, caps and thresholds unchanged):**
+
+| Channel | Tested claims before -> after | Trades before -> after | Score 5 bp before -> after | Band 5 bp | Score 2 bp before -> after | Band 2 bp |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Algorithmic Advantage | 1 -> 1 | 196 -> 196 | 58.13 -> 58.13 | gray | 60.56 -> 60.56 | gray |
+| PyQuant News | 8 -> 8 | 3,510 -> 3,510 | 21.71 -> 21.71 | black | 26.17 -> 26.17 | black |
+| Algomatic Trading Database | 4 -> 4 | 1,288 -> 1,288 | 12.39 -> 12.39 | black | 20.44 -> 20.44 | black |
+| The Rumers | 5 -> 5 | 1,486 -> 1,486 | 11.39 -> 11.39 | black | 20.00 -> 20.00 | black |
+| 罗尼交易指南 | 3 -> 3 | 2,353 -> 2,353 | 6.95 -> 6.95 | black | 9.17 -> 9.17 | black |
+| Quantified Strategies | 37 -> 37 | 34,842 -> 34,842 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| 投机实验室 | 21 -> 21 | 25,867 -> 25,867 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| The Inner Circle Trader | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+| HangukQuant Research | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+
+No channel changed band or score at 5 bp or 2 bp per side. Laofeng Trading and 美股大数据 had gray zero-sample rows only because their blocked specs existed; those rows were removed with the 10 stale specs. Financial Wisdom, Day Trading Geek, Data Trader and Trade with Pat remain gray channel pages with no scorecard row. Forward bands stayed at 11 channels with no band or row-value change (only `generated_at`). Site rebuilt: **138 pages, 30 channels, 79 tested claims, 69,542 trades, 102 tested-rule rows, 106 rule cards** (same counts).
+- **Still blocked:** the 113 older blocked specs remain (81 rule, 13 data, 10 indicator, 9 both). The 322 re-extracted written-post claims give 0 testable and 127 partly_testable; they remain short of plain near-context statements for asset, timeframe, executable entry or stop/target/exit, so no new speculative spec or value was created. The 10 removed specs are no longer part of the summary or scorecards. The previous pass section below is historical; its 227-spec totals and 10 blocked specs are superseded here.
 
 ## Written-source claims pass (2026-12-30): 227 specs = 102 done, 2 no signal, 123 blocked; site 138 pages
 

@@ -9,6 +9,7 @@
   "title": "Consolidation Breakout Strategy: Rules Without Emotion",
   "language": "en",
   "quoted_text": "It can also work on the daily timeframe, but false breakouts are more common. How deep should a consolidation be? Ideally, the pullback depth should be under 20%. Consolidations deeper than 35% tend to show rising volatility and are generally lower-quality setups that require wider stops. What role does volume play in this pattern?",
+  "context": "It can also work on the daily timeframe, but false breakouts are more common. How deep should a consolidation be? Consolidations deeper than 35% tend to show rising volatility and are generally lower-quality setups that require wider stops. What role does volume play in this pattern?",
   "asset_class": null,
   "assets": [],
   "timeframe": "daily",
@@ -37,11 +38,25 @@
       "35%"
     ]
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    8473,
+    8550
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It can also work on the daily timeframe, but false breakouts are more common.",
+  "context_fill_quotes": {
+    "timeframe": "It can also work on the daily timeframe, but false breakouts are more common."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It can also work on the daily timeframe, but false breakouts are more common."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",

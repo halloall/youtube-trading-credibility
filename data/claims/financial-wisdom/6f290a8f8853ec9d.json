@@ -1,0 +1,80 @@
+{
+  "claim_id": "6f290a8f8853ec9d",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "da2463f7a70eaefa",
+  "source_url": "https://www.financialwisdomtv.com/post/how-to-use-r-multiples-manage-breakout-trade",
+  "published_at": "2026-11-05T10:45:02Z",
+  "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "The candidate raised stop sits just beneath that candle’s lower wick. This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price. Short positions mirror the method above the qualifying candle’s upper wick. There is one non-negotiable condition: the stop may tighten but never loosen.",
+  "context": "The candidate raised stop sits just beneath that candle’s lower wick. This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price. There is one non-negotiable condition: the stop may tighten but never loosen. If the +2R milestone candle has a lower wick that would place the proposed stop beneath the existing stop, retain the existing level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5382,
+    5507
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price.",
+  "context_fill_quotes": {
+    "entry_condition": "This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

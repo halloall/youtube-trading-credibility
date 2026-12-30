@@ -1,0 +1,94 @@
+{
+  "claim_id": "648f0f2a74196f3b",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "2f09dee035403d78",
+  "source_url": "https://www.financialwisdomtv.com/post/breakout-vs-pullback-trading-qullamaggie-martin-luk",
+  "published_at": "2026-12-02T15:21:44Z",
+  "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+  "language": "en",
+  "quoted_text": "Pullback trading enters after temporary weakness within a strong trend reaches a planned support area and produces a recovery trigger. The distinction is not simply buying high versus buying low: both methods seek confirmation, but at different locations on the chart. A breakout gives up some price advantage to see strength through resistance.",
+  "context": "Breakout trading enters when price expands beyond a defined consolidation or resistance level. Pullback trading enters after temporary weakness within a strong trend reaches a planned support area and produces a recovery trigger. A breakout gives up some price advantage to see strength through resistance. A pullback can provide a closer invalidation level, but asks whether support is actually holding.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The distinction is not simply buying high versus buying low: both methods seek confirmation, but at different locations on the chart.",
+  "exit_rule": null,
+  "stop_rule": "A pullback can provide a closer invalidation level, but asks whether support is actually holding.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1363,
+    1460
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A pullback can provide a closer invalidation level, but asks whether support is actually holding.",
+  "context_fill_quotes": {
+    "stop": "A pullback can provide a closer invalidation level, but asks whether support is actually holding."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "A pullback can provide a closer invalidation level, but asks whether support is actually holding."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The distinction is not simply buying high versus buying low: both methods seek confirmation, but at different locations on the chart."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A pullback can provide a closer invalidation level, but asks whether support is actually holding."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

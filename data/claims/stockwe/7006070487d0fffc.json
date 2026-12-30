@@ -1,0 +1,82 @@
+{
+  "claim_id": "7006070487d0fffc",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "d30332cfe56d567e",
+  "source_url": "https://www.stockwe.com/doc/dcio3075e92a",
+  "published_at": "2026-12-29T17:17:58Z",
+  "title": "“大空头“称AI资本开支一年内见顶，却暂不做空英伟达(NVDA)：泡沫已破，时机未到",
+  "language": "zh-Hans",
+  "quoted_text": "他在12月15日平掉了剩余的英伟达看跌期权 次日买入长期看涨期权以防反弹 随后在12月21日前卖出这些看涨期权 并重新做空Palantir(PLTR) 称其约5000亿美元估值“可笑” 两天后他披露持有英伟达竞争对手博通(AVGO)的多头头寸 包括长期期权",
+  "context": "次日买入长期看涨期权以防反弹 随后在12月21日前卖出这些看涨期权 称其约5000亿美元估值“可笑” 两天后他披露持有英伟达竞争对手博通(AVGO)的多头头寸",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "并重新做空Palantir(PLTR)",
+  "exit_rule": "随后在12月21日前卖出这些看涨期权",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1108,
+    1126
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "随后在12月21日前卖出这些看涨期权",
+  "context_fill_quotes": {
+    "exit": "随后在12月21日前卖出这些看涨期权"
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "随后在12月21日前卖出这些看涨期权"
+    }
+  },
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "随后在12月21日前卖出这些看涨期权"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -9,6 +9,7 @@
   "title": "NASDAQ Trend-Following Strategy: Less Exposure, Lower Drawdown",
   "language": "en",
   "quoted_text": "The crash examples are especially useful. They do not show a sale at the exact market top. Instead, they show exits after evidence changed but before much larger declines unfolded. That is a more realistic objective than prediction: accept a delay, act on confirmation and attempt to avoid the deepest part of a sustained fall. There is a cost.",
+  "context": "The crash examples are especially useful. They do not show a sale at the exact market top. That is a more realistic objective than prediction: accept a delay, act on confirmation and attempt to avoid the deepest part of a sustained fall. There is a cost.",
   "asset_class": "etf",
   "assets": [
     "QQQ"
@@ -37,6 +38,13 @@
   "context_fill_parts": [],
   "field_source": "post_header",
   "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,

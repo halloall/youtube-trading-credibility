@@ -82,6 +82,7 @@ def export_claims_parquet(
             ("title", pa.string()),
             ("language", pa.string()),
             ("quoted_text", pa.string()),
+            ("context", pa.string()),
             ("asset_class", pa.string()),
             ("assets", pa.list_(pa.string())),
             ("timeframe", pa.string()),
@@ -101,6 +102,16 @@ def export_claims_parquet(
             ("claimed_trade_count", pa.int64()),
             ("claimed_period", pa.string()),
             ("claimed_numbers_json", pa.string()),
+            ("filled_from_context", pa.bool_()),
+            ("context_fill_range_json", pa.string()),
+            ("context_fill_parts", pa.list_(pa.string())),
+            ("field_source", pa.string()),
+            ("field_source_sentence", pa.string()),
+            ("context_fill_quotes_json", pa.string()),
+            ("field_sources_json", pa.string()),
+            ("rules_normalised_json", pa.string()),
+            ("missing_field", pa.string()),
+            ("short_reason", pa.string()),
             ("testability", pa.string()),
             ("testability_rank", pa.int64()),
             ("testability_reason", pa.string()),
@@ -131,6 +142,7 @@ def export_claims_parquet(
             "title": [r.get("title") for r in rows],
             "language": [r.get("language") for r in rows],
             "quoted_text": [r.get("quoted_text") for r in rows],
+            "context": [r.get("context") for r in rows],
             "asset_class": [r.get("asset_class") for r in rows],
             "assets": [list(r.get("assets") or []) for r in rows],
             "timeframe": [r.get("timeframe") for r in rows],
@@ -152,6 +164,27 @@ def export_claims_parquet(
             "claimed_numbers_json": [
                 json.dumps(r.get("claimed_numbers") or {}, ensure_ascii=False) for r in rows
             ],
+            "filled_from_context": [bool(r.get("filled_from_context")) for r in rows],
+            "context_fill_range_json": [
+                json.dumps(r.get("context_fill_range"), ensure_ascii=False)
+                if r.get("context_fill_range") is not None
+                else None
+                for r in rows
+            ],
+            "context_fill_parts": [list(r.get("context_fill_parts") or []) for r in rows],
+            "field_source": [r.get("field_source") for r in rows],
+            "field_source_sentence": [r.get("field_source_sentence") for r in rows],
+            "context_fill_quotes_json": [
+                json.dumps(r.get("context_fill_quotes") or {}, ensure_ascii=False) for r in rows
+            ],
+            "field_sources_json": [
+                json.dumps(r.get("field_sources") or {}, ensure_ascii=False) for r in rows
+            ],
+            "rules_normalised_json": [
+                json.dumps(r.get("rules_normalised") or {}, ensure_ascii=False) for r in rows
+            ],
+            "missing_field": [r.get("missing_field") for r in rows],
+            "short_reason": [r.get("short_reason") for r in rows],
             "testability": [r.get("testability") for r in rows],
             "testability_rank": [
                 {"testable": 0, "partly_testable": 1, "not_testable": 2}.get(

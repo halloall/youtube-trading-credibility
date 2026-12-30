@@ -9,6 +9,7 @@
   "title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
   "language": "en",
   "quoted_text": "60-minute chart highs Once price breaks the opening range with strong volume, the trade is triggered. Risk control is critical. The stop-loss is placed at the low of the day. Kullamägi emphasises a strict rule: Risk should not exceed one Average Daily Range, and ideally no more than 1.5 ADR. This ensures that losses remain small when trades fail.",
+  "context": "Once price breaks the opening range with strong volume, the trade is triggered. Risk control is critical. Kullamägi emphasises a strict rule: Risk should not exceed one Average Daily Range, and ideally no more than 1.5 ADR.",
   "asset_class": null,
   "assets": [],
   "timeframe": "daily",
@@ -32,11 +33,25 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    5625,
+    5706
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Risk should not exceed one Average Daily Range, and ideally no more than 1.5 ADR.",
+  "context_fill_quotes": {
+    "timeframe": "Risk should not exceed one Average Daily Range, and ideally no more than 1.5 ADR."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Risk should not exceed one Average Daily Range, and ideally no more than 1.5 ADR."
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",

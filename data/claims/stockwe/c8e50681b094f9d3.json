@@ -1,0 +1,72 @@
+{
+  "claim_id": "c8e50681b094f9d3",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "ce3bdd37db64698c",
+  "source_url": "https://www.stockwe.com/doc/dcio7b09a21a",
+  "published_at": "2026-12-28T13:40:13Z",
+  "title": "Leo欲追赶星链却深陷“火箭荒”！亚马逊反成SpaceX(SPCX)商业航天护城河助推器",
+  "language": "zh-Hans",
+  "quoted_text": "亚马逊能否扭转战局? 进入12月 亚马逊密集扩大商业航天投资 试图同时突破卫星制造及火箭运力瓶颈 亚马逊宣布投资近20亿美元扩建卫星制造及研发设施 预计2028年新工厂投产后 卫星产能将增至目前三倍以上",
+  "context": "进入12月 亚马逊密集扩大商业航天投资 亚马逊宣布投资近20亿美元扩建卫星制造及研发设施 预计2028年新工厂投产后",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN",
+    "SPCX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "预计2028年新工厂投产后 卫星产能将增至目前三倍以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 3.0,
+    "trade_count": null,
+    "period": "2028年",
+    "raw": [
+      "三倍",
+      "2028年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

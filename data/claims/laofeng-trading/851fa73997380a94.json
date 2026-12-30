@@ -9,6 +9,7 @@
   "title": "Tradeify优惠码LAOFENG：最高40％折扣与账户攻略（2026）",
   "language": "zh-Hans",
   "quoted_text": "它需要先完成 Evaluation 设有 Daily Loss Limit 并在 Sim Funded 阶段采用一致性要求 它通常适合希望降低入场成本、交易节奏稳定、能够严格执行每日止损的交易者 需要完成 Evaluation 账户为一次性购买 不按月续费",
+  "context": "设有 Daily Loss Limit 并在 Sim Funded 阶段采用一致性要求 需要完成 Evaluation 账户为一次性购买",
   "asset_class": null,
   "assets": [],
   "timeframe": "daily",
@@ -32,11 +33,25 @@
       "一次"
     ]
   },
-  "filled_from_context": false,
-  "context_fill_range": null,
-  "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "filled_from_context": true,
+  "context_fill_range": [
+    812,
+    831
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "设有 Daily Loss Limit",
+  "context_fill_quotes": {
+    "timeframe": "设有 Daily Loss Limit"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "设有 Daily Loss Limit"
+    }
+  },
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",

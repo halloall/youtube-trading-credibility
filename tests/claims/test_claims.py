@@ -10,11 +10,14 @@ import pytest
 
 from claims.exporter import export_claims_parquet
 from claims.extractor import (
+    _claim_from_window,
     claim_window,
     extract_claims,
     extract_claimed_numbers,
     parse_chinese_number,
     split_sentences,
+    surrounding_context_sentences,
+    window_sentences,
 )
 from claims.runner import build_report, format_report, run_extract
 from claims.schema import load_schema, validate_claim
@@ -37,6 +40,23 @@ NEGATIVE_FIXTURE = "negative_news.json"
 
 def load_fixture(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def direct_claim(text: str, meta: dict, needle: str) -> dict:
+    """Build one candidate claim without the overlap merge step."""
+    sentences = split_sentences(text)
+    index = next(i for i, s in enumerate(sentences) if needle in s)
+    before, after = surrounding_context_sentences(sentences, index)
+    selected = window_sentences(sentences, index)
+    return _claim_from_window(
+        meta=meta,
+        quoted_text=" ".join(selected),
+        window_sentences=selected,
+        source_text=text,
+        claim_sentence=sentences[index],
+        before_context=before,
+        after_context=after,
+    )
 
 
 def fixture_meta(data: dict) -> dict:
@@ -469,8 +489,12 @@ def test_telegram_and_article_fixtures():
 def test_chinese_and_english_complete_rules_are_testable_and_normalised():
     zh = extract_fixture("zh_complete_rules.json")[0]
     assert zh["testability"] == "testable"
-    assert zh["filled_from_context"] is False
-    assert zh["context_fill_range"] is None
+    assert zh["filled_from_context"] is True
+    assert zh["context_fill_range"] is not None
+    assert "stop" in zh["context_fill_parts"]
+    assert zh["field_source"] == "context"
+    assert zh["field_sources"]["stop_rule"]["source"] == "context"
+    assert zh["context"]
     rn = zh["rules_normalised"]
     assert rn["asset"] == "BTC"
     assert rn["timeframe"] == "4h"
@@ -490,7 +514,9 @@ def test_chinese_and_english_complete_rules_are_testable_and_normalised():
 
     en = extract_fixture("en_complete_rules.json")[0]
     assert en["testability"] == "testable"
-    assert en["filled_from_context"] is False
+    assert en["filled_from_context"] is True
+    assert en["field_source"] == "context"
+    assert en["field_sources"]["stop_rule"]["quote"] == "Place a stop loss below the prior low."
     rn_en = en["rules_normalised"]
     assert rn_en["asset"] == "SPY"
     assert rn_en["timeframe"] == "15m"
@@ -528,8 +554,13 @@ def test_partial_rules_fill_from_context_and_keep_quote_exact():
         sentences = split_sentences(data["text"])
         entry_index = next(i for i, s in enumerate(sentences) if entry_needle in s)
         assert claim["quoted_text"] == claim_window(sentences, entry_index), name
-        assert stop_needle not in claim["quoted_text"], name
-        assert target_needle not in claim["quoted_text"], name
+        assert claim["field_source"] == "context", name
+        assert claim["context_fill_quotes"]["stop"], name
+        assert stop_needle in claim["context_fill_quotes"]["stop"], name
+        assert target_needle in (claim.get("target_rule") or "") or any(
+            target_needle in quote for quote in claim["context_fill_quotes"].values()
+        ), name
+        assert claim["field_sources"]["stop_rule"]["source"] == "context", name
         rn = claim["rules_normalised"]
         assert rn["stop_rule"] and rn["stop_rule"]["operator"] == "below", name
         assert rn["target_rule"] and rn["target_rule"]["block"] == "r_multiple", name
@@ -560,18 +591,17 @@ def test_widening_before_quote_fills_only_missing_parts():
         },
     )
     claim = next(c for c in claims if "Buy SPY" in c["quoted_text"])
-    assert claim["testability"] == "testable"
-    assert claim["filled_from_context"] is True
-    assert "stop" in claim["context_fill_parts"]
-    assert "target" in claim["context_fill_parts"]
-    assert "stop loss" not in claim["quoted_text"]
-    assert "2R" not in claim["quoted_text"]
+    assert claim["testability"] == "partly_testable"
+    assert claim["filled_from_context"] is False
+    assert claim["context_fill_parts"] == []
+    assert "stop loss" not in (claim["stop_rule"] or "")
+    assert "2R" not in (claim["target_rule"] or "")
     sentences = split_sentences(text)
     entry_index = next(i for i, s in enumerate(sentences) if "Buy SPY" in s)
     assert claim["quoted_text"] == claim_window(sentences, entry_index)
-    assert claim["context_fill_range"][0] < text.find("First filler")
-    assert claim["rules_normalised"]["stop_rule"]["operator"] == "below"
-    assert claim["rules_normalised"]["target_rule"]["block"] == "r_multiple"
+    assert claim["context_fill_range"] is None
+    assert claim["rules_normalised"]["stop_rule"] is None
+    assert claim["rules_normalised"]["target_rule"] is None
     assert validate_claim(claim) == []
 
 
@@ -598,16 +628,146 @@ def test_fill_only_never_guess_or_overwrite():
             "language": "en",
         },
     )
-    claim = next(c for c in claims if "Buy SPY" in c["quoted_text"])
+    meta = {
+        "channel": "Test",
+        "channel_id": "UC_TEST",
+        "source_type": "video",
+        "source_id": "FILL_ONLY",
+        "source_url": "",
+        "published_at": None,
+        "title": "Fill only",
+        "language": "en",
+    }
+    direct = direct_claim(text, meta, "Buy SPY")
+    assert direct["testability"] == "partly_testable"
+    assert direct["filled_from_context"] is True
+    assert direct["field_source"] == "context"
+    assert direct["context_fill_parts"] == ["stop"]
+    assert direct["field_sources"]["stop_rule"] == {
+        "source": "context",
+        "quote": "Place a stop loss below the prior low.",
+    }
+    claim = next(c for c in claims if "Buy SPY" in c["quoted_text"] and c["stop_rule"])
     assert claim["testability"] == "partly_testable"
-    assert claim["filled_from_context"] is False
-    assert claim["context_fill_range"] is None
-    assert claim["context_fill_parts"] == []
+    assert claim["filled_from_context"] is True
+    assert claim["field_source"] == "context"
+    assert isinstance(claim["context_fill_range"], list)
     rn = claim["rules_normalised"]
     assert rn["target_rule"] is None
     assert "prior low" in rn["stop_rule"]["text"].lower()
     assert "50 ema" not in rn["stop_rule"]["text"].lower()
     assert validate_claim(claim) == []
+
+
+def test_context_field_carries_only_two_sentences_before_and_after():
+    text = (
+        "Opening background one. Opening background two. Opening background three. "
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA and ADX is above 50. "
+        "Place a stop loss below the prior low. Target 2R. "
+        "Distant sentence one. Distant sentence two."
+    )
+    meta = {
+        "channel": "Test",
+        "channel_id": "UC_TEST",
+        "source_type": "video",
+        "source_id": "CONTEXT_RANGE",
+        "source_url": "",
+        "published_at": None,
+        "title": "Context range",
+        "language": "en",
+    }
+    sentences = split_sentences(text)
+    claim = direct_claim(text, meta, "Buy SPY")
+    assert claim["context"] == (
+        "Opening background two. Opening background three. "
+        "Place a stop loss below the prior low. Target 2R."
+    )
+    assert "Opening background one" not in claim["context"]
+    assert "Distant sentence" not in claim["context"]
+    entry_index = next(i for i, s in enumerate(sentences) if "Buy SPY" in s)
+    assert claim["quoted_text"] == claim_window(sentences, entry_index)
+    assert claim["testability"] == "testable"
+    assert claim["filled_from_context"] is True
+    assert claim["field_source"] == "context"
+    assert claim["context_fill_parts"] == ["stop", "target"]
+    assert claim["field_sources"]["stop_rule"] == {
+        "source": "context",
+        "quote": "Place a stop loss below the prior low.",
+    }
+    assert claim["field_sources"]["target_rule"] == {
+        "source": "context",
+        "quote": "Target 2R.",
+    }
+    assert claim["context_fill_quotes"]["stop"] == "Place a stop loss below the prior low."
+    assert claim["stop_rule"] == "Place a stop loss below the prior low."
+    assert validate_claim(claim) == []
+
+
+def test_context_fill_rejects_different_ticker_and_example_trade():
+    meta = {
+        "channel": "Test",
+        "channel_id": "UC_TEST",
+        "source_type": "video",
+        "source_id": "CONTEXT_OTHER",
+        "source_url": "",
+        "published_at": None,
+        "title": "Other trade",
+        "language": "en",
+    }
+    text = (
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA and ADX is above 50. "
+        "For NVDA, place a stop loss below the prior low. Target 2R."
+    )
+    claim = direct_claim(text, meta, "Buy SPY")
+    assert claim["stop_rule"] is None
+    assert claim["target_rule"] is None
+    assert claim["rules_normalised"]["stop_rule"] is None
+    assert claim["filled_from_context"] is False
+    assert claim["context_fill_parts"] == []
+
+    example = (
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA and ADX is above 50. "
+        "For example, place a stop loss below the prior low. Target 2R."
+    )
+    example_claim = direct_claim(example, meta, "Buy SPY")
+    assert example_claim["stop_rule"] is None
+    assert example_claim["target_rule"] is None
+    assert example_claim["filled_from_context"] is False
+    for extracted in extract_claims(example, meta):
+        assert "stop_rule" not in extracted["field_sources"]
+
+
+def test_context_fill_leaves_ambiguous_or_question_fields_missing():
+    meta = {
+        "channel": "Test",
+        "channel_id": "UC_TEST",
+        "source_type": "video",
+        "source_id": "CONTEXT_AMBIGUOUS",
+        "source_url": "",
+        "published_at": None,
+        "title": "Ambiguous context",
+        "language": "en",
+    }
+    ambiguous = (
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA and ADX is above 50, "
+        "with a target at 2R. Place a stop loss below the prior low. "
+        "Place a stop loss below the 50 EMA."
+    )
+    claim = direct_claim(ambiguous, meta, "Buy SPY")
+    assert claim["stop_rule"] is None
+    assert claim["rules_normalised"]["stop_rule"] is None
+    assert "stop" not in claim["context_fill_parts"]
+    assert claim["target_rule"] and "2R" in claim["target_rule"]
+    assert all("stop" not in c["context_fill_parts"] for c in extract_claims(ambiguous, meta))
+
+    question = (
+        "Buy SPY on the 15m chart when price breaks above the 200 EMA and ADX is above 50, "
+        "with a target at 2R. Where should the stop loss be placed?"
+    )
+    question_claim = direct_claim(question, meta, "Buy SPY")
+    assert question_claim["stop_rule"] is None
+    assert question_claim["target_rule"] and "2R" in question_claim["target_rule"]
+    assert "stop" not in question_claim["context_fill_parts"]
 
 
 def test_rules_normalised_schema_validation():
@@ -966,6 +1126,11 @@ def test_runner_incremental_idempotent_and_force(tmp_path: Path):
         "assets",
         "timeframe",
         "quoted_text",
+        "context",
+        "filled_from_context",
+        "context_fill_parts",
+        "field_source",
+        "field_sources_json",
         "testability",
         "testability_rank",
         "confidence",

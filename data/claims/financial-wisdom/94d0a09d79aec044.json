@@ -1,0 +1,93 @@
+{
+  "claim_id": "94d0a09d79aec044",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "28db1603a8cde619",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-swing-trading-strategy-entries-risk-and-watchlists",
+  "published_at": "2026-12-24T11:28:29Z",
+  "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit. Counter-trend longs can also require a faster exit plan because the wider trend is not supportive. No moving average is a guaranteed stop or a universal sell signal.",
+  "context": "If market breadth deteriorates, he may respond more quickly using a shorter timeframe. Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit. No moving average is a guaranteed stop or a universal sell signal. The useful lesson is to decide the management approach before entry and understand why it suits that setup.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit.",
+  "exit_rule": "Counter-trend longs can also require a faster exit plan because the wider trend is not supportive.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11185,
+    11351
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit.",
+  "context_fill_quotes": {
+    "entry_condition": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Counter-trend longs can also require a faster exit plan because the wider trend is not supportive."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

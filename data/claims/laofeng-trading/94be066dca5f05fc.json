@@ -1,0 +1,82 @@
+{
+  "claim_id": "94be066dca5f05fc",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "320a119ec6f5bbd4",
+  "source_url": "https://www.laofengtrading.com/archives/2574",
+  "published_at": "2026-05-17T12:57:26Z",
+  "title": "为什么成熟ICT交易者不需要整天盯盘？90分钟高质量交易流程",
+  "language": "zh-Hans",
+  "quoted_text": "4. 在FVG或Order Block附近执行 当方向、流动性和结构都对齐后 入场区域可以重点关注： Fair Value Gap（FVG） Order Block（订单块） Breaker Block",
+  "context": "在FVG或Order Block附近执行 当方向、流动性和结构都对齐后 Fair Value Gap（FVG） Order Block（订单块）",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "当方向、流动性和结构都对齐后",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1294,
+    1308
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "当方向、流动性和结构都对齐后",
+  "context_fill_quotes": {
+    "entry_condition": "当方向、流动性和结构都对齐后"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "当方向、流动性和结构都对齐后"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "在FVG或Order Block附近执行"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

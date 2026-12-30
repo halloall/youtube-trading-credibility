@@ -1,0 +1,66 @@
+{
+  "claim_id": "da8413d4f922f233",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "d30332cfe56d567e",
+  "source_url": "https://www.stockwe.com/doc/dcio3075e92a",
+  "published_at": "2026-12-29T17:17:58Z",
+  "title": "“大空头“称AI资本开支一年内见顶，却暂不做空英伟达(NVDA)：泡沫已破，时机未到",
+  "language": "zh-Hans",
+  "quoted_text": "但我认为泡沫已经破了 ”他尚未为下跌建仓“我觉得它可能回到顶部附近 甚至创出新高 所以我的意图是做空 但还不是现在 ” 黄仁勋的回归加深而非缓解了他的怀疑",
+  "context": "”他尚未为下跌建仓“我觉得它可能回到顶部附近 甚至创出新高 但还不是现在 ”",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "所以我的意图是做空",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "”他尚未为下跌建仓“我觉得它可能回到顶部附近",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

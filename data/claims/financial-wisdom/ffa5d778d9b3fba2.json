@@ -1,0 +1,96 @@
+{
+  "claim_id": "ffa5d778d9b3fba2",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "2f09dee035403d78",
+  "source_url": "https://www.financialwisdomtv.com/post/breakout-vs-pullback-trading-qullamaggie-martin-luk",
+  "published_at": "2026-12-02T15:21:44Z",
+  "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+  "language": "en",
+  "quoted_text": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade. A support area on a historical chart is not evidence that every touch could have been bought successfully. Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable.",
+  "context": "The useful question is what the trader could observe at the reclaim, before knowing the stock would continue higher. At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade. Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable. The outcome labels belong to the earlier guide and are not independently recalculated here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A support area on a historical chart is not evidence that every touch could have been bought successfully.",
+  "exit_rule": null,
+  "stop_rule": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6831,
+    7190
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade.",
+  "context_fill_quotes": {
+    "stop": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade.",
+    "timeframe": "Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A support area on a historical chart is not evidence that every touch could have been bought successfully."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

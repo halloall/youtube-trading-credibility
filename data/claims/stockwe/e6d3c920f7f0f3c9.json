@@ -1,0 +1,78 @@
+{
+  "claim_id": "e6d3c920f7f0f3c9",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "8687b516802222a4",
+  "source_url": "https://www.stockwe.com/doc/dciob883a2be",
+  "published_at": "2026-12-29T15:58:19Z",
+  "title": "马斯克：星舰未来3至4年单日入轨载荷或超全球全年总和！高盛看好SpaceX(SPCX)再涨60%",
+  "language": "zh-Hans",
+  "quoted_text": "公司此前表示 目标是将发射成本最多降低99% 高盛在周末发布的一份报告中重申对SpaceX股票的买入评级 并维持245美元的12个月目标价 以目前约154.50美元的股价计算 这意味着约60%的潜在上涨空间 分析师没有调整运营预测",
+  "context": "目标是将发射成本最多降低99% 高盛在周末发布的一份报告中重申对SpaceX股票的买入评级 以目前约154.50美元的股价计算 这意味着约60%的潜在上涨空间",
+  "asset_class": "equity",
+  "assets": [
+    "SPCX"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "并维持245美元的12个月目标价",
+  "stop_rule": null,
+  "target_rule": "并维持245美元的12个月目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "目标是将发射成本最多降低99% 这意味着约60%的潜在上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 60.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "99%",
+      "60%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPCX",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 245.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "并维持245美元的12个月目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

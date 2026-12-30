@@ -1,0 +1,77 @@
+{
+  "claim_id": "7f8a5726d4828864",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "c9dda35f4b9a72c9",
+  "source_url": "https://www.financialwisdomtv.com/post/how-i-trade-rules-based-consolidation-breakouts-without-emotion",
+  "published_at": "2026-01-03T17:42:21Z",
+  "title": "Consolidation Breakout Strategy: Rules Without Emotion",
+  "language": "en",
+  "quoted_text": "The trade is triggered when price breaks and closes above resistance. For weekly charts: Entry occurs at the open of the following week To qualify, the breakout must meet all of the following: The breakout candle is a 10-week closing high The breakout move is >5% and <20% versus the prior close The consolidation allows for a sensible stop-loss",
+  "context": "For weekly charts: Entry occurs at the open of the following week The breakout candle is a 10-week closing high The breakout move is >5% and <20% versus the prior close",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The trade is triggered when price breaks and closes above resistance. The breakout candle is a 10-week closing high",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4888,
+    4906
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For weekly charts:",
+  "context_fill_quotes": {
+    "timeframe": "For weekly charts:"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "For weekly charts:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

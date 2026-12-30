@@ -92,6 +92,10 @@
       "type": "string",
       "minLength": 1
     },
+    "context": {
+      "type": "string",
+      "description": "The two sentences before and two sentences after the claim sentence in the same post, kept separately and used only for lookup."
+    },
     "asset_class": {
       "type": [
         "string",
@@ -284,17 +288,54 @@
       ],
       "enum": [
         "quote",
+        "context",
         "post_header",
         null
       ],
-      "description": "Set to quote when a missing field was filled from an explicit creator statement in the stored text around the quote, or post_header when it was read from the post title or a labelled section."
+      "description": "Set to context when a missing field was filled from a same-trade sentence in the two-sentence context, quote when filled from a reviewed explicit creator statement, or post_header when read from the post title or a labelled section."
     },
     "field_source_sentence": {
       "type": [
         "string",
         "null"
       ],
-      "description": "The exact creator sentence kept when a missing field was filled from the quote or its surrounding stored text."
+      "description": "The exact context or reviewed sentence kept when a missing field was filled from context or the stored text."
+    },
+    "context_fill_quotes": {
+      "type": "object",
+      "description": "Map from each field part filled from context to the exact context sentence used as its quote."
+    },
+    "field_sources": {
+      "type": "object",
+      "description": "Per-field provenance map: field name to source and exact quote sentence.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "quote",
+              "context",
+              "post_header",
+              null
+            ]
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
     },
     "missing_field": {
       "type": [

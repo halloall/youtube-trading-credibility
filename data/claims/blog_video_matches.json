@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:21:39+00:00",
+  "generated_at": "2026-12-30T09:27:36+00:00",
   "source": "data/blog/ + data/youtube/ (catalog and transcripts)",
   "rule": "same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15",
   "thresholds": {
@@ -20,7 +20,7 @@
     "posts_checked": 1033,
     "posts_with_text": 1033,
     "posts_with_creator_videos": 174,
-    "videos_with_text": 804,
+    "videos_with_text": 811,
     "pairs_matched": 7,
     "pairs_with_both_testable_claims": 0
   },

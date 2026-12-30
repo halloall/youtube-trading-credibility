@@ -1,0 +1,72 @@
+{
+  "claim_id": "0ea0cfb0c0e85184",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "2f09dee035403d78",
+  "source_url": "https://www.financialwisdomtv.com/post/breakout-vs-pullback-trading-qullamaggie-martin-luk",
+  "published_at": "2026-12-02T15:21:44Z",
+  "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+  "language": "en",
+  "quoted_text": "Does Qullamaggie buy before a breakout? His published guide discusses anticipation but prefers the breakout or opening-range trigger. Anticipation is a different entry rule and should be evaluated separately. Does Martin Luk buy every dip into a moving average? The approach discussed here looks for strength, a planned support area and recovery. A moving-average touch alone is not confirmation.",
+  "context": "His published guide discusses anticipation but prefers the breakout or opening-range trigger. Anticipation is a different entry rule and should be evaluated separately. The approach discussed here looks for strength, a planned support area and recovery. A moving-average touch alone is not confirmation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Does Martin Luk buy every dip into a moving average?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Does Martin Luk buy every dip into a moving average?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

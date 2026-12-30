@@ -27,6 +27,7 @@ CLAIM_FIELDS = (
     "title",
     "language",
     "quoted_text",
+    "context",
     "asset_class",
     "assets",
     "timeframe",
@@ -46,6 +47,8 @@ CLAIM_FIELDS = (
     "context_fill_parts",
     "field_source",
     "field_source_sentence",
+    "context_fill_quotes",
+    "field_sources",
     "rules_normalised",
     "testability",
     "testability_reason",
@@ -59,9 +62,10 @@ CLAIM_FIELDS = (
     "review",
 )
 
-# Light index row: every claim field except the heavy quoted_text, plus the
-# storage channel slug. Full claims are read from the per-claim JSON file.
-INDEX_FIELDS = tuple(f for f in CLAIM_FIELDS if f != "quoted_text") + ("channel_slug",)
+# Light index row: every claim field except the heavy quoted_text/context,
+# plus the storage channel slug. Full claims are read from the per-claim JSON
+# file.
+INDEX_FIELDS = tuple(f for f in CLAIM_FIELDS if f not in ("quoted_text", "context")) + ("channel_slug",)
 
 
 def load_schema() -> dict[str, Any]:

@@ -9,6 +9,7 @@
   "title": "How Gold Higher timeframe Bias is looking....",
   "language": "en",
   "quoted_text": "How Gold Higher timeframe Bias is looking.... will continue the Sell from there with confirmation",
+  "context": "How Gold Higher timeframe Bias is looking....",
   "asset_class": "futures",
   "assets": [
     "GOLD"
@@ -35,8 +36,15 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
+  "field_source": "post_header",
   "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": null,
