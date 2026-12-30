@@ -38,6 +38,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -49,7 +51,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "So what I like to look for is where is liquidity, which we already have it identified here on the monthly high."
+        "text": "So you don't need to worry about writing on there buy side liquidity cuz you already know that that's the high of the month."
       }
     ],
     "stop_rule": null,
@@ -57,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

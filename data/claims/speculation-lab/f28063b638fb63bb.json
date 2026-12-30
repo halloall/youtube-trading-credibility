@@ -45,6 +45,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": null,
@@ -56,7 +58,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "当前等等 以用作交易决策的确认 我们看一个多头例子 比特币的价格 在持续下跌到这个 大周期支撑区域附近的时候"
+        "text": "资金的购买意愿越强烈 这附近存在着大量的能使价格产生 停止行为的买入订单和需求 如果这时候再出现一些"
       }
     ],
     "stop_rule": null,
@@ -73,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

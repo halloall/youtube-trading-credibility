@@ -38,6 +38,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -50,14 +52,6 @@
         "period": null,
         "value": null,
         "text": "So it's three and a half handles lower than this candlesticks high which is the low of this sell sign and balance buy sign in efficiency."
-      },
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "If it were indeed bullish why was it able to close below the inefficiency?"
       }
     ],
     "stop_rule": null,
@@ -65,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

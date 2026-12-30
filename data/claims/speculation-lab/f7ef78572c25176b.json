@@ -44,18 +44,20 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "ES",
     "timeframe": "5m",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "open",
-        "operator": "above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "开盘以后一路往上推 十点前后推进了四千三百三十五上面那块供给区 最高摸到四千三百三十八左右"
+        "text": "剧本是低开以后 看开盘能不能涨回这块供给区 就在那里找做空的机会 九点半开盘 SPY 从前一天收的四百二十九点五四"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

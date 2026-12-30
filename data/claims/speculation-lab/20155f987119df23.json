@@ -47,6 +47,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "ES",
     "timeframe": "5m",
@@ -58,7 +60,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "做也不能加大仓位 止损放在关键价位上面 价格重新站回一百美元上面 或者继续往上创新高 就说明上面没人在卖了"
+        "text": "带着很大的成交量砸下来 这往往是做多的人止损一起被打掉了 是这一波的最后一跌 后面很容易弹回来"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 1.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

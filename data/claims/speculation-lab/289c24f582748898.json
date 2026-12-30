@@ -43,6 +43,8 @@
     "timeframe",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "EURUSD",
     "timeframe": "daily",
@@ -79,6 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

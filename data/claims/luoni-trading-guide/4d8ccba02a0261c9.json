@@ -42,18 +42,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "generic",
         "indicator": null,
-        "operator": "breaks_below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "就需要周线突的这样的打阴线 你再认为跌破 否则没出现 就别想这个事儿 再看一代同样的道理 正在测试前级地点"
+        "text": "那大概率实现是什么 就是在这儿调整 所以本周依然围绕这个支撑位去做 频繁的一些小参微的短线座做多"
       }
     ],
     "stop_rule": null,
@@ -61,6 +63,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

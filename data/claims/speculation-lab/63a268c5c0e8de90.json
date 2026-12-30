@@ -48,18 +48,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "generic",
-        "indicator": null,
+        "block": "pullback",
+        "indicator": "VWAP",
         "operator": null,
         "period": null,
         "value": null,
-        "text": "价格重新站上均价线就走 目标是十日线和二十日线 这类股票通常跌到这两条线就会反弹 而且要一边跌一边平仓"
+        "text": "最后是连涨四天 12 月 8 日开盘又跳空高开百分之十四 冲到这个最高点就掉头往下 股价第一次下跌以后反弹到均价线"
       }
     ],
     "stop_rule": {
@@ -84,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

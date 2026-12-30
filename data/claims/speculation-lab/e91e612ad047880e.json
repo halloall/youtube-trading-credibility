@@ -45,19 +45,13 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "他才买 他发现先跌破开盘区间低点、再涨回来的 成功率更高 开盘区间特别窄 或者成交量特别大的时候"
-      },
       {
         "block": "price_action",
         "indicator": "price",
@@ -89,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

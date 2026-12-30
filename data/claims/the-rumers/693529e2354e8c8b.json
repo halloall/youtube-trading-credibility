@@ -34,24 +34,21 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    20459,
-    22647
-  ],
-  "context_fill_parts": [
-    "timeframe"
-  ],
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "MU",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "It is trading above the 50-day moving average."
       }
@@ -61,6 +58,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

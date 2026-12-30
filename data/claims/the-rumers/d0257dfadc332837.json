@@ -1,0 +1,91 @@
+{
+  "claim_id": "d0257dfadc332837",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "xtN0U-j_4Jc",
+  "source_url": "https://www.youtube.com/watch?v=xtN0U-j_4Jc",
+  "published_at": null,
+  "title": "The One Line Indicator That Flat Out Delivers",
+  "language": "en",
+  "quoted_text": "We just talked about it. We have the classic separation between the current price of the asset and where the 9 EMA is. Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed short, you guessed right. We sold this.",
+  "asset_class": "equity",
+  "assets": [
+    "RKLB"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "But in this case, if you guessed short, you guessed right.",
+  "exit_rule": null,
+  "stop_rule": "Now, the management of this trade becomes that 9 EMA because the stoploss in this case would have to be at the low of day based off of technicals rather than risking that much.",
+  "target_rule": "The target becomes revisitation of that 9 EMA.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21190,
+    23469
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "field_source": "quote",
+  "field_source_sentence": "Now, the management of this trade becomes that 9 EMA because the stoploss in this case would have to be at the low of day based off of technicals rather than risking that much.",
+  "rules_normalised": {
+    "asset": "RKLB",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We have the classic separation between the current price of the asset and where the 9 EMA is."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "text": "Now, the management of this trade becomes that 9 EMA because the stoploss in this case would have to be at the low of day based off of technicals rather than risking that much."
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The target becomes revisitation of that 9 EMA."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

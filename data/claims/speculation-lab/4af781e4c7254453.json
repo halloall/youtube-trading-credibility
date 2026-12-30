@@ -50,26 +50,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "5m",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "结果大多都站不住 活下来的只有Fabio的IVB策略 IVB策略就是开盘区间突破 他说大家认识他"
-      },
-      {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "纽约开盘后的半小时 是一天里成交最多的一场多空之战 先突破哪一边 就说明哪一方赢了这一仗 当天往往会往这边走"
+        "text": "也都是因为这一套 现在他主要拿它定当天的方向 再看大单真实成交了多少 也就是用订单流来挑进场的位置"
       }
     ],
     "stop_rule": {
@@ -94,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

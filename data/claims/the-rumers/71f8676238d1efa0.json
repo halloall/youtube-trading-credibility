@@ -34,34 +34,23 @@
       "80%"
     ]
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    3338,
-    5723
-  ],
-  "context_fill_parts": [
-    "timeframe"
-  ],
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "So, we want to buy assets and continue to buy assets that are trading above the 50-day moving average."
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "If the asset you're trading happens to be below that 50-day moving average, we're going to inverse that relationship."
       }
     ],
     "stop_rule": null,
@@ -69,6 +58,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

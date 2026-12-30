@@ -40,6 +40,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -51,7 +53,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "一个台阶一个台阶慢慢涨 又没多少成交量的不做 因为这种股票买了不会马上赚 只能干等 这么做一点意义都没有"
+        "text": "股票只挑前一天就已经在跟的 隔夜才出新消息 开盘前才看出要大涨的不做 盘中临时冒出来的 也不做"
       }
     ],
     "stop_rule": null,
@@ -59,6 +61,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

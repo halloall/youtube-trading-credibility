@@ -44,18 +44,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "generic",
         "indicator": null,
-        "operator": "breaks_below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "来了一根打印线的一个闪崩 小石头级别 完成了这个地点的跌破 这个地点跌破之后很多人在问能不能追空"
+        "text": "那总之狗币线阶段就是 考虑这个趋势线以及水平支撑位 这一片区做多的计划 你的支损就最少在这"
       }
     ],
     "stop_rule": null,
@@ -63,6 +65,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "1h",
@@ -55,31 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "一小时就成了亏的 15分钟等于把本金亏光了三遍 半神MACD"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
         "text": "他管的是什么时候进场 MACD的柱子能看出长跌的力度 跌的越猛"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "零周下面的柱子就越长 要是价格一次比一次跌的低 柱子却一次比一次短 说明往下杂的力度越来越小 这就叫贝利 比如"
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "2025年2月底 比特币4小时从86000跌到82000又跌到78000 但凌州下面的柱子却一次比一次浅"
       }
     ],
     "stop_rule": {
@@ -95,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

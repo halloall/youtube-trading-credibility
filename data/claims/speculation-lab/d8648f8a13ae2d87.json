@@ -49,35 +49,13 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "AMD",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "VCP 突破 它从前一年 6 月开始整理 第一次就从九十八块五跌到四十四块五 回调了五成多"
-      },
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "VCP 突破 它从前一年 6 月开始整理 第一次就从九十八块五跌到四十四块五 回调了五成多"
-      },
-      {
-        "block": "breakout",
-        "indicator": "high",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "不到一成 最后一次只有六个点 这三次的高点都在八十五附近 这就是突破点 10 月 28 日"
-      },
       {
         "block": "pullback",
         "indicator": null,
@@ -109,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

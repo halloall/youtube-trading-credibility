@@ -43,6 +43,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
@@ -55,14 +57,6 @@
         "period": null,
         "value": null,
         "text": "我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "ATR",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间"
       }
     ],
     "stop_rule": {
@@ -78,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

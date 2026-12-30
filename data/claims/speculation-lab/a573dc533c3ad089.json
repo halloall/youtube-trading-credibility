@@ -45,6 +45,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -52,51 +54,11 @@
     "entry_blocks": [
       {
         "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
-      },
-      {
-        "block": "breakout",
         "indicator": "range",
         "operator": "breaks_above",
         "period": null,
         "value": null,
         "text": "从而获得稳定的收益 真突破做多的首要任务是识别趋势 顺应趋势 能有效增加真突破的概率 接着是识别盘整区间"
-      },
-      {
-        "block": "breakout",
-        "indicator": "level",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "盘整的时间越长 突破的位置越在整理形态的末端 就越对真突破有加成 最后是突破要放量 这三个条件满足"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "是真突破的概率就比较大 这是比特币的日线图表 价格经过长时间的整理后 在旗形末端放量突破 随后就开启了史诗级的大牛市"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "直到现在 这种例子很多 比如这里的盘整时间更长 突破后价格就再也没有回来过 在行情运行一段时间后"
       }
     ],
     "stop_rule": null,
@@ -113,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

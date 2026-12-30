@@ -50,6 +50,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "5m",
@@ -70,6 +72,22 @@
         "period": null,
         "value": null,
         "text": "回落到离箱顶3%以内 或者跌回箱体里都算 有人问过他 除了等回踩 还有什么办法分辨真假突破"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他的回答是没有 对散户来说 这都是概率问题 第二个位置是承接 龙头拉起来以后 途中的小回调叫小分歧"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "龙头大涨一段以后的大回调叫大分歧 价格会来回震荡 走成一个箱体 箱体里面没有确定性就不做 要等价格第二次冲到箱顶没有过去"
       }
     ],
     "stop_rule": {
@@ -94,6 +112,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

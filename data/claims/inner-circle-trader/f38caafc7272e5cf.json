@@ -1,0 +1,60 @@
+{
+  "claim_id": "f38caafc7272e5cf",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "LPOaFOZekf8",
+  "source_url": "https://www.youtube.com/watch?v=LPOaFOZekf8",
+  "published_at": "2026-10-28T14:51:51Z",
+  "title": "NQ Futures Price Action Commentary",
+  "language": "en",
+  "quoted_text": "bearish fair value gap or a bearish inversion fair value gap or a bearish breaker or a volume imbalance or institutional order flow entry drill or a reaper, anything that we would key off of, okay? Uh trade up into that and then candlestick one, two, and three, candlestick four and or five should be a bearish candle.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "order flow entry drill or a reaper, anything that we would key off of, okay?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume",
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

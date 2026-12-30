@@ -38,6 +38,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": "quote",
+  "field_source_sentence": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box.",
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -61,12 +63,23 @@
       "unit": "price",
       "text": "My entry happens right after the next candlestick crosses the high of the first green candlestick and the stop loss is placed slightly below."
     },
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: target/exit.",
-  "confidence": 0.55,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

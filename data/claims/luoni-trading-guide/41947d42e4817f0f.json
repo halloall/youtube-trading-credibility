@@ -42,6 +42,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "ETH",
     "timeframe": "4h",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回"
+        "text": "落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在"
       }
     ],
     "stop_rule": {
@@ -78,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -40,6 +40,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -51,7 +53,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "And if it would have traded to that level there, which is the upper quadrant, I would have added to it."
+        "text": "I want to see it not reach that level, but clear the buy side at that level here."
       }
     ],
     "stop_rule": null,
@@ -68,6 +70,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -41,27 +41,13 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "15m",
     "direction": "both",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "价格回到这里 经常会有反应 先看结构 上涨的时候前一个高点被突破 图上会标 BOS 代表趋势还在"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "要是前一个低点被跌破 会标 CHoCH 趋势就可能要变了 再看位置 上涨的时候只在波段的下半段"
-      },
       {
         "block": "breakout",
         "indicator": "level",
@@ -109,6 +95,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

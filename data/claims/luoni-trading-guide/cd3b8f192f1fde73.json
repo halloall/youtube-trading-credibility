@@ -43,6 +43,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "4h",
@@ -54,7 +56,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "然后近期的空依然是在做的是次趋势的回调 主趋势在哪里 依然是在这里 还是相对偏多的 分清楚自己在什么周期做的什么交易"
+        "text": "等这个位置去做空 然后结果昨天的价格来到之前的小小的组理位 测试一下直接掉下来 现在也是一样"
       }
     ],
     "stop_rule": null,
@@ -62,6 +64,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

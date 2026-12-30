@@ -33,17 +33,30 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1h",
     "direction": null,
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But sometimes, there will be cases where it makes sense to switch to the lower time frame, especially when you have choppy markets, wide ranges, and you want to have a precise entry with a minimal risk and huge reward potential."
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
-  "confidence": 0.3,
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

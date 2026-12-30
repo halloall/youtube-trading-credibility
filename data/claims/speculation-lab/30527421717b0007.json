@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -59,35 +61,11 @@
       },
       {
         "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
-      },
-      {
-        "block": "breakout",
         "indicator": "range",
         "operator": "breaks_above",
         "period": null,
         "value": null,
         "text": "从而获得稳定的收益 真突破做多的首要任务是识别趋势 顺应趋势 能有效增加真突破的概率 接着是识别盘整区间"
-      },
-      {
-        "block": "breakout",
-        "indicator": "level",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "盘整的时间越长 突破的位置越在整理形态的末端 就越对真突破有加成 最后是突破要放量 这三个条件满足"
       }
     ],
     "stop_rule": null,
@@ -95,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

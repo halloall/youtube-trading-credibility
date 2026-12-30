@@ -1,0 +1,67 @@
+{
+  "claim_id": "c59cfa025b01510e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7M56e9O06Ko",
+  "source_url": "https://www.youtube.com/watch?v=7M56e9O06Ko",
+  "published_at": "2026-09-30T00:45:45Z",
+  "title": "NQ December Asian Session Execution 09/29/2026",
+  "language": "en",
+  "quoted_text": "I have this wick consequent encroachment defending me. And the low of Monday's regular trading hours opening range gap low. Here and the upper portion of this buy side imbalance sell side efficiency. There. So, this area this and this.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Here and the upper portion of this buy side imbalance sell side efficiency.",
+  "exit_rule": "Here and the upper portion of this buy side imbalance sell side efficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And the low of Monday's regular trading hours opening range gap low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

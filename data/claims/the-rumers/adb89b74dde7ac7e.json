@@ -40,6 +40,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": "quote",
+  "field_source_sentence": "You sell at the top, you buy at the bottom, stay the hell out of the middle.",
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
@@ -63,12 +65,23 @@
       "unit": "price",
       "text": "So, what I'm going to do here for an example is I'm just going to hit the sell button, and I'm going to take a stop loss and place it slightly above the high of day."
     },
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You sell at the top, you buy at the bottom, stay the hell out of the middle."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: target/exit.",
-  "confidence": 0.55,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

@@ -1,0 +1,67 @@
+{
+  "claim_id": "1bf871158099814a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "SUcRywSry5U",
+  "source_url": "https://www.youtube.com/watch?v=SUcRywSry5U",
+  "published_at": null,
+  "title": "NQ Trading Seek & Destroy Profile Jackson Hole Symposium Day 1",
+  "language": "en",
+  "quoted_text": "And so that'll be next partial. I think um Now we have to just wait and see now. The buy side imbalance sell side efficiency where this created. I want to see that down the support price. In the upper half if it trades down here but I prefer it leave partially unfilled.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The buy side imbalance sell side efficiency where this created.",
+  "exit_rule": "The buy side imbalance sell side efficiency where this created.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I want to see that down the support price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

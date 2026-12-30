@@ -45,6 +45,8 @@
     "stop",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "1m",
@@ -56,7 +58,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "再跟着它第二次往外推 第二步找位置 从这一波起涨的低点 拉到它涨到的最高点 画成交量分布 里面成交特别少、凹进去的那一档"
+        "text": "叫低成交量节点 价格经常会回来补它 做空就反过来 在节点前面一点设一个价格提醒 不提前挂限价单"
       }
     ],
     "stop_rule": {
@@ -81,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

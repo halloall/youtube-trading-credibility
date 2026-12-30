@@ -35,6 +35,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -49,10 +51,21 @@
       "unit": "price",
       "text": "And because of that, I know I'm possibly wrong, so I'm going to close the trade, save the stop loss, reverse, and treat this as the the initial utilization, which is bullish trade fair value gap."
     },
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And because of that, I know I'm possibly wrong, so I'm going to close the trade, save the stop loss, reverse, and treat this as the the initial utilization, which is bullish trade fair value gap."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -40,18 +40,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "open",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "微型纳指的五分钟k线 成交量低于两万手就不能交易 开盘时一根通常都有五万手以上 一般中午前就会跌到两万以下"
+        "text": "进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓"
       }
     ],
     "stop_rule": {
@@ -76,6 +78,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

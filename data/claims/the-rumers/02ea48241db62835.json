@@ -35,17 +35,38 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "short",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if I kind of just move this forward here for a real quick second, you're going to see we have a pretty decent bounce, a nice break of that."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "VWAP",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, my entry would be about right there with a stop slightly under the VWAP."
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.15,
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

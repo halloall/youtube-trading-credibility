@@ -44,19 +44,13 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "对吧 我们在这画一个扩展线 你会发现 第二个已经突破了161.8的扩展位 或者说你认为这被压制"
-      },
       {
         "block": "pullback",
         "indicator": null,
@@ -64,14 +58,6 @@
         "period": null,
         "value": null,
         "text": "底下几个位置 就计业就行了 回了吧 主动能在这儿 所以你要做的就是回调 照支撑去做多 就思路"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "目前来讲 黄金现在还是在横盘调整 横盘调整 没有我们想象的时候在周一的时候 我们看到单一线跌破"
       }
     ],
     "stop_rule": null,
@@ -79,6 +65,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

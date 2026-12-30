@@ -54,18 +54,20 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "主要找成交量大 换手率高 市场最热的币种 其中热度是最重要的 比如有没有热点事件驱动 有没有足够的吸引力"
+        "text": "在第三天的时候 他就开始关注一些相关联的山寨 比如河马 那时候它刚启动 第一天翻了一倍 第二天回调十几个点的时候"
       }
     ],
     "stop_rule": {
@@ -90,6 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

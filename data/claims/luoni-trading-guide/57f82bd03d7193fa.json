@@ -43,18 +43,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "level",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了"
+        "text": "其实都是一个支撑位 那大家怎么进场呢 我建议你啊 如果你只想做一笔的话啊 稍微挂低一点 可以挂这两个地点中间的一些位置"
       }
     ],
     "stop_rule": null,
@@ -62,6 +64,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

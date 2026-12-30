@@ -46,11 +46,21 @@
     "timeframe",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "EURUSD",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就继续下跌创出新低 我们也需要跟随调整斐波纳期的低点 空担的入场位置必须在0.5到0.705这个溢价区间"
+      },
       {
         "block": "breakout",
         "indicator": "price",
@@ -82,6 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

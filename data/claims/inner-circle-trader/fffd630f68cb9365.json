@@ -1,0 +1,66 @@
+{
+  "claim_id": "fffd630f68cb9365",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "L81eMQhmXmc",
+  "source_url": "https://www.youtube.com/watch?v=L81eMQhmXmc",
+  "published_at": null,
+  "title": "How New Students Should Start Part 4 \\ Pillars Of Daily Log Entries",
+  "language": "en",
+  "quoted_text": "And the first fair value gap that forms inside of that 10:00 hour, that's the one you're going to look for. Here, you can see that we have 10:00 a.m. And the very next candle, 10:01, we have a sell side imbalance, buy side inefficiency. So there's a little bit of a gap there. By having this little volume imbalance, you have to know what that is.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And the very next candle, 10:01, we have a sell side imbalance, buy side inefficiency.",
+  "exit_rule": "And the very next candle, 10:01, we have a sell side imbalance, buy side inefficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "By having this little volume imbalance, you have to know what that is."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

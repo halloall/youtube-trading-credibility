@@ -44,16 +44,18 @@
     "stop",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NVDA",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "SanDisk is way, way above the 50-day moving average."
       }
@@ -71,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

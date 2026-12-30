@@ -49,19 +49,13 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "indicator_condition",
-        "indicator": "ADX",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "一样分两批 ADX 要用画面上这个社区版 自带的那个算法不一样 数值低一截 经常过不了五十"
-      },
       {
         "block": "indicator_condition",
         "indicator": "ADX",
@@ -93,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

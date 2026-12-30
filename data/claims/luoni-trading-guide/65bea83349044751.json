@@ -45,26 +45,20 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "被比特币是直接带下来对吧 现在Ethi是完成了修正之后的驱逆线的点破 以及上面的一个正当区间的跌破"
-      },
-      {
-        "block": "price_action",
+        "block": "generic",
         "indicator": null,
-        "operator": "below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "去接更稳妥一些 听明白了 当然你这样的一个情况 现在不要去追空 下面支撑重重追空的话空间比较小"
+        "text": "但是并不影响现在的多头格局 这个高清楚 我们尽量还是保持找支撑做多的一个思路 来再看一下Ethi访"
       }
     ],
     "stop_rule": null,
@@ -72,6 +66,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -52,6 +52,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "1h",
@@ -80,14 +82,6 @@
         "period": null,
         "value": null,
         "text": "这个指标在负三十下面 主线往上穿过信号线 就在穿过的那根收盘进场 止损放在成交量支撑阻力指标标出来的支撑下面"
-      },
-      {
-        "block": "crossover",
-        "indicator": null,
-        "operator": "cross_above",
-        "period": null,
-        "value": null,
-        "text": "一比一先出一半 剩下的拿到它标出来的阻力 比如二零二六年十一月二十五号 比特币一小时上 这个指标在负三十下面金叉了三次"
       }
     ],
     "stop_rule": {
@@ -112,6 +106,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

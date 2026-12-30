@@ -39,6 +39,7 @@
     "timeframe"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
@@ -58,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

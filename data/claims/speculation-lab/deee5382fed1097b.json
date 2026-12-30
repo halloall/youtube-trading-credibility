@@ -45,6 +45,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "EURUSD",
     "timeframe": null,
@@ -56,7 +58,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "也就是价格要先突破盘整区失败 突破未能延续表示动能不强 我们可以再标记出这个突破的发起点 到突破顶点"
+        "text": "这个波段的成交量分布图 第三步是入场 当价格回到低成交量节点的位置 我们可以观察是否有与回归方向一致的主动订单"
       }
     ],
     "stop_rule": {
@@ -81,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

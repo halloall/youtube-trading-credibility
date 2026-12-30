@@ -42,26 +42,20 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "先找多单 要是价格冲过了这里 就按后面说的突破来做 这些区域要等价格从远处打过来才用 前几天刚到过的还没走远的那种就不用"
-      },
-      {
-        "block": "price_action",
-        "indicator": "value_area",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "比如 8 月 9 日 美油在七十七块 上周价值区的上沿就在头顶 前几天刚到过 就不用 他会等价格涨到上面八十五块五三的老位置"
+        "text": "再在那儿做空 第二步是画方框 这用的是他导师汤姆的 PbD 方法 价格走到区域 就切到十五分钟图"
       }
     ],
     "stop_rule": {
@@ -86,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

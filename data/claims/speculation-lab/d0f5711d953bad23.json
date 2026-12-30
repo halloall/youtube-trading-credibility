@@ -38,6 +38,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -50,14 +52,6 @@
         "period": null,
         "value": null,
         "text": "满足这些条件 就可以在下一日k线的开盘价入场 作多我们打开吹定位 有下方的拍按编辑器 在脚本中"
-      },
-      {
-        "block": "price_action",
-        "indicator": "high",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "首先是要设定外包线的基本条件 也就是当前k 线的最高价要高于前一根 k线的最高价 同时 最低价也要低于前一根的最低价"
       }
     ],
     "stop_rule": {
@@ -82,6 +76,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

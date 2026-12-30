@@ -1,0 +1,67 @@
+{
+  "claim_id": "8a3bc134d5f4484d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "I7fIf1eEz0w",
+  "source_url": "https://www.youtube.com/watch?v=I7fIf1eEz0w",
+  "published_at": "2026-09-30T00:19:18Z",
+  "title": "NQ December Commentary 09/29/2026",
+  "language": "en",
+  "quoted_text": "Okay, and I think we're going to try to get above this area here. So, we have clean level. There's buy side there. So, I think we're going to explore Monday's regular trading hours opening range gap. Uh I'd like to see it trade to consequent encroachment and how we trade there, if it can get there at all.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "There's buy side there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I think we're going to explore Monday's regular trading hours opening range gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

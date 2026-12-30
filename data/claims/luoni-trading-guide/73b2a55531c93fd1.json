@@ -45,27 +45,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "然后完成突破 你就继续往上看 就这么简单啊 来再看一下 Near这个产品整体方向还是一样 这一波力度非常强"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "对吧 我们在这画一个扩展线 你会发现 第二个已经突破了161.8的扩展位 或者说你认为这被压制"
-      },
       {
         "block": "pullback",
         "indicator": null,
@@ -80,6 +66,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

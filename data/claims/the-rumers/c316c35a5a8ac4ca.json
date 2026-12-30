@@ -34,24 +34,29 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    7078,
-    9407
-  ],
-  "context_fill_parts": [
-    "timeframe"
-  ],
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "AMZN",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "open",
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": 50.0,
+        "value": null,
+        "text": "Now, again, the exact same charts with the exact same opening looking absolutely identical, but without the context of that 50-day moving average and understanding that dips will be bought in most cases, and bulls are in control of assets that are trading above the 50-day moving average."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "Now, again, the exact same charts with the exact same opening looking absolutely identical, but without the context of that 50-day moving average and understanding that dips will be bought in most cases, and bulls are in control of assets that are trading above the 50-day moving average."
       }
@@ -61,6 +66,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -45,19 +45,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "这只股票又涨了四成 第二笔是突破 二零二四年 11 月的 SOFI 它先从七块涨到十一块上下"
-      },
       {
         "block": "price_action",
         "indicator": "open",
@@ -89,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -46,19 +46,13 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "both",
     "entry_blocks": [
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "在之前发布的半神MACD指标工具 中也同样可以设置自动标记 需要调整指标设置里的Noise"
-      },
       {
         "block": "divergence",
         "indicator": null,
@@ -106,6 +100,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

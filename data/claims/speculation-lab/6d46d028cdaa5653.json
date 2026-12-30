@@ -48,6 +48,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "daily",
@@ -59,7 +61,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "上的 成交量分布指标能直接画出来 纳指期货的一天 是纽约时间晚上六点到第二天下午五点 夜盘也算在里面"
+        "text": "价格涨出前一天的价值区 一直涨到的最高点就是结构高点 后面做多最远只看到这里 结构低点要从涨出价值区的那根"
       }
     ],
     "stop_rule": {
@@ -84,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

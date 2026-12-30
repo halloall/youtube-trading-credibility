@@ -47,18 +47,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "重大合同的 签订突破性与颠覆性的技术 新的解决方案等等 这些都是经常 可能推动股价上涨的关键因素"
+        "text": "到最后只需要关注最有潜力的几个 等待合适的入场机会 这是我们的第二步 等价格出现特定的波动收缩模式"
       }
     ],
     "stop_rule": {
@@ -74,6 +76,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -44,6 +44,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -51,35 +53,11 @@
     "entry_blocks": [
       {
         "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "还要看盘中 等的有两种情况 一种是低开以后由跌转涨 另一种是先跌破一个支撑位 很快又收回来"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "还要看盘中 等的有两种情况 一种是低开以后由跌转涨 另一种是先跌破一个支撑位 很快又收回来"
-      },
-      {
-        "block": "breakout",
         "indicator": "level",
         "operator": "breaks_below",
         "period": null,
         "value": null,
         "text": "支撑位 就是之前跌到这儿总有人买的价位 后面这种买进去 止损就放在当天的最低点 跌破了就认错"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "另外股价在一个价位下面横了很久 突破以后连着几天都守得住 盘中再往上冲 他也会买 找到买点以后"
       }
     ],
     "stop_rule": {
@@ -95,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

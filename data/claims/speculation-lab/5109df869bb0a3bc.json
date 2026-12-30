@@ -42,19 +42,13 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "收敛幅度越小越好 最后是在小级别的15分钟图表 去找起稳拐点 做突破做突破是做突破的结构 而不是做突破点位"
-      },
       {
         "block": "breakout",
         "indicator": "high",
@@ -86,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

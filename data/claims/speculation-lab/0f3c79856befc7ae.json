@@ -47,35 +47,13 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "divergence",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "当价格出现新高 但是RSI和成交量却越来越小 就表示市场超买后"
-      },
       {
         "block": "divergence",
         "indicator": null,
@@ -115,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

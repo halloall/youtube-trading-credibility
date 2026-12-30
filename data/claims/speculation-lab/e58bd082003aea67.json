@@ -42,6 +42,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "XRP",
     "timeframe": "daily",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价"
+        "text": "空单止盈就是在外包线的最低价 第二种是风险回报比止盈 策略计算的是开仓点到止损价的距离是风险"
       }
     ],
     "stop_rule": {
@@ -78,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

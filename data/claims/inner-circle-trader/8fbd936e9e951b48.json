@@ -38,19 +38,13 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "And there's a countdown to candle close over here."
-      },
       {
         "block": "price_action",
         "indicator": "open",
@@ -65,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

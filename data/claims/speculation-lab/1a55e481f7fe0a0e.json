@@ -44,27 +44,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
-      },
       {
         "block": "breakout",
         "indicator": "low",
@@ -104,6 +90,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

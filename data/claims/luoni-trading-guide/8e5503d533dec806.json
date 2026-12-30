@@ -1,0 +1,106 @@
+{
+  "claim_id": "8e5503d533dec806",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "QfpiveDGJTk",
+  "source_url": "https://www.youtube.com/watch?v=QfpiveDGJTk",
+  "published_at": null,
+  "title": "9月10日-黄金反复试探趋势线，今晚PPI见分晓！",
+  "language": "zh-Hans",
+  "quoted_text": "然后下一个养现吧 这几根阴线补完 然后同样不要认为突破 明白了啊 然后因为前期这个阴线 这个高点在这 然后有一个小十字型 看又回落 这个地方在小十突回看到这里 有一个突破回彩的小动作啊 然后在四小时的下一根 在这一根就是明确的突破信号了 明白了 当然在日线图级别我们说了 前一根结束之后要当下一根阳线 对吧 那昨天这个阳线就是明确的日线突破 懂了吧 所以线阶段的原有就相对偏多一些了 明确信号之后你直接追多 现在就是浮营 对吧 如果没追进场 看看有没有机会给你这个回查 别去猜这个空 如果给了这个灰蚕在这儿",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "现在就是浮营 对吧 如果没追进场 看看有没有机会给你这个回查 别去猜这个空 如果给了这个灰蚕在这儿",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    678,
+    2007
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "然后下一个养现吧 这几根阴线补完 然后同样不要认为突破 明白了啊 然后因为前期这个阴线 这个高点在这"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "然后有一个小十字型 看又回落 这个地方在小十突回看到这里 有一个突破回彩的小动作啊 然后在四小时的下一根"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "在这一根就是明确的突破信号了 明白了 当然在日线图级别我们说了 前一根结束之后要当下一根阳线"
+      },
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "对吧 那昨天这个阳线就是明确的日线突破 懂了吧 所以线阶段的原有就相对偏多一些了 明确信号之后你直接追多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 90.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "啊真的完成了这个动作之后 我可以直接很负责人的告诉你啊 前期高点 好吧下一目标或者说 百分之八九十的概率是挡不住的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

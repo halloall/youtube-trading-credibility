@@ -49,6 +49,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -61,46 +63,6 @@
         "period": null,
         "value": null,
         "text": "要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟"
-      },
-      {
-        "block": "divergence",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手"
-      },
-      {
-        "block": "divergence",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
       }
     ],
     "stop_rule": {
@@ -125,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

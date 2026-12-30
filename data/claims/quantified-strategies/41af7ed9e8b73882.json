@@ -41,6 +41,7 @@
     "timeframe"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "weekly",
@@ -69,6 +70,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

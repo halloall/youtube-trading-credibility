@@ -33,6 +33,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -46,12 +48,14 @@
       "period": null,
       "value": null,
       "unit": null,
-      "fraction": 1.0,
-      "text": "Because all we're really going to be doing here is we're just looking to buy into weakness on strong assets and sell into strength on weak assets."
+      "fraction": null,
+      "text": "and sell into strength on weak assets."
     }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

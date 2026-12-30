@@ -50,27 +50,13 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "ETH",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "第三步是看位置 5月17日见高零点零五六五以后 PEOPLE回调了四天 这是它拉起来以后的第一次小分歧"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "5月20日和21日 价格两次踩到零点零四二都没有跌破 不再创新低 拐点就出来了 5月21日晚上10点"
-      },
       {
         "block": "pullback",
         "indicator": null,
@@ -102,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

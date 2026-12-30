@@ -44,18 +44,20 @@
     "stop",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "indicator_condition",
-        "indicator": "ATR",
+        "block": "generic",
+        "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "第二天一开盘就空 直损 改成放在外包线的最低价下面 再多留一个ATR ATR就是过去14天里"
+        "text": "先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

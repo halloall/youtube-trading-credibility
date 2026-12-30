@@ -45,6 +45,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -56,23 +58,7 @@
         "operator": "breaks_below",
         "period": null,
         "value": null,
-        "text": "测试区域是否反弹几个 然后特意跟大家抢掉这里的跌破 不要去追空 下方空间是比较有限的 还是稍微忍耐一下"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
         "text": "然后现阶段的这个地方可能会多次测试 甚至是跌破 不用太在意 跌破之后也是不太建议追空 等到下面这儿去做多会好一点"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "再往上突破 这样的一个流程 没看懂的多看几遍 多看几遍 我还看不懂 你就算拉倒吧 咱们可能没什么缘分了"
       }
     ],
     "stop_rule": null,
@@ -89,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

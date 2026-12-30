@@ -35,26 +35,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "both",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "短期内一小时级别 价格就是已经给自己框出了一个震荡区间了 然后下面这个地点 对吧 再往下这个地点"
-      },
-      {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "你就往下看就行了 跌破就往下看 一个区间一个区间走 现在在这个区间 跌破就是这个区间 再往下这个区间"
+        "text": "非常轻松了 这个就是春宋的一个行情 然后今天也是一样 如果再往上去测试到前高站 依然有做空的机会"
       }
     ],
     "stop_rule": null,
@@ -62,6 +56,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

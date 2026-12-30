@@ -44,27 +44,13 @@
     "target_or_exit",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "到了六月初 一根放量的大阳线冲上来 成交额远远超过五百亿韩元 收盘离压力线只差一点 第二天收了一根阴线"
-      },
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "不过看到机构 外资都在卖 所以不买 再下一天又是一根阴线 收在二十二万七千五 还在五日线和一百二十日线上面"
-      },
       {
         "block": "breakout",
         "indicator": "price",
@@ -96,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

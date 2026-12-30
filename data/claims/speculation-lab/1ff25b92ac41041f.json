@@ -50,6 +50,8 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
@@ -62,14 +64,6 @@
         "period": null,
         "value": null,
         "text": "有三种入场方式比较好用 第一种是突破加仓 震荡行情一定不能做 要找到长时间震荡的区间 等放量突破后再开舱"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "滚仓 第三种是从最低点反弹至少20%以上 经过长期盘整后 放量突破4小时 或日线VGAS通道的时候"
       }
     ],
     "stop_rule": {
@@ -94,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

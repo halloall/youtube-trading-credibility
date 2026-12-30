@@ -43,35 +43,13 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "divergence",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "当价格出现新高 但是RSI和成交量却越来越小 就表示市场超买后"
-      },
       {
         "block": "divergence",
         "indicator": null,
@@ -87,14 +65,6 @@
         "period": null,
         "value": null,
         "text": "动力也开始减弱 持续买入的资金开始减少 这种背离状态出现后 价格出现反转的概率就比较高 当K线的收盘价跌破趋势线"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "各位不能开多指标的 可以在TradingView的指标搜索栏搜半神MACD的全称 指标内有5条均线合成一个的均线指标"
       }
     ],
     "stop_rule": null,
@@ -111,6 +81,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

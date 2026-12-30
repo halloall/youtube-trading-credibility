@@ -44,6 +44,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -56,14 +58,6 @@
         "period": null,
         "value": null,
         "text": "所以止损在进场前就定死 到了就走 不在单子里讨价还价 判断跌没跌破 他也是看收盘价 不看盘中"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "因为盘中价格常常会扎穿这条线又弹回来 这不算真的跌破 影线扎下去可以 但收盘收下去就不行 收下去这一刻起就当这条线已经破了"
       }
     ],
     "stop_rule": {
@@ -88,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -47,6 +47,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -67,14 +69,6 @@
         "period": null,
         "value": null,
         "text": "大的那一段都拿住了 再看二零二五年四小时的两笔 七月初价格回到隧道 十万五千九进场 下一根就跌破了隧道"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走"
       }
     ],
     "stop_rule": {
@@ -99,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -43,6 +43,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -55,6 +57,14 @@
         "period": null,
         "value": null,
         "text": "我们拉了个肺部那些回调线 价格在测试23.6回调位 也是前期高点这的时候现在被压制 这个地方没有出现大洋线冲上去"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果大洋线冲上去 你是直接追多的 反而是测试之后回调 回調我們從這一段拉了一個費幫大企回調線"
       }
     ],
     "stop_rule": null,
@@ -62,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

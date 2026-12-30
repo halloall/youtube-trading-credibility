@@ -49,19 +49,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "但绝大多数人都做不到 进入策略的第一步 是要先搞懂这张滚仓收益表格 假如从比特币突破5万美金开始"
-      },
       {
         "block": "price_action",
         "indicator": null,
@@ -93,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

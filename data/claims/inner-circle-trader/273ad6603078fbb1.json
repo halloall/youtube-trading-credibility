@@ -1,0 +1,58 @@
+{
+  "claim_id": "273ad6603078fbb1",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2H_qpeIp2rY",
+  "source_url": "https://www.youtube.com/watch?v=2H_qpeIp2rY",
+  "published_at": null,
+  "title": "Nasdaq Futures Trade Review & Commentary - July 22, 2026",
+  "language": "en",
+  "quoted_text": "Look how fast this choppy falls. It's wonderful. So, from this entry up here, riding all the way down to the level I told you we would reach for overnight and the last 2 days, which is Monday's regular trading hours opening range gap consequent encroachment midpoint level. And I used this low and then I split that old consequent encroachment level at 28,998.25. That's this red line here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": "So, from this entry up here, riding all the way down to the level I told you we would reach for overnight and the last 2 days, which is Monday's regular trading hours opening range gap consequent encroachment midpoint level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

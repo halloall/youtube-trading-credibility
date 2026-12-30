@@ -52,6 +52,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -63,7 +65,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "阻力或者支撑是一个统称 比如结构位、供给需求区、斐波那契 回撤线、趋势线、前高前低附近等等"
+        "text": "这些区域都有很多 资金依据这些位置做单 这里存在着非常多 的买入挂单和主动 多单"
       }
     ],
     "stop_rule": {
@@ -88,6 +90,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

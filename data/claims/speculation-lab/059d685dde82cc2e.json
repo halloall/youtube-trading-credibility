@@ -47,6 +47,8 @@
     "timeframe",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -58,7 +60,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "顶部高潮的单日波动幅度极大 同时成交量必须递增 并在顶部出现天亮 说明多投资金已经在高点挤满"
+        "text": "他要经常交易那些单日成交量几亿 甚至十几 二十亿股的低价小市值股票 这种想做空 就必须在顶部爆出天亮的成交量"
       }
     ],
     "stop_rule": null,
@@ -75,6 +77,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

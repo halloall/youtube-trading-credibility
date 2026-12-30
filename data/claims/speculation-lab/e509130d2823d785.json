@@ -42,6 +42,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "1m",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "第一波回落没碰到低成交量节点 照规则 这一笔根本挂不上 价格接着冲出第二波 他对这一段重新画了成交量分布"
+        "text": "价格回到这里 一根一分钟 K 线上打出一个很大的绿色买单气泡 他等这根 K 线走完 在两万一千八百零五做多一手"
       }
     ],
     "stop_rule": {
@@ -78,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

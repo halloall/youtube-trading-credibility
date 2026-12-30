@@ -33,18 +33,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "low",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "Now we want to see acceleration below this low."
+        "text": "We want to see it get real real heavy and draw down into the next level in that daily buy side and sell side inefficiency, the gray shaded area on the daily chart."
       }
     ],
     "stop_rule": null,
@@ -52,6 +54,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

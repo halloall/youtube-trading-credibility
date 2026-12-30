@@ -43,6 +43,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -54,7 +56,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "你也可以在一些重要阻力位置找一个合适的空头仓位 算一下可能止损和可能止盈的位置 等价格到位之后再入场"
+        "text": "再进行操作 比如如果止损真的愿意放到两万 那等价格三万四万的时候再入场 止损就更小"
       }
     ],
     "stop_rule": {
@@ -79,6 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

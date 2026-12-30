@@ -11,34 +11,34 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-29" data-tested-claims="63">Scorecard computed on <strong>2026-12-29</strong> · <strong>63</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-30" data-tested-claims="67">Scorecard computed on <strong>2026-12-30</strong> · <strong>67</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Algomatic Trading Database</h1>
-<p><span class="badge badge-gray">gray</span></p>
-<p class="band-wording">Gray = too little data, so no verdict.</p>
+<p><span class="badge badge-black">black</span></p>
+<p class="band-wording">Black = not recommended.</p>
 <dl class="stats">
-<div><dt>Score (5 bp headline)</dt><dd>24.39</dd></div>
-<div><dt>Band (5 bp headline)</dt><dd><span class="badge badge-gray">gray</span></dd></div>
-<div><dt>Score (2 bp)</dt><dd>33.43</dd></div>
-<div><dt>Band (2 bp)</dt><dd><span class="badge badge-gray">gray</span></dd></div>
-<div><dt>Tested claims</dt><dd>2</dd></div>
-<div><dt>Total trades</dt><dd>807</dd></div>
+<div><dt>Score (5 bp headline)</dt><dd>13.31</dd></div>
+<div><dt>Band (5 bp headline)</dt><dd><span class="badge badge-black">black</span></dd></div>
+<div><dt>Score (2 bp)</dt><dd>19.78</dd></div>
+<div><dt>Band (2 bp)</dt><dd><span class="badge badge-black">black</span></dd></div>
+<div><dt>Tested claims</dt><dd>3</dd></div>
+<div><dt>Total trades</dt><dd>1295</dd></div>
 <div><dt>Winning claims</dt><dd>0</dd></div>
 </dl>
-<p class="reason"><strong>Band reason (5 bp headline):</strong> Gray: 2 tested claims (minimum 3) and 807 total trades (minimum 100) are too small a sample.</p>
-<p class="reason"><strong>Band reason (2 bp optimistic):</strong> Gray: 2 tested claims (minimum 3) and 807 total trades (minimum 100) are too small a sample.</p>
-<p class="defaults-note">Default interpretations: 2 of 2 tested claims use defaults.</p>
-<p class="small-sample">Fewer than 5 tested claims: this band rests on 2 tested claims.</p>
+<p class="reason"><strong>Band reason (5 bp headline):</strong> Black: score 13.31 is below the 40 black threshold across 3 tested claims and 1295 trades after a 5-point duplicate-rule penalty.</p>
+<p class="reason"><strong>Band reason (2 bp optimistic):</strong> Black: score 19.78 is below the 40 black threshold across 3 tested claims and 1295 trades after a 5-point duplicate-rule penalty.</p>
+<p class="defaults-note">Default interpretations: 2 of 3 tested claims use defaults.</p>
+<p class="small-sample">Fewer than 5 tested claims: this band rests on 3 tested claims.</p>
 <section class="forward-returns" id="forward-track-record">
 <h2>Forward track record (separate evidence)</h2>
 <p class="muted">The backtest band and the forward band are separate evidence; a red forward band on a gray backtest channel is not a recommendation. Forward band: gray when there are fewer than 30 scored calls, red when the mean excess return is above 0 and the hit rate is at least 50%, black otherwise.</p>
 <div class="table-wrap"><table class="forward-bands">
 <thead><tr><th>Horizon</th><th class="num">Sample size (n)</th><th class="num">Hit rate</th><th class="num">Mean excess return</th><th>Forward band</th><th>Backtest band</th></tr></thead><tbody>
-<tr><td>1 week (5 trading days)</td><td class="num">n=31</td><td class="num">71.0%</td><td class="num">+0.00%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-gray">gray</span></td></tr>
-<tr><td>1 month (21 trading days)</td><td class="num">n=30</td><td class="num">66.7%</td><td class="num">-0.45%</td><td><span class="badge badge-black">black</span></td><td><span class="badge badge-gray">gray</span></td></tr>
-<tr><td>1 quarter (63 trading days)</td><td class="num">n=24</td><td class="num">70.8%</td><td class="num">-1.98%</td><td><span class="badge badge-gray">gray</span><br><span class="muted">n=24 &lt; 30</span></td><td><span class="badge badge-gray">gray</span></td></tr>
-<tr><td>1 year (252 trading days)</td><td class="num">n=13</td><td class="num">84.6%</td><td class="num">+10.70%</td><td><span class="badge badge-gray">gray</span><br><span class="muted">n=13 &lt; 30</span></td><td><span class="badge badge-gray">gray</span></td></tr>
+<tr><td>1 week (5 trading days)</td><td class="num">n=31</td><td class="num">71.0%</td><td class="num">+0.00%</td><td><span class="badge badge-red">red</span></td><td><span class="badge badge-black">black</span></td></tr>
+<tr><td>1 month (21 trading days)</td><td class="num">n=30</td><td class="num">66.7%</td><td class="num">-0.45%</td><td><span class="badge badge-black">black</span></td><td><span class="badge badge-black">black</span></td></tr>
+<tr><td>1 quarter (63 trading days)</td><td class="num">n=24</td><td class="num">70.8%</td><td class="num">-1.98%</td><td><span class="badge badge-gray">gray</span><br><span class="muted">n=24 &lt; 30</span></td><td><span class="badge badge-black">black</span></td></tr>
+<tr><td>1 year (252 trading days)</td><td class="num">n=13</td><td class="num">84.6%</td><td class="num">+10.70%</td><td><span class="badge badge-gray">gray</span><br><span class="muted">n=13 &lt; 30</span></td><td><span class="badge badge-black">black</span></td></tr>
 </tbody></table></div>
 </section>
 <h2>Tested rules</h2>
@@ -83,6 +83,25 @@
 <td><a href="../strategies/72f7f1619a73a26d.html">Rule card</a></td>
 </tr>
 <tr>
+<td>Strategy #4: A Mean-Reversion Strategy Using Linear Regression<br><span class="muted">acac1e17008be39c</span><br><span class="muted">1 rule, said in 1 video</span></td>
+<td>ES</td>
+<td>1d</td>
+<td class="num">488</td>
+<td class="num">25.8%</td>
+<td class="num">0.47</td>
+<td class="num">-72.17%</td>
+<td class="num">72.17%</td>
+<td class="num">2.5%</td>
+<td class="num">8.26</td>
+<td class="num">-63.66%</td>
+<td class="num">0.54</td>
+<td class="num">2.5%</td>
+<td class="num">10.48</td>
+<td>mixed</td>
+<td>Counted; failed (total return is not above 0)</td>
+<td><a href="../strategies/acac1e17008be39c.html">Rule card</a></td>
+</tr>
+<tr>
 <td>If I Started Algo Trading From Zero in 2027<br><span class="muted">59e8a56be6858dfd</span><br><span class="muted">1 rule, said in 1 video</span></td>
 <td>SPY</td>
 <td>1d</td>
@@ -107,7 +126,9 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Rule source</th><th>Blocker</th><th>Why it is blocked</th><th>Needed data</th><th>Rule card</th></tr></thead><tbody>
 <tr><td>Strategy #3: Beat the FTSE 100 with 4 Simple Rules?<br><span class="muted">3122c5dca91047d0</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule uses ProRealCode&#x27;s RSI Divergence indicator with settings [3, 40, 70, 20]; the stored article and quote do not define the divergence plot, pivot lookback or +/-1 exit signal (the code block is absent), so the generic rsi_divergence block (which needs an explicit lookback and RSI period) cannot be configured honestly.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>Strategy #4: A Mean-Reversion Strategy Using Linear Regression<br><span class="muted">4bf8aad438234c1b</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>No existing backtest exit condition matches the claim target rule (no indicator).</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>3 Free Trading Strategies You Can Use Right Now<br><span class="muted">4db51ce26cac1524</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>rule</td><td>Extracted text is a bullet summary with no numeric entry, exit, stop or timeframe.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
+<tr><td>Strategy #3: Beat the FTSE 100 with 4 Simple Rules?<br><span class="muted">6048d8676eb68e39</span></td><td>FTSE</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule needs indicator(s) the existing backtest engine does not support: RSI.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins<br><span class="muted">6bfc9527805424f0</span></td><td>GOLD</td><td>1d</td><td>quoted</td><td>rule</td><td>Engine now has Hull MA and MACD histogram-hook blocks, but the full stored post does not state the HMA period, the MACD fast/slow/signal values or the histogram pullback length; it only says to &#x27;consider optimizing the MACD and Hull MA periods&#x27; and omits the code block. Choosing values would guess, so the spec stays blocked.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>3 Free Trading Strategies You Can Use Right Now<br><span class="muted">8fa4366805a035b1</span></td><td>GOLD</td><td>1d</td><td>quoted</td><td>rule</td><td>Quote is a high-level summary of the linear-regression hook strategy with no numeric period, exit level or stop; the detailed Strategy #4 spec (72f7f1619a73a26d) carries the numeric rule.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>
 <tr><td>Strategy #3: Beat the FTSE 100 with 4 Simple Rules?<br><span class="muted">ab029c390a2674bd</span></td><td>QQQ</td><td>1d</td><td>quoted</td><td>indicator</td><td>Rule uses ProRealCode&#x27;s RSI Divergence indicator with settings [3, 40, 70, 20]; the stored article and quote do not define the divergence plot, pivot lookback or +/-1 exit signal (the code block is absent), so the generic rsi_divergence block (which needs an explicit lookback and RSI period) cannot be configured honestly.</td><td>—</td><td><span class="muted">No rule card</span></td></tr>

@@ -40,7 +40,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
-  "field_source": null,
+  "field_source": "quote",
+  "field_source_sentence": "To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments.",
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -56,12 +57,23 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: exit or stop.",
-  "confidence": 0.55,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

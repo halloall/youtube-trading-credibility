@@ -35,19 +35,13 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "value_area",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "再看空单七月二十八日 纳指已经连着跌了好几天 价值区一天比一天低 开盘前价格在零伽马线两万八千一百四十下面是负伽马"
-      },
       {
         "block": "price_action",
         "indicator": "high",
@@ -87,6 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

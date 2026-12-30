@@ -47,19 +47,13 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "5m",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "low",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格"
-      },
       {
         "block": "price_action",
         "indicator": "SUPPORT_RESISTANCE",
@@ -91,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

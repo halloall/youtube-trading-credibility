@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "Navigating High Resistance Liquidity Run Conditions",
   "language": "en",
-  "quoted_text": "I got you covered. Okay? And obviously the best case scenario would be to see it go up to Monday London session relative equal highs that buy side. Uh but I'm going to take off Um let's take off five just below that midnight opening price. Okay, so that's that and now we close above so I can rule this out to cut costs.",
+  "quoted_text": "I'm going to teach you this later in the afternoon. So, don't worry about that. I got you covered. Okay? And obviously the best case scenario would be to see it go up to Monday London session relative equal highs that buy side.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -33,34 +33,21 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "open",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "Uh but I'm going to take off Um let's take off five just below that midnight opening price."
-      },
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "Okay, so that's that and now we close above so I can rule this out to cut costs."
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.1,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

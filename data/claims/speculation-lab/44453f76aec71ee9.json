@@ -47,6 +47,8 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
@@ -59,14 +61,6 @@
         "period": null,
         "value": null,
         "text": "半天就打了止损 它越跌 柱子越浅 跌到七万八千多的时候 第三个波谷出来了 变成了三背离 这次八万四千进场"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "ATR",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "它算的是最近十四根 K 线 平均每根上下晃了多少 只看波动 不管涨跌 比如四小时的 ATR"
       }
     ],
     "stop_rule": {
@@ -91,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

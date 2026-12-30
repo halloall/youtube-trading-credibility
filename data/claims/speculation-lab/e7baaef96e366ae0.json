@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底",
   "language": "zh-Hans",
-  "quoted_text": "而且盈利空间非常大 可以看到最后一次出现的阶段高点在九万五千以上 这个信号如果抓住 能吃到很大一波空单利润 接着说中长线策略 中长线和短线的账户一定要分开 这样不仅有利于拿住中长线订单 短期机会出现的时候也更容易变换思路 这样资产分仓管理也更容易操作 不要用一个账户 最好申请不同的账号 短线账户就做低倍杠杆合约 短线账户资金增多后 要把一部分再放到中长线账户或者提现 钱只有提出来才是自己的 中长线订单对心态的影响比较大 比如在比特币一万美金的多单和六万美金的多单 现在拿在手里的心情就完全不一样 当市场出现危险信号的时候",
+  "quoted_text": "所以这附近会有大量的订单去阻止价格 看一个多头的例子 价格大幅偏离EMA一四四一六九的Vegas通道后 又因为某些原因忽然下跌 快速的向下打到通道位置附近 这时候价格很容易止跌 尤其是第一次打到这个位置 这种订单达到一定利润后不要贪心 快进快出是比较好的选择 瞬时利润能有5%以上就比较可观 毕竟很多人都会加杠杆 10倍杠杆就是50%的收益 再看一个空头的例子 价格跌破Vegas通道后开始下跌 逐渐大幅偏离了通道 当价格突然快速反弹 第一次接近Vegas通道的时候 就很容易遇阻回落 不过可以看到这次价格打入的比较深",
   "asset_class": "crypto",
   "assets": [
     "BTC"
@@ -23,20 +23,25 @@
   "risk_rule": null,
   "filters": [],
   "costs_mentioned": false,
-  "claimed_result": "而且盈利空间非常大 可以看到最后一次出现的阶段高点在九万五千以上 这个信号如果抓住 能吃到很大一波空单利润 这样资产分仓管理也更容易操作 不要用一个账户 最好申请不同的账号 短线账户就做低倍杠杆合约",
+  "claimed_result": "又因为某些原因忽然下跌 快速的向下打到通道位置附近 这时候价格很容易止跌 尤其是第一次打到这个位置 这种订单达到一定利润后不要贪心 快进快出是比较好的选择 瞬时利润能有5%以上就比较可观 毕竟很多人都会加杠杆",
   "claimed_numbers": {
     "win_rate_pct": null,
-    "return_pct": null,
-    "multiple": null,
+    "return_pct": 5.0,
+    "multiple": 10.0,
     "trade_count": 1,
     "period": null,
     "raw": [
+      "5%",
+      "50%",
+      "10倍",
       "一次"
     ]
   },
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": null,
@@ -47,6 +52,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.3,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

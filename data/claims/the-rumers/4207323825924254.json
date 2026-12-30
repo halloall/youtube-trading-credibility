@@ -1,0 +1,90 @@
+{
+  "claim_id": "4207323825924254",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "I3V94DfU4CY",
+  "source_url": "https://www.youtube.com/watch?v=I3V94DfU4CY",
+  "published_at": null,
+  "title": "What You Never Learn About Candlesticks Until It's Too Late",
+  "language": "en",
+  "quoted_text": "I don't care what you say or what you think, it's not going to be easy because the big buyer has announced their intentions and bought that dip. Now, this is not an entry class, but I just want to give you a straightforward way to make a trade on this. When I see this type of candle, what I want to do is I want to buy whenever that candle is breached on the following one.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Now, this is not an entry class, but I just want to give you a straightforward way to make a trade on this. When I see this type of candle, what I want to do is I want to buy whenever that candle is breached on the following one.",
+  "exit_rule": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
+  "stop_rule": "I want to see another candle come right above that, and that's where I want to enter, and I want to place the stop at the low of the day. That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
+  "target_rule": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16479,
+    18853
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "quote",
+  "field_source_sentence": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, this is not an entry class, but I just want to give you a straightforward way to make a trade on this."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I want to see another candle come right above that, and that's where I want to enter, and I want to place the stop at the low of the day."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

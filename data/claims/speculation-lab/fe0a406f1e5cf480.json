@@ -45,27 +45,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "5m",
     "direction": "both",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "价格跌出一个低点 后面3根K线都没有跌破它 再等一根阳线 收盘价高过前一根K线的最高价 这根一收盘就进"
-      },
-      {
-        "block": "breakout",
-        "indicator": "high",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "不用等它涨过前高再去打突破 如果大饼和以太坊都没动 就得等 等确定了再做 只做顺势的交易 逆势的单子不做"
-      },
       {
         "block": "price_action",
         "indicator": "low",
@@ -97,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

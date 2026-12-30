@@ -52,26 +52,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "取决于结构是否被破 在这个体系中 结构破坏是趋势延续的信号 在上升趋势中 价格突破前一个波段高点"
-      },
-      {
-        "block": "breakout",
-        "indicator": "close",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "并收盘在上方 下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段区间"
+        "text": "小时间周期的作用就是在 结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转"
       }
     ],
     "stop_rule": {
@@ -96,6 +90,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -43,19 +43,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "带动930指标回升 然后价格再次快速下跌 创下了低于第一波下跌的低点 价格创了低点 但是这时候的930标却没有创新低"
-      },
       {
         "block": "divergence",
         "indicator": null,
@@ -70,31 +64,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "尺寸就设置在形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或涨过了形成背离信号的关键K线"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
         "text": "就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢"
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "赢亏比至少要在1比1以上 进入空头的规则是 在一波上涨中 4个随机指标全部都在80的超买线上方"
       }
     ],
     "stop_rule": {
@@ -119,6 +89,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

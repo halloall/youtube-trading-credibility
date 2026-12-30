@@ -1,0 +1,86 @@
+{
+  "claim_id": "6d22629753820372",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "zspMXJVbfAY",
+  "source_url": "https://www.youtube.com/watch?v=zspMXJVbfAY",
+  "published_at": null,
+  "title": "How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)",
+  "language": "en",
+  "quoted_text": "The moment it pushes above the candle, that's the entry. So in this case, we would buy it. Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer. Now, I've mentioned this so many times in my last videos. This is what I want new people to understand.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The moment it pushes above the candle, that's the entry. So in this case, we would buy it.",
+  "exit_rule": null,
+  "stop_rule": "Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer.",
+  "target_rule": "They all struggle with I struggle with targets.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11746,
+    14077
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The moment it pushes above the candle, that's the entry."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "They all struggle with I struggle with targets."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

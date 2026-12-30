@@ -1,0 +1,58 @@
+{
+  "claim_id": "0ea8cde5236a7413",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "grcLMbjs-zs",
+  "source_url": "https://www.youtube.com/watch?v=grcLMbjs-zs",
+  "published_at": null,
+  "title": "Monday Review On NQ & PreMarket Session Rules Revisited",
+  "language": "en",
+  "quoted_text": "Nobody's ever talked about seven and nine and used the information of whether it's consolidating or if it's trending tells you how the morning session's going to move. I told you this weekend we were going to trade down in the lower ends of that buy side imbalance sell side inefficiency because we're entering into that seasonal tendency where it's likely to pull prices lower. Okay?",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "trending",
+  "entry_rule": "I told you this weekend we were going to trade down in the lower ends of that buy side imbalance sell side inefficiency because we're entering into that seasonal tendency where it's likely to pull prices lower.",
+  "exit_rule": "I told you this weekend we were going to trade down in the lower ends of that buy side imbalance sell side inefficiency because we're entering into that seasonal tendency where it's likely to pull prices lower.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -40,6 +40,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -52,14 +54,6 @@
         "period": null,
         "value": null,
         "text": "Also, you can use the RSI if you wanted to have a little bit more guidance here because as we enter the trade, take a look."
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "The RSI was overbought and now we're heading towards the oversold area."
       }
     ],
     "stop_rule": null,
@@ -67,6 +61,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -47,18 +47,20 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "1m",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "突破失败 又回到区间里面 从冲出去的那个点到回来的这一段 画成交量分布 找低成交量节点 价格回到节点"
+        "text": "看到往区间中间方向的大单 就进场 止损放在大单后面 要是后面就是明显的高点或低点 止损别放在它外面"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

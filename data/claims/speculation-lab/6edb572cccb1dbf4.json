@@ -45,35 +45,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "pullback",
-        "indicator": "MA",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "强势股回调两三天 回到九日均线附近 只要还在二十日均线上面就可以 九日均线 就是最近九天的平均价格连成的线"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "还要看盘中 等的有两种情况 一种是低开以后由跌转涨 另一种是先跌破一个支撑位 很快又收回来"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "还要看盘中 等的有两种情况 一种是低开以后由跌转涨 另一种是先跌破一个支撑位 很快又收回来"
-      },
       {
         "block": "breakout",
         "indicator": "level",
@@ -96,6 +74,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

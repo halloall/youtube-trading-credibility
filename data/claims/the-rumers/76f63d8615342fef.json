@@ -40,29 +40,22 @@
     19417
   ],
   "context_fill_parts": [
-    "stop",
-    "timeframe"
+    "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "AMD",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "If the asset you're trading is above the 50-day moving average, in most cases, it's going to be bought."
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "If it's under the 50 moving average, like AMD, chances are rallies will fizzle."
       }
     ],
     "stop_rule": {
@@ -78,6 +71,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

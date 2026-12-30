@@ -48,6 +48,8 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "daily",
@@ -60,6 +62,14 @@
         "period": null,
         "value": null,
         "text": "8 % 这两个位置如果能测试到再去做多它然后就是如果极限的回调再次跌下来再次测试这个水平支撑位我们在下面再多"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这里也是能空的位置几个回调位注意一下啊原油现在小视图级别这里的空头也是有一点点放缓啊做多的好了那以上"
       }
     ],
     "stop_rule": {
@@ -84,6 +94,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

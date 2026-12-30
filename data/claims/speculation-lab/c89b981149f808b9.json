@@ -40,6 +40,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -60,14 +62,6 @@
         "period": null,
         "value": null,
         "text": "然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场 小部分仓位去试仓 跌破前一日k线的收盘价后"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方"
       }
     ],
     "stop_rule": {
@@ -92,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

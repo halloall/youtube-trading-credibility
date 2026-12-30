@@ -1,0 +1,71 @@
+{
+  "claim_id": "b43d8916e5ded336",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "b8VNLyf1nmI",
+  "source_url": "https://www.youtube.com/watch?v=b8VNLyf1nmI",
+  "published_at": null,
+  "title": "真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底",
+  "language": "zh-Hans",
+  "quoted_text": "当价格突然快速反弹 第一次接近Vegas通道的时候 就很容易遇阻回落 不过可以看到这次价格打入的比较深 通道被直接打穿 这种情况很常见 所以我们平时设置止损可以留一些余量作为缓冲 如果与其他关键位置重叠就选择余量大的位置 这在开单时就要把止损设好 仓位也可以适当放小 这样就可以把止损放宽增加胜率 不止是均线 一些重要的支撑阻力位也可以 阻力支撑的级别越大 价格偏离这些位置越远 急涨急跌的一根大K线第一次打到这里 受到阻止的概率就越大 交易逻辑和步骤跟均线回归策略一样 尤其是叠加日线出现MACD双背离和三背离的时候 一定要重视",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "通道被直接打穿 这种情况很常见 所以我们平时设置止损可以留一些余量作为缓冲 如果与其他关键位置重叠就选择余量大的位置 这在开单时就要把止损设好 仓位也可以适当放小 这样就可以把止损放宽增加胜率 不止是均线 一些重要的支撑阻力位也可以",
+  "target_rule": null,
+  "risk_rule": "这在开单时就要把止损设好 仓位也可以适当放小 这样就可以把止损放宽增加胜率 不止是均线 一些重要的支撑阻力位也可以",
+  "filters": [
+    "moving_average",
+    "divergence",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "当价格突然快速反弹 第一次接近Vegas通道的时候 就很容易遇阻回落 不过可以看到这次价格打入的比较深 这在开单时就要把止损设好 仓位也可以适当放小 这样就可以把止损放宽增加胜率 不止是均线 一些重要的支撑阻力位也可以",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这在开单时就要把止损设好 仓位也可以适当放小 这样就可以把止损放宽增加胜率 不止是均线 一些重要的支撑阻力位也可以"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

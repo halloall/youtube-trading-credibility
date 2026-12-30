@@ -35,18 +35,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "DXY",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "I'll note that for you here I'll just go right to the fib with it encouragement level."
+        "text": "So this dollar index is a daily chart and we had the market open trade out into a buy side and bounce southside efficiency."
       }
     ],
     "stop_rule": null,
@@ -54,6 +56,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

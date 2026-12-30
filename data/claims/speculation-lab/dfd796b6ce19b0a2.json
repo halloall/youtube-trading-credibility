@@ -48,6 +48,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -59,7 +61,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "斜率和成交量观察筑底形态 一般来讲 不管是上涨还是下跌的趋势行情 交易量缩小就意味着 多头或者空头的衰竭"
+        "text": "第三要点是开单加仓 开单分两种情况 一种是不太确定的时候观察行情 然后在一个比较小的区间分批开"
       }
     ],
     "stop_rule": null,
@@ -76,6 +78,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

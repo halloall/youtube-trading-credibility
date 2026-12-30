@@ -40,19 +40,13 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
-    "direction": "long",
+    "direction": "both",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "high",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "It's just you know at that high something above it there would be naturally an expectation to hold an opinion that there's"
-      },
       {
         "block": "breakout",
         "indicator": "high",
@@ -67,6 +61,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

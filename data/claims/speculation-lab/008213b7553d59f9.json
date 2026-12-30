@@ -47,27 +47,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "赢亏比至少要在1比1以上 进入空头的规则是 在一波上涨中 4个随机指标全部都在80的超买线上方"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "价格创了高点 但是这时候的93指标却没有创新高 这就形成了顶背离 形成背离后 当93指标拐头向下收盘后"
-      },
       {
         "block": "price_action",
         "indicator": "close",
@@ -99,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

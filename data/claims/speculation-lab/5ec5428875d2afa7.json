@@ -35,11 +35,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "当中交地产的二股东减吃力空导致股价跌停的时候 他利用大资金优势 像抽水机一样 吃掉跌停板上的卖单"
+      }
+    ],
     "stop_rule": null,
     "target_rule": {
       "block": "exit_condition",
@@ -54,6 +65,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

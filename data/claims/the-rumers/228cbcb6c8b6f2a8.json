@@ -42,19 +42,13 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "indicator_condition",
-        "indicator": "EMA",
-        "operator": "below",
-        "period": 9.0,
-        "value": null,
-        "text": "Which means because it's below that 9 EMA, we are going to be what?"
-      },
       {
         "block": "indicator_condition",
         "indicator": "EMA",
@@ -69,6 +63,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

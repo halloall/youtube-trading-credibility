@@ -41,19 +41,13 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "Cuz much like I said there earlier in the videos, is that when they break out, they often kind of pull real hard, then go after the break."
-      },
       {
         "block": "breakout",
         "indicator": null,
@@ -77,6 +71,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

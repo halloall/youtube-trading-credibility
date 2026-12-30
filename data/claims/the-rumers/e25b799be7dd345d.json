@@ -38,10 +38,12 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1h",
-    "direction": "long",
+    "direction": "both",
     "entry_blocks": [
       {
         "block": "generic",
@@ -53,11 +55,22 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If you're short selling, you want to be short selling around the upper line, which is again our previous swing high, and you want to cover your position around the previous low."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation, target/exit.",
-  "confidence": 0.4,
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

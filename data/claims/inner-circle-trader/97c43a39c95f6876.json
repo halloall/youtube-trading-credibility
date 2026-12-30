@@ -1,0 +1,67 @@
+{
+  "claim_id": "97c43a39c95f6876",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "MD1Ts09dkYs",
+  "source_url": "https://www.youtube.com/watch?v=MD1Ts09dkYs",
+  "published_at": null,
+  "title": "NQ Trade Review & Deep Dive Into Price Delivery",
+  "language": "en",
+  "quoted_text": "And where they're going to put their stop loss at here and there and just above for people that look at charts and say, \"Well, this was resistance.\" So I better have my stop loss above that. And then when you see price action like this from that lens, everything else is nonsensical because it runs from here all the way up, trades into an order block and a fair value gap right there.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And where they're going to put their stop loss at here and there and just above for people that look at charts and say, \"Well, this was resistance.\" So I better have my stop loss above that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And where they're going to put their stop loss at here and there and just above for people that look at charts and say, \"Well, this was resistance.\" So I better have my stop loss above that."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

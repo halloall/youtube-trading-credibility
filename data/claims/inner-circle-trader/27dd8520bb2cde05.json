@@ -1,0 +1,58 @@
+{
+  "claim_id": "27dd8520bb2cde05",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2H_qpeIp2rY",
+  "source_url": "https://www.youtube.com/watch?v=2H_qpeIp2rY",
+  "published_at": null,
+  "title": "Nasdaq Futures Trade Review & Commentary - July 22, 2026",
+  "language": "en",
+  "quoted_text": "That wick right there, as long as there's no body above the midpoint of that, it doesn't even touch the midpoint, it's okay. Breaks lower. Now, this, because we traded outside of it with that close there, this should act as an inversion fair value gap. This is why you didn't see two rectangles here, cuz it would have been too much. It would have been very confusing watching the trade execution.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

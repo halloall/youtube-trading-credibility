@@ -46,19 +46,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NVDA",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "AI 的那个版本 参数从默认的三改成二点五 数字越小 线跟得越紧 线在价格下面代表多头 在上面代表空头"
-      },
       {
         "block": "price_action",
         "indicator": "price",
@@ -98,6 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

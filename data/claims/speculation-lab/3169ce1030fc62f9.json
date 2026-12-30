@@ -42,26 +42,20 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "level",
-        "operator": "breaks_above",
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "先看各个行业的板块 ETF 也就是把一个行业的股票打包在一起交易的基金 有哪个板块突破了横了很久的位置"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "之后价格一直守在上面 说明这个行业一直有人在买 那就盯着这个板块 然后打开这个 ETF 的前十大持仓"
+        "text": "但还是会等它回调一下 回得浅就买 不等那种跌一成多的大回调 做多一共分四步 第一步是选股 选股是从板块往下找"
       }
     ],
     "stop_rule": {
@@ -77,6 +71,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

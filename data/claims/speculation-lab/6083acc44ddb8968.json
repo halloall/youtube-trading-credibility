@@ -47,18 +47,20 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "pullback",
-        "indicator": "EMA",
+        "block": "generic",
+        "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "然后把它们添加到观察清单 等他们回调到关键位置 这里的关键位置需要用到EMA均线 我们打开TradingView的指标搜索栏"
+        "text": "我们先看多头的规则 第一步是选股和寻找关键支撑 Martin大部分的交易都是找机会顺势做多"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

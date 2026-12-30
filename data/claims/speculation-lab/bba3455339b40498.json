@@ -48,6 +48,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
@@ -68,30 +70,6 @@
         "period": null,
         "value": null,
         "text": "有多头在护盘 当价格突破这个牛旗的上沿时 就可以入场做多 止损设置在影线低点下方 或之前标记的关键位下方"
-      },
-      {
-        "block": "breakout",
-        "indicator": "high",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "因为盈亏比没超过1 所以不能在上一个突破的高点附近指引 至少要拿到1盈亏比以上 进入空头的规则相反"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "首先是标注前一日的低点区域 作为关键位 然后等价格跌破 价格必须强势跌破关键位后再反弹 当重新接近关键位附近时"
       }
     ],
     "stop_rule": {
@@ -116,6 +94,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

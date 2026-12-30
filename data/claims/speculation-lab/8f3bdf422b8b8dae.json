@@ -47,6 +47,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -67,6 +69,14 @@
         "period": null,
         "value": null,
         "text": "仓位又太重的时候 他就会离开交易桌 缓一缓 我们看一个浅回调的例子 二零二六年 1 月中 能源板块往上突破"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "埃克森美孚涨得比整个板块还快 一个月 它就从一百二十六涨到了一百五十七 2 月中它回调了三天"
       },
       {
         "block": "pullback",
@@ -91,6 +101,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

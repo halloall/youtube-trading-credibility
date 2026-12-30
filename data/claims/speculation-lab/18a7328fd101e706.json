@@ -42,6 +42,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "15m",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置"
+        "text": "保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场"
       }
     ],
     "stop_rule": {
@@ -78,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

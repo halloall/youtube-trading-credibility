@@ -44,6 +44,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "15m",
@@ -51,27 +53,11 @@
     "entry_blocks": [
       {
         "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "比如价格一路下跌 中途反弹出一个尖顶 又跌了下去 后面只要有一根 K 线收盘站上这个尖顶 方向就从空转成了多"
-      },
-      {
-        "block": "breakout",
         "indicator": "close",
         "operator": "breaks_above",
         "period": null,
         "value": null,
         "text": "影线穿过去不算 一定要收盘站上才行 在哪个周期站上去 就是哪个周期的方向转多 转多以后 就只找做多的机会"
-      },
-      {
-        "block": "price_action",
-        "indicator": "open",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "下一根阴线从一百零五开盘 一路跌到九十九才收盘 它收到了阳线开盘价的下面 等于把阳线涨的这一段全部跌了回去"
       }
     ],
     "stop_rule": {
@@ -96,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -55,19 +55,13 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "AMD",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "之前它两次涨到三百零六美元附近都掉了下来 1 月初才放量冲过去 他没有追 而是等它回踩到三百零六附近"
-      },
       {
         "block": "breakout",
         "indicator": "MA",
@@ -83,14 +77,6 @@
         "period": null,
         "value": null,
         "text": "前面两次的高点 二十日均线 再加上一条被突破的下降趋势线 三样支撑叠在一起 他就在这里买进"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "当天收盘后 公司提前公布业绩 比原来的预期好很多 第二天股价涨了百分之三十六 后来股价涨到上方的阻力位"
       }
     ],
     "stop_rule": {
@@ -115,6 +101,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 1.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

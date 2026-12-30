@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "ICT Price Action Chronicles - MOC Crushing The Buying & Selling Pressure Myth",
   "language": "en",
-  "quoted_text": "I don't know it until it starts to run to that high. I don't want to short it. I don't want to go long yet. I want to see it go up into this high. [gasps] Right away, you can see that that measurement on this low to high on the fib, if you add negative 0.5, which is what I've been teaching, it'll print this.",
+  "quoted_text": "But how do you know that? I don't know it until it starts to run to that high. I don't want to short it. I don't want to go long yet. I want to see it go up into this high.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -33,26 +33,21 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
-    "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "[gasps] Right away, you can see that that measurement on this low to high on the fib, if you add negative 0.5, which is what I've been teaching, it'll print this."
-      }
-    ],
+    "direction": "both",
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.2,
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

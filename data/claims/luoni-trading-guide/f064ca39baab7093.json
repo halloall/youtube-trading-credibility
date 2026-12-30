@@ -49,6 +49,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "4h",
@@ -60,7 +62,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "价格再一次测试 找测试你就空就完了 这跟趋势线没有突破之前"
+        "text": "价格掉下来来到水平支撑你就该做多 继续这儿是做多的地方 然后消失度昨天甚至是给了你两三次的进场机会吧"
       }
     ],
     "stop_rule": null,
@@ -77,6 +79,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

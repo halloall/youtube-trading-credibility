@@ -47,6 +47,8 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "weekly",
@@ -59,6 +61,14 @@
         "period": null,
         "value": null,
         "text": "小时间周期比如 1小时15分钟或5分钟 就用来寻找内部 关键区域的入场点位 比如订单块、突破块、FVG这些"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "小时间周期的作用就是在 结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转"
       }
     ],
     "stop_rule": {
@@ -83,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

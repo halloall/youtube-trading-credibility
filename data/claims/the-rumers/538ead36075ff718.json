@@ -44,6 +44,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Is the current price above the 9 EMA or is the current price below the 9 EMA?"
+        "text": "We want to buy, remain buy, continue buying, never think about selling until that asset has crossed the 9 EMA again."
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

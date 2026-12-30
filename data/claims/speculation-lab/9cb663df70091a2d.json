@@ -44,6 +44,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": null,
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "成交量开始堆积 出现了多根大比例成交量 小比例价格的堆积带 使价格的波动幅度开始减小 这就说明价格越靠近这个区域"
+        "text": "资金的购买意愿越强烈 这附近存在着大量的能使价格产生 停止行为的买入订单和需求 如果这时候再出现一些"
       }
     ],
     "stop_rule": null,
@@ -72,6 +74,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

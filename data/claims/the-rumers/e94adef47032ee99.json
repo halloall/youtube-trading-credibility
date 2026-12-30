@@ -44,6 +44,8 @@
     "timeframe",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "ES",
     "timeframe": "1h",
@@ -71,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

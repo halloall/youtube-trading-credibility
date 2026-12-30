@@ -41,6 +41,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1h",
@@ -52,15 +54,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "it drops down so as soon as it drops down I'm interested in using this volume bounce and this candlestick's high so that's"
-      },
-      {
-        "block": "price_action",
-        "indicator": "open",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "It trades open here, trades above it, fails to leave a body up area and closes down below it."
+        "text": "a buy sign of bounce sell sign and efficiency and then I want to see it act as an inversion fair value gap."
       }
     ],
     "stop_rule": null,
@@ -68,6 +62,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

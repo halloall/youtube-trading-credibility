@@ -44,19 +44,13 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "weekly",
     "direction": "both",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "需要再还几周 也就是说如果周线时候小银小阳线在这一片活动的话 比如说小周期 小石头级别你可以看到上方这个交易密集区的阻力带"
-      },
       {
         "block": "pullback",
         "indicator": null,
@@ -72,22 +66,6 @@
         "period": null,
         "value": null,
         "text": "以及下方支撑 基本上小石头来框定的话 周内就在这个区间里面去来回调整了 明白了 所以最好的位置依然是如果再次测试这你还是有做多的机会"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "明白了 这是本周 比较比较中心思想操作思路 没有破之前 你就不要觉得它会跌破之类的 这个地方要破"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "就需要周线突的这样的打阴线 你再认为跌破 否则没出现 就别想这个事儿 再看一代同样的道理 正在测试前级地点"
       }
     ],
     "stop_rule": null,
@@ -95,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

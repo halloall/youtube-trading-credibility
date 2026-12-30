@@ -1,5 +1,12 @@
 # Backtest methods and honest limits
 
+## Credible one-field-short context fill pass (2026-12-29)
+
+Only the six credible channels were checked for one-field-short claims. For each of the 343 one-field-short claims, about 4000 characters before and after the stored quote were read from the stored post text or transcript. A missing field was filled only when the creator states it in that checked text. The claim keeps the exact sentence in `field_source_sentence` and sets `field_source: quote`; the new optional fields `missing_field` and `short_reason` record claims that stay short. Nothing was inferred: no stop, period, threshold, asset or timeframe. The completeness rule is unchanged. Reviewed fills are in `src/claims/context_fills.json`, matched by `channel|source_id|sha1(quoted_text)[:12]`, not by claim id; the general extractor rules were not loosened (an earlier broad-pattern experiment was reverted). `reviewed_exit_normalised` builds a minimal explicit exit condition only for a reviewed sentence that names a sell/exit/target action.
+
+The full re-extract and 14-day re-cluster produced 40 new specs from complete credible clusters (5 ready, 35 blocked: 30 rule, 4 indicator, 1 data). No new engine block or named constant was needed: every ready cluster used existing blocks and documented defaults, and the blocked clusters do not state every parameter a new block would need. All ready specs ran with fees and slippage on at both 5 bp and 2 bp per side; no thresholds, bands, 8-rule cap for black channels, dedup window or cost assumptions changed. Multiple-testing N is **77** (4 new counted rules plus the rest of ready specs; one ready spec is a duplicate and is not counted). Full `pytest -q` and `scripts/validate.py --samples` passed. Details and bands are in `docs/backtest-status.md`; per-claim tables are in `docs/claims.md`.
+
+
 This file explains how the shortlist backtests are produced and what they do
 **not** prove. Read it before you use any number from `data/backtest/summary.json`
 or `docs/strategies/<claim_id>.md`.

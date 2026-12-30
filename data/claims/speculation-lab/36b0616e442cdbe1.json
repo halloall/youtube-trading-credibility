@@ -48,67 +48,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "divergence",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "和 RSI组成的大背离策略 又简单 又傻 又老土 但是管用 这四样里 MACD 是主导 MACD"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "和 RSI组成的大背离策略 又简单 又傻 又老土 但是管用 这四样里 MACD 是主导 MACD"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "和 RSI组成的大背离策略 又简单 又傻 又老土 但是管用 这四样里 MACD 是主导 MACD"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "不背离就不能做 他认为 一段行情走到头 价格经常会回撤这一段的三分之二 他做的就是回撤的这一段"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "行情有没有走到头 可以看背离来判断 比如价格创了新高 指标却没跟着创新高 就说明往上推的力量已经不够用"
-      },
-      {
-        "block": "divergence",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "起码短期不够用 看背离主要是看 MACD MACD 是图上一快一慢两条线 参数用默认的十二"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "起码短期不够用 看背离主要是看 MACD MACD 是图上一快一慢两条线 参数用默认的十二"
-      },
       {
         "block": "divergence",
         "indicator": null,
@@ -140,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -43,18 +43,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "1h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": "below",
-        "period": 30.0,
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
         "value": null,
-        "text": "And as we can see here, we're way below 30 RSI."
+        "text": "So in our step number two, we want to zoom out and see if there is a previous support area where potentially big money is going to start placing their buy orders."
       }
     ],
     "stop_rule": null,
@@ -62,6 +64,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

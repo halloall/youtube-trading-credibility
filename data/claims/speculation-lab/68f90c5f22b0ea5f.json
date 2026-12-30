@@ -45,19 +45,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "往上 是下一根收得更高 往下 是反弹一下 再跌破刚才的低点 走得太快没等到 就不做 出了方框以后"
-      },
       {
         "block": "price_action",
         "indicator": "price",
@@ -97,6 +91,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

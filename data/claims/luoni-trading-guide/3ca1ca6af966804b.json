@@ -46,26 +46,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "high",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做"
-      },
-      {
         "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做"
+        "text": "再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊"
       }
     ],
     "stop_rule": null,
@@ -73,6 +67,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

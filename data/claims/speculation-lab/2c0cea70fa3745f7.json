@@ -44,6 +44,8 @@
     "timeframe",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -56,6 +58,14 @@
         "period": null,
         "value": null,
         "text": "并且93指标触及20超迈线时 就入场作多 当快速的93指标 再次向上穿过80超迈线时 获取部分利润"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "并将其余仓位的止损 移至盈亏平衡的位置 这种设计的逻辑就是 在以确认的强劲上升趋势中 利用短暂的回调进行顺势加仓"
       }
     ],
     "stop_rule": {
@@ -80,6 +90,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

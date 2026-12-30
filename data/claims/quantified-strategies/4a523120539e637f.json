@@ -8,7 +8,7 @@
   "published_at": "2026-05-08T08:50:17Z",
   "title": "This Simple Trading Rule Can Make You Money",
   "language": "en",
-  "quoted_text": "MLM (Mt. Lucas Management Index) uses one indicator: The 200-day moving average! They use a moving-average crossover across 25 commodity markets (equally weighted). When the price at the end of the month is above the 200-day moving average, a long position is held for the next month. If the price is below the moving average, a short position is held. Can it get any simpler?",
+  "quoted_text": "They use a moving-average crossover across 25 commodity markets (equally weighted). When the price at the end of the month is above the 200-day moving average, a long position is held for the next month. If the price is below the moving average, a short position is held. Can it get any simpler? There are 25 futures contracts in seven major categories in the MLM Index:",
   "asset_class": "equity",
   "assets": [
     "MLM"
@@ -38,6 +38,7 @@
   "context_fill_range": null,
   "context_fill_parts": [],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "MLM",
     "timeframe": "daily",
@@ -57,6 +58,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: exit or stop.",
+  "missing_field": "exit or stop",
+  "short_reason": "No explicit exit or stop statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

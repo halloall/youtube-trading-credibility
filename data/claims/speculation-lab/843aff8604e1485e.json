@@ -40,6 +40,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "5m",
@@ -52,14 +54,6 @@
         "period": null,
         "value": null,
         "text": "剩下的时间就只往回做 价格在公允价上面 就等做空的信号 在公允价下面 就等做多的信号 信号只有两种"
-      },
-      {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "它的实体 也就是从开盘到收盘那一段粗的部分 要比前一根阳线的长 收盘价还要跌破前一根阳线的最低点"
       }
     ],
     "stop_rule": {
@@ -84,6 +78,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

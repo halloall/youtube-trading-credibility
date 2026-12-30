@@ -35,11 +35,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "MU",
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "看跌期权 是这条帖子第二个术语 也是整条帖子的核心 如果说 call 是锁定买入价的券 那"
+      }
+    ],
     "stop_rule": {
       "block": "price_level",
       "indicator": null,
@@ -52,8 +63,10 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, target/exit.",
-  "confidence": 0.4,
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

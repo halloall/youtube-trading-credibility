@@ -39,11 +39,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "收盘比前一天的最低价还低 实体是前一天的三十多倍 三个条件都满足 第二天开盘六万两千三买进"
+      }
+    ],
     "stop_rule": {
       "block": "atr",
       "indicator": "ATR",
@@ -64,10 +75,12 @@
       "text": "买进以后 这根日线收盘就到了六万五 一收完就卖掉 赚了百分之四点三 再看亏得最多的一笔 二零一九年四月"
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition.",
-  "confidence": 0.8,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

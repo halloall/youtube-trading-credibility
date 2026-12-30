@@ -45,6 +45,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "4h",
@@ -65,6 +67,14 @@
         "period": null,
         "value": null,
         "text": "然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "然后再反弹 这里同样会在这多次测试来来回回 最终看看是有大音线往下跌破"
       }
     ],
     "stop_rule": null,
@@ -72,6 +82,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

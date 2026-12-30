@@ -32,24 +32,21 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    3674,
-    6058
-  ],
-  "context_fill_parts": [
-    "timeframe"
-  ],
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "So, what we should do in most cases, if the asset we're trading is above the 50-day moving average, in a simple formula, most of the trades that we're looking at pertaining to that instrument should be long or on the buy side."
       }
@@ -59,6 +56,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.5,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

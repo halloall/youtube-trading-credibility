@@ -43,16 +43,18 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "If we first start out with the daily chart, you are going to see that the NASDAQ futures are trading above the 50-day moving average."
       }
@@ -71,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

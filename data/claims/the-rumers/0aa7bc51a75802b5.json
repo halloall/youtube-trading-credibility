@@ -41,6 +41,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSLA",
     "timeframe": "15m",
@@ -52,7 +54,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "Now that might be different than the previous day's high and low buyer and seller, but this is the opening range high and low buyer and seller."
+        "text": "What you need to know about that for right now is when we enter our trades, what we want to do is make sure that our entries are as close to those lines as possible and we want to stay out of the middle of the chart."
       }
     ],
     "stop_rule": null,
@@ -60,6 +62,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

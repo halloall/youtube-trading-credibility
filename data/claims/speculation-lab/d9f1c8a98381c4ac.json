@@ -37,6 +37,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -49,14 +51,6 @@
         "period": null,
         "value": null,
         "text": "将近五十一个点 赚了四千零六十五美元 她走了以后价格又跌了八十多个点 可到了四点多 又涨回了她的进场价上面"
-      },
-      {
-        "block": "price_action",
-        "indicator": "high",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "K 线都踩进了一个大的日线缺口 一小时图上面还留着一排高点没扫 她等的是多单 午夜开盘价在两万九千二百六十五"
       }
     ],
     "stop_rule": {
@@ -81,6 +75,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

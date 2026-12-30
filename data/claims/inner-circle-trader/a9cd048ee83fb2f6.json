@@ -1,0 +1,65 @@
+{
+  "claim_id": "a9cd048ee83fb2f6",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "ieJSy4YsVgk",
+  "source_url": "https://www.youtube.com/watch?v=ieJSy4YsVgk",
+  "published_at": null,
+  "title": "PreMarketSession NQ Consolidation August 25, 2026",
+  "language": "en",
+  "quoted_text": "So, I just closed six of the contracts. I got to remove that. Buy limit for six contracts. Even if it starts to drop here, that push like that above it not not something I'm interested in because then it wants to probably go back up and touch the the low of this. And I want to get paid if it goes there.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy limit for six contracts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Even if it starts to drop here, that push like that above it not not something I'm interested in because then it wants to probably go back up and touch the the low of this."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

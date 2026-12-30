@@ -47,6 +47,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "1h",
@@ -67,14 +69,6 @@
         "period": null,
         "value": null,
         "text": "就只剩一成多了 我们在一小时图上做 做多要三个条件同时满足 价格在四小时的两百均线上面 ADX"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "在五十以上 就是大方向向上 而且走得很猛 但这时候不追高 要等随机 RSI 掉到二十以下的超卖区"
       },
       {
         "block": "pullback",
@@ -115,6 +109,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

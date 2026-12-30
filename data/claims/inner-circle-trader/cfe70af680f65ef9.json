@@ -1,0 +1,70 @@
+{
+  "claim_id": "cfe70af680f65ef9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "kzeFqGK9gCQ",
+  "source_url": "https://www.youtube.com/watch?v=kzeFqGK9gCQ",
+  "published_at": null,
+  "title": "ICT Reaper FVG - Long NQ Terminus Daily V.I. \\ June 08, 2026",
+  "language": "en",
+  "quoted_text": "And I'm anticipating it trading up into this lower portion. Just just a small amount. And that'll pad me out for any potential short. I can afford to be uh a little bit more loose with it. So, all I'm looking for is a run up, clear this high, trade into this, and then snag that and see what we get in terms of uh price action after that.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And that'll pad me out for any potential short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1825
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, all I'm looking for is a run up, clear this high, trade into this, and then snag that and see what we get in terms of uh price action after that."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

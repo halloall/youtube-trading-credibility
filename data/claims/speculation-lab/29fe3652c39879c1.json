@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "因为下面最近的支撑还在这波起涨的地方 止损可能会放的很远 盈亏比就不合适 要等第一次回调 股价冲上去以后回落几根K线"
+        "text": "止盈的第一个目标是当天最高价附近 入场之前"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

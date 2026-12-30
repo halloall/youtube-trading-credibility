@@ -40,18 +40,20 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "五日线就是最近五天的平均价 收在它上面才安全 三是先把上面的压力线画出来 也就是前面那个高点"
+        "text": "在哪个价位买进了 就不会在那个价位轻易卖掉 韩国的看盘软件里 盘中就能看到机构 外资买卖的估算数"
       }
     ],
     "stop_rule": {
@@ -76,6 +78,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

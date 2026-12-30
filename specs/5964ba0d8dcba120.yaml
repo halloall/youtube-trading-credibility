@@ -1,0 +1,17 @@
+claim_id: 5964ba0d8dcba120
+channel: Quantified Strategies
+title: 'Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?'
+source_url: https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies
+source_type: blog
+published_at: '2026-11-21T10:27:56Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 5m
+blocker: rule
+blocked_reason: Entry rule is only a generic mention with no executable condition.
+direction_source: quoted
+notes:
+- Mark its midpoint at the close of candle three. Wait up to 12 bars for the first midpoint touch or crossing. Cancel the
+  setup if it expires. After a touch, go long for a bullish gap or short for a bearish gap at the next five-minute open. Exit
+  at the close of the sixth bar, counting the entry bar as bar one. Use a time exit with no stop or target.

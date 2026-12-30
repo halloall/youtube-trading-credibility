@@ -42,6 +42,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "1h",
@@ -54,14 +56,6 @@
         "period": null,
         "value": null,
         "text": "就只剩一成多了 我们在一小时图上做 做多要三个条件同时满足 价格在四小时的两百均线上面 ADX"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "在五十以上 就是大方向向上 而且走得很猛 但这时候不追高 要等随机 RSI 掉到二十以下的超卖区"
       },
       {
         "block": "pullback",
@@ -78,14 +72,6 @@
         "period": null,
         "value": null,
         "text": "也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "ADX",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "一样分两批 ADX 要用画面上这个社区版 自带的那个算法不一样 数值低一截 经常过不了五十"
       },
       {
         "block": "indicator_condition",
@@ -118,6 +104,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

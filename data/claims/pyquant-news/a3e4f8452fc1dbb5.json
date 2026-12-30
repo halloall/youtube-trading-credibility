@@ -43,6 +43,7 @@
     "target_or_exit"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -71,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

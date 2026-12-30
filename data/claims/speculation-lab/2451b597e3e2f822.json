@@ -44,19 +44,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "价格却跌不动 说明下面有人挂着单子全接住了 这叫被吸收 三样都可以"
-      },
       {
         "block": "price_action",
         "indicator": "low",
@@ -88,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

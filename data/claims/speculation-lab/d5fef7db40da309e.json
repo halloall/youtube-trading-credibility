@@ -47,26 +47,20 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
         "text": "收盘重新站到线上面 说明买方把这个位置抢了回来 这时候可以买 第三种是在阻力上做空 押它往下跌"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "价格涨到上面一条很重要的阻力 在日线上被快速打了回来 收盘落回线下面 收得又急幅度又大的才算"
       },
       {
         "block": "price_action",
@@ -75,14 +69,6 @@
         "period": null,
         "value": null,
         "text": "慢慢走下来的不算 这时候就在这条线下面做空 这三种单子都是先有线 再看价格到了线上怎么走 线只告诉你该盯哪儿"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "下单之前先想好 价格到了线上 得先做出什么动作你才进 守住 收复 或者突破以后回来踩一下站稳"
       }
     ],
     "stop_rule": {
@@ -107,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -40,6 +40,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -68,6 +70,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -48,18 +48,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "pullback",
+        "block": "generic",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "再看一下RPCH 这个机会我们给了很久了 神明支撑 对吧 这里的关键位置 这波回调下来在这"
+        "text": "考虑做多 这个极限位置你是接得到的 现在复营局持舱 可以拿一拿 然后害怕的 就是怕的其实就是这个阻力位"
       }
     ],
     "stop_rule": null,
@@ -76,6 +78,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

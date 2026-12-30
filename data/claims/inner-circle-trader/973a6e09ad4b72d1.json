@@ -1,0 +1,65 @@
+{
+  "claim_id": "973a6e09ad4b72d1",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "NPU4gsM9jqA",
+  "source_url": "https://www.youtube.com/watch?v=NPU4gsM9jqA",
+  "published_at": null,
+  "title": "NQ Futures Weekly Range Market Wizardry",
+  "language": "en",
+  "quoted_text": "Algorithms are now systematically chasing sell programs. They want to be bearish. They want to sell short. And then the market rips higher, goes back above the low at 28,512, gets back above this low. So what have we done?",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "They want to sell short.",
+  "exit_rule": "Algorithms are now systematically chasing sell programs. They want to sell short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And then the market rips higher, goes back above the low at 28,512, gets back above this low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -43,6 +43,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "1h",
@@ -54,7 +56,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "The second green candle must go above the high of our first green candle."
+        "text": "On the flip side, if we're looking for a short setup, the sucker move would represent normally three to five green candlesticks in a row straight into a resistance key reversal zone."
       }
     ],
     "stop_rule": {
@@ -70,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

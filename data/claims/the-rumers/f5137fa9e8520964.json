@@ -35,11 +35,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And what I'm going to do, no candle closures, no moving averages, no VWAPs, no setups."
+      }
+    ],
     "stop_rule": {
       "block": "price_level",
       "indicator": "low",
@@ -53,6 +64,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

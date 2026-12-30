@@ -46,34 +46,20 @@
     "asset",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "Step number one is if it's above the 50-day moving average, we want to buy it."
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "If it's below the 50-day moving average, we want to sell it."
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "ATR",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Then we want to use some sort of measuring tool via the ATR to make sure that there's a continual move of at least 20% of whatever the daily ATR is."
       }
     ],
     "stop_rule": {
@@ -89,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

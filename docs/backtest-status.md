@@ -1,5 +1,44 @@
 # Backtest status and blocked-spec reports (2026-12-29)
 
+## Credible one-field-short context pass (2026-12-29): 47 reviewed quote fills, 40 new specs, 5 ready specs run
+
+`data/backtest/summary.json`: **186 specs** = **77 done**, **5 no signal**, **104 blocked**, **0 not run**. Multiple-testing count: **77**. Blocked totals: **92 rule**, **8 indicator**, **3 both**, **1 data-only** (was 62 / 4 / 3 / 0). No scoring threshold, band, 8-rule black-channel cap, rule-text match or dedup window changed; no new price data and no paid/API calls.
+
+We read all **343** credible-channel one-field-short claims with about 4000 characters before and after the quote (stored post text or transcript). **47** claims received an explicit missing field from the creator's own sentence and now carry `field_source: quote` plus `field_source_sentence`: Quantified Strategies 20, The Rumers 17, Algomatic Trading Database 8, PyQuant News 2. Five reviewed rules were already testable after the full re-extract, one reviewed fill was a duplicate rule already represented, and 9 current one-field-short claims are new quote windows from the re-extract. Current stored credible one-field-short claims: **300** (QS 141: exit/stop 69, timeframe 40, asset 22, entry 10; PyQuant 62: asset 27, exit/stop 23, timeframe 11, entry 1; Algomatic 20: exit/stop 11, entry 6, timeframe 2, asset 1; Algorithmic Advantage 10: exit/stop 10; Rumers 65: target/exit 42, stop/invalidation 22, entry 1; Hanguk 2: exit/stop 2). Each keeps `missing_field` and a written `short_reason`; nothing was inferred. Full per-claim tables are in `docs/claims.md`.
+
+Re-extracted all sources (`scripts/claims/extract.py --source all --force --export-parquet`) and re-clustered with the 14-day idea window (`data/claims/clusters.json`: **394 clusters** on **811 testable claims**; 388 complete). Built **40 new specs** from complete credible clusters: **5 ready**, **35 blocked** (30 rule, 4 indicator, 1 data). No new engine block or named constant was needed: the 5 ready specs use existing entry/exit blocks and documented defaults, and the 35 blocked rules do not state every parameter they would need.
+
+### New ready specs and results
+
+| Spec id | Channel | Asset / timeframe | Side | Trades | Win rate | PF 5 bp | Return 5 bp | Max DD | Random pctl | IS / OOS | Return 2 bp | PF 2 bp |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `066299cf3dc5d91d` | Quantified Strategies | MLM / 1d | short | 1,560 | 34.36% | 0.602 | -89.89% | 90.23% | 71.5% | -82.21% / -42.57% | -80.18% | 0.698 |
+| `09596bba17a1f4d2` | The Rumers | IWM / 1h | short | 470 | 36.81% | 0.825 | -32.14% | 39.62% | 87.0% | -19.19% / -20.25% | -11.05% | 0.942 |
+| `d214beb0af74c2c3` | The Rumers | IWM / 1h | short | 470 | 36.81% | 0.825 | -32.14% | 39.62% | 87.0% | -19.19% / -20.25% | -11.05% | 0.942 |
+| `ce2bc9c136c8978f` | The Rumers | IWM / 1h | long | 145 | 31.03% | 0.814 | -13.74% | 18.64% | 29.0% | -8.25% / -5.99% | -6.27% | 0.912 |
+| `acac1e17008be39c` | Algomatic Trading Database | ES / 1d | long | 488 | 25.82% | 0.471 | -72.17% | 72.17% | 2.5% | -57.71% / -34.20% | -63.66% | 0.543 |
+
+`d214beb0af74c2c3` is the inferred-direction duplicate of `09596bba17a1f4d2` and is flagged duplicate by the scorecard (not counted). The other 4 are counted (>=20 trades); all 5 ran literal/mixed with `rule_source: mixed` and the documented signal-bar extreme stop where the blog or video gives no exact stop. Ready cards are in `docs/strategies/`; the 35 new blocked spec files state their exact missing rule, indicator or data reason.
+
+### Scorecards at both cost levels (thresholds unchanged)
+
+| Channel | Tested claims | Trades | Return 5 bp | Score 5 bp | Band 5 bp | Return 2 bp | Score 2 bp | Band 2 bp |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| Quantified Strategies | 28 | 9,727 | +14.71% | 15.88 | black | +30.46% | 22.71 | black |
+| PyQuant News | 7 | 3,528 | +76.79% | 31.23 | black | +95.09% | 33.69 | black |
+| Algomatic Trading Database | 3 | 1,295 | -44.62% | 13.31 | black | -32.11% | 19.78 | black |
+| The Algorithmic Advantage | 1 | 196 | +43.94% | 58.13 | gray | +50.26% | 60.56 | gray |
+| The Rumers | 5 | 1,485 | -28.35% | 11.50 | black | -15.39% | 20.11 | black |
+| HangukQuant Research | 0 | 0 | — | — | gray | — | — | gray |
+| 罗尼交易指南 | 3 | 2,353 | -66.76% | 6.95 | black | -62.38% | 9.17 | black |
+| 投机实验室 | 20 | 25,739 | -25.25% | 2.21 | black | -15.51% | 5.07 | black |
+| The Inner Circle Trader | 0 | 0 | — | — | gray | — | — | gray |
+
+Before this pass the credible channels stood at: QS black 19.17 / 26.73 (27 tested, 8,167 trades), Algomatic gray 24.39 / 33.43 (2, 807), Algorithmic Advantage gray 58.13 / 60.56 (1, 196), PyQuant black 31.23 / 33.69 (7, 3,528), Rumers black 14.53 / 23.43 (3, 870), Hanguk gray (0, 0). Algomatic moves gray to black now that it has 3 tested claims and enough trades, but stays credible through its red forward band. All six requested credible channels remain credible; multiple-testing N is **77**.
+
+Site rebuilt: **111 pages**, 25 channels, **67 tested claims**, **44,323 trades**, 77 tested-rule rows, 84 rule cards. Forward bands rebuilt and unchanged (9 channels). Queue (`docs/test-priority.md`): 394 clusters = 388 eligible, 211 waiting, 174 already covered, 3 black-band repeats held back, 6 incomplete. Credible waiting: Quantified Strategies **2** complete clusters (the 40-spec batch cap was reached); all other credible channels 0. Non-credible waiting: 罗尼交易指南 5, 投机实验室 204. `tests/claims/test_context_fill.py` added (6 tests); full pytest and `scripts/validate.py --samples` passed.
+
+
 ## Two cost levels pass (2026-12-29): 72 specs run at 5 bp and 2 bp per side
 
 Every completed spec now carries two cost assumptions side by side. **Headline** = **5 bp commission/fee per side** + **1 tick ($0.01) adverse slippage per fill** (the existing number, unchanged). **Optimistic** = **2 bp commission/fee per side** + the same 1 tick adverse slippage per fill; the round-trip fee is 4 bp. The multiple-testing count is unchanged at **72**. No matching, dedup, minimum trade count, forward band or queue rule changed; no new specs were added.

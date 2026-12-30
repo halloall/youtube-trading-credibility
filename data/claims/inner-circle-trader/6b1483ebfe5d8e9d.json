@@ -1,0 +1,58 @@
+{
+  "claim_id": "6b1483ebfe5d8e9d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "N3qz13Hl-gg",
+  "source_url": "https://www.youtube.com/watch?v=N3qz13Hl-gg",
+  "published_at": null,
+  "title": "Analysis Delivering On NQ",
+  "language": "en",
+  "quoted_text": "I told you yesterday we were watching it live. I told you that that thought it was going to go right here and then wilt go lower and then work below this draw down to this sell side equity pool and into this inefficiency and we've done so rather handsomely here. If it wants to continue going lower um I'd like to see this become an inversion fair value gap kind of like this is here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I told you that that thought it was going to go right here and then wilt go lower and then work below this draw down to this sell side equity pool and into this inefficiency and we've done so rather handsomely here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

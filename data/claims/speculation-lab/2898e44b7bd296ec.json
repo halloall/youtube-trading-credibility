@@ -45,26 +45,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "price_action",
+        "block": "generic",
         "indicator": null,
-        "operator": "below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "一路涨上去不回来 错过了也不追 成交量也要看 这根的量比前一根小 或者在二十根平均量的下面"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "满足一个就行 比前一根小的那种最好 意思是没用多大力气 价格就涨上去了 量比前一根大 又在平均量上面就不能进"
+        "text": "这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过"
       }
     ],
     "stop_rule": {
@@ -89,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

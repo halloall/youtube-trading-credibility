@@ -44,6 +44,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "AMD",
     "timeframe": "daily",
@@ -56,22 +58,6 @@
         "period": null,
         "value": null,
         "text": "刚入门的更应该从小仓位做起 少冒险 多攒经验 第五步是卖出 涨了一段以后 先把止损挪到买入价的上面"
-      },
-      {
-        "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "另一种叫趁弱卖 只要不跌破某条线就一直拿着 比如十日或者二十日均线 真跌破了才走 他说两种方式都不会完美"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "另一种叫趁弱卖 只要不跌破某条线就一直拿着 比如十日或者二十日均线 真跌破了才走 他说两种方式都不会完美"
       }
     ],
     "stop_rule": {
@@ -96,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

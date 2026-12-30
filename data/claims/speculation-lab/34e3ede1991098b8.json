@@ -46,35 +46,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "价格在哪里掉头 一眼就能看出来 涨上去又掉头 是一个尖顶 像字母 A 是上面的阻力 跌下来又掉头"
-      },
-      {
-        "block": "breakout",
-        "indicator": "close",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "是一个尖底 像字母 V 是下面的支撑 这种他们叫 A 位和 V 位 方向变没变 就看收盘价有没有突破前面的尖顶或者尖底"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "比如价格一路下跌 中途反弹出一个尖顶 又跌了下去 后面只要有一根 K 线收盘站上这个尖顶 方向就从空转成了多"
-      },
       {
         "block": "breakout",
         "indicator": "close",
@@ -97,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

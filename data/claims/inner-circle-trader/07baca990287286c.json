@@ -33,6 +33,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -47,10 +49,21 @@
       "unit": "price",
       "text": "Now, since I only have one contract left, the target of here for me to manage that, I have to do either lower the take profit or manually close the position or strangle it with the stop loss."
     },
-    "target_rule": null
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, since I only have one contract left, the target of here for me to manage that, I have to do either lower the take profit or manually close the position or strangle it with the stop loss."
+    }
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

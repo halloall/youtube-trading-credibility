@@ -33,17 +33,30 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": null,
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "价格可能第二天早上才动 现在节奏很快 一般两三秒钟就动了 但大多数时候是反应过头 价格从四十冲到七十"
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.15,
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

@@ -1,0 +1,65 @@
+{
+  "claim_id": "738461bd354e44cc",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "NPU4gsM9jqA",
+  "source_url": "https://www.youtube.com/watch?v=NPU4gsM9jqA",
+  "published_at": null,
+  "title": "NQ Futures Weekly Range Market Wizardry",
+  "language": "en",
+  "quoted_text": "It's not just simply it's going above relative equal highs to take buy stops. Okay, it's not just that. There's mechanisms that are used in algorithms that will turn on buy programs for that algorithm once it takes those levels out. Vice versa, when relative equal lows or a single low is taken out, it's not just simply going down there to take the sell side liquidity or sell stops.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It's not just simply it's going above relative equal highs to take buy stops. There's mechanisms that are used in algorithms that will turn on buy programs for that algorithm once it takes those levels out.",
+  "exit_rule": "Vice versa, when relative equal lows or a single low is taken out, it's not just simply going down there to take the sell side liquidity or sell stops.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Vice versa, when relative equal lows or a single low is taken out, it's not just simply going down there to take the sell side liquidity or sell stops."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

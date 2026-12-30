@@ -45,6 +45,8 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -57,14 +59,6 @@
         "period": null,
         "value": null,
         "text": "很多书上把这叫突破买入 他说在韩国这叫冲动交易 在这儿买 十次有七八次接着就是急跌 所以光戒掉这一条"
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "一秒之内再买回来 要是跌下来 也是一秒之内砍掉 支撑阻力这些他都不信 下面有支撑也不扛 因为盯着那儿的人太多"
       }
     ],
     "stop_rule": {
@@ -80,6 +74,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

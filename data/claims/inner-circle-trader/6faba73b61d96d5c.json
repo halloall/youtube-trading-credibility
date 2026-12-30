@@ -1,0 +1,68 @@
+{
+  "claim_id": "6faba73b61d96d5c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "MD1Ts09dkYs",
+  "source_url": "https://www.youtube.com/watch?v=MD1Ts09dkYs",
+  "published_at": null,
+  "title": "NQ Trade Review & Deep Dive Into Price Delivery",
+  "language": "en",
+  "quoted_text": "So, I'll take that off. So, if it gets up to this volume of bounce, which it did yesterday, the next order business would be this wick consequent encouragement, which it got to and through. And then you're met with this gap here, which while price is bullish, it should show you something intraday, an area where you can go long in this, which send price higher. Well, now we're trading below here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And then you're met with this gap here, which while price is bullish, it should show you something intraday, an area where you can go long in this, which send price higher.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if it gets up to this volume of bounce, which it did yesterday, the next order business would be this wick consequent encouragement, which it got to and through."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

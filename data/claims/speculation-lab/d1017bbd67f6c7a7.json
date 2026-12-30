@@ -50,6 +50,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -61,7 +63,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "盈亏比会非常可观 这种逆势交易的风险较大 就像接刀子一样 属于绝对的高风险高收益 关键区域可以是阻力或者支撑位置"
+        "text": "这些区域都有很多 资金依据这些位置做单 这里存在着非常多 的买入挂单和主动 多单"
       }
     ],
     "stop_rule": {
@@ -86,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

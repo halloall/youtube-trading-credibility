@@ -47,18 +47,20 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "indicator_condition",
-        "indicator": "ATR",
+        "block": "generic",
+        "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "它算的是最近十四根 K 线 平均每根上下晃了多少 只看波动 不管涨跌 比如四小时的 ATR"
+        "text": "是两千美元 你的止损只放五百 被扫出去是早晚的事 我们自己的做法是 先量收盘进场的那根 K"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

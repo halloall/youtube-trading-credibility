@@ -41,6 +41,8 @@
     "asset",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -52,7 +54,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "那种要大涨大跌才值钱的期权 算出来常常只有两分钱 比如前面那张568 9月每天都收在三四毛"
+        "text": "开仓要特别小心 离收盘就剩一个半小时 卖不掉就得扛着过结算 收盘钱还要算一笔账 没卖掉的期权花了多少钱"
       }
     ],
     "stop_rule": {
@@ -77,6 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

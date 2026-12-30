@@ -44,6 +44,7 @@
     "timeframe"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOOGL",
     "timeframe": "daily",
@@ -63,6 +64,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: exit or stop.",
+  "missing_field": "exit or stop",
+  "short_reason": "No explicit exit or stop statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -48,35 +48,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "divergence",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "可 MACD 和 RSI 的第二个低点都比第一个高 两样都是底背离 所以这笔交易他下了两手"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "可 MACD 和 RSI 的第二个低点都比第一个高 两样都是底背离 所以这笔交易他下了两手"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "可 MACD 和 RSI 的第二个低点都比第一个高 两样都是底背离 所以这笔交易他下了两手"
-      },
       {
         "block": "price_action",
         "indicator": "entry",
@@ -108,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -37,23 +37,17 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "low",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "下面又多出一对差不多一样低的低点 价格很有可能回头再扫一次 她把这笔交易定成 C 档"
-      },
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
         "text": "九点十五分 一分钟图上连着几根阳线拉上来 最后一根的实体 收在了最近那个下跌缺口的上面 她用市价单做多两手"
@@ -81,6 +75,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

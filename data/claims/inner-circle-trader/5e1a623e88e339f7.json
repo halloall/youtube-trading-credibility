@@ -40,18 +40,20 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "So, I'm looking at this little area in here since we used it as a key level in the previous areas."
+        "text": "So, initially it's a buy side bounce outside efficiency there."
       }
     ],
     "stop_rule": {
@@ -67,6 +69,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

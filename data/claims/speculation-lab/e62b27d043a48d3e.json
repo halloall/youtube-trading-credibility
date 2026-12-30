@@ -43,6 +43,8 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
@@ -54,7 +56,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "等一根K线涨过前一根的最高价 价格一越过去就买 不用等这根K线收完 止损就放在这次回调的最低点"
+        "text": "止盈的第一个目标是当天最高价附近 入场之前"
       }
     ],
     "stop_rule": {
@@ -79,6 +81,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

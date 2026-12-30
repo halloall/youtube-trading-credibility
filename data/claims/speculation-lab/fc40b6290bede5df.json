@@ -45,18 +45,20 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "一般不会去追已经走起来的行情 价格跌到下沿也不马上买 先看接下来几根 K 线守不守得住 没跌破"
+        "text": "成交量也够才考虑进场 他还会拿现在的走势 去对比特币以前走出过的相似行情 看以前走成这样的走势以后是涨还是跌"
       }
     ],
     "stop_rule": null,
@@ -73,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

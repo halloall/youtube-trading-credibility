@@ -47,18 +47,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "weekly",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "区间里的三个位置 一是引发结构突破的那个订单块 优先级最高 二是被反向打破、 往往会被回测的突破"
+        "text": "首先是等价格在POI的内部 形成一个局部的摆动点 然后等价格刺破这个点 清除早期进场资金的止损"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

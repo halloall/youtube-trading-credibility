@@ -50,6 +50,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "5m",
@@ -57,35 +59,11 @@
     "entry_blocks": [
       {
         "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
-      },
-      {
-        "block": "breakout",
         "indicator": "close",
         "operator": "breaks_above",
         "period": null,
         "value": null,
         "text": "可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入"
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "比如低于100万美元的时候 风险承受能力可以稍高一些 通常可以将0.5%到1.5%的账户资金"
       }
     ],
     "stop_rule": {
@@ -110,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

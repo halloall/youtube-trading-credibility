@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -59,22 +61,6 @@
       },
       {
         "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "在市场情绪极度乐观亢奋的时候 跌破均线就做瀑布短线空 坚定执行 这简单的一买一卖就 可以有效的降低交易频次"
-      },
-      {
-        "block": "breakout",
         "indicator": "range",
         "operator": "breaks_above",
         "period": null,
@@ -87,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

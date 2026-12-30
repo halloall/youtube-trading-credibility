@@ -35,6 +35,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -46,7 +48,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "We have 4 and 1/2 more minutes before the opening bell, so I'm going to take the stop above entry."
+        "text": "So, this green shaded area here, that is the daily chart's suspension block, which is a buy side imbalance, sell side inefficiency within volume imbalance at the top and the bottom of it."
       }
     ],
     "stop_rule": {
@@ -62,6 +64,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

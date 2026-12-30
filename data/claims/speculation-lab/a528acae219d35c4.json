@@ -43,19 +43,13 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "买卖价差很大 价格一直上蹿下跳 突然上面一大笔卖单被一口吃掉 卖单不再冒出来 买单越堆越多"
-      },
       {
         "block": "breakout",
         "indicator": null,
@@ -78,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

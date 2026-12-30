@@ -43,6 +43,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -55,22 +57,6 @@
         "period": null,
         "value": null,
         "text": "扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现"
-      },
-      {
-        "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "构建了一套强大的突破策略 突破后均线EMA10 EMA20 EMA50 从缠绕状态 逐渐呈现由上而下的多头排列"
       },
       {
         "block": "breakout",
@@ -103,6 +89,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

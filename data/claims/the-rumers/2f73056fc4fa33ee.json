@@ -38,6 +38,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -49,7 +51,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "If the price is at the top of that box, we want to look to sell."
+        "text": "And if price is at the bottom of that box, we want to look to buy."
       }
     ],
     "stop_rule": null,
@@ -57,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

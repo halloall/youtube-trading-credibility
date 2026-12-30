@@ -1,0 +1,67 @@
+{
+  "claim_id": "0e55e2316575c448",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "LPOaFOZekf8",
+  "source_url": "https://www.youtube.com/watch?v=LPOaFOZekf8",
+  "published_at": "2026-10-28T14:51:51Z",
+  "title": "NQ Futures Price Action Commentary",
+  "language": "en",
+  "quoted_text": "There's Sunday, we open, we trade down slightly below that low there, then we rally up, we come back down in, we rally back up, fail to go lower, rallies higher, and now we're inside of that inversion fair value gap of the daily chart and that orange shaded area. Trades higher, bangs around, falls short of this octant, but eventually gets to it here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Trades higher, bangs around, falls short of this octant, but eventually gets to it here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "There's Sunday, we open, we trade down slightly below that low there, then we rally up, we come back down in, we rally back up, fail to go lower, rallies higher, and now we're inside of that inversion fair value gap of the daily chart and that orange shaded area."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

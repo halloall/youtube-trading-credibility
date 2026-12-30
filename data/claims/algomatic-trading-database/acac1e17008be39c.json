@@ -1,0 +1,90 @@
+{
+  "claim_id": "acac1e17008be39c",
+  "channel": "Algomatic Trading Database",
+  "channel_id": "web-algomatictrading",
+  "source_type": "blog",
+  "source_id": "8cd2d77446ebc0bc",
+  "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
+  "published_at": "2025-05-28T10:30:53Z",
+  "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+  "language": "en",
+  "quoted_text": "If both conditions are met, enter a long position. Exit variants: Exit the trade when the price closes above 5-period moving average. Exit the trade when the close is above the typical price. The strategy is built on identifying a \"hook\" in the 3-period linear regression slope. So how do we define a hook? Here's a step-by-step breakdown:",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position.",
+  "exit_rule": "Exit variants: Exit the trade when the price closes above 5-period moving average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    236,
+    2580
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "quote",
+  "field_source_sentence": "Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position.",
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "linreg_hook",
+        "indicator": "LINREG",
+        "operator": null,
+        "period": 3.0,
+        "value": null,
+        "text": "Entry: Look for a specific pattern in the 3-period linear regression slope."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Ensure the current day's close is lower than the open, indicating a potential down day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "above",
+      "period": 5.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exit the trade when the price closes above 5-period moving average."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -49,6 +49,8 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
@@ -61,62 +63,6 @@
         "period": null,
         "value": null,
         "text": "放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三"
-      },
-      {
-        "block": "divergence",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
-      },
-      {
-        "block": "divergence",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "MACD顶背离的定义就是 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "MACD顶背离的定义就是 价格依次出现了3个高点 同时MACD柱形图的绿柱 依次出现了两次缩短"
-      },
-      {
-        "block": "divergence",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "也就是出现了连续 两次的MACD柱形图顶背离 底背离就是价格 依次出现了3个低点 同时MACD柱形图红柱也"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "也就是出现了连续 两次的MACD柱形图顶背离 底背离就是价格 依次出现了3个低点 同时MACD柱形图红柱也"
       }
     ],
     "stop_rule": {
@@ -141,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 1.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

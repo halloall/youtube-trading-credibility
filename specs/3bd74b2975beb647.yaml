@@ -1,0 +1,17 @@
+claim_id: 3bd74b2975beb647
+channel: PyQuant News
+title: 'PyQuant News: How to exploit the month-end flow effect for a 502% return'
+source_url: https://www.pyquantnews.com/the-pyquant-newsletter/exploit-the-month-end-flow-effect-for-a-502-return
+source_type: blog
+published_at: '2024-02-10T00:00:00Z'
+status: blocked
+rule_source: quoted
+asset: TLT
+timeframe: 1d
+blocker: rule
+blocked_reason: Entry sentence describes market behavior but gives no executable buy or sell action.
+direction_source: quoted
+notes:
+- VectorBT makes it simple to run sophisticated backtests. Here we assume trades at the closing prices. Once we run the backtest,
+  we get a nice summary of the results. We pass in the closing prices, long entries and exits, short entries and short exits.
+  The results are promising. Over 5,060 trading days, the strategy trades 483 times.

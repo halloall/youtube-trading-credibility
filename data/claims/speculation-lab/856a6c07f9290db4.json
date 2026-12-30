@@ -47,19 +47,13 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSLA",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "那不算突破 先不买 他一般不提前埋伏 等它动了再买 离财报只剩两三天的 形态再好也不买 突破是一次买够"
-      },
       {
         "block": "price_action",
         "indicator": "low",
@@ -99,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

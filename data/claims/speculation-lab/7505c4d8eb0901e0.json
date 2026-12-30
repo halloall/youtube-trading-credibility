@@ -52,27 +52,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "六百七十六两条线看大方向 再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行"
-      },
       {
         "block": "price_action",
         "indicator": "price",
@@ -112,6 +98,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

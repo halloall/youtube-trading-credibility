@@ -48,50 +48,20 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "还没冲过去就不能买 因为不知道形态走完了没有 成交量要比前一天大 也比平时大 才算真突破 已经比理想的买点高出两个点以上"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "就不追了 后来他更多是等回踩再买 也就是突破以后 等它跌回来一点再买 VCP 突破以后 差不多一半会回踩到突破点附近"
-      },
-      {
-        "block": "pullback",
+        "block": "generic",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "就不追了 后来他更多是等回踩再买 也就是突破以后 等它跌回来一点再买 VCP 突破以后 差不多一半会回踩到突破点附近"
-      },
-      {
-        "block": "breakout",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MA",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "所以错过了也不用急 放量突破以后 第一次缩量回到突破的位置 正好又有十日或者二十日均线撑着"
+        "text": "支撑就是价格跌到这里容易被接住的位置 几样支撑叠在同一个价位 就可以买 他把这叫多重优势进场点"
       }
     ],
     "stop_rule": {
@@ -116,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

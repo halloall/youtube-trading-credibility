@@ -47,26 +47,20 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "range",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "然后小周期也是一样在这个区间去看震荡 听明白了 其他的不用多说 我每天讲的都是四小时即日前的大方向上面给你们订明白"
-      },
-      {
-        "block": "pullback",
+        "block": "generic",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "再看一下RPCH 这个机会我们给了很久了 神明支撑 对吧 这里的关键位置 这波回调下来在这"
+        "text": "考虑做多 这个极限位置你是接得到的 现在复营局持舱 可以拿一拿 然后害怕的 就是怕的其实就是这个阻力位"
       }
     ],
     "stop_rule": null,
@@ -83,6 +77,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

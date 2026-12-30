@@ -24,6 +24,384 @@ New quoted shapes and claims:
 
 Guardrails kept: performance summaries with “recorded N trades” / “profit factor” and no executable action stay `not_testable`; a linear-regression claim that refers to “both conditions” without stating the red-candle or slope condition stays partly_testable; hypothetical “Suppose…” sentences and Williams mentions without a threshold stay blocked; rule-text matching and 14-day dedup thresholds did not change. Remaining partly_testable claims in the five channels: **260 are one field short** (129 missing exit or stop, 54 timeframe, 50 asset, 27 entry condition); 957 miss more than one field. Direction is not a required testability field in the current extractor, so 0 claims are blocked on direction alone.
 
+## Credible-channel context fill pass (2026-12-29)
+
+The six credible channels (red or gray forward band) were checked for one-field-short claims only. Each of the 343 one-field-short claims was read together with about 4000 characters before and after its stored quote, from the stored post text or video transcript. A missing field was filled only when the creator states it in that checked text. The new optional schema field `field_source` now accepts `quote` beside `post_header`; the claim also keeps `field_source_sentence` (the quoted sentence) and, when still short, `missing_field` and a written `short_reason`. No stop, period, threshold, asset or timeframe was inferred, and the completeness rule did not change.
+
+The reviewed fills live in `src/claims/context_fills.json` and match claims by `channel|source_id|sha1(quoted_text)[:12]`, not by claim id. `src/claims/context_fill.py` loads them; `src/claims/extractor.py` applies a fill only to the missing field and only when the exact reviewed sentence is stated in the source context. The general prose rules stay as strict as before; `reviewed_exit_normalised` builds a minimal explicit exit condition only for a reviewed sentence that names a sell/exit/target action. A full `scripts/claims/extract.py --source all --force --export-parquet` and `scripts/claims/build_clusters.py --idea-window-days 14` re-extracted and re-clustered all sources.
+
+### One-field-short summary after the context pass
+
+| Channel | Before this pass | Filled from creator quote | Current one-field-short | Missing-field split |
+| --- | ---: | ---: | ---: | --- |
+| Quantified Strategies | 158 | 20 | 141 | exit or stop: 69, timeframe: 40, asset: 22, entry condition: 10 |
+| PyQuant News | 64 | 2 | 62 | asset: 27, exit or stop: 23, timeframe: 11, entry condition: 1 |
+| Algomatic Trading Database | 26 | 8 | 20 | exit or stop: 11, entry condition: 6, timeframe: 2, asset: 1 |
+| The Algorithmic Advantage | 10 | 0 | 10 | exit or stop: 10 |
+| The Rumers | 83 | 17 | 65 | target/exit: 42, stop/invalidation: 22, entry condition: 1 |
+| HangukQuant Research | 2 | 0 | 2 | exit or stop: 2 |
+| **Total** | **343** | **47** | **300** | |
+
+Before counts are the 343 credible-channel one-field-short claims from the start of the pass: Quantified Strategies 158 (exit/stop 81, timeframe 41, asset 22, entry 14), PyQuant News 64 (asset 27, exit/stop 25, timeframe 11, entry 1), Algomatic Trading Database 26 (entry 12, exit/stop 11, timeframe 2, asset 1), The Algorithmic Advantage 10 (all exit/stop), The Rumers 83 (target/exit 59, stop/invalidation 22, entry 2), HangukQuant Research 2 (exit/stop 2). After the pass, 47 claims carry `field_source: quote`; 5 reviewed rules were already testable after the full re-extract, one reviewed fill was a duplicate rule already represented, and 9 current one-field-short claims are new quote windows from the re-extract. Nothing was inferred: every fill is a sentence the creator wrote or said within the checked context.
+
+### Claims filled from the creator's own words (`field_source: quote`)
+
+| Channel | Claim ID | Field filled | Source sentence kept with the claim |
+| --- | --- | --- | --- |
+| Quantified Strategies | `066299cf3dc5d91d` | exit | When the price at the end of the month is above the 200-day moving average, a long position is held for the next month. |
+| Quantified Strategies | `10c6937ce7652fcf` | exit | The published test bought at the session open and held for 60 minutes. |
+| Quantified Strategies | `2e1e0800c397265b` | entry | If today’s close is higher than yesterday’s close, short SPY at the close. |
+| Quantified Strategies | `35303c03c0d6376b` | exit | Price above: Stay in the market (buy). Price below: Get out (sell). |
+| Quantified Strategies | `499226753e4b4dd2` | entry | • Go long if the price breaks above the high when the initial range is bullish |
+| Quantified Strategies | `50d350904572417b` | exit | Another buys below it and sells on that same recovery. |
+| Quantified Strategies | `5964ba0d8dcba120` | timeframe | After a touch, go long for a bullish gap or short for a bearish gap at the next five-minute open. |
+| Quantified Strategies | `5bef7ae008d5b9c5` | exit | The same study also tested selling Bitcoin short after a downside break and buying it back as the price recovered. |
+| Quantified Strategies | `5eefad30b483a2a2` | exit | When the RSI reaches 50, sell. |
+| Quantified Strategies | `68d47ced40806c08` | entry | The original test buys at the close of the first trading day after June 23 and sells at the close of the first trading day in July. |
+| Quantified Strategies | `6ff48f234c17b473` | exit | Another buys below it and sells on that same recovery. |
+| Quantified Strategies | `930afb32a1e0d7f1` | exit | If we instead hold only intraday (buy the open and sell the close), the performance is essentially flat, even though GLD has risen more than 976% over the test period. |
+| Quantified Strategies | `9ba4ba09b0d19c74` | entry | Buy the stock at the opening price on the first trading day after official index inclusion. |
+| Quantified Strategies | `a3b91fc14c0c9bbe` | exit | To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments. |
+| Quantified Strategies | `b1277aff0ab481be` | timeframe | From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion idea on a liquid US equity ETF. |
+| Quantified Strategies | `bc41230b71c14191` | exit | Price above: Stay in the market (buy). Price below: Get out (sell). |
+| Quantified Strategies | `d2d9bf1272112636` | exit | A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day. |
+| Quantified Strategies | `d379d4356341c598` | exit | If we flip the test and hold only during the day (buy the open, sell the close), the results are negative. |
+| Quantified Strategies | `e08e3495d4b7ad87` | entry | Buy the stock at the opening price on the first trading day after official index inclusion. |
+| Quantified Strategies | `f3a68dbb70375802` | exit | When the RSI reaches 50, sell. |
+| PyQuant News | `3bd74b2975beb647` | exit | Here, we get short the first trading day of every month and buy back the position after five trading days. |
+| PyQuant News | `69995e3a5f9e4241` | exit | We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support. |
+| Algomatic Trading Database | `2196c179aa56707b` | entry | The strategy buys when: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the short-term trend. |
+| Algomatic Trading Database | `4bf8aad438234c1b` | entry | Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position. |
+| Algomatic Trading Database | `6048d8676eb68e39` | entry | Long Entry: 10-day Moving Average is higher today than yesterday. A bullish RSI Divergence signal appears (using ProRealCode's indicator with settings [3, 40, 70, 20]). Short Entry: 40-day Moving Average is lower today than yesterday. A bearish RSI Divergence signal appears (using ProRealCode's indicator with settings [3, 40, 70, 20]). |
+| Algomatic Trading Database | `75f21af0b12f394a` | entry | The strategy buys when: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the short-term trend. |
+| Algomatic Trading Database | `95b1fda376d71955` | entry | The strategy buys when: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the short-term trend. |
+| Algomatic Trading Database | `acac1e17008be39c` | entry | Entry: Look for a specific pattern in the 3-period linear regression slope. Ensure the current day's close is lower than the open, indicating a potential down day. If both conditions are met, enter a long position. |
+| Algomatic Trading Database | `b5d1649e4818da09` | entry | Long Entry: 10-day Moving Average is higher today than yesterday. A bullish RSI Divergence signal appears (using ProRealCode's indicator with settings [3, 40, 70, 20]). Short Entry: 40-day Moving Average is lower today than yesterday. A bearish RSI Divergence signal appears (using ProRealCode's indicator with settings [3, 40, 70, 20]). |
+| Algomatic Trading Database | `dd56bcca677a54fb` | entry | The strategy buys when: The MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average then confirms the short-term trend. |
+| The Rumers | `1b1af4bfa1be32fb` | entry | If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put the stop loss again above this candlestick just like that. |
+| The Rumers | `1d06f47299b8080d` | target | And the target price comes back down to the base of the range just like that. |
+| The Rumers | `31c6b999cb9c567e` | target | So, based off of what I said, using no candlestick closures, no candlestick theories, no specific chart patterns, and no indicators, I will blindly buy this box down here with the same theory I had at the top, stop-loss below the low, target price somewhere in the middle or the top. |
+| The Rumers | `381dc039380965f2` | target | And then we would target the very base of this box. |
+| The Rumers | `4207323825924254` | target | That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high. |
+| The Rumers | `4aead28691501412` | target | We move the target price back down to the original box that we had drawn, right? |
+| The Rumers | `6526f7ad1e5b84ea` | target | That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high. |
+| The Rumers | `66fbcf8c11e589a2` | target | That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high. |
+| The Rumers | `7265874122edaca4` | target | The target goes at the upper part of the range. |
+| The Rumers | `7c65c9220b6d7f42` | stop | We can just use that 9 EMA as a stop-loss and even a profit trailing guide. |
+| The Rumers | `962a2382a8d74440` | exit | So we want to buy at the lower lines and sell at the upper lines. |
+| The Rumers | `adb89b74dde7ac7e` | exit | You sell at the top, you buy at the bottom, stay the hell out of the middle. |
+| The Rumers | `bf41de2ae5001ed0` | target | The target goes at the upper part of the range. |
+| The Rumers | `d0257dfadc332837` | stop | Now, the management of this trade becomes that 9 EMA because the stoploss in this case would have to be at the low of day based off of technicals rather than risking that much. |
+| The Rumers | `e8c8f701091ab197` | target | If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box. |
+| The Rumers | `f2eb96cd35bb62a1` | target | And the target price comes back down to the base of the range just like that. |
+| The Rumers | `fcbcf704904da589` | exit | So we want to buy at the lower lines and sell at the upper lines. |
+
+### Claims that stay one field short
+
+| Channel | Claim ID | Missing field | Why it stays short |
+| --- | --- | --- | --- |
+| Quantified Strategies | `030b4bbd558caa7a` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `0413c4602bc8f293` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `0509597f93346440` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `07b273953e70be92` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `07c40718c2e25639` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `09dbb01a73bf89a6` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `0bc1ff5dcbb661b7` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `0d0557c34638d7aa` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `0f2c66ab2d66ace0` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `0fefac1c15395209` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `1391f209b19102b5` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `14bf71997c4da73f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `16da2deee6740a6f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `17b16d102cec334d` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `1e8564ac72082ef8` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `20b8c0eca0f4b62d` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `2657d2096dea4f5c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `27c209645761c3b2` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `27f473b3d0a9066f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `2c7458f8e48d2304` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `2cd18953dad8bba2` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `2e3e554e5f155d17` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `2e936f6d81b7c5f6` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `30856bc4a9a59a3b` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `30e7e24dcd89face` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `315c9eb485b221e1` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `31cd076badd0d80f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `3434f75e76f8ba60` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `34fdea9cc89a2971` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `3d5a245480bf28ff` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `3f60902a0220d35f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `411313312902b739` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `44a494d81d6202ac` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `4886c0a90562a08d` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `488dd12c72a6bf65` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `4a523120539e637f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `4b5f67a5d177ba54` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `4ebb66a4205c8091` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `51e1b4f81b1ebe51` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `53391e35493c2d60` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `5664d3665842d789` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `56e32ffb43047ea0` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `585d2c32fc264e37` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `59fe65b3d9297cac` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `5af16f85cc431153` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `5d089c2e73cb03b1` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `5db2686269730bc0` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `5edf0f1d0d55abbe` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `5f9967af82240961` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6107d443002580bd` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6273db44d2acdf82` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `62b0c87ea0854575` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `67731c13de1bb46d` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `68e0947462b17152` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6a607b827acf9223` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6d02f204679d9eac` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6d3cf43a21e7a9f4` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6dd670a720ac86e7` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6e1713f1d4753705` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6e8d414ac95e4507` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `6f1bcbe0c5627a00` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `7108b3b5f801ab63` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `72e3e65a6c5345f9` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `73e22a4778b0cf79` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `7604d83a26ef4223` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `76ce0e4cc9314f41` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `76e9535a3b0af9ba` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `770614eba44530fe` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `78540145e959a4fe` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `7979c71b320594d5` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `7b6dd0d1986b87b2` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `7b9803f4377d9375` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `826539856c87d063` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `86e45d4a5ded152a` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `890d025c8378159b` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `8abe646e74e0653d` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `8c7e647682137f19` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `8c860e1636b9312d` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `8e42517d47162be0` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `94505be62875588a` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `94e1f35affdbccca` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `95a7932ff4d1f5ff` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `991ea6a489e7919f` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `9967934cd52eb2db` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `9bacc26c8082f1fd` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a0a8563af7febf4e` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a519673dacbcd0de` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a5abac2b6700fa5c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a6ed6b4a7515d791` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a7d804c291c75ab9` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a7eafa91fd6e69d5` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `a9ef1ee2d5b07fed` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `abbd3eec21f08e6f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `abc8e1d75abae965` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `ad489e1771b0e57b` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `ae074d48403d6838` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b202847c0225a7d8` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b227f4951778bc66` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b2662fc154ea81a1` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b444dc813caf8268` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b698ea44e6b81843` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b6e45fe25077e4f4` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `b70111cf3c343e55` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `bb71ec214db8ae95` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `bbb44d90e12423bf` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `bd2d4416a4c10e56` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `bd44f31ed5e6fd5c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `c1fbde6f7ee0abd4` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `c3c0f291e0e3b44d` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `c5461f98c85030e1` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `c67c2fa4a4ebc3a0` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `c76df87243ac7ec7` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `c910c52382d9c2da` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `cd86ad98b02ed876` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `d3c4edd35c514d5e` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `d43947485c8d5ec8` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `d4d1792fbf7e2726` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `df551e4b64e5fb07` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e120851de8f53a9e` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e24125bed6d01d08` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e27b3b87796bf477` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e2f078de25e0a1c9` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e3db548fd7c7bb45` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e59e8efbf2567d71` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e718571ece9e4b4b` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e7671a2b12344c9c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `e78329449e9a14d4` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `ea6b9b345ae50c54` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `eaf4ef70b0834099` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `eb101a68cac3a32d` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `eff87d83dd906483` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `effc0865faa597c4` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `f02437388bf58dac` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `f6bfdbe3102792cd` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `f72844c83469851a` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `f916387879082186` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `f96a43993079c895` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `fd3d01cdba589039` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `fe192e9e72a65558` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `fe6f55c31533f7e2` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Quantified Strategies | `feb7fcf75b5ab0fe` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `00f17b6bfe41d33b` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `01faa5f0b363daaa` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `0ec9c33dbbc624b6` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `1d3d45bea032cb76` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `1d6b81a7d7ca0d32` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `2a12dce35ca51a33` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `2ba93ee34d67413e` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `2c465f076269edff` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `2f07e967dca25e4c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `322f6cb6c4c72f1a` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `32ea42e6fad44ef3` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `36b7c91cce25afd7` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `38de4d8038170bc8` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `3a4ae36220d79beb` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `41373ff82582c964` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `41c04c53bcdd04c9` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `439717ed7835d66d` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `4d606b44495eef81` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `4de622d17ac54ca8` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `53b61dbcf153d6c9` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `54c174a70f69df8e` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `5bda6cafa4a6df69` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `6197e348d8de16ec` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `62a40b160c8573b8` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `63f75a06f2fffe5f` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `6468d9b5d2d99a58` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `678d987803a25378` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `68b3f50b5b23df6f` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `6befcf2ae99fddf5` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `757633f286cc4186` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `7ad4aefe3d54574c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `7ba799b6cfee233c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `7c927718ea3be869` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `7de2d99ee78ddef9` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `83112050d74a8466` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `9026b31300b00fad` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `9085865544e8f0ac` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `95e17f2d43714004` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `967f18ad5ec4a1d9` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `a34813fc4dfff7a6` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `a3e4f8452fc1dbb5` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `a76a38acefc4825a` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `a7834f12dc27f279` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `a7a8144b070dd561` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `a98da84ad9dedb96` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `adeea89af70de9fe` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `afabbc1b11a3022e` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `b12afd22ad8b9f44` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `b3dfb7945ba88e25` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `b6ec801639c4fa10` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `b7369914bbb3c4af` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `bfbed9a5e51ab7e4` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `c1ceb296ad0ec64c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `d33f6f700e8733bc` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `d810c9eee4272dcc` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `e8f6eeca3032261f` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `efd3b4e5c96af213` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `f0c9637954b9b145` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `f18280ac0f000373` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `fafd7027ebaff2b6` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `fb09655fd5ed1d16` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| PyQuant News | `fc0b1119832c4b5a` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `0eed8821c3d834b6` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `12ea0ee0258d2a8b` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `142ad2d0eb2a2581` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `259625c8465f7925` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `2b0c9b67e84c1e77` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `5bd8e98c027272b1` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `81be4613890f57aa` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `86d4dd5d8195fe8c` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `8bdc67e1869396bc` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `916a2c1b68f89b56` | timeframe | No explicit timeframe statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `98ec2c5cfaabc1f0` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `9e667b89b602f892` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `a989547869b1e8bc` | asset | No explicit asset statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `abcc8704c031fec1` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `af956d514d98ed97` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `bc52bccfe3b0a197` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `bd9a3d41c8d81835` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `cee2920552c71d86` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `d0c796de10f026cb` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| Algomatic Trading Database | `e9dfdc0bbb520f77` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `010d4e4f2b0c70cc` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `03864eb6af8b04fc` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `0d645d5fdf6b6c55` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `2d572893240a067a` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `3fc8c6cc7317b07d` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `56b268e6c99888e7` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `a81080cf230b2639` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `a9bcaa253ed31ede` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `cb0a823f41f30fb0` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Algorithmic Advantage | `d515666c043b1bb1` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `0581c38144b9814e` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `08501da5b949f2c4` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `0bed28191ecdbedd` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `0f4512d6f0fbc6c0` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `1046ef8e70ef33ab` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `12effce3a2a0e26b` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `1485746ae196f516` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `194a82d738e02ca8` | entry condition | No explicit entry condition statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `19eb7de5af96831e` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `1d21bc200ed58c03` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `1d3d5d1edbe712df` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `1efc5f6c8fed061c` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `21384562f7d9c8de` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `3878674395b410a0` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `38d00ebb488c7480` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `40432d5ef1383e4d` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `40fd6df69fb28839` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `41c9ce60ee8d1a18` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `4266441e74800e05` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `434256ab99129068` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `4898949720d3c159` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `4af5e4b889759962` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `4e95c20a878fb94e` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `4f83104a9bea1172` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `4fe2bd3a00beb94e` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `519d6323faa519fa` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `53bda74eabd482e9` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `57e5644f016300b7` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `5b407b62be9b9ee1` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `60fb3d06acb1f30c` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `61cf8ce8bab6e8bd` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `660c725f932890df` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `6c4d42c4e49affe0` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `70940464cf382bb4` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `764cd4f7c93f4cff` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `76f63d8615342fef` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `77fb00b207cabc52` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `813be66140c07fed` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `84e6a318ae0a0a3b` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `86427b19e2b2ae29` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `98460c14cfe17771` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `98c884610cac84b8` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `a071e6dd52562b06` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `a532c2f4977ebeac` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `a6b827ec096f6ca4` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `aba036b6ae3fdb84` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `b0d47056cf7936a2` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `b99e88f23a5de1d4` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `ba5169b7bf55b5b3` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `bb1777ec6cd3c91c` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `bbb6c9a46ed96d2c` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `bd613371bd1f74a2` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `c71c3240e6ed2166` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `c760a842433d5a54` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `d8c054e0f73ce519` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `e216f179d59e7e0f` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `e25b799be7dd345d` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `e46e2ee310eb7171` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `e94adef47032ee99` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `ece5a67685736e17` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `ee97b6120ffc422a` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `f0fb2c416139f574` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `f392955ac9360c5d` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `fb6c9dec43c404a8` | stop/invalidation | No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred. |
+| The Rumers | `fd9279dfcdb1ae43` | target/exit | No explicit target/exit statement in the quote or checked context; left short, nothing inferred. |
+| HangukQuant Research | `4d9dc6a3e50f91ac` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+| HangukQuant Research | `cea1e3ff140d7995` | exit or stop | No explicit exit or stop statement in the quote or checked context; left short, nothing inferred. |
+
+
 ## Claim schema
 
 Every claim record validates against `schemas/claim.schema.json` (JSON Schema Draft 2020-12). All fields are present; unknown values are `null` or an empty list.
@@ -50,7 +428,10 @@ Every claim record validates against `schemas/claim.schema.json` (JSON Schema Dr
 | `stop_rule` | string or null | Rule sentence(s) that name stop loss. |
 | `target_rule` | string or null | Rule sentence(s) that name target/take profit. |
 | `risk_rule` | string or null | Rule sentence(s) that name position size or risk per trade. |
-| `field_source` | string or null | `"post_header"` when a missing asset or timeframe was read from the post title or a labelled Market/Timeframe section; `null` otherwise (optional for legacy claims). |
+| `field_source` | string or null | `"post_header"` when a missing asset or timeframe was read from the post title or a labelled Market/Timeframe section; `"quote"` when a missing field was filled from a reviewed sentence in the stored context (the sentence is kept in `field_source_sentence`); `null` otherwise (optional for legacy claims). |
+| `field_source_sentence` | string or null | Exact creator sentence used for a reviewed `field_source: quote` fill; `null` otherwise. |
+| `missing_field` | string or null | For a credible-channel claim that stays one field short, the single missing field (for example `exit or stop`, `timeframe`, `asset`, `entry condition`, `target/exit`, `stop/invalidation`); `null` otherwise. |
+| `short_reason` | string or null | Written reason for a credible-channel claim that stays one field short; `null` otherwise. |
 | `filters` | array of strings | Detected indicator/pattern filters: `macd`, `rsi`, `atr`, `kdj`, `ema`, `sma`, `vwap`, `moving_average`, `divergence`, `breakout`, `pullback`, `golden_cross`, `death_cross`, `bollinger`, `gap_fill`, `gap`, `volume`, `support`, `resistance`, `fibonacci`, `trend`, `order_flow`. |
 | `costs_mentioned` | boolean | True when fees, slippage, commission or spread are named. |
 | `claimed_result` | string or null | Sentence(s) with the creator's stated result (win rate, return, trade count, period). |

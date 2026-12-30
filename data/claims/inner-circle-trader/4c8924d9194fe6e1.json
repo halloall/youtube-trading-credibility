@@ -1,0 +1,67 @@
+{
+  "claim_id": "4c8924d9194fe6e1",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "P8Pn8DHFSW8",
+  "source_url": "https://www.youtube.com/watch?v=P8Pn8DHFSW8",
+  "published_at": null,
+  "title": "NQ High Of Day Short Review",
+  "language": "en",
+  "quoted_text": "Ask them to do these things. Ask them to do it. Short to high. Short the short short the high and trade down as low as you can to the low of the day. Truth be told, I was honestly looking at that new new day opening gap, which we'll see in a moment, and I wanted to get out just above that.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Short to high. Short the short short the high and trade down as low as you can to the low of the day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Truth be told, I was honestly looking at that new new day opening gap, which we'll see in a moment, and I wanted to get out just above that."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

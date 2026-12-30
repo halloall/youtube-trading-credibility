@@ -47,6 +47,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -58,7 +60,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "中间 3 月 3 日有一天放量跌了百分之五点五 算是亮了一下黄灯 好在之后没再放量下跌 最后三天每天只波动百分之三到四"
+        "text": "成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 1.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

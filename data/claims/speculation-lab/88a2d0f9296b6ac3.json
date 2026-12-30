@@ -44,18 +44,20 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "5m",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "他才买 他发现先跌破开盘区间低点、再涨回来的 成功率更高 开盘区间特别窄 或者成交量特别大的时候"
+        "text": "六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

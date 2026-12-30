@@ -38,26 +38,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "generic",
         "indicator": null,
-        "operator": "breaks_below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑"
+        "text": "找到关键的位置再去做多 明白了 尽量不追空 如果这冲上去的话 短期会在这调整 我再冲上去就可以去追多了"
       }
     ],
     "stop_rule": null,
@@ -74,6 +68,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

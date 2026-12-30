@@ -44,6 +44,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "之后回调的幅度就越深 最好是抛物线式的拉升 而且一段比一段强 不能是缓慢的上涨 就像威克夫的买盘高潮出现"
+        "text": "要等价格真正的出现阴线 再考虑入场"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

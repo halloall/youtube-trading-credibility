@@ -47,35 +47,13 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSLA",
     "timeframe": "1m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "也就是开盘后第一根 K 线的最高点 一分钟的 五分钟的 六十分钟的都算 用哪一根都可以 突破那天"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "价格一越过这个高点 就用市价单买 日线上一开始突破就买 要是越过了开盘高点 股价还在横盘区里面"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "那不算突破 先不买 他一般不提前埋伏 等它动了再买 离财报只剩两三天的 形态再好也不买 突破是一次买够"
-      },
       {
         "block": "price_action",
         "indicator": "low",
@@ -107,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

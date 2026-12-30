@@ -39,6 +39,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -51,14 +53,6 @@
         "period": null,
         "value": null,
         "text": "所以总体上我们还是以日线图为基转 前期高点完成突破 最终还是要往上去看就行了 整体还是以缝地做多位思路"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "然后下一个档就是直接把它突破 突破之后就继续往上看耐心持藏 尤其是比特币和一带访的 现货持藏大户"
       }
     ],
     "stop_rule": null,
@@ -66,6 +60,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

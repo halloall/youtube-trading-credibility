@@ -41,18 +41,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "level",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "往这下面放 能接受再去做 然后有咱们小教学的朋友给你们教过一些置换的小方法的话 你可以这两个位置同时去做 明白了"
+        "text": "等等看今天下来有没有一些反弹的机会 这个地方不要着急去做多 限价不要着急多"
       }
     ],
     "stop_rule": null,
@@ -60,6 +62,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

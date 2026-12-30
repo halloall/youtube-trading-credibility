@@ -283,10 +283,32 @@
         "null"
       ],
       "enum": [
+        "quote",
         "post_header",
         null
       ],
-      "description": "Set to post_header when asset or timeframe was read from the post title or a labelled section."
+      "description": "Set to quote when a missing field was filled from an explicit creator statement in the stored text around the quote, or post_header when it was read from the post title or a labelled section."
+    },
+    "field_source_sentence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The exact creator sentence kept when a missing field was filled from the quote or its surrounding stored text."
+    },
+    "missing_field": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "For a partly_testable claim that stays one field short, the single missing field (asset, timeframe, entry condition, exit or stop, stop/invalidation, target/exit)."
+    },
+    "short_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Written reason the claim stays short after the 4000-character context check."
     },
     "rules_normalised": {
       "type": "object",

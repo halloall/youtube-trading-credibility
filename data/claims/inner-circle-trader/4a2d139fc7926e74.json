@@ -1,0 +1,66 @@
+{
+  "claim_id": "4a2d139fc7926e74",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Khj1veL49r8",
+  "source_url": "https://www.youtube.com/watch?v=Khj1veL49r8",
+  "published_at": null,
+  "title": "My Model On NQ NFP Friday",
+  "language": "en",
+  "quoted_text": ">> [snorts] >> Now, think you're the market maker, okay? Why take it down this low? I know you believe it's selling pressure. I get it. But, let's just for of sake of argument, why would you, if you were a market maker, why would you let them keep their stop loss right here, and you came down past the opening range gap low?",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "I know you believe it's selling pressure.",
+  "stop_rule": "But, let's just for of sake of argument, why would you, if you were a market maker, why would you let them keep their stop loss right here, and you came down past the opening range gap low?",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "But, let's just for of sake of argument, why would you, if you were a market maker, why would you let them keep their stop loss right here, and you came down past the opening range gap low?"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

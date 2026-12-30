@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": null,
@@ -56,14 +58,6 @@
         "period": null,
         "value": null,
         "text": "I said that we could likely pull back down into this inversion fair value gap and then run up, take the small buy side, and then reach for 101.977."
-      },
-      {
-        "block": "price_action",
-        "indicator": "high",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "So, if you go over here, that's the high I told you that I'd like to see a trade to."
       }
     ],
     "stop_rule": null,
@@ -71,6 +65,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

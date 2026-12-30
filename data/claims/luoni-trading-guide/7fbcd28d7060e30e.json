@@ -48,26 +48,20 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "1h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "啊反而是直接跌破然后上一根一小时 K 线是非常坚实啊完成跌破动作这个破位呢怎么样基本上就只试着今天的方向了啊前低这儿极大概率今天会测试重点"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "啊反而是直接跌破然后上一根一小时 K 线是非常坚实啊完成跌破动作这个破位呢怎么样基本上就只试着今天的方向了啊前低这儿极大概率今天会测试重点"
+        "text": "关注好吧关注啊这个水平支撑差不多三千五百七附近啊这里是一个非常好去做多的位置极有可能在今天的亚盘欧盘"
       }
     ],
     "stop_rule": {
@@ -92,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

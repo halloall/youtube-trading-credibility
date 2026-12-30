@@ -47,6 +47,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -58,7 +60,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "然后就是等破位之后再去检查 没有其他的选项 好吧在这中间这两个正当区间中部 就别碰非常随机的地方"
+        "text": "测试这个渠道线 再去进场 以现在垂直的力度测试下来 有可能都会测试到61.8%很深的位置了"
       }
     ],
     "stop_rule": null,
@@ -66,6 +68,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

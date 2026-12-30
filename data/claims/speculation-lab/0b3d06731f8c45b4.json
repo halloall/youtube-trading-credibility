@@ -41,27 +41,13 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "EMA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "可以看到股价已经跌破了EMA九和EMA二一 并且EMA九已经表现出明显的下行走势 说明大级别的空头动能也已经占据主动"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "EMA",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "可以看到股价已经跌破了EMA九和EMA二一 并且EMA九已经表现出明显的下行走势 说明大级别的空头动能也已经占据主动"
-      },
       {
         "block": "breakout",
         "indicator": "low",
@@ -93,6 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

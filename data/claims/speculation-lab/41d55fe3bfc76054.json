@@ -42,6 +42,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSM",
     "timeframe": "daily",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "当冲赚的就是波动 盘中真没波动也不做 要看哪段时间波动大 最简单的办法是看成交量 量开始放大"
+        "text": "不然一下子出不完 不管赚赔 当冲的单收盘前都要全部平掉 他不喜欢无法掌控的感觉 晚上美股怎么走"
       }
     ],
     "stop_rule": null,
@@ -70,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

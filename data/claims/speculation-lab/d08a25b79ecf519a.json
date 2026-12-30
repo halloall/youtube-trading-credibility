@@ -44,6 +44,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -56,22 +58,6 @@
         "period": null,
         "value": null,
         "text": "它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方"
-      },
-      {
-        "block": "breakout",
-        "indicator": "level",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "只要位置被跌破 就说明这次回踩或突破 大概率不是整理 而是转弱或清洗流动性 单子继续拿就没有意义"
-      },
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "只要位置被跌破 就说明这次回踩或突破 大概率不是整理 而是转弱或清洗流动性 单子继续拿就没有意义"
       }
     ],
     "stop_rule": {
@@ -96,6 +82,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

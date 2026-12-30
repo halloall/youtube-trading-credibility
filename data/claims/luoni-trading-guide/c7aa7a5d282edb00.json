@@ -46,6 +46,8 @@
     "stop",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -57,7 +59,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "外移及前期高点 支撑阻力转换 对吧 昨天就有种问能不能接 我们早就计划好了 肯定是能接的 小石头已经给过一波反应了"
+        "text": "对不对 你问的那一刻在这进场 这一波上帐 你就抓得到 然后价格现在又掉下来 又掉下来 这根弹音线看到没观察一下非常强"
       }
     ],
     "stop_rule": {
@@ -73,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -47,19 +47,13 @@
     "target_or_exit",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "level",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "要着急再去空了等这个位置等这里等它再来测试想要空在上面去空明白了然后回来你在趋势线这里置音然后可以再"
-      },
       {
         "block": "breakout",
         "indicator": null,
@@ -99,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

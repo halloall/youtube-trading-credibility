@@ -47,19 +47,13 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "5m",
     "direction": "both",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "high",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "不用等它涨过前高再去打突破 如果大饼和以太坊都没动 就得等 等确定了再做 只做顺势的交易 逆势的单子不做"
-      },
       {
         "block": "price_action",
         "indicator": "low",
@@ -67,14 +61,6 @@
         "period": null,
         "value": null,
         "text": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面"
-      },
-      {
-        "block": "price_action",
-        "indicator": "low",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格"
       }
     ],
     "stop_rule": {
@@ -99,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -40,6 +40,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -52,14 +54,6 @@
         "period": null,
         "value": null,
         "text": "Now, before we buy this falling knife down here based on the bottom side principle, we want to come over farther to the left over here and see does it coincide with any value premium level in the past."
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "You'll see here was the precise breakout from the previous day that launched this asset to the moon."
       }
     ],
     "stop_rule": {
@@ -75,6 +69,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

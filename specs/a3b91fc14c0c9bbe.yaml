@@ -1,0 +1,17 @@
+claim_id: a3b91fc14c0c9bbe
+channel: Quantified Strategies
+title: A Quantitative Look at the Gold Overnight Strategy
+source_url: https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight
+source_type: blog
+published_at: '2026-03-11T10:40:13Z'
+status: blocked
+rule_source: quoted
+asset: GOLD
+timeframe: 1d
+blocker: rule
+blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+direction_source: quoted
+notes:
+- currency movements Because these events occur outside US trading hours, they can create gaps or price adjustments at the
+  next open. Testing the overnight edge in gold To test the idea, we look at the performance of buying the close and selling
+  the next open in gold-related instruments. Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX).

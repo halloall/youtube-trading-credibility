@@ -44,6 +44,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "关注度一下降 价格就会快速往下掉 这时候就别再拿 不像铠侠这种大盘股 到了高点和支撑位还会一次次热起来"
+        "text": "隔夜的风险也就大了 比如手里压着很多铠侠 收盘后觉得比想的弱 他就在晚上做空股指期货 看一个他被节目跟拍的早上"
       }
     ],
     "stop_rule": null,
@@ -72,6 +74,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

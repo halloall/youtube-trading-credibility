@@ -1,0 +1,80 @@
+{
+  "claim_id": "d040e6864ac82533",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "MD1Ts09dkYs",
+  "source_url": "https://www.youtube.com/watch?v=MD1Ts09dkYs",
+  "published_at": null,
+  "title": "NQ Trade Review & Deep Dive Into Price Delivery",
+  "language": "en",
+  "quoted_text": "It can create all these really crazy price runs that are fun if you're on side, but if you don't expect that kind of weird volatility at weird different times, too, um it can take you by surprise. But here, because of the expectation I held, I'm expecting it to go below these lows here. And it gives that little short here. Wonderful.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And it gives that little short here.",
+  "exit_rule": "You can make lots of money buying and selling all day long in a day that could be bullish or bearish, but I was expecting it to take out these relative equal lows and giving it the chance to trade down into first presented fair value gap.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8661,
+    10996
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It can create all these really crazy price runs that are fun if you're on side, but if you don't expect that kind of weird volatility at weird different times, too, um it can take you by surprise."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "value_area",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "and selling all day long in a day that could be bullish or bearish, but I was expecting it to take out these relative equal lows and giving it the chance to trade down into first presented fair value gap."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

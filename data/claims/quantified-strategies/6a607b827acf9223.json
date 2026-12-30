@@ -8,7 +8,7 @@
   "published_at": "2026-04-27T09:32:56Z",
   "title": "RSI 30 50 Strategy for Beginners",
   "language": "en",
-  "quoted_text": "This tells the market is pulling back, not reversing. 4. Enter the Trade Once you get confirmation, enter long. 5. When To Sell When the RSI reaches 50, sell.",
+  "quoted_text": "Enter the Trade Once you get confirmation, enter long. 5. When To Sell When the RSI reaches 50, sell. I used a 5-day value (lookback period) of the RSI. Why This Strategy Works",
   "asset_class": "etf",
   "assets": [
     "SPY"
@@ -36,14 +36,14 @@
   },
   "filled_from_context": true,
   "context_fill_range": [
-    481,
+    539,
     2171
   ],
   "context_fill_parts": [
-    "asset",
-    "timeframe"
+    "asset"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -64,6 +64,14 @@
         "period": null,
         "value": null,
         "text": "When the RSI reaches 50"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I used a 5-day value (lookback period) of the RSI."
       }
     ],
     "stop_rule": null,
@@ -71,6 +79,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: exit or stop.",
+  "missing_field": "exit or stop",
+  "short_reason": "No explicit exit or stop statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

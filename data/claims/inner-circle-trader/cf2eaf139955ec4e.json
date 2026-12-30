@@ -1,0 +1,58 @@
+{
+  "claim_id": "cf2eaf139955ec4e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "grcLMbjs-zs",
+  "source_url": "https://www.youtube.com/watch?v=grcLMbjs-zs",
+  "published_at": null,
+  "title": "Monday Review On NQ & PreMarket Session Rules Revisited",
+  "language": "en",
+  "quoted_text": "So, we knew last Thursday that likely it was going to go down. Next order of business is this buy-side imbalance, sell-side inefficiency, and this volume imbalance between the two bodies that are separated there, even though there's wicks connecting the two candlesticks. The bodies are telling us useful information.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Next order of business is this buy-side imbalance, sell-side inefficiency, and this volume imbalance between the two bodies that are separated there, even though there's wicks connecting the two candlesticks.",
+  "exit_rule": "Next order of business is this buy-side imbalance, sell-side inefficiency, and this volume imbalance between the two bodies that are separated there, even though there's wicks connecting the two candlesticks.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

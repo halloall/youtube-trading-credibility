@@ -1,0 +1,73 @@
+{
+  "claim_id": "1b0e8456344f64c8",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "3Xfb-U-E5iQ",
+  "source_url": "https://www.youtube.com/watch?v=3Xfb-U-E5iQ",
+  "published_at": null,
+  "title": "从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略",
+  "language": "zh-Hans",
+  "quoted_text": "如果方向不一致 仓位就尽量降低 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置 是不是提前锁定盈利 要取决于你对模型的信心 在交易中的时候 出现一两次假信号 也很正常 只要风险回报比很好 严格的止损就不会影响总体结果 我们看一个空单的例子 首先在日线图上 市场结构已经很直观的转为看跌 先标出波段的高点与低点 利用这两个毛点画出一价区 我们就在这个区域找卖出机会 接着在一价区内 找到一个看跌的订单块 当价格回撤到这个订单块 我们就切换到一小时 可以看到价格先扫掉了钱高的流动性",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "先标出波段的高点与低点 利用这两个毛点画出一价区 我们就在这个区域找卖出机会 接着在一价区内",
+  "stop_rule": "如果方向不一致 仓位就尽量降低 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置 严格的止损就不会影响总体结果 我们看一个空单的例子 首先在日线图上 市场结构已经很直观的转为看跌",
+  "target_rule": null,
+  "risk_rule": "如果方向不一致 仓位就尽量降低 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置 是不是提前锁定盈利 要取决于你对模型的信心 在交易中的时候 出现一两次假信号 也很正常 只要风险回报比很好",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果方向不一致 仓位就尽量降低 到风险回报比1比2左右的位置时 可以选择减半或把直损移到保本的位置"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "先标出波段的高点与低点 利用这两个毛点画出一价区 我们就在这个区域找卖出机会 接着在一价区内"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

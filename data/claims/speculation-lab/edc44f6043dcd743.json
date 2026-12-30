@@ -47,6 +47,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "5m",
@@ -59,22 +61,6 @@
         "period": null,
         "value": null,
         "text": "所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营"
-      },
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "贪数分别是20、50和200 这可以帮助我们识别处于明显上升趋势中的骑行是牛骑 当价格从高位积极回调至关键支撑位的时候"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "就是非常好的机会 规则是首先市场要处在上升趋势 出现齐行结构 也就是当前价格运行在50EMA上方"
       }
     ],
     "stop_rule": {
@@ -99,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

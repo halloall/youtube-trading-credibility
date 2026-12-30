@@ -8,7 +8,7 @@
   "published_at": "2025-05-01T10:55:09Z",
   "title": "Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins",
   "language": "en",
-  "quoted_text": "No more discretionary guesswork. Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue.",
+  "quoted_text": "Step 2: Set Exit Conditions 3-Day or 10-Day Exit: Lock in Profits Automatically We're using two simple exit conditions: Sell after three bullish days in a row, OR Sell after 10 trading days The 3-day bullish exit captures short-term gains while the 10-day exit provides a bit more room for the trend to continue. These pre-defined exits take the emotion out of selling.",
   "asset_class": "futures",
   "assets": [
     "GOLD"
@@ -38,6 +38,7 @@
   "context_fill_range": null,
   "context_fill_parts": [],
   "field_source": "post_header",
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
@@ -57,6 +58,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

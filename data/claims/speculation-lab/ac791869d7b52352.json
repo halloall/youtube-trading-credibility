@@ -42,6 +42,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -54,14 +56,6 @@
         "period": null,
         "value": null,
         "text": "多头就可以在这个 突破发生的时候入场 反过来如果做空 就是跌破前一根k线的低点 也就是价格前面一直在上涨"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "而且整个上涨过程 一直踩着前一根k线的低点往上推 那前低被跌破的时候 就说明这个位置的买方有点弱势"
       }
     ],
     "stop_rule": {
@@ -86,6 +80,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

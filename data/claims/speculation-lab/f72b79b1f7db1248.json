@@ -45,13 +45,15 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": null,
     "direction": null,
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
@@ -64,6 +66,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.5,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

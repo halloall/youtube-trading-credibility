@@ -49,43 +49,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "也分不清什么是陷阱 能赚钱的秘密不在于功而在于手 有些细节能让它避开绝大多数的假突破 而这些是很少有人讲的"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "接下来我就把他这套突破 回彩结合自指数公正的策略泄露给各位 哪怕你是个交易老手 这次也绝对会让你对突破交易"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "有一个全新的认识 首先我们要纠正一个做法 很多人做突破总是被套的原因 是他们总是在追高 经常一突破就要开单"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "那样被套住的概率非常高 因为真突破往往只有一次 假突破却有很多 那是给散户准备的踏空恐惧陷阱"
-      },
       {
         "block": "breakout",
         "indicator": "level",
@@ -125,6 +95,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

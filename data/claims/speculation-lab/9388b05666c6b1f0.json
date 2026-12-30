@@ -47,6 +47,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -58,7 +60,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "今天正在形成的价值区 上沿和下沿都比前一天高 说明大家愿意成交的价格在往上走 这就是多头趋势"
+        "text": "价格涨出前一天的价值区 一直涨到的最高点就是结构高点 后面做多最远只看到这里 结构低点要从涨出价值区的那根"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

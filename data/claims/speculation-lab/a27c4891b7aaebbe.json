@@ -38,18 +38,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "pullback",
+        "block": "generic",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "这就是他说的回调 这几根阴线都收在五日线下面 照新高法就不能买 所以他做的是日内的回调单 到了周五"
+        "text": "开盘两万三千 比前一天低一点 他看买盘进来了 就在开盘价附近买进 当天最高涨到两万四千四 他连前一天留下的一部分一起全部卖掉"
       }
     ],
     "stop_rule": null,
@@ -66,6 +68,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

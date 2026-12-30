@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NVDA",
     "timeframe": "daily",
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "找那些比如过去的重要高低点 重要的支撑与阻力位 整百整千这种的心理整数位 都会有很强的价格吸引力"
+        "text": "但是真正有效的入场机会 一定要是价格触及这些关键水平时还得伴随强有力的催化剂才可以 常见的催化剂包括美联储会议"
       }
     ],
     "stop_rule": {
@@ -71,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

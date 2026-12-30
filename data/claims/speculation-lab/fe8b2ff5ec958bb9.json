@@ -49,19 +49,13 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "open",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "三分钟跌到七块二毛九 比开盘价还低 这就是开盘的假突破 这一下不是他的买点 接下来那根五分钟"
-      },
       {
         "block": "price_action",
         "indicator": "entry",
@@ -93,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

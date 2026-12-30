@@ -46,19 +46,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NVDA",
     "timeframe": "1h",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "不到两天就到了一比一 也有被打掉的 二月有一个圆点 一天多就跌破了线 第六个是洛伦兹分类 一个机器学习的指标"
-      },
       {
         "block": "price_action",
         "indicator": "close",
@@ -90,6 +84,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

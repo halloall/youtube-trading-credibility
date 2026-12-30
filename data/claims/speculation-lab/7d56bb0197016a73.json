@@ -46,6 +46,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1h",
@@ -57,7 +59,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶"
+        "text": "趋势位置确认执行 前两步都是在开盘前做完 他看盘用小时图和十五分钟图看方向 五分钟图找进场"
       }
     ],
     "stop_rule": {
@@ -82,6 +84,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

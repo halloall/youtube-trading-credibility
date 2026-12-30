@@ -1,0 +1,73 @@
+{
+  "claim_id": "a854962c6ddbb226",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2L88yH3LKcs",
+  "source_url": "https://www.youtube.com/watch?v=2L88yH3LKcs",
+  "published_at": null,
+  "title": "NQ Futures Trade Review - July 20, 2026",
+  "language": "en",
+  "quoted_text": "People like to see that and say, oh well, it's going to start selling off. And maybe it might run for those relative equal lows right here. They put a stop loss right above that and the market rallies higher, not because of buying pressure, but because the algorithm will see this high and just simply reprice up there. It doesn't matter how many contracts fill up here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "They put a stop loss right above that and the market rallies higher, not because of buying pressure, but because the algorithm will see this high and just simply reprice up there.",
+  "exit_rule": "People like to see that and say, oh well, it's going to start selling off.",
+  "stop_rule": "They put a stop loss right above that and the market rallies higher, not because of buying pressure, but because the algorithm will see this high and just simply reprice up there.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "They put a stop loss right above that and the market rallies higher, not because of buying pressure, but because the algorithm will see this high and just simply reprice up there."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "They put a stop loss right above that and the market rallies higher, not because of buying pressure, but because the algorithm will see this high and just simply reprice up there."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

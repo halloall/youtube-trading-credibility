@@ -40,19 +40,20 @@
     14742
   ],
   "context_fill_parts": [
-    "asset",
-    "timeframe"
+    "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "NVDA",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": null,
+        "block": "indicator_condition",
+        "indicator": "MA",
         "operator": "above",
-        "period": null,
+        "period": 50.0,
         "value": null,
         "text": "If assets trading above the 50-day moving average are quote unquote under accumulation, that means the institutions want to buy these assets, which means the only way they can buy these assets above the 50-day moving average is they must first get what?"
       }
@@ -62,6 +63,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

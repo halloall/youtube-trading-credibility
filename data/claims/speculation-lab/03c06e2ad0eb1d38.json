@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "1m",
@@ -55,7 +57,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "股票高开百分之四 开在七块六毛八 开盘第一分钟就砸到七块四毛二 正好掉进这一带 第二分钟马上拉了回去"
+        "text": "他就在这一下买入 成交在七块五毛七附近 止损放在刚砸出来的最低点 距离百分之一点九八 一个星期后"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

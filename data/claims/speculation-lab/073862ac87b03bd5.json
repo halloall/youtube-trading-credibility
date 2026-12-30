@@ -47,50 +47,20 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "close",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "被打了下来 一百就是阻力 后来它收盘站上了一百 过几天又跌回来碰一百 这次没跌下去 收盘还在一百上面"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "阻力就变成了支撑 就在一百上面买 第二种是收复 价格先收盘跌破了一条支撑 看着要坏 后来又涨了回来"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "阻力就变成了支撑 就在一百上面买 第二种是收复 价格先收盘跌破了一条支撑 看着要坏 后来又涨了回来"
-      },
-      {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
         "text": "收盘重新站到线上面 说明买方把这个位置抢了回来 这时候可以买 第三种是在阻力上做空 押它往下跌"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "价格涨到上面一条很重要的阻力 在日线上被快速打了回来 收盘落回线下面 收得又急幅度又大的才算"
       },
       {
         "block": "price_action",
@@ -123,6 +93,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

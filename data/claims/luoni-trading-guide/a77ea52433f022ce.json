@@ -47,34 +47,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "pullback",
         "indicator": null,
-        "operator": "breaks_below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办 建议来到最少50% 或者说再往下来到61.8%"
-      },
-      {
-        "block": "breakout",
-        "indicator": "level",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "两个位置 再去考虑解读 好吧其他就不用管他了 然后网上突破是最好的 这是我们最想看到的突破完成直接追"
-      },
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过"
+        "text": "你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段"
       }
     ],
     "stop_rule": null,
@@ -82,6 +68,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

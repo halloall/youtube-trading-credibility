@@ -42,6 +42,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1m",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "7 月 14 日 美国公布 CPI 八点二十九分那根 K 线收在两万九千六百九十四 这是数据公布前的价格"
+        "text": "到了下一个时段 就拿价格最后停下来的地方当新的公允价 手上有单子的时候 碰上新时段开盘 先把止损挪到进场价"
       }
     ],
     "stop_rule": {
@@ -78,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

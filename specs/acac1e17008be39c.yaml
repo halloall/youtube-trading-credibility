@@ -1,0 +1,53 @@
+claim_id: acac1e17008be39c
+channel: Algomatic Trading Database
+title: 'Strategy #4: A Mean-Reversion Strategy Using Linear Regression'
+source_url: https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy
+source_type: blog
+published_at: '2025-05-28T10:30:53Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: ES
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: linreg_hook
+  basis: 'Cluster representative rule: Entry: Look for a specific pattern in the 3-period linear regression slope.'
+  period: 3
+  require_red: true
+exit:
+- block: ema_exit
+  basis: 'Cluster representative target rule: Exit the trade when the price closes above 5-period moving average. Exit when
+    price closes above 5-period SMA.'
+  ma_type: sma
+  period: 5
+  relation: above
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Exit the trade when the price closes above 5-period moving average.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2025-05-28.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

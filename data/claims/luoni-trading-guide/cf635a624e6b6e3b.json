@@ -37,6 +37,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "4h",
@@ -49,14 +51,6 @@
         "period": null,
         "value": null,
         "text": "我们短期就看它在4小时级别这样的一个区间阵荡 昨天一小时我们划了这根趋势线 给了大家一个回调测试双重支撑做多的一个机会"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间"
       }
     ],
     "stop_rule": null,
@@ -64,6 +58,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

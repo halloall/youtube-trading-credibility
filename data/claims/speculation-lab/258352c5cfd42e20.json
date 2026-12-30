@@ -47,6 +47,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "5m",
@@ -58,7 +60,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "然后在图上标出关键价位 最要紧的是前几天价格一碰就掉头的地方 比如价格前几天三次涨到一百美元"
+        "text": "当天的开盘价也算一个关键价位 最后把几种走法写下来 每一种都写清楚看到什么才进场 比如今天要是低开"
       }
     ],
     "stop_rule": {
@@ -83,6 +85,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

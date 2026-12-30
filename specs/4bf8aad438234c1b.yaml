@@ -1,0 +1,17 @@
+claim_id: 4bf8aad438234c1b
+channel: Algomatic Trading Database
+title: 'Strategy #4: A Mean-Reversion Strategy Using Linear Regression'
+source_url: https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy
+source_type: blog
+published_at: '2025-05-28T10:30:53Z'
+status: blocked
+rule_source: quoted
+asset: QQQ
+timeframe: 1d
+blocker: rule
+blocked_reason: No existing backtest exit condition matches the claim target rule (no indicator).
+direction_source: quoted
+notes:
+- 'Finding a simple, reliable, and easy to understand strategy is the key. Strategy Overview This strategy focuses on capturing
+  short-term pullbacks using a "hook" formation identified by the linear regression slope. I am also going to show you two
+  completely different exits that work for both Sp500 and Nasdaq100. Here''s the core strategy Entry:'

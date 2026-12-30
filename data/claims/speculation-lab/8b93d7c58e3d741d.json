@@ -49,6 +49,8 @@
     "timeframe",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -61,22 +63,6 @@
         "period": null,
         "value": null,
         "text": "形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成"
       },
       {
         "block": "divergence",
@@ -109,6 +95,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

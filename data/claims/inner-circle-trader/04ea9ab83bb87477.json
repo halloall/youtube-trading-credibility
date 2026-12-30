@@ -1,0 +1,67 @@
+{
+  "claim_id": "04ea9ab83bb87477",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "IF7dEkgWoO0",
+  "source_url": "https://www.youtube.com/watch?v=IF7dEkgWoO0",
+  "published_at": null,
+  "title": "Post CPI NQ Futures Commentary \\ Monday Analysis Delivered - 07/15/2026",
+  "language": "en",
+  "quoted_text": "If it didn't do that, it's bullish and we're likely to go to the higher side. And this inefficiency here, I said that we didn't want to see this become an inversion for a value gap while I was still holding the final position to offset that short rate below the um lowest low that I had outlined yesterday, which was 29,000 545 as indicated here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And this inefficiency here, I said that we didn't want to see this become an inversion for a value gap while I was still holding the final position to offset that short rate below the um lowest low that I had outlined yesterday, which was 29,000 545 as indicated here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And this inefficiency here, I said that we didn't want to see this become an inversion for a value gap while I was still holding the final position to offset that short rate below the um lowest low that I had outlined yesterday, which was 29,000 545 as indicated here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

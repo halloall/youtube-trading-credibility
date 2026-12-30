@@ -1,0 +1,57 @@
+claim_id: 066299cf3dc5d91d
+channel: Quantified Strategies
+title: This Simple Trading Rule Can Make You Money
+source_url: https://quantifiedstrategies.substack.com/p/this-simple-trading-rule-can-make
+source_type: blog
+published_at: '2026-05-08T08:50:17Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: MLM
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  basis: 'Cluster representative rule: If the price is below the moving average, a short position is held. Plain default 20-period
+    MA because the claim gives no period.'
+  ma_type: sma
+  period: 20
+  relation: below
+exit:
+- block: ema_exit
+  basis: 'Cluster representative target rule: When the price at the end of the month is above the 200-day moving average,
+    a long position is held for the next month. Exit when price closes above 200-period SMA.'
+  ma_type: sma
+  period: 200
+  relation: above
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: When the price at the end of the month is above the 200-day moving average,
+    a long position is held for the next month.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2026-05-08.'
+- MA period was not numeric in the claim; plain default 20 used in basis.
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

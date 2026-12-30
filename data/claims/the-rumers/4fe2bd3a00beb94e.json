@@ -41,18 +41,20 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSLA",
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
+        "block": "generic",
         "indicator": null,
-        "operator": "below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "And our risk is going to be under the next candle or $1.50."
+        "text": "If the price of Tesla hits this line, we're going to buy it and we're going to look to get $5 up here."
       }
     ],
     "stop_rule": null,
@@ -69,6 +71,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

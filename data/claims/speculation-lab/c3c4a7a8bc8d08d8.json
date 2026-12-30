@@ -46,26 +46,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSM",
     "timeframe": "1m",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "二零二五年五月底 大盘一点都不慌 它却连着两天跳空低开 收了两根阴线 过了几天 股价跌到了两倍的下轨下面"
-      },
-      {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "到了六月九日 价格回到下轨上面 她先在五万八千八百一十二日元买了一百股 下午卖盘砸下来 又在五万八千三百九十日元补上了剩下的九百股"
+        "text": "第四步是卖出 暴跌里买的股票 第一个目标是二十五日均线 因为这条线差不多就是 最近一个月买进的人的平均成本"
       }
     ],
     "stop_rule": null,
@@ -82,6 +76,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

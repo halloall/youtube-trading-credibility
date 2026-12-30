@@ -1,0 +1,76 @@
+{
+  "claim_id": "ba5169b7bf55b5b3",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "zspMXJVbfAY",
+  "source_url": "https://www.youtube.com/watch?v=zspMXJVbfAY",
+  "published_at": null,
+  "title": "How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)",
+  "language": "en",
+  "quoted_text": "So if you were to pull up something like a 1-minute chart or a 5-minute chart, there would be a bunch of taps and wicks on that low, but it's a lot cleaner cuz it's a 15-minute. So what we're going to do is look to buy above that candle. So the very next one pops up through here and you'll see it goes right above that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So what we're going to do is look to buy above that candle.",
+  "exit_rule": null,
+  "stop_rule": "Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11096,
+    13416
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So if you were to pull up something like a 1-minute chart or a 5-minute chart, there would be a bunch of taps and wicks on that low, but it's a lot cleaner cuz it's a 15-minute."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or checked context; left short, nothing inferred.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

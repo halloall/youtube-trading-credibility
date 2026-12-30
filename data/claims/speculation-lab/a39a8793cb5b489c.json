@@ -44,18 +44,20 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "上方的关键阻力位置有0.07附近 再向上是0.085 顺势作多的盈利空间非常大 这里的大小分歧如何提前判断"
+        "text": "分歧结构 这里就是阶段2 浪浪就是在5月20日 在阶段2的分歧结构位置开始入场 我们可以看到"
       }
     ],
     "stop_rule": {
@@ -80,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

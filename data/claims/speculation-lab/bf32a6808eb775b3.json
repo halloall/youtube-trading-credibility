@@ -50,35 +50,13 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "RSI",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "MACD",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报"
-      },
       {
         "block": "indicator_condition",
         "indicator": "MACD",
@@ -110,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 1.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

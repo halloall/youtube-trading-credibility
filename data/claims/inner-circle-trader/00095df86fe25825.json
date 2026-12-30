@@ -1,0 +1,65 @@
+{
+  "claim_id": "00095df86fe25825",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "LBrsLPKXZ2E",
+  "source_url": "https://www.youtube.com/watch?v=LBrsLPKXZ2E",
+  "published_at": null,
+  "title": "Post PPI NQ Futures Commentary \\ Weekly Analysis Delivered - 07/15/2026",
+  "language": "en",
+  "quoted_text": "And that, unfortunately, comes with a very high premium cost because that means you have to put down all your preconceived notions and suppositions about what you think price is based on. What makes the market go up and down? Is it buying and selling pressure? Cuz if it is, I'm predicting all the buying and selling pressure before it begins. Think about that.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Is it buying and selling pressure? Cuz if it is, I'm predicting all the buying and selling pressure before it begins.",
+  "exit_rule": "Is it buying and selling pressure? Cuz if it is, I'm predicting all the buying and selling pressure before it begins.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And that, unfortunately, comes with a very high premium cost because that means you have to put down all your preconceived notions and suppositions about what you think price is based on."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

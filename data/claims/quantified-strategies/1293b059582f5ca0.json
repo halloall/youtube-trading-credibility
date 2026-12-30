@@ -38,6 +38,7 @@
   "context_fill_range": null,
   "context_fill_parts": [],
   "field_source": "post_header",
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "IWM",
     "timeframe": null,
@@ -48,6 +49,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.3,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

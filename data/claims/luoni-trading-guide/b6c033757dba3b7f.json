@@ -51,6 +51,8 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "CL",
     "timeframe": "weekly",
@@ -71,6 +73,14 @@
         "period": null,
         "value": null,
         "text": "这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "对很轻松啊然后想要再去做多的话怎么看啊这一段我又给你拉了一个飞波的回调线等 50 % 吧 50"
       },
       {
         "block": "pullback",
@@ -103,6 +113,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

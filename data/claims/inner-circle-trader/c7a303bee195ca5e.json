@@ -1,0 +1,65 @@
+{
+  "claim_id": "c7a303bee195ca5e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "MD1Ts09dkYs",
+  "source_url": "https://www.youtube.com/watch?v=MD1Ts09dkYs",
+  "published_at": null,
+  "title": "NQ Trade Review & Deep Dive Into Price Delivery",
+  "language": "en",
+  "quoted_text": "If you understand how the markets book price, they can't change these things, folks. It's it literally would undermine the whole the whole thing. Like the markets have to promote people's interest to buy and sell. So they're not going to wreck all that. They have a perfect little casino thing going on.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Like the markets have to promote people's interest to buy and sell.",
+  "exit_rule": "Like the markets have to promote people's interest to buy and sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you understand how the markets book price, they can't change these things, folks."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

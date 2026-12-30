@@ -1,0 +1,74 @@
+{
+  "claim_id": "68d47ced40806c08",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "9e5afb6e1abd8cf8",
+  "source_url": "https://quantifiedstrategies.substack.com/p/iwm-trading-strategies",
+  "published_at": "2026-08-19T20:22:00Z",
+  "title": "3 IWM Trading Strategies for the Russell 2000 ETF",
+  "language": "en",
+  "quoted_text": "If June 23 is a Monday, the first eligible close is Tuesday’s. If it falls on a Friday, you wait until the next trading session. July’s first trading day works the same way. The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1. You could have written both dates on a calendar before the year began.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The original test buys at the close of the first trading day after June 23 and sells at the close of the first trading day in July.",
+  "exit_rule": "The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "quote",
+  "field_source_sentence": "The original test buys at the close of the first trading day after June 23 and sells at the close of the first trading day in July.",
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The original test buys at the close of the first trading day after June 23"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit was Tuesday, July 1."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -36,6 +36,7 @@
   "context_fill_range": null,
   "context_fill_parts": [],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -55,6 +56,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -42,6 +42,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "DIA",
     "timeframe": null,
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "他在佛罗里达度假 手里仍有股票和小麦的空单 都在赚钱 他认为和平有希望到来 棉花可能受益 一个交易日临近收盘时"
+        "text": "他买进一万五千包 当天收盘以后 德国宣布无限制潜艇战 第二天开盘 股票和商品市场剧烈波动 他的股票、小麦空单带来兑现利润的机会"
       }
     ],
     "stop_rule": null,
@@ -61,6 +63,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

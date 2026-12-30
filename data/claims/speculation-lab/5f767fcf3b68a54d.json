@@ -39,6 +39,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -50,7 +52,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "10点一开盘就抢着买 10点10分 我手里一包都没剩 大部分还卖在了当天的最高价 就因为这个名声"
+        "text": "我自己一卖 价格肯定就会垮 星期二早上 我在楼下碰见个朋友 他说 今天世界报那篇写得真不错"
       }
     ],
     "stop_rule": null,
@@ -67,6 +69,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

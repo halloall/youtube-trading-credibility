@@ -38,18 +38,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "4h",
     "direction": "both",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "generic",
         "indicator": null,
-        "operator": "breaks_below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间"
+        "text": "同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高"
       }
     ],
     "stop_rule": null,
@@ -57,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

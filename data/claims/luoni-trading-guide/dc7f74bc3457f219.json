@@ -44,18 +44,28 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
     "direction": "both",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "close",
-        "operator": "above",
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
         "text": "将来收盘收回到趋势线上方 然后再往上走 那如果这种急速下跌出现的话 那你就不要着急 在这去做多啊"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线"
       }
     ],
     "stop_rule": null,
@@ -63,6 +73,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

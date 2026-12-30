@@ -46,6 +46,8 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
@@ -65,23 +67,7 @@
         "operator": "breaks_below",
         "period": null,
         "value": null,
-        "text": "但那根量不大 照规矩没走 八个小时后又收了回来 过了九天涨到一比一 先出一半 剩下的拿到八月初跌破隧道才走"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
         "text": "两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破 这次那根量很大"
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "ADX",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "问题就出在没趋势的时候 也在做趋势单 第四个 ADX 就是看现在到底有没有趋势 它不管涨跌"
       }
     ],
     "stop_rule": {
@@ -106,6 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

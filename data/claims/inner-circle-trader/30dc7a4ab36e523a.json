@@ -1,0 +1,80 @@
+{
+  "claim_id": "30dc7a4ab36e523a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "9W4YpyAg5RY",
+  "source_url": "https://www.youtube.com/watch?v=9W4YpyAg5RY",
+  "published_at": "2026-09-08T23:10:10Z",
+  "title": "NQ Futures Review & 1st Presented Reflection FVG",
+  "language": "en",
+  "quoted_text": "Okay? This right here. Because as long as we don't put a body close above that, I'm going to try to be short. Okay? And in the recording, while I was lecturing my son, you can hear me say I'm watching this wick's consequent encroachment, its middle point.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Because as long as we don't put a body close above that, I'm going to try to be short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It comes down and closes, and it closes below that line, or that smooth area in Asia where I traded to, and I used that as a target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9148,
+    11403
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Because as long as we don't put a body close above that, I'm going to try to be short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It comes down and closes, and it closes below that line, or that smooth area in Asia where I traded to, and I used that as a target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -45,27 +45,13 @@
     "timeframe",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "四个随机指标 全部都跌破20的超卖线 然后价格小幅反弹 带动93指标回升 然后价格再次快速下跌"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "创下了低于第一波下跌的低点 价格创了低点 但是这时候的93指标却没有创新低 就形成了底背离"
-      },
       {
         "block": "divergence",
         "indicator": null,
@@ -73,22 +59,6 @@
         "period": null,
         "value": null,
         "text": "形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成"
-      },
-      {
-        "block": "breakout",
-        "indicator": "low",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成"
       },
       {
         "block": "divergence",
@@ -121,6 +91,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

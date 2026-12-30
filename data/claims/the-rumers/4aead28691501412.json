@@ -1,0 +1,89 @@
+{
+  "claim_id": "4aead28691501412",
+  "channel": "The Rumers",
+  "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+  "source_type": "video",
+  "source_id": "Ms4ovpFi1-A",
+  "source_url": "https://www.youtube.com/watch?v=Ms4ovpFi1-A",
+  "published_at": null,
+  "title": "The Only Day Trading Strategy I Have Used For 20 Years",
+  "language": "en",
+  "quoted_text": "If I come back here, it again looks just much like an AMD, correct? where it looked like, oh, that's going to be another breakout. It looks at this point that that short selling is the dumbest possible thing that you can do. But what happens at the end of the day, it gives back almost the whole entire thing because range ultimately won out.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "It looks at this point that that short selling is the dumbest possible thing that you can do.",
+  "exit_rule": "It looks at this point that that short selling is the dumbest possible thing that you can do.",
+  "stop_rule": "We put the stop loss tightly over the the the high of day.",
+  "target_rule": "We move the target price back down to the original box that we had drawn, right?",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24482,
+    26824
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "quote",
+  "field_source_sentence": "We move the target price back down to the original box that we had drawn, right?",
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "where it looked like, oh, that's going to be another breakout."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We put the stop loss tightly over the the the high of day."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We move the target price back down to the original box that we had drawn, right?"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

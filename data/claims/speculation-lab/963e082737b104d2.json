@@ -39,11 +39,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": null,
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "进场当天没挂止损 要等这根日线收完才挂上 那时价格早就冲过了止损 所以隔天一开盘 在四千八百五十七才平掉"
+      }
+    ],
     "stop_rule": {
       "block": "price_level",
       "indicator": "price",
@@ -64,10 +75,12 @@
       "text": "进场当天没挂止损 要等这根日线收完才挂上 那时价格早就冲过了止损 所以隔天一开盘 在四千八百五十七才平掉"
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition.",
-  "confidence": 0.75,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

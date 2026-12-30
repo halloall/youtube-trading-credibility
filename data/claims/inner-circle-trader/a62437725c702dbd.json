@@ -1,0 +1,70 @@
+{
+  "claim_id": "a62437725c702dbd",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "NPU4gsM9jqA",
+  "source_url": "https://www.youtube.com/watch?v=NPU4gsM9jqA",
+  "published_at": null,
+  "title": "NQ Futures Weekly Range Market Wizardry",
+  "language": "en",
+  "quoted_text": "I say that facially because it doesn't have anything or any bearing on anything that price is doing. Okay? Price is leading and then people buy or sell while it chases it. It's not being bid up like you think. You think, \"Oh, it's this, it's that.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Price is leading and then people buy or sell while it chases it.",
+  "exit_rule": "Price is leading and then people buy or sell while it chases it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28814,
+    31061
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I say that facially because it doesn't have anything or any bearing on anything that price is doing."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

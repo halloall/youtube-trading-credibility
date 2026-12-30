@@ -45,6 +45,8 @@
     "asset",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "daily",
@@ -56,7 +58,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "最后是连涨四天 12 月 8 日开盘又跳空高开百分之十四 冲到这个最高点就掉头往下 股价第一次下跌以后反弹到均价线"
+        "text": "站不上去 他开始做空 前后一共空了十三万股左右 股价往下走了以后 他当天就把止损挪到了成本价"
       }
     ],
     "stop_rule": {
@@ -81,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

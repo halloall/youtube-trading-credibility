@@ -1,0 +1,87 @@
+{
+  "claim_id": "499226753e4b4dd2",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "7da8de6cec6ff3ab",
+  "source_url": "https://quantifiedstrategies.substack.com/p/how-to-trade-stocks-in-play",
+  "published_at": "2026-02-03T13:04:40Z",
+  "title": "How To Trade Stocks In Play (Strategy And Rules)",
+  "language": "en",
+  "quoted_text": "• Use an ATR-based stop loss and exit all positions by the end of the day. Why Most ORB Results Are Weak on Their Own Applied broadly to all liquid stocks (price > $5, avg volume > 1M, ATR > $0.50), the 5-minute ORB produced only a 29% total return over 7 years, thus underperforming a passive S&P 500 buy-and-hold. However, it can be improved, according to the authors:",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "• Go long if the price breaks above the high when the initial range is bullish",
+  "exit_rule": "• Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "stop_rule": "• Use an ATR-based stop loss and exit all positions by the end of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Applied broadly to all liquid stocks (price > $5, avg volume > 1M, ATR > $0.50), the 5-minute ORB produced only a 29% total return over 7 years, thus underperforming a passive S&P 500 buy-and-hold.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "29%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "quote",
+  "field_source_sentence": "• Go long if the price breaks above the high when the initial range is bullish",
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "• Go long if the price breaks above the high when the initial range is bullish"
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "• Use an ATR-based stop loss and exit all positions by the end of the day."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "• Use an ATR-based stop loss and exit all positions by the end of the day."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

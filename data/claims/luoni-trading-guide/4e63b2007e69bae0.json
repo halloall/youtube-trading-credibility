@@ -38,18 +38,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
     "direction": "both",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "来先看一下比特币 4小时1小时依然是在这样的区间内区正当调整 你要做的永远都是区间的下轨 只成为去做多上轨阻力位做空"
+        "text": "你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段"
       }
     ],
     "stop_rule": null,
@@ -57,6 +59,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

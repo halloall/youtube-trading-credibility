@@ -41,18 +41,20 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "high",
-        "operator": "above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "首先是要设定外包线的基本条件 也就是当前k 线的最高价要高于前一根 k线的最高价 同时 最低价也要低于前一根的最低价"
+        "text": "这样的形态 就被定义为外包线凹塞的棒 在买入信号的判定中 除了必须满足外包线的条件 还要要求当前k线的收盘价"
       }
     ],
     "stop_rule": {
@@ -77,6 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

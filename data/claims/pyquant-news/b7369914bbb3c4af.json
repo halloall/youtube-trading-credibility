@@ -46,6 +46,7 @@
     "asset"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "AAPL",
     "timeframe": null,
@@ -74,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

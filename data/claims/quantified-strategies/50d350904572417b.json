@@ -38,7 +38,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
+  "field_source": "quote",
+  "field_source_sentence": "Another buys below it and sells on that same recovery.",
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": "daily",
@@ -54,12 +55,23 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Another buys below it and sells on that same recovery."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: exit or stop.",
-  "confidence": 0.6,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

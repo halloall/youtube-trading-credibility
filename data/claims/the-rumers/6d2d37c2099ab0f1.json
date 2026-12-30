@@ -41,6 +41,8 @@
     "timeframe",
     "stop"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -52,7 +54,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "And our target's going to be back into the VWAP or the standard 2:1 somewhere down here uh in this area."
+        "text": "Now, at at the current moment, it's going to look like the risk versus reward is a little skewed because when I enter these on the playback, it's giving me a fill price at 669."
       }
     ],
     "stop_rule": {
@@ -77,6 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

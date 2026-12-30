@@ -8,7 +8,7 @@
   "published_at": "2026-11-21T10:27:56Z",
   "title": "Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?",
   "language": "en",
-  "quoted_text": "Mark its midpoint at the close of candle three. Wait up to 12 bars for the first midpoint touch or crossing. Cancel the setup if it expires. After a touch, go long for a bullish gap or short for a bearish gap at the next five-minute open. Exit at the close of the sixth bar, counting the entry bar as bar one. Use a time exit with no stop or target.",
+  "quoted_text": "Wait up to 12 bars for the first midpoint touch or crossing. Cancel the setup if it expires. After a touch, go long for a bullish gap or short for a bearish gap at the next five-minute open. Exit at the close of the sixth bar, counting the entry bar as bar one. Use a time exit with no stop or target. Ignore additional formations through the exit or expiry bar.",
   "asset_class": "etf",
   "assets": [
     "SPY"
@@ -36,13 +36,14 @@
   },
   "filled_from_context": true,
   "context_fill_range": [
-    3487,
-    5838
+    3536,
+    5899
   ],
   "context_fill_parts": [
     "asset"
   ],
   "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "SPY",
     "timeframe": null,
@@ -71,6 +72,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -1,0 +1,67 @@
+{
+  "claim_id": "1be403117c0045d1",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "kRShZKZlvJ4",
+  "source_url": "https://www.youtube.com/watch?v=kRShZKZlvJ4",
+  "published_at": "2026-09-30T18:36:20Z",
+  "title": "NQ AM Session Review 09/30/2026",
+  "language": "en",
+  "quoted_text": "And when we got real close to it here I was surprised it didn't go for it. But we were extended beyond Tuesday's regular trading hours open range gap that's shaded in that gray uh gray area here. So, obviously the news sent it to the buy side which runs against all of what was being done in Asia. I'm sorry uh London. So, I'll go over here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "So, obviously the news sent it to the buy side which runs against all of what was being done in Asia.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And when we got real close to it here I was surprised it didn't go for it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

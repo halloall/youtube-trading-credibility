@@ -44,6 +44,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -64,14 +66,6 @@
         "period": null,
         "value": null,
         "text": "顶背离做空的时候 如果第二天收盘时 绿柱没有继续缩短 就要立即止损红鲤底背离坐多 在第二天收盘时红柱没有继续缩短"
-      },
-      {
-        "block": "divergence",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "比如日线级别的三段顶背离后 该指标形态指示的下跌时长 可能是15-50天 周期可以用在日限和4小时级别"
       }
     ],
     "stop_rule": {
@@ -87,6 +81,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

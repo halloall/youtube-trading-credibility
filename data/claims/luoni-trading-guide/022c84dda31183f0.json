@@ -36,18 +36,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "4h",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "price",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "短期内一小时级别 价格就是已经给自己框出了一个震荡区间了 然后下面这个地点 对吧 再往下这个地点"
+        "text": "对吧 这样的一个水平阻力带区间在这 你再去考虑做空就可以了 这是小试图的操作 然后4小时和日线图目前没有太多交易机会"
       }
     ],
     "stop_rule": null,
@@ -55,6 +57,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

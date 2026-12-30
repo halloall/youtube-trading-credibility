@@ -45,6 +45,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -54,6 +56,14 @@
         "block": "breakout",
         "indicator": "price",
         "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
         "text": "会被直接套住 做多的止损单和做空的突破型资金 会推动价格继续下跌 这样价格大概率 就不会只跌一根k线就停住"
@@ -81,6 +91,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

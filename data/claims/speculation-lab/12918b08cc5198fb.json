@@ -44,27 +44,13 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "在走势爆发5天左右的时候 如如果价格突破了一些关键位置 就可以把1/3的仓位指营 锁定这部分利润"
-      },
-      {
-        "block": "price_action",
-        "indicator": "SUPPORT_RESISTANCE",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "在走势爆发5天左右的时候 如如果价格突破了一些关键位置 就可以把1/3的仓位指营 锁定这部分利润"
-      },
       {
         "block": "breakout",
         "indicator": "price",
@@ -96,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

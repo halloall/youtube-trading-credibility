@@ -46,6 +46,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "5m",
@@ -58,14 +60,6 @@
         "period": null,
         "value": null,
         "text": "并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面"
-      },
-      {
-        "block": "price_action",
-        "indicator": "low",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格"
       },
       {
         "block": "price_action",
@@ -98,6 +92,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

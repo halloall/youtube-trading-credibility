@@ -49,18 +49,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
     "direction": "both",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "generic",
         "indicator": null,
-        "operator": "breaks_above",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "正伽马的时候做市商涨了卖跌了买 波动会被压小突破就容易失败 负伽马的时候做 做市商涨了买跌了卖波动会被放大"
+        "text": "价值区就是一天里百分之七十的成交量所在的价格区间 价值区如果一天比一天高就是上升结构 那就只找做多的机会不去猜顶"
       }
     ],
     "stop_rule": {
@@ -85,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

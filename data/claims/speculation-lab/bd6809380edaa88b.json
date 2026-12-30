@@ -45,6 +45,8 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -56,7 +58,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "进入策略的第一步是识别市场状态 确认价格明确突破了当前的盘整区间是大前提 突破后才能谈是趋势行情"
+        "text": "经常是阻力很低 价格基本上不会做太多停留 所以后期价格经常会回补这种位置 这是非常理想的回撤入场位"
       }
     ],
     "stop_rule": {
@@ -81,6 +83,8 @@
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

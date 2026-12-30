@@ -46,26 +46,20 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "pullback",
         "indicator": null,
-        "operator": "breaks_above",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "其实跟春夏秋冬一样四季分明 大饼从盘整中突破 然后开始上涨 这是春天和夏天 这时候山寨都走得很流畅"
-      },
-      {
-        "block": "breakout",
-        "indicator": null,
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "涨得最猛的龙头也是这时候出来的 可以正常做 大饼涨完一大段 在高位横盘 就算是到了秋天 这时候山寨的假突破特别多"
+        "text": "在它启动 回调和走第二波这三个位置顺势做多 主升浪走完以后 一直到下一次震荡结束就都不再做"
       }
     ],
     "stop_rule": {
@@ -81,6 +75,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

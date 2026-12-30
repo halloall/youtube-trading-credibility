@@ -37,18 +37,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "价格现在在网上反弹 对吧 你要去做空的位置 找38.25"
+        "text": "差一些关键的位置 然后又回去 所以耐心一点 然后这里想做空的朋友怎么看 日线图这一段下行直接拉一个非办法器的回调线"
       }
     ],
     "stop_rule": null,
@@ -56,6 +58,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

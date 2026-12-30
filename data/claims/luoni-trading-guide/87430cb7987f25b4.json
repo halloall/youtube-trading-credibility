@@ -35,19 +35,13 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "下来之后 61.8 继续接多 去做就好了 然后未来冲上去 一样 在上面去空 明白了 这个远有"
-      },
       {
         "block": "price_action",
         "indicator": "price",
@@ -62,6 +56,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

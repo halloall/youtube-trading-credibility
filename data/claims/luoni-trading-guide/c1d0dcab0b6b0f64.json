@@ -47,18 +47,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
+        "block": "pullback",
         "indicator": null,
-        "operator": "breaks_below",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "还能修正一根趋势线啊 但是这样的修正意义不大 在上一次测试之后就直接跌破啊 所以这个不用去理他了"
+        "text": "据凶右边走 然后再去做多 明白了 然后这一段同样 你可以拉出一个飞波的回调线 目前这里是50%回调位"
       }
     ],
     "stop_rule": null,
@@ -66,6 +68,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.65,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -1,0 +1,85 @@
+{
+  "claim_id": "35303c03c0d6376b",
+  "channel": "Quantified Strategies",
+  "channel_id": "web-quantifiedstrategies",
+  "source_type": "blog",
+  "source_id": "d4be68b315314d4c",
+  "source_url": "https://quantifiedstrategies.substack.com/p/this-simple-trading-rule-can-make",
+  "published_at": "2026-05-08T08:50:17Z",
+  "title": "This Simple Trading Rule Can Make You Money",
+  "language": "en",
+  "quoted_text": "That’s exactly what Paul Tudor Jones did during the 1987 crash. But here’s the real secret: His strategy was simple. He followed the 200-day moving average. Price above: Stay in the market (buy). Price below: Get out (sell). That one rule helped him avoid massive crashes and protect capital. In fact, this filter kept traders out of the dot-com crash and the 2008 financial crisis.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "MLM",
+    "CL",
+    "GOLD",
+    "TLT"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Price above: Stay in the market (buy).",
+  "exit_rule": "Price above: Stay in the market (buy). Price below: Get out (sell).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1542
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "quote",
+  "field_source_sentence": "Price above: Stay in the market (buy). Price below: Get out (sell).",
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Price above: Stay in the market (buy)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Price above: Stay in the market (buy). Price below: Get out (sell)."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -44,26 +44,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
     "direction": "short",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "price",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过"
-      },
-      {
-        "block": "breakout",
+        "block": "generic",
         "indicator": null,
-        "operator": "breaks_above",
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "就认为它突破重进去 这是一个非常危险的行为 一定要等收线 你看收成这个样子 其实是相对利空的"
+        "text": "明白了 也就是说阻力位这里 这个通道 这个正当横盘的通道上归 你在这依然是可以考虑做空的 然后重点关注一下"
       }
     ],
     "stop_rule": null,
@@ -71,6 +65,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

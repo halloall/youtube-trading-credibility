@@ -1,0 +1,65 @@
+{
+  "claim_id": "42daa3baa7bd9f24",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "SUcRywSry5U",
+  "source_url": "https://www.youtube.com/watch?v=SUcRywSry5U",
+  "published_at": null,
+  "title": "NQ Trading Seek & Destroy Profile Jackson Hole Symposium Day 1",
+  "language": "en",
+  "quoted_text": "Same here. I'm Admittedly, if I could be honest with you, um in my mind, the rest of the day I'm going to be upset that I didn't buy the low candle. I knew I wanted to do it, but I I just second-guessed it because I have so much emphasis on the fact that it's I know it's seeking to destroy, and I can get it wrong on these days, like I can get stopped out, and or it won't hit my target.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I'm Admittedly, if I could be honest with you, um in my mind, the rest of the day I'm going to be upset that I didn't buy the low candle.",
+  "exit_rule": "I knew I wanted to do it, but I I just second-guessed it because I have so much emphasis on the fact that it's I know it's seeking to destroy, and I can get it wrong on these days, like I can get stopped out, and or it won't hit my target.",
+  "stop_rule": null,
+  "target_rule": "I knew I wanted to do it, but I I just second-guessed it because I have so much emphasis on the fact that it's I know it's seeking to destroy, and I can get it wrong on these days, like I can get stopped out, and or it won't hit my target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I'm Admittedly, if I could be honest with you, um in my mind, the rest of the day I'm going to be upset that I didn't buy the low candle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

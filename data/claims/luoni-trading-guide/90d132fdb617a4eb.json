@@ -38,6 +38,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
@@ -58,14 +60,6 @@
         "period": null,
         "value": null,
         "text": "营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶"
-      },
-      {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_below",
-        "period": null,
-        "value": null,
-        "text": "来然后以太坊这根趋势线被完成跌破了跌破之后现在能不能追空如果你看一个上方的小区间的一小时震荡啊如果你"
       }
     ],
     "stop_rule": {
@@ -90,6 +84,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

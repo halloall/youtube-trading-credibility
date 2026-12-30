@@ -48,18 +48,20 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_above",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "整体上还是延着趋势线正当上行 你要做的依然还是考虑 先在区间正当调整 然后就是大阳线突破 继续看多就好"
+        "text": "好吧 没有什么其他方向可以选了 再看BCH我们之前给的50%前高证 只成为去做多的 这跟影线很多人可能都直接接到了"
       }
     ],
     "stop_rule": null,
@@ -76,6 +78,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

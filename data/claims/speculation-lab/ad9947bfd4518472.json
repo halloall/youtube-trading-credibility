@@ -40,11 +40,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "4h",
     "direction": null,
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "等第二根缩短的也收完才算确认 下一根开盘进场 止损就用指标自带的那条线 也就是确认内根的最低点"
+      }
+    ],
     "stop_rule": {
       "block": "price_level",
       "indicator": "open",
@@ -57,8 +68,10 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, target/exit.",
-  "confidence": 0.65,
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

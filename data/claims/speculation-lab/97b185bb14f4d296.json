@@ -46,19 +46,13 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "weekly",
     "direction": null,
     "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "range",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "这时候我们可以画出EMA九 EMA二一和AVWAP的区间作为关键区 第二步是切换到周线图 确保股价在周线的EMA九和EMA二一上方"
-      },
       {
         "block": "breakout",
         "indicator": "price",
@@ -106,6 +100,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

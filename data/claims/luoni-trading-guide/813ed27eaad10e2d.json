@@ -1,0 +1,77 @@
+{
+  "claim_id": "813ed27eaad10e2d",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "NtK8FDgImc4",
+  "source_url": "https://www.youtube.com/watch?v=NtK8FDgImc4",
+  "published_at": null,
+  "title": "10月20日-比特币支撑位反复扫2000点，这种走势通常怎么结束？",
+  "language": "zh-Hans",
+  "quoted_text": "Hello 大家好我是Rony 我们先来看一下B2B B2B昨天小周期来来回回 上下扫了两千多点 目前这个状态依然继续去看 这个支撑位的震荡 这个位置目前来看是非常强的 在这里还是那句话 小周期只要在这一片区域 都是有很多次的一些短线做多的机会的 现在也是一样 继续这么看 将来四小时是需要出现持续的大阳线 完成前期高点的突破 才能继续往上去看多 日线突围是一样 这个位置必须在网上破 破了之后看9万 9万的时候短线的离场看回落 然后继续往上看 听明白了 天天说天天说 说了一万遍了 我每天的视频",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "都是有很多次的一些短线做多的机会的 现在也是一样 继续这么看 将来四小时是需要出现持续的大阳线",
+  "exit_rule": "9万的时候短线的离场看回落 然后继续往上看 听明白了 天天说天天说 说了一万遍了 我每天的视频",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "完成前期高点的突破 才能继续往上去看多 日线突围是一样 这个位置必须在网上破 破了之后看9万"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "9万的时候短线的离场看回落 然后继续往上看 听明白了 天天说天天说 说了一万遍了 我每天的视频"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

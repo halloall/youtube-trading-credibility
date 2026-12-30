@@ -40,26 +40,20 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "1h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "indicator_condition",
-        "indicator": "RSI",
+        "block": "generic",
+        "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "And that indicator is called the RSI."
-      },
-      {
-        "block": "indicator_condition",
-        "indicator": "RSI",
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "The RSI don't lie."
+        "text": "But the one that I'm about to share with you shows with clarity when the price is too expensive to buy or too cheap to sell."
       }
     ],
     "stop_rule": null,
@@ -67,6 +61,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

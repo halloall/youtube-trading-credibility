@@ -44,6 +44,8 @@
     "stop",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "15m",
@@ -56,14 +58,6 @@
         "period": null,
         "value": null,
         "text": "按理应该接在下面 只是仗着自己成本好 5月24日 价格涨到了零点零八八 这一单算上后面的加仓"
-      },
-      {
-        "block": "price_action",
-        "indicator": null,
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "2023年10月底 大饼涨到3万5以后在高位横盘 SOL是他当时排在第一位的龙头 SOL大涨以后在34下面横了五天"
       }
     ],
     "stop_rule": {
@@ -88,6 +82,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

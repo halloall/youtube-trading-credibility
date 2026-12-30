@@ -49,6 +49,8 @@
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": "5m",
@@ -60,7 +62,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "它开两种五分钟的足迹k线 一种显示成交量分布 一种显示Delta分布 做多要等三个信号 第一是价格跌进了进场区"
+        "text": "下降结构就反过来 在溢价区找做空的位置 第三步是等确认 价格到了进场区 也不能直接买要看订单流"
       }
     ],
     "stop_rule": {
@@ -85,6 +87,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -42,6 +42,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -54,6 +56,14 @@
         "period": null,
         "value": null,
         "text": "我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他会在股价下跌的过程中主动分批止盈 尤其是加速下跌的时候 因为做空的利润空间非常有限 而且很容易出现报复性反弹"
       }
     ],
     "stop_rule": {
@@ -78,6 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

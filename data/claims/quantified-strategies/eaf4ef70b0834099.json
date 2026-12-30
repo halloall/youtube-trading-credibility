@@ -8,7 +8,7 @@
   "published_at": "2026-08-19T20:22:00Z",
   "title": "3 IWM Trading Strategies for the Russell 2000 ETF",
   "language": "en",
-  "quoted_text": "If June 23 is a Monday, the first eligible close is Tuesday’s. If it falls on a Friday, you wait until the next trading session. July’s first trading day works the same way. The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1. You could have written both dates on a calendar before the year began.",
+  "quoted_text": "July’s first trading day works the same way. The entry and exit dates For a concrete example, in 2025 the entry was Tuesday, June 24, and the exit was Tuesday, July 1. You could have written both dates on a calendar before the year began. The rule never asks whether IWM looks oversold that afternoon or whether the June rally has already started.",
   "asset_class": "etf",
   "assets": [
     "IWM"
@@ -35,7 +35,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "IWM",
     "timeframe": "daily",
@@ -55,6 +56,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

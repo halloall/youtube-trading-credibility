@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "The One Line Indicator That Flat Out Delivers",
   "language": "en",
-  "quoted_text": "We just talked about it. We have the classic separation between the current price of the asset and where the 9 EMA is. Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed short, you guessed right. We sold this.",
+  "quoted_text": "We have the classic separation between the current price of the asset and where the 9 EMA is. Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed short, you guessed right. We sold this. I'll put the stuff right up here on the top.",
   "asset_class": "equity",
   "assets": [
     "RKLB"
@@ -36,14 +36,16 @@
   },
   "filled_from_context": true,
   "context_fill_range": [
-    21190,
-    23469
+    21215,
+    23514
   ],
   "context_fill_parts": [
     "target",
     "target_or_exit",
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "RKLB",
     "timeframe": null,
@@ -72,6 +74,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

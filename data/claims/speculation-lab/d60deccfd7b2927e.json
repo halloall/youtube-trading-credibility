@@ -38,6 +38,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -49,7 +51,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "p p p是 因此参数可以自己设置 指营也有三种设置 第一种是Lyrid的Phl前高前低指营"
+        "text": "那指营目标就是100 第三种是转天开盘指营的FPO法 这种方式不设置固定的指营 指示规定 如果开仓后"
       }
     ],
     "stop_rule": {
@@ -74,6 +76,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

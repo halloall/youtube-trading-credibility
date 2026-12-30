@@ -1,0 +1,70 @@
+{
+  "claim_id": "a00866cddd22365c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "LPOaFOZekf8",
+  "source_url": "https://www.youtube.com/watch?v=LPOaFOZekf8",
+  "published_at": "2026-10-28T14:51:51Z",
+  "title": "NQ Futures Price Action Commentary",
+  "language": "en",
+  "quoted_text": "At a time when we went to a key level I gave out publicly, 29,053. So, we hit that liquidity, and then we're entering the last week prior to US United States midterm elections, which is next Tuesday, November 3rd, 2026. So, I have that much data highlighted in yellow.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, we hit that liquidity, and then we're entering the last week prior to US United States midterm elections, which is next Tuesday, November 3rd, 2026.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7670,
+    9938
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "At a time when we went to a key level I gave out publicly, 29,053."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

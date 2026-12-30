@@ -1,0 +1,82 @@
+{
+  "claim_id": "8c916c40b0758b8d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "clG2IDpEcjE",
+  "source_url": "https://www.youtube.com/watch?v=clG2IDpEcjE",
+  "published_at": null,
+  "title": "ICT 2026 Micro Emini S&P 500 Live Trade Execution \\ March 09, 2026",
+  "language": "en",
+  "quoted_text": "So, we probably made this morning session low here and while they have taken this buy side there I believe that this high is still reasonable and it could still go lower if it's going to be a lower closed day. That doesn't change that. It just simply means it's knocking out those people that are short right from the open at 9:30. So, here's 9:30's candle. So, we're going to see.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, we probably made this morning session low here and while they have taken this buy side there I believe that this high is still reasonable and it could still go lower if it's going to be a lower closed day.",
+  "exit_rule": "I could close the trade and it would be over 60 bucks and then I'm good for today.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5832,
+    8213
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, we probably made this morning session low here and while they have taken this buy side there I believe that this high is still reasonable and it could still go lower if it's going to be a lower closed day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I could close the trade and it would be over 60 bucks and then I'm good for today."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

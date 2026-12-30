@@ -43,18 +43,20 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "IWM",
     "timeframe": "1h",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "So now based on the information that I gave you, we are oversold and we're right at support."
+        "text": "This is the exact area where the price started to bounce of that zone."
       }
     ],
     "stop_rule": null,
@@ -62,6 +64,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

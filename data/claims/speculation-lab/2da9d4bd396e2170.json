@@ -42,6 +42,8 @@
     "exit",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -53,7 +55,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "每天至少花两个小时 行情他只分两种 过热或不热 过热就是很多人愿意加价追着买 股票涨得急 稍微回调一下"
+        "text": "买进去心里没底 最后多半是拿着死扛 再说开盘以后怎么买卖 也在跟着的股票里 只做一下子成交很多"
       }
     ],
     "stop_rule": {
@@ -78,6 +80,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

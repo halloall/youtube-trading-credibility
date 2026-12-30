@@ -1,0 +1,67 @@
+{
+  "claim_id": "8a9d06ce7588c00e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "ieJSy4YsVgk",
+  "source_url": "https://www.youtube.com/watch?v=ieJSy4YsVgk",
+  "published_at": null,
+  "title": "PreMarketSession NQ Consolidation August 25, 2026",
+  "language": "en",
+  "quoted_text": "And done. Done in the books. So now if you're going to stay with it, you would watch and see if it wants to come up here and then use the low of this as a reclaimed bearish fair value gap. And then we would want to see if it has the willingness to want to roll over. Don't take first hit to go short.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Don't take first hit to go short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So now if you're going to stay with it, you would watch and see if it wants to come up here and then use the low of this as a reclaimed bearish fair value gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,65 @@
+{
+  "claim_id": "b011fa975777beb6",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "L81eMQhmXmc",
+  "source_url": "https://www.youtube.com/watch?v=L81eMQhmXmc",
+  "published_at": null,
+  "title": "How New Students Should Start Part 4 \\ Pillars Of Daily Log Entries",
+  "language": "en",
+  "quoted_text": "And it afforded me an opportunity to see a short from you know something up here that may be a a bearish idea you know using an inversion fair value gap up here and selling off down to consequent correction of the opening range gap seen by regular trading hours.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "And it afforded me an opportunity to see a short from you know something up here that may be a a bearish idea you know using an inversion fair value gap up here and selling off down to consequent correction of the opening range gap seen by regular trading hours.",
+  "exit_rule": "And it afforded me an opportunity to see a short from you know something up here that may be a a bearish idea you know using an inversion fair value gap up here and selling off down to consequent correction of the opening range gap seen by regular trading hours.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And it afforded me an opportunity to see a short from you know something up here that may be a a bearish idea you know using an inversion fair value gap up here and selling off down to consequent correction of the opening range gap seen by regular trading hours."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

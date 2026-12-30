@@ -45,6 +45,8 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "daily",
@@ -56,7 +58,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "也就是止损多留一个 ATR 每笔下单改成十万 初始资金改成十二万 改完还对不上 就再看从哪天开始算"
+        "text": "收盘比前一天的最低价还低 实体是前一天的三十多倍 三个条件都满足 第二天开盘六万两千三买进"
       }
     ],
     "stop_rule": {
@@ -81,6 +83,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -46,19 +46,13 @@
     "target",
     "target_or_exit"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
-      {
-        "block": "breakout",
-        "indicator": "range",
-        "operator": "breaks_above",
-        "period": null,
-        "value": null,
-        "text": "明显它在经历了 一段时间的下跌和震荡后 一根涨幅17%的大阳线 快速突破了震荡区间 行情开始启动"
-      },
       {
         "block": "price_action",
         "indicator": "SUPPORT_RESISTANCE",
@@ -90,6 +84,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

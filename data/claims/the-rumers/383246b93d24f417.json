@@ -42,18 +42,20 @@
   "context_fill_parts": [
     "asset"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "QQQ",
     "timeframe": null,
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "indicator_condition",
-        "indicator": "EMA",
-        "operator": "below",
-        "period": 9.0,
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
         "value": null,
-        "text": "If the price of the asset you are trading is below the 9 EMA, you want to sell that asset."
+        "text": "You want to remain bought in that asset until the price of that asset crosses back through the 9 EMA."
       }
     ],
     "stop_rule": null,
@@ -61,6 +63,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

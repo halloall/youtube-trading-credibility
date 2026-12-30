@@ -48,6 +48,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "GOLD",
     "timeframe": "15m",
@@ -59,7 +61,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "头一次反弹够不着它 中间空出一段 比如关键位在一百零五 价格跌下去以后 第一次反弹只到一百零三就又掉头了"
+        "text": "这就有了空档 之后再反弹到一百零五 才是进场的机会 要是价格刚离开 下一根 K 线马上又碰了回来"
       }
     ],
     "stop_rule": {
@@ -84,6 +86,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.95,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

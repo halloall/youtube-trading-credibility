@@ -1,0 +1,70 @@
+{
+  "claim_id": "c19c27cb1b267d03",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "UVVmS0de0g0",
+  "source_url": "https://www.youtube.com/watch?v=UVVmS0de0g0",
+  "published_at": "2026-09-28T22:44:45Z",
+  "title": "NQ AM Session Low Of Day Long Review",
+  "language": "en",
+  "quoted_text": "It's just going to keep offering a price when they want it to. And I understand that doesn't fit the the comfortable narrative that you think that it's buying and selling pressure. That's not what makes markets go up and down.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And I understand that doesn't fit the the comfortable narrative that you think that it's buying and selling pressure.",
+  "exit_rule": "And I understand that doesn't fit the the comfortable narrative that you think that it's buying and selling pressure.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28532,
+    30758
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It's just going to keep offering a price when they want it to."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

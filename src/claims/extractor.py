@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from .complete_rules import analyze_rule_sentences
+from .context_fill import CREDIBLE_CHANNELS, get_reviewed_fill, one_field_missing, reviewed_exit_normalised
 from .schema import validate_claim
 
 EXTRACTOR = "rule_based"
@@ -835,7 +836,7 @@ def _score_claim(claim: dict[str, Any]) -> tuple[float, str, str]:
             and all(b.get("block") == "linreg_hook" for b in entry_blocks)
             and re.search(r"\bboth conditions\b", str(claim.get("quoted_text") or ""), re.I)
         ):
-            quote = str(claim.get("quoted_text") or "")
+            quote = str(claim.get("quoted_text") or "") + " " + str(claim.get("field_source_sentence") or "")
             complete_linreg = bool(
                 re.search(
                     r"linear\s+regression\s+slope[^.]*\b(?:higher|lower|above|below)\b|"
@@ -1192,6 +1193,7 @@ def _claim_from_window(
                 ]
 
     field_source: str | None = None
+    field_source_sentence: str | None = None
     header_assets, header_class, header_tf = detect_post_header_fields(
         meta.get("title"), source_text, quoted_text
     )
@@ -1205,6 +1207,57 @@ def _claim_from_window(
     if field_source is None and header_tf and timeframe == header_tf:
         field_source = "post_header"
 
+    reviewed = get_reviewed_fill(
+        str(meta.get("channel") or ""), str(meta.get("source_id") or ""), quoted_text
+    )
+    reviewed_field = str(reviewed.get("field")) if reviewed else None
+    reviewed_sentence = str(reviewed.get("sentence")) if reviewed else None
+    fill_applied = False
+    if reviewed is not None and reviewed_sentence:
+        if reviewed_field == "timeframe" and not timeframe and reviewed.get("value"):
+            timeframe = reviewed.get("value")
+            fill_applied = True
+        elif reviewed_field == "asset" and not assets and reviewed.get("assets"):
+            assets = list(reviewed.get("assets") or [])
+            asset_class = asset_class or reviewed.get("asset_class")
+            fill_applied = True
+        elif reviewed_field == "entry":
+            fill_sentences = split_sentences(reviewed_sentence) or [reviewed_sentence]
+            ran = analyze_rule_sentences(fill_sentences, prose=prose)
+            if not ran.get("has_entry"):
+                ran = analyze_rule_sentences([reviewed_sentence], prose=prose)
+            blocks = ran.get("entry_blocks") or ran.get("condition_blocks")
+            if ran.get("has_entry") and blocks:
+                analysis["has_entry"] = True
+                analysis["has_condition"] = True
+                analysis["entry_blocks"] = blocks
+                analysis["entry_rule"] = reviewed_sentence
+                fill_applied = True
+        elif reviewed_field in ("exit", "target") and not analysis.get("has_target_or_exit"):
+            ran = reviewed_exit_normalised(reviewed_sentence, prose)
+            if ran.get("has_target_or_exit"):
+                analysis["has_target_or_exit"] = True
+                analysis["has_target"] = bool(ran.get("has_target"))
+                analysis["has_exit"] = bool(ran.get("has_exit"))
+                analysis["target_rule"] = reviewed_sentence
+                if ran.get("has_exit"):
+                    analysis["exit_rule"] = reviewed_sentence
+                analysis["target_normalised"] = ran.get("target_normalised")
+                fill_applied = True
+        elif reviewed_field == "stop" and not analysis.get("has_stop"):
+            fill_sentences = split_sentences(reviewed_sentence) or [reviewed_sentence]
+            ran = analyze_rule_sentences(fill_sentences, prose=prose)
+            if not ran.get("has_stop"):
+                ran = analyze_rule_sentences([reviewed_sentence], prose=prose)
+            if ran.get("has_stop"):
+                analysis["has_stop"] = True
+                analysis["stop_rule"] = reviewed_sentence
+                analysis["stop_normalised"] = ran.get("stop_normalised")
+                fill_applied = True
+        if fill_applied:
+            field_source = "quote"
+            field_source_sentence = reviewed_sentence
+
     fields = _classify_rule_fields(window_sentences, analysis, prose=prose)
     for part in filled_parts:
         if part == "stop" and analysis.get("stop_rule"):
@@ -1215,6 +1268,15 @@ def _claim_from_window(
             fields["exit_rule"] = analysis.get("exit_rule")
         elif part == "entry_condition" and analysis.get("entry_rule"):
             fields["entry_rule"] = analysis.get("entry_rule")
+    if fill_applied:
+        if reviewed_field == "entry":
+            fields["entry_rule"] = reviewed_sentence
+        elif reviewed_field == "exit":
+            fields["exit_rule"] = reviewed_sentence
+        elif reviewed_field == "target":
+            fields["target_rule"] = reviewed_sentence
+        elif reviewed_field == "stop":
+            fields["stop_rule"] = reviewed_sentence
     rule_direction = _direction_from_entry(analysis.get("entry_rule"), direction)
     rules_normalised: dict[str, Any] = {
         "asset": assets[0] if assets else None,
@@ -1264,9 +1326,12 @@ def _claim_from_window(
         "context_fill_range": context_fill_range,
         "context_fill_parts": filled_parts,
         "field_source": field_source,
+        "field_source_sentence": field_source_sentence,
         "rules_normalised": rules_normalised,
         "testability": "partly_testable",
         "testability_reason": "",
+        "missing_field": None,
+        "short_reason": None,
         "confidence": 0.0,
         "extractor": EXTRACTOR,
         "extractor_version": EXTRACTOR_VERSION,
@@ -1276,6 +1341,20 @@ def _claim_from_window(
     claim["confidence"] = confidence
     claim["testability"] = testability
     claim["testability_reason"] = reason
+    if testability == "partly_testable" and claim["channel"] in CREDIBLE_CHANNELS:
+        missing = one_field_missing(reason)
+        if missing:
+            claim["missing_field"] = missing
+            if fill_applied:
+                claim["short_reason"] = (
+                    f"Reviewed context check (+/-4000 chars) filled {reviewed_field}; "
+                    f"{missing} is still not stated for this rule."
+                )
+            else:
+                claim["short_reason"] = (
+                    f"No explicit {missing} statement in the quote or checked context; "
+                    f"left short, nothing inferred."
+                )
     claim["review"] = "pending" if testability == "testable" and confidence >= 0.5 else "needs_human"
     channel_key = str(claim["channel_id"] or claim["channel"])
     claim["claim_id"] = make_claim_id(channel_key, claim)

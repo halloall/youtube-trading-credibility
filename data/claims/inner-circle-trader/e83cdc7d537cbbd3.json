@@ -40,18 +40,20 @@
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "price_action",
-        "indicator": "value_area",
-        "operator": "below",
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
         "period": null,
         "value": null,
-        "text": "When bearish, if it trades down below it right here, then it can become an inversion fair value gap."
+        "text": "So, this would look like this typically when I'm annotating the chart, I try to show you that that is to be reversed or inverse the logic that was used for its first utilization, meaning it was buy side delivery, so it was an up close candle."
       }
     ],
     "stop_rule": null,
@@ -59,6 +61,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

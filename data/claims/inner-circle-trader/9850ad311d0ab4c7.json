@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "ICT Price Action Chronicles - MOC Crushing The Buying & Selling Pressure Myth",
   "language": "en",
-  "quoted_text": "You see that? So, it's traded down to a discount as close as you can get to it without breaching the midpoint. And it's respecting the buy side imbalance, sell side efficiency. That's what's happening here, okay? So, when price goes down here like that and leaves this high and this high, I'm going to anticipate the market's going to rally up and clear out that buy side.",
+  "quoted_text": "And it's respecting the buy side imbalance, sell side efficiency. That's what's happening here, okay? So, when price goes down here like that and leaves this high and this high, I'm going to anticipate the market's going to rally up and clear out that buy side. Then reject and go lower. And that would be the market on close script.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -33,17 +33,30 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, when price goes down here like that and leaves this high and this high, I'm going to anticipate the market's going to rally up and clear out that buy side."
+      }
+    ],
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "not_testable",
   "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
-  "confidence": 0.1,
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.0,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

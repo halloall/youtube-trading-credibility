@@ -1,0 +1,65 @@
+{
+  "claim_id": "85d331965dbde2fd",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "2L88yH3LKcs",
+  "source_url": "https://www.youtube.com/watch?v=2L88yH3LKcs",
+  "published_at": null,
+  "title": "NQ Futures Trade Review - July 20, 2026",
+  "language": "en",
+  "quoted_text": "See that right up here? So when price went above these relative equal highs, how high can it go, Michael? Well, between that high and the low of the buy side of the sell side efficiency. Why am I even referring to that? Because it's the most salient specific price level on the hourly chart that stands out going to the left.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Well, between that high and the low of the buy side of the sell side efficiency.",
+  "exit_rule": "Well, between that high and the low of the buy side of the sell side efficiency.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So when price went above these relative equal highs, how high can it go, Michael?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,67 @@
+{
+  "claim_id": "91d5bc7991f9bcc0",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "UVVmS0de0g0",
+  "source_url": "https://www.youtube.com/watch?v=UVVmS0de0g0",
+  "published_at": "2026-09-28T22:44:45Z",
+  "title": "NQ AM Session Low Of Day Long Review",
+  "language": "en",
+  "quoted_text": "When I say profile, that's not volume profile. It's how the daily chart will form that candlestick intraday. What fluctuations, what extreme to the high and the low and what minor sell side and buy side will it encourage traders to to participate in and get stuck and get burned on. All of those things are visualized better if you just take a chart, okay? Just take a chart and map out macro times.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "What fluctuations, what extreme to the high and the low and what minor sell side and buy side will it encourage traders to to participate in and get stuck and get burned on.",
+  "exit_rule": "What fluctuations, what extreme to the high and the low and what minor sell side and buy side will it encourage traders to to participate in and get stuck and get burned on.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "What fluctuations, what extreme to the high and the low and what minor sell side and buy side will it encourage traders to to participate in and get stuck and get burned on."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

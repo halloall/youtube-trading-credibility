@@ -8,7 +8,7 @@
   "published_at": null,
   "title": "Navigating High Resistance Liquidity Run Conditions",
   "language": "en",
-  "quoted_text": "And it just so happens to be very close proximity to the high of the inversion fair value gap. And then the market behaved by going lower, trapping people short. One more time for anyone that wanted to use that low as a breakout go short. Okay, and smart money would buy those initial sell stops.",
+  "quoted_text": "See that? And it just so happens to be very close proximity to the high of the inversion fair value gap. And then the market behaved by going lower, trapping people short. One more time for anyone that wanted to use that low as a breakout go short. Okay, and smart money would buy those initial sell stops.",
   "asset_class": null,
   "assets": [],
   "timeframe": "daily",
@@ -35,16 +35,18 @@
   },
   "filled_from_context": true,
   "context_fill_range": [
-    8375,
+    8365,
     10671
   ],
   "context_fill_parts": [
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
-    "direction": "both",
+    "direction": "short",
     "entry_blocks": [
       {
         "block": "breakout",
@@ -60,6 +62,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

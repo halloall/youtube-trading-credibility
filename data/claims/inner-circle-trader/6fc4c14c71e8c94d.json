@@ -1,0 +1,80 @@
+{
+  "claim_id": "6fc4c14c71e8c94d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "MD1Ts09dkYs",
+  "source_url": "https://www.youtube.com/watch?v=MD1Ts09dkYs",
+  "published_at": null,
+  "title": "NQ Trade Review & Deep Dive Into Price Delivery",
+  "language": "en",
+  "quoted_text": "Okay? And you got to be practical. So, from this position here and then aiming for that initially and then stretching the boundaries to here, maybe reaching out for that buy side. That's what I envisioned as now I'm still able to go long inside of this idea of buying on the basis of this upper half of that wick because price should support it. Look at the bodies.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, from this position here and then aiming for that initially and then stretching the boundaries to here, maybe reaching out for that buy side. That's what I envisioned as now I'm still able to go long inside of this idea of buying on the basis of this upper half of that wick because price should support it.",
+  "exit_rule": null,
+  "stop_rule": "And then it showed a immediate response that once we did a little bit of a, you know, suare below um that wick and got real close to my stop loss and then it started rallying up like that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    29653,
+    32018
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That's what I envisioned as now I'm still able to go long inside of this idea of buying on the basis of this upper half of that wick because price should support it."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And then it showed a immediate response that once we did a little bit of a, you know, suare below um that wick and got real close to my stop loss and then it started rallying up like that."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

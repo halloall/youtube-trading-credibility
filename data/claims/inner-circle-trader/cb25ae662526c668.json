@@ -1,0 +1,58 @@
+{
+  "claim_id": "cb25ae662526c668",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "grcLMbjs-zs",
+  "source_url": "https://www.youtube.com/watch?v=grcLMbjs-zs",
+  "published_at": null,
+  "title": "Monday Review On NQ & PreMarket Session Rules Revisited",
+  "language": "en",
+  "quoted_text": "Okay, if we get up here. If we get them and we start to really break down lower, just look for that uh volume imbalance that we traded to at the lower end of the daily buy-side imbalance outside of efficiency. And again, that's this bit of business right here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If we get them and we start to really break down lower, just look for that uh volume imbalance that we traded to at the lower end of the daily buy-side imbalance outside of efficiency.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -41,6 +41,8 @@
     "asset",
     "timeframe"
   ],
+  "field_source": "quote",
+  "field_source_sentence": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high.",
   "rules_normalised": {
     "asset": "TSLA",
     "timeframe": "daily",
@@ -64,12 +66,23 @@
       "unit": "price",
       "text": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high."
     },
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high."
+    }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: target/exit.",
-  "confidence": 0.7,
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "pending"
 }

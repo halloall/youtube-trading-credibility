@@ -48,6 +48,8 @@
     "target_or_exit",
     "timeframe"
   ],
+  "field_source": null,
+  "field_source_sentence": null,
   "rules_normalised": {
     "asset": "TSLA",
     "timeframe": "15m",
@@ -59,7 +61,7 @@
         "operator": null,
         "period": null,
         "value": null,
-        "text": "图表标注好高点和低点 2分钟图表标注好高点和低点的区间 可以看到开盘瞬间Tesla强势突破了盘前高点"
+        "text": "等价格收盘后入场多单 2分钟就获得了大约3倍盈亏笔的收益 非常好用 在实际交易中 我们最好是选择趋势比较明确的行情"
       }
     ],
     "stop_rule": null,
@@ -76,6 +78,8 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
