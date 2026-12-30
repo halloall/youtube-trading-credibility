@@ -1269,19 +1269,23 @@ class Fetcher:
 
         fetched_at = utcnow_iso()
         keep_no_captions = terminal_no_captions or (
-            self.source == "whisper" and row.get("transcript_reason") == "no_captions"
+            self.source == "whisper"
+            and (
+                row.get("transcript_reason") in ("no_captions", "captions_blocked")
+                or row.get("route") == "whisper"
+            )
         )
         if keep_no_captions:
             # Audio download or whisper gave no transcript this time (for example the free
-            # proxy pool found no working proxy).  Keep the captions-off row queued so a
-            # later run retries it; do not turn it into a terminal unavailable row.
+            # proxy pool found no working proxy).  Keep the captions-off or blocked row
+            # queued so a later run retries it; do not turn it into a terminal unavailable row.
             kept_status = row.get("transcript_status") if row.get("transcript_status") in ("pending", "unavailable") else "unavailable"
             update = {
                 "video_id": video_id,
                 "channel_id": channel.id,
                 "channel_name": row.get("channel_name") or channel.name,
                 "transcript_status": kept_status,
-                "transcript_reason": "no_captions",
+                "transcript_reason": row.get("transcript_reason") or "no_captions",
                 "route": "whisper" if self.source == "whisper" or row.get("route") == "whisper" else row.get("route"),
                 "updated_at": fetched_at,
             }
@@ -1392,7 +1396,11 @@ class Fetcher:
                 )
                 if audio_path is not None:
                     used_proxy = True
-                elif self.source == "whisper" and int(getattr(self.proxy_pool, "last_attempts", 0) or 0) >= max(1, int(self.proxy_pool.max_tries)):
+                elif (
+                    self.source == "whisper"
+                    and row.get("transcript_reason") != "captions_blocked"
+                    and int(getattr(self.proxy_pool, "last_attempts", 0) or 0) >= max(1, int(self.proxy_pool.max_tries))
+                ):
                     proxy_attempts = int(getattr(self.proxy_pool, "attempts_per_proxy", 1) or 1)
                     last_proxy_error = str(getattr(self.proxy_pool, "last_error", "") or "").strip()
                     error_text = (

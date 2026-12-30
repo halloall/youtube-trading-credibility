@@ -719,3 +719,25 @@ def test_audio_failure_keeps_captions_off_row_queued(tmp_path, monkeypatch):
     assert transcribe_calls == []
     assert row["transcript_status"] == "pending"
     assert row["transcript_reason"] == "no_captions"
+
+
+def test_captions_blocked_row_stays_queued_when_proxy_pool_exhausted(tmp_path, monkeypatch):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    proxy_pool = make_pool(
+        data_dir,
+        max_tries=1,
+        list_fetcher=lambda url: ["http://a:1"],
+        probe_fn=lambda proxy, vid: True,
+        attempt_fn=lambda proxy, vid, workdir: (_ for _ in ()).throw(WebdlError("failed", "TLS error")),
+    )
+    fetcher, channel = _make_fetcher(data_dir, monkeypatch, proxy_pool=proxy_pool)
+    fetcher.catalog["4a_80du_GCg"].update(
+        {"transcript_status": "pending", "transcript_reason": "captions_blocked", "route": "whisper"}
+    )
+    outcome = fetcher.process_video("4a_80du_GCg", channel)
+    assert outcome == "unavailable"
+    kept = fetcher.catalog["4a_80du_GCg"]
+    assert kept["transcript_status"] == "pending"
+    assert kept["transcript_reason"] == "captions_blocked"
+    assert kept["route"] == "whisper"
