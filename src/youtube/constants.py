@@ -147,11 +147,16 @@ WEBDL_USAGE_FILENAME = "webdl_usage.json"
 
 # Free HTTP proxy pool for yt-dlp audio downloads (no key, no cost).
 # Only use free proxies for public video fetches; never for logins, keys or payments.
-# Sources in probe order: pre-tested monosans lists first (http, then socks5), proxifly next,
-# raw proxyscrape last.  A source list is already sorted fastest first, so only the first N
-# entries from each source are probed (N = --proxy-pool-size, default 120).
+# Sources in probe order: hourly-tested monosans http first, then the two new sources
+# that measured best in the 2026-12-30 watch-page probe (ALIILAPRO HTTP 1.8% alive,
+# roosterkid HTTPS 2.0% alive; ALIILAPRO also yielded the audio-capable proxies),
+# then monosans socks5, proxifly and raw proxyscrape last.
+# A source list is already sorted fastest first, so only the first N entries from each
+# source are probed (N = --proxy-pool-size, default 120).
 PROXY_SOURCES = (
     ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt", "http"),
+    ("aliilapro-http", "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt", "http"),
+    ("roosterkid-https", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt", "http"),
     ("monosans-socks5", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt", "socks5"),
     ("proxifly-http", "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/http/data.txt", "http"),
     (

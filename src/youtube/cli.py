@@ -131,9 +131,9 @@ def _add_transcript_source_args(parser: argparse.ArgumentParser) -> None:
         type=int,
         default=PROXY_POOL_SIZE_DEFAULT,
         help=(
-            "Probe only the first N proxies from each free list source (monosans http and "
-            "socks5, proxifly, proxyscrape) and keep up to N working proxies "
-            f"(default {PROXY_POOL_SIZE_DEFAULT})"
+            "Probe only the first N proxies from each free list source (monosans http, "
+            "roosterkid https, ALIILAPRO http, monosans socks5, proxifly, proxyscrape) "
+            f"and keep up to N working proxies (default {PROXY_POOL_SIZE_DEFAULT})"
         ),
     )
 

@@ -48,21 +48,16 @@ def _megabytes(num_bytes: int | None) -> float | None:
 
 
 def is_whisper_queue_row(row: dict) -> bool:
-    """True when the row still needs whisper audio transcription.
+    """True when the row is in the whisper audio queue (route: whisper).
 
-    Includes rows routed to whisper (``route: whisper``, pending/failed) and
-    captions-off rows already marked ``unavailable/no_captions`` (the dedup
-    whisper queue).  Rows with ``transcript_status: ok`` are excluded.
+    Only pending/failed rows routed to whisper are in the queue.  Terminal rows
+    (``ok``, ``unavailable/no_captions``, other unavailable reasons) stay out of
+    the queue; the handoff keeps each row's route and transcript_reason.
     """
     status = row.get("transcript_status")
-    if status == "ok":
+    if status not in ("pending", "failed"):
         return False
-    reason = row.get("transcript_reason")
-    if status == "unavailable":
-        return reason == "no_captions"
-    if status in ("pending", "failed"):
-        return row.get("route") == WHISPER_QUEUE_ROUTE or reason == "no_captions"
-    return False
+    return row.get("route") == WHISPER_QUEUE_ROUTE
 
 
 def whisper_effective_seconds(row: dict) -> int | None:
@@ -130,6 +125,7 @@ def whisper_queue_item(row: dict) -> dict:
         "partial_clip_seconds": effective if duration is not None and int(duration) > WHISPER_LONG_VIDEO_SECONDS else None,
         "transcript_status": row.get("transcript_status"),
         "route": row.get("route"),
+        "transcript_reason": row.get("transcript_reason"),
         "url": row.get("url") or "",
         "audio_size_estimate_bytes": audio_bytes,
         "audio_size_estimate_mb": _megabytes(audio_bytes),

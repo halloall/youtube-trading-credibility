@@ -287,6 +287,33 @@ def test_whisper_batch_by_audio_time_and_resume(tmp_path, monkeypatch):
     assert build_whisper_queue(load_catalog(catalog_path(tmp_path)))["totals"]["videos"] == 0
 
 
+def test_saved_audio_cache_batch_reports_cache_route(tmp_path, monkeypatch):
+    rows = [_row("vidCached", duration=60)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    cached = tmp_path / "audio_cache" / "vidCached" / "vidCached.m4a"
+    cached.parent.mkdir(parents=True)
+    cached.write_bytes(b"cached audio")
+    seen = []
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        seen.append(Path(audio_path).name)
+        return _fake_result("cached text", transcribed_seconds=60.0)
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+    summary, exit_code = _run(tmp_path, channels_file)
+    assert exit_code == 0
+    assert seen == ["vidCached.m4a"]
+    assert client.downloads == []
+    assert summary["whisper_batch"]["videos_done"] == 1
+    assert summary["whisper_batch"]["route_used"] == "cache"
+    assert summary["totals"]["cache_transcripts"] == 1
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["route_used"] == "cache"
+    assert not cached.exists()  # deleted after a successful transcript
+    transcript = load_all_transcripts(tmp_path)[0]
+    assert transcript["transcript_reason"] == "generated_from_audio"
+
+
 def test_long_video_is_clipped_to_45_minutes_with_partial_fields(tmp_path, monkeypatch):
     rows = [_row("vidVeryLong", duration=4 * 60 * 60)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)

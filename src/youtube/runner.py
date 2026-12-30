@@ -126,6 +126,7 @@ def _new_channel_stats() -> dict:
         "webdl_transcripts": 0,
         "webdl_errors": 0,
         "proxy_transcripts": 0,
+        "cache_transcripts": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
         "tubealfred_errors": 0,
@@ -1276,6 +1277,7 @@ class Fetcher:
                 "channel_name": row.get("channel_name") or channel.name,
                 "transcript_status": kept_status,
                 "transcript_reason": "no_captions",
+                "route": "whisper" if self.source == "whisper" or row.get("route") == "whisper" else row.get("route"),
                 "updated_at": fetched_at,
             }
         else:
@@ -1494,8 +1496,12 @@ class Fetcher:
                 self.webdl_budget.record_transcript()
         if used_proxy:
             stats["proxy_transcripts"] += 1
+        if used_cache:
+            stats["cache_transcripts"] += 1
         self.consecutive_failures = 0
-        source_tag = "whisper:proxy" if used_proxy else ("whisper:webdl" if used_webdl else "whisper")
+        source_tag = (
+            "whisper:cache" if used_cache else "whisper:proxy" if used_proxy else "whisper:webdl" if used_webdl else "whisper"
+        )
         self.log(
             f"[ok] {channel.name} | {video_id} | {source_tag} | {language} | {len(result['text'])} chars"
             + (f" | partial {int(transcribed_seconds)}s" if partial and transcribed_seconds is not None else f" | full {int(transcribed_seconds)}s" if transcribed_seconds is not None else "")
@@ -1516,6 +1522,7 @@ def _base_summary(command: str, started_at: str, params: dict, stats: dict[str, 
         "transcripts_new", "manual", "auto", "whisper", "apify_transcripts", "apify_no_captions", "apify_errors",
         "supadata_transcripts", "supadata_no_captions", "supadata_errors", "webdl_transcripts", "webdl_errors",
         "proxy_transcripts",
+        "cache_transcripts",
         "tubealfred_transcripts", "tubealfred_no_captions", "tubealfred_errors", "no_captions", "unavailable_videos", "failed",
         "blocked_errors", "rate_limited_errors", "attempts", "rss_new",
     )
@@ -2970,16 +2977,15 @@ def run_backfill(
             remaining_raw = sum(float(r.get("duration") or 0) for r in remaining_rows)
             route_webdl = sum(int(s.get("webdl_transcripts") or 0) for s in stats.values())
             route_proxy = sum(int(s.get("proxy_transcripts") or 0) for s in stats.values())
-            if route_webdl and route_proxy:
-                route_used = "webdl+proxy"
-            elif route_webdl:
-                route_used = "webdl"
-            elif route_proxy:
-                route_used = "proxy"
-            elif videos_done > 0:
-                route_used = "direct"
-            else:
-                route_used = "none"
+            route_cache = sum(int(s.get("cache_transcripts") or 0) for s in stats.values())
+            route_parts = []
+            if route_webdl:
+                route_parts.append("webdl")
+            if route_proxy:
+                route_parts.append("proxy")
+            if route_cache:
+                route_parts.append("cache")
+            route_used = "+".join(route_parts) if route_parts else ("direct" if videos_done > 0 else "none")
             routes_failed_skip = videos_done == 0 and fetcher.whisper_used == 0 and audio_failures > 0
             skip_reason = None
             if routes_failed_skip:

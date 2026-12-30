@@ -76,12 +76,17 @@ def test_parse_proxy_list_bare_lines_use_source_scheme():
 def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
     from youtube.webdl import PROXY_SOURCES
 
-    lists = {
-        PROXY_SOURCES[0][1]: [f"10.0.0.{i}:80" for i in range(1, 6)],
-        PROXY_SOURCES[1][1]: [f"10.0.1.{i}:1080" for i in range(1, 6)],
-        PROXY_SOURCES[2][1]: [f"http://10.0.2.{i}:3128" for i in range(1, 6)],
-        PROXY_SOURCES[3][1]: [f"http://10.0.3.{i}:8080" for i in range(1, 6)],
-    }
+    assert [name for name, _url, _scheme in PROXY_SOURCES] == [
+        "monosans-http",
+        "aliilapro-http",
+        "roosterkid-https",
+        "monosans-socks5",
+        "proxifly-http",
+        "proxyscrape-http",
+    ]
+    assert "ALIILAPRO/Proxy" in PROXY_SOURCES[1][1]
+    assert "roosterkid/openproxylist" in PROXY_SOURCES[2][1]
+    lists = {source[1]: [f"10.0.{i}.{j}:8080" for j in range(1, 6)] for i, source in enumerate(PROXY_SOURCES)}
     urls: list[str] = []
     probed: list[str] = []
 
@@ -91,24 +96,19 @@ def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
 
     def probe_fn(proxy, vid):
         probed.append(proxy)
-        return proxy == "socks5://10.0.1.1:1080"
+        return proxy == "http://10.0.1.1:8080"
 
     pool = make_pool(tmp_path, pool_size=2, sources=PROXY_SOURCES, list_fetcher=list_fetcher, probe_fn=probe_fn)
     got = pool.candidates("vid123")
     assert urls == [source[1] for source in PROXY_SOURCES]
-    assert probed == [
-        "http://10.0.0.1:80",
-        "http://10.0.0.2:80",
-        "socks5://10.0.1.1:1080",
-        "socks5://10.0.1.2:1080",
-        "http://10.0.2.1:3128",
-        "http://10.0.2.2:3128",
-        "http://10.0.3.1:8080",
-        "http://10.0.3.2:8080",
-    ]
-    assert got == ["socks5://10.0.1.1:1080"]
+    expected_probed = []
+    for i, (_name, _url, scheme) in enumerate(PROXY_SOURCES):
+        prefix = "socks5://" if scheme == "socks5" else "http://"
+        expected_probed += [f"{prefix}10.0.{i}.{j}:8080" for j in (1, 2)]
+    assert probed == expected_probed
+    assert got == ["http://10.0.1.1:8080"]
     cache = json.loads(proxy_pool_path(tmp_path).read_text())
-    assert cache["proxies"]["socks5://10.0.1.1:1080"]["source"] == "monosans-socks5"
+    assert cache["proxies"]["http://10.0.1.1:8080"]["source"] == "aliilapro-http"
 
 
 def test_source_fetch_failure_falls_through_to_next_source(tmp_path):
@@ -118,11 +118,11 @@ def test_source_fetch_failure_falls_through_to_next_source(tmp_path):
         if url == PROXY_SOURCES[0][1]:
             raise WebdlError("network", "down")
         if url == PROXY_SOURCES[1][1]:
-            return ["10.9.9.9:1080"]
+            return ["10.9.9.9:8080"]
         return []
 
     pool = make_pool(tmp_path, sources=PROXY_SOURCES, list_fetcher=list_fetcher, probe_fn=lambda proxy, vid: True)
-    assert pool.candidates("vid123") == ["socks5://10.9.9.9:1080"]
+    assert pool.candidates("vid123") == ["http://10.9.9.9:8080"]
 
 
 def test_probe_filter_keeps_only_working_in_order(tmp_path):

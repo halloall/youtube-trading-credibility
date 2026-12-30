@@ -317,6 +317,34 @@ again, so a moving `main` cannot exhaust the loop while it stays stale. The
 commit `14f1f95a` and catalog/queue commit `34d65900` and pushed successfully
 on its first attempt.
 
+## Tail handoff and whisper-route measurement (2026-12-30)
+
+The last 18 queue rows were 15 pending `route: whisper` rows and 3 terminal
+`unavailable/no_captions` rows. `is_whisper_queue_row` now includes only
+pending/failed rows with `route == "whisper"`, and `whisper_queue_item` carries
+both `route` and `transcript_reason` (`no_captions`). After the tail handoff the
+queue had **15 pending items** (3 terminal excluded). The concurrent scheduled
+run 52743963038 transcribed 4 rows (`oZKiAfWfQso`, `D24jFFyBJCE`, `Gaz0j4idCZo`,
+`5kL2vTdHqk0`; 77.54 audio min, 18.35 wall min, 0.237x, route proxy), so the
+merged `data/youtube/whisper_queue.json` has **12 pending items** (232.6
+effective min) and 2 terminal `unavailable/no_captions` rows stay out.
+Caption-route pending rows: **0**. A failed audio attempt keeps
+`route: whisper` on the caption-off row, so it stays in the whisper queue.
+
+Whisper audio route measurements (no paid spend; webdl off):
+
+| Item | Result |
+| --- | --- |
+| Pool refresh with new order (probe limit 120) | 862 tested, 18 worked, 16 usable, 200/200 kept; monosans-http 2/120, aliilapro-http 5/120, roosterkid-https 1/120, socks5 0/120, proxifly 0/120, proxyscrape 0/120, pool-recheck 10/142 |
+| Concurrent scheduled run refresh (old 4-source order, 11:51:37Z) | 667 tested, 35 worked, 35 usable, 200/200 kept; monosans-http 8/120, monosans-socks5 0/120, proxifly-http 13/120, proxyscrape-http 7/120, pool-recheck 7/187; found audio proxy `102.244.78.61:8081` (4 downloads) |
+| Final merged pool | 200 entries, **37 fresh usable**; top 5 audio-capable: `102.244.78.61:8081`, `102.244.78.61:8080`, `5.83.158.235:8443`, `49.150.48.234:8080`, `179.49.115.201:8080` |
+| As-is audio batch (two 285 s chunks, 18 candidates) | 2 got audio via free proxy pool (`oZKiAfWfQso` 231.64 s / 4 attempts, `D24jFFyBJCE` 68.88 s / 1 attempt), 1 failed (`5kL2vTdHqk0`, 3 proxy failures then retry at cutoff), 15 not reached; cached 0, other 0; 37.93 audio min / 9.5 wall min = **3.99 audio min per wall min** |
+| Audio-capable proxies at 75 s timeout | 4/46 watch-alive proxies tested: iplocate `102.244.78.61:8080` (36.4 s), ALIILAPRO `5.83.158.235:8443` (13-20 s) and `179.49.115.201:8080` (47.7 s), TheSpeedX `49.150.48.234:8080` (63.6 s); roosterkid 0/4, monosans 0/8 |
+| Other free audio routes | direct yt-dlp 0/14 player clients; 16 Piped + 8 Invidious endpoint checks 0 usable; 5 cobalt endpoints 0 usable |
+| Post-fix saved audio cache | 12/15 queue files cached (257 MB, 227.1 audio min; 3 failed audio); `route_used: cache` and `cache_transcripts` record saved-cache transcripts |
+| Saved-audio measured batches (back-to-back, one video per background command) | 3 transcripts: `oZKiAfWfQso` 18.89 min / 6.52 wall min / 0.345x, `D24jFFyBJCE` 19.03 / 5.83 / 0.306x, `Gaz0j4idCZo` 19.87 / 9.27 / 0.466x; total 57.79 audio min, 21.62 wall min, aggregate 0.374x, 19,379 chars; route `cache`; queue 15 -> 12 |
+| Concurrent scheduled run 52743963038 (old main, proxy route) | 4 transcripts (`oZKiAfWfQso`, `D24jFFyBJCE`, `Gaz0j4idCZo`, `5kL2vTdHqk0`): 77.54 audio min, 18.35 wall min, 0.237x, 25,845 chars; merged main: catalog 1,559 rows, 886 transcripts, 93 whisper, 12 pending whisper queue rows, 2 terminal excluded |
+
 ## Dependencies and tests
 
 - `youtube-transcript-api==1.2.6` is pinned in `pyproject.toml`, `uv.lock` and
