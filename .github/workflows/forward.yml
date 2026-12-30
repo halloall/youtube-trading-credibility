@@ -46,14 +46,17 @@ jobs:
 
       - name: Install Python with uv and sync dependencies
         run: |
-          uv python install "$PYTHON_VERSION"
-          uv sync --frozen --python "$PYTHON_VERSION"
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
 
       - name: Run full test suite (offline)
         run: uv run --frozen python -m pytest -q
 
       - name: Score forward returns
         run: uv run --frozen python scripts/forward/score_calls.py
+
+      - name: Verify forward price freshness
+        run: uv run --frozen python scripts/forward/score_calls.py --check-freshness
 
       - name: Build forward bands
         run: uv run --frozen python scripts/scoring/build_forward_bands.py
