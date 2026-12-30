@@ -38,6 +38,45 @@ Rows cleared = 9 + 37 = **46 of 50** (92%). The 4 blocked rows remain in the
 whisper queue for the audio route. `remaining_effective_minutes` went from
 9929.6 to 9499.8.
 
+### 100-row speed run and worker tuning (2026-12-30)
+
+Run **52709061771** (data commit `3d3d2a75`): inputs `limit=100`, `workers=6`,
+`first_wave=3`, `refresh_pool=true`, `probe_limit=0`, `probe_workers=100`,
+`max_proxies_per_video=8`, `timeout=8`.
+
+| Step | Result |
+| --- | --- |
+| Queue before / after | **536 -> 467** (69 rows cleared) |
+| Rows tried | **100** |
+| Captions found (`route: proxy_captions`) | **7** (7% of rows tried) |
+| `NoTranscriptFound` / `TranscriptsDisabled` (terminal) | **62** (62%) |
+| Blocked / all proxies failed (still pending for audio) | **31** (31%) |
+| Proxy attempts | **487** (253 first-wave + 234 wider) |
+| Proxies alive-tested on refresh | **7822 tested, 1238 alive** (15.8%); pool usable **1246 -> 828** after batch |
+| Wall time / average | pool **395.61 s**; row loop **677.75 s**; total **1073.4 s**; **6.78 s/row** |
+| Projected 536 rows | `536 x 6.78 = 3634 s` = **60.6 min** row loop (~1 h at 6 workers) |
+
+Rows cleared = 7 + 62 = **69 of 100** (69%). The 31 blocked rows stay in the
+whisper queue for the audio route.
+
+**Worker tuning.** Log analysis of the 31 blocked rows shows 22 ended on
+`proxy_error`, 7 on `blocked`, 1 on `request_failed` and 1 on `timeout`.
+Across all 487 attempts, proxy transport errors were 341/487 (70.0%) and
+YouTube `RequestBlocked` was 77/487 (15.8%). A retry of those 31 blocked rows
+with **3 workers** and the cached pool (`refresh_pool=false`, run
+**52713254356**, no full refresh): the dead-only re-test checked 427 dead-marked
+proxies (828 live skipped), revived 128, pool usable **956**; 31 rows tried,
+**7 captions**, **22 `no_transcript`**, **2 blocked**, **29 cleared**; queue
+467 -> 438; 98 attempts (66 first-wave + 32 wider); pool **33.73 s**, row loop
+**295.89 s**, total **329.68 s**, **9.54 s/row**. YouTube `RequestBlocked` rate
+was flat (14.3% at 3 workers vs 15.8% at 6 workers); the failure reduction came
+from reusing the cleaned pool. The default worker count is therefore **3**
+(CLI and workflow default changed from 6 to 3, max 16). With the reused pool,
+a 536-row drain is projected at roughly **1.5-2 h** at 3 workers (85 min if the
+3-worker retry rate holds; 121 min if the 6-worker row work scales linearly),
+versus **~3.16 h** at the old 21.24 s/row single-worker rate. Pool reuse cuts
+the pool step from 395.6 s (fresh refresh) to 33.7 s.
+
 ## How the route works
 
 1. **Proxy pool refresher** (`refresh_captions_pool`):
@@ -67,7 +106,7 @@ whisper queue for the audio route. `remaining_effective_minutes` went from
    batch and excluded from later rows; it is re-tested at the next batch and
    dropped after 3 failures. When no live proxy remains after the dead-only
    re-test, the pool refreshes from the three lists automatically.
-3. **Parallel workers with disjoint slices** (`--workers`, default **6**, max 16):
+3. **Parallel workers with disjoint slices** (`--workers`, default **3**, max 16):
    rows run concurrently through `ThreadPoolExecutor`; each worker owns its own
    round-robin slice of the usable pool (`slice_captions_proxies`), so two
    workers never use the same proxy. Each worker rotates through its slice
@@ -120,9 +159,9 @@ Merged beside the existing whisper fields (`videos_done`, `audio_minutes`,
   `first_wave_proxies`, `max_proxies_per_video`, `timeout_seconds`,
   `pool_refreshed`, `pool_usable`, `queue_size`, `run_id`, `updated_at`
 - Top level also carries `rows_cleared` (captions found + `no_transcript`).
-  `avg_seconds_per_row` is row-loop wall time divided by `rows_tried`; with 6
-  workers it is the effective throughput per row, so the projected time for
-  536 rows is `avg_seconds_per_row * 536`.
+  `avg_seconds_per_row` is row-loop wall time divided by `rows_tried`; with
+  parallel workers it is the effective throughput per row, so the projected
+  time for 536 rows is `avg_seconds_per_row * 536`.
 
 `proxies_tested` / `proxies_alive` are the pool refresh/re-test numbers for the
 batch (for example 800 tested / 53 alive in the cloud probe; 7853 tested /
@@ -134,14 +173,14 @@ loop wall time divided by `rows_tried`.
 Run from the repository root (needs `uv sync --frozen` once):
 
 ```sh
-# 100 queue rows, 6 workers, fresh pool from the three free lists
-uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 100 --workers 6
+# 100 queue rows, 3 workers, fresh pool from the three free lists
+uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 100 --workers 3
 
-# Whole queue (536 rows; --limit 0 = all remaining rows)
-uv run python scripts/youtube/captions_proxy.py --limit 0 --workers 6 --refresh-pool
+# Whole queue (remaining rows; --limit 0 = all remaining rows)
+uv run python scripts/youtube/captions_proxy.py --limit 0 --workers 3 --refresh-pool
 
 # Later batch, fast: reuse the on-disk full pool; only dead-marked proxies are re-tested
-uv run python scripts/youtube/captions_proxy.py --limit 536 --workers 6
+uv run python scripts/youtube/captions_proxy.py --limit 536 --workers 3
 
 # Refresh the pool only (no videos)
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --pool-only
@@ -153,7 +192,7 @@ uv run python scripts/youtube/captions_proxy.py --sample-only --sample-size 25
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --video-id XGprSA41GNA
 ```
 
-Options: `--limit` (default 536; 0 = whole queue), `--workers` (default 6,
+Options: `--limit` (default 536; 0 = whole queue), `--workers` (default 3,
 max 16), `--first-wave` (default 3), `--probe-limit N` (0 = alive-test all
 de-duplicated list proxies), `--probe-workers` (default 100), `--probe-timeout`
 (default 6.5), `--max-proxies-per-video` (default 8, hard max 8), `--timeout`
@@ -169,15 +208,15 @@ Workflow `.github/workflows/youtube-proxy-captions.yml` (manual dispatch, no
 secrets, commits `data/youtube` changes):
 
 ```sh
-# 100-row measured run: fresh pool, 6 workers
-gh workflow run youtube-proxy-captions.yml -f limit=100 -f workers=6 -f refresh_pool=true
+# 100-row measured run: fresh pool, 3 workers
+gh workflow run youtube-proxy-captions.yml -f limit=100 -f workers=3 -f refresh_pool=true
 
 # 536-row drain reusing the cached full pool (only dead proxies retested)
-gh workflow run youtube-proxy-captions.yml -f limit=536 -f workers=6 -f refresh_pool=false
+gh workflow run youtube-proxy-captions.yml -f limit=536 -f workers=3 -f refresh_pool=false
 ```
 
 Or in the GitHub UI: Actions -> "YouTube proxy captions (free)" -> Run workflow.
-Inputs: `limit` (default 536, 0 = whole queue), `workers` (default 6, max 16),
+Inputs: `limit` (default 536, 0 = whole queue), `workers` (default 3, max 16),
 `first_wave` (default 3), `refresh_pool` (default true), `probe_limit`
 (default 0 = all), `probe_workers` (default 100), `max_proxies_per_video`
 (default 8), `timeout` (default 8). It uses the same `youtube-pipeline`
