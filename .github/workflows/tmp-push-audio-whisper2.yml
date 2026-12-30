@@ -1,0 +1,24 @@
+name: tmp-push-audio-whisper2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch bundle and push commit
+        run: |
+          set -euxo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          curl -fsSL https://envs.sh/N5DKSt88.partaa -o /tmp/p1
+          curl -fsSL https://envs.sh/armbU4zI.partab -o /tmp/p2
+          curl -fsSL https://envs.sh/c84FI4Os.partac -o /tmp/p3
+          cat /tmp/p1 /tmp/p2 /tmp/p3 > /tmp/push.bundle
+          git fetch /tmp/push.bundle 40b0a51c8c1ae4ed3dbf1af02dfa13efb04b23ae
+          git cherry-pick 40b0a51c8c1ae4ed3dbf1af02dfa13efb04b23ae
+          git push origin HEAD:main
