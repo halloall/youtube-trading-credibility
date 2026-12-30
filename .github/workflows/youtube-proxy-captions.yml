@@ -1,0 +1,134 @@
+name: YouTube proxy captions (free)
+
+# Free captions-through-proxy route: youtube-transcript-api 1.2.6 through the free
+# HTTP proxy pool.  Runs BEFORE the audio + whisper route; blocked rows stay in the
+# whisper queue for that route.  No secrets and no paid services.
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Queue rows to try, shortest first (0 = whole queue)"
+        default: "50"
+        required: true
+        type: string
+      refresh_pool:
+        description: "Download the three free proxy lists, de-duplicate and alive-test before the batch"
+        default: true
+        required: true
+        type: boolean
+      probe_limit:
+        description: "Max de-duplicated list proxies to alive-test on refresh (0 = all)"
+        default: "0"
+        required: false
+        type: string
+      probe_workers:
+        description: "Concurrent alive probes"
+        default: "100"
+        required: false
+        type: string
+      max_proxies_per_video:
+        description: "Live proxies per video (hard max 8)"
+        default: "8"
+        required: false
+        type: string
+      timeout:
+        description: "Per-proxy transcript timeout seconds"
+        default: "8"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  proxy-captions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run free proxy captions route
+        id: run
+        shell: bash
+        run: |
+          set +e
+          args=(--limit "${{ inputs.limit }}"
+                --probe-limit "${{ inputs.probe_limit }}"
+                --probe-workers "${{ inputs.probe_workers }}"
+                --max-proxies-per-video "${{ inputs.max_proxies_per_video }}"
+                --timeout "${{ inputs.timeout }}")
+          if [ "${{ inputs.refresh_pool }}" = "true" ]; then args+=(--refresh-pool); fi
+          uv run --frozen python scripts/youtube/captions_proxy.py "${args[@]}" 2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### YouTube free proxy captions"
+            echo '```'
+            tail -n 80 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-proxy-captions-log-${{ github.run_id }}
+          path: run.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit data changes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/youtube
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "data(youtube): proxy captions $(date -u +%F) [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed data commit."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push data commit after 5 attempts"
+          exit 1
