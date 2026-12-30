@@ -381,6 +381,8 @@ def load_inputs(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, A
     cards_dir = root / "docs" / "strategies"
     if cards_dir.is_dir():
         for path in sorted(cards_dir.glob("*.md")):
+            if path.stem == "index":
+                continue
             cards[path.stem] = path.read_text(encoding="utf-8")
 
     scoring_path = root / "docs" / "scoring.md"
@@ -1264,6 +1266,61 @@ def render_channel_page(
 
 
 # ---------------------------------------------------------------------------
+# Claim and spec pages
+# ---------------------------------------------------------------------------
+
+def render_claim_page(claim_id: str, row: dict[str, Any], spec: dict[str, Any], cards: dict[str, str]) -> str:
+    title = pick(row.get("title"), spec.get("title"), claim_id)
+    status = pick(row.get("status"), spec.get("status"), "—")
+    parts = [
+        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        f"<h1>Claim {esc(claim_id)} — {esc(title)}</h1>",
+        '<dl class="stats">',
+        f'<div><dt>Claim ID</dt><dd>{esc(claim_id)}</dd></div>',
+        f'<div><dt>Channel</dt><dd>{esc(pick(row.get("channel"), spec.get("channel"), "—"))}</dd></div>',
+        f'<div><dt>Status</dt><dd>{esc(status)}</dd></div>',
+        f'<div><dt>Asset</dt><dd>{esc(pick(row.get("asset"), spec.get("asset"), "—"))}</dd></div>',
+        f'<div><dt>Timeframe</dt><dd>{esc(pick(row.get("timeframe"), spec.get("timeframe"), "—"))}</dd></div>',
+        f'<div><dt>Rule source</dt><dd>{esc(pick(row.get("rule_source"), spec.get("rule_source"), "—"))}</dd></div>',
+        f'<div><dt>Trades</dt><dd>{esc(fmt_int(pick(row.get("trades"), spec.get("trades"))))}</dd></div>',
+        f'<div><dt>Profit factor (5 bp)</dt><dd>{esc(fmt_pf(pick(row.get("profit_factor"), spec.get("profit_factor"))))}</dd></div>',
+        f'<div><dt>Profit factor (2 bp)</dt><dd>{esc(fmt_pf(pick(row.get("low_cost_profit_factor"), spec.get("profit_factor_2bp"))))}</dd></div>',
+        "</dl>",
+        f'<p><strong>Spec page:</strong> <a href="../specs/{esc(claim_id)}.html">{esc(claim_id)} spec</a></p>',
+        f'<p><strong>Rule card:</strong> {_card_link(claim_id, cards)}</p>',
+    ]
+    source_url = pick(row.get("source_url"), spec.get("source_url"))
+    if source_url:
+        parts.append(f'<p><strong>Source:</strong> <a href="{esc(source_url)}">{esc(source_url)}</a></p>')
+    quote = pick(row.get("claim_quote"), spec.get("claim_quote"))
+    if quote:
+        parts.append(f"<blockquote>{esc(quote)}</blockquote>")
+    return "\n".join(parts)
+
+
+def render_spec_page(claim_id: str, row: dict[str, Any], spec: dict[str, Any], cards: dict[str, str]) -> str:
+    title = pick(row.get("title"), spec.get("title"), claim_id)
+    status = pick(row.get("status"), spec.get("status"), "—")
+    spec_text = yaml.safe_dump(spec, allow_unicode=True, sort_keys=False) if spec else "not found"
+    parts = [
+        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        f"<h1>Spec {esc(claim_id)} — {esc(title)}</h1>",
+        '<dl class="stats">',
+        f'<div><dt>Spec ID</dt><dd>{esc(claim_id)}</dd></div>',
+        f'<div><dt>Channel</dt><dd>{esc(pick(row.get("channel"), spec.get("channel"), "—"))}</dd></div>',
+        f'<div><dt>Status</dt><dd>{esc(status)}</dd></div>',
+        f'<div><dt>Asset</dt><dd>{esc(pick(row.get("asset"), spec.get("asset"), "—"))}</dd></div>',
+        f'<div><dt>Timeframe</dt><dd>{esc(pick(row.get("timeframe"), spec.get("timeframe"), "—"))}</dd></div>',
+        "</dl>",
+        f'<p><strong>Claim page:</strong> <a href="../claims/{esc(claim_id)}.html">{esc(claim_id)} claim</a></p>',
+        f'<p><strong>Rule card:</strong> {_card_link(claim_id, cards)}</p>',
+        "<h2>Spec file</h2>",
+        f"<pre><code>{esc(spec_text)}</code></pre>",
+    ]
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
 # Methods page
 # ---------------------------------------------------------------------------
 
@@ -1351,6 +1408,8 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         shutil.rmtree(out_dir)
     (out_dir / "channels").mkdir(parents=True, exist_ok=True)
     (out_dir / "strategies").mkdir(parents=True, exist_ok=True)
+    (out_dir / "claims").mkdir(parents=True, exist_ok=True)
+    (out_dir / "specs").mkdir(parents=True, exist_ok=True)
 
     style_source = Path(__file__).with_name("style.css")
     if not style_source.is_file():
@@ -1430,7 +1489,9 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         card_spec = specs.get(stem) or {}
         is_default = card_spec.get("interpretation") == "default"
         card_parts = [
-            '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>'
+            '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+            f'<p class="card-links"><a href="../claims/{esc(stem)}.html">Claim page</a> · '
+            f'<a href="../specs/{esc(stem)}.html">Spec page</a></p>',
         ]
         card_row = summary_by_id.get(stem) or {}
         if card_row.get("status") == "done":
@@ -1464,6 +1525,45 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
             prefix="../",
         )
         (out_dir / "strategies" / f"{stem}.html").write_text(page_html, encoding="utf-8")
+        pages += 1
+
+    cards_index_path = root_path / "docs" / "strategies" / "index.md"
+    if cards_index_path.is_file():
+        index_md = re.sub(
+            r"\]\(([^)]+)\.md\)",
+            r"](\1.html)",
+            cards_index_path.read_text(encoding="utf-8"),
+        )
+        index_html = render_page(
+            title="Rule cards — Red and black list",
+            body='<p class="back"><a href="../index.html">← Back to the red and black list</a></p>\n'
+            + render_markdown(index_md),
+            index=index,
+            prefix="../",
+        )
+        (out_dir / "strategies" / "index.html").write_text(index_html, encoding="utf-8")
+        pages += 1
+
+    all_ids = sorted(set(summary_by_id) | set(specs))
+    for claim_id in all_ids:
+        row = summary_by_id.get(claim_id) or {}
+        spec = specs.get(claim_id) or {}
+        channel_name = pick(row.get("channel"), spec.get("channel"), "Claim")
+        claim_html = render_page(
+            title=f"Claim {claim_id} — {channel_name} — Red and black list",
+            body=render_claim_page(claim_id, row, spec, cards),
+            index=index,
+            prefix="../",
+        )
+        (out_dir / "claims" / f"{claim_id}.html").write_text(claim_html, encoding="utf-8")
+        pages += 1
+        spec_html = render_page(
+            title=f"Spec {claim_id} — {channel_name} — Red and black list",
+            body=render_spec_page(claim_id, row, spec, cards),
+            index=index,
+            prefix="../",
+        )
+        (out_dir / "specs" / f"{claim_id}.html").write_text(spec_html, encoding="utf-8")
         pages += 1
 
     counts["pages"] = pages

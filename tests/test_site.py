@@ -312,6 +312,10 @@ def _make_root(tmp_path: Path) -> Path:
     }
     for claim_id, text in cards.items():
         (root / "docs" / "strategies" / f"{claim_id}.md").write_text(text, encoding="utf-8")
+    (root / "docs" / "strategies" / "index.md").write_text(
+        "# Rule cards by channel\n\n- [Strategy card](g111111111111111.md)\n",
+        encoding="utf-8",
+    )
 
     (root / "docs" / "scoring.md").write_text(
         "# Scoring rules\n\n"
@@ -358,7 +362,7 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "total_trades": 620,
         "tested_rule_rows": 4,
         "rule_cards": 5,
-        "pages": 10,
+        "pages": 23,
     }
     for name in (
         "index.html",
@@ -370,6 +374,11 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "channels/UCgray.html",
         "strategies/g111111111111111.html",
         "strategies/a111111111111111.html",
+        "strategies/index.html",
+        "claims/g111111111111111.html",
+        "claims/c111111111111111.html",
+        "specs/g111111111111111.html",
+        "specs/c111111111111111.html",
     ):
         assert (out / name).is_file(), name
 
@@ -458,17 +467,32 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert "fonts.googleapis" not in css
     assert len(css) < 5000
 
-    # Rule card pages render markdown safely.
+    # Rule card pages render markdown safely and link to claim and spec pages.
     card = (out / "strategies/b111111111111111.html").read_text(encoding="utf-8")
     assert "Rule card b1" in card and "<code>code</code>" in card and "<strong>bold</strong>" in card
     assert "uv run python x.py" in card
+    assert "../claims/b111111111111111.html" in card
+    assert "../specs/b111111111111111.html" in card
+
+    # Claim and spec pages link back to the rule card.
+    claim = (out / "claims/g111111111111111.html").read_text(encoding="utf-8")
+    assert "../strategies/g111111111111111.html" in claim
+    assert "../specs/g111111111111111.html" in claim
+    spec_page = (out / "specs/g111111111111111.html").read_text(encoding="utf-8")
+    assert "../strategies/g111111111111111.html" in spec_page
+    assert "../claims/g111111111111111.html" in spec_page
+    blocked_claim = (out / "claims/c111111111111111.html").read_text(encoding="utf-8")
+    assert "No rule card" in blocked_claim
+    card_index = (out / "strategies/index.html").read_text(encoding="utf-8")
+    assert "Rule cards by channel" in card_index
+    assert 'href="g111111111111111.html"' in card_index
 
     # CLI prints published counts.
     other_out = tmp_path / "cli_site"
     assert build_main(["--root", str(root), "--output", str(other_out)]) == 0
     printed = capsys.readouterr().out
     assert "published channels=3 tested_claims=7 total_trades=620" in printed
-    assert "rule_cards=5 pages=10" in printed
+    assert "rule_cards=5 pages=23" in printed
     assert (other_out / "index.html").is_file()
 
 
