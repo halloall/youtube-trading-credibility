@@ -25,13 +25,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/ctx
-          curl -fsSL --retry 3 https://envs.sh/hkdU8SLx.bin -o /tmp/ctx/p1
-          curl -fsSL --retry 3 https://envs.sh/ST4ZZrfI.bin -o /tmp/ctx/p2
-          curl -fsSL --retry 3 https://envs.sh/R9mpcMfh.bin -o /tmp/ctx/p3
-          curl -fsSL --retry 3 https://envs.sh/zFiJcz9M.bin -o /tmp/ctx/p4
-          curl -fsSL --retry 3 https://envs.sh/Q3aqOf6D.bin -o /tmp/ctx/p5
+          curl -fsSL --retry 3 https://envs.sh/eYMXSFLl.bin -o /tmp/ctx/p1
+          curl -fsSL --retry 3 https://envs.sh/HwJLJVAu.bin -o /tmp/ctx/p2
+          curl -fsSL --retry 3 https://envs.sh/6c3omc0K.bin -o /tmp/ctx/p3
+          curl -fsSL --retry 3 https://envs.sh/q8TIbHIa.bin -o /tmp/ctx/p4
+          curl -fsSL --retry 3 https://envs.sh/LjzagU7j.bin -o /tmp/ctx/p5
           cat /tmp/ctx/p1 /tmp/ctx/p2 /tmp/ctx/p3 /tmp/ctx/p4 /tmp/ctx/p5 > /tmp/ctx/patch.xz
-          echo "21d90f53655cf4c39ec4979926cdc77a438ba412eb3b05ad7a88dd3327c4aca8  /tmp/ctx/patch.xz" | sha256sum -c -
+          echo "cb4938b727e0e02a0a9dd8c4543c8ee1f57726eceb16a7929199d2c944ba265d  /tmp/ctx/patch.xz" | sha256sum -c -
           xz -d /tmp/ctx/patch.xz
 
       - name: Apply patch
