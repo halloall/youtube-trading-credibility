@@ -1,0 +1,50 @@
+claim_id: 03f9535c9f3f7d33
+channel: 投机实验室
+title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
+source_url: https://www.youtube.com/watch?v=80Opy64nU8E
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: inferred
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_action
+  basis: 'Cluster representative rule: 他把止损挪到了进场价上面一两点 没过几分钟止盈成交 每手赚七十一点 两手赚了两千八百四十美元'
+  pattern: close_beyond_range
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 他说止损放得很近 两手一共只冒了四百美元左右的风险 目标看整段跌势 从两万六千零四十五点五拉到最低点 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 他说止损放得很近 两手一共只冒了四百美元左右的风险 目标看整段跌势 从两万六千零四十五点五拉到最低点 Plain default target: 2R
+    because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 3.'
+- 'Source videos: 1; latest claim date: 2026-10-24.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
