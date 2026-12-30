@@ -1,0 +1,52 @@
+claim_id: 9081addfaa6f0a08
+channel: 投机实验室
+title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！
+source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
+source_type: video
+published_at: '2026-12-12T04:12:43Z'
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: outside_bar
+  basis: 'Outside bar: current high is higher than the prior high and current low is lower than the prior low.'
+- block: body_multiple
+  multiple: 2.0
+  basis: The outside-bar body must be at least 2x the prior bar body; the quoted 30x is an example and the 2x minimum is stated
+    in same-cluster sibling 07b8469b56487fe6.
+- block: close_beyond_prev_extreme
+  mode: reversal
+  basis: Long reversal close below the prior low.
+exit:
+- block: close_in_profit
+  basis: Exit at the first daily close in profit versus the long entry; the quoted example sells at that day close.
+stop:
+  block: signal_bar_extreme_atr
+  atr_method: sma
+  atr_mult: 1.0
+  atr_period: 14
+  basis: Stop below the outside-bar low plus 1 ATR(14); the 14-day ATR is stated in same-cluster sibling 07b8469b56487fe6;
+    plain ATR method is SMA.
+target:
+  block: none
+  basis: 'basis: No fixed target; exit is the first profitable daily close or the stop.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/9081addfaa6f0a08.md.

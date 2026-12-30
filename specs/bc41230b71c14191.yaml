@@ -1,0 +1,51 @@
+claim_id: bc41230b71c14191
+channel: Quantified Strategies
+title: This Simple Trading Rule Can Make You Money
+source_url: https://quantifiedstrategies.substack.com/p/this-simple-trading-rule-can-make
+source_type: blog
+published_at: '2026-05-08T08:50:17Z'
+status: ready
+rule_source: mixed
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: 'Price above the 200-day moving average: stay in the market (buy).'
+exit:
+- block: ema_exit
+  ma_type: sma
+  period: 200
+  relation: below
+  basis: 'Price below the 200-day moving average: get out (sell).'
+stop:
+  block: signal_bar_extreme
+  basis: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
+target:
+  block: none
+  basis: 'basis: Exit is set by the 200-day moving average; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/bc41230b71c14191.md.
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme

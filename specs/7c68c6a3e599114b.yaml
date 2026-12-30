@@ -1,0 +1,15 @@
+claim_id: 7c68c6a3e599114b
+channel: Quantified Strategies
+title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+source_type: blog
+published_at: '2026-11-23T10:17:17Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The quote names an RSI pullback that buys weakness with a previous-high exit, but gives neither the RSI period,
+  the oversold threshold, nor the entry timing; defaults.py has no default for an RSI period or threshold.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/7c68c6a3e599114b.md.

@@ -163,6 +163,7 @@ def _existing_skip(
     summary_status: dict[str, str],
     index_status: dict[str, str],
     specs: dict[str, dict[str, Any]],
+    cards_only: bool = False,
 ) -> tuple[str, str] | None:
     """Return (reason, detail) when a claim must not be processed again."""
     record = state["claims"].get(claim_id)
@@ -174,6 +175,11 @@ def _existing_skip(
             if reason and status in ("blocked", "error"):
                 detail = f"{detail} {_one_line(reason)}"
             return f"already_{status}", detail
+        if cards_only and status == "spec_ready":
+            return (
+                "already_ready_spec",
+                f"Ready spec exists for {claim_id}; cards-only mode does not write it again.",
+            )
 
     spec = specs.get(claim_id) or {}
     spec_status = str(spec.get("status") or "")
@@ -259,8 +265,14 @@ def run_claims_batch(
     execute: Callable[[Path, Path, int, int], Any] | None = None,
     monotonic_fn: Callable[[], float] | None = None,
     now_fn: Callable[[], str] | None = None,
+    cards_only: bool = False,
 ) -> dict[str, Any]:
-    """Run one claims batch: find cards, build specs, run backtests, index."""
+    """Run one claims batch: find cards, build specs, run backtests, index.
+
+    With ``cards_only=True`` the runner builds and writes specs only: ready
+    specs are recorded as ``spec_ready`` (not terminal) so the next normal run
+    tests them, and blocked cards are recorded as ``blocked`` as usual.
+    """
     root = Path(root).resolve()
     now = now_fn or now_iso
     monotonic = monotonic_fn or time.monotonic
@@ -288,6 +300,7 @@ def run_claims_batch(
             summary_status=summary_status,
             index_status=index_status,
             specs=specs,
+            cards_only=cards_only,
         )
         if skip is not None:
             skipped.append({"claim_id": claim_id, "reason": skip[0], "detail": skip[1]})
@@ -316,6 +329,7 @@ def run_claims_batch(
             summary_status=summary_status,
             index_status=index_status,
             specs=specs,
+            cards_only=cards_only,
         )
         if skip is not None:
             skipped.append({"claim_id": claim_id, "reason": skip[0], "detail": skip[1]})
@@ -338,6 +352,7 @@ def run_claims_batch(
     ran_ids: list[str] = []
     no_signal_ids: list[str] = []
     blocked_ids: list[str] = []
+    ready_spec_ids: list[str] = []
     error_ids: list[str] = []
     deferred_ids: list[str] = []
     specs_written: list[str] = []
@@ -387,6 +402,16 @@ def run_claims_batch(
             )
             blocked_ids.append(claim_id)
             worked.append({"claim_id": claim_id, "outcome": "blocked", "reason": blocked_reason})
+        elif cards_only:
+            record.update(
+                {
+                    "status": "spec_ready",
+                    "tested": False,
+                    "reason": None,
+                }
+            )
+            ready_spec_ids.append(claim_id)
+            worked.append({"claim_id": claim_id, "outcome": "spec_ready"})
         else:
             try:
                 result = execute(spec_path, root, random_runs, seed)
@@ -461,11 +486,13 @@ def run_claims_batch(
         state["updated_at"] = now()
         state["last_run"] = {
             "run_at": run_at,
+            "cards_only": bool(cards_only),
             "handled_claims": len(worked),
             "claims_tested": len(ran_ids) + len(no_signal_ids),
             "ran_claim_ids": ran_ids,
             "no_signal_claim_ids": no_signal_ids,
             "blocked_claim_ids": blocked_ids,
+            "ready_spec_claim_ids": ready_spec_ids,
             "error_claim_ids": error_ids,
             "deferred_claim_ids": deferred_ids,
             "skipped_counts": dict(sorted(Counter(item["reason"] for item in skipped).items())),
@@ -499,6 +526,7 @@ def run_claims_batch(
         "run_at": run_at,
         "no_op": no_op,
         "changed": changed,
+        "cards_only": bool(cards_only),
         "cards_total": len(card_paths),
         "testable_claims_total": len(testable_ids),
         "pending_before": pending_before,
@@ -507,6 +535,7 @@ def run_claims_batch(
         "ran_claim_ids": ran_ids,
         "no_signal_claim_ids": no_signal_ids,
         "blocked_claim_ids": blocked_ids,
+        "ready_spec_claim_ids": ready_spec_ids,
         "error_claim_ids": error_ids,
         "deferred_claim_ids": deferred_ids,
         "errors": errors,

@@ -1,0 +1,15 @@
+claim_id: d8091ed6c11e830d
+channel: Quantified Strategies
+title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+source_type: blog
+published_at: '2026-11-23T10:17:17Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule needs a last-hour low or high identification on intraday bars and an 11:30 exit on the entry day;
+  the engine has no entry block for a last-hour low/high, and the stored SPY intraday history starts in 2026-10.
+asset: SPY
+timeframe: 5m
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/d8091ed6c11e830d.md.

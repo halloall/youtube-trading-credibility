@@ -1,0 +1,15 @@
+claim_id: 9f0f91ea1eff81ac
+channel: Quantified Strategies
+title: 4 QQQ trading strategies (Backtested with Settings)
+source_url: https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
+source_type: blog
+published_at: '2026-11-12T20:56:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule needs intraday session-VWAP and bar-level conditions (10:00-13:00 ET window, prior-bar high, bottom
+  40% of the day range so far, and every earlier five-minute close below a VWAP distance) that no existing engine block models.
+asset: QQQ
+timeframe: 5m
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/9f0f91ea1eff81ac.md.

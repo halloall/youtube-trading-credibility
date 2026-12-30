@@ -1,0 +1,16 @@
+claim_id: d2f04387456e14c4
+channel: Quantified Strategies
+title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+source_type: blog
+published_at: '2026-11-23T10:17:17Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule buys the Monday close after two consecutive down closes and exits above the previous high; the engine
+  has no entry block for two consecutive lower closes ending on Monday (weekday_pullback requires a close below the prior
+  low).
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/d2f04387456e14c4.md.

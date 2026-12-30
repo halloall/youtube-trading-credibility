@@ -1,0 +1,16 @@
+claim_id: c7f82bf75c01585e
+channel: Quantified Strategies
+title: Does Short Selling Work Better in Bear Markets? A Backtest
+source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
+source_type: blog
+published_at: '2026-12-02T09:21:34Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next close,
+  but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior candle colour
+  and a break of the prior close, which is a different entry.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/c7f82bf75c01585e.md.

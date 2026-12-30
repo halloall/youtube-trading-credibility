@@ -1,0 +1,51 @@
+claim_id: bb8e73c94fe6a31c
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: '2026-03-19T10:04:17Z'
+status: ready
+rule_source: mixed
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: range_band_ibs
+  high_lookback: 10
+  ibs_max: 0.3
+  range_lookback: 25
+  range_mult: 2.5
+  basis: SPY closes below the 10-day high minus 2.5 times the 25-day average high-low range and IBS is below 0.3; go long
+    at the close.
+exit:
+- block: prev_high_exit
+  lookback: 1
+  basis: Sell when the close is higher than yesterday high.
+stop:
+  block: signal_bar_extreme
+  basis: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
+target:
+  block: none
+  basis: 'basis: Exit is set by the previous-high exit; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/bb8e73c94fe6a31c.md.
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: close_of_bar

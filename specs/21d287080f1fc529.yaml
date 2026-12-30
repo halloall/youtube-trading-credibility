@@ -1,0 +1,15 @@
+claim_id: 21d287080f1fc529
+channel: Quantified Strategies
+title: Five Algorithmic Trading Strategies for the Stock Market
+source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
+source_type: blog
+published_at: '2026-02-19T12:54:27Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The quote defines the band from the 25-day average daily high-low range and the 10-day high minus that band,
+  but gives no band multiplier; the only range_band_ibs block requires range_mult, and defaults.py has no default for it.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/21d287080f1fc529.md.

@@ -1,0 +1,15 @@
+claim_id: 24079844098813ae
+channel: Quantified Strategies
+title: 4 QQQ trading strategies (Backtested with Settings)
+source_url: https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
+source_type: blog
+published_at: '2026-11-12T20:56:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not
+  state the three entry conditions that trigger the buy.
+asset: QQQ
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/24079844098813ae.md.

@@ -1,0 +1,52 @@
+claim_id: 7b79a7e9e74ee172
+channel: 投机实验室
+title: 11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！
+source_url: https://www.youtube.com/watch?v=h7lUd34GKX4
+source_type: video
+published_at: '2026-12-14T03:04:27Z'
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: outside_bar
+  basis: 'Outside bar: current high is higher than the prior high and current low is lower than the prior low.'
+- block: body_multiple
+  multiple: 2.0
+  basis: The outside-bar body must be at least 2x the prior bar body, as stated in the quote.
+- block: close_beyond_prev_extreme
+  mode: reversal
+  basis: Short reversal close above the prior high.
+exit:
+- block: close_in_profit
+  basis: 'Short mirrors the long exit: hold until stopped or until the first daily close in profit versus the short entry,
+    then sell.'
+stop:
+  block: signal_bar_extreme_atr
+  atr_method: sma
+  atr_mult: 1.0
+  atr_period: 14
+  basis: Short stop is above the outside-bar high plus 1 ATR(14); the quote states the 14-day ATR, and the plain ATR method
+    is SMA.
+target:
+  block: none
+  basis: 'basis: No fixed target; exit is the first profitable daily close or the stop.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/7b79a7e9e74ee172.md.

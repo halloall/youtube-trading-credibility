@@ -1,0 +1,15 @@
+claim_id: 10dabebb808a5f7a
+channel: Quantified Strategies
+title: Five Algorithmic Trading Strategies for the Stock Market
+source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
+source_type: blog
+published_at: '2026-02-19T12:54:27Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule needs a five-day closing low plus an IBS-below-0.25 filter; the only IBS block (range_band_ibs) also
+  requires a band lookback and range multiple that the claim does not give, and defaults.py has no defaults for them.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/10dabebb808a5f7a.md.

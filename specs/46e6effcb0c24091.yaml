@@ -1,0 +1,16 @@
+claim_id: 46e6effcb0c24091
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: '2026-03-19T10:04:17Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine has
+  no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires a close
+  below the prior low, which is a different rule.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/46e6effcb0c24091.md.

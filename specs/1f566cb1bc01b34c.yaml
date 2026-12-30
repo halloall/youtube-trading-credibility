@@ -1,0 +1,15 @@
+claim_id: 1f566cb1bc01b34c
+channel: Quantified Strategies
+title: The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies
+source_url: https://quantifiedstrategies.substack.com/p/the-7-best-algo-trading-strategies
+source_type: blog
+published_at: '2026-03-12T11:32:35Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule needs a 15-day Choppiness Index below 50 filter together with RSI(2) below 20; the engine has no
+  Choppiness Index block, and defaults.py has no default for it.
+asset: GLD
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/1f566cb1bc01b34c.md.

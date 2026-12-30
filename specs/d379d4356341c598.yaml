@@ -1,0 +1,44 @@
+claim_id: d379d4356341c598
+channel: Quantified Strategies
+title: A Quantitative Look at the Gold Overnight Strategy
+source_url: https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight
+source_type: blog
+published_at: '2026-03-11T10:40:13Z'
+status: ready
+rule_source: mixed
+asset: GLD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: always
+  basis: Buy at the open every trading day for the day-session control (buy the open, sell the close).
+exit:
+- block: same_bar_close_exit
+  basis: Sell at the close of the same trading day.
+stop:
+  block: signal_bar_extreme
+  basis: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
+target:
+  block: none
+  basis: 'basis: Exit is the same-day close; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/d379d4356341c598.md.
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme

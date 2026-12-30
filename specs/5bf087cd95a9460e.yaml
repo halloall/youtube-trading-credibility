@@ -1,0 +1,16 @@
+claim_id: 5bf087cd95a9460e
+channel: Quantified Strategies
+title: 50 Moving Average Trading Strategies for Entries and Exits
+source_url: https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies
+source_type: blog
+published_at: '2025-12-10T09:53:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods
+  nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction
+  for the cross.
+asset: GLD
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/5bf087cd95a9460e.md.

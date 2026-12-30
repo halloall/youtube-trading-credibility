@@ -1,0 +1,15 @@
+claim_id: 5eefad30b483a2a2
+channel: Quantified Strategies
+title: RSI 30 50 Strategy for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/rsi-30-50-strategy-for-beginners
+source_type: blog
+published_at: '2026-04-27T09:32:56Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The stored quote stops after "Once you get confirmation, enter long" and "When To Sell"; it gives neither
+  the confirmation trigger nor the exit rule, so no executable entry or exit can be built.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/5eefad30b483a2a2.md.

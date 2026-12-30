@@ -1,0 +1,50 @@
+claim_id: 9e569bad1fd53c1f
+channel: Quantified Strategies
+title: 'Gold’s December–January Rally: What the Backtest Shows'
+source_url: https://quantifiedstrategies.substack.com/p/golds-decemberjanuary-rally-what
+source_type: blog
+published_at: '2026-12-08T08:25:13Z'
+status: ready
+rule_source: mixed
+asset: GLD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: calendar_entry
+  day: 15
+  month: 12
+  rule: first_trading_day_after
+  basis: Buy at the close on the first trading day after calendar day 15 in December.
+exit:
+- block: calendar_exit
+  day: 15
+  month: 1
+  rule: first_trading_day_after
+  basis: Sell at the close on the first trading day in January after calendar day 15.
+stop:
+  block: signal_bar_extreme
+  basis: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
+target:
+  block: none
+  basis: 'basis: Exit is set by the January calendar exit; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/9e569bad1fd53c1f.md.
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme

@@ -56,6 +56,7 @@ class RuleCard:
     venue: str | None = None
     entry_timing: str | None = None
     rule_source: str | None = None
+    blocked_reason: str | None = None
     entry: list[dict[str, Any]] = field(default_factory=list)
     exit: list[dict[str, Any]] = field(default_factory=list)
     stop: dict[str, Any] | None = None
@@ -128,6 +129,13 @@ def parse_rule_card(
         return card
     card.has_rule_detail = True
     start, end = section
+    blocked_match = re.search(
+        r"^- \*\*(?:Blocked|Blocked reason):\*\*\s*(.+?)\s*$",
+        "\n".join(lines[start:end]),
+        re.M,
+    )
+    if blocked_match:
+        card.blocked_reason = _one_line(blocked_match.group(1))
     index = start
     while index < end:
         line = lines[index]
@@ -509,6 +517,9 @@ def build_spec_from_card(
 ) -> tuple[dict[str, Any], str | None]:
     """Return ``(validated spec, blocked_reason)``; reason is None when ready."""
     root = Path(root)
+    if card.blocked_reason:
+        reason = _one_line(card.blocked_reason) or "Rule card marks the claim blocked."
+        return _blocked_spec(card, claim, reason), reason
     missing = card.missing_fields()
     if missing or card.errors:
         parts: list[str] = []

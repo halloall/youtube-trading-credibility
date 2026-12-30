@@ -4,6 +4,7 @@
 Usage:
     python scripts/incremental/run_batch.py
     python scripts/incremental/run_batch.py --max-wall-minutes 25
+    python scripts/incremental/run_batch.py --cards-only
 
 The runner finds written rule cards in ``docs/strategies/<claim_id>.md`` that
 have no result yet, builds the spec when the card is complete, runs the
@@ -39,6 +40,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--random-runs", type=int, default=200, help="Random-entry control runs (default 200)")
     parser.add_argument("--seed", type=int, default=20261229, help="Random-entry control seed")
+    parser.add_argument(
+        "--cards-only",
+        action="store_true",
+        help="Build and write specs from pending cards only; do not run backtests",
+    )
     args = parser.parse_args(argv)
     if args.max_wall_minutes < 0:
         print("error: --max-wall-minutes must be non-negative", file=sys.stderr)
@@ -49,6 +55,7 @@ def main(argv: list[str] | None = None) -> int:
             max_wall_minutes=args.max_wall_minutes,
             random_runs=args.random_runs,
             seed=args.seed,
+            cards_only=args.cards_only,
         )
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -59,11 +66,13 @@ def main(argv: list[str] | None = None) -> int:
         for key in (
             "run_at",
             "no_op",
+            "cards_only",
             "handled_claims",
             "claims_tested",
             "ran_claim_ids",
             "no_signal_claim_ids",
             "blocked_claim_ids",
+            "ready_spec_claim_ids",
             "deferred_claim_ids",
             "errors",
             "new_results",

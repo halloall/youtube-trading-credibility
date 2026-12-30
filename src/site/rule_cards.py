@@ -408,6 +408,112 @@ def card_for_spec_id(root: str | Path, claim_id: str) -> str:
     return render_card(result, spec)
 
 
+def write_cards_index(root: str | Path) -> dict[str, int]:
+    """Rebuild docs/strategies/index.md for every written rule card.
+
+    Done cards keep the existing metric line. Pending cards (ready spec, not run),
+    blocked cards (with the spec's blocked reason) and no-signal cards are listed
+    too, so the index counts every rule card in docs/strategies.
+    """
+    import pandas as pd
+    import yaml
+
+    root_path = Path(root)
+    cards_dir = root_path / "docs" / "strategies"
+    index_path = root_path / "data" / "backtest" / "results_index.parquet"
+    rows_by_id: dict[str, dict[str, Any]] = {}
+    if index_path.is_file():
+        frame = pd.read_parquet(index_path)
+        for _, row in frame.iterrows():
+            rows_by_id[str(row["claim_id"])] = row.to_dict()
+    claims: dict[str, dict[str, Any]] = {}
+    claims_path = root_path / "data" / "claims" / "index.jsonl"
+    if claims_path.is_file():
+        with claims_path.open(encoding="utf-8") as handle:
+            for line in handle:
+                text = line.strip()
+                if not text:
+                    continue
+                try:
+                    record = json.loads(text)
+                except ValueError:
+                    continue
+                if isinstance(record, dict) and record.get("claim_id"):
+                    claims[str(record["claim_id"])] = record
+
+    by_channel: dict[str, list[tuple[str, str, str]]] = {}
+    counts = {"done": 0, "pending": 0, "blocked": 0, "no_signal": 0, "card_only": 0}
+    if cards_dir.is_dir():
+        for path in sorted(cards_dir.glob("*.md")):
+            claim_id = path.stem
+            if not re.fullmatch(r"[0-9a-f]{16}", claim_id):
+                continue
+            row = rows_by_id.get(claim_id) or {}
+            spec: dict[str, Any] = {}
+            spec_path = root_path / str(row.get("spec_path") or f"specs/{claim_id}.yaml")
+            if spec_path.is_file():
+                try:
+                    raw = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
+                    spec = raw if isinstance(raw, dict) else {}
+                except (OSError, yaml.YAMLError):
+                    spec = {}
+            claim = claims.get(claim_id) or {}
+            channel = str(
+                spec.get("channel") or row.get("channel") or claim.get("channel") or "unknown channel"
+            )
+            title = str(spec.get("title") or claim.get("title") or claim_id)
+            asset = str(spec.get("asset") or "n/a")
+            timeframe = str(spec.get("timeframe") or "n/a")
+            run_status = str(row.get("run_status") or "")
+            if run_status == "done":
+                counts["done"] += 1
+                trades = int(row.get("trades") or 0)
+                pf5 = _pf(row.get("profit_factor_5bp"), row.get("wins"))
+                pf2 = _pf(row.get("profit_factor_2bp"), row.get("wins"))
+                detail = (
+                    f"{asset} {timeframe} — {trades} trades, profit factor {pf5} "
+                    f"(5 bp) / {pf2} (2 bp)"
+                )
+            elif run_status == "no_signal" or spec.get("status") == "no_signal":
+                counts["no_signal"] += 1
+                detail = f"{asset} {timeframe} — no signal (0 trades)"
+            elif run_status == "blocked" or spec.get("status") == "blocked":
+                counts["blocked"] += 1
+                reason = _one_line(spec.get("blocked_reason") or row.get("blocked_reason") or "blocked")
+                detail = f"{asset} {timeframe} — blocked: {reason}"
+            elif spec.get("status") == "ready":
+                counts["pending"] += 1
+                detail = f"{asset} {timeframe} — pending backtest (ready spec)"
+            else:
+                counts["card_only"] += 1
+                detail = f"{asset} {timeframe} — card only (no spec yet)"
+            by_channel.setdefault(channel, []).append((claim_id, title, detail))
+
+    total = sum(len(items) for items in by_channel.values())
+    lines = [
+        "# Rule cards by channel",
+        "",
+        "Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, "
+        "stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, "
+        "average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready "
+        "spec wait for the next claims batch run; blocked cards list the reason no backtest can run.",
+        "",
+        f"Total cards: {total} ({counts['done']} done, {counts['pending']} ready/pending backtest, "
+        f"{counts['blocked']} blocked, {counts['no_signal']} no signal, {counts['card_only']} card only).",
+        "",
+    ]
+    for channel in sorted(by_channel):
+        items = sorted(by_channel[channel], key=lambda item: (item[1].lower(), item[0]))
+        lines.append(f"## {channel} ({len(items)})")
+        lines.append("")
+        for claim_id, title, detail in items:
+            lines.append(f"- [{title}]({claim_id}.md) — `{claim_id}` — {detail}")
+        lines.append("")
+    cards_dir.mkdir(parents=True, exist_ok=True)
+    (cards_dir / "index.md").write_text("\n".join(lines), encoding="utf-8")
+    return {"cards": total, **counts, "channels": len(by_channel)}
+
+
 def write_all_cards(root: str | Path) -> dict[str, int]:
     """Write docs/strategies/<id>.md for every done spec and docs/strategies/index.md."""
     import pandas as pd
@@ -418,44 +524,9 @@ def write_all_cards(root: str | Path) -> dict[str, int]:
     done = frame[frame["run_status"] == "done"]
     cards_dir = root_path / "docs" / "strategies"
     cards_dir.mkdir(parents=True, exist_ok=True)
-    by_channel: dict[str, list[tuple[str, str, dict[str, Any]]]] = {}
     for _, row in done.iterrows():
         claim_id = str(row["claim_id"])
         text = card_for_spec_id(root_path, claim_id)
         (cards_dir / f"{claim_id}.md").write_text(text, encoding="utf-8")
-        result = json.loads((root_path / "data" / "backtest" / f"{claim_id}.json").read_text(encoding="utf-8"))
-        meta = result.get("meta") or {}
-        spec = meta.get("spec") or {}
-        channel = str(meta.get("channel") or spec.get("channel") or row.get("channel") or "unknown channel")
-        title = str(meta.get("title") or spec.get("title") or claim_id)
-        by_channel.setdefault(channel, []).append(
-            (claim_id, title, {"spec": spec, "meta": meta, "row": row.to_dict()})
-        )
-    lines = [
-        "# Rule cards by channel",
-        "",
-        "Every done backtest spec has one card here. Each card shows the rule in one line, the source, "
-        "the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, "
-        "profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled.",
-        "",
-        f"Total cards: {sum(len(items) for items in by_channel.values())}.",
-        "",
-    ]
-    for channel in sorted(by_channel):
-        items = sorted(by_channel[channel], key=lambda item: (item[1].lower(), item[0]))
-        lines.append(f"## {channel} ({len(items)})")
-        lines.append("")
-        for claim_id, title, payload in items:
-            spec = payload["spec"]
-            row = payload["row"]
-            trades = int(row.get("trades") or 0)
-            pf5 = _pf(row.get("profit_factor_5bp"), row.get("wins"))
-            pf2 = _pf(row.get("profit_factor_2bp"), row.get("wins"))
-            lines.append(
-                f"- [{title}]({claim_id}.md) — `{claim_id}` — {spec.get('asset', 'n/a')} "
-                f"{spec.get('timeframe', 'n/a')} — {trades} trades, profit factor {pf5} "
-                f"(5 bp) / {pf2} (2 bp)"
-            )
-        lines.append("")
-    (cards_dir / "index.md").write_text("\n".join(lines), encoding="utf-8")
-    return {"cards": int(len(done)), "channels": len(by_channel), "done_specs": int(len(done))}
+    index_info = write_cards_index(root_path)
+    return {"cards": index_info["cards"], "channels": index_info["channels"], "done_specs": int(len(done))}

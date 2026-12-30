@@ -1,0 +1,60 @@
+claim_id: b873eff3008be97c
+channel: Quantified Strategies
+title: 'A Crude Oil Trading Strategy: Weakness And Rebound'
+source_url: https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness
+source_type: blog
+published_at: '2026-12-18T07:32:32Z'
+status: ready
+rule_source: mixed
+asset: USO
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: sequential_legs
+  legs:
+  - side: short
+    entry:
+      block: futures_expiration_entry
+      exchange: WTI
+      offset: -1
+    exit:
+      block: futures_expiration_exit
+      exchange: WTI
+      offset: 1
+  - side: long
+    entry:
+      block: after_previous_exit
+    exit:
+      block: time_exit
+      bars: 1
+  basis: Short USO at the close before WTI futures expiration, cover at the close of the first trading day after expiration,
+    then go long immediately and sell at the close of the next trading day.
+exit:
+- block: sequential_legs_exit
+  basis: Leg one exits at the close of the first trading day after WTI expiration; leg two exits at the close of the day after
+    it enters.
+stop:
+  block: sequence_none
+  basis: The claim states no stop-loss and gives explicit exit dates for both legs, so each leg closes only on its stated
+    exit.
+target:
+  block: none
+  basis: 'basis: Exit is set by the stated calendar/time offsets; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/b873eff3008be97c.md.

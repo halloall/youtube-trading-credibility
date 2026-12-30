@@ -306,6 +306,71 @@ def test_new_claim_is_tested_once_and_second_run_is_noop(tmp_path: Path):
     assert before == after
 
 
+def test_cards_only_writes_ready_spec_and_next_batch_run_tests_it(tmp_path: Path):
+    cid = "eeeeeeeeeeeeeeee"
+    root = _root(tmp_path, [_claim(cid)])
+    (root / "docs/strategies" / f"{cid}.md").write_text(_card_text(cid), encoding="utf-8")
+    calls: list[str] = []
+
+    prepared = run_claims_batch(
+        root,
+        max_wall_minutes=0,
+        random_runs=2,
+        seed=1,
+        execute=_fake_execute_factory(calls),
+        cards_only=True,
+    )
+    assert prepared["cards_only"] is True
+    assert prepared["no_op"] is False
+    assert prepared["handled_claims"] == 1
+    assert prepared["claims_tested"] == 0
+    assert prepared["ready_spec_claim_ids"] == [cid]
+    assert prepared["blocked_claim_ids"] == []
+    assert calls == []
+    assert not (root / f"data/backtest/{cid}.json").exists()
+    assert (root / f"specs/{cid}.yaml").is_file()
+    spec = yaml.safe_load((root / f"specs/{cid}.yaml").read_text(encoding="utf-8"))
+    assert spec["status"] == "ready"
+    state = json.loads((root / STATE_REL).read_text(encoding="utf-8"))
+    assert state["claims"][cid]["status"] == "spec_ready"
+    assert state["claims"][cid]["tested"] is False
+    rows = {row["claim_id"]: row for row in pq.read_table(root / RESULTS_INDEX_REL).to_pylist()}
+    assert rows[cid]["run_status"] == "not_run"
+    summary = json.loads((root / "data/backtest/summary.json").read_text(encoding="utf-8"))
+    assert summary["not_run_count"] == 1
+
+    again = run_claims_batch(
+        root,
+        max_wall_minutes=0,
+        random_runs=2,
+        seed=1,
+        execute=_fake_execute_factory(calls),
+        cards_only=True,
+    )
+    assert again["cards_only"] is True
+    assert again["no_op"] is True
+    assert again["ready_spec_claim_ids"] == []
+    assert again["skipped_counts"].get("already_ready_spec") == 1
+    assert calls == []
+
+    tested = run_claims_batch(
+        root,
+        max_wall_minutes=0,
+        random_runs=2,
+        seed=1,
+        execute=_fake_execute_factory(calls),
+    )
+    assert tested["cards_only"] is False
+    assert tested["claims_tested"] == 1
+    assert tested["ran_claim_ids"] == [cid]
+    assert calls == [cid]
+    assert (root / f"data/backtest/{cid}.json").is_file()
+    state = json.loads((root / STATE_REL).read_text(encoding="utf-8"))
+    assert state["claims"][cid]["status"] == "done"
+    rows = {row["claim_id"]: row for row in pq.read_table(root / RESULTS_INDEX_REL).to_pylist()}
+    assert rows[cid]["run_status"] == "done"
+
+
 def test_incomplete_blocked_card_is_recorded_and_not_retried(tmp_path: Path):
     cid = "bbbbbbbbbbbbbbbb"
     root = _root(tmp_path, [_claim(cid)])

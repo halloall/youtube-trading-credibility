@@ -1,0 +1,14 @@
+claim_id: 73e9d41f62ddd389
+channel: The Inner Circle Trader
+title: NQ Trade Review & Deep Dive Into Price Delivery
+source_url: https://www.youtube.com/watch?v=MD1Ts09dkYs
+source_type: video
+published_at: null
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The stored context around the quote is discretionary trade-review commentary and states neither a chart timeframe
+  nor a repeatable entry trigger; stored NQ intraday data is 1m only, with no 15m series.
+asset: NQ
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/73e9d41f62ddd389.md.

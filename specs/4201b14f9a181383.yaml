@@ -1,0 +1,15 @@
+claim_id: 4201b14f9a181383
+channel: Quantified Strategies
+title: 'We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best'
+source_url: https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq
+source_type: blog
+published_at: '2026-10-01T07:19:05Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: 'The stored quote gives the Williams %R(2) entry below -90 at the close but cuts off at "Exit: Sell when either:"
+  with no exit conditions, stop, or other threshold.'
+asset: QQQ
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/4201b14f9a181383.md.

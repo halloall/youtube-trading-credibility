@@ -1,0 +1,48 @@
+claim_id: e6e8d17e140af61c
+channel: PyQuant News
+title: 'PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained'
+source_url: https://www.pyquantnews.com/free-python-resources/trading-the-monthly-window-dressing-effect-the-tlt-spy-long-short-swap-explained
+source_type: blog
+published_at: '2026-03-30T03:37:34Z'
+status: ready
+rule_source: mixed
+asset: SPY/TLT
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: pair_flip
+  flip_day: first_trading_day
+  long_asset: TLT
+  opening_day: second_to_last_trading_day
+  opening_leg: long_TLT_short_SPY
+  short_asset: SPY
+  basis: At the close of the second-to-last trading day each month, go long TLT and short SPY in equal dollar amounts; hold
+    through the last day; at the close of the first trading day of the new month, close both and flip to long SPY, short TLT.
+exit:
+- block: pair_flip_exit
+  basis: Close both legs at the close of the first trading day of the new month and flip; each leg also closes at the end
+    of the data window.
+stop:
+  block: pair_none
+  basis: The stated calendar pair rule gives no stop-loss; both legs close only on the scheduled flip.
+target:
+  block: none
+  basis: 'basis: Exit is set by the monthly flip; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/e6e8d17e140af61c.md.

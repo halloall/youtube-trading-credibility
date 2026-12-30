@@ -1,0 +1,16 @@
+claim_id: df1518b2071234d4
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: '2026-03-19T10:04:17Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The stored quote refers back to "that happens" and does not restate the two-down-day condition; the claim
+  rule describes two consecutive lower closes ending on Monday, and the engine has no entry block for that condition (weekday_pullback
+  checks a close below the prior low, not two lower closes).
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/df1518b2071234d4.md.
