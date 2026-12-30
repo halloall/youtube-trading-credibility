@@ -49,27 +49,48 @@ whisper queue for the audio route. `remaining_effective_minutes` went from
    - Runs the cheap alive test on every proxy with bounded concurrency (default
      100 workers): `GET https://www.youtube.com/generate_204`, HTTP 204, 6.5 s
      timeout.
-   - Saves the passing proxies in `data/youtube/captions_proxy_pool.json`.
-     Existing pool proxies are re-tested too; dead proxies get a failure mark
-     and are dropped at **3 failures**. Brand-new proxies that fail the alive
-     test are not stored. Pool cap: 500 entries.
-2. **Re-test before each batch** (`retest_captions_pool`): with no
-   `--refresh-pool`, the saved pool is re-tested before the batch and dead
-   proxies are dropped. When no live proxy remains after the re-test, the pool
-   refreshes from the three lists automatically.
-3. **Per video** (`ProxyCaptionsClient`):
+   - Saves the passing proxies in the full pool file
+     `data/youtube/captions_proxy_pool.full.json` (ignored by git, cap **2000**
+     entries so the whole alive set is kept instead of only 500). Existing
+     live proxies outside the probed list are not re-probed; existing
+     dead-marked proxies are re-tested. Dead proxies get a failure mark and are
+     dropped at **3 failures**. Brand-new proxies that fail the alive test are
+     not stored.
+   - Only a small ranked **sample** (25 entries, about 7 KB) is committed in
+     `data/youtube/captions_proxy_pool.json`. The workflow restores and saves the
+     full pool with `actions/cache`, and `load_captions_pool` falls back to the
+     committed sample as a seed when the full file is absent.
+2. **Reuse the pool across the batch** (`retest_captions_pool`): with no
+   `--refresh-pool`, live proxies are reused as-is and **only proxies marked
+   dead by an earlier run** (`alive: false`) are alive-tested before the batch.
+   A proxy that fails a caption attempt is marked dead for the rest of the
+   batch and excluded from later rows; it is re-tested at the next batch and
+   dropped after 3 failures. When no live proxy remains after the dead-only
+   re-test, the pool refreshes from the three lists automatically.
+3. **Parallel workers with disjoint slices** (`--workers`, default **6**, max 16):
+   rows run concurrently through `ThreadPoolExecutor`; each worker owns its own
+   round-robin slice of the usable pool (`slice_captions_proxies`), so two
+   workers never use the same proxy. Each worker rotates through its slice
+   across rows and reuses the pool for the whole batch.
+4. **Per row** (`ProxyCaptionsClient`):
    - Uses the pinned `youtube-transcript-api==1.2.6` with
      `GenericProxyConfig(http_url=proxy, https_url=proxy)`.
-   - Tries at most **8 live proxies** per video (hard limit), each with a short
-     per-proxy timeout (default **8 s**, added through a `requests.Session`
-     wrapper), and stops at the **first** transcript.
+   - Tries a short **first wave of 3 proxies** (`--first-wave`, default 3) from
+     the worker's slice; only when those 3 fail does it widen to at most **8
+     live proxies** per video (hard limit). Stop at the **first** transcript or
+     `NoTranscriptFound`. Each proxy has a short per-proxy timeout (default
+     **8 s**, added through a `requests.Session` wrapper).
    - Language order is the channel language first, then `en`, `zh-Hans`,
      `zh-Hant`. If captions exist only in another language, the first available
      track is fetched. A proxy that returns `NoTranscriptFound` /
      `TranscriptsDisabled` is alive; the row is truly caption-less.
    - Proxy health is updated after every attempt: success raises the proxy's
-     rank, a block/proxy error adds a failure; a proxy that fails 3 times is
-     dropped.
+     rank, a block/proxy error adds a failure and marks it dead; a proxy that
+     fails 3 times is dropped.
+5. **Skip terminal rows**: `transcript_status: ok` and
+   `unavailable/no_transcript_found` rows stay out of the whisper queue and
+   are skipped even when passed with `--video-id`, so a second run never pays
+   for them again.
 
 ## What a run does to the catalog
 
@@ -92,10 +113,16 @@ Merged beside the existing whisper fields (`videos_done`, `audio_minutes`,
   `avg_seconds_per_row`
 - `queue_size` and `remaining_effective_minutes` refreshed from the catalog
 - `proxy_captions` detail block: `status`, `route`, `rows_tried`,
-  `captions_found`, `no_transcript`, `rows_blocked`, `proxy_attempts`,
+  `captions_found`, `no_transcript`, `rows_blocked`, `rows_cleared`,
+  `terminal_rows_skipped`, `proxy_attempts`, `wave1_attempts`, `wider_attempts`,
   `proxies_tested`, `proxies_alive`, `avg_seconds_per_row`, `elapsed_seconds`,
-  `max_proxies_per_video`, `timeout_seconds`, `pool_refreshed`, `pool_usable`,
-  `queue_size`, `run_id`, `updated_at`
+  `pool_seconds`, `total_seconds`, `workers_requested`, `workers_active`,
+  `first_wave_proxies`, `max_proxies_per_video`, `timeout_seconds`,
+  `pool_refreshed`, `pool_usable`, `queue_size`, `run_id`, `updated_at`
+- Top level also carries `rows_cleared` (captions found + `no_transcript`).
+  `avg_seconds_per_row` is row-loop wall time divided by `rows_tried`; with 6
+  workers it is the effective throughput per row, so the projected time for
+  536 rows is `avg_seconds_per_row * 536`.
 
 `proxies_tested` / `proxies_alive` are the pool refresh/re-test numbers for the
 batch (for example 800 tested / 53 alive in the cloud probe; 7853 tested /
@@ -107,26 +134,31 @@ loop wall time divided by `rows_tried`.
 Run from the repository root (needs `uv sync --frozen` once):
 
 ```sh
-# 50 queue rows: refresh the pool from the three free lists, alive-test, then try 50 rows
-uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 50
+# 100 queue rows, 6 workers, fresh pool from the three free lists
+uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 100 --workers 6
 
-# Whole queue (536 rows after the 50-row run on 2026-12-30; --limit 0 = all remaining rows)
-uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 0
+# Whole queue (536 rows; --limit 0 = all remaining rows)
+uv run python scripts/youtube/captions_proxy.py --limit 0 --workers 6 --refresh-pool
 
-# Later batch without a full list refresh: re-tests the saved pool, drops dead proxies
-uv run python scripts/youtube/captions_proxy.py --limit 50
+# Later batch, fast: reuse the on-disk full pool; only dead-marked proxies are re-tested
+uv run python scripts/youtube/captions_proxy.py --limit 536 --workers 6
 
-# Refresh/re-test the proxy pool only (no videos)
+# Refresh the pool only (no videos)
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --pool-only
+
+# Write the small committed pool sample from the full on-disk pool (no network)
+uv run python scripts/youtube/captions_proxy.py --sample-only --sample-size 25
 
 # One or more explicit video ids instead of the queue
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --video-id XGprSA41GNA
 ```
 
-Options: `--probe-limit N` (0 = alive-test all de-duplicated list proxies),
-`--probe-workers` (default 100), `--probe-timeout` (default 6.5),
-`--max-proxies-per-video` (default 8, hard max 8), `--timeout` (per-proxy
-transcript timeout, default 8 s), `--data-dir`, `--channels-file`, `--json`.
+Options: `--limit` (default 536; 0 = whole queue), `--workers` (default 6,
+max 16), `--first-wave` (default 3), `--probe-limit N` (0 = alive-test all
+de-duplicated list proxies), `--probe-workers` (default 100), `--probe-timeout`
+(default 6.5), `--max-proxies-per-video` (default 8, hard max 8), `--timeout`
+(per-proxy transcript timeout, default 8 s), `--sample-only`,
+`--sample-size` (default 25, max 50), `--data-dir`, `--channels-file`, `--json`.
 
 Run it before the audio/whisper drain. Blocked rows remain in the queue for
 that route.
@@ -137,26 +169,37 @@ Workflow `.github/workflows/youtube-proxy-captions.yml` (manual dispatch, no
 secrets, commits `data/youtube` changes):
 
 ```sh
-gh workflow run youtube-proxy-captions.yml -f limit=50 -f refresh_pool=true
+# 100-row measured run: fresh pool, 6 workers
+gh workflow run youtube-proxy-captions.yml -f limit=100 -f workers=6 -f refresh_pool=true
+
+# 536-row drain reusing the cached full pool (only dead proxies retested)
+gh workflow run youtube-proxy-captions.yml -f limit=536 -f workers=6 -f refresh_pool=false
 ```
 
 Or in the GitHub UI: Actions -> "YouTube proxy captions (free)" -> Run workflow.
-Inputs: `limit` (default 50, 0 = whole queue), `refresh_pool` (default true),
-`probe_limit` (default 0 = all), `probe_workers` (default 100),
-`max_proxies_per_video` (default 8), `timeout` (default 8). It uses the same
-`youtube-pipeline` concurrency group as the backfill workflow.
+Inputs: `limit` (default 536, 0 = whole queue), `workers` (default 6, max 16),
+`first_wave` (default 3), `refresh_pool` (default true), `probe_limit`
+(default 0 = all), `probe_workers` (default 100), `max_proxies_per_video`
+(default 8), `timeout` (default 8). It uses the same `youtube-pipeline`
+concurrency group as the backfill workflow. The workflow restores/saves the
+full pool (`data/youtube/captions_proxy_pool.full.json`) with `actions/cache`
+and commits only the small sample `data/youtube/captions_proxy_pool.json`
+along with catalog, transcripts, queue, status and manifest changes.
 
 ## Dependencies and tests
 
 - `youtube-transcript-api==1.2.6` is pinned in `pyproject.toml`, `uv.lock` and
   `requirements.txt`.
-- `tests/youtube/test_proxy_captions.py`: 12 offline tests with a mocked client,
+- `tests/youtube/test_proxy_captions.py`: 18 offline tests with a mocked client,
   mocked list fetcher and mocked alive probe (no network): success + row leaves
   the queue, stop at the first transcript with proxy health, `NoTranscriptFound`
   marks terminal and leaves the queue, all proxies blocked leaves the row
-  pending (hard 8-proxy cap), pool refresh de-dupes / drops dead proxies /
-  never stores failing new proxies, pool re-test drops dead proxies, 3-failure
-  drop, `GenericProxyConfig` + short timeout, client normalization and
+  pending (3 first-wave + 5 wider, hard 8-proxy cap), pool refresh de-dupes /
+  drops dead proxies / never stores failing new proxies / skips live proxies,
+  dead-only pool re-test and revival, 3-failure drop, parallel workers run rows
+  concurrently with disjoint slices, first-wave then wider retry, terminal rows
+  skipped on the next run and kept out of the queue, full pool file reuse with
+  sample seed, `GenericProxyConfig` + short timeout, client normalization and
   fallback, error classification.
 
 ```sh
@@ -171,7 +214,8 @@ uv run pytest -q tests/youtube/test_proxy_captions.py
 | `scripts/youtube/captions_proxy.py` | CLI: pool preparation, queue selection, catalog/transcript/queue/status updates. |
 | `.github/workflows/youtube-proxy-captions.yml` | Manual workflow: refreshes pool, runs the route, commits `data/youtube`. |
 | `tests/youtube/test_proxy_captions.py` | Offline mocked-transport tests. |
-| `data/youtube/captions_proxy_pool.json` | Saved free proxy pool with health records (created/refreshed by the route). |
+| `data/youtube/captions_proxy_pool.full.json` | Full free proxy pool with health records on disk (ignored by git; restored/saved by workflow cache; cap 2000). |
+| `data/youtube/captions_proxy_pool.json` | Small committed ranked sample (25 entries) and seed when the full pool is absent. |
 
 Free proxies can read traffic: use them only for public video caption fetches,
 never for logins, keys or payments.

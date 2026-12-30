@@ -24,11 +24,14 @@ per-proxy timeout) and stops at the first transcript.  Outcomes:
 - blocked or failed proxies: the row is left unchanged (pending), so the
   existing audio + whisper route can handle it later.
 
-The saved proxy pool lives in ``data/youtube/captions_proxy_pool.json``.  Each
-proxy has a health record; the pool is re-tested before every batch, dead
-proxies are dropped, and a proxy that fails 3 times is never kept.  Free
-proxies are used only for public video caption fetches (no logins, keys or
-payments).
+The full pool lives on disk in ``data/youtube/captions_proxy_pool.full.json``
+(ignored by git, restored/saved by the workflow cache).  Only a small ranked
+sample is committed in ``data/youtube/captions_proxy_pool.json``.  Rows run in
+parallel with disjoint proxy slices; each row tries a first wave of 3 proxies
+and widens to at most 8 only when those fail.  The pool is reused across the
+batch; before a batch only proxies marked dead by an earlier run are
+re-probed.  A proxy that fails 3 times is never kept.  Free proxies are used
+only for public video caption fetches (no logins, keys or payments).
 """
 
 from __future__ import annotations
@@ -58,11 +61,15 @@ from .constants import (
     CAPTIONS_PROXY_LIST_TIMEOUT_SECONDS,
     CAPTIONS_PROXY_POOL_FILENAME,
     CAPTIONS_PROXY_POOL_MAX_ENTRIES,
+    CAPTIONS_PROXY_POOL_SAMPLE_ENTRIES,
+    CAPTIONS_PROXY_POOL_SAMPLE_FILENAME,
     CAPTIONS_PROXY_PROBE_LIMIT_DEFAULT,
     CAPTIONS_PROXY_RETEST_WORKERS,
     CAPTIONS_PROXY_SOURCES,
     CAPTIONS_PROXY_TIMEOUT_SECONDS,
     CAPTIONS_PROXY_USER_AGENT,
+    CAPTIONS_PROXY_WORKERS_DEFAULT,
+    CAPTIONS_PROXY_WORKERS_MAX,
 )
 from .proxy_pool import parse_proxy_list
 from .transcript import normalize_language
@@ -107,7 +114,13 @@ def _stamp(moment: datetime) -> str:
 
 
 def captions_pool_path(data_dir: str | Path) -> Path:
+    """Full pool file on disk (ignored by git; persisted by the workflow cache)."""
     return Path(data_dir) / CAPTIONS_PROXY_POOL_FILENAME
+
+
+def captions_pool_sample_path(data_dir: str | Path) -> Path:
+    """Small ranked sample committed to git; used as a seed when the full pool is absent."""
+    return Path(data_dir) / CAPTIONS_PROXY_POOL_SAMPLE_FILENAME
 
 
 def new_captions_pool() -> dict:
@@ -150,17 +163,16 @@ def _normalize_proxy_entry(raw: dict | None) -> dict:
     return entry
 
 
-def load_captions_pool(data_dir: str | Path) -> dict:
-    path = captions_pool_path(data_dir)
-    pool = new_captions_pool()
+def _read_pool_file(path: Path) -> dict | None:
     if not path.exists():
-        return pool
+        return None
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return pool
+        return None
     if not isinstance(raw, dict):
-        return pool
+        return None
+    pool = new_captions_pool()
     proxies = raw.get("proxies")
     if isinstance(proxies, dict):
         pool["proxies"] = {
@@ -176,10 +188,46 @@ def load_captions_pool(data_dir: str | Path) -> dict:
     return pool
 
 
+def load_captions_pool(data_dir: str | Path) -> dict:
+    """Load the full on-disk pool; fall back to the committed small sample as a seed."""
+    full = _read_pool_file(captions_pool_path(data_dir))
+    if full is not None:
+        return full
+    sample = _read_pool_file(captions_pool_sample_path(data_dir))
+    return sample if sample is not None else new_captions_pool()
+
+
 def _dropped(entry: dict) -> bool:
     return int(entry.get("failures") or 0) >= CAPTIONS_PROXY_DROP_FAILURES or int(
         entry.get("consecutive_failures") or 0
     ) >= CAPTIONS_PROXY_DROP_FAILURES
+
+
+def slice_captions_proxies(
+    proxies: list[str],
+    workers: int = CAPTIONS_PROXY_WORKERS_DEFAULT,
+    *,
+    max_workers: int = CAPTIONS_PROXY_WORKERS_MAX,
+) -> list[list[str]]:
+    """Split usable proxies into disjoint, balanced per-worker slices (round-robin)."""
+    count = max(1, min(int(workers or 1), int(max_workers)))
+    ordered = [str(proxy) for proxy in proxies]
+    if not ordered:
+        return []
+    count = min(count, len(ordered))
+    return [ordered[index::count] for index in range(count)]
+
+
+def is_terminal_proxy_captions_row(row: dict) -> bool:
+    """True when a row must not be tried again by the free proxy captions route."""
+    if not isinstance(row, dict):
+        return False
+    status = row.get("transcript_status")
+    if status == "ok":
+        return True
+    if status == "unavailable" and row.get("transcript_reason") != "no_captions":
+        return True
+    return False
 
 
 def usable_captions_proxies(pool: dict, *, limit: int | None = None) -> list[str]:
@@ -278,6 +326,58 @@ def save_captions_pool(
     path = captions_pool_path(data_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(path, pool, indent=None)
+    return path
+
+
+def write_captions_pool_sample(
+    data_dir: str | Path,
+    pool: dict | None = None,
+    *,
+    limit: int = CAPTIONS_PROXY_POOL_SAMPLE_ENTRIES,
+    now: datetime | None = None,
+) -> Path:
+    """Write a small ranked sample of the full pool to the committed sample file."""
+    moment = _utc(now)
+    source = pool if isinstance(pool, dict) else load_captions_pool(data_dir)
+    raw_entries = source.get("proxies") if isinstance(source.get("proxies"), dict) else {}
+    items: list[tuple[str, dict]] = [
+        (str(proxy), _normalize_proxy_entry(entry))
+        for proxy, entry in raw_entries.items()
+        if isinstance(entry, dict)
+    ]
+
+    def rank(item: tuple[str, dict]) -> tuple:
+        proxy, entry = item
+        source_rank = 0 if str(entry.get("source") or "") in ("monosans-http", "proxifly-http") else 1
+        return (
+            0 if entry.get("alive") else 1,
+            -int(entry.get("caption_successes") or 0),
+            int(entry.get("consecutive_failures") or 0),
+            int(entry.get("failures") or 0),
+            source_rank,
+            -int(entry.get("successes") or 0),
+            str(entry.get("last_ok") or ""),
+            proxy,
+        )
+
+    items.sort(key=rank)
+    keep_n = max(1, int(limit or CAPTIONS_PROXY_POOL_SAMPLE_ENTRIES))
+    kept = dict(items[:keep_n])
+    sample = {
+        "schema": (
+            "Small ranked sample of the free captions-through-proxy pool (committed). "
+            f"The full pool lives on disk in {CAPTIONS_PROXY_POOL_FILENAME} and is not committed."
+        ),
+        "updated_at": _stamp(moment),
+        "sample": True,
+        "sample_size": len(kept),
+        "full_pool_file": CAPTIONS_PROXY_POOL_FILENAME,
+        "last_refresh": source.get("last_refresh"),
+        "proxies": kept,
+    }
+    path = captions_pool_sample_path(data_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(path, sample, indent=None)
     return path
 
 
@@ -420,7 +520,17 @@ def refresh_captions_pool(
     else:
         listed_probe = listed
     probed_set = set(listed_probe)
-    recheck = [proxy for proxy in entries if proxy not in probed_set]
+    # Only dead-marked existing proxies outside the probed list are re-tested.
+    recheck = [
+        proxy
+        for proxy, entry in entries.items()
+        if proxy not in probed_set and not bool(_normalize_proxy_entry(entry).get("alive"))
+    ]
+    skipped_alive = [
+        proxy
+        for proxy, entry in entries.items()
+        if proxy not in probed_set and bool(_normalize_proxy_entry(entry).get("alive"))
+    ]
     candidates = listed_probe + recheck
     working = set(alive_proxies(candidates, workers=workers, timeout=timeout, alive_fn=alive_fn, url=url))
 
@@ -457,6 +567,8 @@ def refresh_captions_pool(
         "alive": len(working),
         "kept": len(pool["proxies"]),
         "usable": len(usable),
+        "dead_rechecked": len(recheck),
+        "skipped_alive": len(skipped_alive),
         "dropped_dead": pruned["dead"],
         "dropped_over_cap": pruned["over_cap"],
         "workers": int(workers),
@@ -482,14 +594,21 @@ def retest_captions_pool(
     now: Callable[[], datetime] | datetime | None = None,
     log: Logger | None = None,
     max_entries: int = CAPTIONS_PROXY_POOL_MAX_ENTRIES,
+    only_dead: bool = True,
 ) -> dict:
-    """Re-test the saved pool before a batch, drop dead proxies and save the pool."""
+    """Re-test only proxies a run marked dead (alive=False), drop at 3 failures."""
     logger = log or (lambda msg: None)
     moment = _resolve_now(now)
     stamp = _stamp(moment)
     pool = load_captions_pool(data_dir)
     entries: dict = pool["proxies"]
-    proxies = list(entries)
+    for proxy in list(entries):
+        entries[proxy] = _normalize_proxy_entry(entries.get(proxy))
+    if only_dead:
+        proxies = [proxy for proxy, entry in entries.items() if not bool(entry.get("alive"))]
+    else:
+        proxies = list(entries)
+    skipped_alive = len(entries) - len(proxies)
     working = set(alive_proxies(proxies, workers=workers, timeout=timeout, alive_fn=alive_fn, url=url))
     for proxy in proxies:
         entry = _normalize_proxy_entry(entries.get(proxy))
@@ -512,6 +631,8 @@ def retest_captions_pool(
         "at": stamp,
         "tested": len(proxies),
         "alive": len(working),
+        "dead_rechecked": len(proxies),
+        "skipped_alive": skipped_alive,
         "kept": len(pool["proxies"]),
         "usable": len(usable),
         "dropped_dead": pruned["dead"],
@@ -520,8 +641,9 @@ def retest_captions_pool(
     pool["last_retest"] = stats
     save_captions_pool(data_dir, pool, now=moment, max_entries=max_entries)
     logger(
-        f"[proxy-captions] pool re-test: tested {stats['tested']}, alive {stats['alive']}, "
-        f"usable {stats['usable']}, kept {stats['kept']} (dropped dead {pruned['dead']})"
+        f"[proxy-captions] pool re-test: tested {stats['tested']} dead-marked "
+        f"(skipped {skipped_alive} live), alive {stats['alive']}, usable {stats['usable']}, "
+        f"kept {stats['kept']} (dropped dead {pruned['dead']})"
     )
     return stats
 
