@@ -18,6 +18,21 @@ Key point: the tested video was one of the 582 rows marked as needing whisper,
 and it did have captions. Many queue rows are blocked by YouTube on data-centre
 addresses, not captions-less.
 
+### Measured proxy list source order (2026-12-30)
+
+| Source | Alive rate | Pool role |
+| --- | --- | --- |
+| monosans/proxy-list `http.txt` | **38%** | first |
+| roosterkid/openproxylist `HTTPS_RAW.txt` | **38%** | first |
+| proxifly/free-proxy-list `http/data.txt` | **20%** | bulk |
+| iplocate/free-proxy-list `protocols/http.txt` | **3%** | last resort |
+| zloi | **0%** | dropped (not in the source list) |
+
+The applied order in `CAPTIONS_PROXY_SOURCES` is monosans-http, roosterkid-https,
+proxifly-http, iplocate-http. De-duplication keeps the first source that lists a
+proxy, and equal-health proxies rank by source priority (monosans/roosterkid
+first, then proxifly, then iplocate); TheSpeedX is no longer a caption source.
+
 ### 50-row workflow run (2026-12-30, GitHub Actions run 52702244275)
 
 Inputs: `limit=50`, `refresh_pool=true`, `probe_limit=0`, `probe_workers=100`,
@@ -72,19 +87,47 @@ proxies (828 live skipped), revived 128, pool usable **956**; 31 rows tried,
 was flat (14.3% at 3 workers vs 15.8% at 6 workers); the failure reduction came
 from reusing the cleaned pool. The default worker count is therefore **3**
 (CLI and workflow default changed from 6 to 3, max 16). With the reused pool,
-a 536-row drain is projected at roughly **1.5-2 h** at 3 workers (85 min if the
-3-worker retry rate holds; 121 min if the 6-worker row work scales linearly),
+a 536-row drain is projected at roughly **1.5-2 h** at 3 workers (85 min if the 3-worker retry rate holds; 121 min if the 6-worker row work scales linearly),
 versus **~3.16 h** at the old 21.24 s/row single-worker rate. Pool reuse cuts
 the pool step from 395.6 s (fresh refresh) to 33.7 s.
+
+### Whole-queue drain run (2026-12-30, GitHub Actions run 52714614490)
+
+A whole-queue run (`limit=0`, `refresh_pool=true`, 6 workers) was already
+running in the Actions tab at 08:45 UTC, so no second run was dispatched; its
+result was used instead. It ran head `fdf90b12` (before the default-worker and
+push-retry changes) and committed data in `e2376b75`.
+
+| Step | Result |
+| --- | --- |
+| Queue before / after | **438 -> 83** (355 rows cleared) |
+| Rows tried | **437** |
+| Captions found (`route: proxy_captions`) | **57** |
+| `NoTranscriptFound` / `TranscriptsDisabled` (terminal) | **298** |
+| Blocked / all proxies failed (still pending for audio) | **82** |
+| Proxy attempts | **1646** (999 first-wave + 647 wider) |
+| Proxies alive-tested on refresh | **7849 tested, 1196 alive** (15.2%) |
+| Wall time / average | pool **403.31 s**; row loop **2527.33 s**; total **2930.71 s**; **5.78 s/row** |
+| Workers | 6 requested / 6 active |
+
+Queue left after the run: **83** rows (67 pending `route: whisper` + 16
+`unavailable/no_captions`). The last 2 blocked rows from the 3-worker retry,
+`-AT1oS_KozY` (牛顿师兄) and `iOyDmdADCho` (XTrader猫姐美股), were tried in this
+run and returned `NoTranscriptFound` / `TranscriptsDisabled`, so both are now
+terminal `unavailable/no_transcript_found` with `route: null` like the other
+caption-less rows. They left the queue, so no audio + whisper download was
+needed for them.
 
 ## How the route works
 
 1. **Proxy pool refresher** (`refresh_captions_pool`):
-   - Downloads the three free HTTP lists:
-     - TheSpeedX/PROXY-List `http.txt`
+   - Downloads the four free HTTP lists in measured order:
      - monosans/proxy-list `proxies/http.txt`
+     - roosterkid/openproxylist `HTTPS_RAW.txt`
      - proxifly/free-proxy-list `proxies/protocols/http/data.txt`
-   - De-duplicates across the three lists.
+     - iplocate/free-proxy-list `protocols/http.txt`
+   - De-duplicates across the four lists; the first source in order keeps a
+     duplicate proxy's attribution. zloi is dropped (0% alive).
    - Runs the cheap alive test on every proxy with bounded concurrency (default
      100 workers): `GET https://www.youtube.com/generate_204`, HTTP 204, 6.5 s
      timeout.
@@ -105,7 +148,7 @@ the pool step from 395.6 s (fresh refresh) to 33.7 s.
    A proxy that fails a caption attempt is marked dead for the rest of the
    batch and excluded from later rows; it is re-tested at the next batch and
    dropped after 3 failures. When no live proxy remains after the dead-only
-   re-test, the pool refreshes from the three lists automatically.
+   re-test, the pool refreshes from the four lists automatically.
 3. **Parallel workers with disjoint slices** (`--workers`, default **3**, max 16):
    rows run concurrently through `ThreadPoolExecutor`; each worker owns its own
    round-robin slice of the usable pool (`slice_captions_proxies`), so two
@@ -173,7 +216,7 @@ loop wall time divided by `rows_tried`.
 Run from the repository root (needs `uv sync --frozen` once):
 
 ```sh
-# 100 queue rows, 3 workers, fresh pool from the three free lists
+# 100 queue rows, 3 workers, fresh pool from the four free lists
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 100 --workers 3
 
 # Whole queue (remaining rows; --limit 0 = all remaining rows)
@@ -225,11 +268,32 @@ full pool (`data/youtube/captions_proxy_pool.full.json`) with `actions/cache`
 and commits only the small sample `data/youtube/captions_proxy_pool.json`
 along with catalog, transcripts, queue, status and manifest changes.
 
+### Data-commit push race fix
+
+The workflow's **Commit data changes** step calls
+`scripts/youtube/push_data_changes.py` (`src/youtube/push_data.py`) instead of
+the old pull/push loop that retried 5 times without rebasing while `main`
+moved. On every attempt the helper:
+
+1. stashes the `data/youtube` changes and runs `git fetch origin` then
+   `git rebase origin/main` (fast-forwarding to the latest `main`);
+2. restores the changes and commits the **proxy pool sample**
+   (`data/youtube/captions_proxy_pool.json`) in its own commit, then commits
+   the catalog, transcripts, queue, status and manifest changes in a second
+   commit;
+3. pushes `HEAD:main`; if the push is rejected, it uncommits with
+   `git reset --soft` and retries with jittered exponential backoff.
+
+The default retry budget is 8 attempts with delays 6, 12, 24, 48, 96, 192,
+240 s x a random 0.5-1.5 jitter (about 10.3 minutes at the midpoint, at most
+15.5 minutes). Every attempt fetches and rebases before committing and pushing
+again, so a moving `main` cannot exhaust the loop while it stays stale.
+
 ## Dependencies and tests
 
 - `youtube-transcript-api==1.2.6` is pinned in `pyproject.toml`, `uv.lock` and
   `requirements.txt`.
-- `tests/youtube/test_proxy_captions.py`: 18 offline tests with a mocked client,
+- `tests/youtube/test_proxy_captions.py`: 19 offline tests with a mocked client,
   mocked list fetcher and mocked alive probe (no network): success + row leaves
   the queue, stop at the first transcript with proxy health, `NoTranscriptFound`
   marks terminal and leaves the queue, all proxies blocked leaves the row
@@ -239,10 +303,16 @@ along with catalog, transcripts, queue, status and manifest changes.
   concurrently with disjoint slices, first-wave then wider retry, terminal rows
   skipped on the next run and kept out of the queue, full pool file reuse with
   sample seed, `GenericProxyConfig` + short timeout, client normalization and
-  fallback, error classification.
+  fallback, error classification, measured source order and ranking.
+- `tests/youtube/test_push_data.py`: 4 offline tests with temporary local git
+  repositories and a bare remote: pool sample committed separately from the
+  catalog/queue commit, a rejected push rebases on the moved `main`, retries
+  with jittered delay and succeeds, changes stay in the working tree after
+  max attempts, jittered exponential backoff totals about 10 minutes, and the
+  workflow calls the helper.
 
 ```sh
-uv run pytest -q tests/youtube/test_proxy_captions.py
+uv run pytest -q tests/youtube/test_proxy_captions.py tests/youtube/test_push_data.py
 ```
 
 ## Code
@@ -251,8 +321,10 @@ uv run pytest -q tests/youtube/test_proxy_captions.py
 | --- | --- |
 | `src/youtube/captions_proxy.py` | Proxy pool refresh/retest, alive probe, `ProxyCaptionsClient` (`GenericProxyConfig` + short timeout), transcript mapping, error classification. |
 | `scripts/youtube/captions_proxy.py` | CLI: pool preparation, queue selection, catalog/transcript/queue/status updates. |
-| `.github/workflows/youtube-proxy-captions.yml` | Manual workflow: refreshes pool, runs the route, commits `data/youtube`. |
-| `tests/youtube/test_proxy_captions.py` | Offline mocked-transport tests. |
+| `src/youtube/push_data.py`, `scripts/youtube/push_data_changes.py` | Data commit/push helper: separate pool-sample commit, fetch+rebase every attempt, jittered retry. |
+| `.github/workflows/youtube-proxy-captions.yml` | Manual workflow: refreshes pool, runs the route, pushes `data/youtube` through the retry helper. |
+| `tests/youtube/test_proxy_captions.py` | Offline mocked-transport tests (19). |
+| `tests/youtube/test_push_data.py` | Offline local-git retry tests (4). |
 | `data/youtube/captions_proxy_pool.full.json` | Full free proxy pool with health records on disk (ignored by git; restored/saved by workflow cache; cap 2000). |
 | `data/youtube/captions_proxy_pool.json` | Small committed ranked sample (25 entries) and seed when the full pool is absent. |
 

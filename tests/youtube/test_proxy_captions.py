@@ -749,3 +749,50 @@ def test_pool_sample_is_small_and_used_as_seed(tmp_path):
     full_path.unlink()
     loaded = load_captions_pool(tmp_path)
     assert len(loaded["proxies"]) == 25
+
+
+def test_proxy_list_source_order_and_priority(tmp_path):
+    from youtube.constants import CAPTIONS_PROXY_SOURCES
+
+    names = [name for name, _url, _scheme in CAPTIONS_PROXY_SOURCES]
+    assert names == ["monosans-http", "roosterkid-https", "proxifly-http", "iplocate-http"]
+    urls = {name: url for name, url, _scheme in CAPTIONS_PROXY_SOURCES}
+    assert "monosans/proxy-list" in urls["monosans-http"]
+    assert "roosterkid/openproxylist" in urls["roosterkid-https"]
+    assert "proxifly/free-proxy-list" in urls["proxifly-http"]
+    assert "iplocate/free-proxy-list" in urls["iplocate-http"]
+    assert all("zloi" not in name.lower() and "zloi" not in url.lower() for name, url, _ in CAPTIONS_PROXY_SOURCES)
+
+    # Refresh order follows the measured order and de-dupe keeps the first source.
+    lists = {
+        urls["monosans-http"]: "1.1.1.1:8080\n",
+        urls["roosterkid-https"]: "1.1.1.1:8080\n2.2.2.2:8080\n",
+        urls["proxifly-http"]: "3.3.3.3:8080\n",
+        urls["iplocate-http"]: "4.4.4.4:8080\n",
+    }
+    stats = refresh_captions_pool(
+        tmp_path,
+        list_fetcher=lambda url: lists[url],
+        alive_fn=lambda proxy: True,
+        now=lambda: NOW,
+        workers=4,
+    )
+    assert list(stats["by_source"]) == names
+    pool = load_captions_pool(tmp_path)
+    assert pool["proxies"]["http://1.1.1.1:8080"]["source"] == "monosans-http"
+    assert pool["proxies"]["http://2.2.2.2:8080"]["source"] == "roosterkid-https"
+    assert pool["proxies"]["http://4.4.4.4:8080"]["source"] == "iplocate-http"
+
+    # Equal pool health ranks monosans/roosterkid first, then proxifly, then iplocate.
+    ranked_pool = {
+        "proxies": {
+            "http://iplocate:1": {"alive": True, "source": "iplocate-http"},
+            "http://proxifly:1": {"alive": True, "source": "proxifly-http"},
+            "http://roosterkid:1": {"alive": True, "source": "roosterkid-https"},
+            "http://monosans:1": {"alive": True, "source": "monosans-http"},
+        }
+    }
+    ranked = usable_captions_proxies(ranked_pool)
+    assert set(ranked[:2]) == {"http://monosans:1", "http://roosterkid:1"}
+    assert ranked[2] == "http://proxifly:1"
+    assert ranked[3] == "http://iplocate:1"

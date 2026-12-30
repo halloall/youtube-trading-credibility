@@ -197,15 +197,30 @@ CAPTIONS_PROXY_ROUTE = "proxy_captions"
 CAPTIONS_PROXY_POOL_FILENAME = "captions_proxy_pool.full.json"
 CAPTIONS_PROXY_POOL_SAMPLE_FILENAME = "captions_proxy_pool.json"
 CAPTIONS_PROXY_POOL_SAMPLE_ENTRIES = 25
+# Source order from the 2026-12-30 measured alive rates: monosans and roosterkid
+# first (38% alive each), proxifly as bulk (20%), iplocate last resort (3%).
+# zloi was dropped (0 alive); TheSpeedX was dropped from the caption pool.
 CAPTIONS_PROXY_SOURCES = (
-    ("thespeedx-http", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt", "http"),
     ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt", "http"),
+    ("roosterkid-https", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt", "http"),
     (
         "proxifly-http",
         "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/http/data.txt",
         "http",
     ),
+    (
+        "iplocate-http",
+        "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt",
+        "http",
+    ),
 )
+# Lower rank wins when choosing and ordering proxies from the pool.
+CAPTIONS_PROXY_SOURCE_PRIORITY = {
+    "monosans-http": 0,
+    "roosterkid-https": 0,
+    "proxifly-http": 1,
+    "iplocate-http": 2,
+}
 CAPTIONS_PROXY_ALIVE_URL = "https://www.youtube.com/generate_204"
 CAPTIONS_PROXY_ALIVE_TIMEOUT_SECONDS = 6.5
 CAPTIONS_PROXY_ALIVE_WORKERS = 100

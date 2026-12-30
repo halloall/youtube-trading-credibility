@@ -65,6 +65,7 @@ from .constants import (
     CAPTIONS_PROXY_POOL_SAMPLE_FILENAME,
     CAPTIONS_PROXY_PROBE_LIMIT_DEFAULT,
     CAPTIONS_PROXY_RETEST_WORKERS,
+    CAPTIONS_PROXY_SOURCE_PRIORITY,
     CAPTIONS_PROXY_SOURCES,
     CAPTIONS_PROXY_TIMEOUT_SECONDS,
     CAPTIONS_PROXY_USER_AGENT,
@@ -230,6 +231,11 @@ def is_terminal_proxy_captions_row(row: dict) -> bool:
     return False
 
 
+def _source_priority(entry: dict) -> int:
+    """Rank by measured source order: monosans/roosterkid, proxifly, iplocate."""
+    return int(CAPTIONS_PROXY_SOURCE_PRIORITY.get(str(entry.get("source") or ""), 99))
+
+
 def usable_captions_proxies(pool: dict, *, limit: int | None = None) -> list[str]:
     """Live proxies with fewer than 3 failures: caption winners first, then fewest failures."""
     entries = pool.get("proxies") if isinstance(pool.get("proxies"), dict) else {}
@@ -242,9 +248,7 @@ def usable_captions_proxies(pool: dict, *, limit: int | None = None) -> list[str
 
     def rank(item: tuple[str, dict]) -> tuple:
         proxy, entry = item
-        # TheSpeedX is a raw list; monosans and proxifly re-test their lists, so
-        # prefer their surviving proxies on ties (most stable first).
-        source_rank = 0 if str(entry.get("source") or "") in ("monosans-http", "proxifly-http") else 1
+        source_rank = _source_priority(entry)
         return (
             -int(entry.get("caption_successes") or 0),
             int(entry.get("consecutive_failures") or 0),
@@ -289,7 +293,7 @@ def prune_captions_pool(
     if len(kept) > int(max_entries):
         def rank(item: tuple[str, dict]) -> tuple:
             proxy, entry = item
-            source_rank = 0 if str(entry.get("source") or "") in ("monosans-http", "proxifly-http") else 1
+            source_rank = _source_priority(entry)
             return (
                 0 if entry.get("alive") else 1,
                 -int(entry.get("caption_successes") or 0),
@@ -348,7 +352,7 @@ def write_captions_pool_sample(
 
     def rank(item: tuple[str, dict]) -> tuple:
         proxy, entry = item
-        source_rank = 0 if str(entry.get("source") or "") in ("monosans-http", "proxifly-http") else 1
+        source_rank = _source_priority(entry)
         return (
             0 if entry.get("alive") else 1,
             -int(entry.get("caption_successes") or 0),

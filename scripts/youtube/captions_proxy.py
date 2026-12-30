@@ -771,7 +771,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--refresh-pool",
         action="store_true",
-        help="Download the three free proxy lists, de-duplicate, alive-probe and refresh the full pool before the batch",
+        help="Download the free proxy lists (monosans, roosterkid, proxifly, iplocate), de-duplicate, alive-probe and refresh the full pool before the batch",
     )
     p.add_argument("--pool-only", action="store_true", help="Refresh/re-test the proxy pool and exit (no videos)")
     p.add_argument(
