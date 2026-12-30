@@ -1,0 +1,25 @@
+# Paid captions route: Apify actor tubetext/youtube-transcript-fast.
+#
+# OFF by default. While enabled is false the route refuses to call Apify, even
+# with --live. A real call also needs the explicit --live flag on the command
+# line and a monthly_cap_usd above 0.
+#
+# Price: $2.00 per 1,000 transcripts = $0.002 per requested video (estimate).
+# The 582-video whisper queue costs at most 582 x $0.002 = $1.164.
+#
+# Turn it on (see docs/youtube.md for the exact commands):
+#   1. Owner approves the spend.
+#   2. Set paid_captions.enabled: true below.
+#   3. Run: uv run python scripts/youtube/captions_paid.py --live --limit 100
+#
+# Existing free proxy (ytdlp_proxy) and whisper routes do not read this file
+# and are unchanged.
+version: 1
+updated: "2026-12-30"
+paid_captions:
+  enabled: false          # master switch; false = route off (no request)
+  actor: "tubetext/youtube-transcript-fast"
+  max_videos_per_run: 100 # per-run video cap (hard ceiling 100; lower values also allowed)
+  monthly_cap_usd: 5.00   # hard USD cap from data/youtube/paid_captions_usage.json
+  route: "paid_captions"
+  target: "whisper_queue"

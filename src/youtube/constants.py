@@ -98,6 +98,22 @@ APIFY_COST_PER_RUN_USD = 0.00276
 APIFY_USAGE_FILENAME = "apify_usage.json"
 APIFY_CACHE_FILENAME = "apify_cache.jsonl"
 
+# Paid captions route: Apify actor tubetext/youtube-transcript-fast (caption text, no proxy).
+# Input field is ``urls`` (watch URLs). Price: $2.00 per 1,000 transcripts = $0.002 per video.
+# Off by default behind config/youtube_paid_captions.yaml; dry-run unless --live is passed.
+PAID_CAPTIONS_ACTOR_ID = "tubetext~youtube-transcript-fast"
+PAID_CAPTIONS_RUN_SYNC_PATH = "/v2/acts/{actor}/run-sync-get-dataset-items"
+PAID_CAPTIONS_COST_PER_VIDEO_USD = 0.002
+PAID_CAPTIONS_MAX_VIDEOS_PER_RUN = 100
+PAID_CAPTIONS_DEFAULT_MONTHLY_CAP_USD = 5.00
+PAID_CAPTIONS_TIMEOUT_SECONDS = 300.0
+PAID_CAPTIONS_MAX_RETRIES = 2
+PAID_CAPTIONS_BACKOFF_BASE = 10.0
+PAID_CAPTIONS_BACKOFF_MAX = 60.0
+PAID_CAPTIONS_USAGE_FILENAME = "paid_captions_usage.json"
+PAID_CAPTIONS_CONFIG_FILE = "config/youtube_paid_captions.yaml"
+PAID_CAPTIONS_ROUTE = "paid_captions"
+
 # Supadata AI transcript generation (mode=generate), only for TranscriptsDisabled videos.
 # 2 credits per minute of generated transcript; free plan: 100 credits per month.
 SUPADATA_API_KEY_ENV = "SUPADATA_API_KEY"

@@ -7,6 +7,7 @@ videos waiting for the free audio pass: yt-dlp via free proxies, then whisper).
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 from typing import Any, Callable
 
@@ -273,6 +274,26 @@ def whisper_status_payload(
 def write_whisper_status(data_dir: str | Path, payload: dict) -> Path:
     """Write data_dir/whisper_status.json (compact JSON)."""
     target = Path(data_dir) / WHISPER_STATUS_FILENAME
+    atomic_write_json(target, payload, indent=None)
+    return target
+
+
+def read_whisper_status(data_dir: str | Path) -> dict:
+    """Load data_dir/whisper_status.json (empty dict when missing or unreadable)."""
+    path = Path(data_dir) / WHISPER_STATUS_FILENAME
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def update_whisper_status(data_dir: str | Path, fields: dict) -> Path:
+    """Merge fields into data_dir/whisper_status.json, keeping the existing whisper fields."""
+    target = Path(data_dir) / WHISPER_STATUS_FILENAME
+    payload = {**read_whisper_status(data_dir), **fields}
     atomic_write_json(target, payload, indent=None)
     return target
 
