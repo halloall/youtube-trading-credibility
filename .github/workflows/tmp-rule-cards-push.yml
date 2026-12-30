@@ -27,7 +27,7 @@ jobs:
       - name: Reconstruct payload and apply core patch
         run: |
           set -euo pipefail
-          sizes=$(wc -c .github/tmp_rule_cards/chunk_*.txt | awk '{print $1}' | tr '\n' ' ')
+          sizes=$(for f in .github/tmp_rule_cards/chunk_*.txt; do wc -c < "$f"; done | tr '\n' ' ')
           echo "chunk sizes: $sizes"
           test "$sizes" = "2406 2406 2406 2406 2406 2406 2406 2406 2406 2406 2406 1166 "
           cat .github/tmp_rule_cards/chunk_*.txt | sed 's/^DATA://' | base64 -d > /tmp/rule_cards_payload.tar.xz
@@ -36,7 +36,7 @@ jobs:
           tar -xJf /tmp/rule_cards_payload.tar.xz -C /tmp/rule_cards_payload
           ls -l /tmp/rule_cards_payload
           git apply --index /tmp/rule_cards_payload/core.patch
-          git status --short | head -40
+          git status --short
 
       - name: Install uv
         uses: astral-sh/setup-uv@v6
