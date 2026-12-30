@@ -2026,6 +2026,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         "entry_timing": spec.get("entry_timing", "next_open"),
         "fee_rate": float(spec["costs"]["fee_rate"]),
         "slip": float(spec["costs"]["slippage_ticks"]) * float(spec["costs"]["tick_size"]),
+        "short_borrow_rate_annual": float(spec["costs"].get("short_borrow_rate_annual", 0.0)),
         "risk_pct": float(spec["sizing"]["risk_pct"]) / 100.0,
         "initial_equity": float(spec["sizing"].get("initial_equity", 10000.0)),
         "max_leverage": min(float(spec["sizing"].get("max_leverage", 1.0)), 1.0),
@@ -2818,6 +2819,7 @@ def simulate_context(
     timing = ctx["entry_timing"]
     slip = ctx["slip"]
     fee_rate = ctx["fee_rate"]
+    borrow_rate = float(ctx.get("short_borrow_rate_annual", 0.0))
     bar_delta = ctx["bar_delta"]
     bar_hours = ctx["bar_hours"]
     equity0 = float(initial_equity if initial_equity is not None else ctx["initial_equity"])
@@ -2842,6 +2844,9 @@ def simulate_context(
     close_exposure_bars = 0
     pending: dict[str, Any] | None = None
     position: dict[str, Any] | None = None
+
+    def held_bars(entry_bar: int, exit_bar: int) -> int:
+        return max(1, int(exit_bar) - int(entry_bar) + (1 if timing == "next_open" else 0))
 
     def build_position(
         side: str, sig_bar: int, entry_bar: int, entry_raw: float, equity_before: float
@@ -2909,6 +2914,7 @@ def simulate_context(
             "remaining_size": float(size),
             "entry_fee": float(entry_fee),
             "fees": float(entry_fee),
+            "borrow_cost": 0.0,
             "realized_cash": float(-entry_fee),
             "exit_value": 0.0,
             "exit_raw_value": 0.0,
@@ -2926,6 +2932,18 @@ def simulate_context(
         exit_fill = float(raw_fill) - sign * slip
         exit_fee = fee_rate * exit_size * exit_fill
         cash = sign * exit_size * (exit_fill - pos["entry_fill"]) - exit_fee
+        borrow_cost = 0.0
+        if sign < 0 and borrow_rate > 0.0 and pos["orig_size"] > 0.0:
+            fraction = exit_size / pos["orig_size"]
+            borrow_cost = (
+                borrow_rate
+                * pos["orig_size"]
+                * pos["entry_fill"]
+                * fraction
+                * (held_bars(pos["entry_bar"], bar) * bar_hours / (24.0 * 365.25))
+            )
+            cash -= borrow_cost
+            pos["borrow_cost"] += borrow_cost
         pos["realized_cash"] += cash
         pos["fees"] += exit_fee
         pos["remaining_size"] = max(0.0, pos["remaining_size"] - exit_size)
@@ -2940,6 +2958,7 @@ def simulate_context(
                 "size": float(exit_size),
                 "fraction": float(exit_size / pos["orig_size"]),
                 "fee": float(exit_fee),
+                "borrow_cost": float(borrow_cost),
                 "reason": reason,
             }
         )
@@ -2950,8 +2969,7 @@ def simulate_context(
         nonlocal equity
         exit_bar = int(bar)
         entry_bar = int(pos["entry_bar"])
-        bars_held = exit_bar - entry_bar + (1 if timing == "next_open" else 0)
-        bars_held = max(1, bars_held)
+        bars_held = held_bars(entry_bar, exit_bar)
         pnl = float(pos["realized_cash"])
         equity = float(pos["equity_before"] + pnl)
         sign = pos["sign"]
@@ -2990,6 +3008,7 @@ def simulate_context(
             "risk_dollars": risk_dollars,
             "stop_distance_frac": float(pos["stop_distance_frac"]),
             "fees": float(pos["fees"]),
+            "borrow_cost": float(pos["borrow_cost"]),
             "pnl": pnl,
             "pnl_pct": float(100.0 * pnl / pos["equity_before"]) if pos["equity_before"] > 0 else None,
             "r_multiple": float(r_multiple) if r_multiple is not None else None,
@@ -3214,10 +3233,20 @@ def simulate_context(
         if position is not None:
             close_exposure_bars += 1
             pos = position
+            pending_borrow = 0.0
+            if pos["sign"] < 0 and borrow_rate > 0.0 and pos["orig_size"] > 0.0:
+                pending_borrow = (
+                    borrow_rate
+                    * pos["orig_size"]
+                    * pos["entry_fill"]
+                    * (pos["remaining_size"] / pos["orig_size"])
+                    * (held_bars(pos["entry_bar"], i) * bar_hours / (24.0 * 365.25))
+                )
             equity_curve[i - start_idx] = (
                 pos["equity_before"]
                 + pos["realized_cash"]
                 + pos["sign"] * pos["remaining_size"] * (float(c[i]) - pos["entry_fill"])
+                - pending_borrow
             )
         else:
             equity_curve[i - start_idx] = equity
@@ -3333,6 +3362,8 @@ def random_entry_control(
     timing = ctx["entry_timing"]
     slip = ctx["slip"]
     fee_rate = ctx["fee_rate"]
+    borrow_rate = float(ctx.get("short_borrow_rate_annual", 0.0))
+    bar_hours = float(ctx["bar_hours"])
     risk_pct = ctx["risk_pct"]
     max_leverage = ctx["max_leverage"]
     initial_equity = float(actual_metrics.get("initial_equity") or ctx["initial_equity"])
@@ -3348,6 +3379,8 @@ def random_entry_control(
         "same hold-time multiset as actual trades; fixed exit after matched hold; "
         "no stop/target; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order."
     )
+    if borrow_rate > 0.0:
+        description += " Short random trades pay the same annual borrow rate on entry notional for the matched hold."
     if n_trades == 0:
         return {
             "runs": int(n_runs),
@@ -3428,7 +3461,15 @@ def random_entry_control(
                 rs.append(0.0)
                 continue
             fees = fee_rate * size * (entry_fill + exit_fill)
-            pnl = sign * size * (exit_fill - entry_fill) - fees
+            borrow_cost = 0.0
+            if sign < 0 and borrow_rate > 0.0:
+                borrow_cost = (
+                    borrow_rate
+                    * size
+                    * entry_fill
+                    * (float(tr["hold"]) * bar_hours / (24.0 * 365.25))
+                )
+            pnl = sign * size * (exit_fill - entry_fill) - fees - borrow_cost
             risk_dollars = stop_dist * size
             r_mult = pnl / risk_dollars if risk_dollars > 0 else 0.0
             pnls.append(float(pnl))

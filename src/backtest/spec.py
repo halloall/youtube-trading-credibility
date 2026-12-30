@@ -831,6 +831,12 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     _require(_is_number(slippage_ticks) and slippage_ticks >= 0, "costs.slippage_ticks must be a non-negative number")
     tick_size = costs.get("tick_size")
     _require(_is_number(tick_size) and tick_size > 0, "costs.tick_size must be a positive number")
+    short_borrow_rate = costs.get("short_borrow_rate_annual")
+    if short_borrow_rate is not None:
+        _require(
+            _is_number(short_borrow_rate) and short_borrow_rate >= 0,
+            "costs.short_borrow_rate_annual must be a non-negative number",
+        )
 
     notes = spec.get("notes", [])
     _require(isinstance(notes, list) and all(isinstance(n, str) for n in notes), "notes must be a list of strings")
@@ -923,6 +929,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     out["costs"]["tick_size"] = float(tick_size)
     out["costs"]["fee_rate"] = float(fee_rate)
     out["costs"]["cost_bps_side"] = float(cost_bps_side)
+    if short_borrow_rate is not None:
+        out["costs"]["short_borrow_rate_annual"] = float(short_borrow_rate)
     out["stop"] = dict(stop)
     out["target"] = dict(target)
     out["entry"] = [dict(b) for b in entry]
