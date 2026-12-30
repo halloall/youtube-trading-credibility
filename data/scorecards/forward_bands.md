@@ -30,18 +30,18 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | Swing Trading and Coffee | 1y | 0 | — | — | gray |
 | The Algorithmic Advantage | 1w | 47 | 53.2% | -0.59% | black |
 | The Algorithmic Advantage | 1m | 47 | 36.2% | -4.30% | black |
-| The Algorithmic Advantage | 1q | 24 | 54.2% | +8.83% | gray |
-| The Algorithmic Advantage | 1y | 22 | 36.4% | +15.17% | gray |
+| The Algorithmic Advantage | 1q | 24 | 54.2% | +8.82% | gray |
+| The Algorithmic Advantage | 1y | 22 | 36.4% | +15.16% | gray |
 | The Inner Circle Trader | 1w | 338 | 55.3% | -0.40% | black |
 | The Inner Circle Trader | 1m | 333 | 51.7% | +0.47% | red |
 | The Inner Circle Trader | 1q | 298 | 47.7% | -0.95% | black |
-| The Inner Circle Trader | 1y | 5 | 40.0% | -2.08% | gray |
+| The Inner Circle Trader | 1y | 5 | 40.0% | -2.11% | gray |
 | The Rumers | 1w | 128 | 46.1% | -0.15% | black |
 | The Rumers | 1m | 128 | 46.1% | +2.69% | black |
 | The Rumers | 1q | 120 | 54.2% | +3.95% | red |
 | The Rumers | 1y | 63 | 42.9% | +43.01% | black |
 | 投机实验室 | 1w | 236 | 51.3% | -0.31% | black |
-| 投机实验室 | 1m | 192 | 46.4% | -0.90% | black |
+| 投机实验室 | 1m | 207 | 50.2% | -0.84% | black |
 | 投机实验室 | 1q | 97 | 44.3% | +1.72% | black |
 | 投机实验室 | 1y | 8 | 12.5% | 0.00% | gray |
 | 罗尼交易指南 | 1w | 177 | 58.2% | -0.22% | black |

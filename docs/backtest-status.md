@@ -46,7 +46,7 @@ Scorecards and site rebuilt (116 pages, 25 channels, 71 tested claims, 56,886 tr
 
 ## Discovery five promotion pass (2026-12-30): five channels promoted, 0 complete clusters, 0 new specs
 
-Five discovery picks were added to tracking: 已泰, Laofeng Trading, Financial Wisdom, Data Trader and 交易倫 - AT. The free first pass stored 3 whisper transcripts and produced 26 claims (0 testable), so these five channels have **0 complete clusters and 0 new specs**; existing spec results were not rerun. Queue stays **217 specs = 82 done, 5 no signal, 130 blocked, 0 not run** and 395 clusters. Forward scoring rebuilt 1,398 calls across 11 channels (Laofeng 1 call); site rebuilt 30 channels / 121 pages / 72 tested claims / 58,229 trades; all five new channels show as gray with no tested rule yet.
+Five discovery picks were added to tracking: 已泰, Laofeng Trading, Financial Wisdom, Data Trader and 交易倫 - AT. The free first pass stored 3 whisper transcripts and produced 26 claims (0 testable), so these five channels have **0 complete clusters and 0 new specs**; existing spec results were not rerun. Summary on merged main **217 specs = 85 done, 2 no signal, 130 blocked, 0 not run** and 395 clusters. Forward scoring rebuilt 1,398 calls across 11 channels (Laofeng 1 call); site rebuilt 30 channels / 121 pages / 71 tested claims / 56,886 trades / 85 tested-rule rows / 89 rule cards; all five new channels show as gray with no tested rule yet.
 
 ## Credible queue finish and blocked-spec pass (2026-12-30): 4 blocked specs unblocked, 2 QS waiting clusters built; 188 specs = 82 done, 5 no signal, 101 blocked
 
