@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T10:56:23Z",
+  "updated_at": "2026-12-30T14:52:41Z",
   "skipped": [
     {
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -20,6 +20,16 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
+      "channel_name": "ARK Invest",
+      "channel_slug": "ark-invest",
+      "type": "rss",
+      "base_url": "https://ark-invest.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
     },
     {
       "channel_id": "UC2-JF8X_LDFEtSa3Ohfwvpg",
@@ -70,6 +80,26 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "x",
+      "base_url": "https://x.com/LabSpeculation",
+      "free": "login",
+      "match": "different_content",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "html_index",
+      "base_url": "https://haowenji.com/authors/labspeculation",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
     },
     {
       "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
@@ -132,6 +162,46 @@
       "reason": "no written source"
     },
     {
+      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+      "channel_name": "Swing Trading and Coffee",
+      "channel_slug": "swing-trading-and-coffee",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+      "channel_name": "Swing Trading and Coffee",
+      "channel_slug": "swing-trading-and-coffee",
+      "type": "rss",
+      "base_url": "https://swingtradingandcoffee.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://swingtradingandcoffee.substack.com/feed"
+    },
+    {
+      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+      "channel_name": "Simple Swing Trading",
+      "channel_slug": "simple-swing-trading",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+      "channel_name": "Simple Swing Trading",
+      "channel_slug": "simple-swing-trading",
+      "type": "rss",
+      "base_url": "https://simpleswingtrading.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://simpleswingtrading.substack.com/feed"
+    },
+    {
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
       "channel_name": "Day Trading Geek",
       "channel_slug": "day-trading-geek",
@@ -145,6 +215,16 @@
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
       "channel_name": "美股大数据",
       "channel_slug": "stockwe",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+      "channel_name": "罗尼的图表",
+      "channel_slug": "luoni-charts",
       "type": "none",
       "base_url": "",
       "free": "none",
@@ -232,6 +312,16 @@
       "reason": "paid source"
     },
     {
+      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+      "channel_name": "美投讲美股",
+      "channel_slug": "meitou",
+      "type": "html_index",
+      "base_url": "https://www.jdbinvesting.com/",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid source"
+    },
+    {
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
       "channel_name": "Laofeng Trading",
       "channel_slug": "laofeng-trading",
@@ -272,26 +362,6 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
-      "channel_name": "Swing Trading and Coffee",
-      "channel_slug": "swing-trading-and-coffee",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
-      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
-      "channel_name": "Simple Swing Trading",
-      "channel_slug": "simple-swing-trading",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
       "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
       "channel_name": "已泰",
       "channel_slug": "yitalks",
@@ -300,56 +370,6 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "channel_name": "投机实验室 (Speculation Lab)",
-      "channel_slug": "speculation-lab",
-      "type": "x",
-      "base_url": "https://x.com/LabSpeculation",
-      "free": "login",
-      "match": "different_content",
-      "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "channel_name": "投机实验室 (Speculation Lab)",
-      "channel_slug": "speculation-lab",
-      "type": "html_index",
-      "base_url": "https://haowenji.com/authors/labspeculation",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
-    },
-    {
-      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
-      "channel_name": "美投讲美股",
-      "channel_slug": "meitou",
-      "type": "html_index",
-      "base_url": "https://www.jdbinvesting.com/",
-      "free": "paid",
-      "match": "none",
-      "reason": "paid source"
-    },
-    {
-      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
-      "channel_name": "罗尼的图表",
-      "channel_slug": "luoni-charts",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
-      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
-      "channel_name": "ARK Invest",
-      "channel_slug": "ark-invest",
-      "type": "rss",
-      "base_url": "https://ark-invest.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
     }
   ]
 }
