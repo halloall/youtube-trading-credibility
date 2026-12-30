@@ -1,0 +1,2027 @@
+{
+  "summary": {
+    "old_commit": "7f3d5cde",
+    "strict_commit": "035ff320",
+    "old_claims": 22,
+    "genuinely_pass_new_window": 0,
+    "category_counts": {
+      "field from another trade": 7,
+      "missing field": 6,
+      "no exit": 1,
+      "other": 8
+    },
+    "strict_source_posts": 7,
+    "strict_source_posts_claims": 70,
+    "strict_source_posts_testable": 0,
+    "current_source_posts_testable": 0
+  },
+  "rows": [
+    {
+      "claim_id": "433b5b021f093656",
+      "source_id": "c9dda35f4b9a72c9",
+      "source_title": "Consolidation Breakout Strategy: Rules Without Emotion",
+      "channel": "Financial Wisdom",
+      "source_path": "data/blog/financial-wisdom/c9dda35f4b9a72c9.json",
+      "claim_sentence": "When supply dries up, it takes only modest institutional buying to trigger a breakout.",
+      "claim_sentence_index": 87,
+      "claim_sentence_span": [
+        4689,
+        4775
+      ],
+      "old_fields": {
+        "assets": [
+          "NVDA"
+        ],
+        "timeframe": "weekly",
+        "direction": "neutral",
+        "entry": "When supply dries up, it takes only modest institutional buying to trigger a breakout. Entry Criteria: When to Take the Trade",
+        "exit": null,
+        "stop": "Ideal stop-loss distance: <15%",
+        "target": null,
+        "context_fill_parts": [
+          "stop",
+          "asset"
+        ],
+        "context_fill_range": [
+          3586,
+          5905
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "When supply dries up, it takes only modest institutional buying to trigger a breakout.",
+            "distance_chars": 0,
+            "sentence_index": 87,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          },
+          {
+            "quote": "Entry Criteria: When to Take the Trade",
+            "distance_chars": 2,
+            "sentence_index": 88,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "stop": [
+          {
+            "quote": "Ideal stop-loss distance: <15%",
+            "distance_chars": 877,
+            "sentence_index": 105,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "Example 1: NVIDIA (2023–2024)",
+            "distance_chars": 1039,
+            "sentence_index": 109,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "For weekly charts:",
+            "distance_chars": 113,
+            "sentence_index": 90,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Asset NVDA comes from the later NVIDIA example at 1,039 chars (>750). Stop <15% is at 877 chars (>750). Entry combines a market comment and a heading, not a trigger. New extractor: not_testable (no asset/timeframe).",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "0549f75c7d76c241",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "ec55f6b3333ba724",
+      "source_id": "c9dda35f4b9a72c9",
+      "source_title": "Consolidation Breakout Strategy: Rules Without Emotion",
+      "channel": "Financial Wisdom",
+      "source_path": "data/blog/financial-wisdom/c9dda35f4b9a72c9.json",
+      "claim_sentence": "Entry Criteria: When to Take the Trade",
+      "claim_sentence_index": 88,
+      "claim_sentence_span": [
+        4777,
+        4815
+      ],
+      "old_fields": {
+        "assets": [
+          "NVDA"
+        ],
+        "timeframe": "weekly",
+        "direction": null,
+        "entry": "When supply dries up, it takes only modest institutional buying to trigger a breakout. Entry Criteria: When to Take the Trade",
+        "exit": null,
+        "stop": "Ideal stop-loss distance: <15%",
+        "target": null,
+        "context_fill_parts": [
+          "stop",
+          "asset"
+        ],
+        "context_fill_range": [
+          3625,
+          5954
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "When supply dries up, it takes only modest institutional buying to trigger a breakout.",
+            "distance_chars": 2,
+            "sentence_index": 87,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "Entry Criteria: When to Take the Trade",
+            "distance_chars": 0,
+            "sentence_index": 88,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "Ideal stop-loss distance: <15%",
+            "distance_chars": 837,
+            "sentence_index": 105,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "Example 1: NVIDIA (2023–2024)",
+            "distance_chars": 999,
+            "sentence_index": 109,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "For weekly charts:",
+            "distance_chars": 73,
+            "sentence_index": 90,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Asset NVDA comes from the later NVIDIA example at 999 chars (>750). Stop <15% is at 837 chars (>750). Entry is a heading plus a market comment. New extractor: not_testable (no asset/timeframe).",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "0549f75c7d76c241",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "0c4d17086333369a",
+      "source_id": "363716ee16a76141",
+      "source_title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
+      "channel": "Financial Wisdom",
+      "source_path": "data/blog/financial-wisdom/363716ee16a76141.json",
+      "claim_sentence": "Liquidity constraints prevent them from entering quickly.",
+      "claim_sentence_index": 105,
+      "claim_sentence_span": [
+        6273,
+        6330
+      ],
+      "old_fields": {
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "entry": "Liquidity constraints prevent them from entering quickly.",
+        "exit": null,
+        "stop": "The stop-loss is placed at the low of the day.",
+        "target": null,
+        "context_fill_parts": [
+          "asset",
+          "timeframe",
+          "stop"
+        ],
+        "context_fill_range": [
+          5116,
+          7503
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "Liquidity constraints prevent them from entering quickly.",
+            "distance_chars": 0,
+            "sentence_index": 105,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "The stop-loss is placed at the low of the day.",
+            "distance_chars": 687,
+            "sentence_index": 93,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "The 10-day EMA above the 20-day EMA on the QQQ.",
+            "distance_chars": 313,
+            "sentence_index": 111,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "The 10-day EMA above the 20-day EMA on the QQQ.",
+            "distance_chars": 313,
+            "sentence_index": 111,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Claim sentence says institutions cannot enter quickly; it is not a trade rule. QQQ and 'daily' come from the market-filter sentence at 313 chars; '10-day EMA' matches the daily timeframe pattern by mistake. New extractor: not_testable.",
+      "passes_new_window": false,
+      "matching_current_claims": []
+    },
+    {
+      "claim_id": "cf461dcc67c71af3",
+      "source_id": "363716ee16a76141",
+      "source_title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
+      "channel": "Financial Wisdom",
+      "source_path": "data/blog/financial-wisdom/363716ee16a76141.json",
+      "claim_sentence": "An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying.",
+      "claim_sentence_index": 135,
+      "claim_sentence_span": [
+        7707,
+        7876
+      ],
+      "old_fields": {
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "entry": "An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying.",
+        "exit": null,
+        "stop": "The stop loss is typically placed at the low of the day when entering on an opening range breakout.",
+        "target": null,
+        "context_fill_parts": [
+          "stop",
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          6605,
+          8905
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying.",
+            "distance_chars": 0,
+            "sentence_index": 135,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "The stop loss is typically placed at the low of the day when entering on an opening range breakout.",
+            "distance_chars": 375,
+            "sentence_index": 141,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "The 10-day EMA above the 20-day EMA on the QQQ.",
+            "distance_chars": 1017,
+            "sentence_index": 111,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "The 10-day EMA above the 20-day EMA on the QQQ.",
+            "distance_chars": 1017,
+            "sentence_index": 111,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "missing field",
+      "reason": "Claim is a definition of an Episodic Pivot. QQQ and 'daily' come from the QQQ market-filter sentence at 1,017 chars (>750); stop quote at 375 is the opening-range-breakout FAQ answer and is not filled by the new strict check. New extractor: not_testable (no asset/timeframe).",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "980fc3eee7bfb80f",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "0ec1f05a43771b83",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "价格回调进入 FVG 或 Order Block",
+      "claim_sentence_index": 114,
+      "claim_sentence_span": [
+        1618,
+        1642
+      ],
+      "old_fields": {
+        "assets": [
+          "EURUSD"
+        ],
+        "timeframe": "1m",
+        "direction": null,
+        "entry": "再考虑入场",
+        "exit": null,
+        "stop": "那么止损通常应放在扫流动性的高点上方",
+        "target": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          1580,
+          2666
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "再考虑入场",
+            "distance_chars": 13,
+            "sentence_index": 116,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "那么止损通常应放在扫流动性的高点上方",
+            "distance_chars": 905,
+            "sentence_index": 181,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+            "distance_chars": 937,
+            "sentence_index": 183,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "假设 EUR/USD 在伦敦盘前形成明显前高",
+            "distance_chars": 983,
+            "sentence_index": 185,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "不要一打开图表就盯着 1 分钟或 5 分钟",
+            "distance_chars": 153,
+            "sentence_index": 127,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Asset EURUSD comes from a hypothetical example at 983 chars (>750). Stop (905) and target (937) are outside +/-750. '1m' comes from a warning not to stare at 1-minute or 5-minute charts at 153. Entry '再考虑入场' is a fragment.",
+      "passes_new_window": false,
+      "matching_current_claims": []
+    },
+    {
+      "claim_id": "47cd9c3fe1434001",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "看到 FVG 就直接入场",
+      "claim_sentence_index": 219,
+      "claim_sentence_span": [
+        3150,
+        3162
+      ],
+      "old_fields": {
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "entry": "看到 FVG 就直接入场",
+        "exit": null,
+        "stop": "那么止损通常应放在扫流动性的高点上方 止损:扫流动性高点上方",
+        "target": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+        "context_fill_parts": [
+          "asset",
+          "timeframe",
+          "stop",
+          "target",
+          "target_or_exit"
+        ],
+        "context_fill_range": [
+          2101,
+          4193
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "看到 FVG 就直接入场",
+            "distance_chars": 0,
+            "sentence_index": 219,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "那么止损通常应放在扫流动性的高点上方",
+            "distance_chars": 585,
+            "sentence_index": 181,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          },
+          {
+            "quote": "止损：扫流动性高点上方",
+            "distance_chars": 219,
+            "sentence_index": 205,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+            "distance_chars": 545,
+            "sentence_index": 183,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "asset": [
+          {
+            "quote": "交易外汇、黄金、指数、期货的人",
+            "distance_chars": 242,
+            "sentence_index": 239,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "但如果你希望每天频繁交易",
+            "distance_chars": 287,
+            "sentence_index": 242,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Claim is an item in the 'common mistakes' warning list ('看到 FVG 就直接入场'); the new warning-list guard rejects context fills. Asset GOLD is from an audience list (242), timeframe daily from '每天频繁交易' (287), stop/target from other sections.",
+      "passes_new_window": false,
+      "matching_current_claims": []
+    },
+    {
+      "claim_id": "4f54d6ae617af738",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "而是作为回调入场区域",
+      "claim_sentence_index": 109,
+      "claim_sentence_span": [
+        1557,
+        1567
+      ],
+      "old_fields": {
+        "assets": [
+          "LH"
+        ],
+        "timeframe": "1m",
+        "direction": null,
+        "entry": "而是作为回调入场区域",
+        "exit": null,
+        "stop": "那么止损通常应放在扫流动性的高点上方",
+        "target": null,
+        "context_fill_parts": [
+          "stop",
+          "timeframe",
+          "asset"
+        ],
+        "context_fill_range": [
+          519,
+          2603
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "而是作为回调入场区域",
+            "distance_chars": 0,
+            "sentence_index": 109,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "那么止损通常应放在扫流动性的高点上方",
+            "distance_chars": 980,
+            "sentence_index": 181,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "LH：更低高点",
+            "distance_chars": 684,
+            "sentence_index": 63,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "不要一打开图表就盯着 1 分钟或 5 分钟",
+            "distance_chars": 228,
+            "sentence_index": 127,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Entry is a fragment ('而是作为回调入场区域'). Asset LH is the lower-high abbreviation, not ticker LH (684). '1m' comes from the 1-minute/5-minute warning (228). Stop is at 980 chars (>750).",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "031dc0b29df00562",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "a2eaf407044f6af7",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "而是等待价格回调到刚才下跌留下的 Bearish FVG 或 Bearish Order Block",
+      "claim_sentence_index": 199,
+      "claim_sentence_span": [
+        2784,
+        2834
+      ],
+      "old_fields": {
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": "both",
+        "entry": "就可以开始规划空头入场",
+        "exit": null,
+        "stop": "止损:扫流动性高点上方",
+        "target": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+        "context_fill_parts": [
+          "stop",
+          "asset",
+          "timeframe",
+          "target",
+          "target_or_exit"
+        ],
+        "context_fill_range": [
+          1756,
+          3874
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "就可以开始规划空头入场",
+            "distance_chars": 29,
+            "sentence_index": 202,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损：扫流动性高点上方",
+            "distance_chars": 86,
+            "sentence_index": 205,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+            "distance_chars": 179,
+            "sentence_index": 183,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "asset": [
+          {
+            "quote": "交易外汇、黄金、指数、期货的人",
+            "distance_chars": 570,
+            "sentence_index": 239,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "但如果你希望每天频繁交易",
+            "distance_chars": 615,
+            "sentence_index": 242,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "missing field",
+      "reason": "Asset GOLD is from an audience list (570), timeframe daily from '每天频繁交易' (615), and entry '就可以开始规划空头入场' is advice, not a concrete trigger. Stop (86) and target (179) are present, but the new strict checks leave missing asset, timeframe and entry. New extractor: not_testable.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "c345b85617111c4c",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "bf79b6784c139509",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "等待回调到 POI",
+      "claim_sentence_index": 170,
+      "claim_sentence_span": [
+        2364,
+        2373
+      ],
+      "old_fields": {
+        "assets": [
+          "EURUSD",
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "entry": "ICT 交易不应该追着快速推动的 K 线进场",
+        "exit": null,
+        "stop": "那么止损通常应放在扫流动性的高点上方 止损:扫流动性高点上方",
+        "target": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          2339,
+          3460
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "ICT 交易不应该追着快速推动的 K 线进场",
+            "distance_chars": 65,
+            "sentence_index": 173,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "stop": [
+          {
+            "quote": "那么止损通常应放在扫流动性的高点上方",
+            "distance_chars": 174,
+            "sentence_index": 181,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+            "distance_chars": 206,
+            "sentence_index": 183,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "假设 EUR/USD 在伦敦盘前形成明显前高",
+            "distance_chars": 252,
+            "sentence_index": 185,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "交易外汇、黄金、指数、期货的人",
+            "distance_chars": 1031,
+            "sentence_index": 239,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "但如果你希望每天频繁交易",
+            "distance_chars": 1076,
+            "sentence_index": 242,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Entry is a warning not to chase fast candles (65). Asset EURUSD is a hypothetical example (252) and GOLD is from an audience list (1,031); 'daily' is from '每天频繁交易' (1,076 >750). Stop (174) and target (206) are generic section lines. New extractor: not_testable.",
+      "passes_new_window": false,
+      "matching_current_claims": []
+    },
+    {
+      "claim_id": "c3c0cf2d0e903439",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "后续价格回调到这个区域时",
+      "claim_sentence_index": 87,
+      "claim_sentence_span": [
+        1231,
+        1243
+      ],
+      "old_fields": {
+        "assets": [
+          "LH"
+        ],
+        "timeframe": "1m",
+        "direction": "short",
+        "entry": "交易者可以观察是否有继续做空机会",
+        "exit": null,
+        "stop": "支撑位下方的止损 阻力位上方的止损",
+        "target": null,
+        "context_fill_parts": [
+          "timeframe",
+          "stop",
+          "asset"
+        ],
+        "context_fill_range": [
+          174,
+          2312
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "交易者可以观察是否有继续做空机会",
+            "distance_chars": 1,
+            "sentence_index": 88,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "支撑位下方的止损",
+            "distance_chars": 772,
+            "sentence_index": 26,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "阻力位上方的止损",
+            "distance_chars": 762,
+            "sentence_index": 27,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "LH：更低高点",
+            "distance_chars": 358,
+            "sentence_index": 63,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "不要一打开图表就盯着 1 分钟或 5 分钟",
+            "distance_chars": 552,
+            "sentence_index": 127,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "missing field",
+      "reason": "Stop is at 762/772 chars (>750) from the generic support/resistance stop definitions. Asset LH is the lower-high abbreviation (358); '1m' comes from the 1-minute/5-minute warning (552); entry only says to watch for a short opportunity (1).",
+      "passes_new_window": false,
+      "matching_current_claims": []
+    },
+    {
+      "claim_id": "db7d3334a3ea1ee4",
+      "source_id": "cff7942bd92c7e37",
+      "source_title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/cff7942bd92c7e37.json",
+      "claim_sentence": "这个模型的重点不是“看到 FVG 就做空”",
+      "claim_sentence_index": 208,
+      "claim_sentence_span": [
+        2966,
+        2987
+      ],
+      "old_fields": {
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "daily",
+        "direction": "short",
+        "entry": "这个模型的重点不是“看到 FVG 就做空”",
+        "exit": null,
+        "stop": "止损:扫流动性高点上方",
+        "target": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+        "context_fill_parts": [
+          "asset",
+          "timeframe",
+          "target",
+          "target_or_exit"
+        ],
+        "context_fill_range": [
+          1920,
+          4064
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "这个模型的重点不是“看到 FVG 就做空”",
+            "distance_chars": 0,
+            "sentence_index": 208,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损：扫流动性高点上方",
+            "distance_chars": 35,
+            "sentence_index": 205,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+            "distance_chars": 361,
+            "sentence_index": 183,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "asset": [
+          {
+            "quote": "交易外汇、黄金、指数、期货的人",
+            "distance_chars": 417,
+            "sentence_index": 239,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "但如果你希望每天频繁交易",
+            "distance_chars": 462,
+            "sentence_index": 242,
+            "in_new_1500_window": true,
+            "window": "bounded_1500"
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Entry is negated: 'the point is not to short on seeing FVG'. Asset GOLD is from an audience list (417); timeframe daily from '每天频繁交易' (462); target from a general section (361). Stop is from the same short model (35), but the entry is not affirmative.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "44e0656033314d2f",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        },
+        {
+          "claim_id": "a4e86963bcd5152e",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "f404427bb63f1bae",
+      "source_id": "e9bd3298ed23bda3",
+      "source_title": "FTMO Futures最新规则详解：Growth与Pro账户、出金、回撤",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/e9bd3298ed23bda3.json",
+      "claim_sentence": "或者通过快速开平仓规避收盘限制",
+      "claim_sentence_index": 156,
+      "claim_sentence_span": [
+        3333,
+        3348
+      ],
+      "old_fields": {
+        "assets": [
+          "CME"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "entry": "使用不符合真实期货交易逻辑的极端加仓、单边押注、账户滚动和其他明显规避风险规则的行为",
+        "exit": "或者通过快速开平仓规避收盘限制",
+        "stop": null,
+        "target": null,
+        "context_fill_parts": [
+          "timeframe"
+        ],
+        "context_fill_range": [
+          2281,
+          4456
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "使用不符合真实期货交易逻辑的极端加仓、单边押注、账户滚动和其他明显规避风险规则的行为",
+            "distance_chars": 3,
+            "sentence_index": 157,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "exit": [
+          {
+            "quote": "或者通过快速开平仓规避收盘限制",
+            "distance_chars": 0,
+            "sentence_index": 156,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "asset": [
+          {
+            "quote": "当价格接近 CME 当日价格涨跌停限制的 2% 范围内时",
+            "distance_chars": 24,
+            "sentence_index": 153,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "评估阶段不想受 Daily Loss 硬限制约束",
+            "distance_chars": 777,
+            "sentence_index": 192,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Claim is an FTMO prohibited-conduct rule, not a trading strategy. 'CME' is the exchange (24); 'daily' comes from 'Daily Loss' at 777 chars (>750). Entry and exit are prohibited behaviours. No stop or target.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "be41672981f6824c",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        },
+        {
+          "claim_id": "8ae70c41a0f7eda2",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "07f088d18bd5b6ca",
+      "source_id": "b783b48b1ad60250",
+      "source_title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/b783b48b1ad60250.json",
+      "claim_sentence": "复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理",
+      "claim_sentence_index": 161,
+      "claim_sentence_span": [
+        3022,
+        3069
+      ],
+      "old_fields": {
+        "assets": [
+          "PM"
+        ],
+        "timeframe": "1h",
+        "direction": "neutral",
+        "entry": "复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理",
+        "exit": null,
+        "stop": "复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理",
+        "target": "再把 PM 低点或相对等低点设为第一目标",
+        "context_fill_parts": [
+          "asset",
+          "timeframe",
+          "target",
+          "target_or_exit"
+        ],
+        "context_fill_range": [
+          1981,
+          4111
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理",
+            "distance_chars": 0,
+            "sentence_index": 161,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "复盘时同时记录时区、区间画法、入场依据、止损距离、目标距离和最终是否在 16:00 前完成管理",
+            "distance_chars": 0,
+            "sentence_index": 161,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "target": [
+          {
+            "quote": "再把 PM 低点或相对等低点设为第一目标",
+            "distance_chars": 55,
+            "sentence_index": 156,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "日内高低点、PM 区间、最后一小时区间已经在 15:50 前标出",
+            "distance_chars": 786,
+            "sentence_index": 202,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "日内高低点、PM 区间、最后一小时区间已经在 15:50 前标出",
+            "distance_chars": 786,
+            "sentence_index": 202,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Claim is a review checklist ('record entry basis and stop distance'), not an entry or stop rule. Asset PM and timeframe 1h come from 'last hour range' at 786 chars (>750); PM is pre-market range, not ticker PM. Target is at 55.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "ac06f4669a808766",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "3072ae430fb1c962",
+      "source_id": "b783b48b1ad60250",
+      "source_title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/b783b48b1ad60250.json",
+      "claim_sentence": "入场可以放在 15:50–16:00 窗口内的确认之后",
+      "claim_sentence_index": 123,
+      "claim_sentence_span": [
+        2350,
+        2377
+      ],
+      "old_fields": {
+        "assets": [
+          "PM"
+        ],
+        "timeframe": "5m",
+        "direction": null,
+        "entry": "入场可以放在 15:50–16:00 窗口内的确认之后",
+        "exit": null,
+        "stop": "止损应放在最近的有效摆动高点上方",
+        "target": "再把 PM 低点或相对等低点设为第一目标",
+        "context_fill_parts": [
+          "target",
+          "target_or_exit"
+        ],
+        "context_fill_range": [
+          2291,
+          3425
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "入场可以放在 15:50–16:00 窗口内的确认之后",
+            "distance_chars": 0,
+            "sentence_index": 123,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在最近的有效摆动高点上方",
+            "distance_chars": 16,
+            "sentence_index": 125,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "target": [
+          {
+            "quote": "再把 PM 低点或相对等低点设为第一目标",
+            "distance_chars": 570,
+            "sentence_index": 156,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "下方能看见相对等低点、PM 低点或前一个摆动低点等卖方流动性",
+            "distance_chars": 29,
+            "sentence_index": 120,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "5 分钟结构向下转变",
+            "distance_chars": 16,
+            "sentence_index": 121,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "missing field",
+      "reason": "Entry 'after confirmation' has no concrete trigger. Asset PM is pre-market range, not ticker PM (29). Stop (16) and target (570) are from the same model, and old 5m is at 16; the new extractor keeps this as partly_testable, missing asset and entry condition.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "58e3acb37ca5b19e",
+          "testability": "partly_testable",
+          "reason": "Missing: asset, entry condition."
+        }
+      ]
+    },
+    {
+      "claim_id": "37ea56377f96bfda",
+      "source_id": "b783b48b1ad60250",
+      "source_title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/b783b48b1ad60250.json",
+      "claim_sentence": "进场前不知道要去哪个流动性池",
+      "claim_sentence_index": 180,
+      "claim_sentence_span": [
+        3406,
+        3420
+      ],
+      "old_fields": {
+        "assets": [
+          "PM"
+        ],
+        "timeframe": "1h",
+        "direction": null,
+        "entry": "进场前不知道要去哪个流动性池",
+        "exit": null,
+        "stop": "止损应放在最近的有效摆动高点上方 止损可以放在确认前最近的摆动低点下方",
+        "target": "再把 PM 低点或相对等低点设为第一目标",
+        "context_fill_parts": [
+          "asset",
+          "timeframe",
+          "stop",
+          "target",
+          "target_or_exit"
+        ],
+        "context_fill_range": [
+          2345,
+          4284
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "进场前不知道要去哪个流动性池",
+            "distance_chars": 0,
+            "sentence_index": 180,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在最近的有效摆动高点上方",
+            "distance_chars": 997,
+            "sentence_index": 125,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "止损可以放在确认前最近的摆动低点下方",
+            "distance_chars": 781,
+            "sentence_index": 136,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "再把 PM 低点或相对等低点设为第一目标",
+            "distance_chars": 439,
+            "sentence_index": 156,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "日内高低点、PM 区间、最后一小时区间已经在 15:50 前标出",
+            "distance_chars": 435,
+            "sentence_index": 202,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "日内高低点、PM 区间、最后一小时区间已经在 15:50 前标出",
+            "distance_chars": 435,
+            "sentence_index": 202,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Claim is a warning ('before entry I do not know which pool'), not an entry action. Stop combines long and short stops at 997/781 chars (>750). Asset PM (435) is pre-market range and timeframe 1h (435) is last-hour range, not chart timeframe. New extractor: not_testable.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "f84b31b734dbbc3b",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "b57653de6ad0f4c3",
+      "source_id": "b783b48b1ad60250",
+      "source_title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/b783b48b1ad60250.json",
+      "claim_sentence": "不能因为价格处于折价就直接买入",
+      "claim_sentence_index": 111,
+      "claim_sentence_span": [
+        2123,
+        2138
+      ],
+      "old_fields": {
+        "assets": [
+          "PM"
+        ],
+        "timeframe": "1h",
+        "direction": "long",
+        "entry": "不能因为价格处于折价就直接买入",
+        "exit": null,
+        "stop": "止损应放在最近的有效摆动高点上方 止损可以放在确认前最近的摆动低点下方",
+        "target": "再把 PM 低点或相对等低点设为第一目标",
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          2078,
+          3194
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "不能因为价格处于折价就直接买入",
+            "distance_chars": 0,
+            "sentence_index": 111,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在最近的有效摆动高点上方",
+            "distance_chars": 255,
+            "sentence_index": 125,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "止损可以放在确认前最近的摆动低点下方",
+            "distance_chars": 469,
+            "sentence_index": 136,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "再把 PM 低点或相对等低点设为第一目标",
+            "distance_chars": 809,
+            "sentence_index": 156,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "并且前方存在相对等高点、PM 高点或其他可定义的买方流动性时",
+            "distance_chars": 18,
+            "sentence_index": 113,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "或回到最后一小时区间的上半区",
+            "distance_chars": 106,
+            "sentence_index": 118,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Entry is negated ('cannot buy just because price is at a discount'). Stop combines short-model stop above the swing high (255) and long-model stop below the swing low (469); the long claim takes the opposite-side stop. Asset PM (18) is pre-market range; timeframe 1h (106) is last-hour range; target 809 >750.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "0c1a547ea23bfb39",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "bea65cf62d7fb2e1",
+      "source_id": "b783b48b1ad60250",
+      "source_title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/b783b48b1ad60250.json",
+      "claim_sentence": "重点不在于“创新高就立即做空”",
+      "claim_sentence_index": 98,
+      "claim_sentence_span": [
+        1922,
+        1937
+      ],
+      "old_fields": {
+        "assets": [
+          "PM",
+          "NQ"
+        ],
+        "timeframe": "5m",
+        "direction": "short",
+        "entry": "重点不在于“创新高就立即做空”",
+        "exit": null,
+        "stop": "止损应放在最近的有效摆动高点上方 止损可以放在确认前最近的摆动低点下方",
+        "target": "再把 PM 低点或相对等低点设为第一目标",
+        "context_fill_parts": [
+          "stop",
+          "target",
+          "target_or_exit",
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          1872,
+          2982
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "重点不在于“创新高就立即做空”",
+            "distance_chars": 0,
+            "sentence_index": 98,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在最近的有效摆动高点上方",
+            "distance_chars": 456,
+            "sentence_index": 125,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "止损可以放在确认前最近的摆动低点下方",
+            "distance_chars": 670,
+            "sentence_index": 136,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "再把 PM 低点或相对等低点设为第一目标",
+            "distance_chars": 1010,
+            "sentence_index": 156,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "并且前方存在相对等高点、PM 高点或其他可定义的买方流动性时",
+            "distance_chars": 219,
+            "sentence_index": 113,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "七、把 MOC 放进 NQ/MNQ 的复盘流程",
+            "distance_chars": 821,
+            "sentence_index": 144,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "随后 5 分钟级别向上突破短线结构",
+            "distance_chars": 123,
+            "sentence_index": 107,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Entry is negated ('the point is not to short immediately on a new high'). Old 5m quote (123) is from the separate bullish scenario ('偏多场景...向上突破'). Stop combines both sides (456/670); asset PM (219) is pre-market and NQ (821 >750) is from a section heading; target 1,010 >750.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "1597eb08a130a3d1",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "56e1ad175eecad89",
+      "source_id": "ac5695de85a7b8dd",
+      "source_title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/ac5695de85a7b8dd.json",
+      "claim_sentence": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+      "claim_sentence_index": 94,
+      "claim_sentence_span": [
+        1655,
+        1679
+      ],
+      "old_fields": {
+        "assets": [
+          "NQ",
+          "ES"
+        ],
+        "timeframe": "weekly",
+        "direction": "both",
+        "entry": "才有理由考虑做多",
+        "exit": null,
+        "stop": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+        "target": null,
+        "context_fill_parts": [
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          615,
+          2753
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "才有理由考虑做多",
+            "distance_chars": 1,
+            "sentence_index": 93,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+            "distance_chars": 0,
+            "sentence_index": 94,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "asset": [
+          {
+            "quote": "先确认NQ、ES或YM中哪一个没有完成其他两个市场已经完成的卖方流动性",
+            "distance_chars": 127,
+            "sentence_index": 102,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "周线或日内区间有重叠",
+            "distance_chars": 612,
+            "sentence_index": 53,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "missing field",
+      "reason": "Timeframe 'weekly' comes from '周线或日内区间有重叠' (612), which names both weekly and intraday/daily; the strict same-trade check rejects the ambiguity. Asset quote lists NQ, ES or YM (127), three markets; old record kept NQ/ES. Entry '才有理由考虑做多' (1) is conditional and vague; stop (0) is a valid long stop. No exit or target.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "13a0a9be2ad2e77f",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        },
+        {
+          "claim_id": "8649d51a48003af7",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "7a45881e132db95b",
+      "source_id": "ac5695de85a7b8dd",
+      "source_title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/ac5695de85a7b8dd.json",
+      "claim_sentence": "用低周期结构确认进场",
+      "claim_sentence_index": 88,
+      "claim_sentence_span": [
+        1571,
+        1581
+      ],
+      "old_fields": {
+        "assets": [
+          "NQ",
+          "ES"
+        ],
+        "timeframe": "weekly",
+        "direction": null,
+        "entry": "不是单独的入场信号 用低周期结构确认进场",
+        "exit": null,
+        "stop": "止损应放在导致判断失效的摆动低点或价格反应区之外 止损放在使看跌假设失效的摆动高点或价格反应区之外",
+        "target": null,
+        "context_fill_parts": [
+          "stop",
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          547,
+          2629
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "不是单独的入场信号",
+            "distance_chars": 6,
+            "sentence_index": 86,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "用低周期结构确认进场",
+            "distance_chars": 0,
+            "sentence_index": 88,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+            "distance_chars": 74,
+            "sentence_index": 94,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "止损放在使看跌假设失效的摆动高点或价格反应区之外",
+            "distance_chars": 341,
+            "sentence_index": 107,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "先确认NQ、ES或YM中哪一个没有完成其他两个市场已经完成的卖方流动性",
+            "distance_chars": 225,
+            "sentence_index": 102,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "周线或日内区间有重叠",
+            "distance_chars": 528,
+            "sentence_index": 53,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "field from another trade",
+      "reason": "Entry combines a negation ('not a standalone entry signal', 6) and a vague instruction (0). Stop combines the long stop (74) and the opposite short stop (341). Asset quote lists NQ, ES or YM (225); timeframe '周线或日内' is ambiguous (528); no exit or target.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "13a0a9be2ad2e77f",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "ea15245325a74695",
+      "source_id": "ac5695de85a7b8dd",
+      "source_title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/ac5695de85a7b8dd.json",
+      "claim_sentence": "必要时再等回踩FVG或订单块",
+      "claim_sentence_index": 91,
+      "claim_sentence_span": [
+        1615,
+        1629
+      ],
+      "old_fields": {
+        "assets": [
+          "NQ",
+          "ES"
+        ],
+        "timeframe": "weekly",
+        "direction": "long",
+        "entry": "用低周期结构确认进场 才有理由考虑做多",
+        "exit": null,
+        "stop": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+        "target": null,
+        "context_fill_parts": [
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          571,
+          2679
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "用低周期结构确认进场",
+            "distance_chars": 34,
+            "sentence_index": 88,
+            "in_new_1500_window": false,
+            "window": null
+          },
+          {
+            "quote": "才有理由考虑做多",
+            "distance_chars": 17,
+            "sentence_index": 93,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+            "distance_chars": 26,
+            "sentence_index": 94,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "asset": [
+          {
+            "quote": "先确认NQ、ES或YM中哪一个没有完成其他两个市场已经完成的卖方流动性",
+            "distance_chars": 177,
+            "sentence_index": 102,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "周线或日内区间有重叠",
+            "distance_chars": 572,
+            "sentence_index": 53,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "missing field",
+      "reason": "Timeframe 'weekly' comes from '周线或日内区间有重叠' (572), ambiguous between weekly and intraday/daily. Asset quote lists NQ, ES or YM (177). Entry combines two vague clauses (34 and 17); stop (26) is a valid long stop; no exit or target.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "13a0a9be2ad2e77f",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        },
+        {
+          "claim_id": "8649d51a48003af7",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "f9a09c7af7ab89d5",
+      "source_id": "ac5695de85a7b8dd",
+      "source_title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+      "channel": "Laofeng Trading",
+      "source_path": "data/blog/laofeng-trading/ac5695de85a7b8dd.json",
+      "claim_sentence": "不在刚进入溢价时提前做空",
+      "claim_sentence_index": 106,
+      "claim_sentence_span": [
+        1907,
+        1919
+      ],
+      "old_fields": {
+        "assets": [
+          "NQ",
+          "ES"
+        ],
+        "timeframe": "weekly",
+        "direction": "short",
+        "entry": "不在刚进入溢价时提前做空",
+        "exit": null,
+        "stop": "止损放在使看跌假设失效的摆动高点或价格反应区之外",
+        "target": null,
+        "context_fill_parts": [
+          "asset",
+          "timeframe"
+        ],
+        "context_fill_range": [
+          844,
+          2980
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "不在刚进入溢价时提前做空",
+            "distance_chars": 0,
+            "sentence_index": 106,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          }
+        ],
+        "stop": [
+          {
+            "quote": "止损放在使看跌假设失效的摆动高点或价格反应区之外",
+            "distance_chars": 3,
+            "sentence_index": 107,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "固定比较对象：把NQ、ES和YM放在同一时间框架",
+            "distance_chars": 179,
+            "sentence_index": 117,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "周线或日内区间有重叠",
+            "distance_chars": 864,
+            "sentence_index": 53,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "other",
+      "reason": "Entry is negated ('do not short early on entering premium'). Timeframe 'weekly' is at 864 chars (>750) and '周线或日内' is ambiguous. Asset quote is the general comparison instruction listing NQ, ES and YM (179), not one trade asset. Stop (3) is a valid short stop; no exit or target.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "da86bee7ff62c235",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        },
+        {
+          "claim_id": "490a29277acbf188",
+          "testability": "not_testable",
+          "reason": "No asset and no timeframe named; cannot map the rule to market data."
+        }
+      ]
+    },
+    {
+      "claim_id": "15c845217dff2ee2",
+      "source_id": "da1ca5be1c473458",
+      "source_title": "艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%",
+      "channel": "美股大数据",
+      "source_path": "data/blog/stockwe/da1ca5be1c473458.json",
+      "claim_sentence": "平均目标价为393.96美元",
+      "claim_sentence_index": 108,
+      "claim_sentence_span": [
+        1811,
+        1825
+      ],
+      "old_fields": {
+        "assets": [
+          "GOOGL"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "entry": "54位分析师对Alphabet股票给出的综合评级为“强力买入”",
+        "exit": "平均目标价为393.96美元 分析师给出的最高目标价为515美元",
+        "stop": null,
+        "target": "平均目标价为393.96美元 分析师给出的最高目标价为515美元",
+        "context_fill_parts": [
+          "timeframe"
+        ],
+        "context_fill_range": [
+          744,
+          2459
+        ]
+      },
+      "field_quotes": {
+        "entry": [
+          {
+            "quote": "54位分析师对Alphabet股票给出的综合评级为“强力买入”",
+            "distance_chars": 1,
+            "sentence_index": 107,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "exit": [
+          {
+            "quote": "平均目标价为393.96美元",
+            "distance_chars": 0,
+            "sentence_index": 108,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          },
+          {
+            "quote": "分析师给出的最高目标价为515美元",
+            "distance_chars": 34,
+            "sentence_index": 111,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "target": [
+          {
+            "quote": "平均目标价为393.96美元",
+            "distance_chars": 0,
+            "sentence_index": 108,
+            "in_new_1500_window": true,
+            "window": "claim_sentence"
+          },
+          {
+            "quote": "分析师给出的最高目标价为515美元",
+            "distance_chars": 34,
+            "sentence_index": 111,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ],
+        "asset": [
+          {
+            "quote": "华尔街对Alphabet整体仍持乐观态度",
+            "distance_chars": 47,
+            "sentence_index": 105,
+            "in_new_1500_window": true,
+            "window": "paragraph"
+          }
+        ],
+        "timeframe": [
+          {
+            "quote": "每天处理海量股票数据：挖掘潜力大牛股",
+            "distance_chars": 546,
+            "sentence_index": 140,
+            "in_new_1500_window": false,
+            "window": null
+          }
+        ]
+      },
+      "verdict": "not_testable",
+      "strict_check_failed": "no exit",
+      "reason": "Claim is an analyst rating and price target, not an executable trade. Exit/target quote is average target $393.96 and highest target $515 (0/34), not an exit rule; no stop. 'daily' comes from promotional '每天处理海量股票数据' at 546, not a chart timeframe. New extractor: partly_testable missing timeframe.",
+      "passes_new_window": false,
+      "matching_current_claims": [
+        {
+          "claim_id": "d29e53dd717baca3",
+          "testability": "partly_testable",
+          "reason": "Missing: timeframe."
+        }
+      ]
+    }
+  ]
+}
