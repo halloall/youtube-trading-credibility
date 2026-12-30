@@ -48,6 +48,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="report view: testable shows testable + partly_testable only; all shows every claim",
     )
     parser.add_argument("--force", action="store_true", help="reprocess already processed sources")
+    parser.add_argument(
+        "--window",
+        default="strict",
+        choices=["strict", "block"],
+        help="written-post field window: strict (default) or block (3,000-char trade block)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="extract but do not write files")
     parser.add_argument(
         "--report", action="store_true", help="print counts per channel and per testability and exit"
@@ -96,6 +102,7 @@ def main(argv: list[str] | None = None) -> int:
             data_dir=args.data_dir,
             sources_file=args.sources_file,
             config_path=args.sources_config or None,
+            window=args.window,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)

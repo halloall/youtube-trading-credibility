@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-30T15:43:08Z",
+  "window": "block_3000",
+  "block_max_chars": 3000,
+  "scope": {
+    "written_source_types": [
+      "blog",
+      "post",
+      "telegram"
+    ],
+    "processed_written_sources": 1432,
+    "blog_index_rows": 3001,
+    "blog_index_nonempty": 3001,
+    "written_posts_scanned": 3001,
+    "processed_written_posts_scanned": 1432,
+    "unprocessed_written_posts_scanned": 1569,
+    "block_rows": 0,
+    "block_testable": 0,
+    "block_partly_testable": 0,
+    "block_not_testable": 0,
+    "by_channel": {}
+  },
+  "strict": {
+    "before": {
+      "written_claims": 6472,
+      "testable": 202,
+      "partly_testable": 2258,
+      "not_testable": 4012,
+      "index_testable_all_claims": 821
+    },
+    "after": {
+      "written_claims": 6472,
+      "strict_written_claims": 6472,
+      "block_written_claims": 0,
+      "testable": 821,
+      "strict_written_testable": 202,
+      "block_written_testable": 0,
+      "index_testable_all_claims": 821
+    },
+    "existing_written_claims_labeled_strict": 6472,
+    "existing_written_claims_already_labeled": 0,
+    "missing_claim_files": 0,
+    "strict_claims_unchanged": true,
+    "strict_window_changed": false
+  },
+  "block_window": {
+    "new_rows": 0,
+    "new_testable": 0,
+    "new_partly_testable": 0,
+    "new_not_testable": 0,
+    "overlap_pass_strict": 0,
+    "spot_check_rows": 0,
+    "spot_check": [],
+    "spot_check_note": "No block-window claim is testable, so there are no qualifying rows to spot-check; the block window added no rows."
+  },
+  "specs_backtests_scorecards_site_changed": false,
+  "paid_spend": 0,
+  "note": "Strict window, thresholds, caps, costs and non-block claims are unchanged. Block window is an independent new-row pass; fewer than 10 testable block claims means no specs, backtests, scorecards or site rebuild."
+}

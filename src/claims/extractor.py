@@ -1690,6 +1690,7 @@ def _fill_missing_from_context(
     claim_sentence: str,
     prose: bool,
     claim_quote: str | None = None,
+    fill_exit_separately: bool = False,
 ) -> tuple[
     list[str],
     str | None,
@@ -1768,8 +1769,13 @@ def _fill_missing_from_context(
                 candidates["stop"].append(
                     (distance_chars, side_index, sentence, ran, window)
                 )
-            if not analysis.get("has_target_or_exit") and ran.get("has_target_or_exit") and ran.get("target_normalised"):
-                if ran.get("has_target"):
+            exit_missing = (
+                not analysis.get("has_exit")
+                if fill_exit_separately
+                else not analysis.get("has_target_or_exit")
+            )
+            if exit_missing and ran.get("has_target_or_exit") and ran.get("target_normalised"):
+                if not analysis.get("has_target_or_exit") and ran.get("has_target"):
                     candidates["target"].append(
                         (distance_chars, side_index, sentence, ran, window)
                     )
@@ -1922,18 +1928,29 @@ def _fill_missing_from_context(
     target_pick = _pick_context_candidate(candidates["target"], "target")
     exit_pick = _pick_context_candidate(candidates["exit"], "exit")
     if target_pick is not None or exit_pick is not None:
+        direct_target = bool(
+            fill_exit_separately
+            and target_pick is None
+            and analysis.get("has_target")
+            and analysis.get("target_normalised")
+        )
         analysis["has_target_or_exit"] = True
-        analysis["has_target"] = target_pick is not None
-        analysis["has_exit"] = exit_pick is not None
+        analysis["has_exit"] = exit_pick is not None or bool(analysis.get("has_exit"))
         if target_pick is not None:
             _, _, sentence, ran, _window = target_pick
+            analysis["has_target"] = True
             analysis["target_rule"] = sentence
             record("target", "target_rule", sentence)
             analysis["target_normalised"] = ran.get("target_normalised")
+        elif direct_target:
+            analysis["has_target"] = True
+        else:
+            analysis["has_target"] = False
         if exit_pick is not None:
             _, _, sentence, ran, _window = exit_pick
+            analysis["has_exit"] = True
             analysis["exit_rule"] = sentence
-            if target_pick is None:
+            if target_pick is None and not direct_target:
                 analysis["target_normalised"] = ran.get("target_normalised")
             record("exit", "exit_rule", sentence)
 
@@ -1974,6 +1991,7 @@ def _claim_from_window(
     claim_sentence: str | None = None,
     before_context: list[str] | None = None,
     after_context: list[str] | None = None,
+    block_mode: bool = False,
 ) -> dict[str, Any]:
     rule_sentence = (
         claim_sentence
@@ -2053,6 +2071,7 @@ def _claim_from_window(
             claim_sentence=rule_sentence,
             prose=prose,
             claim_quote=quoted_text,
+            fill_exit_separately=block_mode,
         )
         for key, value in context_sources.items():
             field_sources[key] = value
@@ -2080,7 +2099,7 @@ def _claim_from_window(
     elif field_source is None and header_tf and timeframe == header_tf:
         field_source = "post_header"
 
-    reviewed = get_reviewed_fill(
+    reviewed = None if block_mode else get_reviewed_fill(
         str(meta.get("channel") or ""), str(meta.get("source_id") or ""), quoted_text
     )
     reviewed_field = str(reviewed.get("field")) if reviewed else None
@@ -2228,6 +2247,8 @@ def _claim_from_window(
         "extractor_version": EXTRACTOR_VERSION,
         "review": "needs_human",
     }
+    if claim["source_type"] in {"blog", "telegram", "post"}:
+        claim["field_window"] = "block" if block_mode else "strict"
     confidence, testability, reason = _score_claim(claim)
     claim["confidence"] = confidence
     claim["testability"] = testability
@@ -2262,12 +2283,19 @@ def extract_claims(
     meta: dict[str, Any],
     *,
     min_confidence: float = 0.0,
+    field_window: str = "strict",
 ) -> list[dict[str, Any]]:
     """Extract candidate claims from one transcript or post.
 
     ``meta`` must provide channel, channel_id, source_type, source_id,
-    source_url, published_at, title and language.
+    source_url, published_at, title and language. ``field_window`` defaults
+    to the unchanged strict window; ``block`` runs the separate 3,000-char
+    written-post block window and returns only its new block claims.
     """
+    if field_window not in ("strict", "block"):
+        raise ValueError(f"unknown field window: {field_window}")
+    if field_window == "block":
+        return extract_block_claims(text, meta, min_confidence=min_confidence)
     sentences = split_sentences(text)
     claims: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
@@ -2313,3 +2341,15 @@ def extract_claims(
         if errors:
             raise ValueError(f"merged claim failed schema validation: {errors[:3]}")
     return merged
+
+
+def extract_block_claims(
+    text: str,
+    meta: dict[str, Any],
+    *,
+    min_confidence: float = 0.0,
+) -> list[dict[str, Any]]:
+    """Extract written-post claims using the labelled 3,000-char block window."""
+    from .block_window import extract_block_claims as _extract_block_claims
+
+    return _extract_block_claims(text, meta, min_confidence=min_confidence)

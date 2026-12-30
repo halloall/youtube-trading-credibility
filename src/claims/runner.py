@@ -14,7 +14,7 @@ from typing import Any, Iterator
 from youtube.quality import flags_for_video, load_quality_flags
 from youtube.util import to_utc_iso, utcnow_iso
 
-from .extractor import EXTRACTOR_VERSION, extract_claims
+from .extractor import EXTRACTOR_VERSION, extract_block_claims, extract_claims
 from .schema import validate_claim
 from .storage import (
     build_manifest,
@@ -316,9 +316,12 @@ def run_extract(
     sources_file: str | Path | None = "data/youtube/sources.yaml",
     config_path: str | Path | None = DEFAULT_SCAN_CONFIG,
     now: str | None = None,
+    window: str = "strict",
 ) -> dict[str, Any]:
     if source not in ("youtube", "blog", "all"):
         raise ValueError(f"unknown source: {source}")
+    if window not in ("strict", "block"):
+        raise ValueError(f"unknown window: {window}")
     data_dir = Path(data_dir)
     timestamp = now or utcnow_iso()
     config = load_scan_config(config_path)
@@ -331,6 +334,12 @@ def run_extract(
         config_path=config_path,
         source_ids=wanted_ids or None,
     )
+    if window == "block":
+        sources = [
+            src
+            for src in sources
+            if str((src.get("meta") or {}).get("source_type") or "") != "video"
+        ]
     quality_flags = load_quality_flags(data_dir / "youtube")
 
     index_rows = load_index(data_dir)
@@ -401,12 +410,17 @@ def run_extract(
         processed_this_run += 1
         channel_slug = src["channel_slug"]
 
+        previous_processed: dict[str, Any] = {}
         removed_for_source: list[str] = []
         if force:
+            if window == "block":
+                previous_processed = dict(processed_sources.get(key) or {})
             kept_rows: list[dict[str, Any]] = []
             for row in index_rows:
                 row_key = source_key(str(row.get("source_type") or ""), str(row.get("source_id") or ""))
-                if row_key == key:
+                if row_key == key and not (
+                    window == "block" and row.get("field_window") != "block"
+                ):
                     claim_id = str(row.get("claim_id") or "")
                     removed_for_source.append(claim_id)
                     existing_ids.discard(claim_id)
@@ -419,11 +433,18 @@ def run_extract(
             if not dry_run:
                 counters["claims_removed"] += len(removed_for_source)
 
-        claims = extract_claims(
-            src["text"],
-            meta,
-            min_confidence=float(min_confidence),
-        )
+        if window == "block":
+            claims = extract_block_claims(
+                src["text"],
+                meta,
+                min_confidence=float(min_confidence),
+            )
+        else:
+            claims = extract_claims(
+                src["text"],
+                meta,
+                min_confidence=float(min_confidence),
+            )
         if any(flag in video_flags for flag in ("too_short", "truncated")):
             for claim in claims:
                 confidence = round(max(0.0, float(claim.get("confidence") or 0.0) - 0.2), 2)
@@ -455,17 +476,34 @@ def run_extract(
         counters["sources_processed"] += 1
 
         if not dry_run:
-            processed_sources[key] = {
-                "source_type": meta["source_type"],
-                "source_id": meta["source_id"],
-                "channel_slug": channel_slug,
-                "channel": meta["channel"],
-                "claims": written_for_source,
-                "duplicates": duplicates_for_source,
-                "processed_at": timestamp,
-                "extractor_version": EXTRACTOR_VERSION,
-                "quality_flags": video_flags,
-            }
+            if window == "block":
+                prior_claims = int(previous_processed.get("claims") or 0)
+                prior_duplicates = int(previous_processed.get("duplicates") or 0)
+                prior_block = int(previous_processed.get("block_claims") or 0)
+                processed_sources[key] = {
+                    "source_type": meta["source_type"],
+                    "source_id": meta["source_id"],
+                    "channel_slug": channel_slug,
+                    "channel": meta["channel"],
+                    "claims": prior_claims + written_for_source,
+                    "duplicates": prior_duplicates + duplicates_for_source,
+                    "block_claims": prior_block + written_for_source,
+                    "processed_at": timestamp,
+                    "extractor_version": EXTRACTOR_VERSION,
+                    "quality_flags": video_flags,
+                }
+            else:
+                processed_sources[key] = {
+                    "source_type": meta["source_type"],
+                    "source_id": meta["source_id"],
+                    "channel_slug": channel_slug,
+                    "channel": meta["channel"],
+                    "claims": written_for_source,
+                    "duplicates": duplicates_for_source,
+                    "processed_at": timestamp,
+                    "extractor_version": EXTRACTOR_VERSION,
+                    "quality_flags": video_flags,
+                }
 
     last_run = {
         "at": timestamp,
@@ -478,6 +516,8 @@ def run_extract(
         "dry_run": bool(dry_run),
         **counters,
     }
+    if window != "strict":
+        last_run["window"] = window
 
     if not dry_run:
         save_index(data_dir, index_rows)

@@ -121,6 +121,7 @@ def export_claims_parquet(
             ("confidence", pa.float64()),
             ("extractor", pa.string()),
             ("extractor_version", pa.string()),
+            ("field_window", pa.string()),
             ("review", pa.string()),
         ]
     )
@@ -202,6 +203,7 @@ def export_claims_parquet(
             "confidence": [as_float(r.get("confidence")) for r in rows],
             "extractor": [r.get("extractor") for r in rows],
             "extractor_version": [r.get("extractor_version") for r in rows],
+            "field_window": [r.get("field_window") for r in rows],
             "review": [r.get("review") for r in rows],
         },
         schema=schema,

@@ -61,6 +61,7 @@ CLAIM_FIELDS = (
     "extractor",
     "extractor_version",
     "review",
+    "field_window",
 )
 
 # Light index row: every claim field except the heavy quoted_text/context,
@@ -99,6 +100,17 @@ def validate_claim(claim: dict[str, Any], schema: dict[str, Any] | None = None) 
     jsonschema dependency is needed.
     """
     schema = schema or load_schema()
+    # ``field_window`` is written-post metadata added by the block-window
+    # pass. The shared schema file is kept unchanged, so accept this one
+    # optional label here when validating claims.
+    props = schema.get("properties")
+    if isinstance(props, dict) and "field_window" not in props and schema.get("additionalProperties") is False:
+        schema = dict(schema)
+        schema["properties"] = dict(props)
+        schema["properties"]["field_window"] = {
+            "type": ["string", "null"],
+            "enum": ["strict", "block", None],
+        }
     errors: list[str] = []
 
     def walk(value: Any, node: dict[str, Any], path: str) -> None:
