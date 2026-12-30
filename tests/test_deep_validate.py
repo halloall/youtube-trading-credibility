@@ -9,10 +9,13 @@ import numpy as np
 import pandas as pd
 
 from marketdb.deepcheck import (
+    close_only_report,
     daily_coverage_report,
     daily_jump_report,
+    daily_market,
     duplicate_report,
     expected_intraday_grid,
+    intraday_market,
     overlap_report,
     ohlc_report,
     status,
@@ -227,3 +230,56 @@ def test_sample_intraday_5m_spy_passes_hard_checks():
     assert entry["grid"]["trading_days_covered"] == 2
     # 2026-12-24 half day is short in the sample (40 of 42 grid bars)
     assert entry["grid"]["missing_bars"] == 2
+
+
+def test_market_classes_for_daily_and_intraday():
+    assert daily_market("BTC-USD") == "crypto"
+    assert daily_market("XRP") == "crypto"
+    assert daily_market("DXY") == "other"
+    assert daily_market("EURUSD") == "other"
+    assert daily_market("AAPL") == "equity"
+    assert intraday_market("ETH-USD") == "crypto"
+    assert intraday_market("NQ") == "futures"
+    assert intraday_market("IWM") == "equity"
+
+
+def test_close_only_report_counts_pre2000_and_zero_volume():
+    df = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["1999-12-30", "1999-12-31", "2000-01-03", "2026-12-28"]),
+            "open": [1.0, 2.0, 3.0, 4.0],
+            "high": [1.0, 5.0, 3.0, 6.0],
+            "low": [1.0, 1.0, 3.0, 2.0],
+            "close": [1.0, 4.0, 3.0, 7.0],
+            "volume": [0, 100, 0, 50],
+        }
+    )
+    rep = close_only_report(df)
+    assert rep["rows"] == 4
+    assert rep["rows_close_only"] == 2  # 1999-12-30 and 2000-01-03
+    assert rep["rows_before_2000"] == 2
+    assert rep["rows_close_only_before_2000"] == 1
+    assert rep["rows_close_only_before_2000_zero_volume"] == 1
+    assert rep["first_close_only_before_2000"] == "1999-12-30"
+    assert rep["last_close_only_before_2000"] == "1999-12-30"
+    assert close_only_report(pd.DataFrame({"open": [1.0]}))["rows"] == 0
+
+
+def test_futures_grid_skips_nyse_calendar():
+    ts = pd.date_range("2026-12-28 15:00", periods=5, freq="5min", tz="UTC")
+    rep = expected_intraday_grid(ts, "5m", market="futures")
+    assert rep["calendar_skipped"] is True
+    assert rep["expected_bars"] is None
+    assert rep["missing_bars"] is None
+    assert rep["off_grid_bars"] == 0
+
+
+def test_1h_equity_grid_aligns_to_session_open():
+    ts = pd.date_range("2026-12-24 14:30", periods=4, freq="1h", tz="UTC")  # 4 bars on a half day
+    rep = expected_intraday_grid(ts, "1h")
+    assert rep["expected_bars"] == 4
+    assert rep["missing_bars"] == 0
+    assert rep["off_grid_bars"] == 0
+    assert rep["trading_days_covered"] == 1
+    bad = expected_intraday_grid(pd.DatetimeIndex([pd.Timestamp("2026-12-24 15:00", tz="UTC")]), "1h")
+    assert bad["off_grid_bars"] == 1

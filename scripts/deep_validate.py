@@ -24,10 +24,13 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from marketdb.deepcheck import (  # noqa: E402
     HLE_RUN_WARN,
+    close_only_report,
     daily_coverage_report,
     daily_jump_report,
+    daily_market,
     duplicate_report,
     expected_intraday_grid,
+    intraday_market,
     ohlc_report,
     overlap_report,
     status,
@@ -35,8 +38,7 @@ from marketdb.deepcheck import (  # noqa: E402
 )
 from marketdb.storage import DAILY_COLUMNS, INTRADAY_COLUMNS, read_parquet  # noqa: E402
 
-MARKETS = {"BTC-USD": "crypto"}
-INTERVALS = {"1m": "1m", "5m": "5m"}
+INTERVALS = {"1m", "5m", "15m", "1h", "4h"}
 
 
 def check_frame(df: pd.DataFrame, market: str) -> dict:
@@ -53,18 +55,23 @@ def check_frame(df: pd.DataFrame, market: str) -> dict:
 
 
 def evaluate_daily(df: pd.DataFrame, ticker: str) -> dict:
-    market = MARKETS.get(ticker, "equity")
+    market = daily_market(ticker)
     key = "date"
     dup = duplicate_report(df, key, "ticker")
     tz = timezone_report(df, key)
     shared = check_frame(df, market)
     cov = daily_coverage_report(df["date"], ticker)
     jumps = daily_jump_report(df)
+    close_only = close_only_report(df)
     checks = dict(shared["checks"])
     checks["duplicates"] = status(dup["duplicate_timestamps"] == 0 and dup["duplicate_symbol_timestamp"] == 0)
     checks["monotonic_time"] = status(bool(tz["monotonic"]))
-    checks["calendar_anomalies"] = status(cov["non_session_dates"] == 0) if market == "equity" else "PASS"
-    checks["session_coverage"] = status(cov["missing_sessions"] == 0, warn=True)
+    if market in ("equity", "crypto"):
+        checks["calendar_anomalies"] = status(cov["non_session_dates"] == 0)
+        checks["session_coverage"] = status(cov["missing_sessions"] == 0, warn=True)
+    else:
+        checks["calendar_anomalies"] = "n/a"
+        checks["session_coverage"] = "n/a"
     checks["outlier_jumps_splits"] = status(jumps["unexplained"] == 0, warn=True)
     return {
         "ticker": ticker,
@@ -76,13 +83,14 @@ def evaluate_daily(df: pd.DataFrame, ticker: str) -> dict:
         "timezone": tz,
         "coverage": cov,
         "jumps": jumps,
+        "close_only": close_only,
         "ohlc": shared["ohlc"],
         "checks": checks,
     }
 
 
 def evaluate_intraday(df: pd.DataFrame, interval: str, symbol: str, calendar_name: str = "XNYS") -> dict:
-    market = MARKETS.get(symbol, "equity")
+    market = intraday_market(symbol)
     dup = duplicate_report(df, "timestamp", "symbol")
     tz = timezone_report(df, "timestamp")
     shared = check_frame(df, market)
@@ -93,10 +101,16 @@ def evaluate_intraday(df: pd.DataFrame, interval: str, symbol: str, calendar_nam
     checks["duplicates"] = status(dup["duplicate_timestamps"] == 0 and dup["duplicate_symbol_timestamp"] == 0)
     checks["monotonic_time"] = status(bool(tz["monotonic"]))
     checks["timezone_utc"] = status(bool(tz["tz_aware_utc"]) and tz["naive_timestamps"] == 0 and tz["null_timestamps"] == 0 and bool(tz["dst_safe"]))
-    checks["calendar_anomalies"] = status(grid["outside_session_bars"] == 0 and grid["holiday_bars"] == 0 and grid["off_grid_bars"] == 0) if market == "equity" else "PASS"
-    checks["grid_alignment"] = status(grid["off_grid_bars"] == 0)
-    checks["session_coverage"] = status(grid["trading_days_missing"] in (0, None), warn=True)
-    checks["gaps"] = status(grid["missing_bars"] == 0, warn=True)
+    if market == "futures":
+        checks["calendar_anomalies"] = "n/a"
+        checks["grid_alignment"] = "n/a"
+        checks["session_coverage"] = "n/a"
+        checks["gaps"] = "n/a"
+    else:
+        checks["calendar_anomalies"] = status(grid["outside_session_bars"] == 0 and grid["holiday_bars"] == 0 and grid["off_grid_bars"] == 0) if market == "equity" else "PASS"
+        checks["grid_alignment"] = status(grid["off_grid_bars"] == 0)
+        checks["session_coverage"] = status(grid["trading_days_missing"] in (0, None), warn=True)
+        checks["gaps"] = status(grid["missing_bars"] == 0, warn=True)
     checks["outlier_jumps"] = status(jumps25 == 0, warn=True)
     return {
         "symbol": symbol,
@@ -115,7 +129,7 @@ def evaluate_intraday(df: pd.DataFrame, interval: str, symbol: str, calendar_nam
 def add_overlap(entry: dict, daily_df: pd.DataFrame | None, intraday_df: pd.DataFrame, symbol: str) -> None:
     if daily_df is None:
         return
-    market = MARKETS.get(symbol, "equity")
+    market = "crypto" if intraday_market(symbol) == "crypto" else "equity"
     rep = overlap_report(daily_df, intraday_df, market=market)
     entry["overlap"] = rep
     entry["checks"]["daily_intraday_overlap"] = status(rep["common_days"] == 0 or rep["days_disagree_over_1pct"] == 0, warn=True)
@@ -189,16 +203,25 @@ def run(root: Path, calendar_name: str = "XNYS") -> dict:
             "tickers_with_long_flat_runs": sum(1 for e in daily_entries if "ohlc" in e and e["ohlc"]["longest_high_equals_low_run"] >= HLE_RUN_WARN),
             "worst_flat_run": max((e["ohlc"]["longest_high_equals_low_run"] for e in daily_entries if "ohlc" in e), default=0),
             "non_session_dates": sum(e["coverage"]["non_session_dates"] for e in daily_entries if "coverage" in e),
-            "tickers_with_missing_sessions": sum(1 for e in daily_entries if e.get("coverage", {}).get("missing_sessions", 0) > 0),
-            "tickers_with_no_gaps": sum(1 for e in daily_entries if e.get("coverage", {}).get("missing_sessions", 0) == 0),
+            "tickers_with_missing_sessions": sum(1 for e in daily_entries if e.get("market") == "equity" and e.get("coverage", {}).get("missing_sessions", 0) > 0),
+            "tickers_with_no_gaps": sum(1 for e in daily_entries if e.get("market") == "equity" and e.get("coverage", {}).get("missing_sessions", 0) == 0),
             "jumps_over_25pct": sum(j["jumps_over_25pct"] for j in jumps),
             "split_explained": sum(j["split_explained"] for j in jumps),
             "unexplained_jumps": sum(j["unexplained"] for j in jumps),
             "calendar_limited_tickers": sum(1 for e in daily_entries if e.get("coverage", {}).get("calendar_limited")),
+            "rows_before_2000": sum(e.get("close_only", {}).get("rows_before_2000", 0) for e in daily_entries),
+            "close_only_rows": sum(e.get("close_only", {}).get("rows_close_only", 0) for e in daily_entries),
+            "close_only_rows_before_2000": sum(e.get("close_only", {}).get("rows_close_only_before_2000", 0) for e in daily_entries),
+            "close_only_rows_before_2000_zero_volume": sum(e.get("close_only", {}).get("rows_close_only_before_2000_zero_volume", 0) for e in daily_entries),
+            "close_only_tickers_before_2000": sum(1 for e in daily_entries if e.get("close_only", {}).get("rows_close_only_before_2000", 0) > 0),
+            "other_daily_tickers": [e["ticker"] for e in daily_entries if e.get("market") == "other"],
+            "crypto_daily_tickers": sum(1 for e in daily_entries if e.get("market") == "crypto"),
         }
-        # union of dates checked against the calendar
+        # union of dates checked against the calendar (NYSE equities only)
         union_dates: set[str] = set()
-        for df in daily_frames.values():
+        for ticker, df in daily_frames.items():
+            if daily_market(ticker) != "equity":
+                continue
             union_dates.update(pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d"))
         union_cov = daily_coverage_report(pd.to_datetime(sorted(union_dates)), "MARKET")
         summary["union_expected_sessions"] = union_cov["expected_sessions"]
@@ -210,12 +233,13 @@ def run(root: Path, calendar_name: str = "XNYS") -> dict:
         report["symbols"]["daily_us_stocks"] = daily_entries
         notes = [
             f"calendar={calendar_name}; exchange_calendars starts {union_cov.get('calendar_first_session')}; {summary['calendar_limited_tickers']} tickers have history before that and are counted for sessions inside the calendar range only",
-            "BTC-USD is 24/7 and is excluded from NYSE session checks",
+            f"crypto daily series ({summary['crypto_daily_tickers']}) are 24/7 and excluded from NYSE session checks; FX/index series ({', '.join(summary['other_daily_tickers'])}) also skip the NYSE calendar",
             f"flat high==low rows total {summary['high_equals_low']}; {summary['tickers_with_long_flat_runs']} tickers have runs >= {HLE_RUN_WARN} (old Yahoo close-only history)",
             f"jumps > 25%: {summary['jumps_over_25pct']} total, {summary['split_explained']} explained by adj_close factor (splits), {summary['unexplained_jumps']} unexplained",
+            f"close-only rows before 2000 (open=high=low=close, kept unchanged, usable for close/adj_close rules only): {summary['close_only_rows_before_2000']} in {summary['close_only_tickers_before_2000']} tickers ({summary['close_only_rows_before_2000_zero_volume']} with zero volume)",
         ]
         print_block("daily_us_stocks", agg, total_rows, first or "-", last or "-", notes)
-        for k in ("duplicate_timestamps", "duplicate_symbol_timestamp", "high_below_open_close", "low_above_open_close", "high_below_low", "nonpositive_prices", "negative_volume", "zero_volume", "high_equals_low", "non_session_dates", "tickers_with_long_flat_runs", "worst_flat_run", "jumps_over_25pct", "split_explained", "unexplained_jumps", "tickers_with_missing_sessions", "union_expected_sessions", "union_sessions_covered", "union_missing_sessions"):
+        for k in ("duplicate_timestamps", "duplicate_symbol_timestamp", "high_below_open_close", "low_above_open_close", "high_below_low", "nonpositive_prices", "negative_volume", "zero_volume", "high_equals_low", "non_session_dates", "tickers_with_long_flat_runs", "worst_flat_run", "jumps_over_25pct", "split_explained", "unexplained_jumps", "tickers_with_missing_sessions", "union_expected_sessions", "union_sessions_covered", "union_missing_sessions", "rows_before_2000", "close_only_rows", "close_only_rows_before_2000", "close_only_rows_before_2000_zero_volume"):
             print(f"  {k}={summary[k]}")
 
     # ---- intraday full datasets ----
@@ -239,11 +263,14 @@ def run(root: Path, calendar_name: str = "XNYS") -> dict:
             entry = evaluate_intraday(df, interval, symbol, calendar_name)
             entry["checks"]["schema"] = status(list(df.columns) == INTRADAY_COLUMNS and str(schema.field("timestamp").type).startswith("timestamp[ms"))
             entry["checks"]["symbol_column"] = status(set(df["symbol"].unique()) == {symbol})
-            add_overlap(entry, daily_frames.get(symbol), df, symbol)
+            if interval in ("1m", "5m"):
+                add_overlap(entry, daily_frames.get(symbol), df, symbol)
             report["datasets"][key] = entry
             g = entry["grid"]
             notes = []
-            if entry["market"] == "equity":
+            if entry["market"] == "futures":
+                notes.append("futures series (CME hours): NYSE calendar, session-grid and gap checks not applied; schema, duplicates, timezone, OHLC, volume and jump checks applied")
+            elif entry["market"] == "equity":
                 notes.append(f"calendar={calendar_name}; sessions expected={g['trading_days_expected']} covered={g['trading_days_covered']} missing={g['trading_days_missing']}")
                 notes.append(f"bars expected={g['expected_bars']} in grid={g['bars_in_grid']} outside session={g['outside_session_bars']} holiday={g['holiday_bars']} off-grid={g['off_grid_bars']}")
                 notes.append(f"missing bars on trading-day grid={g['missing_bars']} gap runs={g['gap_runs']} longest gap={g['longest_gap_bars']} bars ({g['longest_gap_hours']} h from {g['longest_gap_start']})")

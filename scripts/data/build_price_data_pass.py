@@ -91,16 +91,32 @@ def _syncster_regular_bars(df: pd.DataFrame, rule: str) -> pd.DataFrame:
     reg["local"] = local[mask].dt.tz_localize(None)
     reg = reg.set_index("local")
     frames = []
-    for _day, daydf in reg.groupby(reg.index.date):
-        agg = daydf.resample(rule, label="left", closed="left", origin="start_day").agg(
+    for day, daydf in reg.groupby(reg.index.date):
+        origin = pd.Timestamp(f"{day} 09:30:00")
+        agg = daydf.resample(rule, label="left", closed="left", origin=origin).agg(
             {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
         )
-        count = daydf["open"].resample(rule, label="left", closed="left", origin="start_day").count()
+        count = daydf["open"].resample(rule, label="left", closed="left", origin=origin).count()
         frames.append(agg[count > 0])
     bars = pd.concat(frames)
     bars.index = bars.index.tz_localize("America/New_York").tz_convert("UTC")
     bars = bars.rename_axis("timestamp").reset_index()
-    return bars
+    # Keep only bars on the NYSE regular-session grid: a bar may not start at or
+    # after the early-close bell (13:00 ET) and holidays are excluded.
+    import numpy as np
+    import exchange_calendars as xc
+
+    cal = xc.get_calendar("XNYS")
+    ts = pd.DatetimeIndex(bars["timestamp"])
+    local = ts.tz_convert("America/New_York")
+    days = pd.DatetimeIndex(local.normalize()).tz_localize(None)
+    keep = np.zeros(len(ts), dtype=bool)
+    for day in days.unique():
+        day = pd.Timestamp(day)
+        if day < cal.first_session or day > cal.last_session or not cal.is_session(day):
+            continue
+        keep |= np.asarray((days == day) & (ts >= cal.session_open(day)) & (ts < cal.session_close(day)))
+    return bars.loc[keep].reset_index(drop=True)
 
 
 def _load_syncster(url: str, cache: Path) -> pd.DataFrame:

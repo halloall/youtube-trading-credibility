@@ -14,15 +14,15 @@ The five `web-*` written channels were compared against their site indexes and s
 
 Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Advantage), 743 paid/members-only skipped, 0 fetch errors. Stored five-channel total rose from 783 to 848; `data/blog/parquet/blog.parquet` has 890 rows including the other blog channels. New tests cover the Substack archive paid-skip path (`tests/blog/test_blog.py`). PyQuant News listing `/the-pyquant-newsletter` returns 404 and `/free-python-resources` is a partial listing (29 links); the sitemap count matched all stored URLs. Claims and clusters from these posts are documented in `docs/claims.md`; the new Keltner block/spec is in `docs/backtest-status.md`.
 
-## Datasets (2026-12-29)
+## Datasets (2026-12-30)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 549 files, 185.8 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 549 files, 190.1 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
 | Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP` (537 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face, see below) | 4,550,446 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.9 MB |
-| 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) | 4,604 | 2026-10-02 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 112 KB |
-| 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill | 22,712 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
+| 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) + derived HF `syncster-data/historical-market-data` SPY 1m (license other; derived 5m bars only, NYSE session grid) | 214,590 | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | zstd 17 | 4.4 MB |
+| 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill; 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
 | 1m SPY | `data/intraday/interval=1m/symbol=SPY/part.parquet` | yfinance (~8 days) | 2,536 | 2026-12-17 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 60 KB |
 | 1m QQQ | `data/intraday/interval=1m/symbol=QQQ/part.parquet` | fork 1m (from 2026-01-12) + yfinance 1m | 93,219 | 2026-01-12 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 1.9 MB |
@@ -30,7 +30,8 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 | 4h ETH-USD | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines ETHUSDT via data-api.binance.vision, no key | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z | zstd 17 | 623 KB |
 | 1m NQ | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (MIT) | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | zstd 17 | 39.1 MB |
 | 1h CL | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance (`CL=F`, interval=1h, 730 days) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z | zstd 17 | 242 KB |
-| 15m META | `data/intraday/interval=15m/symbol=META/part.parquet` | derived from HF `syncster-data/historical-market-data` META 1m (license other; derived bars only) | 70,646 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | zstd 17 | 1.7 MB |
+| 1h IWM | `data/intraday/interval=1h/symbol=IWM/part.parquet` | Yahoo Finance via yfinance (`interval=1h`, 730 days, refreshed 2026-12-30) + 33 missing bars derived from HF `syncster-data/historical-market-data` IWM 1m (license other; derived 1h bars only) | 5,084 | 2024-02-01 14:30Z .. 2026-12-29 20:30Z | zstd 17 | 131 KB |
+| 15m META | `data/intraday/interval=15m/symbol=META/part.parquet` | derived from HF `syncster-data/historical-market-data` META 1m (license other; derived bars only); 233 off-grid early-close bars removed 2026-12-30 | 70,413 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | zstd 17 | 1.7 MB |
 | Sample daily AAPL, MSFT | `data/sample/daily/ticker=XXX/part-000.parquet`, `part-001.parquet` | cut from full daily, 1 year | 251 each | 2025-12-29 .. 2026-12-28 | zstd 3 | about 5 KB per part (2 parts per ticker) |
 | Sample 5m SPY | `data/sample/intraday/interval=5m/symbol=SPY/part.parquet` | cut from full 5m SPY, last 2 stored dates | 118 | 2026-12-24 .. 2026-12-28 | zstd 3 | 3.9 KB |
 
@@ -68,10 +69,10 @@ Five series named by blocked rules were added through `scripts/data/build_added_
 | VIX daily | `data/daily/ticker=VIX/part.parquet` | Hugging Face `thillsss/SPX-MES-VIX-data/VIX_daily.txt` (public, no key) | 9,343 | 1990-01-02 .. 2026-12-22 |
 | VIXY daily | `data/daily/ticker=VIXY/part.parquet` | Yahoo Finance via yfinance | 4,020 | 2011-01-04 .. 2026-12-29 |
 | VIX3M daily | `data/daily/ticker=VIX3M/part.parquet` | Yahoo Finance via yfinance | 5,146 | 2006-07-17 .. 2026-12-29 |
-| IWM 1h | `data/intraday/interval=1h/symbol=IWM/part.parquet` | Yahoo Finance via yfinance (`interval=1h`, 730 days) | 5,047 | 2024-02-01T14:30Z .. 2026-12-29T16:30Z |
+| IWM 1h | `data/intraday/interval=1h/symbol=IWM/part.parquet` | Yahoo Finance via yfinance (`interval=1h`, 730 days) + derived syncster IWM 1m gap fill (2026-12-30) | 5,084 | 2024-02-01T14:30Z .. 2026-12-29T20:30Z |
 | YM 5m | `data/intraday/interval=5m/symbol=YM/part.parquet` | Yahoo Finance via yfinance (`YM=F`, `interval=5m`, 60 days) | 13,305 | 2026-10-19T04:00Z .. 2026-12-29T16:40Z |
 
-VIX daily uses the public Hugging Face source first. The other four series use the existing Yahoo/yfinance fallback because no free Hugging Face file with the needed history was available. Daily totals after the addition: 536 symbols, 4,547,108 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. Full data: 544 files, 143.7 MB; no file is above 100 MB, so no Release is needed. IWM 1h and YM 5m are stored as specific files; YM 5m data exists but its VWAP rule stays blocked on the missing trigger (see `docs/backtest-status.md`).
+VIX daily uses the public Hugging Face source first. The other four series use the existing Yahoo/yfinance fallback because no free Hugging Face file with the needed history was available. Daily totals after the addition: 536 symbols, 4,547,108 rows, 1962-01-02 .. 2026-12-29, `failed_symbols: []`, `partial: false`. Full data after this pass: 544 files, 143.7 MB; later passes in this file supersede these totals (current: 549 files, 190.1 MB). IWM 1h and YM 5m are stored as specific files; YM 5m data exists but its VWAP rule stays blocked on the missing trigger (see `docs/backtest-status.md`).
 
 ## Missing-price-data pass (2026-12-29)
 
@@ -83,12 +84,25 @@ Six new price builds were added through `scripts/data/build_price_data_pass.py` 
 | ETH-USD 4h | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines `ETHUSDT` interval 4h via data-api.binance.vision; Binance public market data (free, no key) | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z | no OHLC violations, no duplicate timestamps, 1 zero-volume bar, current open bar dropped |
 | NQ 1m | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (11 yearly files 2015-2025); MIT | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | 71 duplicate timestamps dropped (keep last), no OHLC violations, 0 zero-volume rows; source naive timestamps match CME UTC session hours (session opens 23:00Z / 18:00 ET), treated as UTC; no 2026 and no 30s bars |
 | CL 1h | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance `CL=F`, interval=1h, 730 days; Yahoo public data (unofficial, free) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z | 729 sessions; no OHLC violations, no duplicate timestamps, 501 zero-volume bars; full available Yahoo 730-day window |
-| META 15m | `data/intraday/interval=15m/symbol=META/part.parquet` | HF `syncster-data/historical-market-data` META 1m resampled to regular-session 15m bars; license **other** (derived bars only, raw 1m bars not copied) | 70,646 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | 2,718 sessions (2,710 full 26-bar days, 4 early closes, 3 partial, 1 short); no OHLC violations, 0 duplicate timestamps, 0 zero-volume rows |
-| QQQ 5m gap fill | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | existing fork + Yahoo rows kept; missing sessions filled with HF `syncster-data/historical-market-data` QQQ 1m resampled to regular-session 5m bars; license **other** (derived bars only) | 22,712 total (+13,499) | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | all 293 sessions covered (289 full 78-bar days, 4 early closes 42-43 bars); existing rows win on overlap; no OHLC violations, 0 duplicate timestamps, 129 zero-volume bars (from existing rows) |
+| META 15m | `data/intraday/interval=15m/symbol=META/part.parquet` | HF `syncster-data/historical-market-data` META 1m resampled to regular-session 15m bars; license **other** (derived bars only, raw 1m bars not copied) | 70,413 (70,646 minus 233 off-grid early-close bars removed 2026-12-30) | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | 2,718/2,718 sessions, 3 source-missing bars (2016-02-22 x2, 2026-06-17 x1); no OHLC violations, 0 duplicate timestamps, 0 zero-volume rows |
+| QQQ 5m gap fill | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | existing fork + Yahoo rows kept; missing sessions filled with HF `syncster-data/historical-market-data` QQQ 1m resampled to regular-session 5m bars; license **other** (derived bars only); 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 total (+13,497) | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | all 293 sessions covered, 0 missing bars; existing rows win on overlap; no OHLC violations, 0 duplicate timestamps, 129 zero-volume bars (from existing rows) |
 
-Totals after the pass: daily 537 symbols / 4,550,446 rows / 108.9 MB; intraday 12 files / 5,397,189 rows / 76.9 MB; full data 549 files / 185.8 MB. Largest file is `data/intraday/interval=1m/symbol=NQ/part.parquet` (39.1 MB), so no file is above 100 MB and no Release is needed. `scripts/validate.py --samples` reports samples 620 rows, daily 537 files / 4,550,446 rows, intraday 12 files / 5,397,189 rows, 0 problems. `src/marketdb/summarize.py` and `scripts/validate.py` now know the 15m and 4h interval folders; 1h validation accepts both hour-aligned and half-hour-aligned grids (CL=F is hour-aligned; IWM starts on the half hour).
+Totals after the 2026-12-29 pass were daily 537 symbols / 4,550,446 rows / 108.9 MB; intraday 12 files / 5,397,189 rows / 76.9 MB; full data 549 files / 185.8 MB. After the 2026-12-30 quality pass the current totals are daily 537 symbols / 4,550,446 rows / 108.9 MB and intraday 12 files / 5,606,977 rows / 81.2 MB (549 files / 190.1 MB). Largest file is `data/intraday/interval=1m/symbol=NQ/part.parquet` (39,129,411 bytes), so no file is above 100 MB and no Release is needed. `src/marketdb/summarize.py` and `scripts/validate.py` now know the 15m and 4h interval folders; 1h validation accepts both hour-aligned and half-hour-aligned grids (CL=F is hour-aligned; IWM starts on the half hour).
 
 Not added: NQ 30s and NQ 1m for 2026 (no free source found), MNQ 5m volume (no free source found; syncster has NQ, not MNQ, and NQ volume is not MNQ volume), raw QQQ 1m from syncster (license other forbids copying raw 1m bars; only derived bars are kept), order-flow/options data (not free in repo). No CL weekly file was added; stored CL daily can be resampled by the engine, but the claim is not weekly (see `docs/backtest-status.md`).
+
+## Price-data quality pass (2026-12-30)
+
+`scripts/data/fix_quality_flags.py` closed the flagged price-data items (manifest key `quality_pass_2026_12_30`; details in [docs/data-quality.md](data-quality.md) and [docs/data-gaps.md](data-gaps.md)):
+
+| File | Change | Rows | Date range (UTC) | Size |
+| --- | --- | ---: | --- | ---: |
+| 5m SPY | History 2016-01-04..2026-10-01 filled with derived HF syncster SPY 1m 5m bars (license other; derived bars only; NYSE session grid); existing Yahoo rows win on 1,248 overlaps | 4,604 -> 214,590 (+209,986) | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | 4,406,608 B |
+| 5m QQQ | 2 off-grid 18:00Z early-close bars removed (2025-11-28, 2025-12-24) | 22,712 -> 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | 530,151 B |
+| 1h IWM | Yahoo 730-day refresh (+4 bars for 2026-12-29) + 33 missing bars from derived syncster IWM 1m 1h bars | 5,047 -> 5,084 | 2024-02-01 14:30Z .. 2026-12-29 20:30Z | 131,224 B |
+| 15m META | 233 off-grid bars stamped at/after the 13:00 ET early-close bell on 21 half days removed | 70,646 -> 70,413 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | 1,705,920 B |
+
+Daily files did not change. Manifest now records the close-only rule and counts (`close_only_rule`, `close_only`), the BTC venue map (`venues`, `venue_notes`), the SEC evidence note for HUBB/NVR, and the restored 14 repaired-row note. `scripts/data/build_price_data_pass.py` `_syncster_regular_bars` now filters to the NYSE regular-session grid and aligns 1h buckets to the 09:30 ET open. Deep validation after the pass: 0 hard failures, 629 warnings. Current totals: daily 537 symbols / 4,550,446 rows / 108.9 MB; intraday 12 files / 5,606,977 rows / 81.2 MB; 549 files / 190.1 MB.
 
 ### FOMC decision-date calendar
 
@@ -103,10 +117,15 @@ Not added: NQ 30s and NQ 1m for 2026 (no free source found), MNQ 5m volume (no f
 ## Gaps and limits
 
 - Daily: 14 rows on 2026-12-28 had Yahoo open/close slightly outside high/low. High/low were widened to contain open/close; open/close unchanged. Recorded in manifest notes. The added EURUSD series has 134 rows repaired the same way (manifest notes).
-- 5m SPY: the fork has no SPY file (it uses IVV as S&P proxy), so history starts 2026-10-02.
-- 5m QQQ: gap from 2026-01-24 to 2026-10-01 (fork snapshot ends 2026-01-23, Yahoo covers ~60 days). Early closes (Nov 27, Dec 24) have fewer bars.
+- 5m SPY: history starts 2016-01-04, filled from derived syncster SPY 1m (license other; derived bars only); the fork has no SPY file. 18 missing bars remain (14 in source history, 4 on the 2026-11-27 and 2026-12-24 early closes); exact list in [docs/data-gaps.md](data-gaps.md).
+- 5m QQQ: all 293 sessions 2025-10-28..2026-12-28 covered, 0 missing bars; two off-grid 18:00Z early-close bars were removed on 2026-12-30. History starts 2025-10-28 (no earlier QQQ 5m stored).
+- 1h IWM: 5,084 rows 2024-02-01..2026-12-29; 33 missing bars filled from derived syncster IWM 1m; 2 early-close last-hour bars remain (2026-11-27, 2026-12-24 17:30Z).
+- 15m META: 70,413 rows 2016-01-04..2026-10-23; 233 off-grid early-close bars removed; 3 source-missing bars remain; no data after 2026-10-23.
 - 5m BTC-USD: 1,715 missing bars versus a 24/7 grid (exchange downtime); no bars are filled. The current open bar is dropped.
-- 1m SPY: only fresh Yahoo (~8 days). 1m QQQ starts 2026-01-12 from the fork; short days include exchange early closes and upstream gaps.
+- 1m SPY: only fresh Yahoo (~8 days, 7 sessions from 2026-12-17); 14 missing minutes on the 2026-12-24 early-close tail. 1m QQQ starts 2026-01-12 from the fork; 2 full sessions (2026-02-02, 2026-02-03) and 21 other bars are missing. Raw syncster 1m bars cannot be copied (license other). Exact gaps and fixing sources: [docs/data-gaps.md](data-gaps.md).
+- Close-only daily rows (open == high == low == close) stay in the daily files unchanged: 58,714 rows in all, 46,547 before 2000 in 266 tickers (23,194 zero volume). They are valid for close/adj_close rules only; rules that use open, high, low, range or volume must skip them (manifest `close_only_rule`).
+- HUBB 1994-10-31 (+886%) and NVR 1993-10-01 (+2,633%) are not confirmed reverse splits; data unchanged. HUBB FY1994 10-K shows steady share counts; NVR is the 1993-09-30 L.P. reorganization. Details in [docs/data-quality.md](data-quality.md).
+- Daily BTC-USD is Yahoo (UTC close); 5m and 1m BTC-USD are Binance BTCUSDT. Daily close vs last Binance 5m close differs >1% on 224/3,421 days (max 10.52% on 2017-12-23). Recommended daily venue for mixed daily+intraday work: Binance BTCUSDT; both series are kept (manifest `venues`).
 - 1m BTC-USD: rebuilt on 2026-12-29 from Binance BTCUSDT 1m klines for 2026-01-15 00:00Z .. 2026-12-28 23:21Z (same range, schema, path and UTC timestamps). 501,082 rows = the complete 24/7 grid (0 missing), 0 zero-volume bars, 0 flat bars. It replaces the Yahoo/fork series, which had 65.6% zero-volume bars, 22.6% flat bars and 24,399 missing bars.
 - Constituents are the Wikipedia list at the retrieved date (2026-12-28). New index members get full history. Raw constituent symbols are also kept in `data/universe.json`.
 
@@ -117,7 +136,8 @@ Not added: NQ 30s and NQ 1m for 2026 (no free source found), MNQ 5m volume (no f
 | US stock/ETF daily OHLCV (includes SPY, QQQ, GLD, USO, TSM, TLT, DXY) | yfinance | 20+ years (GLD from 2004-11-18, USO from 2006-04-10, TSM from 1997-10-09, TLT from 2002-07-30, DXY from 1971-01-04 via DX-Y.NYB) | reliable but unofficial; DXY uses the ICE dollar index series |
 | FX daily OHLCV (EURUSD) | yfinance (`EURUSD=X`) | from 2003-12-01 | reliable but unofficial; Yahoo FX series |
 | Crypto daily OHLCV (BTC-USD, ETH-USD, DOGE-USD, SOL-USD, BNB-USD) | yfinance | varies (DOGE-USD and BNB-USD from 2017-11-09, SOL-USD from 2020-04-10) | 24/7; reliable but unofficial |
-| SPY/QQQ 5m | yfinance | ~60 days | short; weekly refresh needed to build history |
+| SPY 5m | yfinance (~60 days) + derived HF syncster SPY 1m | SPY 2016-01-04..2026-12-28 | derived bars only (license other); Yahoo rows win on overlap; 18 missing bars |
+| QQQ 5m | fork (2025-10-28..2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m | 2025-10-28..2026-12-28 | 293 sessions, 0 missing bars; 2 off-grid early-close bars removed |
 | SPY/QQQ 1m | yfinance | ~8 days | same as halloall/download snapshots |
 | Intraday 1m stocks/futures/indices | HF syncster-data/historical-market-data | varies | public, no key |
 | Gold futures 1m | HF syncster futures/1m/GC.parquet | 2025-09-19 to 2026-10-08 | 4.5 MB, 371,350 rows |
@@ -129,7 +149,8 @@ Not added: NQ 30s and NQ 1m for 2026 (no free source found), MNQ 5m volume (no f
 | 1m / 5m snapshots | halloall/download fork `history/` | 1m from Jan 2026, 5m from Oct 2025 | actual fork contents differ from the earlier Oct 2026 note |
 | VIX daily | Hugging Face `thillsss/SPX-MES-VIX-data/VIX_daily.txt` | from 1990-01-02 | public, no key; ends 2026-12-22 |
 | VIXY / VIX3M daily | yfinance | VIXY from 2011-01-04; VIX3M from 2006-07-17 | Yahoo fallback; public source used first where available |
-| IWM 1h / YM 5m | yfinance | IWM 1h from 2024-02-01; YM 5m from 2026-10-19 | Yahoo fallback; YM is `YM=F` |
+| IWM 1h | yfinance + derived syncster IWM 1m | 2024-02-01..2026-12-29 | Yahoo fallback; 33 missing bars filled from derived syncster 1m (license other); 2 remain |
+| YM 5m | yfinance (`YM=F`) | 2026-10-19..2026-12-29 | futures, CME hours; calendar/gap checks n/a |
 | FOMC decision dates | Federal Reserve Board FOMC calendars (`config/fomc_decision_dates.json`) | 2021-2026, 48 dates | https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, retrieved 2026-12-29 |
 
 ## HuggingFace download test (2026-12-28, Buffy cloud)
@@ -147,7 +168,7 @@ Not added: NQ 30s and NQ 1m for 2026 (no free source found), MNQ 5m volume (no f
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 549 files, 185.8 MB, largest file 39.1 MB (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 549 files, 190.1 MB, largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

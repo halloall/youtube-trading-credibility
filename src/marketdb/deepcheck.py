@@ -15,7 +15,77 @@ SPLIT_RATIO_CHANGE = 0.05
 HLE_RUN_WARN = 5
 OVERLAP_TOLERANCE = 0.01
 
-FREQ = {"1m": pd.Timedelta(minutes=1), "5m": pd.Timedelta(minutes=5), "1d": pd.Timedelta(days=1)}
+FREQ = {
+    "1m": pd.Timedelta(minutes=1),
+    "5m": pd.Timedelta(minutes=5),
+    "15m": pd.Timedelta(minutes=15),
+    "1h": pd.Timedelta(hours=1),
+    "4h": pd.Timedelta(hours=4),
+    "1d": pd.Timedelta(days=1),
+}
+
+# Stored crypto daily series trade 24/7 (Yahoo crypto pairs, XRP stored from XRP-USD).
+CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"}
+CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "BTCUSD", "ETHUSD"}
+# Daily FX / index / volatility series that do not follow the NYSE stock calendar.
+NON_NYSE_DAILY = {"DXY", "EURUSD", "VIX"}
+# Intraday futures series (CME hours, not the NYSE regular session).
+FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"}
+# Rows from before this date were reported by Yahoo as close-only (open = high = low = close).
+CLOSE_ONLY_END = "2000-01-01"
+
+
+def daily_market(ticker: str) -> str:
+    """Market class for a daily ticker: crypto (24/7), other (FX/index) or equity (NYSE)."""
+    if ticker in CRYPTO_TICKERS:
+        return "crypto"
+    if ticker in NON_NYSE_DAILY:
+        return "other"
+    return "equity"
+
+
+def intraday_market(symbol: str) -> str:
+    """Market class for an intraday symbol: crypto (24/7), futures or equity (NYSE)."""
+    if symbol in CRYPTO_SYMBOLS:
+        return "crypto"
+    if symbol in FUTURES_SYMBOLS:
+        return "futures"
+    return "equity"
+
+
+def close_only_mask(df: pd.DataFrame) -> pd.Series:
+    """True where open = high = low = close (Yahoo close-only bar)."""
+    return (df["open"] == df["high"]) & (df["high"] == df["low"]) & (df["low"] == df["close"])
+
+
+def close_only_report(df: pd.DataFrame) -> dict:
+    """Count close-only rows, split before and from CLOSE_ONLY_END, with zero volume."""
+    cols = ["open", "high", "low", "close"]
+    if "date" not in df.columns or any(c not in df.columns for c in cols):
+        return {
+            "rows": 0,
+            "rows_close_only": 0,
+            "rows_close_only_before_2000": 0,
+            "rows_close_only_before_2000_zero_volume": 0,
+            "rows_before_2000": 0,
+            "first_close_only_before_2000": None,
+            "last_close_only_before_2000": None,
+        }
+    mask = close_only_mask(df)
+    dates = pd.to_datetime(df["date"])
+    pre = dates < pd.Timestamp(CLOSE_ONLY_END)
+    pre_flat = mask & pre
+    volume_zero = (df["volume"] == 0) if "volume" in df.columns else pd.Series(False, index=df.index)
+    flat_dates = dates[pre_flat]
+    return {
+        "rows": int(len(df)),
+        "rows_close_only": int(mask.sum()),
+        "rows_close_only_before_2000": int(pre_flat.sum()),
+        "rows_close_only_before_2000_zero_volume": int((pre_flat & volume_zero).sum()),
+        "rows_before_2000": int(pre.sum()),
+        "first_close_only_before_2000": str(flat_dates.min().date()) if len(flat_dates) else None,
+        "last_close_only_before_2000": str(flat_dates.max().date()) if len(flat_dates) else None,
+    }
 
 
 def _calendar(calendar_name: str):
@@ -136,6 +206,28 @@ def expected_intraday_grid(ts_utc: pd.DatetimeIndex, interval: str, market: str 
     """
     step = FREQ[interval]
     ts = pd.DatetimeIndex(ts_utc)
+    if market == "futures":
+        return {
+            "market": "futures",
+            "calendar_skipped": True,
+            "calendar_note": "futures use CME hours, not the NYSE regular session; calendar and session-grid checks are not applied",
+            "expected_bars": None,
+            "present_bars": int(len(ts)),
+            "bars_in_grid": None,
+            "missing_bars": None,
+            "off_grid_bars": 0,
+            "outside_session_bars": 0,
+            "holiday_bars": 0,
+            "trading_days_expected": None,
+            "trading_days_covered": None,
+            "trading_days_missing": None,
+            "gap_runs": None,
+            "longest_gap_bars": None,
+            "longest_gap_hours": None,
+            "longest_gap_start": None,
+            "first_ts": str(ts.min()),
+            "last_ts": str(ts.max()),
+        }
     if market == "crypto":
         first, last = ts.min(), ts.max()
         grid = pd.date_range(first, last, freq=step, tz="UTC")
@@ -246,7 +338,23 @@ def daily_coverage_report(dates: pd.Series, ticker: str, calendar_name: str = "X
     d = d.normalize()
     first, last = d.min(), d.max()
     base = {"first_date": str(first.date()), "last_date": str(last.date()), "rows": int(len(d)), "duplicate_dates": int(d.duplicated().sum()), "monotonic": bool(d.is_monotonic_increasing)}
-    if ticker == "BTC-USD":
+    market = daily_market(ticker)
+    if market == "other":
+        return {
+            **base,
+            "market": "other",
+            "calendar_skipped": True,
+            "calendar_note": "FX/index/volatility series; the NYSE stock-session calendar is not applied",
+            "expected_sessions": None,
+            "sessions_covered": None,
+            "missing_sessions": 0,
+            "coverage_pct": None,
+            "gap_runs": 0,
+            "longest_gap_sessions": 0,
+            "non_session_dates": 0,
+            "calendar_limited": False,
+        }
+    if market == "crypto":
         days = pd.date_range(first, last, freq="D")
         present = set(d)
         missing = [day for day in days if day not in present]
