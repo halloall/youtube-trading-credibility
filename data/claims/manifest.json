@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T02:38:52Z",
+  "updated_at": "2026-12-30T03:44:04Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 9127,
-    "channels": 10,
-    "sources_processed": 1172,
-    "sources_with_claims": 812,
+    "claims": 9128,
+    "channels": 11,
+    "sources_processed": 1173,
+    "sources_with_claims": 813,
     "testable": 816,
-    "partly_testable": 3807,
+    "partly_testable": 3808,
     "not_testable": 4504,
     "pending": 816,
-    "needs_human": 8311
+    "needs_human": 8312
   },
   "by_channel": {
     "algomatic-trading-database": {
@@ -84,6 +84,16 @@
       "pending": 135,
       "needs_human": 1088
     },
+    "quantrich-lab": {
+      "channel": "AI賦能:量化交易策略Lab(原財富自由大師的頻道)",
+      "channel_id": "UCQ_ur3qOQhzPLpX5zNk9lWQ",
+      "total": 1,
+      "testable": 0,
+      "partly_testable": 1,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 1
+    },
     "speculation-lab": {
       "channel": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -117,19 +127,19 @@
   },
   "by_testability": {
     "testable": 816,
-    "partly_testable": 3807,
+    "partly_testable": 3808,
     "not_testable": 4504
   },
   "by_source_type": {
     "blog": 3030,
     "telegram": 3,
-    "video": 6094
+    "video": 6095
   },
   "by_asset_class": {
     "crypto": 797,
     "equity": 457,
     "etf": 1085,
-    "futures": 1269,
+    "futures": 1270,
     "fx": 83,
     "unknown": 5436
   },
@@ -140,38 +150,38 @@
     "4h": 208,
     "5m": 156,
     "daily": 1836,
-    "unknown": 6150,
+    "unknown": 6151,
     "weekly": 179
   },
   "by_review": {
     "pending": 816,
     "accepted": 0,
     "rejected": 0,
-    "needs_human": 8311
+    "needs_human": 8312
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-30T02:38:52Z",
+    "at": "2026-12-30T03:44:04Z",
     "source": "all",
     "channel": "all",
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 1679,
+    "sources_seen": 1682,
     "sources_excluded": 507,
-    "sources_skipped": 1162,
-    "sources_quality_skipped": 0,
-    "sources_processed": 10,
-    "sources_with_claims": 10,
-    "claims_created": 108,
-    "claims_duplicates": 7,
+    "sources_skipped": 1172,
+    "sources_quality_skipped": 2,
+    "sources_processed": 1,
+    "sources_with_claims": 1,
+    "claims_created": 1,
+    "claims_duplicates": 0,
     "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 8311
+    "count": 8312
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",

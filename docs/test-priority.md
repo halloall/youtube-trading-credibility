@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-30T02:41:06+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2026-12-30T03:50:30+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -15,7 +15,6 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 ### Credible creators
 
-- Algomatic Trading Database
 - The Algorithmic Advantage
 - The Inner Circle Trader
 - PyQuant News
@@ -25,6 +24,7 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 ### Non-credible creators
 
+- Algomatic Trading Database
 - 罗尼交易指南
 - 投机实验室
 
@@ -38,30 +38,30 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 - Clusters total: 395
 - Clusters eligible (complete rule): 389
-- Clusters waiting for a spec: 197
-- Clusters already covered by an existing spec (same cluster): 189
-- **Specs skipped because the creator has a black band and the idea repeats:** 3
+- Clusters waiting for a spec: 187
+- Clusters already covered by an existing spec (same cluster): 197
+- **Specs skipped because the creator has a black band and the idea repeats:** 5
 - Incomplete clusters (not eligible): 6
 
 ## Creators that move to the front
 
 - None
 
-Skipped now because the creator has a black band and the idea repeats: **3**.
+Skipped now because the creator has a black band and the idea repeats: **5**.
 
 ## Queue per creator
 
 | Creator | Credible? | Backtest band | Tested claims | Forward red? | Tier | Clusters | Eligible | Waiting | Held back (black repeat) | Already tested cluster | Incomplete |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Algomatic Trading Database | yes | black | 3 | yes | 0 | 17 | 14 | 0 | 0 | 14 | 3 |
-| The Algorithmic Advantage | yes | gray | 1 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
+| The Algorithmic Advantage | yes | gray | 1 | no | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
 | The Inner Circle Trader | yes | gray | 0 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
 | PyQuant News | yes | black | 7 | yes | 0 | 18 | 17 | 0 | 0 | 17 | 1 |
 | Quantified Strategies | yes | black | 32 | yes | 0 | 72 | 70 | 0 | 0 | 70 | 2 |
 | The Rumers | yes | black | 5 | yes | 0 | 28 | 28 | 0 | 0 | 28 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
+| Algomatic Trading Database | no | black | 3 | no | 2 | 17 | 14 | 0 | 0 | 14 | 3 |
 | 罗尼交易指南 | no | black | 3 | no | 2 | 17 | 17 | 0 | 0 | 17 | 0 |
-| 投机实验室 | no | black | 20 | no | 2 | 239 | 239 | 197 | 3 | 39 | 0 |
+| 投机实验室 | no | black | 20 | no | 2 | 239 | 239 | 187 | 5 | 47 | 0 |
 
 ## Open question
 

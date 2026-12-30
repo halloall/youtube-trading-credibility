@@ -204,6 +204,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--whisper", action="store_true", help="Opt-in whisper fallback for videos without captions")
     p.add_argument("--whisper-max", type=int, default=WHISPER_MAX_PER_RUN, help="Max whisper transcriptions per run (whisper source batches by audio time instead)")
     p.add_argument("--whisper-max-audio-minutes", type=float, default=90.0, help="Audio minutes per whisper batch (default: 90)")
+    p.add_argument("--whisper-max-videos", type=int, default=0, help="Optional video count cap for a whisper batch (default 0 = no count cap)")
     p.add_argument("--resume", action="store_true", help="Continue from catalog state (skip rows already transcribed)")
     p.add_argument("--dry-run", action="store_true", help="RSS seed only; write nothing")
 
@@ -400,6 +401,7 @@ def _cmd_backfill(args) -> int:
         whisper=args.whisper,
         whisper_max=args.whisper_max,
         whisper_max_audio_minutes=args.whisper_max_audio_minutes,
+        whisper_max_videos=args.whisper_max_videos,
         resume=args.resume,
         tubealfred_max_credits=args.tubealfred_max_credits,
         tubealfred_monthly_cap=args.tubealfred_monthly_cap,

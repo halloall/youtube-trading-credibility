@@ -2,6 +2,16 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-30 (Eight zero-transcript channels: audio + whisper first batch)
+
+- Channels: the 8 still at 0 transcripts after Swing Trading and Coffee got `Ee6XhNZKzHE`, namely 布欧的量化日记, 罗尼的图表, AI賦能, Trade with Pat, Simple Swing Trading, 美投讲美股, 美股大数据 and Day Trading Geek. No caption retry and no paid route (webdl/Apify/Supadata/TubeAlfred/savenow all 0).
+- Listing: cached `/videos` uploads were 118 / 1 / 37 / 83 / 46 / 361 / 30 / 104. RSS/catalog returned 110 upload rows dated in the last 12 months for the 8 channels (newest first); all were put in the whisper queue as `route: whisper`. Some RSS fetches returned HTTP 503; cached listing rows supplied the rest. Durations came from the upload cache where present; unknown-duration rows sort last.
+- Audio route: existing proxy pool only, yt-dlp audio-only, bot UA, max 3 proxy attempts per queued video. Across 4 local batches there were 30 queued-video proxy attempts: 3 successes, 27 failures (10.0%). The best pool refresh was `--refresh --probe-limit 1000 --probe-workers 80` (44 usable of 2537 tested); an 8-worker prescreen of 35 fresh proxies found only 1 usable proxy for audio extraction. The free proxy pool remains the blocker; batches stopped on the existing 3-consecutive-no-audio guard or were stopped to finish the pipeline.
+- Results: 3 real transcripts stored, 8.3 audio minutes transcribed (44 s + 61 s in 布欧, 393 s in AI賦能; 2,145 chars), 3 videos audio downloaded and all transcribed so no audio cache was left behind. 8 videos marked `transcript_reason: audio_unavailable`, `route: null` only after 3 proxy tries: 布欧 2, AI賦能 3, Simple Swing 2, Day Trading Geek 1. Per-channel transcripts: 布欧 2, AI賦能 1, the other six 0.
+- Catalog/queue: 523 rows remain in the whisper queue overall (99 among these 8 channels); 424 older pending rows outside this batch remain too. `whisper_status.json` records the run summary; catalog manifest rebuilt; quality check clean.
+- Code: `_whisper_video` now keeps downloaded audio in `data/youtube/audio_cache/<video_id>/` on whisper failure/interruption, reuses it on later drains, and deletes it after a successful transcript; `download_audio` records `last_attempts`; unavailable for `source == whisper` only after the max-proxy attempts are exhausted; new `--whisper-max-videos` CLI/runner cap (default 0 = unchanged). Tests updated in `tests/youtube/test_proxy.py`.
+- Pipeline after the new text: claims 9,197 rows extracted (9,128 claims, +1 claim from AI賦能 1A3gUj0Mvlo; 0 new testable claims), 395 clusters, 209 specs (82 ready, 122 blocked, 5 no-signal); backtest/scorecard/forward-band/site outputs rebuilt. Full pytest and `scripts/validate.py --samples` run at the end.
+
 ## 2026-12-30 (Price-data quality pass: 5m SPY 10.7y history, QQQ/META off-grid cleanup, IWM 1h fill, close-only rule, HUBB/NVR evidence, BTC venue note)
 
 - Flagged price-data items handled in `scripts/data/fix_quality_flags.py` (manifest `quality_pass_2026_12_30`; docs `docs/data-quality.md`, new `docs/data-gaps.md`, `docs/data.md`, `data/README.md`, `TODO.md`). Only allowed files touched (marketdb, scripts/data, data/intraday, data/manifest, docs/data-*, data/README, TODO/MEMORY data lines, tests; no daily data changes, no specs/backtest/scorecards/site edits).

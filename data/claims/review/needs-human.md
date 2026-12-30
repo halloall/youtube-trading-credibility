@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-30T02:38:52Z
-Total needs_human claims: 8311
+Generated: 2026-12-30T03:44:04Z
+Total needs_human claims: 8312
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -50403,6 +50403,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The results illustrate why the underlying market regime matters when developing short-selling strategies. Short selling and mean reversion The stock market has historically exhibited short-term mean reversion, at least since futures trading started for the S&P 50 in 1982.
+
+decision: 
+
+## AI賦能:量化交易策略Lab(原財富自由大師的頻道) - 8db7b2a6cbc931e4
+- confidence: 0.3
+- testability: partly_testable
+- assets: ES
+- timeframe: -
+- quote: 也就是我們常說的摸底或超底 但它的致命傷是什麼 就是當真正的大空頭來臨的時候 它會因為不斷的想去接掉下來的刀子 最後直接爆腸 你看那個最大回測將近48% 所以我們給Gemini的指令很簡單 保命最重要 給它加上一個10%時的硬挺順 好 最後一個是激進的突破策略 它試圖抓住那種很強勁的突破行情 但常常遇到的問題是 訊號很少 而且常常買在最高點 一買進去就反轉 很痛苦 所以 Gemini 的任務就是幫它加上一個長天期的趨勢律網 來確認一下 欸 這真的是一個多頭趨勢的突破嗎 還是只是個假訊號 好了 重頭戲來了 我們把這三種策略的初始代碼
 
 decision: 
 

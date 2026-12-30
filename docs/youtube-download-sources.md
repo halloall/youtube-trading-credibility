@@ -180,6 +180,11 @@ Every run below is one 90-minute audio batch from `youtube-backfill.yml` (shorte
 
 Totals after four runs: 57 videos, 353.1 audio min, 75.9 wall min, average realtime 0.215x, 104,844 chars, queue 438 -> 381, ledger 79/500 (421 requests left this month). Faster decode gives ~0.16-0.29x realtime (about 2-3x faster than the old ~0.5x), so 90 min audio takes 14-26 min wall on a 4-thread Actions runner.
 
+### Workspace first batch notes (2026-12-30)
+
+- `_whisper_video` keeps downloaded audio under `data/youtube/audio_cache/<video_id>/` if whisper fails or is interrupted; later drains reuse it and delete it after a successful transcript. `--whisper-max-videos` caps one batch (default 0 = no cap). `source == whisper` rows become `unavailable` with `transcript_reason: audio_unavailable` and `route: null` only after the proxy pool exhausts the configured attempts (3 for this batch).
+- With the free proxy pool, 30 queued-video attempts gave 3 audio downloads (10.0%). The best 1000-probe refresh gave 44 usable proxies; most probe-passing proxies still fail yt-dlp audio extraction. Expect most batches to be gated by proxy availability, not whisper speed.
+
 ### Scheduled self-drain (every 4 hours)
 
 - **Schedule:** `youtube-backfill.yml` has `schedule: - cron: "17 */4 * * *"` (06:17, 10:17, 14:17, 18:17, 22:17, 02:17 UTC, i.e. every 4 hours at minute 17). The scheduled run uses `--source whisper --whisper --resume --whisper-max 0 --whisper-max-audio-minutes 90`, `--webdl-max-requests 439 --webdl-monthly-cap 500`, `--proxy-max-tries 8 --proxy-pool-size 120`, takes one 90-minute audio batch and exits (it does not wait for the queue to empty). Manual `workflow_dispatch` inputs are unchanged.

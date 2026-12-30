@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2026-12-30T02:38:52Z
+Generated: 2026-12-30T03:44:04Z
 Total testable claims: 816
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 34 testable
@@ -266,6 +266,10 @@ No testable claims.
 | c9603be479c5e50b | QQQ | daily | entry: If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. / target/exit: Sell at the close of the Nth trading day of the position. |
 | d8c56c6818576de2 | QQQ | daily | entry: If you enter at the close 5 days prior to inclusion, the average gain is 1.23%. / target/exit: Sell at the close of the Nth trading day of the position. |
 | e08e3495d4b7ad87 | QQQ | daily | entry: Buy the stock at the opening price on the first trading day after official index inclusion. / target/exit: Sell at the close of the Nth trading day of the position. |
+
+## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (quantrich-lab, UCQ_ur3qOQhzPLpX5zNk9lWQ) - 0 testable
+
+No testable claims.
 
 ## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 541 testable
 

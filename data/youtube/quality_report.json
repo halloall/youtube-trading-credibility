@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T02:38:50Z",
+  "generated_at": "2026-12-30T03:43:58Z",
   "since": null,
   "thresholds": {
     "cjk_min_chars_per_minute": 40.0,
@@ -10,15 +10,25 @@
     "repeat_min_chars": 20,
     "repeat_min_share": 0.2
   },
-  "total_transcripts": 789,
-  "flagged_transcripts": 6,
+  "total_transcripts": 792,
+  "flagged_transcripts": 8,
   "by_reason": {
-    "empty": 0,
-    "too_short": 2,
+    "empty": 2,
+    "too_short": 3,
     "truncated": 4,
     "repetitive": 0
   },
   "by_channel": {
+    "AI賦能:量化交易策略Lab(原財富自由大師的頻道)": {
+      "total": 1,
+      "flagged": 0,
+      "by_reason": {
+        "empty": 0,
+        "too_short": 0,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
     "ARK Invest": {
       "total": 151,
       "flagged": 0,
@@ -99,6 +109,16 @@
         "repetitive": 0
       }
     },
+    "布欧的量化日记": {
+      "total": 2,
+      "flagged": 2,
+      "by_reason": {
+        "empty": 2,
+        "too_short": 1,
+        "truncated": 0,
+        "repetitive": 0
+      }
+    },
     "投机实验室": {
       "total": 81,
       "flagged": 0,
@@ -143,10 +163,11 @@
   "signals": {
     "short_for_duration": {
       "reason": "too_short",
-      "count": 2,
+      "count": 3,
       "video_ids": [
         "1uT9CqVXMJY",
-        "dyvGeG5upcY"
+        "dyvGeG5upcY",
+        "xKCQgMS_rPE"
       ],
       "target_video_id": "946sFU0XHCc",
       "target_in_stored_transcripts": true,
@@ -172,6 +193,23 @@
     }
   },
   "worst_offenders": [
+    {
+      "video_id": "xKCQgMS_rPE",
+      "channel": "布欧的量化日记",
+      "duration": 62.0,
+      "chars": 26,
+      "words": 4,
+      "cjk_chars": 23,
+      "chars_per_minute": 25.16,
+      "floor_chars": 41.3,
+      "ratio_to_floor": 0.629,
+      "end_gap_seconds": 35.39,
+      "flags": [
+        "empty",
+        "too_short"
+      ],
+      "quality": "empty"
+    },
     {
       "video_id": "dyvGeG5upcY",
       "channel": "XTrader猫姐美股",
@@ -203,6 +241,22 @@
         "too_short"
       ],
       "quality": "too_short"
+    },
+    {
+      "video_id": "Ku42KIIRYKk",
+      "channel": "布欧的量化日记",
+      "duration": 45.0,
+      "chars": 42,
+      "words": 5,
+      "cjk_chars": 38,
+      "chars_per_minute": 56.0,
+      "floor_chars": 30.0,
+      "ratio_to_floor": 1.4,
+      "end_gap_seconds": 17.58,
+      "flags": [
+        "empty"
+      ],
+      "quality": "empty"
     },
     {
       "video_id": "0olLwAiLa3o",
@@ -365,6 +419,39 @@
         "too_short"
       ],
       "quality": "too_short"
+    },
+    {
+      "video_id": "Ku42KIIRYKk",
+      "channel": "布欧的量化日记",
+      "duration": 45.0,
+      "chars": 42,
+      "words": 5,
+      "cjk_chars": 38,
+      "chars_per_minute": 56.0,
+      "floor_chars": 30.0,
+      "ratio_to_floor": 1.4,
+      "end_gap_seconds": 17.58,
+      "flags": [
+        "empty"
+      ],
+      "quality": "empty"
+    },
+    {
+      "video_id": "xKCQgMS_rPE",
+      "channel": "布欧的量化日记",
+      "duration": 62.0,
+      "chars": 26,
+      "words": 4,
+      "cjk_chars": 23,
+      "chars_per_minute": 25.16,
+      "floor_chars": 41.3,
+      "ratio_to_floor": 0.629,
+      "end_gap_seconds": 35.39,
+      "flags": [
+        "empty",
+        "too_short"
+      ],
+      "quality": "empty"
     }
   ]
 }

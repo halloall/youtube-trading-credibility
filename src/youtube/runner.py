@@ -1318,9 +1318,19 @@ class Fetcher:
             self.client.sleep_between_videos()
         else:
             self.client.sleep_short()
-        workdir = tempfile.mkdtemp(prefix="yt-audio-")
+        audio_cache_root = self.data_dir / "audio_cache"
+        workdir = audio_cache_root / video_id
+        workdir.mkdir(parents=True, exist_ok=True)
+        existing_audio = sorted(
+            p
+            for p in workdir.glob(f"{video_id}*")
+            if p.is_file()
+            and p.suffix.lower() in (".m4a", ".webm", ".mp3", ".opus", ".ogg", ".aac", ".mp4", ".mkv")
+            and p.stat().st_size > 0
+        )
         used_webdl = False
         used_proxy = False
+        keep_audio = False
         duration_seconds = row.get("duration")
         max_seconds = None
         try:
@@ -1329,10 +1339,11 @@ class Fetcher:
         except (TypeError, ValueError):
             max_seconds = None
         try:
-            audio_path = None
+            audio_path = existing_audio[0] if existing_audio else None
+            used_cache = audio_path is not None
             # Audio sources in order: the savenow API first when enabled, then the free proxy
             # pool as the fallback when savenow fails or is off.
-            if self.webdl is not None:
+            if audio_path is None and self.webdl is not None:
                 budget = self.webdl_budget
                 if budget is None:  # pragma: no cover - guarded by Fetcher.__init__
                     shutil.rmtree(workdir, ignore_errors=True)
@@ -1374,10 +1385,33 @@ class Fetcher:
                 )
                 if audio_path is not None:
                     used_proxy = True
+                elif self.source == "whisper" and int(getattr(self.proxy_pool, "last_attempts", 0) or 0) >= max(1, int(self.proxy_pool.max_tries)):
+                    self._merge(
+                        [
+                            {
+                                "video_id": video_id,
+                                "channel_id": channel.id,
+                                "channel_name": row.get("channel_name") or channel.name,
+                                "transcript_status": "unavailable",
+                                "transcript_reason": "audio_unavailable",
+                                "route": None,
+                                "updated_at": utcnow_iso(),
+                            }
+                        ]
+                    )
+                    self._persist_after_transcript()
+                    stats["unavailable_videos"] = int(stats.get("unavailable_videos") or 0) + 1
+                    self.consecutive_failures = 0
+                    self.consecutive_blocks = 0
+                    self.log(
+                        f"[unavailable] {channel.name} | {video_id} | no audio after {self.proxy_pool.last_attempts} proxy tries"
+                    )
+                    return "unavailable"
             if audio_path is None and self.proxy_pool is None and self.webdl is None:
                 audio_path = self.client.download_audio(video_id, workdir)
             if audio_path is None:
                 return None
+            keep_audio = True
             result = transcribe_audio(
                 audio_path,
                 workdir,
@@ -1398,7 +1432,8 @@ class Fetcher:
         except Exception as exc:  # noqa: BLE001
             return self._record_failure(f"whisper error: {exc}", video_id, channel, stats, kind="whisper")
         finally:
-            shutil.rmtree(workdir, ignore_errors=True)
+            if not keep_audio:
+                shutil.rmtree(workdir, ignore_errors=True)
 
         partial = bool(result.get("partial"))
         transcribed_seconds = result.get("transcribed_seconds")
@@ -1411,7 +1446,7 @@ class Fetcher:
 
         fetched_at = utcnow_iso()
         language = result.get("language") or channel.lang or None
-        reason = "generated_from_audio" if (used_webdl or used_proxy) else None
+        reason = "generated_from_audio" if (used_webdl or used_proxy or used_cache) else None
         transcript_row = build_transcript_row(
             video_id=video_id,
             channel_id=channel.id,
@@ -1447,6 +1482,7 @@ class Fetcher:
             ]
         )
         self._persist_after_transcript()
+        shutil.rmtree(workdir, ignore_errors=True)
         self.whisper_remaining -= 1
         self.whisper_used += 1
         self.whisper_chars_run += len(result["text"])
@@ -2635,6 +2671,7 @@ def run_backfill(
     whisper: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
     whisper_max_audio_minutes: float = WHISPER_MAX_AUDIO_MINUTES_DEFAULT,
+    whisper_max_videos: int = 0,
     resume: bool = False,
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
@@ -2681,6 +2718,7 @@ def run_backfill(
         "whisper": whisper,
         "whisper_max": whisper_max,
         "whisper_max_audio_minutes": whisper_max_audio_minutes,
+        "whisper_max_videos": int(whisper_max_videos),
         "resume": bool(resume),
         "tubealfred_max_credits": tubealfred_max_credits,
         "tubealfred_monthly_cap": tubealfred_monthly_cap,
@@ -2825,6 +2863,9 @@ def run_backfill(
                 channel_ids=set(channels_by_id),
                 budget_seconds=budget_seconds,
             )
+            if whisper_max_videos > 0:
+                planned = planned[: int(whisper_max_videos)]
+                _planned_seconds = sum(float(whisper_effective_seconds(r) or 0) for r in planned)
             run_id = os.environ.get("GITHUB_RUN_ID") or None
             remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in queue_rows)
             remaining_raw = sum(float(r.get("duration") or 0) for r in queue_rows)

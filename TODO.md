@@ -139,8 +139,15 @@ Working rules for every agent
 - [ ] Archive old chats and keep MEMORY.md tidy
 - [ ] Keep this TODO current after every finished piece
 
+## 2026-12-30 audio + whisper first batch
+- [x] Queued last-12-month uploads for the 8 zero-transcript channels as `route: whisper` using cached `/videos` + RSS (no caption retry, no paid spend)
+- [x] Added persistent `data/youtube/audio_cache/<video_id>/` reuse, `--whisper-max-videos`, and `unavailable/audio_unavailable` only after 3 exhausted proxy attempts for whisper rows
+- [x] First batch: 3 transcripts stored (布欧 2, AI賦能 1), 8.3 audio min transcribed, 8 rows unavailable after 3 tries, 523 rows left in the whisper queue overall (99 in these 8 channels); no leftover audio cache
+- [ ] Drain remaining queue. Blocker: free proxy pool yielded 3 successes in 30 queued-video attempts; refresh before each batch and keep audio cache for slow whisper runs
+- [x] Rebuilt claims, clusters, specs, backtests, scorecards, forward bands and site from the new text
+
 ## Next up (in order)
-1. Whisper backfill: put it on a 4-hour schedule and drain the 391-video queue.
+1. Whisper backfill: put it on a 4-hour schedule and drain the 523-video queue.
 2. Credible queue is clear (0 credible clusters waiting). Next: work the remaining 101 blocked specs only where the owner supplies exact missing thresholds/periods or licensed data (Nasdaq-100 inclusion calendars, order-flow/GEX/value-area, MNQ volume, missing 1m/1h history, ProRealCode divergence definition); the other blocked specs need the creator's exact numeric rule and stay blocked.
 3. Promote the chosen candidate channels, including the new Qwen finds.
 4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 0 unknown ticker).

@@ -565,9 +565,11 @@ def test_fallback_order_both_audio_sources_fail_leaves_no_row(tmp_path, monkeypa
         data_dir, monkeypatch, proxy_pool=proxy_pool, webdl_audio=FakeWebdl(), budget=budget
     )
     row = fetcher.catalog["4a_80du_GCg"]
-    assert fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False) is None
+    assert fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False) == "unavailable"
     assert transcribe_calls == []
     assert not (data_dir / "transcripts").exists()
+    assert fetcher.catalog["4a_80du_GCg"]["transcript_status"] == "unavailable"
+    assert fetcher.catalog["4a_80du_GCg"]["transcript_reason"] == "audio_unavailable"
     assert fetcher.stats["webdl_errors"] == 1
     assert budget.run_requests == 1
     from youtube.webdl import load_usage

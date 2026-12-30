@@ -1,6 +1,6 @@
 # Forward-return scoring
 
-Generated: 2026-12-30T02:41:11+00:00
+Generated: 2026-12-30T03:50:39+00:00
 Price data through: 2026-12-29
 
 **Fees:** No fees or slippage are applied to forward returns.
@@ -21,7 +21,7 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 
 ## Input counts
 
-- `claims_total`: 9127
+- `claims_total`: 9128
 - `directional_claims`: 3439
 - `directional_with_stored_asset`: 1453
 - `directional_without_stored_asset`: 1986

@@ -4,7 +4,7 @@ Source claim: 投机实验室 (`6c1d84ff8f2ff1fb`), video/source: https://www.yo
 Claim quote (truncated): "要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候 这种暴跌通常拉回去的概率很高 可以找位置尝试开浮盈滚仓 第三种是从最低点反弹至少20% 经过长期盘整后 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三 背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
 
 Spec: [specs/6c1d84ff8f2ff1fb.yaml](../../specs/6c1d84ff8f2ff1fb.yaml). Machine-readable results: [data/backtest/6c1d84ff8f2ff1fb.json](../../data/backtest/6c1d84ff8f2ff1fb.json).
-Generated: 2026-12-30T02:40:04+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T03:47:12+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

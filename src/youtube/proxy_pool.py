@@ -759,6 +759,7 @@ class ProxyPool:
         self.downloads = 0
         self.failures = 0
         self.exhausted = False
+        self.last_attempts = 0
         self.last_refresh: dict = {}
         self._pool: dict = load_pool(self.data_dir)
 
@@ -853,6 +854,7 @@ class ProxyPool:
         max_tries: int | None = None,
     ) -> Path | None:
         """Try up to max_tries pooled proxies one by one; return a verified file or None."""
+        self.last_attempts = 0
         if self.max_tries <= 0:
             return None
         tries = max(1, self.max_tries if max_tries is None else int(max_tries))
@@ -882,6 +884,7 @@ class ProxyPool:
                     continue
                 self.mark_ok(proxy)
                 self.downloads += 1
+                self.last_attempts = attempted
                 self.log(f"[proxy] ok {video_id} via {proxy} ({Path(path).stat().st_size} bytes)")
                 return Path(path)
             except ProxyPoolError as exc:
@@ -892,6 +895,7 @@ class ProxyPool:
                 self.mark_failed(proxy, str(exc))
                 self.failures += 1
                 self.log(f"[proxy] {proxy} failed for {video_id}: {exc}")
+        self.last_attempts = attempted
         self.log(f"[proxy] no working proxy after {attempted} tries for {video_id}")
         return None
 
