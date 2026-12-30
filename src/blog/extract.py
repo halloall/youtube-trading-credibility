@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html as html_lib
+import json
 import re
 import unicodedata
 import urllib.parse
@@ -240,10 +241,66 @@ def is_paywalled(html_text: str) -> bool:
     )
 
 
+def _find_dict_key(obj, key: str):
+    if isinstance(obj, dict):
+        if isinstance(obj.get(key), dict):
+            return obj[key]
+        for value in obj.values():
+            found = _find_dict_key(value, key)
+            if found is not None:
+                return found
+    elif isinstance(obj, list):
+        for value in obj:
+            found = _find_dict_key(value, key)
+            if found is not None:
+                return found
+    return None
+
+
+def _extract_tradingview_idea(html_text: str, url: str) -> dict | None:
+    """Read the clean idea text from TradingView's embedded ssrIdeaData JSON."""
+    if "tradingview.com/chart/" not in (url or "").lower():
+        return None
+    try:
+        tree = lxml_html.fromstring(html_text)
+    except (ValueError, lxml_html.etree.ParserError):
+        return None
+    idea = None
+    for script in tree.xpath("//script"):
+        raw = script.text or ""
+        if "ssrIdeaData" not in raw:
+            continue
+        try:
+            data = json.loads(raw)
+        except (ValueError, TypeError):
+            continue
+        found = _find_dict_key(data, "ssrIdeaData")
+        if found is not None:
+            idea = found
+            break
+    if not isinstance(idea, dict):
+        return None
+    text = _clean_ws(str(idea.get("description") or ""))
+    if not text:
+        return None
+    title = _clean_ws(str(idea.get("name") or "")) or _title(tree)
+    published_at = _parse_date(str(idea.get("created_at") or "")) or extract_published_date(tree)
+    return {
+        "title": title,
+        "published_at": published_at,
+        "url": url,
+        "text": text,
+        "char_count": len(text),
+    }
+
+
 def extract_article(html_text: str, url: str = "") -> dict:
     """Readability-style main text extraction: title, date, URL and clean text."""
     if not html_text or not html_text.strip():
         return {"title": "", "published_at": None, "url": url, "text": "", "char_count": 0}
+    tradingview = _extract_tradingview_idea(html_text, url)
+    if tradingview is not None:
+        return tradingview
     try:
         tree = lxml_html.fromstring(html_text)
     except (ValueError, lxml_html.etree.ParserError):
@@ -377,7 +434,12 @@ def _looks_like_index(url: str) -> bool:
     return False
 
 
-def parse_html_index(html_text: str, base_url: str, link_pattern: str | None = None) -> list[dict]:
+def parse_html_index(
+    html_text: str,
+    base_url: str,
+    link_pattern: str | None = None,
+    link_xpath: str | None = None,
+) -> list[dict]:
     """Find article links on an HTML index page, in page order (deduped)."""
     if not html_text:
         return []
@@ -388,7 +450,10 @@ def parse_html_index(html_text: str, base_url: str, link_pattern: str | None = N
     found: list[dict] = []
     seen: set[str] = set()
     pattern = re.compile(link_pattern) if link_pattern else None
-    for a in tree.xpath("//a[@href]"):
+    anchors = tree.xpath(link_xpath) if link_xpath else tree.xpath("//a[@href]")
+    for a in anchors:
+        if a.tag != "a":
+            continue
         href = (a.get("href") or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue

@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-30T09:28:35Z",
+  "updated_at": "2026-12-30T10:56:23Z",
   "totals": {
-    "stored": 131,
-    "existing": 88,
-    "errors": 0,
+    "stored": 448,
+    "existing": 1627,
+    "errors": 52,
     "skipped_paid": 0,
     "skipped_old": 0,
-    "sources_fetched": 18,
+    "sources_fetched": 21,
     "sources_skipped": 35
   },
   "channels": {
@@ -36,6 +36,71 @@
           "type": "rss",
           "base_url": "https://ark-invest.com/feed",
           "skipped": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
+        },
+        {
+          "type": "rss",
+          "base_url": "https://ark-invest.com/feed",
+          "listing_sources": [
+            "rss_feed"
+          ],
+          "stored": 24,
+          "existing": 284,
+          "errors": 51,
+          "skipped_paid": 0,
+          "skipped_old": 0,
+          "error_details": [
+            "https://www.ark-invest.com/articles/analyst-research/tunnels-could-be-the-premium-tier-of-autonomous-mobility: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/tunnels-could-be-the-premium-tier-of-autonomous-mobility",
+            "https://www.ark-invest.com/articles/analyst-research/breaking-the-copper-wall: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/breaking-the-copper-wall",
+            "https://www.ark-invest.com/articles/analyst-research/bitcoins-post-quantum-solutions: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/bitcoins-post-quantum-solutions",
+            "https://www.ark-invest.com/articles/analyst-research/how-did-layerzero-build-the-connective-tissue-of-the-multi-chain-world: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/how-did-layerzero-build-the-connective-tissue-of-the-multi-chain-world",
+            "https://www.ark-invest.com/articles/analyst-research/the-falling-cost-of-entrepreneurship: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/the-falling-cost-of-entrepreneurship",
+            "https://www.ark-invest.com/articles/analyst-research/robotaxis-to-humanoids-embodied-ai-represents-an-order-of-magnitude-leap: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/robotaxis-to-humanoids-embodied-ai-represents-an-order-of-magnitude-leap",
+            "https://www.ark-invest.com/articles/analyst-research/multi-collateral-backed-stablecoins-dai-usds: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/multi-collateral-backed-stablecoins-dai-usds",
+            "https://www.ark-invest.com/articles/analyst-research/the-longevity-shift-valuing-the-extension-of-healthy-human-life: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/the-longevity-shift-valuing-the-extension-of-healthy-human-life",
+            "https://www.ark-invest.com/articles/analyst-research/nuclear-energy-possibilities: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/nuclear-energy-possibilities",
+            "https://www.ark-invest.com/articles/valuation-models/arks-bitcoin-price-target-2030: no Wayback snapshot for https://www.ark-invest.com/articles/valuation-models/arks-bitcoin-price-target-2030",
+            "https://www.ark-invest.com/articles/analyst-research/ai-agents-could-transform-enterprise-spending: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/ai-agents-could-transform-enterprise-spending",
+            "https://www.ark-invest.com/articles/analyst-research/the-battery-is-key-to-a-sustainable-future: no Wayback snapshot for https://www.ark-invest.com/articles/analyst-research/the-battery-is-key-to-a-sustainable-future",
+            "https://www.ark-invest.com/articles/analyst-research/investing-in-disruptive-innovation-platforms: https://web.archive.org/web/20250907114328id_/https://www.ark-invest.com/articles/analyst-research/investing-in-disruptive-innovation-platforms: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/tesla-valuation-model: https://web.archive.org/web/20251012083809id_/https://www.ark-invest.com/articles/analyst-research/tesla-valuation-model: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/liquid-biopsies-recurrence-monitoring: https://web.archive.org/web/20250905183355id_/https://www.ark-invest.com/articles/analyst-research/liquid-biopsies-recurrence-monitoring: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/autonomous-auto-insurance: https://web.archive.org/web/20251012085137id_/https://www.ark-invest.com/articles/analyst-research/autonomous-auto-insurance: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/tesla-fsd: https://web.archive.org/web/20260223004359id_/https://www.ark-invest.com/articles/analyst-research/tesla-fsd: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/industrial-robot-cost-declines: https://web.archive.org/web/20261207045714id_/https://www.ark-invest.com/articles/analyst-research/industrial-robot-cost-declines: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/market-commentary/market-volatility: https://web.archive.org/web/20260320035206id_/https://www.ark-invest.com/articles/market-commentary/market-volatility: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/autonomous-mobility-as-a-service: https://web.archive.org/web/20250912042056id_/https://www.ark-invest.com/articles/analyst-research/autonomous-mobility-as-a-service: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/market-commentary/yield-curves: https://web.archive.org/web/20250912040650id_/https://www.ark-invest.com/articles/market-commentary/yield-curves: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/digitizing-cash-transactions: https://web.archive.org/web/20250812214918id_/https://www.ark-invest.com/articles/analyst-research/digitizing-cash-transactions: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/autonomous-trucks: https://web.archive.org/web/20250912033537id_/https://www.ark-invest.com/articles/analyst-research/autonomous-trucks: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/electric-vehicles-white-paper: https://web.archive.org/web/20250718174037id_/https://www.ark-invest.com/articles/analyst-research/electric-vehicles-white-paper: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/gpu-tpu-nvidia: https://web.archive.org/web/20250907115309id_/https://www.ark-invest.com/articles/analyst-research/gpu-tpu-nvidia: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/autonomous-electric-trucks: https://web.archive.org/web/20250905190928id_/https://www.ark-invest.com/articles/analyst-research/autonomous-electric-trucks: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/snap-inc-ipo: https://web.archive.org/web/20250911152725id_/https://www.ark-invest.com/articles/analyst-research/snap-inc-ipo: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/self-driving-cars: https://web.archive.org/web/20261027213837id_/https://www.ark-invest.com/articles/analyst-research/self-driving-cars: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/bitcoin-investable-asset: https://web.archive.org/web/20250905191447id_/https://www.ark-invest.com/articles/analyst-research/bitcoin-investable-asset: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/sovaldi: https://web.archive.org/web/20250911143400id_/https://www.ark-invest.com/articles/analyst-research/sovaldi: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/accept-bitcoin-exchange: https://web.archive.org/web/20260509131405id_/https://www.ark-invest.com/articles/analyst-research/accept-bitcoin-exchange: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/autonomous-vehicle-safety: https://web.archive.org/web/20250911202024id_/https://www.ark-invest.com/articles/analyst-research/autonomous-vehicle-safety: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/market-commentary/bull-market-may-continue-surprise: https://web.archive.org/web/20251012080407id_/https://www.ark-invest.com/articles/market-commentary/bull-market-may-continue-surprise: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/tesla-case-study: https://web.archive.org/web/20251016054226id_/https://www.ark-invest.com/articles/analyst-research/tesla-case-study: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/social-networks: https://web.archive.org/web/20250912032007id_/https://www.ark-invest.com/articles/analyst-research/social-networks: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/uber-uses-shared-autonomous-vehicles: https://web.archive.org/web/20250905182801id_/https://www.ark-invest.com/articles/analyst-research/uber-uses-shared-autonomous-vehicles: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/iot-ecosystem: https://web.archive.org/web/20250907110144id_/https://www.ark-invest.com/articles/analyst-research/iot-ecosystem: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/site-cancer-tests: https://web.archive.org/web/20250911211933id_/https://www.ark-invest.com/articles/analyst-research/site-cancer-tests: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/retail-robots: https://web.archive.org/web/20250911144856id_/https://www.ark-invest.com/articles/analyst-research/retail-robots: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/teslas-residential-energy-storage: https://web.archive.org/web/20250905180527id_/https://www.ark-invest.com/articles/analyst-research/teslas-residential-energy-storage: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/biosimilars-generics: https://web.archive.org/web/20250911205833id_/https://www.ark-invest.com/articles/analyst-research/biosimilars-generics: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/cepheid-test: https://web.archive.org/web/20250911160714id_/https://www.ark-invest.com/articles/analyst-research/cepheid-test: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/drone-delivery-amazon: https://web.archive.org/web/20261205043017id_/https://www.ark-invest.com/articles/analyst-research/drone-delivery-amazon: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/elon-musk-battery-swaps: https://web.archive.org/web/20250911160912id_/https://www.ark-invest.com/articles/analyst-research/elon-musk-battery-swaps: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/netflix-original-programming: https://web.archive.org/web/20250912034243id_/https://www.ark-invest.com/articles/analyst-research/netflix-original-programming: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/rram-disrupting-flash: https://web.archive.org/web/20250808075310id_/https://www.ark-invest.com/articles/analyst-research/rram-disrupting-flash: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/hadoop-surveying-scene: https://web.archive.org/web/20250911152248id_/https://www.ark-invest.com/articles/analyst-research/hadoop-surveying-scene: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/monsanto-organic-growth-digital-soil: https://web.archive.org/web/20250812212735id_/https://www.ark-invest.com/articles/analyst-research/monsanto-organic-growth-digital-soil: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/history-workforce-automation: https://web.archive.org/web/20250912032303id_/https://www.ark-invest.com/articles/analyst-research/history-workforce-automation: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/next-generation-robots: https://web.archive.org/web/20250905190345id_/https://www.ark-invest.com/articles/analyst-research/next-generation-robots: URLError: <urlopen error [Errno 111] Connection refused>",
+            "https://www.ark-invest.com/articles/analyst-research/quick-fire-spread-smartphones-tablets: https://web.archive.org/web/20250812220352id_/https://www.ark-invest.com/articles/analyst-research/quick-fire-spread-smartphones-tablets: URLError: <urlopen error [Errno 111] Connection refused>"
+          ]
         }
       ]
     },
@@ -130,6 +195,18 @@
           "type": "html_index",
           "base_url": "https://haowenji.com/authors/labspeculation",
           "skipped": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
+        },
+        {
+          "type": "html_index",
+          "base_url": "https://haowenji.com/authors/labspeculation",
+          "listing_sources": [
+            "html_index"
+          ],
+          "stored": 18,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
         }
       ]
     },
@@ -327,9 +404,21 @@
           "listing_sources": [
             "telegram"
           ],
-          "stored": 3,
-          "existing": 0,
+          "stored": 0,
+          "existing": 3,
           "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        },
+        {
+          "type": "html_index",
+          "base_url": "https://www.tradingview.com/u/Ronnie_Dong/",
+          "listing_sources": [
+            "html_index"
+          ],
+          "stored": 17,
+          "existing": 0,
+          "errors": 1,
           "skipped_paid": 0,
           "skipped_old": 0
         }
@@ -495,8 +584,8 @@
           "listing_sources": [
             "sitemap"
           ],
-          "stored": 40,
-          "existing": 0,
+          "stored": 1,
+          "existing": 1212,
           "errors": 0,
           "skipped_paid": 0,
           "skipped_old": 0
@@ -603,8 +692,8 @@
           "listing_sources": [
             "sitemap"
           ],
-          "stored": 40,
-          "existing": 0,
+          "stored": 340,
+          "existing": 40,
           "errors": 0,
           "skipped_paid": 0,
           "skipped_old": 0
@@ -632,16 +721,6 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
-      "channel_name": "ARK Invest",
-      "channel_slug": "ark-invest",
-      "type": "rss",
-      "base_url": "https://ark-invest.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
     },
     {
       "channel_id": "UC2-JF8X_LDFEtSa3Ohfwvpg",
@@ -692,26 +771,6 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "channel_name": "投机实验室 (Speculation Lab)",
-      "channel_slug": "speculation-lab",
-      "type": "x",
-      "base_url": "https://x.com/LabSpeculation",
-      "free": "login",
-      "match": "different_content",
-      "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "channel_name": "投机实验室 (Speculation Lab)",
-      "channel_slug": "speculation-lab",
-      "type": "html_index",
-      "base_url": "https://haowenji.com/authors/labspeculation",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
     },
     {
       "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
@@ -934,14 +993,34 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
-      "channel_name": "罗尼的图表",
-      "channel_slug": "luoni-charts",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "channel_name": "已泰",
+      "channel_slug": "yitalks",
+      "type": "x",
+      "base_url": "https://x.com/YiTalksx",
+      "free": "login",
       "match": "none",
-      "reason": "no written source"
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "x",
+      "base_url": "https://x.com/LabSpeculation",
+      "free": "login",
+      "match": "different_content",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "html_index",
+      "base_url": "https://haowenji.com/authors/labspeculation",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
     },
     {
       "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
@@ -954,21 +1033,31 @@
       "reason": "paid source"
     },
     {
-      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
-      "channel_name": "已泰",
-      "channel_slug": "yitalks",
-      "type": "x",
-      "base_url": "https://x.com/YiTalksx",
-      "free": "login",
+      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+      "channel_name": "罗尼的图表",
+      "channel_slug": "luoni-charts",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
       "match": "none",
-      "reason": "login wall (X requires login)"
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
+      "channel_name": "ARK Invest",
+      "channel_slug": "ark-invest",
+      "type": "rss",
+      "base_url": "https://ark-invest.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
     }
   ],
   "last_run": {
-    "at": "2026-12-30T09:28:35Z",
-    "channel": "swing-trading-and-coffee,simple-swing-trading,luoni-charts,meitou,yitalks",
-    "max_items": 40,
+    "at": "2026-12-30T10:56:23Z",
+    "channel": "ark-invest",
+    "max_items": 10,
     "include_candidates": false,
-    "months": 12
+    "months": 0
   }
 }

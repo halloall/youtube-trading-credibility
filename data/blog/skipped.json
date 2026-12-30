@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T09:28:35Z",
+  "updated_at": "2026-12-30T10:56:23Z",
   "skipped": [
     {
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -20,16 +20,6 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
-      "channel_name": "ARK Invest",
-      "channel_slug": "ark-invest",
-      "type": "rss",
-      "base_url": "https://ark-invest.com/feed",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
     },
     {
       "channel_id": "UC2-JF8X_LDFEtSa3Ohfwvpg",
@@ -80,26 +70,6 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "channel_name": "投机实验室 (Speculation Lab)",
-      "channel_slug": "speculation-lab",
-      "type": "x",
-      "base_url": "https://x.com/LabSpeculation",
-      "free": "login",
-      "match": "different_content",
-      "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "channel_name": "投机实验室 (Speculation Lab)",
-      "channel_slug": "speculation-lab",
-      "type": "html_index",
-      "base_url": "https://haowenji.com/authors/labspeculation",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
     },
     {
       "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
@@ -322,14 +292,34 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
-      "channel_name": "罗尼的图表",
-      "channel_slug": "luoni-charts",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "channel_name": "已泰",
+      "channel_slug": "yitalks",
+      "type": "x",
+      "base_url": "https://x.com/YiTalksx",
+      "free": "login",
       "match": "none",
-      "reason": "no written source"
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "x",
+      "base_url": "https://x.com/LabSpeculation",
+      "free": "login",
+      "match": "different_content",
+      "reason": "login wall (X requires login)"
+    },
+    {
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "channel_name": "投机实验室 (Speculation Lab)",
+      "channel_slug": "speculation-lab",
+      "type": "html_index",
+      "base_url": "https://haowenji.com/authors/labspeculation",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Third-party mirror of the 17 X posts; returns 403 to fetchers. Summaries, not full text."
     },
     {
       "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
@@ -342,14 +332,24 @@
       "reason": "paid source"
     },
     {
-      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
-      "channel_name": "已泰",
-      "channel_slug": "yitalks",
-      "type": "x",
-      "base_url": "https://x.com/YiTalksx",
-      "free": "login",
+      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+      "channel_name": "罗尼的图表",
+      "channel_slug": "luoni-charts",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
       "match": "none",
-      "reason": "login wall (X requires login)"
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCK-zlnUfoDHzUwXcbddtnkg",
+      "channel_name": "ARK Invest",
+      "channel_slug": "ark-invest",
+      "type": "rss",
+      "base_url": "https://ark-invest.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Sitewide RSS (1,440 items: articles, white papers, videos); free listing, but article pages return HTTP 403 to fetchers (feed has only short teasers). Separate research writing, not video text."
     }
   ]
 }

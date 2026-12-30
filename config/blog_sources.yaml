@@ -18,8 +18,8 @@ survey:
     reason: "Official site xtradermaojie.com has only the paid club landing page (sitemap = 1 page; /blog and /feed 404); X/Weibo login only; laohu8 interview is a one-off third-party post."
   - name: ARK Invest
     channel_id: UCK-zlnUfoDHzUwXcbddtnkg
-    status: none
-    reason: "Sitewide RSS https://ark-invest.com/feed works but items have only short teasers (no full content); article pages, /articles/ and /sitemap.xml return HTTP 403; Big Ideas page 403."
+    status: new
+    reason: "Sitewide RSS https://ark-invest.com/feed works but items have only short teasers; direct article pages, /articles/ and /sitemap.xml return HTTP 403. New route: feed items filtered to /articles/ (359 public articles) read from the newest web.archive.org snapshot (availability API + raw snapshot HTML). Final fetch stored 308/359 (2014-03-31..2026-10-19); 12 have no snapshot, 39 hit transient web.archive.org connection-refused after retries (rerun retries them). r.jina.ai returned text for 7/15 but is not used: r.jina.ai/robots.txt disallows generic bots (User-agent: * Disallow: /). ARK robots allows / (Content-Signal: search=yes,ai-train=no,use=reference)."
   - name: Brooks Trading Course
     channel_id: UC2-JF8X_LDFEtSa3Ohfwvpg
     status: existing_feed
@@ -35,11 +35,11 @@ survey:
   - name: StockTalkwithJay美股
     channel_id: UCfAcqaaxkb6LJkeOcKlbSJQ
     status: none
-    reason: "Channel about says only YouTube + WeChat member group + X; stocktalkjay.com DNS fails; t.me/s/stocktalkjay is a contact page; Substack 404; X login/robots."
+    reason: "Channel about says only YouTube + WeChat member group + X; stocktalkjay.com DNS fails; r.jina.ai on x.com/stocktalkjay shows the X login page; r.jina.ai on the YouTube about page shows only the channel page; Wayback CDX has no stocktalkjay.com snapshots; t.me/s/stocktalkjay is a contact page; Substack 404."
   - name: 投机实验室 (Speculation Lab)
     channel_id: UCjQfmtuNPsHXVMhK74hFpog
-    status: none
-    reason: "X login; haowenji.com 403; t.me/SpeculationLab is a user account (not a channel); Threads/Bilibili/Weibo/Zhihu robots disallow; speculationlab.substack.com is an unrelated Italian author."
+    status: new
+    reason: "haowenji.com author page now returns 200 and lists 18 public 投机实验室 long posts (2026-10-24..2026-12-23; full text 2k-9k chars); robots.txt allows /; direct HTML works (no reader needed). X/Bilibili/Threads/Zhihu still blocked or robots-disallowed; t.me/SpeculationLab is a user account."
   - name: 美股投资网
     channel_id: UCWyPo32TSKPr8Py7gb7NhYw
     status: existing_html_index
@@ -47,11 +47,11 @@ survey:
   - name: The Inner Circle Trader
     channel_id: UCtjxa77NqamhVC8atV85Rog
     status: none
-    reason: "Official channel link theinnercircletrader.com is one static home page with YouTube links (no feed/posts); innercircletrader.net is third-party (Ayub Rana); innercircletrader.substack.com links innercircletrader.de and is not official."
+    reason: "Official channel link theinnercircletrader.com is one static 200 home page with YouTube links (direct and r.jina.ai; sitemap 404); Wayback CDX shows only an old 2013 WordPress site (?feed=rss2 1,856 bytes promo; Articles.htm 2013 PDFs; Tutorials.htm videos; ?p=25 bare 67 chars) with no current dated posts; innercircletrader.net is third-party (Ayub Rana); innercircletrader.substack.com is not official."
   - name: Money or Life 美股频道
     channel_id: UC9cfcOuTT9rYkyUimMjLxuw
     status: none
-    reason: "ace-moneyorlife.com landing only (/sitemap.xml /feed /blog 404); Patreon returns 403 and notes are paid; X login; Google Doc is a Patreon/Discord join guide."
+    reason: "ace-moneyorlife.com landing only (/sitemap.xml /feed /blog 404); r.jina.ai returns landing text only (Patreon/member links); Wayback CDX has only landing/assets; Patreon r.jina.ai returns 1,580 bytes of Cloudflare security verification/target 403 and notes are paid; X login; Google Doc is a Patreon/Discord join guide."
   - name: 牛顿师兄
     channel_id: UCveCI6CK6oPtuy24YH9ii9g
     status: none
@@ -75,11 +75,11 @@ survey:
   - name: 罗尼的图表
     channel_id: UCxrzgR-F4jG2ISilVvAZZkA
     status: new
-    reason: "Public Telegram https://t.me/s/Ronnie_Moments (罗尼的朋友圈, linked as 个人电报频道; 3 posts); main 电报频道 https://t.me/s/LNJYZN is already stored for 罗尼交易指南; X/Weibo/Zhihu/Bilibili blocked or robots-disallowed."
+    reason: "Public Telegram https://t.me/s/Ronnie_Moments (罗尼的朋友圈, linked as 个人电报频道; 3 posts); main 电报频道 https://t.me/s/LNJYZN is already stored for 罗尼交易指南. TradingView https://www.tradingview.com/u/Ronnie_Dong/ (channel link) shows 158 ideas: live profile is JS-only and r.jina.ai shows only the header; the newest Wayback profile snapshot (2025-09-09) lists 18 public 2021 ideas, fetched directly (idea pages HTTP 200) and stored. X/Weibo/Zhihu/Bilibili blocked or return login/JS shells with no readable post index."
   - name: "AI賦能:量化交易策略Lab(原財富自由大師的頻道)"
     channel_id: UCQ_ur3qOQhzPLpX5zNk9lWQ
     status: none
-    reason: "No external links in channel or video descriptions; YouTube only; Substack guesses 404; no free blog/feed found."
+    reason: "No external links in channel or video descriptions; r.jina.ai on youtube.com/@QuantRich-2025/about returns only the 61KB YouTube page with no blog link; YouTube only; Substack guesses 404; no free blog/feed found."
   - name: Trade with Pat
     channel_id: UC04-HvUvHG4hpMnQx07ObYQ
     status: existing_telegram
@@ -87,7 +87,7 @@ survey:
   - name: 布欧的量化日记
     channel_id: UCph2WI_i_AVpsxsDfSZ3w6w
     status: none
-    reason: "Telegram invite t.me/+... is private; X @huojichuanqi login; GitHub huojichuanqi has 15 code repos only (no Pages/blog); tvcbot.com tool docs only, /blog 404."
+    reason: "Telegram invite t.me/+... is private; t.me/s/huojichuanqi is a contact page only (direct and r.jina.ai); X @huojichuanqi login; GitHub huojichuanqi has 15 code repos only (no profile blog/README/Pages); tvcbot.com r.jina.ai home is 200 product landing, /blog 404, /announcements 200 public product notices (third-party bot service, not creator trading notes); Substack 404."
   - name: 美投讲美股
     channel_id: UCBUH38E0ngqvmTqdchWunwQ
     status: new
@@ -111,9 +111,24 @@ survey:
   - name: 交易倫 - AT
     channel_id: UCGTDHRerNo4eIyaliexDxtA
     status: none
-    reason: "Skool about page is public but it is a paid $698/year private community (login for posts); no blog/newsletter/Telegram found; Substack 404."
+    reason: "Skool about page is public but it is a paid $698/year private community (about 700 paid members); r.jina.ai on skool.com/luntrading/about and /luntrading returns the same public about/paid page; Wayback CDX has only /about snapshots; no free posts, no blog/newsletter/Telegram; Substack 404."
 
 channels:
+  - name: ARK Invest
+    channel_id: UCK-zlnUfoDHzUwXcbddtnkg
+    slug: ark-invest
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://ark-invest.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/articles/.+$'
+        reader: wayback
+        max_items: 0
+        note: "Free ARK research articles: sitewide RSS lists 359 /articles/<category>/<slug> pages; direct pages return 403, so each article is read from its newest public web.archive.org snapshot (availability API + raw snapshot HTML). r.jina.ai is not used (its robots.txt disallows generic bots). ARK robots allows / (Content-Signal: search=yes,ai-train=no,use=reference). max_items 0 = try all public articles; articles without a snapshot stay errors."
   - name: 美股大数据
     channel_id: UCZrzu9pvaTEvxITTATBq2fQ
     slug: stockwe
@@ -220,6 +235,16 @@ channels:
         match: different_content
         fetchable: true
         note: "Public Telegram 罗尼的朋友圈 linked from channel Links as 个人电报频道; main 电报频道 t.me/s/LNJYZN is already stored under 罗尼交易指南."
+      - type: html_index
+        base_url: https://www.tradingview.com/u/Ronnie_Dong/
+        listing_url: https://web.archive.org/web/20250909020421id_/https://www.tradingview.com/u/Ronnie_Dong/
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/chart/[^/]+/[^/]+/$'
+        link_xpath: '//div[contains(@class, "published-charts")]//a[@href]'
+        max_items: 0
+        note: "TradingView public profile linked from channel Links; the live profile is JS-only, so the listing comes from the newest Wayback profile snapshot (2025-09-09; 18 public 2021 ideas). Idea pages are direct HTTP 200 and TradingView robots allows /chart/."
   - name: 美投讲美股
     channel_id: UCBUH38E0ngqvmTqdchWunwQ
     slug: meitou
@@ -232,7 +257,8 @@ channels:
         match: same_content
         fetchable: true
         link_pattern: '/tofu/[^/]+$'
-        note: "Public /tofu/ video transcript pages (1,213 URLs; full text in page HTML; comments need the paid service; no login used)."
+        max_items: 0
+        note: "Public /tofu/ video transcript pages (1,213 URLs; full text in page HTML; comments need the paid service; no login used). max_items 0 = store all public posts."
   - name: 已泰
     channel_id: UCLIFrck8EUhjRySvJAALa9Q
     slug: yitalks
@@ -246,4 +272,20 @@ channels:
         fetchable: true
         link_pattern: '/blog/[^/]+$'
         language: en
-        note: "Creator's ChartMini free trading blog (380 posts; English) from the site linked in channel Links as 交易模拟; About names founder Iven W. and channel TradingView link uses ivenwang89."
+        max_items: 0
+        note: "Creator's ChartMini free trading blog (380 posts; English) from the site linked in channel Links as 交易模拟; About names founder Iven W. and channel TradingView link uses ivenwang89. max_items 0 = store all public posts."
+  - name: 投机实验室 (Speculation Lab)
+    channel_id: UCjQfmtuNPsHXVMhK74hFpog
+    slug: speculation-lab
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: html_index
+        base_url: https://haowenji.com/authors/labspeculation
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/articles/x-[^/]+$'
+        link_xpath: '//ol[contains(@class, "author-best-list")]//a[@href] | //div[contains(@class, "article-grid")]//a[@href]'
+        max_items: 0
+        note: "好文集 public author page for 投机实验室 (@labspeculation): 18 free long posts (2026-10-24..2026-12-23; full text 2k-9k chars), direct HTTP 200 and robots.txt allows /; author-similar cards excluded by link_xpath. Third-party mirror of the creator's X long posts."

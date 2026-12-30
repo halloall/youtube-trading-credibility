@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
@@ -43,6 +44,31 @@ def test_parse_brooks_feed():
     assert "E-mini Bulls Want Test of 8,000 Round Number" == items[0]["title"]
     assert items[0]["url"] == "https://www.brookstradingcourse.com/analysis/e-mini-bulls-want-test-of-8000-round-number/"
     assert items[0]["published_at"] == "2026-12-28T16:00:00Z"
+
+
+def test_extract_tradingview_idea_uses_ssr_idea_data():
+    page = (
+        '<html><head><title>Fallback title</title></head><body>'
+        '<main>Get started noise and disclaimer</main>'
+        '<script type="application/prs.init-data+json">'
+        '{"abc":{"ssrIdeaData":{"name":"[Ronnie Analyze]-2021.01.26-BCHUSD Short",'
+        '"description":"In H4 cycle, bitcoin is running in the triangle range.\\n'
+        'Short-term traders can consider high selling and low sucking.",'
+        '"created_at":"2021-01-26T08:31:25.350477+00:00"}}}'
+        '</script></body></html>'
+    )
+    art = extract_article(
+        page,
+        "https://www.tradingview.com/chart/BCHUSD/smMGYY0c-Ronnie-Analyze-2021-01-26-BCHUSD-Short/",
+    )
+    assert art["title"] == "[Ronnie Analyze]-2021.01.26-BCHUSD Short"
+    assert art["text"] == (
+        "In H4 cycle, bitcoin is running in the triangle range.\n"
+        "Short-term traders can consider high selling and low sucking."
+    )
+    assert art["published_at"] == "2021-01-26T08:31:25Z"
+    assert art["char_count"] == len(art["text"])
+    assert "disclaimer noise" not in art["text"]
 
 
 def test_extract_brooks_article():
@@ -317,9 +343,51 @@ def test_config_blog_sources_merges_round2_sources():
     chartmini = [s for s in yitai if s.type == "sitemap" and s.base_url == "https://chartmini.com/sitemap.xml"]
     assert chartmini and chartmini[0].fetchable and chartmini[0].link_pattern == "/blog/[^/]+$"
     assert chartmini[0].language == "en"
-    new_sources = [s for name in ("Swing Trading and Coffee", "Simple Swing Trading", "罗尼的图表", "美投讲美股", "已泰") for s in by_name[name].sources if s.fetchable]
-    assert len(new_sources) == 6
-    assert all(s.free == "free" and s.match in {"same_content", "different_content"} for s in new_sources)
+    expected_round2 = [
+        "https://swingtradingandcoffee.substack.com/feed",
+        "https://swingtradingandcoffee.com/sitemap.xml",
+        "https://simpleswingtrading.substack.com/feed",
+        "https://t.me/s/Ronnie_Moments",
+        "https://www.jdbinvesting.com/sitemap.xml",
+        "https://chartmini.com/sitemap.xml",
+    ]
+    round2_channels = ("Swing Trading and Coffee", "Simple Swing Trading", "罗尼的图表", "美投讲美股", "已泰")
+    round2_sources = [s for name in round2_channels for s in by_name[name].sources]
+    for base_url in expected_round2:
+        matches = [s for s in round2_sources if s.base_url == base_url]
+        assert matches and matches[0].fetchable
+        assert matches[0].free == "free" and matches[0].match in {"same_content", "different_content"}
+
+
+def test_config_blog_sources_adds_followup_routes():
+    channels = load_extra_sources(load_sources("data/youtube/sources.yaml"))
+    by_name = {c.name: c for c in channels}
+    meitou = by_name["美投讲美股"].sources
+    assert any(s.base_url == "https://www.jdbinvesting.com/sitemap.xml" and s.max_items == 0 for s in meitou)
+    yitai = by_name["已泰"].sources
+    assert any(s.base_url == "https://chartmini.com/sitemap.xml" and s.max_items == 0 for s in yitai)
+    speculation = by_name["投机实验室 (Speculation Lab)"].sources
+    haowenji = [
+        s for s in speculation
+        if s.base_url == "https://haowenji.com/authors/labspeculation" and s.fetchable
+    ]
+    assert haowenji and haowenji[0].type == "html_index"
+    assert haowenji[0].link_pattern == "/articles/x-[^/]+$"
+    assert "author-best-list" in haowenji[0].link_xpath and "author-similar" not in haowenji[0].link_xpath
+    assert haowenji[0].max_items == 0
+    ark = by_name["ARK Invest"].sources
+    ark_route = [
+        s for s in ark
+        if s.base_url == "https://ark-invest.com/feed" and s.fetchable
+    ]
+    assert ark_route and ark_route[0].type == "rss"
+    assert ark_route[0].reader == "wayback" and ark_route[0].link_pattern == "/articles/.+$"
+    assert ark_route[0].max_items == 0
+    luoni = by_name["罗尼的图表"].sources
+    tradingview = [s for s in luoni if s.base_url == "https://www.tradingview.com/u/Ronnie_Dong/"]
+    assert tradingview and tradingview[0].fetchable and tradingview[0].type == "html_index"
+    assert tradingview[0].listing_url.startswith("https://web.archive.org/web/")
+    assert tradingview[0].link_pattern == "/chart/[^/]+/[^/]+/$" and tradingview[0].max_items == 0
 
 
 def test_source_language_overrides_channel_lang_offline(tmp_path):
@@ -438,6 +506,157 @@ channels:
     assert summary["totals"]["skipped_old"] == 1
     items = load_all_items(data_dir)
     assert [i["url"] for i in items] == ["https://example.com/p/new"]
+
+
+def test_source_max_items_zero_overrides_global_cap_offline(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: Full Public Feed
+    channel_id: web-full-feed
+    slug: full-feed
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://example.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        max_items: 0
+""",
+        encoding="utf-8",
+    )
+    feed_xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Post one</title><link>https://example.com/p/one</link><pubDate>Mon, 28 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>Post two</title><link>https://example.com/p/two</link><pubDate>Sun, 27 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>Post three</title><link>https://example.com/p/three</link><pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate></item>
+</channel></rss>"""
+
+    class ArticleFetcher(FakeFetcher):
+        def fetch(self, url, **kwargs):
+            self.calls.append(url)
+            if url == "https://example.com/feed":
+                return feed_xml
+            title = url.rsplit("/", 1)[-1]
+            return (
+                f"<html><body><article><h1>Post {title}</h1>"
+                "<p>This is a long enough public article body about trading rules and tests so the extractor stores it.</p>"
+                "</article></body></html>"
+            )
+
+    fake = ArticleFetcher({})
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=tmp_path / "data",
+        channel_spec="all",
+        max_items=1,
+        fetcher=fake,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 3
+    assert len(load_all_items(tmp_path / "data")) == 3
+
+
+def test_parse_html_index_link_xpath_excludes_similar_authors():
+    html = (
+        '<html><body>'
+        '<ol class="author-best-list"><li><a href="/articles/x-one">One</a></li></ol>'
+        '<div class="article-grid"><a href="/articles/x-two">Two</a></div>'
+        '<div class="author-similar"><a href="/articles/x-three">Three</a></div>'
+        '</body></html>'
+    )
+    xpath = (
+        '//ol[contains(@class, "author-best-list")]//a[@href]'
+        ' | //div[contains(@class, "article-grid")]//a[@href]'
+    )
+    filtered = parse_html_index(
+        html,
+        "https://haowenji.com/authors/labspeculation",
+        r"/articles/x-[^/]+$",
+        xpath,
+    )
+    assert [i["url"] for i in filtered] == [
+        "https://haowenji.com/articles/x-one",
+        "https://haowenji.com/articles/x-two",
+    ]
+    assert [i["title"] for i in filtered] == ["One", "Two"]
+    unfiltered = parse_html_index(html, "https://haowenji.com/authors/labspeculation", r"/articles/x-[^/]+$")
+    assert len(unfiltered) == 3
+
+
+def test_run_fetch_rss_link_pattern_and_wayback_reader_offline(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: ARK Invest
+    channel_id: web-ark-test
+    slug: ark-invest
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://example.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/articles/.+$'
+        reader: wayback
+        max_items: 0
+""",
+        encoding="utf-8",
+    )
+    feed_xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Podcast</title><link>https://example.com/podcast/ep1</link><pubDate>Mon, 28 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>New article</title><link>https://example.com/articles/research/new</link><pubDate>Sun, 27 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>Old article</title><link>https://example.com/articles/research/old</link><pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate></item>
+</channel></rss>"""
+    new_url = "https://example.com/articles/research/new"
+    old_url = "https://example.com/articles/research/old"
+    availability_new = (
+        '{"archived_snapshots":{"closest":{"timestamp":"20261201000000",'
+        '"url":"http://web.archive.org/web/20261201000000/https://example.com/articles/new"}}}'
+    )
+    snapshot_new = (
+        '<html><head><meta property="article:published_time" content="2026-11-20T12:00:00Z">'
+        '<title>Archived ARK article</title></head><body><article>'
+        '<h1>Archived ARK article</h1>'
+        '<p>This archived public research article has enough clean text for the blog extractor to store it.</p>'
+        '</article></body></html>'
+    )
+    fake = FakeFetcher(
+        {
+            "https://example.com/feed": feed_xml,
+            "https://archive.org/wayback/available?url=" + quote(new_url, safe=""): availability_new,
+            "https://archive.org/wayback/available?url=" + quote(old_url, safe=""): '{"archived_snapshots":{}}',
+            "https://web.archive.org/web/20261201000000id_/" + new_url: snapshot_new,
+        }
+    )
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=10,
+        fetcher=fake,
+        now="2026-12-29T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 1
+    assert summary["totals"]["errors"] == 1
+    row = summary["channels"]["ark-invest"]["sources"][0]
+    assert row["listing_sources"] == ["rss_feed"]
+    assert row["errors"] == 1
+    assert any("no Wayback snapshot" in detail for detail in row["error_details"])
+    items = load_all_items(data_dir)
+    assert [i["url"] for i in items] == [new_url]
+    assert items[0]["title"] == "Archived ARK article"
+    assert items[0]["published_at"] == "2026-11-20T12:00:00Z"
+    assert items[0]["source_type"] == "rss"
+    assert "https://example.com/podcast/ep1" not in fake.calls
+    assert new_url not in fake.calls
+    assert old_url not in fake.calls
 
 
 def test_fetcher_uses_cache_without_network(tmp_path):

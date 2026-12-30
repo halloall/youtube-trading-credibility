@@ -21,6 +21,10 @@ class BlogSource:
     link_pattern: str | None = None
     note: str = ""
     language: str = ""
+    max_items: int | None = None
+    link_xpath: str = ""
+    listing_url: str = ""
+    reader: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -32,7 +36,20 @@ class BlogSource:
             "link_pattern": self.link_pattern,
             "note": self.note,
             "language": self.language or None,
+            "max_items": self.max_items,
+            "link_xpath": self.link_xpath or None,
+            "listing_url": self.listing_url or None,
+            "reader": self.reader or None,
         }
+
+
+def _int_or_none(value) -> int | None:
+    if value is None or value == "":
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
 
 @dataclass(frozen=True)
@@ -84,6 +101,10 @@ def load_sources(path: str | Path | None = None) -> list[BlogChannel]:
                     link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
                     note=str(src.get("note") or "").strip(),
                     language=str(src.get("language") or "").strip(),
+                    max_items=_int_or_none(src.get("max_items")),
+                    link_xpath=str(src.get("link_xpath") or "").strip(),
+                    listing_url=str(src.get("listing_url") or "").strip(),
+                    reader=str(src.get("reader") or "").strip().lower(),
                 )
             )
         slug = str(item.get("slug") or channel_id).strip()
@@ -142,6 +163,10 @@ def load_extra_sources(
                         link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
                         note=str(src.get("note") or "").strip(),
                         language=str(src.get("language") or "").strip(),
+                        max_items=_int_or_none(src.get("max_items")),
+                        link_xpath=str(src.get("link_xpath") or "").strip(),
+                        listing_url=str(src.get("listing_url") or "").strip(),
+                        reader=str(src.get("reader") or "").strip().lower(),
                     )
                 )
     if not extras:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.parse
 from pathlib import Path
 
@@ -41,6 +42,8 @@ def _skip_reason(source: BlogSource) -> str | None:
         return source.note or "not fetchable (blocked or no article index)"
     if not source.base_url:
         return "missing base_url"
+    if source.reader and source.reader not in {"wayback"}:
+        return f"unsupported reader: {source.reader}"
     return None
 
 
@@ -126,13 +129,21 @@ def _substack_sitemap_items(fetcher, base_url: str) -> list[dict]:
     return parse_sitemap(listing, sitemap_url, r"/p/[^/]+$")
 
 
+def _filter_items(items: list[dict], pattern: str | None) -> list[dict]:
+    if not pattern:
+        return items
+    regex = re.compile(pattern)
+    return [item for item in items if regex.search(str(item.get("url") or ""))]
+
+
 def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> tuple[list[dict], list[str]]:
     if source.type == "rss":
         archive_items = _substack_archive_items(fetcher, source.base_url)
         if archive_items:
-            return archive_items, ["substack_archive"]
+            return _filter_items(archive_items, source.link_pattern), ["substack_archive"]
+    listing_url = source.listing_url or source.base_url
     try:
-        listing_html = fetcher.fetch(source.base_url)
+        listing_html = fetcher.fetch(listing_url)
     except FetchError:
         # Substack publishers expose the same public posts in sitemap.xml
         # (declared in robots.txt). If the RSS path is blocked but the
@@ -145,7 +156,10 @@ def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> tuple[list[di
         if not fetcher.allowed(sitemap_url):
             raise
         listing_html = fetcher.fetch(sitemap_url)
-        return parse_sitemap(listing_html, sitemap_url, r"/p/[^/]+$"), ["sitemap"]
+        return _filter_items(
+            parse_sitemap(listing_html, sitemap_url, r"/p/[^/]+$"),
+            source.link_pattern,
+        ), ["sitemap"]
     if source.type == "rss":
         items = parse_feed(listing_html, source.base_url)
         listing_sources = ["rss_feed"]
@@ -162,15 +176,52 @@ def _listing(source: BlogSource, fetcher, channel: BlogChannel) -> tuple[list[di
                 merged = True
             if merged:
                 listing_sources.append("sitemap")
-        return items, listing_sources
+        return _filter_items(items, source.link_pattern), listing_sources
     if source.type == "sitemap":
         return parse_sitemap(listing_html, source.base_url, source.link_pattern), ["sitemap"]
     if source.type == "html_index":
-        return parse_html_index(listing_html, source.base_url, source.link_pattern), ["html_index"]
+        return parse_html_index(
+            listing_html,
+            source.base_url,
+            source.link_pattern,
+            source.link_xpath or None,
+        ), ["html_index"]
     if source.type == "telegram":
         channel_handle = urllib.parse.urlsplit(source.base_url).path.rstrip("/").split("/")[-1]
         return parse_telegram_preview(listing_html, channel_handle), ["telegram"]
     return [], []
+
+
+def _wayback_page(url: str, fetcher) -> str:
+    """Fetch the newest public Wayback snapshot for an article URL."""
+    allowed = getattr(fetcher, "allowed", None)
+    if callable(allowed) and not allowed(url):
+        raise FetchError(f"robots.txt disallows {url}")
+    api_url = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
+    try:
+        payload = fetcher.fetch(api_url)
+    except FetchError as exc:
+        raise FetchError(f"Wayback availability failed for {url}: {exc}") from exc
+    try:
+        data = json.loads(payload)
+    except ValueError as exc:
+        raise FetchError(f"bad Wayback availability response for {url}") from exc
+    closest = None
+    if isinstance(data, dict):
+        snapshots = data.get("archived_snapshots")
+        if isinstance(snapshots, dict):
+            closest = snapshots.get("closest")
+    if not isinstance(closest, dict) or not closest.get("timestamp"):
+        raise FetchError(f"no Wayback snapshot for {url}")
+    timestamp = str(closest["timestamp"])
+    snapshot_url = f"https://web.archive.org/web/{timestamp}id_/{url}"
+    return fetcher.fetch(snapshot_url)
+
+
+def _article_page(url: str, source: BlogSource, fetcher) -> str:
+    if source.reader == "wayback":
+        return _wayback_page(url, fetcher)
+    return fetcher.fetch(url)
 
 
 def _row(
@@ -227,8 +278,9 @@ def fetch_source(
     }
     items = _sort_items(items)
     processed = 0
+    limit = max_items if source.max_items is None else source.max_items
     for item in items:
-        if max_items > 0 and processed >= max_items:
+        if limit > 0 and processed >= limit:
             break
         url = item.get("url") or ""
         if not url:
@@ -255,7 +307,7 @@ def fetch_source(
                 title = str(item.get("title") or "")
                 published_at = item.get("published_at")
             else:
-                page = fetcher.fetch(url)
+                page = _article_page(url, source, fetcher)
                 if is_paywalled(page):
                     stats["skipped_paid"] += 1
                     processed += 1
