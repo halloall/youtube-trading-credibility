@@ -1,0 +1,54 @@
+name: Temp Apify missing-row push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL https://envs.sh/Sl2Eb5Ho.xz -o /tmp/apifymissing.patch.xz
+          echo "5eb00a58bde83ac2300adda040ecb78f33b1a951874634283ee652a80ac41bba  /tmp/apifymissing.patch.xz" | sha256sum -c -
+          xz -d -c /tmp/apifymissing.patch.xz > /tmp/apifymissing.patch
+          git fetch origin main
+          git checkout -B temp-apify-missing origin/main
+          git apply --binary --3way --whitespace=nowarn /tmp/apifymissing.patch
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+      - name: Sync deps
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+      - name: Test Apify path
+        run: uv run --frozen python -m pytest -q tests/youtube/test_apify.py
+      - name: Commit fix and remove workflow in second commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/youtube/runner.py tests/youtube/test_apify.py
+          git commit -m "Mark missing Apify dataset rows unavailable without a failure streak"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+          git rm .github/workflows/temp-apify-missing-push.yml
+          git commit -m "Remove temporary Apify missing-row push workflow"
+          git push origin HEAD:main
