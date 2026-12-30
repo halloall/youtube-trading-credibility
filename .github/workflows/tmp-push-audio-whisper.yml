@@ -12,8 +12,11 @@ jobs:
           fetch-depth: 0
       - name: Fetch bundle and push commit
         run: |
-          set -euo pipefail
+          set -euxo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
           curl -fsSL https://envs.sh/Ua9sl8Qr.bundle -o /tmp/push.bundle
+          ls -lh /tmp/push.bundle
           git fetch /tmp/push.bundle main:incoming
           git log --oneline -2 incoming
           git cherry-pick incoming
