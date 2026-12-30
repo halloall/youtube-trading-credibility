@@ -268,3 +268,69 @@ def test_negatives_do_not_become_claims() -> None:
     ]
     for text in negatives:
         assert extract_claims(text, _meta()) == [], text
+
+
+def test_real_stored_commentary_and_news_are_rejected() -> None:
+    # Real sentences from stored Chinese transcripts that used to become claims.
+    # Each one contains a trading word but is news, analysis, reported speech or
+    # company commentary, not a rule.
+    false_positives = [
+        # Investor-community commentary about other people buying.
+        "过去三年 支撑大家在AI这轮牛市中一路买入的底气 究竟来自哪里 答案只有一个 英伟达的财报",
+        "是否应该在财报之前买入英伟达呢",
+        # Company revenue target and analyst target ("目标" is not a trade target).
+        "AMD在年初为Instinct AI GPU设定了35亿美元的营收目标 并在年内多次上调至50亿美元",
+        "我们的目标是四季度 可能给自己的一个目标",
+        # Price move and market-size news.
+        "AMD的股价直接突破了330美元 验证了这一判断",
+        "到2030年 更有望突破3万亿美元",
+        # Definition of liquidity / stop orders, not a stop rule.
+        "很大一部分概念是 价格总是会奔着流动性去运动 流动性就是别人挂的止损单 前面的高点上面 堆着空头的止损",
+        # Short-fund news.
+        "他招惹的从来不是某一个政客 更不是某一家孤立的做空基金",
+        # Historical trade anecdote.
+        "他买进一万五千包 当天收盘以后 德国宣布无限制潜艇战",
+        # Reported analyst warning and brokerage note.
+        "他指出 标普500指数一旦突破6300点这个關鍵位置 就會觸發他的“卖出警報”",
+        "美國銀行策略師哈特尼特 發出了明確警告： 美股漲勢已呈過度 其設定的“賣出信號”只差臨門一腳",
+        # Operating leverage / margin news.
+        "經營杠杆 雷射器行業 技術代差带來的利潤非常驚人 比如新一代的 200G 雷射器 售价可能是老款的两倍",
+        # Insider buying ratio, options flow, user and ad metrics.
+        "内部人士买入明显多于卖出 这一现象再次表明 该指标对普通投资者而言 具备极高的参考价值 往往能够提供非常重要的 阶段性“抄底信号”",
+        "都是买入看涨期权(CALL) 資金金額分別达到 997万美元、327万美元和244万美元",
+        "市場份額也快速增長 比如 2024年第四季度 HOOD的加密貨幣交易收入直接暴漲了700%",
+        # Fund-manager biography and tech product commentary.
+        "他以极其苛刻的风险控制闻名 在 2008 年金融危机中逆势保住本金 并精准预警清仓",
+        "Google Search中的AI Overviews 功能目前每月已吸引15億用戶使用 同時精准提高廣告推薦與轉化效率",
+        "中期看 CPO 这种集成派 突破物理功耗极限",
+        # Mindset talk and discretionary advice.
+        "心态就两条 一是别死抱着一个仓位不放 进场就当这个判断随时会错 二是 FOMO 也就是怕踏空",
+        "跟我们俱乐部同步了一下 我说这个地方你空舱不宜在家了 如果你有日内做空的 这里不宜在进场了",
+        "前一天晚上就研究完了 这件事会带动哪些股票 开盘怎么走才进场 最多做多少 走成什么样就算看错",
+        "要不要投资这家公司 那么我在加仓1000股27左右的位置 我就告诉大家可以考虑",
+    ]
+    for text in false_positives:
+        assert extract_claims(text, _meta()) == [], text
+
+
+def test_real_stored_descriptive_pattern_is_rejected() -> None:
+    text = (
+        "这些股票往往会先上涨20%到50%以上 然后回调并横盘整理一段时间 "
+        "接着才会突破启动新一轮上涨 这是大多数零涨股的典型表现"
+    )
+    assert extract_claims(text, _meta()) == []
+
+
+def test_real_rule_with_commentary_words_still_parses() -> None:
+    # "做多的机会" and the RSI/MACD wording are rule language, not commentary.
+    text = (
+        "小时图，比特币只找做多的机会，当价格站稳20日均线时买入，"
+        "跌破20日均线止损，止盈分两批，目标价前高。"
+    )
+    claims = extract_claims(text, _meta())
+    claim = _pick(claims, "站稳", "entry_rule")
+    assert claim["testability"] == "testable"
+    assert claim["assets"] == ["BTC"]
+    assert claim["timeframe"] == "1h"
+    assert claim["rules_normalised"]["stop_rule"]["block"] == "indicator"
+    assert claim["rules_normalised"]["target_rule"] is not None

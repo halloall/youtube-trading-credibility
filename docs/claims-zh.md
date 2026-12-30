@@ -8,11 +8,13 @@ changing any file under `data/`, `specs/` or `src/site/`.
 
 ## Sample of stored Chinese text (read only)
 
-The sample covered **286 stored Chinese transcripts** and **32 stored Chinese
-blog posts**:
+The sample covered **286 stored Chinese-language transcripts** and **32 stored
+Chinese blog posts**. A precision pass later also scanned **287 transcript rows
+that contain Chinese text**: the same 286 plus one mixed-language row from
+StockTalkwithJay美股:
 
 - transcripts: 投机实验室 81, 美股投资网 122, 罗尼交易指南 48, Money or Life
-  美股频道 18, XTrader猫姐美股 12, 牛顿师兄 5;
+  美股频道 18, XTrader猫姐美股 12, 牛顿师兄 5 (plus 1 mixed row);
 - blog: 罗尼交易指南 (Telegram) 5, 美股投资网 27.
 
 The new channels from the creator search (已泰, 交易倫 - AT, 布欧的量化日记,
@@ -61,8 +63,9 @@ normalised rule blocks as English claims.
     action words, entry/exit/stop/target, risk, trigger, direction and regime;
   - Chinese numbers: 7 regexes for `百分之…`, `…%`, `三成`, position fractions
     (`三成仓`→0.3, `半仓`→0.5, `满仓`→1.0) and periods (`20日`, `二十日`);
-  - non-rule guards: 3 regexes for disclaimers, reported speech/commentary and
-    negated stops.
+  - non-rule guards: 6 regexes for disclaimers, reported speech/commentary,
+    negated stops, market/company news, generic description and trading-word
+    commentary (see the precision pass below).
 - **Missing fields stay missing.** A half-parsed Chinese or mixed-language
   claim gets `partly_testable`, an empty field, `missing_field` and the
   existing `short_reason` text (for example missing `timeframe` or
@@ -95,9 +98,103 @@ normalised rule blocks as English claims.
 - Rare Traditional characters outside the small trading-character map stay
   unmatched. Nothing is translated for the stored quote.
 
+## Precision pass on stored transcripts (2026-12-30)
+
+Extraction ran read-only over the 287 transcript rows into a scratch file
+(`/tmp`), not into `data/claims/`. No claim pipeline step ran and no stored data
+was changed. The 287 rows include the 286 Chinese-language transcripts and one
+mixed English/Chinese row (StockTalkwithJay美股, 62 claims).
+
+Final scratch extractor counts:
+
+- **2,659 claims** total: **589 testable**, **1,616 partly_testable**, **454
+  not_testable**; 2,597 of the claims come from the 286 Chinese-language
+  transcripts;
+- by channel: 投机实验室 1,417, 罗尼交易指南 516, 美股投资网 473,
+  XTrader猫姐美股 105, Money or Life 美股频道 68, StockTalkwithJay美股 62,
+  牛顿师兄 18.
+
+Before any tightening the same run gave 3,098 claims (676 testable, 1,886
+partly_testable). Guarding Chinese target, commentary, news and description
+took the count to 2,659 and removed many non-rule sentences.
+
+### Hand review
+
+- A first random sample of 50 claims (25 testable, 25 partly_testable) from the
+  untightened 3,098-claim run gave **10 correct, 20 partial, 20 false**. Strict
+  precision 20%; rule-bearing precision (correct + partial) 60%.
+- After the first guard pass, a seeded stratified sample of 40 claims (20
+  testable, 20 partly_testable) gave **9 correct, 17 partial, 14 false**. The
+  next guard additions removed 8 of those 14 false claims. The 32 remaining
+  sample claims, all present in the final 2,659 claims, are **9 correct, 17
+  partial, 6 false**: strict precision **28% (9/32)**, rule-bearing precision
+  **81% (26/32)**. The 40-case review before the last pass was 22.5% strict and
+  65% rule-bearing.
+
+Judged labels: **correct** = the quote states a real trading rule and the
+parsed fields match it; **partial** = real strategy/plan/trade-management
+content, but a field is weak, missing, a fragment or mixed with another asset;
+**false** = commentary, news, company story, reported speech, definition or
+anecdote that is not a rule.
+
+Examples from the final sample (quotes shortened):
+
+| Verdict | Quote / source | Why |
+| --- | --- | --- |
+| correct | “都要等这根 K 线走完 收盘了才算 第一种叫位移 K 线 拿做空来说…” (投机实验室 `G-szvExXIHs`) | Real NQ 1m displacement/structure rule; stop 25–75 points, target 38 points / 1.5R |
+| correct | “这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二…” (投机实验室 `ZGjR6tzCJa8`) | Real NQ 15m rule; entry, stop and 1:2 target match |
+| correct | “做多就等线在价格下面 而且是绿的…就收盘进场 止损放在线的下面” (投机实验室 `XGprSA41GNA`) | Real supertrend-style entry and stop; 1:1 partial target |
+| correct | “外包线…第二天低开…就在开盘买 止损用固定的金额 出场用…第一个赚钱的开盘” (投机实验室 `3Fxp9ZWWD3A`) | Real ES/BTC daily reversal rule with stop and exit |
+| false (removed) | “我們youtube帖子也在財報當天 高位 372貼出我們止盈的訂單…” (美股投资网 `8nWWVrakG58`) | Promo/trade result sentence; final guard removed this claim |
+| partial | “如果出现RocketLab 财报没问题…股价却跌了 做好买入的准备…涨了…减仓” (Money or Life 美股频道 `SJVLBuUC7e4`) | Real personal plan, but no stop; keeps `short_reason` |
+| partial | “往下追空的话 目标短期先看百分百的扩展位…关键的水平阻力位 这个要先突破之后 我们在这进场” (罗尼交易指南 `DBUUoQPnxu0`) | Real trade plan; no stop, keeps `short_reason` |
+| false (removed) | “他指出 标普500指数一旦突破6300点…就會觸發他的“卖出警報”” (美股投资网 `8HfF24g3epI`) | Reported analyst warning, not creator rule; guard rejects it |
+| false (removed) | “經營杠杆 雷射器行業…利潤非常驚人…” (美股投资网 `knunaweBO9c`) | Company margin news; guard rejects it |
+| false (removed) | “都是买入看涨期权(CALL) 資金金額…997万美元…” (美股投资网 `paEC9wpHv3w`) | Options-flow news; guard rejects it |
+| false (remains) | “第二位是胡子哥Alex 他很擅长做空 用2 000的本金…赚到了1 156万美金” (投机实验室 `T1CawPmNG-0`) | Trader biography; still needs a rule-candidate guard |
+| false (remains) | “Although the Fed is doing QE, they are buying short-term bonds.” (StockTalkwithJay美股 `BPwQAYnk5JU`) | English sentence in the mixed row; English extractor, not Chinese patterns |
+
+### What was tightened
+
+- Bare `目标` is no longer a rule keyword. It now needs a trading form
+  (`目标价`, `目标位`, `目标定`, `下一目标`, ...), so company revenue goals,
+  policy goals and analyst targets no longer create claims.
+- Added `ZH_COMMENTARY_RE`, `ZH_NEWS_RE` and `ZH_DESCRIPTIVE_RE` plus
+  `is_zh_commentary()`; the candidate gate rejects Chinese news, reported
+  speech, analyst warnings, corporate metrics, insider/options flow, historical
+  trade anecdotes, mindset talk, “should I buy” questions and generic pattern
+  descriptions. Real rule sentences pass when they carry a technical rule cue
+  or explicit trade action.
+- Extended the Traditional-to-Simplified map with the news/analysis characters
+  seen in stored text (師→师, 營→营, 潤→润, 華→华, 財→财, 報→报, 額→额, ...).
+- Kept `止损单`/`止损盘`, `爆仓就当止损`, `做空基金/机构`, `站稳脚跟` and
+  similar non-rule uses out of stop/entry detection; kept `做多的机会` and normal
+  position-sizing sentences in parse scope.
+- Added 3 offline tests covering 23 real stored false-positive sentences plus
+  a positive rule that contains commentary-like words.
+
+### Still over- or under-reads
+
+- Over-reads: trade examples and historical case studies with explicit numbers
+  (the outside-bar and ICT videos) are still stored as testable claims; personal
+  position updates, market-plan talk and “watch this level” videos from 罗尼 and
+  Money or Life still produce partly_testable claims; one video can produce many
+  overlapping claims because each Chinese clause in a ±2-clause window becomes
+  a candidate; the mixed StockTalkwithJay美股 row is parsed by the English
+  extractor and still yields English commentary claims; `突破` alone is both an
+  indicator and a trigger, so business/tech news can still slip through when it
+  has no other guarded word.
+- Under-reads: ASR spelling noise (`指营` for 止盈, `直损` for 止损, `做动` for
+  做多) and rare Traditional characters stay unmatched; legitimate rules that
+  mention 财报, 市场 or 政策 may be filtered when they lack a technical cue;
+  rules using bare `目标前高` without one of the accepted target forms now stay
+  unparsed; timeframes outside 1m/5m/15m/1h/4h/daily/weekly stay null. The
+  current fixture set has no complete, clean stored Chinese rule with all four
+  fields, so precision is measured on fragments, case studies and plans.
+
 ## Tests
 
-`tests/claims/test_zh_patterns.py` has 10 offline tests:
+`tests/claims/test_zh_patterns.py` has 13 offline tests:
 
 - positive fixture rule sentences: complete Simplified rule, no-space mixed
   rule with 5分钟/标普500/突破/前低/20点/三成仓位, pullback + `五日线` stop,

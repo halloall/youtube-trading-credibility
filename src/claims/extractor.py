@@ -33,6 +33,7 @@ from .chinese import (
     ZH_TIMEFRAME_PATTERNS,
     ZH_TRIGGER,
     contains_zh,
+    is_zh_commentary,
     normalize_for_detection,
 )
 from .complete_rules import analyze_rule_sentences
@@ -757,6 +758,8 @@ def _is_candidate_sentence(sentence: str, prose: bool = False) -> bool:
     if NOISE_RE.search(sentence) or PROMO_RE.search(sentence):
         return False
     if ZH_DISCLAIMER_RE.search(sentence) or ZH_TALK_RE.search(sentence):
+        return False
+    if contains_zh(sentence) and is_zh_commentary(sentence):
         return False
     if ZH_NEGATED_RISK_RE.search(sentence) and not re.search(
         rf"(?:{ZH_ENTRY_ACTION})|(?:{ZH_EXIT_ACTION})", sentence, re.I
