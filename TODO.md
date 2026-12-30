@@ -94,6 +94,7 @@ Working rules for every agent
 - [ ] Triage: claims that can be backtested vs opinions and news talk that cannot
 - [~] Manual review: `data/claims/review/needs-human.md` exists; no decisions recorded yet
 
+- [x] Free caption route `captions_from_ytdlp` added with tests/docs and one real proxy transcript (Ee6XhNZKzHE, auto en, 9,064 chars, route ytdlp_proxy); 2 captions-off videos queued for whisper (XEHZ11jVBqs, M_WYAi24G_k). Proxy pool could not sustain the 120-video run: 966 probes -> 13 usable, fresh-proxy pilot 1/6 caption success; no paid units spent
 ## Phase 4: Backtests
 - [x] First claim tested: MACD triple divergence on the speculation-lab channel. Claim did not hold: PF 1.02 on 4h
 - [x] General engine in src/backtest/: YAML specs, composable blocks (EMA, SMA, MACD, ADX, Stoch RSI, ATR, volume, swing, HTF filter), no-look-ahead bar loop, conservative intrabar stop and target, costs, 1% risk sizing, buy-and-hold benchmark, 200-run random-entry control, 70/30 walk-forward, yearly table

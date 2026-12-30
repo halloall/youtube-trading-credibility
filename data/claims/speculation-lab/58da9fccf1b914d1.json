@@ -1,0 +1,78 @@
+{
+  "claim_id": "58da9fccf1b914d1",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "jUr7qs2982E",
+  "source_url": "https://www.youtube.com/watch?v=jUr7qs2982E",
+  "published_at": null,
+  "title": "让交易开挂的神器！内置30多个指标的超级指标综合体，自动识别背离，自动标记谐波，Tradingview有史以来功能最强大的指标，每个都是上万推荐！！#高胜率策略 #高级交易工具 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "我们为了能够直观的观察指标 是否能给出准确的信号 也可以添加独立的指标做比对 比如这里我们就可以在 TradingView的指标搜索栏 再添加一个QQ E-MOD指标 这样指标就会出现在附图 就可以直观的看到右边仪标版出现的交易信号 是不是与真实指标信号一致 当领先指标Halftrunt出现了买入信号 并且K线的收盘价处在EMA军线上方 同时QQ易帽的呈现蓝色注体的时候 仪标版的绿色浪菜单蓝就会全部显示对勾 这时候K线下方就会出现浪的多头入场标签 反过来说 如果领先指标Halftrunt出现了卖出讯号",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "就可以直观的看到右边仪标版出现的交易信号 是不是与真实指标信号一致 当领先指标Halftrunt出现了买入信号 这时候K线下方就会出现浪的多头入场标签 反过来说 如果领先指标Halftrunt出现了卖出讯号",
+  "exit_rule": "经常是同时出现 所以这两种指标共振的效果就不太好 如果是MACD连续出现了顶倍率 同时SuperTrend在EMA下方出现卖出信号",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15,
+    2268
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "并且K线的收盘价处在EMA军线上方 同时QQ易帽的呈现蓝色注体的时候 仪标版的绿色浪菜单蓝就会全部显示对勾"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "经常是同时出现 所以这两种指标共振的效果就不太好 如果是MACD连续出现了顶倍率 同时SuperTrend在EMA下方出现卖出信号"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

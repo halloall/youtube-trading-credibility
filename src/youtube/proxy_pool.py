@@ -778,14 +778,15 @@ class ProxyPool:
             max_age_seconds=self.max_age_seconds,
         )
 
-    def mark_ok(self, proxy: str) -> None:
+    def mark_ok(self, proxy: str, *, download: bool = True) -> None:
         stamp = self._stamp()
         entries = self._pool.setdefault("proxies", {})
         entry = _normalize_entry(entries.get(proxy))
         entry["last_ok"] = stamp
-        entry["last_download"] = stamp
+        if download:
+            entry["last_download"] = stamp
+            entry["downloads"] = int(entry.get("downloads") or 0) + 1
         entry["successes"] = int(entry.get("successes") or 0) + 1
-        entry["downloads"] = int(entry.get("downloads") or 0) + 1
         entry["consecutive_failures"] = 0
         entry.pop("last_error", None)
         entries[proxy] = entry

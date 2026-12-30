@@ -1,0 +1,73 @@
+{
+  "claim_id": "e1821cb7c3598a35",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "4Tc7vbBWFAU",
+  "source_url": "https://www.youtube.com/watch?v=4Tc7vbBWFAU",
+  "published_at": "2026-12-14T02:40:59Z",
+  "title": "12月14日-比特币周线收小K，继续观察一周。",
+  "language": "zh-Hans",
+  "quoted_text": "但是等它回来之后 如果再发力 我们就认为从这个界点发力 好吧 总之年底行情从历史来看 大概率还是会存在的 所以需要一点耐心等一等 再看一下原油 原油线阶段的一个状态还是一样 少年州的这根大阴线力度还是蛮强的 对吧 然后跌下来之后 在四小时级别 我们给了前期的第一点 在这一定要做多的位置 然后前一个位置 在这你的做多基本上是个1比1 那现在一定是会被止损的 明白了 这个水平之城就已经被跌破了 接下来要看的就是这里 这个地方很有可能本周会给到你 一旦给到直接上车 听明白了 然后再提醒一下大家 咱们的教育大赛还是依然在进行当中",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "对吧 然后跌下来之后 在四小时级别 我们给了前期的第一点 在这一定要做多的位置 然后前一个位置 在这你的做多基本上是个1比1 那现在一定是会被止损的 明白了 这个水平之城就已经被跌破了 接下来要看的就是这里",
+  "exit_rule": null,
+  "stop_rule": "在这你的做多基本上是个1比1 那现在一定是会被止损的 明白了 这个水平之城就已经被跌破了 接下来要看的就是这里",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "在这你的做多基本上是个1比1 那现在一定是会被止损的 明白了 这个水平之城就已经被跌破了 接下来要看的就是这里"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "在这你的做多基本上是个1比1 那现在一定是会被止损的 明白了 这个水平之城就已经被跌破了 接下来要看的就是这里"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

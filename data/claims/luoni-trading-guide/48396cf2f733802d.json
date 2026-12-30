@@ -1,0 +1,93 @@
+{
+  "claim_id": "48396cf2f733802d",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "7Y_rhq_qj1Q",
+  "source_url": "https://www.youtube.com/watch?v=7Y_rhq_qj1Q",
+  "published_at": null,
+  "title": "8月24日-比特币本周站上8W应该很轻松，看看能否冲击9W？",
+  "language": "zh-Hans",
+  "quoted_text": "这一段已经从25年8月份空空空下来了 在底部你甚至可以认为现在形成了一个GVWD 并且请限位完成了突破 对吧 那下一个目标就直接是前期这个高链了 有多单举持倉 左侧交易者这里突破进场了 现在是浮亏 右侧交易者就等会挑下来 进场 懂了吗 目前还是比较偏多的 最近整个B圈全部统统被拉起来 整个关键的位置 很多很多产品都是完成了突破的 好",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "那下一个目标就直接是前期这个高链了 有多单举持倉 左侧交易者这里突破进场了 现在是浮亏 右侧交易者就等会挑下来 进场 懂了吗 目前还是比较偏多的 最近整个B圈全部统统被拉起来 整个关键的位置 很多很多产品都是完成了突破的",
+  "exit_rule": "那下一个目标就直接是前期这个高链了 有多单举持倉 左侧交易者这里突破进场了 现在是浮亏 右侧交易者就等会挑下来",
+  "stop_rule": null,
+  "target_rule": "继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    294,
+    2362
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "那下一个目标就直接是前期这个高链了 有多单举持倉 左侧交易者这里突破进场了 现在是浮亏 右侧交易者就等会挑下来"
+      },
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "进场 懂了吗 目前还是比较偏多的 最近整个B圈全部统统被拉起来 整个关键的位置 很多很多产品都是完成了突破的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

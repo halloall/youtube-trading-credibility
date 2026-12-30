@@ -1,0 +1,81 @@
+{
+  "claim_id": "8327d711e5f5bb31",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "5IA4xfEyuCk",
+  "source_url": "https://www.youtube.com/watch?v=5IA4xfEyuCk",
+  "published_at": null,
+  "title": "黄金8月狂飙！一场完整的“吃肉行情”深度复盘",
+  "language": "zh-Hans",
+  "quoted_text": "该有的位置它会给到 然后你的持舱时间 如果在小石头也是一两根 四小时也是建议一两根 这一波到中轨就可以先走了 当然如果你看不凌三条轨 横着能测试下轨的话 我也建议中轨去做一些部分的指音 来到下轨附近 来到这个支撑位附近 我们又重新去做多就行了 好吧 留一点点藏位 可以往下再看一看 听明白了啊 然后整体的方向并没有改变啊 依然是多头啊 这一波有人说会不会是一个M头 不确定 M头的一些关键要素呢 没有构成啊 比如说水平的这个景线位的跌破 如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "我们又重新去做多就行了 好吧 留一点点藏位 可以往下再看一看 听明白了啊 然后整体的方向并没有改变啊 如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多",
+  "exit_rule": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多",
+  "stop_rule": null,
+  "target_rule": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    411,
+    2500
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

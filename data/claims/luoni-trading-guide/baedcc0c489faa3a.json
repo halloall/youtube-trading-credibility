@@ -1,0 +1,91 @@
+{
+  "claim_id": "baedcc0c489faa3a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "5IA4xfEyuCk",
+  "source_url": "https://www.youtube.com/watch?v=5IA4xfEyuCk",
+  "published_at": null,
+  "title": "黄金8月狂飙！一场完整的“吃肉行情”深度复盘",
+  "language": "zh-Hans",
+  "quoted_text": "如果来到这些回调位 可能是真的黄金最后 给你一些上车的机会了 仇业在这里 在这里 周先徒价格完成了中规的通扑 本周我们要继续看阳线的 对吧 本周还有好多天的 所以不用着急 上方不零上柜 差不多就是4700-4800的样子 在本周的目标就看到这 到这之后建议大家可以做一些裸带 毕竟这下面就已经做多了 已经拿了打几千点了 需要裸带 好 需要裸带 可以留一点仓位",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "在本周的目标就看到这 到这之后建议大家可以做一些裸带 毕竟这下面就已经做多了 已经拿了打几千点了",
+  "exit_rule": "在本周的目标就看到这 到这之后建议大家可以做一些裸带 毕竟这下面就已经做多了 已经拿了打几千点了",
+  "stop_rule": null,
+  "target_rule": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多 这一周没突破 要等下出突破 现在突破了 突破了怎么办 继续看根杨县往上重就好了 上面的目标在4700-4800",
+  "risk_rule": "需要裸带 好 需要裸带 可以留一点仓位",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1321,
+    2500
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果来到这些回调位 可能是真的黄金最后 给你一些上车的机会了 仇业在这里 在这里 周先徒价格完成了中规的通扑"
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "本周我们要继续看阳线的 对吧 本周还有好多天的 所以不用着急 上方不零上柜 差不多就是4700-4800的样子"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

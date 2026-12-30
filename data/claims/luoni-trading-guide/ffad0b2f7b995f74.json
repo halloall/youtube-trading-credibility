@@ -1,0 +1,84 @@
+{
+  "claim_id": "ffad0b2f7b995f74",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "7Y_rhq_qj1Q",
+  "source_url": "https://www.youtube.com/watch?v=7Y_rhq_qj1Q",
+  "published_at": null,
+  "title": "8月24日-比特币本周站上8W应该很轻松，看看能否冲击9W？",
+  "language": "zh-Hans",
+  "quoted_text": "本周看看能不能继续 最好是直接完成破位出轨的一个动作 好吧 拭目以待啊 总之还是去看多 有人想要在这里看空 认为回调在网上发力 有没有这种可能 当然一起有 对吧 但是你即便是有位不建议你在这儿去做空 有一点危险 你要做的就是看空不做空 听明白了",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "但是你即便是有位不建议你在这儿去做空 有一点危险 你要做的就是看空不做空 听明白了",
+  "exit_rule": "对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1598
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "总之还是去看多 有人想要在这里看空 认为回调在网上发力"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "dc14d3acf4cdf419",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "jUr7qs2982E",
+  "source_url": "https://www.youtube.com/watch?v=jUr7qs2982E",
+  "published_at": null,
+  "title": "让交易开挂的神器！内置30多个指标的超级指标综合体，自动识别背离，自动标记谐波，Tradingview有史以来功能最强大的指标，每个都是上万推荐！！#高胜率策略 #高级交易工具 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "还有两组参数需要了解 首先是入场比率 安吹Ratio和直损比率 ZopRatio 这个比率是计算AD 或者CD的非波纳气回彻数值 如果AD的幅度大就计算AD的非波纳气回彻 如果CD幅度大就用CD计算 比如当前这个斜波是AD的幅度大于CD 我们选中非波纳气 从左网右连接AD 可以看到设定的入场比率是0.1 指标标记的入场位置 也就在AD的非波纳气0.1位置下方 有一个等待确认斜波是否形成的功能 它的作用是 如果价格没有从地点反弹到0.1位置 就不能确定斜波最后一个点",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "还有两组参数需要了解 首先是入场比率 安吹Ratio和直损比率 ZopRatio 这个比率是计算AD 比如当前这个斜波是AD的幅度大于CD 我们选中非波纳气 从左网右连接AD 可以看到设定的入场比率是0.1",
+  "exit_rule": null,
+  "stop_rule": "直损比率要小于入场比率 不止止止损在AD之外 正值则表示止损在AD之间 其次是Target1-4",
+  "target_rule": "也就是入场后的4个分批指引目标 个人习惯把目标1设在AD或CD最大值的 斐波那气0.382位置 目标2设0.618 目标31",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1108,
+    3227
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "指标标记的入场位置 也就在AD的非波纳气0.1位置下方 有一个等待确认斜波是否形成的功能 它的作用是"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "直损比率要小于入场比率 不止止止损在AD之外 正值则表示止损在AD之间 其次是Target1-4"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "也就是入场后的4个分批指引目标 个人习惯把目标1设在AD或CD最大值的 斐波那气0.382位置"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

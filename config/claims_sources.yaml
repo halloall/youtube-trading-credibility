@@ -14,7 +14,7 @@
 # Fields per channel: name, slug (from data/youtube/sources.yaml), channel_id,
 # scan, optional source_types override, note.
 version: 1
-updated: "2026-12-29"
+updated: "2026-12-30"
 default_scan: true
 
 source_types:
@@ -103,6 +103,43 @@ channels:
       post: false
     note: "Written quantitative research and trading infrastructure posts."
 
+  # ---------------- promoted 2026-12-29: strategy channels scanned ----------------
+  - name: Swing Trading and Coffee
+    slug: swing-trading-and-coffee
+    channel_id: UC8RPLwZ7_EgF4kR0KlBQEOQ
+    scan: true
+    note: "Swing trading strategy videos."
+  - name: Simple Swing Trading
+    slug: simple-swing-trading
+    channel_id: UCE07m5dviDYGkJsnvXJNvBg
+    scan: true
+    note: "Swing trading strategy videos."
+  - name: Day Trading Geek
+    slug: day-trading-geek
+    channel_id: UC0kZJEdb71gpMuJ9q04WyYg
+    scan: true
+    note: "Day trading strategy videos."
+  - name: 罗尼的图表
+    slug: luoni-charts
+    channel_id: UCxrzgR-F4jG2ISilVvAZZkA
+    scan: true
+    note: "Short-term trading charts and setups."
+  - name: AI賦能:量化交易策略Lab(原財富自由大師的頻道)
+    slug: quantrich-lab
+    channel_id: UCQ_ur3qOQhzPLpX5zNk9lWQ
+    scan: true
+    note: "Quantitative trading strategy videos."
+  - name: Trade with Pat
+    slug: trade-with-pat
+    channel_id: UC04-HvUvHG4hpMnQx07ObYQ
+    scan: true
+    note: "Day trading strategy videos."
+  - name: 布欧的量化日记
+    slug: quant-buou
+    channel_id: UCph2WI_i_AVpsxsDfSZ3w6w
+    scan: true
+    note: "Quantitative trading notes and rule videos."
+
   # ---------------- market recap / news / research: stored, not scanned ----------------
   - name: Brooks Trading Course
     slug: brooks-trading-course
@@ -144,3 +181,13 @@ channels:
     channel_id: UCveCI6CK6oPtuy24YH9ii9g
     scan: false
     note: "Macro and sector commentary; no stored transcript yet."
+  - name: 美股大数据
+    slug: stockwe
+    channel_id: UCZrzu9pvaTEvxITTATBq2fQ
+    scan: false
+    note: "Market data and news (related to 美股投资网), not a rule claim."
+  - name: 美投讲美股
+    slug: meitou
+    channel_id: UCBUH38E0ngqvmTqdchWunwQ
+    scan: false
+    note: "Investing and stock analysis commentary, not a testable rule."

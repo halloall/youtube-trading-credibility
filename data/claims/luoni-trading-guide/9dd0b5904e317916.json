@@ -1,0 +1,75 @@
+{
+  "claim_id": "9dd0b5904e317916",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "Ma2oUZTSYQM",
+  "source_url": "https://www.youtube.com/watch?v=Ma2oUZTSYQM",
+  "published_at": null,
+  "title": "9月3日-小非农助推黄金上涨1000点，周四周五该如何操作？",
+  "language": "zh-Hans",
+  "quoted_text": "要往里冲有这种想法 好不好 你看最高的时候在这 0.23 现在已经 销数点后面多两个零了 未来还会继续再多 所以对于这些产品 依然建议少碰少碰 再看LTB LTB这里的交易机会 我们早就给到大家了 关键的召唤位 所以要是级别拉出飞波 50%-61.8% 标准的两个地方去进场 有多单浮应的你就继续持藏 直损当时说过61.8%到76.4% 中央这里是最少的一个直损 再好一点就76.4%下方 两种制作方式啊 是赢的话前期高点啊 这个高点或者这个高点都行 好吧啊 这个产品目前来讲 4小时还是有一点点多头要发力的意思 啊 重中之中是这个位置 这个位置啊",
+  "asset_class": "futures",
+  "assets": [
+    "CL",
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "所以要是级别拉出飞波 50%-61.8% 标准的两个地方去进场 有多单浮应的你就继续持藏 直损当时说过61.8%到76.4%",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%",
+      "76.4%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1041,
+    2544
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "中央这里是最少的一个直损 再好一点就76.4%下方 两种制作方式啊 是赢的话前期高点啊 这个高点或者这个高点都行"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "ba1d93ebe1fd19db",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "BEyGeWTbK_Y",
+  "source_url": "https://www.youtube.com/watch?v=BEyGeWTbK_Y",
+  "published_at": null,
+  "title": "交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易",
+  "language": "zh-Hans",
+  "quoted_text": "消耗掉这里的流动性 第三步是切换到5分钟图表 等待趋势结构发生转变 价格只跌回升 并直接突破前一个波段的高点 这表示下跌趋势中更低的高点 与更低的低点的结构已经被破坏 价格大概率由空转多 条件满足后 我们就进入第四步 寻找供应价值缺口FVG 形势之前讲过 大致有三种 表示市场在此区间的成交突然减少 形成单向缺口 而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大 当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近",
+  "exit_rule": "而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大",
+  "stop_rule": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

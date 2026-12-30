@@ -1,0 +1,86 @@
+{
+  "claim_id": "893ad912aecd2c14",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "yHJjanRl53A",
+  "source_url": "https://www.youtube.com/watch?v=yHJjanRl53A",
+  "published_at": null,
+  "title": "11月9日-比特币74000被扎穿又弹回，这一针是虚惊，还是下半场才刚开始？",
+  "language": "zh-Hans",
+  "quoted_text": "来在整体从局部来看 这里力度是够的 还是一个相对片空 这里目前还没有宣告结束 还是在整档下行 那但是空间是有限的 我依然是不建议你们去追空的 然后整体结构上来 讲要看日线图这里 是完成破位的 其实后视还是重点考虑 上涨回调去去看动 然后这一波的一个飞波呢 我们可以从最底部这里重新拉一下 以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的 懂了吗 再来看一下Line B Line B目前依然在日线图示屏支撑位置 这个我们位置早就给到大家了",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "我们从这个尺度上拉一个飞波大气的回挑线 4200这里如果轻松突破 那下一个目标就是42008",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2056
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我们从这个尺度上拉一个飞波大气的回挑线 4200这里如果轻松突破 那下一个目标就是42008"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

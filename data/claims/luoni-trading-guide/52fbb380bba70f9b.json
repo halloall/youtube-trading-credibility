@@ -1,0 +1,76 @@
+{
+  "claim_id": "52fbb380bba70f9b",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "7Y_rhq_qj1Q",
+  "source_url": "https://www.youtube.com/watch?v=7Y_rhq_qj1Q",
+  "published_at": null,
+  "title": "8月24日-比特币本周站上8W应该很轻松，看看能否冲击9W？",
+  "language": "zh-Hans",
+  "quoted_text": "价格是正好压在这 但也差不多了 这样的一根超级大洋线直接测试到前高 很小概率说直接再一根被牙回来 这个是非常小概率实现了 大概率是什么 是直接往上通话 所以对于以太坊来讲 本周这个大洋线我个人依然是看延续 本周依然看一个洋线 对吧 那道理很简单 如果你跟我一样 你也看洋线 那不很简单吗 你只需要做的是周一开判进场 对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现 对不对 那前提是你又没有吃仓能力 然后从日线图来看 也是一直在布林鬼外 对吧 一直在网上走",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "本周依然看一个洋线 对吧 那道理很简单 如果你跟我一样 你也看洋线 那不很简单吗 你只需要做的是周一开判进场",
+  "exit_rule": "对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "价格是正好压在这 但也差不多了 这样的一根超级大洋线直接测试到前高 很小概率说直接再一根被牙回来"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

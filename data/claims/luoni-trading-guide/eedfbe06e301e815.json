@@ -1,0 +1,83 @@
+{
+  "claim_id": "eedfbe06e301e815",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "7Y_rhq_qj1Q",
+  "source_url": "https://www.youtube.com/watch?v=7Y_rhq_qj1Q",
+  "published_at": null,
+  "title": "8月24日-比特币本周站上8W应该很轻松，看看能否冲击9W？",
+  "language": "zh-Hans",
+  "quoted_text": "没有的像进场还是一样 等回调吧 对吧 只有一个右侧交易回调下来 继续做多的区域 其他的目前没有 底部的多单是耐心吃仓阶段 这里的区域线 标准的一些经常位 那先吃餐吧 再看一下黄金 黄金现在也是一样 从层往上涨 没有头 目前来讲没有头 周先图说了很多天了 关键的中规阻力位 完成突破 对不对 在这一周的时候就说过了 然后没有看突破 这一周没突破 要等下周突破 现在突破了 突破了怎么办 继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "没有的像进场还是一样 等回调吧 对吧 只有一个右侧交易回调下来 继续做多的区域 其他的目前没有",
+  "exit_rule": "继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓",
+  "stop_rule": null,
+  "target_rule": "继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    800,
+    2362
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "没有的像进场还是一样 等回调吧 对吧 只有一个右侧交易回调下来 继续做多的区域 其他的目前没有"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "b44556512e7dad55",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Ee6XhNZKzHE",
+  "source_url": "https://www.youtube.com/watch?v=Ee6XhNZKzHE",
+  "published_at": "2026-12-22T02:39:02Z",
+  "title": "🚨SpaceX's Own Partner Just Backed ASTS🚨",
+  "language": "en",
+  "quoted_text": "I want to see increased volume and further confirmation. Last time we got a rejection and a rollback. So during this second, or rather third, upward push, I want to see a breakout. Okay, next is the crypt, and the crypt does n't look very good. Honestly, I think Bitcoin is preparing another short.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Honestly, I think Bitcoin is preparing another short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My target for an increase is somewhere around $580.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6341,
+    8639
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So during this second, or rather third, upward push, I want to see a breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My target for an increase is somewhere around $580."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

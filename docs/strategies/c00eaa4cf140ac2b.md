@@ -4,7 +4,7 @@ Source claim: The Rumers (`c00eaa4cf140ac2b`), video/source: https://www.youtube
 Claim quote (truncated): "And then the stop would be above the high of those candles. And then of course on the other one moving in the other direction here coming after a red I would enter about 50% right here. This would be my long entry stop between the low. Now if you didn't comprehend all of that right now that's okay because we're going to go through this step by step and you'll see them."
 
 Spec: [specs/c00eaa4cf140ac2b.yaml](../../specs/c00eaa4cf140ac2b.yaml). Machine-readable results: [data/backtest/c00eaa4cf140ac2b.json](../../data/backtest/c00eaa4cf140ac2b.json).
-Generated: 2026-12-30T00:03:56+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T02:40:46+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

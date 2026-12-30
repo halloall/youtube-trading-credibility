@@ -1,0 +1,81 @@
+{
+  "claim_id": "ac158df33e629c8a",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "5IA4xfEyuCk",
+  "source_url": "https://www.youtube.com/watch?v=5IA4xfEyuCk",
+  "published_at": null,
+  "title": "黄金8月狂飙！一场完整的“吃肉行情”深度复盘",
+  "language": "zh-Hans",
+  "quoted_text": "一直在轨外 对不对 我们昨天说了 如果你日线图继续看多的话 那就是直接日线图开盘进场就行了 包括在这一天的时候 我们就说过了 这一根启动的时候 815",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "如果你日线图继续看多的话 那就是直接日线图开盘进场就行了 包括在这一天的时候",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多 这一周没突破 要等下出突破 现在突破了 突破了怎么办 继续看根杨县往上重就好了 上面的目标在4700-4800",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13,
+    2088
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果你日线图继续看多的话 那就是直接日线图开盘进场就行了 包括在这一天的时候"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成很蠻整理的 所以你要做的依然是水平之称为考虑去做多"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

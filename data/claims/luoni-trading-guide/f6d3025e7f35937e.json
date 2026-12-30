@@ -1,0 +1,93 @@
+{
+  "claim_id": "f6d3025e7f35937e",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "7Y_rhq_qj1Q",
+  "source_url": "https://www.youtube.com/watch?v=7Y_rhq_qj1Q",
+  "published_at": null,
+  "title": "8月24日-比特币本周站上8W应该很轻松，看看能否冲击9W？",
+  "language": "zh-Hans",
+  "quoted_text": "他即便是回调 那等他就好了 回调到该有的位置 我们找的是位置继续去做多的 明白了 尽量保持顺势交易 很多人做交易 就活在自己的意想当中 关注盘面",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "我们找的是位置继续去做多的 明白了",
+  "exit_rule": "对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1671
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他即便是回调"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "那等他就好了 回调到该有的位置"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "对不对 中国收盘出场就可以了 养现的定义就是收盘价 高于开盘价 就这么简单 你就能吃到本周的一根养现"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

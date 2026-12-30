@@ -1,0 +1,72 @@
+{
+  "claim_id": "b636fc0cd5dd3bc3",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "4Tc7vbBWFAU",
+  "source_url": "https://www.youtube.com/watch?v=4Tc7vbBWFAU",
+  "published_at": "2026-12-14T02:40:59Z",
+  "title": "12月14日-比特币周线收小K，继续观察一周。",
+  "language": "zh-Hans",
+  "quoted_text": "但并不代表说本周又能大阳线上去 所以很有可能本周还是小k线 无论小阴小阳无论想上反台 还是继续往下走 每趟的变化啊 中体反正就这个节奏 呃 这里需要挣荡很久 需要一点时间 好吧 大家不要着急啊 尤其是做现货买入的朋友 你就耐心等待一下 对于小周期小学做合约的朋友 现阶段的比如说一小时周期很明显价格 在这个区间里面运行啊 你暂时短期啊 可以看这个区间挣荡 那也就说这里去做多 上面去做空对吧 当然事业再大一点 比如说在4小时交易啊 那你看到的正当区间可能是这个区间 啊同样的道理 区间里面高炮地息",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH",
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "尤其是做现货买入的朋友 你就耐心等待一下 对于小周期小学做合约的朋友 现阶段的比如说一小时周期很明显价格 在这个区间里面运行啊 你暂时短期啊 可以看这个区间挣荡 那也就说这里去做多 上面去做空对吧",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1640
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "在这个区间里面运行啊 你暂时短期啊 可以看这个区间挣荡 那也就说这里去做多 上面去做空对吧"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

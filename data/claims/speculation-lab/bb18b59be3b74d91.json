@@ -1,0 +1,83 @@
+{
+  "claim_id": "bb18b59be3b74d91",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "BEyGeWTbK_Y",
+  "source_url": "https://www.youtube.com/watch?v=BEyGeWTbK_Y",
+  "published_at": null,
+  "title": "交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易",
+  "language": "zh-Hans",
+  "quoted_text": "寻找供应价值缺口FVG 形势之前讲过 大致有三种 表示市场在此区间的成交突然减少 形成单向缺口 而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大 当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近 指引选择固定比例 或前高附近即可 我们再看一个空头例子 空头的第一步 仍然是标记适合交易的时段 例如早7到9点 第二步是找到30分钟的波段高低点 第三步切换到5分钟 等待价格持续上行 触及流动性区域",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近",
+  "exit_rule": "而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大",
+  "stop_rule": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "1f6d5aa2c1d53218",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "rO6RJ2QQvss",
+  "source_url": "https://www.youtube.com/watch?v=rO6RJ2QQvss",
+  "published_at": null,
+  "title": "9月30日-比特币支撑位横盘蓄势，我的月末小结是这样。",
+  "language": "zh-Hans",
+  "quoted_text": "大概率还是会收阴线的 这个地方有空单的话就耐心吃葱 你的直损最少在这 能接受这种直损 再去考虑进场 然后再看一下周限图啊 周限图的话依然是中轨跌破 对吧 本周依然极大概率继续收这样的更新限 呃 我昨天也说了 在飞动数据公布之前就两种情况 对吧 一种就是直接测试到周限图不零下轨 直接翻摊 另一种就是借助飞动数据去测试 这天先观察一下啊 周五之前还好几天我还是虽然国庆了 明天国庆节啊",
+  "asset_class": "futures",
+  "assets": [
+    "CL"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "再去考虑进场 然后再看一下周限图啊 周限图的话依然是中轨跌破 对吧 本周依然极大概率继续收这样的更新限",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1022,
+    2658
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "CL",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "再去考虑进场 然后再看一下周限图啊 周限图的话依然是中轨跌破 对吧 本周依然极大概率继续收这样的更新限"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

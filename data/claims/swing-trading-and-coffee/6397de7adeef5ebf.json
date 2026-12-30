@@ -1,0 +1,84 @@
+{
+  "claim_id": "6397de7adeef5ebf",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Ee6XhNZKzHE",
+  "source_url": "https://www.youtube.com/watch?v=Ee6XhNZKzHE",
+  "published_at": "2026-12-22T02:39:02Z",
+  "title": "🚨SpaceX's Own Partner Just Backed ASTS🚨",
+  "language": "en",
+  "quoted_text": "So I expect us to continue growing . If we apply a volume profile with a peg, we see that the control point is around 146. This gives us about 20–21% growth if we reach the target. I have a position in Oracle and bought it fairly early, right after the earnings report.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I have a position in Oracle and bought it fairly early, right after the earnings report.",
+  "exit_rule": "This gives us about 20–21% growth if we reach the target.",
+  "stop_rule": null,
+  "target_rule": "This gives us about 20–21% growth if we reach the target.",
+  "risk_rule": "This gives us about 20–21% growth if we reach the target.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "21%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4212,
+    6481
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we apply a volume profile with a peg, we see that the control point is around 146."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 21.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "This gives us about 20–21% growth if we reach the target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

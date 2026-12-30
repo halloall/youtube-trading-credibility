@@ -1,23 +1,25 @@
 # Transcript quality report
 
-Generated: 2026-12-29T06:06:02Z
-Stored transcripts: 638 | Flagged: 6
+Generated: 2026-12-30T02:38:50Z
+Stored transcripts: 789 | Flagged: 6
 Thresholds: CJK 40.0 chars/min, Latin 120.0 chars/60s, empty < 50 chars, truncated gap > 60.0 s, repetitive >= 5 repeats and >= 0.2 char share
 
 ## Totals by channel and reason
 
 channel                       total flagged  empty too_short truncated repetitive
 ---------------------------------------------------------------------------------
-ARK Invest                      137       0      0         0         0          0
-Brooks Trading Course           128       0      0         0         0          0
-Money or Life 美股频道                6       0      0         0         0          0
+ARK Invest                      151       0      0         0         0          0
+Brooks Trading Course           143       0      0         0         0          0
+Money or Life 美股频道               20       0      0         0         0          0
 StockTalkwithJay美股               13       0      0         0         0          0
-The Inner Circle Trader          93       4      0         0         4          0
+Swing Trading and Coffee          1       0      0         0         0          0
+The Inner Circle Trader         107       4      0         0         4          0
 The Rumers                       82       0      0         0         0          0
-XTrader猫姐美股                       6       2      0         2         0          0
-投机实验室                            59       0      0         0         0          0
-罗尼交易指南                            5       0      0         0         0          0
-美股投资网                           109       0      0         0         0          0
+XTrader猫姐美股                      15       2      0         2         0          0
+投机实验室                            81       0      0         0         0          0
+牛顿师兄                              5       0      0         0         0          0
+罗尼交易指南                           48       0      0         0         0          0
+美股投资网                           123       0      0         0         0          0
 
 ## Totals by reason
 
@@ -29,7 +31,7 @@ XTrader猫姐美股                       6       2      0         2         0  
 ## Signals
 
 - too_short (characters well below the duration floor): 2
-  - target 946sFU0XHCc: not in stored transcripts
+  - target 946sFU0XHCc: stored, 1052 chars for 169.0 s, flags=[]
 - repetitive (same sentence repeated many times): 0
 
 ## Worst offenders (flagged transcripts, lowest characters versus duration floor)

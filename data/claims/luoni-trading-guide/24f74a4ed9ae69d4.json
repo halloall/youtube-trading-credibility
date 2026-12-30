@@ -1,0 +1,87 @@
+{
+  "claim_id": "24f74a4ed9ae69d4",
+  "channel": "罗尼交易指南",
+  "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
+  "source_type": "video",
+  "source_id": "yHJjanRl53A",
+  "source_url": "https://www.youtube.com/watch?v=yHJjanRl53A",
+  "published_at": null,
+  "title": "11月9日-比特币74000被扎穿又弹回，这一针是虚惊，还是下半场才刚开始？",
+  "language": "zh-Hans",
+  "quoted_text": "以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的 懂了吗 再来看一下Line B Line B目前依然在日线图示屏支撑位置 这个我们位置早就给到大家了 也是100%的扩展位 上一次视频我们说了 在这儿你要去考虑做多的 现在是有标准测试反弹 传送味道随便的一个行情 之前我们小头群直播也说了 大家以后交易你只做这件事情 这辈子只做这一件事情 你就能把钱赚 前提是你能执行你的系统 你能仓位管理好 对吧 昨天还有人跟我私聊这个问题 所有的人不是没有赚钱能力 首先是没有一个好的交易系统",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的 也是100%的扩展位 上一次视频我们说了 在这儿你要去考虑做多的 现在是有标准测试反弹 传送味道随便的一个行情",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "我们从这个尺度上拉一个飞波大气的回挑线 4200这里如果轻松突破 那下一个目标就是42008",
+  "risk_rule": "你能仓位管理好 对吧 昨天还有人跟我私聊这个问题 所有的人不是没有赚钱能力 首先是没有一个好的交易系统",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的 也是100%的扩展位 上一次视频我们说了 在这儿你要去考虑做多的 现在是有标准测试反弹 传送味道随便的一个行情",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "50%",
+      "100%",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2221
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit",
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "以这个尺度去看 价格其实现在正在测试50% 甚至它往下去测试就是1.8都不起齐 但是我们还是考虑下面去做多的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "我们从这个尺度上拉一个飞波大气的回挑线 4200这里如果轻松突破 那下一个目标就是42008"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

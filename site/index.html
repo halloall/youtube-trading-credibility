@@ -198,140 +198,140 @@
 </section>
 <section class="forward-returns" id="forward-returns">
 <h2>Forward returns after calls</h2>
-<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and FX and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through <strong>2026-12-29</strong>. <strong>No fees or slippage are applied.</strong> Each number shows its sample size (n). A horizon with fewer than <strong>30</strong> scored calls is too small to trust and is marked. Input: 1257 eligible calls from 1181 claims; 0 directional claims with a stored asset but no date source stay excluded (`none`). Date source split: claim=590, video=667, post=0, none=0 (claim/video/post are calls; none is excluded claims).</p>
+<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and FX and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through <strong>2026-12-29</strong>. <strong>No fees or slippage are applied.</strong> Each number shows its sample size (n). A horizon with fewer than <strong>30</strong> scored calls is too small to trust and is marked. Input: 1397 eligible calls from 1319 claims; 134 directional claims with a stored asset but no date source stay excluded (`none`). Date source split: claim=658, video=739, post=0, none=134 (claim/video/post are calls; none is excluded claims).</p>
 <p>Call date source: <strong>claim</strong> = date stated in the claim, <strong>video</strong> = upload date of the source video in the channel catalog, <strong>post</strong> = date of the blog or Telegram post. <strong>A call on an old video is scored from the video's date, so a 2023 claim is measured in 2023, not today.</strong> Claims with no date source stay excluded (<code>none</code>).</p>
-<p>Asset text is mapped to stored daily tickers through <code>config/asset_aliases.yaml</code> (common names, tickers with or without $, index names, crypto, gold and oil, Simplified and Traditional Chinese names). Ambiguous claim text stays empty with a recorded reason; no ticker is guessed. Still out of scoring: no asset=1816, no date=0, unknown ticker=0. Ambiguous asset text is left empty and counted in no asset (182 ambiguous claims). Scoring deduplication keeps one call per idea per video or post (same channel, source, asset, direction and normalised rule text) and keeps the repeat count: 122 repeat calls removed, 1257 calls remain (from 1379).</p>
+<p>Asset text is mapped to stored daily tickers through <code>config/asset_aliases.yaml</code> (common names, tickers with or without $, index names, crypto, gold and oil, Simplified and Traditional Chinese names). Ambiguous claim text stays empty with a recorded reason; no ticker is guessed. Still out of scoring: no asset=1983, no date=134, unknown ticker=3. Ambiguous asset text is left empty and counted in no asset (220 ambiguous claims). Scoring deduplication keeps one call per idea per video or post (same channel, source, asset, direction and normalised rule text) and keeps the repeat count: 136 repeat calls removed, 1397 calls remain (from 1533).</p>
 <p><strong>A forward hit rate is a separate track record. It does not move a channel's red/black/gray band on its own.</strong> The backtest band comes from the rule backtests only. The forward band at each horizon is separate evidence: gray when there are fewer than 30 scored calls, red when the mean excess return is above 0 and the hit rate is at least 50%, black otherwise. The backtest band and the forward band are separate evidence; a red forward band on a gray backtest channel is not a recommendation. Thin rows (fewer than 30 scored calls at a horizon) are marked and are not evidence of skill.</p>
 <div class="table-wrap"><table class="forward-outcomes">
 <thead><tr><th>Horizon</th><th>Scored calls</th><th>Out total</th><th>No asset</th><th>No date</th><th>Unknown ticker</th><th>No price on that date</th></tr></thead><tbody>
-<tr><td>1 week (5 trading days)</td><td>1216</td><td>1857</td><td>1816</td><td>0</td><td>0</td><td>41</td></tr>
-<tr><td>1 month (21 trading days)</td><td>1125</td><td>1948</td><td>1816</td><td>0</td><td>0</td><td>132</td></tr>
-<tr><td>1 quarter (63 trading days)</td><td>851</td><td>2222</td><td>1816</td><td>0</td><td>0</td><td>406</td></tr>
-<tr><td>1 year (252 trading days)</td><td>162</td><td>2911</td><td>1816</td><td>0</td><td>0</td><td>1095</td></tr>
+<tr><td>1 week (5 trading days)</td><td>1349</td><td>2168</td><td>1983</td><td>134</td><td>3</td><td>48</td></tr>
+<tr><td>1 month (21 trading days)</td><td>1245</td><td>2272</td><td>1983</td><td>134</td><td>3</td><td>152</td></tr>
+<tr><td>1 quarter (63 trading days)</td><td>956</td><td>2561</td><td>1983</td><td>134</td><td>3</td><td>441</td></tr>
+<tr><td>1 year (252 trading days)</td><td>196</td><td>3321</td><td>1983</td><td>134</td><td>3</td><td>1201</td></tr>
 </tbody></table></div>
 <article class="forward-channel">
-<h3><a href="channels/web-algomatictrading.html">Algomatic Trading Database</a></h3><p class="muted">Total calls: 31 · Backtest band: <span class="badge badge-black">black</span></p>
+<h3><a href="channels/web-algomatictrading.html">Algomatic Trading Database</a></h3><p class="muted">Total calls: 37 · Backtest band: <span class="badge badge-black">black</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=31</td>
-<td>71.0% (n=31)</td>
-<td>+0.00% (n=31)</td>
-<td>0.00% (n=31)</td>
-<td><span class="badge badge-red">red</span></td>
+<td>n=37</td>
+<td>70.3% (n=37)</td>
+<td>-0.20% (n=37)</td>
+<td>-0.02% (n=37)</td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 0.00 from 31 scored calls; this is a rough signal, not proof.</td>
+<td><span class="badge badge-black">black</span></td>
+<td>Approximate t-like statistic = -0.44 from 37 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=30</td>
-<td>66.7% (n=30)</td>
-<td>-0.45% (n=30)</td>
-<td>+0.45% (n=30)</td>
+<td>n=36</td>
+<td>66.7% (n=36)</td>
+<td>-1.20% (n=36)</td>
+<td>+0.45% (n=36)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -0.43 from 30 scored calls; this is a rough signal, not proof. Open calls: 1.</td>
+<td>Approximate t-like statistic = -1.24 from 36 scored calls; this is a rough signal, not proof. Open calls: 1.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=24</td>
-<td>70.8% (n=24)</td>
-<td>-1.98% (n=24)</td>
-<td>-0.07% (n=24)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=24 &lt; 30</span></td>
+<td>n=30</td>
+<td>70.0% (n=30)</td>
+<td>-4.00% (n=30)</td>
+<td>-0.97% (n=30)</td>
 <td><span class="badge badge-black">black</span></td>
-<td><span class="small-sample">Too small to trust: n=24 &lt; 30.</span> Too small to mean anything: only 24 scored calls at this horizon (minimum 30). Open calls: 7.</td>
+<td><span class="badge badge-black">black</span></td>
+<td>Approximate t-like statistic = -2.10 from 30 scored calls; this is a rough signal, not proof. Open calls: 7.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
-<td>n=13</td>
-<td>84.6% (n=13)</td>
-<td>+10.70% (n=13)</td>
-<td>+12.72% (n=13)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=13 &lt; 30</span></td>
+<td>n=16</td>
+<td>75.0% (n=16)</td>
+<td>+10.98% (n=16)</td>
+<td>+12.72% (n=16)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=16 &lt; 30</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td><span class="small-sample">Too small to trust: n=13 &lt; 30.</span> Too small to mean anything: only 13 scored calls at this horizon (minimum 30). Open calls: 18.</td>
+<td><span class="small-sample">Too small to trust: n=16 &lt; 30.</span> Too small to mean anything: only 16 scored calls at this horizon (minimum 30). Open calls: 21.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/web-hangukquant.html">HangukQuant Research</a></h3><p class="muted">Total calls: 3 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<h3><a href="channels/web-hangukquant.html">HangukQuant Research</a></h3><p class="muted">Total calls: 4 · Backtest band: <span class="badge badge-gray">gray</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
+<td>n=4</td>
+<td>0.0% (n=4)</td>
+<td>-1.82% (n=4)</td>
+<td>+0.94% (n=4)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=4 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=4 &lt; 30.</span> Too small to mean anything: only 4 scored calls at this horizon (minimum 30).</td>
+</tr>
+<tr>
+<td>1 month (21 trading days)</td>
+<td>n=4</td>
+<td>50.0% (n=4)</td>
+<td>-2.20% (n=4)</td>
+<td>-2.60% (n=4)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=4 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=4 &lt; 30.</span> Too small to mean anything: only 4 scored calls at this horizon (minimum 30).</td>
+</tr>
+<tr>
+<td>1 quarter (63 trading days)</td>
+<td>n=4</td>
+<td>25.0% (n=4)</td>
+<td>-0.96% (n=4)</td>
+<td>+1.94% (n=4)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=4 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=4 &lt; 30.</span> Too small to mean anything: only 4 scored calls at this horizon (minimum 30).</td>
+</tr>
+<tr>
+<td>1 year (252 trading days)</td>
 <td>n=3</td>
 <td>0.0% (n=3)</td>
-<td>-3.34% (n=3)</td>
-<td>-0.42% (n=3)</td>
+<td>-5.50% (n=3)</td>
+<td>+0.08% (n=3)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
-</tr>
-<tr>
-<td>1 month (21 trading days)</td>
-<td>n=3</td>
-<td>66.7% (n=3)</td>
-<td>-7.41% (n=3)</td>
-<td>-6.55% (n=3)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
-<td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
-</tr>
-<tr>
-<td>1 quarter (63 trading days)</td>
-<td>n=3</td>
-<td>33.3% (n=3)</td>
-<td>-6.18% (n=3)</td>
-<td>+1.44% (n=3)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
-<td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
-</tr>
-<tr>
-<td>1 year (252 trading days)</td>
-<td>n=2</td>
-<td>0.0% (n=2)</td>
-<td>-16.77% (n=2)</td>
-<td>-16.77% (n=2)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=2 &lt; 30</span></td>
-<td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=2 &lt; 30.</span> Too small to mean anything: only 2 scored calls at this horizon (minimum 30). Open calls: 1.</td>
+<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30). Open calls: 1.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/web-pyquantnews.html">PyQuant News</a></h3><p class="muted">Total calls: 85 · Backtest band: <span class="badge badge-black">black</span></p>
+<h3><a href="channels/web-pyquantnews.html">PyQuant News</a></h3><p class="muted">Total calls: 82 · Backtest band: <span class="badge badge-black">black</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=85</td>
-<td>58.8% (n=85)</td>
-<td>+0.27% (n=85)</td>
-<td>-0.18% (n=85)</td>
+<td>n=82</td>
+<td>59.8% (n=82)</td>
+<td>+0.32% (n=82)</td>
+<td>-0.18% (n=82)</td>
 <td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 0.81 from 85 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = 0.96 from 82 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=85</td>
-<td>60.0% (n=85)</td>
-<td>+2.25% (n=85)</td>
-<td>0.00% (n=85)</td>
+<td>n=82</td>
+<td>61.0% (n=82)</td>
+<td>+2.20% (n=82)</td>
+<td>0.00% (n=82)</td>
 <td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 2.73 from 85 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = 2.59 from 82 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=85</td>
-<td>52.9% (n=85)</td>
-<td>+3.60% (n=85)</td>
-<td>0.00% (n=85)</td>
+<td>n=82</td>
+<td>53.7% (n=82)</td>
+<td>+3.39% (n=82)</td>
+<td>0.00% (n=82)</td>
 <td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 3.26 from 85 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = 2.98 from 82 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -341,132 +341,177 @@
 <td>0.00% (n=20)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=20 &lt; 30</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td><span class="small-sample">Too small to trust: n=20 &lt; 30.</span> Too small to mean anything: only 20 scored calls at this horizon (minimum 30). Open calls: 65.</td>
+<td><span class="small-sample">Too small to trust: n=20 &lt; 30.</span> Too small to mean anything: only 20 scored calls at this horizon (minimum 30). Open calls: 62.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/web-quantifiedstrategies.html">Quantified Strategies</a></h3><p class="muted">Total calls: 274 · Backtest band: <span class="badge badge-black">black</span></p>
+<h3><a href="channels/web-quantifiedstrategies.html">Quantified Strategies</a></h3><p class="muted">Total calls: 302 · Backtest band: <span class="badge badge-black">black</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=270</td>
-<td>54.4% (n=270)</td>
-<td>+0.14% (n=270)</td>
-<td>0.00% (n=270)</td>
+<td>n=298</td>
+<td>53.0% (n=298)</td>
+<td>+0.03% (n=298)</td>
+<td>0.00% (n=298)</td>
 <td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 1.08 from 270 scored calls; this is a rough signal, not proof. Open calls: 4.</td>
+<td>Approximate t-like statistic = 0.21 from 298 scored calls; this is a rough signal, not proof. Open calls: 4.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=244</td>
-<td>54.9% (n=244)</td>
-<td>-0.56% (n=244)</td>
-<td>0.00% (n=244)</td>
+<td>n=272</td>
+<td>54.8% (n=272)</td>
+<td>-0.56% (n=272)</td>
+<td>0.00% (n=272)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -2.90 from 244 scored calls; this is a rough signal, not proof. Open calls: 30.</td>
+<td>Approximate t-like statistic = -3.05 from 272 scored calls; this is a rough signal, not proof. Open calls: 30.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=203</td>
-<td>54.2% (n=203)</td>
-<td>-0.36% (n=203)</td>
-<td>0.00% (n=203)</td>
+<td>n=232</td>
+<td>49.1% (n=232)</td>
+<td>-0.57% (n=232)</td>
+<td>0.00% (n=232)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -0.38 from 203 scored calls; this is a rough signal, not proof. Open calls: 71.</td>
+<td>Approximate t-like statistic = -0.67 from 232 scored calls; this is a rough signal, not proof. Open calls: 70.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
+<td>n=59</td>
+<td>52.5% (n=59)</td>
+<td>-4.01% (n=59)</td>
+<td>0.00% (n=59)</td>
+<td><span class="badge badge-black">black</span></td>
+<td><span class="badge badge-black">black</span></td>
+<td>Approximate t-like statistic = -3.97 from 59 scored calls; this is a rough signal, not proof. Open calls: 243.</td>
+</tr>
+</tbody></table></div></article>
+<article class="forward-channel">
+<h3><a href="channels/UC8RPLwZ7_EgF4kR0KlBQEOQ.html">Swing Trading and Coffee</a></h3><p class="muted">Total calls: 3 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
+<tr>
+<td>1 week (5 trading days)</td>
+<td>n=2</td>
+<td>0.0% (n=2)</td>
+<td>0.00% (n=2)</td>
+<td>0.00% (n=2)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=2 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=2 &lt; 30.</span> Too small to mean anything: only 2 scored calls at this horizon (minimum 30). Open calls: 1.</td>
+</tr>
+<tr>
+<td>1 month (21 trading days)</td>
+<td>n=0</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+</tr>
+<tr>
+<td>1 quarter (63 trading days)</td>
+<td>n=0</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+</tr>
+<tr>
+<td>1 year (252 trading days)</td>
+<td>n=0</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
+<td><span class="badge badge-gray">gray</span></td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+</tr>
+</tbody></table></div></article>
+<article class="forward-channel">
+<h3><a href="channels/web-algoadvantage.html">The Algorithmic Advantage</a></h3><p class="muted">Total calls: 47 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
+<tr>
+<td>1 week (5 trading days)</td>
 <td>n=47</td>
-<td>57.4% (n=47)</td>
-<td>-5.00% (n=47)</td>
+<td>53.2% (n=47)</td>
+<td>-0.59% (n=47)</td>
 <td>0.00% (n=47)</td>
 <td><span class="badge badge-black">black</span></td>
-<td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -4.12 from 47 scored calls; this is a rough signal, not proof. Open calls: 227.</td>
-</tr>
-</tbody></table></div></article>
-<article class="forward-channel">
-<h3><a href="channels/web-algoadvantage.html">The Algorithmic Advantage</a></h3><p class="muted">Total calls: 37 · Backtest band: <span class="badge badge-gray">gray</span></p>
-<div class="table-wrap"><table>
-<thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
-<tr>
-<td>1 week (5 trading days)</td>
-<td>n=37</td>
-<td>56.8% (n=37)</td>
-<td>+0.48% (n=37)</td>
-<td>0.00% (n=37)</td>
-<td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td>Approximate t-like statistic = 0.98 from 37 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = -1.18 from 47 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=37</td>
-<td>35.1% (n=37)</td>
-<td>-0.85% (n=37)</td>
-<td>0.00% (n=37)</td>
+<td>n=47</td>
+<td>36.2% (n=47)</td>
+<td>-4.30% (n=47)</td>
+<td>0.00% (n=47)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td>Approximate t-like statistic = -0.69 from 37 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = -2.86 from 47 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=20</td>
-<td>55.0% (n=20)</td>
-<td>+4.52% (n=20)</td>
-<td>0.00% (n=20)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=20 &lt; 30</span></td>
+<td>n=24</td>
+<td>54.2% (n=24)</td>
+<td>+8.83% (n=24)</td>
+<td>0.00% (n=24)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=24 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=20 &lt; 30.</span> Too small to mean anything: only 20 scored calls at this horizon (minimum 30). Open calls: 17.</td>
+<td><span class="small-sample">Too small to trust: n=24 &lt; 30.</span> Too small to mean anything: only 24 scored calls at this horizon (minimum 30). Open calls: 23.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
-<td>n=18</td>
-<td>33.3% (n=18)</td>
-<td>+3.05% (n=18)</td>
-<td>0.00% (n=18)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=18 &lt; 30</span></td>
+<td>n=22</td>
+<td>36.4% (n=22)</td>
+<td>+15.17% (n=22)</td>
+<td>0.00% (n=22)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=22 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=18 &lt; 30.</span> Too small to mean anything: only 18 scored calls at this horizon (minimum 30). Open calls: 19.</td>
+<td><span class="small-sample">Too small to trust: n=22 &lt; 30.</span> Too small to mean anything: only 22 scored calls at this horizon (minimum 30). Open calls: 25.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UCtjxa77NqamhVC8atV85Rog.html">The Inner Circle Trader</a></h3><p class="muted">Total calls: 291 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<h3><a href="channels/UCtjxa77NqamhVC8atV85Rog.html">The Inner Circle Trader</a></h3><p class="muted">Total calls: 338 · Backtest band: <span class="badge badge-gray">gray</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=291</td>
-<td>55.3% (n=291)</td>
-<td>-0.36% (n=291)</td>
-<td>0.00% (n=291)</td>
+<td>n=338</td>
+<td>55.3% (n=338)</td>
+<td>-0.40% (n=338)</td>
+<td>0.00% (n=338)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td>Approximate t-like statistic = -3.53 from 291 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = -3.74 from 338 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=287</td>
-<td>54.0% (n=287)</td>
-<td>+0.40% (n=287)</td>
-<td>0.00% (n=287)</td>
+<td>n=333</td>
+<td>51.7% (n=333)</td>
+<td>+0.47% (n=333)</td>
+<td>0.00% (n=333)</td>
 <td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td>Approximate t-like statistic = 1.58 from 287 scored calls; this is a rough signal, not proof. Open calls: 4.</td>
+<td>Approximate t-like statistic = 1.83 from 333 scored calls; this is a rough signal, not proof. Open calls: 5.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=255</td>
-<td>47.5% (n=255)</td>
-<td>-1.17% (n=255)</td>
-<td>-2.49% (n=255)</td>
+<td>n=298</td>
+<td>47.7% (n=298)</td>
+<td>-0.95% (n=298)</td>
+<td>-2.00% (n=298)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td>Approximate t-like statistic = -3.17 from 255 scored calls; this is a rough signal, not proof. Open calls: 36.</td>
+<td>Approximate t-like statistic = -2.60 from 298 scored calls; this is a rough signal, not proof. Open calls: 40.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -476,87 +521,87 @@
 <td>0.00% (n=5)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=5 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=5 &lt; 30.</span> Too small to mean anything: only 5 scored calls at this horizon (minimum 30). Open calls: 286.</td>
+<td><span class="small-sample">Too small to trust: n=5 &lt; 30.</span> Too small to mean anything: only 5 scored calls at this horizon (minimum 30). Open calls: 333.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UCehQbRD_hqaurXYn0rFyNYA.html">The Rumers</a></h3><p class="muted">Total calls: 99 · Backtest band: <span class="badge badge-black">black</span></p>
+<h3><a href="channels/UCehQbRD_hqaurXYn0rFyNYA.html">The Rumers</a></h3><p class="muted">Total calls: 128 · Backtest band: <span class="badge badge-black">black</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=99</td>
-<td>47.5% (n=99)</td>
-<td>-0.07% (n=99)</td>
-<td>0.00% (n=99)</td>
+<td>n=128</td>
+<td>46.1% (n=128)</td>
+<td>-0.15% (n=128)</td>
+<td>0.00% (n=128)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -0.23 from 99 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = -0.54 from 128 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=99</td>
-<td>47.5% (n=99)</td>
-<td>+2.77% (n=99)</td>
-<td>0.00% (n=99)</td>
+<td>n=128</td>
+<td>46.1% (n=128)</td>
+<td>+2.69% (n=128)</td>
+<td>0.00% (n=128)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 2.04 from 99 scored calls; this is a rough signal, not proof.</td>
+<td>Approximate t-like statistic = 2.36 from 128 scored calls; this is a rough signal, not proof.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=94</td>
-<td>55.3% (n=94)</td>
-<td>+3.95% (n=94)</td>
-<td>+1.50% (n=94)</td>
+<td>n=120</td>
+<td>54.2% (n=120)</td>
+<td>+3.95% (n=120)</td>
+<td>+1.50% (n=120)</td>
 <td><span class="badge badge-red">red</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 2.51 from 94 scored calls; this is a rough signal, not proof. Open calls: 5.</td>
+<td>Approximate t-like statistic = 2.57 from 120 scored calls; this is a rough signal, not proof. Open calls: 8.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
-<td>n=49</td>
-<td>53.1% (n=49)</td>
-<td>+43.83% (n=49)</td>
-<td>+6.11% (n=49)</td>
-<td><span class="badge badge-red">red</span></td>
+<td>n=63</td>
+<td>42.9% (n=63)</td>
+<td>+43.01% (n=63)</td>
+<td>+6.11% (n=63)</td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 3.21 from 49 scored calls; this is a rough signal, not proof. Open calls: 50.</td>
+<td><span class="badge badge-black">black</span></td>
+<td>Approximate t-like statistic = 3.67 from 63 scored calls; this is a rough signal, not proof. Open calls: 65.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UCjQfmtuNPsHXVMhK74hFpog.html">投机实验室</a></h3><p class="muted">Total calls: 231 · Backtest band: <span class="badge badge-black">black</span></p>
+<h3><a href="channels/UCjQfmtuNPsHXVMhK74hFpog.html">投机实验室</a></h3><p class="muted">Total calls: 242 · Backtest band: <span class="badge badge-black">black</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=229</td>
-<td>51.1% (n=229)</td>
-<td>-0.31% (n=229)</td>
-<td>0.00% (n=229)</td>
+<td>n=236</td>
+<td>51.3% (n=236)</td>
+<td>-0.31% (n=236)</td>
+<td>0.00% (n=236)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -2.81 from 229 scored calls; this is a rough signal, not proof. Open calls: 2.</td>
+<td>Approximate t-like statistic = -2.81 from 236 scored calls; this is a rough signal, not proof. Open calls: 6.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=191</td>
-<td>45.5% (n=191)</td>
-<td>-0.96% (n=191)</td>
-<td>0.00% (n=191)</td>
+<td>n=192</td>
+<td>46.4% (n=192)</td>
+<td>-0.90% (n=192)</td>
+<td>0.00% (n=192)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -2.91 from 191 scored calls; this is a rough signal, not proof. Open calls: 40.</td>
+<td>Approximate t-like statistic = -2.76 from 192 scored calls; this is a rough signal, not proof. Open calls: 50.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
 <td>n=97</td>
 <td>44.3% (n=97)</td>
-<td>+1.63% (n=97)</td>
+<td>+1.72% (n=97)</td>
 <td>0.00% (n=97)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = 3.33 from 97 scored calls; this is a rough signal, not proof. Open calls: 134.</td>
+<td>Approximate t-like statistic = 3.48 from 97 scored calls; this is a rough signal, not proof. Open calls: 145.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -566,42 +611,42 @@
 <td>0.00% (n=8)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=8 &lt; 30</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td><span class="small-sample">Too small to trust: n=8 &lt; 30.</span> Too small to mean anything: only 8 scored calls at this horizon (minimum 30). Open calls: 223.</td>
+<td><span class="small-sample">Too small to trust: n=8 &lt; 30.</span> Too small to mean anything: only 8 scored calls at this horizon (minimum 30). Open calls: 234.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UCWRAtzLosbGhVt4-fDDSNPw.html">罗尼交易指南</a></h3><p class="muted">Total calls: 206 · Backtest band: <span class="badge badge-black">black</span></p>
+<h3><a href="channels/UCWRAtzLosbGhVt4-fDDSNPw.html">罗尼交易指南</a></h3><p class="muted">Total calls: 214 · Backtest band: <span class="badge badge-black">black</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=171</td>
-<td>58.5% (n=171)</td>
-<td>-0.21% (n=171)</td>
-<td>0.00% (n=171)</td>
+<td>n=177</td>
+<td>58.2% (n=177)</td>
+<td>-0.22% (n=177)</td>
+<td>0.00% (n=177)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -0.81 from 171 scored calls; this is a rough signal, not proof. Open calls: 25. No next bar: 10.</td>
+<td>Approximate t-like statistic = -0.85 from 177 scored calls; this is a rough signal, not proof. Open calls: 27. No next bar: 10.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=149</td>
-<td>28.2% (n=149)</td>
-<td>-1.67% (n=149)</td>
-<td>-2.64% (n=149)</td>
+<td>n=151</td>
+<td>27.8% (n=151)</td>
+<td>-1.58% (n=151)</td>
+<td>-2.72% (n=151)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -3.98 from 149 scored calls; this is a rough signal, not proof. Open calls: 47. No next bar: 10.</td>
+<td>Approximate t-like statistic = -3.62 from 151 scored calls; this is a rough signal, not proof. Open calls: 53. No next bar: 10.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=70</td>
-<td>14.3% (n=70)</td>
-<td>-2.67% (n=70)</td>
-<td>0.00% (n=70)</td>
+<td>n=69</td>
+<td>14.5% (n=69)</td>
+<td>-2.71% (n=69)</td>
+<td>0.00% (n=69)</td>
 <td><span class="badge badge-black">black</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td>Approximate t-like statistic = -4.86 from 70 scored calls; this is a rough signal, not proof. Open calls: 126. No next bar: 10.</td>
+<td>Approximate t-like statistic = -4.87 from 69 scored calls; this is a rough signal, not proof. Open calls: 135. No next bar: 10.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -611,7 +656,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-black">black</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 196. No next bar: 10.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 204. No next bar: 10.</td>
 </tr>
 </tbody></table></div></article>
 </section>

@@ -36,7 +36,7 @@ TRANSCRIPT_SOURCES = ("manual", "auto", "whisper")
 #   captions  - normal captions path (yt-dlp / Apify batch by video id)
 #   supadata  - captions-off row queued for Supadata AI transcript
 #   whisper   - captions-off row queued for the free audio route (yt-dlp via free proxies, then whisper)
-TRANSCRIPT_ROUTES = ("captions", "supadata", "whisper")
+TRANSCRIPT_ROUTES = ("captions", "supadata", "whisper", "ytdlp_proxy")
 
 _METADATA_FIELDS = (
     "channel_id",

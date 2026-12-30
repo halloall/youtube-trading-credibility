@@ -1,0 +1,101 @@
+{
+  "claim_id": "34ca544332cff6f6",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "jUr7qs2982E",
+  "source_url": "https://www.youtube.com/watch?v=jUr7qs2982E",
+  "published_at": null,
+  "title": "让交易开挂的神器！内置30多个指标的超级指标综合体，自动识别背离，自动标记谐波，Tradingview有史以来功能最强大的指标，每个都是上万推荐！！#高胜率策略 #高级交易工具 #crypto",
+  "language": "zh-Hans",
+  "quoted_text": "这时候K线下方就会出现浪的多头入场标签 反过来说 如果领先指标Halftrunt出现了卖出讯号 并且K线的收盘价在EMA军线下方 同时QQ易帽的呈现红色注体的时候 仪表版的红色空头选单栏 就会全部显示对勾 K线上方就会出现SHOT的空头的入场标签 我们可以使用固定的几个指标去形成策略 也可以使用大量的互补指标去观察 也就是说 不是任意几个指标组合在一起 就能产生好的效果 就像MACD和RSI的贝黎讯号 经常是同时出现 所以这两种指标共振的效果就不太好 如果是MACD连续出现了顶倍率 同时SuperTrend在EMA下方出现卖出信号",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这时候K线下方就会出现浪的多头入场标签 反过来说 如果领先指标Halftrunt出现了卖出讯号 就会全部显示对勾 K线上方就会出现SHOT的空头的入场标签 我们可以使用固定的几个指标去形成策略",
+  "exit_rule": "这时候K线下方就会出现浪的多头入场标签 反过来说 如果领先指标Halftrunt出现了卖出讯号 经常是同时出现 所以这两种指标共振的效果就不太好 如果是MACD连续出现了顶倍率 同时SuperTrend在EMA下方出现卖出信号",
+  "stop_rule": "直损比率要小于入场比率 不止止止损在AD之外 正值则表示止损在AD之间 其次是Target1-4",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    221,
+    2489
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "并且K线的收盘价在EMA军线下方 同时QQ易帽的呈现红色注体的时候 仪表版的红色空头选单栏"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "也可以使用大量的互补指标去观察 也就是说 不是任意几个指标组合在一起 就能产生好的效果 就像MACD和RSI的贝黎讯号"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "也可以使用大量的互补指标去观察 也就是说 不是任意几个指标组合在一起 就能产生好的效果 就像MACD和RSI的贝黎讯号"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "直损比率要小于入场比率 不止止止损在AD之外 正值则表示止损在AD之间 其次是Target1-4"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "经常是同时出现 所以这两种指标共振的效果就不太好 如果是MACD连续出现了顶倍率 同时SuperTrend在EMA下方出现卖出信号"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

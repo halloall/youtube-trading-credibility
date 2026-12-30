@@ -1,7 +1,7 @@
 # Testable claim clusters
 
-Generated: 2026-12-29T23:59:25+00:00
-Testable claims: 812; clusters: 394.
+Generated: 2026-12-30T02:38:57+00:00
+Testable claims: 816; clusters: 395.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
@@ -166,7 +166,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_78c702895677 | 1 | 1 | 2026-12-22 | 5f20080ff1a1c2b7 | QQQ | daily | long | We buy delisted stocks N days before it gets included in Nasdaq-100 and sell after N days. |
 | cl_0fb1dad64282 | 1 | 1 | 2026-12-22 | 9ba4ba09b0d19c74 | QQQ | daily | long | Buy the stock at the opening price on the first trading day after official index inclusion. Buying and holding for 5 days returns the following equity curve: |
 
-## 投机实验室 (speculation-lab) - 238 clusters
+## 投机实验室 (speculation-lab) - 239 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -201,6 +201,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_047acf7af124 | 4 | 1 | 2026-12-08 | c46f294ab4230d8a | BTC | 4h | - | 得有耐心 再回到二月底那段 二十七号先出的是双背离 八万六千二进场 止损八万两千七 可价格接着往下砸 半天就打了止损 它越跌 柱子越浅 跌到七万八千多的时候 第三个波谷出来了 变成了三背离 这次八万四千进场 想着少亏一点 结果价格随便晃一下就被扫出去了 扫完它又往你想的方向走 第二个 ATR 管的就是止损该放多远 跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候 |
 | cl_7d18d7b04df4 | 4 | 1 | 2026-11-09 | 843aff8604e1485e | NQ | 5m | both | 剩下的时间就只往回做 价格在公允价上面 就等做空的信号 在公允价下面 就等做多的信号 信号只有两种 开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点 开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点 |
 | cl_ebe31a175988 | 4 | 1 | 2026-08-04 | 1f79f64c794c7db5 | - | daily | long | 浪浪就是在5月20日在阶段二 的分歧结构位置开始入场 我们可以看到上方的 关键阻力位置有0.07附近 如果在这种高点位置做突破 有效止损幅度就会 太大 行情启动就是阶段一 趋势行情启动之后 主升浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 |
+| cl_54f27b2d90ef | 4 | 1 | - | ba1d93ebe1fd19db | - | 5m | - | 当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近 当价格回测到缺口区域时 我们可以在缺口上沿 或中间区域入场多单 止损设置在FVG下方 或前低附近 而之后很大概率会被回补 回补完成后 常常继续沿趋势方向运行 第五步是寻找进出场位置 如果缺口幅度较大 |
 | cl_2ca3e2797130 | 4 | 1 | - | 62fabcf407558fbb | - | daily | - | 我们就可以入场空单 可以看到之后价格又暴跌了超过50% 这个利润幅度非常的可观 如果是做股票 如果价格重新站上前一日K线的收盘价并稳住 做空的逻辑就会失效 这时候必须立刻止损出局 关于什么是站上稳住 止盈可以在当日收盘的时候先止盈一大部分仓位 剩余部分可以再持有一段博取更高的利润 首阴日的策略不难 |
 | cl_7bd3f90aefc5 | 4 | 1 | 2026-02-22 | 29701cf3e07336d8 | BTC | daily | short | 大账户就等价格到达你心中的好位置再动手 反过来说做空 如果你认为接下来比特币不行了 大趋势长期看空 你也可以在一些重要阻力位置找一个合适的空头仓位 算一下可能止损和可能止盈的位置 等价格到位之后再入场 你也可以在一些重要阻力位置找一个合适的空头仓位 算一下可能止损和可能止盈的位置 等价格到位之后再入场 |
 | cl_c024b41079c8 | 4 | 1 | 2026-10-06 | 3f4910ea6fc35ff9 | - | weekly | both | 也按这三种情况说 出了方框的单 止损放在方框另一边的外面 做空放在上沿上面 做多放在下沿下面 假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 |
