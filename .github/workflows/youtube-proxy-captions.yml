@@ -15,8 +15,8 @@ on:
         required: true
         type: string
       workers:
-        description: "Concurrent row workers (each with its own pool slice; default 6, max 16)"
-        default: "6"
+        description: "Concurrent row workers (each with its own pool slice; default 3, max 16)"
+        default: "3"
         required: false
         type: string
       first_wave:
