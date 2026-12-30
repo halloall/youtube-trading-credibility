@@ -172,6 +172,37 @@ Why: yt-dlp is blocked from datacenter IPs (Buffy cloud VM and GitHub Actions bo
 | Route used | — | proxy (free proxy pool + yt-dlp → whisper; webdl off, 0 paid) |
 
 - Drained rows (all `transcript_source: whisper`, `transcript_reason: generated_from_audio`, `route: null`): `iZiivxaHI9Q` (160 s, 892 chars), `Jf03Cuq0aFc` (162 s, 788), `YdXCZJMk8e0` (250 s, 1,292), `F2cbB9GuiDE` (256 s, 1,346), `lGCB0y0Ey60` (298 s, 1,410; one retry after a failed download try). Catalog 1,561 rows / 901 transcripts (108 whisper); manifest updated. `4BasIIbW8PI` and the other 136 queue rows stay blocked by the same free-proxy audio bottleneck: only 1 fresh audio-capable proxy was usable at 19:10 UTC, and captions stay blocked from the cloud IP (Apify free-tier limit resets 2027-01-01; Supadata 98/100 credits; webdl off).
+
+### Blocked-row drain pass 2 (2026-12-30, 19:28-21:08 UTC, 0 spend)
+
+Start: **137 queue rows / 2,423.4 effective audio minutes** and 1 fresh audio-capable proxy (19:10 UTC). The scheduled run **52823541118** (`youtube-backfill.yml`, 19:28:09-19:57:25Z, `--source whisper --whisper --resume --whisper-max-wall-minutes 30 --webdl-max-requests 0 --proxy-pool-size 120`) refreshed the pool with `verify_audio=True` at 19:31:29Z (1,719 tested / 61 worked / 15 audio-capable) and transcribed **10 rows** shortest-first (`MpjdN87SXpA` 323 s, `pjuSHz0boCE` 346, `SQGyDzL0r98` 349, `NLsyI2cRtwA` 375, `vYlHf31AOZ0` 377, `U-DzjsMDFWk` 382, `0365xQuG4ms` 394, `nodBXXufY1U` 394, `HQv_AZTG5_I` 395, `FtT0JAxuMbk` 400): 62.15 audio min, 28.02 wall min, 0.451x, 20,032 chars, route proxy.
+
+After the scheduled run finished (GitHub Actions checked first, no other backfill active), local one-video batches (`--source whisper --whisper --resume --proxy-max-tries 8 --proxy-pool-size 120 --webdl-max-requests 0 --whisper-max-wall-minutes 4.5 --whisper-max-videos 1`, each with a 275 s shell timeout, webdl off) transcribed 5 more rows shortest-first:
+
+| Batch | Video | Audio min | Wall min | Realtime | Chars | Proxy |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | `8_4VQ6kkJ2U` (450 s) | 7.48 | 4.18 | 0.559x | 2,161 | `102.244.78.61:8080` |
+| 2 | `N_XKcoWZ65k` (465 s) | 7.74 | 1.69 | 0.219x | 2,614 | `102.244.78.61:8080` |
+| 3 | `6WdWO1engvw` (481 s) | 8.01 | 2.40 | 0.299x | 2,347 | `102.244.78.61:8080` |
+| 4 | `uHH22TYd5Ks` (481 s) | 8.01 | 1.91 | 0.239x | 2,398 | `102.244.78.61:8080` |
+| 5 | `lJu7P5YiVBY` (496 s) | 8.26 | 2.34 | 0.284x | 2,434 | `5.83.158.235:8443` |
+| Total | 5 transcripts | **39.50** | **12.52** | **0.317x** | **11,954** | proxy |
+
+Wide pool refreshes with `--verify-audio --probe-limit 400 --audio-workers 16 --audio-timeout 90` were run whenever usable audio-aware proxies fell to 0: 20:00:34Z **4,139 tested / 24 worked / 1 audio-capable** (`102.244.78.61:8080`); 20:14:33Z **4,152 / 28 / 3** (`102.244.78.61:8080`, `122.179.153.215:8080`, `38.226.243.129:8080`); 20:38:16Z **4,072 / 24 / 2** (`165.16.58.124:8080`, `5.83.158.235:8443`); 20:49:26Z **4,250 / 37 / 3** (`165.16.58.124:8080`, `102.244.78.61:8080`, `111.125.242.34:80`). Same 16 auto-tested GitHub sources, no new source added.
+
+Proxy lifetime: `102.244.78.61:8080` delivered batches 1-4, failed once on `lJu7P5YiVBY`, was benched 1 h, re-appeared in the 20:49:26Z refresh and delivered `doz72-I2LKM` audio; `122.179.153.215:8080` delivered `lJu7P5YiVBY` audio (cut at 275 s during transcription) and failed its next try; `5.83.158.235:8443` delivered `lJu7P5YiVBY` after the 20:38 refresh and failed `doz72-I2LKM`; `165.16.58.124:8080` failed `doz72-I2LKM` after passing the audio test. A proxy that already delivered a full audio file now gets one try per video: on failure it is recorded, benched and the next proxy is tried (batch 5 and the `doz72-I2LKM` download both switched proxy after one failed try). `doz72-I2LKM` (538 s, 8.97 audio min) has verified audio cached at the top of `data/youtube/audio_cache/` but whisper transcription did not finish inside 275 s (two cuts); its row stays queued and the cache was removed before commit.
+
+Code changes this pass: usable proxies rank by successful audio downloads (`downloads`) first so working proxies are reused before untested ones; proven proxies get one try per video; the whisper queue sorts by clipped effective audio seconds; captions_blocked rows stay queued when the pool yields no audio or all tries fail (two rows wrongly marked terminal were restored); a verified proxy audio file is moved to the top of its audio_cache folder so an interrupted transcription resumes from cache. Tests: `tests/youtube/test_proxy_pool.py` (download ranking, proven proxy single try), `tests/youtube/test_report.py` (clipped effective order), `tests/youtube/test_proxy.py` (captions_blocked row stays queued).
+
+| Measure | Before pass | After pass |
+| --- | --- | --- |
+| Rows blocked (pending/failed, not transcribed) | 137 queue rows (`route: whisper`, `captions_blocked`) | 121 queue rows (all `route: whisper`, `captions_blocked`) |
+| Audio minutes left (effective) | 2,423.4 min | 2,316.3 min |
+| Rows drained this pass | — | 15 (10 scheduled + 5 local; 101.65 audio min, 40.54 wall min, 31,986 chars) |
+| Realtime factor used | — | 0.451x scheduled batch; local 0.559x / 0.219x / 0.299x / 0.239x / 0.284x; aggregate 0.399x; planned 0.42x, 0.30x, 0.284x, 0.219x |
+| Route used | — | proxy (free proxy pool + yt-dlp → whisper; webdl off, 0 paid) |
+
+- Catalog 1,562 rows / 916 transcripts (123 whisper); manifest and `data/youtube/whisper_status.json` current (updated_at 21:07:54Z, queue_size 121, remaining_effective_minutes 2,316.3). `data/youtube/proxy_pool.json` holds the 20:49:26Z audio-verified refresh: 3 audio-capable entries kept (`165.16.58.124:8080` benched by `doz72-I2LKM`, `102.244.78.61:8080` usable after delivering `doz72-I2LKM`, `111.125.242.34:80` usable and untested); 2 usable at the end. Remaining block: free-proxy yield (one proxy delivers 1-2 videos, then dies within minutes; only 20-37 watch-alive proxies per 4,000+ list entries and 1-3 audio-capable per wide refresh). Captions stay blocked from the cloud IP (Apify free-tier limit resets 2027-01-01; Supadata 98/100 credits; webdl off).
 - Priority: used after savenow when `--webdl-max-requests > 0` and savenow fails, and used first when webdl is off (default 0). Enabling webdl also activates whisper; the pool is active whenever whisper is active on a whisper-capable source (`auto`, `apify`, `whisper`). The pool stays capped at 200 entries with its health records.
 - Security: free proxies can read and change traffic. Use them only for public video fetch; never send logins, keys or payment data through them. The savenow API key is never sent through a proxy.
 - Tests: `tests/youtube/test_proxy_pool.py` (health counters, 200 cap, dead/stale drop, bench and freshness, re-check existing, saved-pool reuse, scheduled re-probe, download health, list parsing) and `tests/youtube/test_proxy.py` (probe filter, SSL self-signed drop, size/ftyp/duration checks, max tries, savenow-first order with proxy fallback).
