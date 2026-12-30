@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:13:17+00:00",
+  "generated_at": "2026-12-30T19:35:47+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -31,9 +31,9 @@
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
   "count": 245,
-  "done_count": 108,
+  "done_count": 113,
   "no_signal_count": 2,
-  "blocked_count": 135,
+  "blocked_count": 130,
   "not_run_count": 0,
   "specs": [
     {
@@ -1664,6 +1664,65 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "da08cc56fd3b8ff1",
+      "channel": "PyQuant News",
+      "asset": "AAPL",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 13,
+      "signals_rejected": 0,
+      "trades": 13,
+      "win_rate": 0.15384615384615385,
+      "profit_factor": 16.385202396767582,
+      "total_return": 4.660373028352983,
+      "max_drawdown": 0.2847597973290122,
+      "random_control_percentile": 0.785,
+      "in_sample_return": 3.0616043804478776,
+      "out_of_sample_return": 0.39362983150239916,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 13,
+      "low_cost_profit_factor": 17.27945978832414,
+      "low_cost_total_return": 4.6920902329808545,
+      "low_cost_max_drawdown": 0.28197901802368086,
+      "low_cost_random_control_percentile": 0.785,
+      "low_cost_in_sample_return": 3.0725895864699595,
+      "low_cost_out_of_sample_return": 0.3976586916322804,
+      "defaults": {
+        "ma_periods": [
+          50,
+          200
+        ],
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "PyQuant News: Mastering Trading with Backtrader: A Guide",
+      "spec_path": "specs/da08cc56fd3b8ff1.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 2,
+      "expectancy_R": 49.33540461299045,
+      "avg_hold_bars": 95.6923076923077,
+      "exposure": 0.18329158685722705,
+      "benchmark_return": 362.042542452286,
+      "benchmark_max_drawdown": 0.8183152389907374,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 2.0917610013798953,
+      "walk_forward_is_trades": 8,
+      "walk_forward_oos_trades": 5,
+      "result_json": "data/backtest/da08cc56fd3b8ff1.json",
+      "result_md": "docs/strategies/da08cc56fd3b8ff1.md",
+      "generated_at": "2026-12-30T19:35:05+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "16de0bd7621a1d1e",
       "channel": "投机实验室",
       "asset": "BTC-USD",
@@ -2239,6 +2298,64 @@
       "result_json": "data/backtest/a5db66a995619ea6.json",
       "result_md": "docs/strategies/a5db66a995619ea6.md",
       "generated_at": "2026-12-30T07:54:34+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "58ab545adf0dfe81",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "5m",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 2365,
+      "signals_rejected": 2,
+      "trades": 2360,
+      "win_rate": 0.3029661016949153,
+      "profit_factor": 0.5782118095276702,
+      "total_return": -0.9079208528684641,
+      "max_drawdown": 0.9124084900574174,
+      "random_control_percentile": 0.66,
+      "in_sample_return": -0.8317318006377942,
+      "out_of_sample_return": -0.4527834285946625,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 2360,
+      "low_cost_profit_factor": 0.7980692991562365,
+      "low_cost_total_return": -0.6226168024995464,
+      "low_cost_max_drawdown": 0.6509405220216217,
+      "low_cost_random_control_percentile": 0.66,
+      "low_cost_in_sample_return": -0.5498746524422189,
+      "low_cost_out_of_sample_return": -0.16160420747687354,
+      "defaults": {
+        "atr_period": 14,
+        "atr_mult": 1.0,
+        "entry_timing": "next_open",
+        "orb_bars": 1,
+        "range_direction": "first 5-minute bar close vs open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "How To Trade Stocks In Play (Strategy And Rules)",
+      "spec_path": "specs/58ab545adf0dfe81.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "both",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 715,
+      "expectancy_R": -0.42122074876736415,
+      "avg_hold_bars": 39.135169491525424,
+      "exposure": 0.43039750221352346,
+      "benchmark_return": 2.6816481516302013,
+      "benchmark_max_drawdown": 0.35518926140433577,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.9182272188171231,
+      "walk_forward_is_trades": 1648,
+      "walk_forward_oos_trades": 712,
+      "result_json": "data/backtest/58ab545adf0dfe81.json",
+      "result_md": "docs/strategies/58ab545adf0dfe81.md",
+      "generated_at": "2026-12-30T19:35:20+00:00",
       "rerun_reason": null
     },
     {
@@ -2996,6 +3113,58 @@
       "result_json": "data/backtest/60ed419f58f29bf4.json",
       "result_md": "docs/strategies/60ed419f58f29bf4.md",
       "generated_at": "2026-12-30T07:52:52+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "87b1d8fd9b58ec79",
+      "channel": "PyQuant News",
+      "asset": "TLT/SPY",
+      "timeframe": "1d",
+      "rule_source": "quoted",
+      "direction_source": "quoted",
+      "signal_count": 293,
+      "signals_rejected": 0,
+      "trades": 293,
+      "win_rate": 0.40955631399317405,
+      "profit_factor": 0.6762019293429066,
+      "total_return": -0.5427437771113205,
+      "max_drawdown": 0.5810388713803769,
+      "random_control_percentile": 0.53,
+      "in_sample_return": -0.36129633123985516,
+      "out_of_sample_return": -0.28597720382514336,
+      "status": "done",
+      "interpretation": "literal",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 293,
+      "low_cost_profit_factor": 0.7370685623523223,
+      "low_cost_total_return": -0.4548184754322073,
+      "low_cost_max_drawdown": 0.5031686820668053,
+      "low_cost_random_control_percentile": 0.53,
+      "low_cost_in_sample_return": -0.2776614168918091,
+      "low_cost_out_of_sample_return": -0.24724754519302727,
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
+      "spec_path": "specs/87b1d8fd9b58ec79.yaml",
+      "venue": "yahoo",
+      "side": "both",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 120,
+      "expectancy_R": null,
+      "avg_hold_bars": 6.996587030716723,
+      "exposure": 0.3814097346573336,
+      "benchmark_return": 7.263249407849491,
+      "benchmark_max_drawdown": 0.5648979339009672,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.5557420424234729,
+      "walk_forward_is_trades": 205,
+      "walk_forward_oos_trades": 88,
+      "result_json": "data/backtest/87b1d8fd9b58ec79.json",
+      "result_md": "docs/strategies/87b1d8fd9b58ec79.md",
+      "generated_at": "2026-12-30T19:35:10+00:00",
       "rerun_reason": null
     },
     {
@@ -4781,6 +4950,65 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "22b65b03c9dadd2f",
+      "channel": "投机实验室",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 2669,
+      "signals_rejected": 1184,
+      "trades": 869,
+      "win_rate": 0.3624856156501726,
+      "profit_factor": 0.647022629950071,
+      "total_return": -0.702058482138564,
+      "max_drawdown": 0.702058482138564,
+      "random_control_percentile": 0.215,
+      "in_sample_return": -0.6379517714752418,
+      "out_of_sample_return": -0.19147633820757481,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 869,
+      "low_cost_profit_factor": 0.7613694224958918,
+      "low_cost_total_return": -0.5222287439877409,
+      "low_cost_max_drawdown": 0.5508873076618944,
+      "low_cost_random_control_percentile": 0.215,
+      "low_cost_in_sample_return": -0.4799110584193783,
+      "low_cost_out_of_sample_return": -0.09635858770251038,
+      "defaults": {
+        "asset": "SPY",
+        "swing_pivot_length": 3,
+        "trendline_min_touches": 2,
+        "trendline_slope_tolerance_pct": 2.0,
+        "trendline_lookback": 20,
+        "target_lookback": 20
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！",
+      "spec_path": "specs/22b65b03c9dadd2f.yaml",
+      "venue": "yahoo",
+      "side": "both",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 315,
+      "expectancy_R": -0.40652914622779907,
+      "avg_hold_bars": 1.905638665132336,
+      "exposure": 0.19400187441424555,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.602216062754001,
+      "walk_forward_is_trades": 667,
+      "walk_forward_oos_trades": 204,
+      "result_json": "data/backtest/22b65b03c9dadd2f.json",
+      "result_md": "docs/strategies/22b65b03c9dadd2f.md",
+      "generated_at": "2026-12-30T19:35:42+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "6d2989961b8af214",
       "channel": "投机实验室",
       "asset": "SPY",
@@ -5834,6 +6062,64 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "b6303b2784f99fa5",
+      "channel": "投机实验室",
+      "asset": "BTC-USD",
+      "timeframe": "5m",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 6682,
+      "signals_rejected": 8,
+      "trades": 4107,
+      "win_rate": 0.2970538105673241,
+      "profit_factor": 0.5412180979740677,
+      "total_return": -0.9934710614865955,
+      "max_drawdown": 0.9936305340052428,
+      "random_control_percentile": 0.0,
+      "in_sample_return": -0.9761854015200848,
+      "out_of_sample_return": -0.7258430152030093,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 4107,
+      "low_cost_profit_factor": 0.6898065605876578,
+      "low_cost_total_return": -0.9239785896320195,
+      "low_cost_max_drawdown": 0.9270359406978333,
+      "low_cost_random_control_percentile": 0.0,
+      "low_cost_in_sample_return": -0.8719215646341607,
+      "low_cost_out_of_sample_return": -0.40644644704758326,
+      "defaults": {
+        "pullback_depth_pct": 3.0,
+        "pullback_box_lookback": 288,
+        "breakout_retest_window": 48,
+        "stabilization_ma_period": 50,
+        "default_target_r": 2.0
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+      "spec_path": "specs/b6303b2784f99fa5.yaml",
+      "venue": "binance_btc",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 1220,
+      "expectancy_R": -1.0408010396161829,
+      "avg_hold_bars": 7.99245191137083,
+      "exposure": 0.03337647957196762,
+      "benchmark_return": 10.439578919579771,
+      "benchmark_max_drawdown": 0.8399929061170298,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.981447717394879,
+      "walk_forward_is_trades": 2820,
+      "walk_forward_oos_trades": 1287,
+      "result_json": "data/backtest/b6303b2784f99fa5.json",
+      "result_md": "docs/strategies/b6303b2784f99fa5.md",
+      "generated_at": "2026-12-30T19:35:34+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "d2d9bf1272112636",
       "channel": "Quantified Strategies",
       "asset": "SPY",
@@ -6103,7 +6389,7 @@
       "spec_path": "specs/075f5b1c6a06b2ba.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The crude-oil commentary only points to a Fibonacci 50%/61.8% pullback watch area and gives no reproducible entry-anchored target, entry trigger or stop."
+      "blocked_reason": "The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target)."
     },
     {
       "claim_id": "0ad769c4e05ddc45",
@@ -6484,7 +6770,7 @@
       "spec_path": "specs/1685cf36fe43c450.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
+      "blocked_reason": "The quote is a QQQ/SQQQ hedge example (\"Buy $5,000 of SQQQ\") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target."
     },
     {
       "claim_id": "16883c57d299fbed",
@@ -6785,43 +7071,6 @@
       "blocked_reason": "The rule needs a bull/bear-flag and four-index SMT divergence model plus a supported LEVEL block, which the engine lacks and the transcript does not turn into a clean single-asset trigger."
     },
     {
-      "claim_id": "22b65b03c9dadd2f",
-      "channel": "投机实验室",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！",
-      "spec_path": "specs/22b65b03c9dadd2f.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The target is only the next manually drawn support/resistance line, so no fixed price or engine-mappable exit condition is stated."
-    },
-    {
       "claim_id": "248187a69d902636",
       "channel": "投机实验室",
       "asset": "AMD",
@@ -6856,7 +7105,7 @@
       "spec_path": "specs/248187a69d902636.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (no indicator)."
+      "blocked_reason": "The quote gives two alternative sells (at prior resistance or at several R, e.g. 4R-5R), all or part, with no chosen method, exact R within 4-5R or partial fraction fixed; this excerpt states no entry, and the video names no AMD trade."
     },
     {
       "claim_id": "29701cf3e07336d8",
@@ -7081,7 +7330,7 @@
       "spec_path": "specs/34eea1e183ebc253.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (price)."
+      "blocked_reason": "Needs values the quote leaves open: consolidation box length (only at least a week), volatility/volume contraction thresholds, which exit day in 3-5, partial fraction between 1/3 and 1/2, which 10/20/50-day MA drives the trailing exit, and the usual-daily-move lookback; no existing block covers the PEAD gap/volume/consolidation entry."
     },
     {
       "claim_id": "368b44bc7323a92d",
@@ -7497,7 +7746,7 @@
       "spec_path": "specs/4786d6ed9a74a9e4.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Unsupported breakout indicator: LEVEL."
+      "blocked_reason": "Needs a box-top double-top and lower-third retest/pivot entry block; the quote states no numeric box lookback or pivot confirmation window, and the target is a daily prior high or unspecified consolidation zone."
     },
     {
       "claim_id": "48ea91169b62dd9a",
@@ -7571,7 +7820,7 @@
       "spec_path": "specs/4a2d64586f793f45.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The engine still lacks an exact power-of-tower/John Wick 5-minute entry block, no stored META 5m bars exist (only 15m), the ATR period is not stated, and the target is a 50–100% range rather than one number."
+      "blocked_reason": "Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number; only META 5m bars are absent."
     },
     {
       "claim_id": "4aead28691501412",
@@ -7835,43 +8084,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger."
-    },
-    {
-      "claim_id": "58ab545adf0dfe81",
-      "channel": "Quantified Strategies",
-      "asset": "SPY",
-      "timeframe": "5m",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "How To Trade Stocks In Play (Strategy And Rules)",
-      "spec_path": "specs/58ab545adf0dfe81.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The article gives a 5-minute opening-range bracket, relative-volume > 100%, top-20 stocks-in-play filter and end-of-day exit, but an ATR-based stop has no ATR lookback or multiplier (and no single-stock SPY rule)."
     },
     {
       "claim_id": "5f20080ff1a1c2b7",
@@ -8285,7 +8497,7 @@
       "spec_path": "specs/6e4d703c654981c1.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The parabolic short needs intraday VWAP and 10/20-day MA exits, but the engine has no VWAP block and the claim is mapped to daily QQQ."
+      "blocked_reason": "The claim maps an intraday parabolic short to daily QQQ: the engine has no intraday VWAP block for the failed-bounce entry, the stated prior-gain and lookback thresholds are not fixed, and the 10/20-day MA exits are daily; QQQ 5m bars exist, so the missing piece is the block and mapping, not data."
     },
     {
       "claim_id": "71a036839ceda9d3",
@@ -8396,7 +8608,7 @@
       "spec_path": "specs/7505c4d8eb0901e0.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Periods and rules are explicit, but the engine still lacks a dynamic EMA676 close-stop and partial 1R exit block, and the current spec maps to an unsupported LEVEL block."
+      "blocked_reason": "The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676 trailing exit is not an existing block."
     },
     {
       "claim_id": "775eef2485eeb021",
@@ -8885,43 +9097,6 @@
       "blocked_reason": "The entry requires order-flow footprint/delta imbalance and value-area signals that the engine and stored data do not provide."
     },
     {
-      "claim_id": "87b1d8fd9b58ec79",
-      "channel": "PyQuant News",
-      "asset": "TLT",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "PyQuant News: Fund flows: A powerful strategy that (actually) profits",
-      "spec_path": "specs/87b1d8fd9b58ec79.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
-    },
-    {
       "claim_id": "87b46f83d5bd132c",
       "channel": "Quantified Strategies",
       "asset": "QQQ",
@@ -9032,7 +9207,7 @@
       "spec_path": "specs/8b93d7c58e3d741d.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (no indicator)."
+      "blocked_reason": "Needs a 4-Stochastic divergence block: four stochastic settings (9/3/1, 14/3/1, 44/1/1 and 60/1/1), all four below 20, price lower low with 93 divergence, entry after the 93 turns up; the engine has no stochastic-divergence block, the stop buffer is unstated, and the claim timeframes are 5m/15m/1h, not daily BTC."
     },
     {
       "claim_id": "8bbb9c03af4f2f80",
@@ -9106,7 +9281,7 @@
       "spec_path": "specs/8cc20ee4a5e2223e.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The crude-oil section only says to wait for a Fibonacci 50%/61.8% pullback and gives no executable entry trigger, stop distance or target."
+      "blocked_reason": "The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target)."
     },
     {
       "claim_id": "8df7d38883a68b5d",
@@ -9291,7 +9466,7 @@
       "spec_path": "specs/977cced420f866c0.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Entry sentence describes market behavior but gives no executable buy or sell action."
+      "blocked_reason": "The quote gives a flag-break short with a long upper-wick rejection and bearish engulfing candle, a 4-index SMT divergence filter and an optional 25-50% partial exit, but the engine lacks a bull-flag boundary plus bearish-engulfing rejection block and an SMT filter; the stop buffer and partial fraction are unstated ranges."
     },
     {
       "claim_id": "981f993b53252bfe",
@@ -9851,43 +10026,6 @@
       "blocked_reason": "The post names an RSI-pullback setup that buys weakness and exits above the previous session's high, but states neither the RSI lookback nor the oversold threshold."
     },
     {
-      "claim_id": "b6303b2784f99fa5",
-      "channel": "投机实验室",
-      "asset": "BTC",
-      "timeframe": "5m",
-      "rule_source": "quoted",
-      "direction_source": null,
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
-      "spec_path": "specs/b6303b2784f99fa5.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Direction is explicit, but the 5m pivot entry (low followed by three bars that hold it, then a bullish close above the prior high) has no matching engine block."
-    },
-    {
       "claim_id": "b6c033757dba3b7f",
       "channel": "罗尼交易指南",
       "asset": "CL",
@@ -10373,43 +10511,6 @@
       "blocked_reason": "The post states the 3-day RSI, next-open entry and close-based recovery exit, but gives neither the oversold threshold nor the recovery exit level."
     },
     {
-      "claim_id": "da08cc56fd3b8ff1",
-      "channel": "PyQuant News",
-      "asset": "AAPL",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "PyQuant News: Mastering Trading with Backtrader: A Guide",
-      "spec_path": "specs/da08cc56fd3b8ff1.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
-    },
-    {
       "claim_id": "daa6bc9c8d34da4d",
       "channel": "投机实验室",
       "asset": "QQQ",
@@ -10555,7 +10656,7 @@
       "spec_path": "specs/e7ae0bab3518585e.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (price)."
+      "blocked_reason": "The quote is a general SMC order-block tutorial: short after price breaks a painted red order block at discretion, stop near a recent high or the block top, target near a lower blue order block; no exact block definition, entry confirmation, stop buffer or numeric target is stated, and the quote examples are 15m charts rather than the spec 1h BTC."
     },
     {
       "claim_id": "e8c8f701091ab197",
@@ -11001,7 +11102,7 @@
       "spec_path": "specs/fb8c15a17904ee0f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No existing backtest stop block matches the claim stop rule (percentage / no indicator)."
+      "blocked_reason": "The claim states a 5-minute candle breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but the engine has no percentage stop block or 5-minute entry confirmation on the stored daily MRVL series, and \"as the stock stabilized\" has no numeric trigger."
     },
     {
       "claim_id": "fcbcf704904da589",
@@ -11074,7 +11175,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The crude-oil commentary only points to a Fibonacci 50%/61.8% pullback watch area and gives no reproducible entry-anchored target, entry trigger or stop.",
+      "blocked_reason": "The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).",
       "needed_data": null
     },
     {
@@ -11195,7 +11296,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
+      "blocked_reason": "The quote is a QQQ/SQQQ hedge example (\"Buy $5,000 of SQQQ\") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.",
       "needed_data": null
     },
     {
@@ -11289,17 +11390,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "22b65b03c9dadd2f",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "spec_path": "specs/22b65b03c9dadd2f.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The target is only the next manually drawn support/resistance line, so no fixed price or engine-mappable exit condition is stated.",
-      "needed_data": null
-    },
-    {
       "claim_id": "248187a69d902636",
       "asset": "AMD",
       "timeframe": "1d",
@@ -11307,7 +11397,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (no indicator).",
+      "blocked_reason": "The quote gives two alternative sells (at prior resistance or at several R, e.g. 4R-5R), all or part, with no chosen method, exact R within 4-5R or partial fraction fixed; this excerpt states no entry, and the video names no AMD trade.",
       "needed_data": null
     },
     {
@@ -11376,7 +11466,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (price).",
+      "blocked_reason": "Needs values the quote leaves open: consolidation box length (only at least a week), volatility/volume contraction thresholds, which exit day in 3-5, partial fraction between 1/3 and 1/2, which 10/20/50-day MA drives the trailing exit, and the usual-daily-move lookback; no existing block covers the PEAD gap/volume/consolidation entry.",
       "needed_data": null
     },
     {
@@ -11506,7 +11596,7 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "rule",
-      "blocked_reason": "Unsupported breakout indicator: LEVEL.",
+      "blocked_reason": "Needs a box-top double-top and lower-third retest/pivot entry block; the quote states no numeric box lookback or pivot confirmation window, and the target is a daily prior high or unspecified consolidation zone.",
       "needed_data": null
     },
     {
@@ -11528,7 +11618,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The engine still lacks an exact power-of-tower/John Wick 5-minute entry block, no stored META 5m bars exist (only 15m), the ATR period is not stated, and the target is a 50–100% range rather than one number.",
+      "blocked_reason": "Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number; only META 5m bars are absent.",
       "needed_data": null
     },
     {
@@ -11610,17 +11700,6 @@
       "direction_source": "quoted",
       "blocker": "rule",
       "blocked_reason": "The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger.",
-      "needed_data": null
-    },
-    {
-      "claim_id": "58ab545adf0dfe81",
-      "asset": "SPY",
-      "timeframe": "5m",
-      "spec_path": "specs/58ab545adf0dfe81.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The article gives a 5-minute opening-range bracket, relative-volume > 100%, top-20 stocks-in-play filter and end-of-day exit, but an ATR-based stop has no ATR lookback or multiplier (and no single-stock SPY rule).",
       "needed_data": null
     },
     {
@@ -11748,7 +11827,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "indicator",
-      "blocked_reason": "The parabolic short needs intraday VWAP and 10/20-day MA exits, but the engine has no VWAP block and the claim is mapped to daily QQQ.",
+      "blocked_reason": "The claim maps an intraday parabolic short to daily QQQ: the engine has no intraday VWAP block for the failed-bounce entry, the stated prior-gain and lookback thresholds are not fixed, and the 10/20-day MA exits are daily; QQQ 5m bars exist, so the missing piece is the block and mapping, not data.",
       "needed_data": null
     },
     {
@@ -11781,7 +11860,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "indicator",
-      "blocked_reason": "Periods and rules are explicit, but the engine still lacks a dynamic EMA676 close-stop and partial 1R exit block, and the current spec maps to an unsupported LEVEL block.",
+      "blocked_reason": "The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676 trailing exit is not an existing block.",
       "needed_data": null
     },
     {
@@ -11933,17 +12012,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "87b1d8fd9b58ec79",
-      "asset": "TLT",
-      "timeframe": "1d",
-      "spec_path": "specs/87b1d8fd9b58ec79.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
-      "needed_data": null
-    },
-    {
       "claim_id": "87b46f83d5bd132c",
       "asset": "QQQ",
       "timeframe": "1d",
@@ -11975,7 +12043,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (no indicator).",
+      "blocked_reason": "Needs a 4-Stochastic divergence block: four stochastic settings (9/3/1, 14/3/1, 44/1/1 and 60/1/1), all four below 20, price lower low with 93 divergence, entry after the 93 turns up; the engine has no stochastic-divergence block, the stop buffer is unstated, and the claim timeframes are 5m/15m/1h, not daily BTC.",
       "needed_data": null
     },
     {
@@ -11997,7 +12065,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The crude-oil section only says to wait for a Fibonacci 50%/61.8% pullback and gives no executable entry trigger, stop distance or target.",
+      "blocked_reason": "The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).",
       "needed_data": null
     },
     {
@@ -12052,7 +12120,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "Entry sentence describes market behavior but gives no executable buy or sell action.",
+      "blocked_reason": "The quote gives a flag-break short with a long upper-wick rejection and bearish engulfing candle, a 4-index SMT divergence filter and an optional 25-50% partial exit, but the engine lacks a bull-flag boundary plus bearish-engulfing rejection block and an SMT filter; the stop buffer and partial fraction are unstated ranges.",
       "needed_data": null
     },
     {
@@ -12223,17 +12291,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "b6303b2784f99fa5",
-      "asset": "BTC",
-      "timeframe": "5m",
-      "spec_path": "specs/b6303b2784f99fa5.yaml",
-      "rule_source": "quoted",
-      "direction_source": null,
-      "blocker": "rule",
-      "blocked_reason": "Direction is explicit, but the 5m pivot entry (low followed by three bars that hold it, then a bullish close above the prior high) has no matching engine block.",
-      "needed_data": null
-    },
-    {
       "claim_id": "b6c033757dba3b7f",
       "asset": "CL",
       "timeframe": "weekly",
@@ -12381,17 +12438,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "da08cc56fd3b8ff1",
-      "asset": "AAPL",
-      "timeframe": "1d",
-      "spec_path": "specs/da08cc56fd3b8ff1.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
-      "needed_data": null
-    },
-    {
       "claim_id": "daa6bc9c8d34da4d",
       "asset": "QQQ",
       "timeframe": "5m",
@@ -12432,7 +12478,7 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest exit condition matches the claim target rule (price).",
+      "blocked_reason": "The quote is a general SMC order-block tutorial: short after price breaks a painted red order block at discretion, stop near a recent high or the block top, target near a lower blue order block; no exact block definition, entry confirmation, stop buffer or numeric target is stated, and the quote examples are 15m charts rather than the spec 1h BTC.",
       "needed_data": null
     },
     {
@@ -12566,7 +12612,7 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "rule",
-      "blocked_reason": "No existing backtest stop block matches the claim stop rule (percentage / no indicator).",
+      "blocked_reason": "The claim states a 5-minute candle breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but the engine has no percentage stop block or 5-minute entry confirmation on the stored daily MRVL series, and \"as the stock stabilized\" has no numeric trigger.",
       "needed_data": null
     },
     {

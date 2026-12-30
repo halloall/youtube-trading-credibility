@@ -1,6 +1,94 @@
-# Backtest status and blocked-spec reports (2026-12-30; blocked-pile cut)
+# Backtest status and blocked-spec reports (2026-12-30; second blocked-spec review)
 
-## Blocked-pile reduction (2026-12-30): 245 specs = 108 done, 2 no signal, 135 blocked; 3 specs moved out of blocked
+## Second blocked-spec review (2026-12-30): 245 specs = 113 done, 2 no signal, 130 blocked; 5 specs moved out of blocked
+
+All **135** specs that were blocked at the start of this pass were reviewed again. **5 specs moved to ready and ran** (`da08cc56fd3b8ff1`, `87b1d8fd9b58ec79`, `58ab545adf0dfe81`, `b6303b2784f99fa5`, `22b65b03c9dadd2f`); **130 stay blocked**. Every moved spec is a same-source or same-cluster duplicate of a rule already in the repo: it copies the ready spec's existing blocks, exits and documented defaults and adds no new engine block, default constant, threshold or guessed price level. No data file changed and no paid data or spend was used. `data/forward`, `src/forward`, `docs/forward-returns.md`, `src/claims` and `data/youtube` were not touched; no cap, threshold, cost setting or band definition changed. `data/backtest/summary.json`: **245 specs = 113 done, 2 no signal, 130 blocked, 0 not run**. Results index: **245 rows / 25,060 bytes** (zstd 17). Multiple-testing attempts N = **113** (all done rows, including duplicates and the below-20-trade row).
+
+### Start-of-pass 135 blocked specs grouped by reason
+
+Counts include all 135 specs that were blocked before this review (moved specs are the first row; the remaining rows sum to 130). Each remaining spec's exact missing value or block is in its `blocked_reason`; stale reasons on `248187a69d902636`, `34eea1e183ebc253`, `8b93d7c58e3d741d`, `e7ae0bab3518585e`, `fb8c15a17904ee0f`, `977cced420f866c0`, `4786d6ed9a74a9e4`, `4a2d64586f793f45`, `7505c4d8eb0901e0`, `1685cf36fe43c450`, `6e4d703c654981c1`, `075f5b1c6a06b2ba` and `8cc20ee4a5e2223e` were corrected to name the actual missing number or block.
+
+| Reason group | Specs | Repo alone / owner value / data |
+| --- | ---: | --- |
+| Same-source or same-cluster rule already tested (duplicate) | 5 | **Repo alone: YES** — copied exact existing blocks/defaults from the ready twin and moved to done this pass. |
+| Mechanical rule missing a numeric threshold, period, stop or target | 30 | **Needs owner value:** the claim does not state a number and no ready rule/default covers it; exact missing item is named in each spec. Not repo-alone, not data. |
+| Missing engine block or indicator definition | 21 | **Not repo-alone:** needs new engine code/indicator definition (forbidden this pass); not data or an owner number. |
+| Discretionary commentary, narrative, summary or portfolio example | 23 | **Needs owner value:** a concrete mechanical rule/entry and levels must be supplied or the spec stays blocked; no number exists in the claim. |
+| Unknown ticker or missing asset/timeframe/direction | 15 | **Needs owner value:** exact ticker, timeframe and direction; `381dc039380965f2` also needs TSM intraday bars and `b1277aff0ab481be` also needs a named ETF plus older 1m history. |
+| Missing scan-universe policy fields | 8 | **Needs owner values:** fixed stored watchlist/universe, rank or filter, `max_holdings` integer and rebalance schedule (some also need a numeric entry threshold). |
+| Buy-and-hold exit convention | 1 | **Needs owner value:** choose hold-to-end-of-data, fixed N-bar hold or another exit for the buy-and-hold AAPL example; no exit/stop is stated. |
+| Missing stored intraday/futures bars | 14 | **Needs data:** NQ 1h, NQ 5m, NQ 1d, ES 1h/15m, AAPL 15m, TSLA 5m, META 5m, GOLD 1h/15m and NVDA 4h are not stored. |
+| Order-flow, options/GEX, Gamma, Level-2 or news/float data | 7 | **Needs data (some paid):** footprint/delta, value-area/POC, options GEX/Gamma, MenthorQ Gamma, Level-2/order-book or news/float data; the engine also lacks order-flow blocks. |
+| Nasdaq-100 additions calendar and constituent bars | 5 | **Needs data:** per-row historical additions calendar with source plus daily bars for added/delisted constituents (Norgate, paid). |
+| Missing weekly/FX data plus a rule/owner value | 2 | **Needs data and a rule/owner value:** BTC weekly bars/timeframes for `133d61d8098dad49`; EURAUD daily bars, timeframe and a limit-order block for `c1b5c8050ffccf71`. |
+| Stored data plus engine/rule value both missing | 4 | **Needs data and an engine/period value:** ES 1h/RSI period (`12347f0f41fb8cd8`), NQ 1m after 2025-07-25 plus IFVG block (`2b30fb9c7de0d80a`), EURUSD 15m/30m plus OTE/Fib block (`4188bc31ba3ce08a`), NQ 1m/30s plus pivot/Fib block (`7c516c7303459e38`). |
+| **Total** | **135** | |
+
+#### Spec IDs in each group
+
+- **Same-source or same-cluster rule already tested (5; unblocked this pass):** `da08cc56fd3b8ff1`, `87b1d8fd9b58ec79`, `58ab545adf0dfe81`, `b6303b2784f99fa5`, `22b65b03c9dadd2f`
+- **Mechanical rule missing a numeric threshold, period, stop or target (30):** `0d1e7f02ea4e3a74`, `0e1ebac63e564586`, `10c6937ce7652fcf`, `1964df721b64778a`, `1a738d761dc090f6`, `248187a69d902636`, `34886288fa24e0e4`, `34eea1e183ebc253`, `368b44bc7323a92d`, `3752d7c70de0ed63`, `50d350904572417b`, `66fbcf8c11e589a2`, `6bfc9527805424f0`, `77c49dd516ddb9d9`, `7c1be617e41ab824`, `7c65c9220b6d7f42`, `8079c398e6e3c308`, `82b09a70151586df`, `962a2382a8d74440`, `9d27f260b2d41899`, `9ff1a89390a267ad`, `aabf672662394194`, `b149452a848ff79c`, `b20b3bed1dd401f8`, `d107a6244f95cd06`, `d66ee8fb44a53a92`, `d984144ef4209d2f`, `f3a68dbb70375802`, `f6f28751b9f7c62d`, `f7b257ac02d48bb2`
+- **Missing engine block or indicator definition (21):** `1f7d5f1e9df4a0ff`, `3122c5dca91047d0`, `379ba5de8f0d8d81`, `39e71ecdd2371f00`, `4786d6ed9a74a9e4`, `4a2d64586f793f45`, `6048d8676eb68e39`, `6a22e371a10acab1`, `6e4d703c654981c1`, `7505c4d8eb0901e0`, `8b93d7c58e3d741d`, `977cced420f866c0`, `ab029c390a2674bd`, `adb89b74dde7ac7e`, `e6f037e942fc87b0`, `ea5f0ca4c3070e77`, `f23b2e4713493d16`, `fb8c15a17904ee0f`, `fcbcf704904da589`, `075f5b1c6a06b2ba`, `8cc20ee4a5e2223e`
+- **Discretionary commentary, narrative, summary or portfolio example (23):** `0665fe0baeeda459`, `15a0e1be6d4ee4e7`, `1685cf36fe43c450`, `29701cf3e07336d8`, `4aead28691501412`, `4db51ce26cac1524`, `580589a7dfcb1b44`, `71a036839ceda9d3`, `775eef2485eeb021`, `7dd7a2e59fa9c354`, `7f0e337371e892c5`, `7fbcd28d7060e30e`, `828481f65ad47b1b`, `8bbb9c03af4f2f80`, `8e845fcbc489dd7e`, `8fa4366805a035b1`, `ad8736b53615f2f4`, `b6c033757dba3b7f`, `d81a435260975a9d`, `daf9ffa034ac3465`, `e7ae0bab3518585e`, `e94db514f94d59e6`, `f0d296ec90d2c781`
+- **Unknown ticker or missing asset/timeframe/direction (15):** `0ad769c4e05ddc45`, `31c6b999cb9c567e`, `381dc039380965f2`, `3f4910ea6fc35ff9`, `48ea91169b62dd9a`, `6d22629753820372`, `8df7d38883a68b5d`, `9cf3bd72ebe969ea`, `aaa1f0e18e509eea`, `b1277aff0ab481be`, `ba1d93ebe1fd19db`, `c7ea89b2802ed2b8`, `cc1846b029c1f5b3`, `d5bd66e125fa8865`, `faeed49f5ecc3643`
+- **Missing scan-universe policy fields (8):** `1ba34fb5609c1898`, `1d95ad66bb2012ee`, `1f79f64c794c7db5`, `62fabcf407558fbb`, `7265874122edaca4`, `b998bd3bfdc8412c`, `e8c8f701091ab197`, `eabf8a3475c19c76`
+- **Buy-and-hold exit convention (1):** `55bcb5a8210b6a6d`
+- **Missing stored intraday/futures bars (14):** `06c9dd802ffd914c`, `0dade134e3b77712`, `1d06f47299b8080d`, `3dac300833062768`, `4207323825924254`, `4d0bb112c0f237eb`, `553e07db42ba7fb1`, `6526f7ad1e5b84ea`, `6d2d37c2099ab0f1`, `843aff8604e1485e`, `8939411ec25d22be`, `9de8c230f77bfd60`, `c3533c6ccf4afa5a`, `f2eb96cd35bb62a1`
+- **Order-flow, options/GEX, Gamma, Level-2 or news/float data (7):** `1476abb0f1665be8`, `16883c57d299fbed`, `69995e3a5f9e4241`, `8477b0908b514df5`, `a64118e0dd753009`, `c81acb0abd8f34c9`, `daa6bc9c8d34da4d`
+- **Nasdaq-100 additions calendar and constituent bars (5):** `4780868ba7dbd38f`, `5f20080ff1a1c2b7`, `87b46f83d5bd132c`, `981f993b53252bfe`, `9ba4ba09b0d19c74`
+- **Missing weekly/FX data plus a rule/owner value (2):** `133d61d8098dad49`, `c1b5c8050ffccf71`
+- **Stored data plus engine/rule value both missing (4):** `12347f0f41fb8cd8`, `2b30fb9c7de0d80a`, `4188bc31ba3ce08a`, `7c516c7303459e38`
+
+### Specs moved out of blocked (5 bp / 2 bp per side)
+
+| Spec | Channel | Asset / timeframe / side | Rule used and source of values | Trades | Return 5 bp / 2 bp | PF 5 bp / 2 bp | Max DD 5 bp / 2 bp | Random pctl | Counted? |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: | --- |
+| `da08cc56fd3b8ff1` | PyQuant News | AAPL / 1d / long | Duplicate of `99f40652e5f09068`; same stored Backtrader article code gives `short_period` 50 and `long_period` 200. Uses `ma_cross` 50/200 bullish, `ma_cross_exit` 50/200 bearish, and the ready spec's default `signal_bar_extreme` stop and `next_open` timing. | 13 | +466.04% / +469.21% | 16.385 / 17.279 | 28.48% / 28.20% | 78.5% | No — duplicate of `99f40652e5f09068`; also 13 trades (<20 minimum) |
+| `87b1d8fd9b58ec79` | PyQuant News | TLT/SPY / 1d / both | Duplicate of `60ed419f58f29bf4`; same stored Fund flows article and existing owner-decided `pair_flip` schedule: long TLT/short SPY, open at close of the 7th-to-last trading day, close both on the first trading day of the new month, cash between legs (`opening_nth_last: 7`, `flat_between_legs: true`). | 293 | -54.27% / -45.48% | 0.676 / 0.737 | 58.10% / 50.32% | 53.0% | No — duplicate of `60ed419f58f29bf4` |
+| `58ab545adf0dfe81` | Quantified Strategies | SPY / 5m / both | Duplicate of `709048237771f867`; same stored How To Trade Stocks In Play article: `opening_range_breakout` 1 bar, `session_end_exit`, `signal_bar_extreme_atr` ATR(14) x 1.0. The 14-period/1.0x ATR default comes from ready `709048237771f867`; the article gives no ATR lookback or multiplier. | 2,360 | -90.79% / -62.26% | 0.578 / 0.798 | 91.24% / 65.09% | 66.0% | Yes — counted copy of the `709048237771f867` pair (58ab is lexicographically earlier; `709048` is now marked duplicate) |
+| `b6303b2784f99fa5` | 投机实验室 | BTC-USD / 5m / long | Duplicate of cluster representative `934503589fb9492a` in `cl_25032b08d19f`: same stored video and `pullback_depth` 288/48/3.0 plus SMA(50) `pullback`, `signal_bar_extreme` stop and `r_ladder` 2R; all values are copied from the ready cluster-rep spec. | 4,107 | -99.35% / -92.40% | 0.541 / 0.690 | 99.36% / 92.70% | 0.0% | No — duplicate of `934503589fb9492a` |
+| `22b65b03c9dadd2f` | 投机实验室 | SPY / 1d / both | Duplicate of `6d2989961b8af214`; same stored Brando video price-action rule: `trendline` (3-bar pivots, 2 touches, 2% tolerance, 20-bar lookback), `signal_bar_extreme` stop, `swing_level` target (lookback 20, pivot 3); all values are copied from the ready spec. | 869 | -70.21% / -52.22% | 0.647 / 0.761 | 70.21% / 55.09% | 21.5% | Yes — counted copy of the `6d2989961b8af214` pair (22b65b is lexicographically earlier; `6d298996` is now marked duplicate) |
+
+Focused tests in `tests/test_backtest_unblocked_specs.py` (8 tests total, 5 new) validate each moved spec and assert its executable signature (`source_url`, asset, venue, timeframe, side, timing, entry/exit/stop/target and defaults) equals its ready twin. No engine code changed. All 5 are duplicate rule tests; the scorecard dedup rule counts one row per test set, so counted claims stay 84 and counted trades stay 71,534. Counted-copy swaps keep the same trade count in each pair (`709048` -> `58ab` for Quantified Strategies; `6d298996` -> `22b65b` for 投机实验室). The random-control percentiles are not evidence of an edge; all returns in this batch are negative at both cost levels except the 13-trade AAPL duplicate, which is below the 20-trade minimum and not counted.
+
+### Per-channel change: done specs, trades, score and band at 5 bp / 2 bp
+
+`Done specs` and `done trades` count every done spec row including duplicates and the below-20-trade spec; `counted` columns and `score`/`band` are the unchanged scorecard view.
+
+| Channel | Done specs before -> after | Done trades before -> after | Counted claims before -> after | Counted trades before -> after | Score 5 bp before -> after | Band 5 bp before -> after | Score 2 bp before -> after | Band 2 bp before -> after |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Algomatic Trading Database | 5 -> 5 | 1,661 -> 1,661 | 4 -> 4 | 1,288 -> 1,288 | 12.39 -> 12.39 | black -> black | 20.44 -> 20.44 | black -> black |
+| Financial Wisdom | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| HangukQuant Research | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| PyQuant News | 14 -> 16 | 4,693 -> 4,999 | 8 -> 8 | 3,510 -> 3,510 | 21.53 -> 16.39 | black -> black | 26.00 -> 20.85 | black -> black |
+| Quantified Strategies | 45 -> 46 | 36,947 -> 39,307 | 37 -> 37 | 34,842 -> 34,842 | 0.00 -> 0.00 | black -> black | 0.00 -> 0.00 | black -> black |
+| The Algorithmic Advantage | 2 -> 2 | 207 -> 207 | 1 -> 1 | 196 -> 196 | 58.13 -> 58.13 | gray -> gray | 60.56 -> 60.56 | gray -> gray |
+| The Inner Circle Trader | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| The Rumers | 7 -> 7 | 2,333 -> 2,333 | 5 -> 5 | 1,486 -> 1,486 | 11.39 -> 11.39 | black -> black | 20.00 -> 20.00 | black -> black |
+| Trade with Pat | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| 已泰 | 1 -> 1 | 454 -> 454 | 1 -> 1 | 454 -> 454 | 48.51 -> 48.51 | gray -> gray | 55.94 -> 55.94 | gray -> gray |
+| 投机实验室 | 30 -> 32 | 27,447 -> 32,423 | 25 -> 25 | 27,405 -> 27,405 | 0.00 -> 0.00 | black -> black | 0.00 -> 0.00 | black -> black |
+| 罗尼交易指南 | 4 -> 4 | 2,364 -> 2,364 | 3 -> 3 | 2,353 -> 2,353 | 6.95 -> 6.95 | black -> black | 9.17 -> 9.17 | black -> black |
+| **Total** | **108 -> 113** | **76,106 -> 83,748** | **84 -> 84** | **71,534 -> 71,534** | | **6 black / 6 gray / 0 red -> 6 black / 6 gray / 0 red** | | **6 black / 6 gray / 0 red -> 6 black / 6 gray / 0 red** |
+
+**No band or red/black label changed at 5 bp or 2 bp.** Bands stay **6 black / 6 gray / 0 red** at both cost levels. PyQuant News stayed black but its score fell 21.53 -> 16.39 at 5 bp and 26.00 -> 20.85 at 2 bp: multiple-testing attempts N rose 108 -> 113 (every done row counts) and its duplicate-rule penalty rose 15 -> 20 for the two added duplicate rows; tested claims and counted trades did not change. All other channel scores and bands are unchanged. The previous section's total counted trades `61,534` was an arithmetic typo (the channel rows summed to 71,534 before and after this pass); the per-channel rows above are the current values.
+
+### Owner decisions needed (one line each)
+
+- **Scan universe (8 specs: `1ba34fb5609c1898`, `1d95ad66bb2012ee`, `1f79f64c794c7db5`, `62fabcf407558fbb`, `7265874122edaca4`, `b998bd3bfdc8412c`, `e8c8f701091ab197`, `eabf8a3475c19c76`):** give a fixed stored universe/watchlist, a rank or filter, an integer `max_holdings` and a rebalance schedule (`daily`, `weekly`, `monthly` or `every_n_bars` with N); some also need the quoted entry/stop threshold made numeric.
+- **Buy-and-hold AAPL (`55bcb5a8210b6a6d`):** give the exit convention — hold to end of data, close after a fixed N bars, or another stated exit; no stop or exit exists in the claim.
+- **Trade with Pat EURAUD (`c1b5c8050ffccf71`):** give the chart timeframe, decide whether to add stored EURAUD daily bars and a fixed-limit-order entry block, or keep it blocked.
+- **Unknown ticker/timeframe/direction (15 specs, group row above):** give the exact ticker, timeframe and direction; `381dc039380965f2` also needs TSM intraday bars and `b1277aff0ab481be` also needs the unnamed ETF plus 1m history before 2026.
+- **Missing numeric rule values (30 specs, group row above):** supply the exact number per claim; examples: RSI period for `9d27f260b2d41899`, Bollinger period/width/middle/exit for `82b09a70151586df`, `aabf672662394194`, `d107a6244f95cd06`, `d66ee8fb44a53a92`, SMA periods/hold for `77c49dd516ddb9d9`, `9ff1a89390a267ad`, `1a738d761dc090f6`, VIX breakout threshold/lookback for `34886288fa24e0e4`, `3752d7c70de0ed63`, TLT IBS threshold/weekday/timing/lookback for `1964df721b64778a`, PEAD box/contraction/exit/partial/MA values for `34eea1e183ebc253`, and sell method/exact R/partial fraction for `248187a69d902636`.
+- **Missing engine block or indicator definition (21 specs):** decide whether to fund/build new blocks or indicators (for example RSI-divergence/4-Stochastic divergence, sneaky pivot, trade box, pitchfork, leader pivot, IFVG, bull-flag/SMT, parabolic VWAP, Vegas-tunnel band pullback, percentage stop plus 5m entry, Fibonacci-retracement entry); the quotes do not supply all parameters.
+- **Discretionary/no mechanical rule (23 specs):** decide whether to leave blocked or supply a concrete entry/stop/target rule; these excerpts are commentary, narrative, summaries or examples with no mechanical rule to parameterize.
+- **Missing exchange bars (14 specs):** decide whether to add NQ 1h, NQ 5m, NQ 1d, ES 1h/15m, AAPL 15m, TSLA 5m, META 5m, GOLD 1h/15m and NVDA 4h stored series.
+- **Order-flow/options/Level-2 data (7 specs):** decide whether to buy/license footprint/delta, value-area/POC, options GEX/Gamma (MenthorQ), Level-2/order-book or news/float data; no paid data was bought.
+- **Nasdaq-100 additions (5 specs):** decide whether to license Norgate's per-row historical additions calendar plus added/delisted constituent daily bars.
+- **Weekly/FX and mixed data blockers (`133d61d8098dad49`, `c1b5c8050ffccf71`, `12347f0f41fb8cd8`, `2b30fb9c7de0d80a`, `4188bc31ba3ce08a`, `7c516c7303459e38`):** decide whether to add BTC weekly, EURAUD daily, ES 1h, NQ 1m after 2025-07-25/30s and EURUSD 15m/30m data, and accept the linked rule/period needs.
+- **Nightly pace and caps unchanged:** the non-credible 8-per-night cap and credible-creator policy stay as they are; 167 waiting clusters (all 投机实验室, about 21 nightly runs at 8 per night) remain. The owner can decide whether to change pace or fund rule/data work separately.
+
+## Blocked-pile reduction (2026-12-30): 245 specs = 108 done, 2 no signal, 135 blocked; 3 specs moved out of blocked (historical; superseded by the second review above)
 
 The 138 blocked specs were reviewed once and grouped by one primary reason each. **3 specs moved to ready and ran** (`5cf193d69d7f4b2e`, `5b8a2bbde9a8f985`, `2b23a9779cc6bb15`); **135 stay blocked**. No engine block or new default constant was needed: all 3 use existing engine blocks and rules already stated in the stored source. No data, cap, threshold, band rule, dedup rule or cost constant changed; no paid spend; `src/claims` and `docs/claims.md` were not touched. `data/backtest/summary.json`: **245 specs = 108 done, 2 no signal, 135 blocked, 0 not run**. Results index: **245 rows / 24,944 bytes** (zstd 17); multiple-testing attempts N = **108**.
 

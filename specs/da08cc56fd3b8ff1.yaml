@@ -4,14 +4,62 @@ title: 'PyQuant News: Mastering Trading with Backtrader: A Guide'
 source_url: https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide
 source_type: blog
 published_at: '2026-04-04T12:12:52Z'
-status: blocked
-rule_source: quoted
-asset: AAPL
-timeframe: 1d
-blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: AAPL
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bullish
+  basis: Buy when SMA(50) crosses above SMA(200); code params are short_period 50 and long_period 200.
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: Close long when SMA(50) crosses below SMA(200); code sells the long position on the opposite
+    cross.
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'self.sma_long = bt.indicators.SimpleMovingAverage(self.data.close, period=self.params.long_period) def next(self): if self.sma_short
-  > self.sma_long and not self.position: self.buy() elif self.sma_short < self.sma_long and self.position: self.sell() Backtesting
-  Your Strategy'
+- 'Context review 2026-12-30: field_source quote — params = ( (''short_period'', 50), (''long_period'', 200), )'
+- Stored code sets short_period 50 and long_period 200; long-only as coded (buy when short SMA is above
+  long SMA and flat; sell to close when below).
+- 'Same stored article and executable rule as ready 99f40652e5f09068; uses the same quoted MA periods
+  and documented default stop/timing.'
+- 'Duplicate rule test: same source_url, asset, timeframe, side, blocks and defaults as already-ready
+  99f40652e5f09068; scorecard dedup treats one row as the counted test.'
+- 'Default interpretation: the example states no stop-loss; the documented signal-bar extreme stop is
+  used.'

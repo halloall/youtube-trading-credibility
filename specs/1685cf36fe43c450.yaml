@@ -9,7 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Entry rule is only a generic mention with no executable condition.
+blocked_reason: 'The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.'
 direction_source: quoted
 notes:
 - 'Hold: 1-4 weeks, until the sector''s relative strength begins to weaken. Exit: When the sector ETF breaks below its 21

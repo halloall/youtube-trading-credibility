@@ -8,7 +8,7 @@ rule_source: quoted
 asset: BTC
 timeframe: 1d
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (no indicator).
+blocked_reason: 'Needs a 4-Stochastic divergence block: four stochastic settings (9/3/1, 14/3/1, 44/1/1 and 60/1/1), all four below 20, price lower low with 93 divergence, entry after the 93 turns up; the engine has no stochastic-divergence block, the stop buffer is unstated, and the claim timeframes are 5m/15m/1h, not daily BTC.'
 direction_source: quoted
 notes:
 - 形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在 形成该背离的最低点下方 也可以加一些幅度做一个缓冲带 这种设置方式的逻辑在于 如果价格跌破或掌过了形成 背离信号的关键k线 就意味着背离结构本身已经失效

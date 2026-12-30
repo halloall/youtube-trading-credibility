@@ -8,7 +8,7 @@ rule_source: quoted
 asset: AMD
 timeframe: 1d
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (no indicator).
+blocked_reason: 'The quote gives two alternative sells (at prior resistance or at several R, e.g. 4R-5R), all or part, with no chosen method, exact R within 4-5R or partial fraction fixed; this excerpt states no entry, and the video names no AMD trade.'
 direction_source: quoted
 notes:
 - 正好是亏损的五倍 被止损了也不用急 形态没坏就按计划买回来 比赛那个账户他做得就激进一些 会用杠杆加大仓位 为的是回报率高一些 但他说自己平时一年能赚三四成 就已经很好了 而且就算再激进 也只拿赚来的钱去加大风险 比如年初先赚了百分之三 新开的仓加起来最多就只亏这百分之三

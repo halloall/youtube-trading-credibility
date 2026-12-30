@@ -3,15 +3,57 @@ channel: 投机实验室
 title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
 source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
 source_type: video
-status: blocked
-rule_source: quoted
-asset: BTC
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  pullback_depth_pct: 3.0
+  pullback_box_lookback: 288
+  breakout_retest_window: 48
+  stabilization_ma_period: 50
+  default_target_r: 2.0
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
 timeframe: 5m
-blocker: rule
-blocked_reason: Direction is explicit, but the 5m pivot entry (low followed by three bars that hold it,
-  then a bullish close above the prior high) has no matching engine block.
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback_depth
+  lookback: 288
+  breakout_lookback: 48
+  depth_pct: 3.0
+  basis: 'Default interpretation: after a close breaks the prior 288-bar (24h) box top, buy a retest within 3% of that box top in the next 48 bars that closes up.'
+- block: pullback
+  target: ma
+  ma_type: sma
+  ma_period: 50
+  basis: 'Default interpretation: the pullback must also touch and close back above the 50-bar SMA as the stability test.'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop below the signal bar low, as the claim says to put the stop below the pullback low.'
+target:
+  block: r_ladder
+  basis: 'Default interpretation: plain 2R target when the claim gives only a qualitative take-profit rule.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 一般是5分钟线上最近的一个低点 新手标准是放在这个低点下面0.5%到1% 触发价格选标记价格
-  不选最新价 这样不容易被插针打掉 止损打掉了就重新找拐点 如果没碰到止损 就不要因为情绪提前下车 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关
-  上方空间不够的单子不做 离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下
-- 'Context review 2026-12-30: field_source quote — 只做顺势的交易 逆势的单子不做 主升浪里只做多单 涨上去了也不要去摸顶做空 宁愿一整轮都踏空'
+- 'Context review 2026-12-30: member of stored cluster cl_25032b08d19f; same stored video and executable rule as ready cluster representative 934503589fb9492a. Direction is long from the quoted sentence "只做顺势的交易 逆势的单子不做 主升浪里只做多单".'
+- 'Transcript: stop goes below the entry pivot low (new-student standard 0.5%-1%); take profit is set at large-timeframe resistance such as the daily prior high or a consolidation zone, in two stages. These are qualitative, matching the cluster representative.'
+- 'Duplicate rule test: same source_url, asset BTC-USD, timeframe, side, blocks and defaults as already-ready 934503589fb9492a; scorecard dedup treats one row as the counted test.'

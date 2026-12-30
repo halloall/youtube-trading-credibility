@@ -9,6 +9,10 @@ cap is 25 minutes (`--max-wall-minutes`, also a `workflow_dispatch` input); spec
 not reached inside the cap stay ready and are finished at the start of the next
 batch before any new clusters are selected.
 
+## Blocked-spec second review refresh (2026-12-30)
+
+Five previously blocked specs became ready and ran (`da08cc56fd3b8ff1`, `87b1d8fd9b58ec79`, `58ab545adf0dfe81`, `b6303b2784f99fa5`, `22b65b03c9dadd2f`) without a new batch selection. Summary: **245 specs = 113 done, 2 no signal, 130 blocked, 0 not run**. State records all five claims and their clusters as done/tested; results index has **245 rows / 25,060 bytes** (zstd 17). The 40/8 caps, credible-creator policy, 167 waiting clusters (all `投机实验室`) and first-batch state metadata are unchanged. Details: `docs/backtest-status.md`.
+
 ## Blocked-pile cut refresh (2026-12-30)
 
 Existing blocked specs were reviewed and three became ready and ran (`5cf193d69d7f4b2e`, `5b8a2bbde9a8f985`, `2b23a9779cc6bb15`) without a new batch selection. Summary: **245 specs = 108 done, 2 no signal, 135 blocked, 0 not run**. State records all three claims and their clusters as done/tested; results index has **245 rows / 24,944 bytes** (zstd 17). The 40/8 caps, credible-creator policy, 167 waiting clusters (all `投机实验室`) and first-batch state metadata are unchanged. Details: `docs/backtest-status.md`.

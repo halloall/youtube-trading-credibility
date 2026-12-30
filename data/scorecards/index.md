@@ -2,13 +2,13 @@
 
 Computed on 2026-12-30 from `data/backtest/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
 
-Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 108.
+Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 113.
 
 | Channel | Channel ID | Tested claims | Total trades | Score | Band | Reason | Score (2 bp) | Band (2 bp) | Reason (2 bp) |
 | --- | --- | ---: | ---: | ---: | --- | --- | ---: | --- | --- |
 | The Algorithmic Advantage | web-algoadvantage | 1 | 196 | 58.13 | gray | Gray: 1 tested claims (minimum 3) and 196 total trades (minimum 100) are too small a sample. | 60.56 | gray | Gray: 1 tested claims (minimum 3) and 196 total trades (minimum 100) are too small a sample. |
 | 已泰 | UCLIFrck8EUhjRySvJAALa9Q | 1 | 454 | 48.51 | gray | Gray: 1 tested claims (minimum 3) and 454 total trades (minimum 100) are too small a sample. | 55.94 | gray | Gray: 1 tested claims (minimum 3) and 454 total trades (minimum 100) are too small a sample. |
-| PyQuant News | web-pyquantnews | 8 | 3510 | 21.53 | black | Black: score 21.53 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty. | 26.00 | black | Black: score 26.00 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty. |
+| PyQuant News | web-pyquantnews | 8 | 3510 | 16.39 | black | Black: score 16.39 is below the 40 black threshold across 8 tested claims and 3510 trades after a 20-point duplicate-rule penalty. | 20.85 | black | Black: score 20.85 is below the 40 black threshold across 8 tested claims and 3510 trades after a 20-point duplicate-rule penalty. |
 | Algomatic Trading Database | web-algomatictrading | 4 | 1288 | 12.39 | black | Black: score 12.39 is below the 40 black threshold across 4 tested claims and 1288 trades after a 10-point duplicate-rule penalty. | 20.44 | black | Black: score 20.44 is below the 40 black threshold across 4 tested claims and 1288 trades after a 10-point duplicate-rule penalty. |
 | The Rumers | UCehQbRD_hqaurXYn0rFyNYA | 5 | 1486 | 11.39 | black | Black: score 11.39 is below the 40 black threshold across 5 tested claims and 1486 trades after a 10-point duplicate-rule penalty. | 20.00 | black | Black: score 20.00 is below the 40 black threshold across 5 tested claims and 1486 trades after a 10-point duplicate-rule penalty. |
 | 罗尼交易指南 | UCWRAtzLosbGhVt4-fDDSNPw | 3 | 2353 | 6.95 | black | Black: score 6.95 is below the 40 black threshold across 3 tested claims and 2353 trades after a 5-point duplicate-rule penalty. | 9.17 | black | Black: score 9.17 is below the 40 black threshold across 3 tested claims and 2353 trades after a 5-point duplicate-rule penalty. |
