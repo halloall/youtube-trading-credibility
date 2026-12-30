@@ -1,0 +1,85 @@
+{
+  "claim_id": "433b5b021f093656",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "c9dda35f4b9a72c9",
+  "source_url": "https://www.financialwisdomtv.com/post/how-i-trade-rules-based-consolidation-breakouts-without-emotion",
+  "published_at": "2026-01-03T17:42:21Z",
+  "title": "Consolidation Breakout Strategy: Rules Without Emotion",
+  "language": "en",
+  "quoted_text": "Volume contracts as the range matures Down weeks show lighter volume This signals seller exhaustion. When supply dries up, it takes only modest institutional buying to trigger a breakout. Entry Criteria: When to Take the Trade The trade is triggered when price breaks and closes above resistance. For weekly charts:",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "weekly",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "When supply dries up, it takes only modest institutional buying to trigger a breakout. Entry Criteria: When to Take the Trade",
+  "exit_rule": null,
+  "stop_rule": "Ideal stop-loss distance: <15%",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3586,
+    5905
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "When supply dries up, it takes only modest institutional buying to trigger a breakout."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 15.0,
+      "unit": "percent",
+      "text": "Ideal stop-loss distance: <15%"
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

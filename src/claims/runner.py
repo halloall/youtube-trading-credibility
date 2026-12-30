@@ -265,6 +265,7 @@ def collect_sources(
     channel_spec: str = "all",
     sources_file: str | Path | None = None,
     config_path: str | Path | None = DEFAULT_SCAN_CONFIG,
+    source_ids: set[str] | list[str] | None = None,
 ) -> list[dict[str, Any]]:
     data_dir = Path(data_dir)
     slug_map = load_channel_slugs(sources_file)
@@ -274,7 +275,16 @@ def collect_sources(
         sources.extend(_youtube_sources(data_dir, slug_map))
     if source in ("blog", "all"):
         sources.extend(_blog_sources(data_dir, slug_map))
-    selected = [s for s in sources if _matches_channel(s, channel_spec)]
+    wanted_ids = {str(value) for value in (source_ids or []) if str(value)}
+    selected = [
+        s
+        for s in sources
+        if _matches_channel(s, channel_spec)
+        and (
+            not wanted_ids
+            or str((s.get("meta") or {}).get("source_id") or "") in wanted_ids
+        )
+    ]
     for item in selected:
         meta = item.get("meta") or {}
         item["scan"] = scan_allowed(
@@ -297,6 +307,7 @@ def run_extract(
     *,
     source: str = "all",
     channel_spec: str = "all",
+    source_ids: set[str] | list[str] | None = None,
     limit: int = 0,
     min_confidence: float = 0.0,
     force: bool = False,
@@ -311,7 +322,15 @@ def run_extract(
     data_dir = Path(data_dir)
     timestamp = now or utcnow_iso()
     config = load_scan_config(config_path)
-    sources = collect_sources(data_dir, source, channel_spec, sources_file, config_path=config_path)
+    wanted_ids = {str(value) for value in (source_ids or []) if str(value)}
+    sources = collect_sources(
+        data_dir,
+        source,
+        channel_spec,
+        sources_file,
+        config_path=config_path,
+        source_ids=wanted_ids or None,
+    )
     quality_flags = load_quality_flags(data_dir / "youtube")
 
     index_rows = load_index(data_dir)
@@ -452,6 +471,7 @@ def run_extract(
         "at": timestamp,
         "source": source,
         "channel": channel_spec,
+        "ids_filter": sorted(wanted_ids) if wanted_ids else None,
         "limit": int(limit),
         "min_confidence": float(min_confidence),
         "force": bool(force),

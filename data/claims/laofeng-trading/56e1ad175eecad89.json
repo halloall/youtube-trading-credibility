@@ -1,0 +1,84 @@
+{
+  "claim_id": "56e1ad175eecad89",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "ac5695de85a7b8dd",
+  "source_url": "https://www.laofengtrading.com/archives/3057",
+  "published_at": "2026-09-19T16:18:38Z",
+  "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+  "language": "zh-Hans",
+  "quoted_text": "必要时再等回踩FVG或订单块 只有当结构、位置和目标同时成立 才有理由考虑做多 止损应放在导致判断失效的摆动低点或价格反应区之外 目标优先看此前未完成的买方流动性 五、看跌ICT Sick Sister怎么做 看跌模型是看涨模型的镜像：两个相关市场已经向下打出新的低点",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "ES"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "才有理由考虑做多",
+  "exit_rule": null,
+  "stop_rule": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    615,
+    2753
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "必要时再等回踩FVG或订单块"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损应放在导致判断失效的摆动低点或价格反应区之外"
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

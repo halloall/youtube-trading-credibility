@@ -1,0 +1,70 @@
+{
+  "claim_id": "afd0017796183a84",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "da1ca5be1c473458",
+  "source_url": "https://www.stockwe.com/doc/dciodfc05a02",
+  "published_at": "2026-12-29T17:27:37Z",
+  "title": "艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%",
+  "language": "zh-Hans",
+  "quoted_text": "到了2027年 Google Cloud和自研AI芯片可能成为推动公司增长的两大重要引擎 艾夫斯重申对Alphabet的“跑赢大盘”评级 并维持400美元目标价 以近期股价计算 这意味着Alphabet仍有约38%的上涨空间 他认为",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "并维持400美元目标价",
+  "stop_rule": null,
+  "target_rule": "并维持400美元目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "到了2027年 这意味着Alphabet仍有约38%的上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 38.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "38%",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 400.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "并维持400美元目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

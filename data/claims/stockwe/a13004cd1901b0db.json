@@ -1,0 +1,71 @@
+{
+  "claim_id": "a13004cd1901b0db",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "93f87d71a053f7eb",
+  "source_url": "https://www.stockwe.com/doc/dciof10d2553",
+  "published_at": "2026-12-29T15:34:03Z",
+  "title": "2026年涨超600%跑赢美光、西部数据，Netlist(NLST)摘牌七年后重返纳斯达克获华尔街看多",
+  "language": "zh-Hans",
+  "quoted_text": "尽管股价已大幅上涨 华尔街分析师仍认为该股在2027年还有上行空间 Koyfin数据显示 Netlist的12个月平均目标价为15美元 较最近一个收盘价隐含约140%的上行空间 Netlist首席执行官查克·洪（Chuck Hong）近期接受采访时表示 AI驱动的内存需求增长、利润丰厚的专利授权协议以及改善的资产负债表是公司的三大增长催化剂",
+  "asset_class": "equity",
+  "assets": [
+    "MU",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Netlist的12个月平均目标价为15美元",
+  "stop_rule": null,
+  "target_rule": "Netlist的12个月平均目标价为15美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "华尔街分析师仍认为该股在2027年还有上行空间 较最近一个收盘价隐含约140%的上行空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "140%",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 15.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "Netlist的12个月平均目标价为15美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -29,6 +29,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="input source: youtube transcripts, blog posts, or all",
     )
     parser.add_argument("--channel", default="all", help="all, or channel id/name/slug, comma-separated")
+    parser.add_argument(
+        "--ids",
+        default="",
+        help="only process these source ids (comma-separated, or a path to a file with one id per line or comma-separated)",
+    )
     parser.add_argument("--limit", type=int, default=0, help="max sources to process this run (0 = no limit)")
     parser.add_argument(
         "--min-confidence",
@@ -69,10 +74,21 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return 0
 
+    source_ids: list[str] = []
+    if args.ids:
+        raw_ids = args.ids.strip()
+        ids_path = Path(raw_ids)
+        if ids_path.is_file():
+            text = ids_path.read_text(encoding="utf-8")
+            source_ids = [part.strip() for part in text.replace(",", " ").split() if part.strip()]
+        else:
+            source_ids = [part.strip() for part in raw_ids.split(",") if part.strip()]
+
     try:
         summary = run_extract(
             source=args.source,
             channel_spec=args.channel,
+            source_ids=source_ids or None,
             limit=int(args.limit),
             min_confidence=float(args.min_confidence),
             force=bool(args.force),

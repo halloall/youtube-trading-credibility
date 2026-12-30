@@ -1,0 +1,86 @@
+{
+  "claim_id": "cf461dcc67c71af3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "363716ee16a76141",
+  "source_url": "https://www.financialwisdomtv.com/post/the-episodic-pivot-strategy-qullamaggie-s-high-momentum-setup-explained",
+  "published_at": "2026-03-05T14:00:18Z",
+  "title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
+  "language": "en",
+  "quoted_text": "And for smaller accounts, the potential edge is even greater. What is an Episodic Pivot in trading? An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying. Why do Episodic Pivots work?",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying.",
+  "exit_rule": null,
+  "stop_rule": "The stop loss is typically placed at the low of the day when entering on an opening range breakout.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6605,
+    8905
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss is typically placed at the low of the day when entering on an opening range breakout."
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

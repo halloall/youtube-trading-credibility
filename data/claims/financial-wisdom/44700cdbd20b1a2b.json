@@ -1,0 +1,73 @@
+{
+  "claim_id": "44700cdbd20b1a2b",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "aa3b0b1fc8e3e1d2",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-1358-swing-trading-strategy-from-gamestop-blow-up-to-us-investing-champion",
+  "published_at": "2026-02-12T11:31:41Z",
+  "title": "Martin Luk Trading Strategy: Championship Lessons",
+  "language": "en",
+  "quoted_text": "Exit: 20R (40% gain) Lesson: Discipline > intelligence. Case Study: AMD 2025 Entry on breakout through converging EMAs. 2x ETF used for leverage. Massive 30% gap-up next day. He held — resisted emotional profit-taking.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry on breakout through converging EMAs.",
+  "exit_rule": "Exit: 20R (40% gain)",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Exit: 20R (40% gain) Massive 30% gap-up next day.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 40.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40%",
+      "30%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 20.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Exit: 20R (40% gain)"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 3,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

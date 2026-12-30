@@ -1,0 +1,77 @@
+{
+  "claim_id": "b8af01583ffc9b16",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "da2463f7a70eaefa",
+  "source_url": "https://www.financialwisdomtv.com/post/how-to-use-r-multiples-manage-breakout-trade",
+  "published_at": "2026-11-05T10:45:02Z",
+  "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Price progressed through +6R while the protective stop advanced through stages S1 to S5. The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes. Its purpose is not to imply that every breakout behaves this way it demonstrates how one exceptional move can remain open while protection rises in steps.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes.",
+  "stop_rule": "Price progressed through +6R while the protective stop advanced through stages S1 to S5.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.7,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50.7%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Price progressed through +6R while the protective stop advanced through stages S1 to S5."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.7,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

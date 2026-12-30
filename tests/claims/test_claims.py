@@ -795,6 +795,67 @@ def _write_runner_fixtures(root: Path) -> tuple[Path, Path]:
     return video_path, item_path
 
 
+def test_runner_ids_filter_processes_only_selected_sources(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir(parents=True)
+    sources_file = data_dir / "youtube" / "sources.yaml"
+    sources_file.parent.mkdir(parents=True, exist_ok=True)
+    sources_file.write_text(
+        "channels:\n"
+        "  - name: Test Blog\n"
+        "    channel_id: UC_TEST_BLOG\n"
+        "    slug: test-blog\n",
+        encoding="utf-8",
+    )
+    article = load_fixture("article_blog.json")
+    slug = "test-blog"
+    blog_dir = data_dir / "blog" / slug
+    blog_dir.mkdir(parents=True)
+    rows = []
+    for item_id in ("ID_KEEP", "ID_SKIP"):
+        item = {
+            "item_id": item_id,
+            "channel_id": "UC_TEST_BLOG",
+            "channel_name": "Test Blog",
+            "channel_slug": slug,
+            "title": article["title"],
+            "published_at": article["published_at"],
+            "url": f"https://example.com/{item_id}",
+            "source_type": "sitemap",
+            "source_url": "https://example.com/sitemap.xml",
+            "language": article["language"],
+            "match": "different_content",
+            "fetched_at": "2026-12-30T06:42:07Z",
+            "char_count": len(article["text"]),
+        }
+        (blog_dir / f"{item_id}.json").write_text(
+            json.dumps({**item, "text": article["text"]}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        rows.append(item)
+    (data_dir / "blog" / "index.jsonl").write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n",
+        encoding="utf-8",
+    )
+
+    summary = run_extract(
+        source="blog",
+        data_dir=data_dir,
+        sources_file=sources_file,
+        config_path=None,
+        source_ids=["ID_KEEP"],
+        now="2026-12-30T08:00:00Z",
+    )
+    assert summary["counters"]["sources_seen"] == 1
+    assert summary["counters"]["sources_processed"] == 1
+    assert summary["last_run"]["ids_filter"] == ["ID_KEEP"]
+    index_rows = load_index(data_dir)
+    assert index_rows
+    assert {row["source_id"] for row in index_rows} == {"ID_KEEP"}
+    processed = json.loads((data_dir / "claims" / "processed.json").read_text(encoding="utf-8"))
+    assert set(processed["sources"]) == {"blog:ID_KEEP"}
+
+
 def test_runner_incremental_idempotent_and_force(tmp_path: Path):
     video_path, item_path = _write_runner_fixtures(tmp_path)
     video_hash = hashlib.sha256(video_path.read_bytes()).hexdigest()

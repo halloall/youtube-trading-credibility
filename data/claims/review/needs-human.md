@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-30T04:34:19Z
-Total needs_human claims: 8338
+Generated: 2026-12-30T08:20:51Z
+Total needs_human claims: 8638
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -6600,6 +6600,1446 @@ decision:
 - assets: -
 - timeframe: -
 - quote: With stocks on the other hand, with so many out there, only the best performers are selected and thus are ‘all in’ as the highest ranked stocks make their way into the portfolio. Using these methods, he avoids the need for stops and rather uses portfolio level ‘extreme volatility’ measures to exit the portfolio in times of unusual stress.
+
+decision: 
+
+## Data Trader - 07589f371a0f1988
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: We went a PERFECT 4/4 on Gold inside Prestige today 🔥 Today's Trade Recap: 🟢 Gold SELL +44 Pips 🟢 Gold BUY +59 Pips 🟢 Gold BUY +42 Pips 🟢 Gold BUY +143 Pips Total Gain: +288 Pips = $2,880 per lot traded
+
+decision: 
+
+## Data Trader - 1071979f0ec3cd54
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: We went a PERFECT 4/4 on Gold inside Prestige today 🔥 Today's Trade Recap: 🟢 Gold SELL +44 Pips 🟢 Gold BUY +59 Pips 🟢 Gold BUY +42 Pips
+
+decision: 
+
+## Data Trader - 3fff939ff85bdca6
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Missed it? Click below. 🔗 CLICK HERE TO ENTER PRESTIGE
+
+decision: 
+
+## Data Trader - d7ab89f48d3cea58
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 🟢 Gold BUY +59 Pips 🟢 Gold BUY +42 Pips 🟢 Gold BUY +143 Pips Total Gain: +288 Pips = $2,880 per lot traded
+
+decision: 
+
+## Data Trader - 95a284157fadfac7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: STEP 1: tap the link above and message my admin STEP 2: complete the application (my admin walks you through it, only takes 10 minutes) STEP 3: get verified, join Prestige and copy the next signal LIVE with the exact Entry, SL & TP!
+
+decision: 
+
+## Day Trading Geek - c1353b5dd4f1f0dc
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Gold Sell limit 132 pips SL 6R Trade .. Manage Risk (Reduced Risk like I said in the voice note)
+
+decision: 
+
+## Day Trading Geek - 954db1b814a75e6d
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: How Gold Higher timeframe Bias is looking.... will continue the Sell from there with confirmation
+
+decision: 
+
+## Day Trading Geek - cc0a05f4f09aaf79
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Gold Sell limit 132 pips SL 6R Trade
+
+decision: 
+
+## Day Trading Geek - 8e4ef1e71b155971
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And on top of that, I pay all my expenses myself (rent, shool fees, food, day to day spending) and even support my Siblings and always send money back home (my parents go feel my Success)... Now compare that to someone who when starting is already exposed to money, can already fund good capital, can already buy $100k prop firm, don't have a lot of expenses to take care of themselves......
+
+decision: 
+
+## Day Trading Geek - 6ae582d695d97555
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Using me as case study, when I started Trading, I could only fund $10 😅... and it's always a hassle to fund that and if I blow that account, I will have to stay without account for a while till I save up to fund $10 or buy $5k prop again...
+
+decision: 
+
+## Financial Wisdom - 4e13b1a5722865c1
+- confidence: 0.7
+- testability: partly_testable
+- assets: MU
+- timeframe: daily
+- quote: Roughly 8:1. Micron Technology (MU) produced another textbook pattern. Following a 630% advance, the stock consolidated into a clean Cup and Handle. The breakout occurred near $471. Risk: Approximately 7% The trade remained above the 20-day EMA until finally exiting after a 105% gain.
+
+decision: 
+
+## Financial Wisdom - 24d71d81418fabbc
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade. A support area on a historical chart is not evidence that every touch could have been bought successfully. Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable.
+
+decision: 
+
+## Financial Wisdom - 2e7df221f50d9e3b
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Price may briefly undercut support, then reclaim it as buyers return. A plan might use a reclaim, reversal or completed candle as its trigger, but the exact rule and timeframe need to be written down. Simply buying because the stock is cheaper turns the approach into an unconfirmed dip-buy. An initial stop belongs beyond the structure that invalidates that reclaim.
+
+decision: 
+
+## Financial Wisdom - 3cca1692c2a0db3c
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: No moving average is a guaranteed stop or a universal sell signal. The useful lesson is to decide the management approach before entry and understand why it suits that setup. An intraday reaction trade, a multi-week trend and a counter-trend bounce should not automatically share the same exit. When conditions turn unfavourable, the video describes reducing risk and being more selective.
+
+decision: 
+
+## Financial Wisdom - 400c34df5334688e
+- confidence: 0.55
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: The risk on these entries ranged from roughly 4% to 7%. The subsequent move generated gains exceeding 100%. Using a 9 EMA trailing stop produced approximately 76% profit, representing a reward-to-risk ratio approaching 20:1. Tesla: Buying the Flush Tesla provided another excellent example. Following months of consolidation, the stock: Reclaimed key moving averages
+
+decision: 
+
+## Financial Wisdom - 4b73076d6d4812ca
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: An Episodic Pivot is a large price gap, typically above 10%, triggered by major news or earnings that causes a stock to reprice quickly and attract institutional buying. Why do Episodic Pivots work? They work because institutional investors often need weeks or months to accumulate positions after a major catalyst, creating sustained buying pressure. What is the best catalyst for EP trades?
+
+decision: 
+
+## Financial Wisdom - 4e5fe1f6fd65040d
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit. Counter-trend longs can also require a faster exit plan because the wider trend is not supportive. No moving average is a guaranteed stop or a universal sell signal.
+
+decision: 
+
+## Financial Wisdom - 5b6e14fc080cf318
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: The candidate raised stop sits just beneath that candle’s lower wick. This links the stop to demonstrated price structure rather than placing it at an arbitrary percentage below the latest price. Short positions mirror the method above the qualifying candle’s upper wick. There is one non-negotiable condition: the stop may tighten but never loosen.
+
+decision: 
+
+## Financial Wisdom - 865f99f357f89a6c
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: R multiples provide a common unit for those decisions by measuring the trade against the risk you accepted at entry. Quick Answer: How Do You Manage a Breakout Trade With R Multiples? Define the breakout entry and initial protective stop before buying. The distance between them is 1R.
+
+decision: 
+
+## Financial Wisdom - 8eac62e38e2abed2
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 12% 7% Entry occurred near £46.50. Stop loss: Approximately 7%. Using the 10-day EMA trailing stop, the trade eventually exited near £196. Total gain: 325%. Reward-to-risk: Approximately 46:1.
+
+decision: 
+
+## Financial Wisdom - 98c88673b84fdb8c
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: If market breadth deteriorates, he may respond more quickly using a shorter timeframe. Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit. Counter-trend longs can also require a faster exit plan because the wider trend is not supportive.
+
+decision: 
+
+## Financial Wisdom - a82ae384e9242102
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The breakout occurred near $471. Risk: Approximately 7% The trade remained above the 20-day EMA until finally exiting after a 105% gain. Equivalent reward-to-risk: Approximately 15:1. Sandisk produced one of the strongest examples in the entire study.
+
+decision: 
+
+## Financial Wisdom - b1e482a99eddc0d3
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The video uses SOXX to illustrate a resistance area in a weakening semiconductor environment it also notes that the initial attempt could be stopped out before any later move. Short selling is not simply a mirror image of buying. Losses can exceed the initial proceeds, shares may be difficult or costly to borrow, and sudden upward gaps can be severe. It is unsuitable for many traders.
+
+decision: 
+
+## Financial Wisdom - f57462d483608c21
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Several positions in the same sector can also fall together, so treating them as independent can understate portfolio risk. Managing Winners, Shorts and Difficult Markets According to the video, Martin generally gives strong long positions room to develop, using the daily 9- or 21-period EMA as a guide rather than automatically taking an early partial profit.
+
+decision: 
+
+## Financial Wisdom - f78823c31812de9d
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Buy-and-hold exposure is simple: an investor participates in almost every advance and every decline. A tactical trend process makes a different trade-off. It accepts that it may enter after a move has begun, leave before the final high and occasionally exit only to re-enter later. In exchange, it attempts to avoid remaining fully committed when the market’s observed trend has weakened.
+
+decision: 
+
+## Financial Wisdom - fbad9de28f3bd3a4
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Screen liquid stocks for an advance of approximately 90% to 100% over the previous 40 trading sessions, then remove securities that do not meet your normal price, exchange, market-capitalisation and liquidity rules. This produces a small momentum universe that can be inspected for a short consolidation near the high. Prior move: approximately 90% to 100% within about eight weeks.
+
+decision: 
+
+## Financial Wisdom - 0accd233f5308653
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Further Reading Educational information only. Trading and investing involve risk, including loss of capital. Leveraged and short positions can create losses greater than the amount invested. Nothing in this article is personalised financial advice. Further resources: Our FREE Breakout Trading Strategy E-Book
+
+decision: 
+
+## Financial Wisdom - 3116c90622935b16
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 60-minute chart highs Once price breaks the opening range with strong volume, the trade is triggered. Risk control is critical. The stop-loss is placed at the low of the day. Kullamägi emphasises a strict rule: Risk should not exceed one Average Daily Range, and ideally no more than 1.5 ADR. This ensures that losses remain small when trades fail.
+
+decision: 
+
+## Financial Wisdom - 44700cdbd20b1a2b
+- confidence: 0.5
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: Exit: 20R (40% gain) Lesson: Discipline > intelligence. Case Study: AMD 2025 Entry on breakout through converging EMAs. 2x ETF used for leverage. Massive 30% gap-up next day. He held — resisted emotional profit-taking.
+
+decision: 
+
+## Financial Wisdom - 4a995b745688c267
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Institutional accumulation Controlled pullbacks Breakout momentum When executed correctly, it allows traders to enter near the beginning of significant trends whilst keeping initial risk relatively small. One observation continually emerges when studying successful traders. Kristjan Kullamägi has often spoken about reviewing thousands of historical charts to develop pattern recognition.
+
+decision: 
+
+## Financial Wisdom - 4b549b52f57cdc9f
+- confidence: 0.5
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Large-cap companies rarely move that quickly. Even great setups require favourable conditions. Kullamägi uses a simple market filter: The 10-day EMA above the 20-day EMA on the QQQ. When both are rising, the environment supports aggressive momentum trading. When they are declining, traders reduce position size or avoid the setup entirely.
+
+decision: 
+
+## Financial Wisdom - 4c6e52ea67c6ec27
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The study also assumed entries occurred within approximately 5% of the breakout level, ensuring realistic execution rather than perfect hindsight. Initial stop losses generally remained below 10%, keeping risk tightly controlled. Exit Strategy Winning trades were managed using a completely objective approach. Fast-moving stocks (ADR above 10%) → Trail using the 10-day EMA.
+
+decision: 
+
+## Financial Wisdom - 67ce9afb87fcb93f
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Start with a process you can actually follow rather than copying another trader's position size or leverage. Frequently Asked Questions Does Martin Luk only buy breakouts? No. The video describes a substantial focus on pullbacks into support, although it also discusses exceptions involving breakouts from long-established bases.
+
+decision: 
+
+## Financial Wisdom - 20360c171ae23266
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: A valid breakout is usually accompanied by expanding volume, confirming demand returning to the stock. When is the best time to enter a lateral consolidation trade? The entry is triggered when price breaks and closes above resistance. On weekly charts, the trade is typically entered at the open of the following week after a confirmed breakout. Where should the stop-loss be placed?
+
+decision: 
+
+## Financial Wisdom - 222169d5c32a92a6
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: When is the best time to enter a lateral consolidation trade? The entry is triggered when price breaks and closes above resistance. On weekly charts, the trade is typically entered at the open of the following week after a confirmed breakout. Where should the stop-loss be placed? Stops are placed in the middle portion of the consolidation range, usually toward the lower end of that zone.
+
+decision: 
+
+## Financial Wisdom - 48bc545664611cb4
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 4. Gap test or reclaim Prior gaps can become useful reference areas. Price may revisit a gap and recover, or bounce into an old gap and fail. The video also discusses an undercut and reclaim: price briefly moves below an obvious reference level and then recovers it. For shorts, the broad logic is reversed. A weak stock may bounce into declining moving averages or anchored VWAP and then turn down.
+
+decision: 
+
+## Financial Wisdom - 6b148d62d1127773
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: There is a cost. Whipsaw is unavoidable when a market briefly breaks trend and then recovers. The method may sell, absorb a small loss and later buy back at a higher price. Its success therefore depends on large trends and avoided declines being valuable enough to outweigh false starts, trading costs and delayed entries. What the Annual Record Reveals
+
+decision: 
+
+## Financial Wisdom - a26c9bcc28bd3637
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: In a rising stock, a break above its high can signal that a pause is resolving upward. In the example shown, the setup also sits near rising 9- and 21-period exponential moving averages. The setup is not simply “buy every inside candle”. The preceding trend, the location of support, the trigger timeframe and the available stop all matter.
+
+decision: 
+
+## Financial Wisdom - b1414f329342351b
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Over a 12-year period, Stockopedia analysed almost 6,000 StockRank jumps and examined what happened when shares experienced sudden weekly improvements in their overall ranking. Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules.
+
+decision: 
+
+## Financial Wisdom - b472f85716e0364d
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: There is no universal winner. A fair comparison needs complete rules, the same opportunity universe and market periods, realistic costs and every valid signal, including failures. Does Qullamaggie buy before a breakout? His published guide discusses anticipation but prefers the breakout or opening-range trigger. Anticipation is a different entry rule and should be evaluated separately.
+
+decision: 
+
+## Financial Wisdom - bedc771791368ddc
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: When they contract — reduce exposure. He often filters to the top 2% of names, similar to Kristjan Quallamaggie’s approach. Precision Entry Techniques Martin doesn’t blindly buy breakouts. He waits for: Tight inside days EMA convergence (9, 21, 50)
+
+decision: 
+
+## Financial Wisdom - ce928dbd8604165f
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: The stop is placed in the lower portion of the middle third. Ideal stop-loss distance: <15% If risk exceeds this, position size must be reduced Never risk more than 2% of account equity I personally stay between 1–1.5% Example 1: NVIDIA (2023–2024) NVIDIA trended strongly, then formed a 24-week lateral consolidation with:
+
+decision: 
+
+## Financial Wisdom - 3fb7a310896693c0
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: CAGR fell to 17.18% after a one-hour delay, 16.63% after two hours, 16.56% after three hours and 15.35% after four hours. This does not mean every delayed trade will be worse. A late entry can occasionally obtain a better price, and a late exit can occasionally benefit from a rebound. The comparison measures the cumulative effect across all qualifying actions.
+
+decision: 
+
+## Financial Wisdom - 63226bc15de0a08c
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: weekly
+- quote: Why Timely Action Matters on a One-Hour Strategy The strategy is built and evaluated on the one-hour NASDAQ-100 chart. That makes execution timing more important than it would be for a weekly or monthly process: waiting several hourly bars can materially change the price received at both entry and exit. Applying equal delays to every entry and exit shows how rapidly that timing cost can compound.
+
+decision: 
+
+## Financial Wisdom - 89dc9ef2e256442c
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Fixed 12-Month Exit Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank. Sell on the first weekly reading below 80. This improved performance significantly. The basic 90/80 framework reportedly generated around 16.5% net, while the optimised 20-stock portfolio achieved approximately 18.3% net CAGR.
+
+decision: 
+
+## Financial Wisdom - 9f889839e6674d96
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Summary Can a sudden improvement in a company’s fundamentals provide a genuine market edge? This article examines a major Stockopedia study covering almost 6,000 StockRank jumps over 12 years. The research found that stocks making sharp weekly jumps into the highest-ranking group could significantly outperform both the wider market and stocks that already held high StockRank scores.
+
+decision: 
+
+## Financial Wisdom - 0c40201d21424795
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The consolidation allows for a sensible stop-loss Breakout volume is higher than the prior week (more is better) Daily charts follow the same rules, but require additional caution due to weekly failures. Stop-Loss Placement: Where Risk Is Controlled Risk management is the foundation of the pattern. I divide the consolidation box into three zones: Upper third → too early, prone to shakeouts
+
+decision: 
+
+## Financial Wisdom - 18be4992a249cc61
+- confidence: 0.35
+- testability: partly_testable
+- assets: FIX
+- timeframe: -
+- quote: Clear resistance near prior highs The breakout met all criteria: 10-week closing high 5–20% breakout range Volume expansion (~30% higher) Entry occurred the following week, with a logical stop based on the consolidation structure — creating asymmetric reward-to-risk. Example 2: Comfort Systems USA (FIX)
+
+decision: 
+
+## Financial Wisdom - 29c2c449234800e9
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Explore the Financial Wisdom Trading Blueprint The Trading Blueprint connects breakout screening, entry structure, initial risk, position sizing and ongoing R-multiple management in one weekly process. Further Reading
+
+decision: 
+
+## Financial Wisdom - 8e9197405532db07
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Why is lateral consolidation considered a low-risk setup? Because the price range is clearly defined, traders can place logical stop-losses close to entry. This allows for small, controlled risk while keeping the potential upside open if a breakout occurs. How long should a lateral consolidation last? A high-quality lateral consolidation should last at least six weeks on the weekly chart.
+
+decision: 
+
+## Financial Wisdom - a68c8ac6a8e77257
+- confidence: 0.35
+- testability: partly_testable
+- assets: FIX
+- timeframe: -
+- quote: Example 2: Comfort Systems USA (FIX) FIX formed a tight 10% consolidation over six weeks. Clear resistance around $715 Breakout confirmed on volume Entry near $758 Stop defined at ~8% risk This is the essence of the pattern: tight risk, open-ended upside.
+
+decision: 
+
+## Financial Wisdom - c32e9143f9b9bc5f
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Adopt the new stop only when it tightens protection never move the stop backwards. Watch: The Weekly Breakout Strategy The video explains the wider weekly breakout process—screening, consolidation, confirmation and initial risk. The guide below focuses on what happens next: converting that initial risk into a structured management ladder.
+
+decision: 
+
+## Financial Wisdom - 00c8d517550bcead
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Decide in advance how to handle an adverse gap, a stopped trade and a new valid signal. Log breakout and pullback trades separately, including failures and costs. The Financial Wisdom weekly breakout framework is a separate rules-based implementation. Do not mix its completed-weekly-candle rules with an intraday opening-range or reclaim entry and then treat the result as the same tested strategy.
+
+decision: 
+
+## Financial Wisdom - 2683c6251cf9f7f5
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Test complete rules across varied conditions and define the maximum acceptable account risk before taking a position. Put This Into Practice These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process. The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework. Further Reading
+
+decision: 
+
+## Financial Wisdom - 50b81b387391add6
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: He describes consolidations commonly lasting two weeks to two months, with price supported by rising 10-, 20- or sometimes 50-day moving averages. These are framework characteristics, not a guarantee that any qualifying chart will work. Entry can be taken through the daily breakout level or an opening-range high. His published examples discuss one-, five- and sixty-minute opening ranges
+
+decision: 
+
+## Financial Wisdom - 5c12c6e810c4a5ee
+- confidence: 0.3
+- testability: partly_testable
+- assets: COIN, BTC
+- timeframe: -
+- quote: Crypto and Coinbase Bitcoin provides another useful example. Bitcoin broke above a long-term declining trendline in January 2023. A major crypto breakout naturally has implications for companies whose businesses depend on cryptocurrency activity. Coinbase was one such company. It also broke through a long-term downtrend around the same period. According to the examples in the script:
+
+decision: 
+
+## Financial Wisdom - 61ef4990083f95e0
+- confidence: 0.3
+- testability: partly_testable
+- assets: SNDK
+- timeframe: -
+- quote: This is precisely how many elite traders operate. As Kristjan Kullamägi frequently explains: > Most of the money comes from a surprisingly small number of exceptional trades. One of the standout examples was Sandisk (SNDK). Before the breakout: Stock already up 70% from April lows Three clean contractions Tight right-hand side
+
+decision: 
+
+## Financial Wisdom - 8651bae4d7f8d2bc
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Historical backtests have limitations and do not guarantee future results. Nothing in this article is personalised financial advice. Further resources: Our FREE Breakout Trading Strategy E-Book The Ultimate Trading Guide – Complete Trading Guide for All Skill Levels VWAP Indicator – Maximum Trading Gains Using Price, Time & Volume MACD-V Indicator – Normalizing Momentum by Volatility
+
+decision: 
+
+## Financial Wisdom - 881bc2ab14b2acdd
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: The transferable ideas are broader: scan a defined universe, organise candidates by strength, identify the price that invalidates the idea, size the position from that risk and review the result. Those steps can also be adapted to a weekly-chart approach with fewer decisions and different entry and stop rules.
+
+decision: 
+
+## Financial Wisdom - 9154641bf86f4a27
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Intraday reversals can be difficult to execute around work commitments, spreads or fast price movement a strategy that looks appealing on daily charts may require more monitoring than you can reliably provide. Historical Example: APPS Shows Why a Failed Breakout Still Matters Our Qullamaggie breakout case study includes Digital Turbine, APPS, in July 2020.
+
+decision: 
+
+## Financial Wisdom - af4fd42e7c2cff66
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Weekly charts reduce noise, highlight true market structure, and align better with longer-term trends and institutional activity. 2. What role does the 20-week moving average play in this strategy? The 20-week moving average acts as a dynamic support and resistance level and helps confirm trend direction. 3. Is this a predictive trading strategy? No.
+
+decision: 
+
+## Financial Wisdom - b3559973d6995468
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Calculate share count and apply position and portfolio exposure limits. Decide in advance how to handle an adverse gap, a stopped trade and a new valid signal. Log breakout and pullback trades separately, including failures and costs. The Financial Wisdom weekly breakout framework is a separate rules-based implementation.
+
+decision: 
+
+## Financial Wisdom - b41a07928caaa872
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: A break can fail immediately, particularly in a weak market. 2. Pullback to a moving average Rather than chasing an extended stock, Martin watches for a pullback into an important rising average, such as a daily 9-, 21- or 50-period EMA or the weekly 9-period EMA. An intraday trigger can then be used to see whether price begins to recover.
+
+decision: 
+
+## Financial Wisdom - c87be2b0689aa68f
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: NVIDIA trended strongly, then formed a 24-week lateral consolidation with: ~20% depth Clear resistance near prior highs The breakout met all criteria: 10-week closing high 5–20% breakout range Volume expansion (~30% higher)
+
+decision: 
+
+## Financial Wisdom - d2f4635a2afd95cb
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Yes — but he acknowledges mistakes and reduces their impact through strict risk control. 8. Is this strategy suitable for beginners? Only if you understand position sizing and stop-loss discipline first. 9. What timeframe does he use? Daily and intraday charts (1-min to 5-min for entries).
+
+decision: 
+
+## Financial Wisdom - e10507b5cad275e1
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It can also work on the daily timeframe, but false breakouts are more common. How deep should a consolidation be? Ideally, the pullback depth should be under 20%. Consolidations deeper than 35% tend to show rising volatility and are generally lower-quality setups that require wider stops. What role does volume play in this pattern?
+
+decision: 
+
+## Financial Wisdom - ed4a007c95946d5e
+- confidence: 0.3
+- testability: partly_testable
+- assets: COIN, BTC
+- timeframe: -
+- quote: Captured 54R as price exploded to $70+. Trimmed half at 12R near resistance. Held remainder until major resistance near $76. Disciplined scaling — not emotional exiting. Case Study: COIN Martin traded Bitcoin momentum through Coinbase. Initial trade:
+
+decision: 
+
+## Financial Wisdom - 6ede6ead0aa0e013
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Background and Core Ideas That lag can potentially create opportunity. Buy the Leap, Not the Creep One of the clearest findings from the study was that gradual rank improvements did not produce a meaningful edge. Small weekly increases of perhaps 5 to 10 points were largely irrelevant.
+
+decision: 
+
+## Financial Wisdom - 7841f4c82cc0bbc2
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Martin then looks for a potential reversal at another relevant level and a trigger on a shorter intraday chart. The video presents a SanDisk example in which an initial attempt was stopped out before a later entry. That distinction matters: an extreme reading can persist or become more extreme, and a stock that has fallen sharply is not automatically cheap or ready to bounce.
+
+decision: 
+
+## Financial Wisdom - ad6832d05373512f
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN, BTC
+- timeframe: -
+- quote: Case Study: COIN Martin traded Bitcoin momentum through Coinbase. Initial trade: Violated entry rules Panic-sold too early Second trade: Entry: $117
+
+decision: 
+
+## Financial Wisdom - adfa4081eb9f4987
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: The crash examples are especially useful. They do not show a sale at the exact market top. Instead, they show exits after evidence changed but before much larger declines unfolded. That is a more realistic objective than prediction: accept a delay, act on confirmation and attempt to avoid the deepest part of a sustained fall. There is a cost.
+
+decision: 
+
+## Financial Wisdom - 00bd050d4f1f0d3f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It reflects a temporary balance between buyers and sellers, often indicating institutional accumulation before a breakout. Why is lateral consolidation considered a low-risk setup? Because the price range is clearly defined, traders can place logical stop-losses close to entry. This allows for small, controlled risk while keeping the potential upside open if a breakout occurs.
+
+decision: 
+
+## Financial Wisdom - 12da16951be5e3c4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The same trade using a 1.5% stop can produce more than 16R. As winners become larger, the benefits of tighter entries become even more dramatic. This explains why Martin spends considerable effort refining his entries rather than simply buying obvious breakouts. The Key Tools Martin Uses Martin combines technical indicators with price action analysis to identify pullback opportunities.
+
+decision: 
+
+## Financial Wisdom - 24927283046b1ce1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Trading and investing involve risk, including the possible loss of capital. Nothing in this article is personalised financial advice. Further resources: Our FREE Breakout Trading Strategy E-Book The Ultimate Trading Guide – Complete Trading Guide for All Skill Levels VWAP Indicator – Maximum Trading Gains Using Price, Time & Volume MACD-V Indicator – Normalizing Momentum by Volatility
+
+decision: 
+
+## Financial Wisdom - 289ee8d30c29f79e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The screen creates candidates, not automatic orders. The same distinction applies throughout the Financial Wisdom process for finding stocks before they break out: software narrows the universe, while chart confirmation and portfolio risk determine whether action is justified. Entry, Stop Loss and Position Size A conventional trigger is a decisive move above the flag’s resistance or pivot.
+
+decision: 
+
+## Financial Wisdom - 32c7d84274b56d62
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: that does not retroactively make following the original risk plan a mistake. Which Approach Fits Your Trading Process? Breakout levels can often be prepared in advance with a watchlist and alerts, although an opening-range entry may still require live execution. Intraday pullback reclaims can demand closer attention to the order of events.
+
+decision: 
+
+## Financial Wisdom - 37b1befb10f87252
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Analysts adjusted forecasts upward incrementally. The market slowly absorbed the new reality. Eventually, the rising share price reduced the Value component enough for the overall StockRank to fall below 80. Under the 90/80 Rule, that would have triggered the exit after an extraordinary gain. Case Study: Rolls-Royce Rolls-Royce provides a useful large-cap example.
+
+decision: 
+
+## Financial Wisdom - 39f523e234ccecf6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Typically, he looks at trends lasting anywhere from one to five years. The objective is to identify a stock changing character at the earliest possible point. Rather than buying after a prolonged advance, he wants to recognise when a multi-year decline may finally be ending. A break above a long-term descending trendline therefore becomes important because it signals:
+
+decision: 
+
+## Financial Wisdom - 477f42f1f0ba13c0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Did the move begin from a credible base with sufficient liquidity? Is the pause short, shallow and close to the high? Is volatility contracting rather than expanding? Is selling volume controlled during the flag? Has price confirmed the breakout using the written candle rule? Are the entry, invalidation and position size defined before purchase?
+
+decision: 
+
+## Financial Wisdom - 487ece75e1ef24bf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Frequently Asked Questions What is a High Tight Flag pattern? It is a bullish continuation setup formed after an unusually rapid advance, often around 100% in four to eight weeks, followed by a short and relatively shallow consolidation near the high. Is a High Tight Flag the same as a bull flag? No.
+
+decision: 
+
+## Financial Wisdom - 4cb4a547eb3efe2d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Most trading strategies are not secret. Entry patterns, trend filters, stop-loss methods and position-sizing formulas are widely discussed. The harder problem is executing a sound process when money, uncertainty and ego are involved. Mark Minervini’s trading psychology is useful because it moves the discussion away from motivation and towards observable
+
+decision: 
+
+## Financial Wisdom - 5353c6f8f34ee32c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Many traders focus on finding high win-rate systems. Martin focuses on something more important: Positive Expectancy Pullback entries often fail. In fact, many fail more frequently than they succeed. However, because the risk is so small, even a modest number of successful trades can generate exceptional performance. Martin's own statistics show that:
+
+decision: 
+
+## Financial Wisdom - 5af9bdd840bf848a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For a breakout trade, the stop should sit at a level that invalidates the setup under your written rules. Depending on the strategy, that may be inside the consolidation, beneath a structural low or at another objectively defined point. Do not widen the stop simply to buy more shares or make the trade feel safer. A wider stop increases risk per share and should reduce position size.
+
+decision: 
+
+## Financial Wisdom - 5e79895cc65234fe
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is the core breakout setup I personally trade and the same pattern I encourage members of our group to focus on. In this guide, we’ll cover: What a lateral consolidation pattern is Why it offers low-risk, high-quality breakout opportunities How to identify it correctly How to enter, manage risk, and think probabilistically Why Focus Matters in Trading
+
+decision: 
+
+## Financial Wisdom - 5feaadd5b00d5dc2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The pattern naturally combines: Institutional accumulation Controlled pullbacks Breakout momentum When executed correctly, it allows traders to enter near the beginning of significant trends whilst keeping initial risk relatively small. One observation continually emerges when studying successful traders.
+
+decision: 
+
+## Financial Wisdom - 661a96d15603aefd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It focuses on stocks that gap up significantly on major news catalysts and attract strong institutional buying pressure. In this guide, we break down how EPs form, why they create high-momentum opportunities, and how traders enter using opening range breakouts with strict risk management.
+
+decision: 
+
+## Financial Wisdom - 694e153a1c47d1cf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Avoid both when you cannot monitor the trigger, earnings or another major event create unacceptable gap exposure, or your existing holdings already provide enough of the same risk. Do not relabel a failed breakout as a longer-term pullback to justify staying in it. Equally, do not widen a pullback stop simply because the next moving average looks reassuring.
+
+decision: 
+
+## Financial Wisdom - 69ceba96e71fa14c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What is the best catalyst for EP trades? Earnings surprises and strong earnings guidance are considered the most consistent and tradable catalysts. Where should the stop loss be placed? The stop loss is typically placed at the low of the day when entering on an opening range breakout. Can beginners trade Episodic Pivots?
+
+decision: 
+
+## Financial Wisdom - 6cec58f29712c074
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Rather than chasing extended stocks, VCPs allow traders to identify periods where volatility contracts before expanding into a new trend. This naturally creates: Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules. Lower-risk entries
+
+decision: 
+
+## Financial Wisdom - 7158593f8a5650f5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Lower third → too late, higher breakdown risk Middle third → optimal The stop is placed in the lower portion of the middle third. Ideal stop-loss distance: <15% If risk exceeds this, position size must be reduced Never risk more than 2% of account equity I personally stay between 1–1.5%
+
+decision: 
+
+## Financial Wisdom - 75e3cb82683a176a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Risk management remained central throughout the study. Ideally: Standard stop = handle low However, if the handle exceeded approximately 10% risk, the stop was tightened to the low of the breakout candle. This maintained logical protection whilst preventing excessively wide stop losses. Winning positions were managed objectively using exponential moving averages. Fast-moving stocks (ADR ≥10%)
+
+decision: 
+
+## Financial Wisdom - 7767cf3bbb0e5309
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Pullback trading enters after temporary weakness within a strong trend reaches a planned support area and produces a recovery trigger. The distinction is not simply buying high versus buying low: both methods seek confirmation, but at different locations on the chart. A breakout gives up some price advantage to see strength through resistance.
+
+decision: 
+
+## Financial Wisdom - 7ae695c8993454cb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Who is Jeffrey Neumann? Jeffrey Neumann is a trader featured in Jack Schwager’s Unknown Market Wizards. According to the account covered in the script, he turned approximately $2,500 into more than $50 million while averaging around 80% annually over 17 years. What technical setup does Neumann prefer?
+
+decision: 
+
+## Financial Wisdom - 7bbefc42fdf04140
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Average losses remain tiny Winners become massive multiples of risk This creates the positive expectancy required for long-term success. The Three Rules of Martin Luk's Pullback Strategy 1. Look For Strength The stock should display:
+
+decision: 
+
+## Financial Wisdom - 7c5416f9d76df5e1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Put the Pattern Into a Complete Process A chart pattern is only one stage of a trading decision. The Financial Wisdom Trading Blueprint connects stock selection, consolidation quality, breakout confirmation, initial risk and ongoing trade management in one repeatable workflow. Frequently Asked Questions What is a High Tight Flag pattern?
+
+decision: 
+
+## Financial Wisdom - 7d682e5cb1337471
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move. Position Sizing: The Difference Between Exposure and Risk The video describes planned risk of around 0.1% to 0.3% of account equity per trade. The principle is to choose the amount of account risk first, then calculate the share quantity from the entry-to-stop distance.
+
+decision: 
+
+## Financial Wisdom - 88b53f0522e72bc4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A smaller stop also increases the sensitivity to normal fluctuations, spreads and slippage. Higher theoretical reward multiples do not compensate automatically for more stopped trades. Compare realised outcomes after costs and partial exits. R multiples provide a common unit for review, but a high potential R value is not evidence of positive expectancy. When to Avoid Each Setup
+
+decision: 
+
+## Financial Wisdom - 8938da442a9b4370
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Ignoring combined portfolio exposure when several correlated breakouts trigger together. Changing management rules after seeing whether the latest trade won or lost. Frequently Asked Questions Is 1R always 1% of the account? No. One R is the amount deliberately placed at risk on that trade. A trader may choose 0.25%, 0.5% or another account-risk budget, subject to their strategy and circumstances.
+
+decision: 
+
+## Financial Wisdom - 895df484b48f27ab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Small- and mid-cap companies. Stronger sectors such as Technology and Healthcare. Diversification across approximately 20 holdings. A disciplined 90/80 exit mechanism. The reported 18.3% net CAGR is impressive, but perhaps the most important lesson lies underneath that number. The strategy did not work because every stock was a winner. Only around half were profitable.
+
+decision: 
+
+## Financial Wisdom - 89b0c341e9176565
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Is volatility contracting rather than expanding? Is selling volume controlled during the flag? Has price confirmed the breakout using the written candle rule? Are the entry, invalidation and position size defined before purchase? Does the trade fit current market conditions and total portfolio exposure? Put the Pattern Into a Complete Process
+
+decision: 
+
+## Financial Wisdom - 8a9cfd77a9d5220e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: His objective is simple: minimise risk while maximising reward. The strategy centres around finding strong momentum stocks that are consolidating, identifying areas where multiple support factors align, and entering during brief intraday flushes when price quickly reclaims support.
+
+decision: 
+
+## Financial Wisdom - 8abc02fb5a1dcef9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Percentage return describes the movement in price R describes that outcome relative to the trade’s original risk. The Van Tharp Institute’s explanation of risk and R multiples provides further background. Step 1: Let the Breakout Structure Define the Initial Stop The R calculation is only as useful as the initial stop behind it. Start with the chart, not the position size you want.
+
+decision: 
+
+## Financial Wisdom - 8ad858473a5e9216
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One of the most important components of my swing trading approach is the lateral consolidation pattern. This is the core breakout setup I personally trade and the same pattern I encourage members of our group to focus on. In this guide, we’ll cover: What a lateral consolidation pattern is Why it offers low-risk, high-quality breakout opportunities
+
+decision: 
+
+## Financial Wisdom - 965b1243d3fdb9cd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The realised loss can exceed the planned R because the stop price is not guaranteed. Record the actual fill and include the difference when reviewing the strategy. Can R multiples be used for short trades? Yes. The calculation is mirrored: original risk is the initial stop above entry, downward milestones are measured in R, and the reviewed stop sits above the qualifying candle’s upper wick.
+
+decision: 
+
+## Financial Wisdom - 9a5be9152be4be4b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What is a lateral consolidation pattern in trading? A lateral consolidation pattern is a period where a stock trades within a tight horizontal range after an uptrend. It reflects a temporary balance between buyers and sellers, often indicating institutional accumulation before a breakout. Why is lateral consolidation considered a low-risk setup?
+
+decision: 
+
+## Financial Wisdom - 9bb2277d6de92f10
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For example: If ADR = 5% Maximum final contraction = 10% This creates logical stop placement while maintaining attractive reward potential. The study also assumed entries occurred within approximately 5% of the breakout level, ensuring realistic execution rather than perfect hindsight. Initial stop losses generally remained below 10%, keeping risk tightly controlled. Exit Strategy
+
+decision: 
+
+## Financial Wisdom - addbc258053eba57
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Do you buy as it breaks out, or wait for it to pull back? Both choices can look sensible on a finished chart. In real time, they ask you to accept different uncertainties: a breakout may fail after you pay for confirmation, while a pullback may never arrive or may become a genuine breakdown. This guide compares Qullamaggie-style breakout entries with the pullback approach discussed by Martin Luk.
+
+decision: 
+
+## Financial Wisdom - aefe425bac7804ac
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: He tripled his account through beginner’s luck — then suffered a brutal 50% drawdown. That painful reset became the foundation for a fully systematic trading approach built on one principle: Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules.
+
+decision: 
+
+## Financial Wisdom - b870b7a2314bb81d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Why Martin Luk Focuses on Pullbacks At the core of Martin's trading philosophy is a simple principle: Risk as little as possible whilst allowing for maximum upside. This concept creates what he describes as a "parabolic relationship" between stop-loss size and reward multiples. For example: A 25% winning trade using a 3% stop produces roughly 8R.
+
+decision: 
+
+## Financial Wisdom - b8af01583ffc9b16
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price progressed through +6R while the protective stop advanced through stages S1 to S5. The example records an exit at $71.16 on 21 July 2025 after the raised stop was reached, equivalent to a 50.7% price gain before individual costs and taxes. Its purpose is not to imply that every breakout behaves this way it demonstrates how one exceptional move can remain open while protection rises in steps.
+
+decision: 
+
+## Financial Wisdom - b8eb81d80054014c
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Earnings surprises and strong earnings guidance are considered the most consistent and tradable catalysts. Where should the stop loss be placed? The stop loss is typically placed at the low of the day when entering on an opening range breakout. Can beginners trade Episodic Pivots? Yes, but success requires strict risk management and significant study of past examples.
+
+decision: 
+
+## Financial Wisdom - be380318357e0653
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When you risk 3% to make 15%, you only need to be right 17% of the time to break even. His edge is mathematical, not predictive. But there’s more. The Parabolic Stop-Loss Effect By tightening stops from 3% to 1.5% on a large winner, he multiplies risk units dramatically. 25% gain with 3% stop = ~8R 25% gain with 1.5% stop = ~16R
+
+decision: 
+
+## Financial Wisdom - c855433b2689f698
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Quick Answer: What Is the Difference Between Breakout and Pullback Trading? Breakout trading enters when price expands beyond a defined consolidation or resistance level. Pullback trading enters after temporary weakness within a strong trend reaches a planned support area and produces a recovery trigger.
+
+decision: 
+
+## Financial Wisdom - c8a5924745901260
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Built a tightening range Pulled back into support During one session, price briefly flushed lower before reclaiming both gap support and the rising 9 EMA. This allowed an entry with less than 1% risk. The stock subsequently advanced approximately 24%, producing a reward-to-risk ratio exceeding 24:1. Why These Trades Work Many traders focus on finding high win-rate systems.
+
+decision: 
+
+## Financial Wisdom - c9a39e03dda00d47
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the entry is $50 and the stop is $46, the risk is $4 per share, so $4 equals 1R. A move to $54 is +1R, $58 is +2R and $62 is +3R. A stop exit at $46 is approximately −1R before gaps, slippage, fees and currency effects. This language is associated with Van Tharp’s work on expressing profits and losses as multiples of initial risk. The useful idea is comparability.
+
+decision: 
+
+## Financial Wisdom - d039f2232514228c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That distinction matters: an extreme reading can persist or become more extreme, and a stock that has fallen sharply is not automatically cheap or ready to bounce. Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move. Position Sizing: The Difference Between Exposure and Risk
+
+decision: 
+
+## Financial Wisdom - d4db34a1761ba734
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This video breaks down the systematic* swing trading strategy of Martin Luk, the 23-year-old trader who reportedly delivered a 1358% return in the 2025 US Investing Championship after achieving 283% in 2024 We examine his complete framework: a three-scanner stock selection process, precision breakout entries with tight stop-losses, *dynamic position sizing, and adaptive exit strategies.
+
+decision: 
+
+## Financial Wisdom - d5079fced872d596
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The purpose is not to become thoughtless. It is to move routine mechanics out of the emotional debate. When the setup, entry, invalidation and size are already defined, attention can remain on whether the evidence still fits rather than on inventing a response to each price movement. Build a library of historical examples and failed examples. Replay charts without seeing the future candles.
+
+decision: 
+
+## Financial Wisdom - da951939737df156
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Profit cushion Equity curve position Case Study: GameStop 2024 Entry: $26.30 Stop: $25.47 (3% risk) Captured 54R as price exploded to $70+. Trimmed half at 12R near resistance.
+
+decision: 
+
+## Financial Wisdom - ddec34e6d4c64dcc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Short Answer: What Is Martin Luk's Trading Strategy? As described in the video, Martin focuses on liquid, volatile stocks in leading sectors. He looks for pullbacks into areas where several support levels meet, then uses a short intraday timeframe to refine his entry. Planned account risk is small relative to equity, while a strong winner is given room to develop.
+
+decision: 
+
+## Financial Wisdom - e23484e9678d83aa
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A useful way to compare trades is in R, where 1R is the initial planned risk per share. Buy at $100 with a stop at $99 and the planned risk is $1 per share. A move to $110 represents 10R before costs, assuming that entry and exit actually occur at those prices. In the video, Martin's recent approach is described as seeking entries with roughly 0.5% to 1.5% between entry and stop.
+
+decision: 
+
+## Financial Wisdom - e84ccd4c4756662d
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: It is not a contest between their returns, and neither trader should be reduced to one setup. The aim is to understand the trigger, invalidation and execution demands before choosing a trade. Watch the Financial Wisdom explanation of Martin Luk's pullback approach above. The comparison below adds the breakout perspective, historical examples, risk arithmetic and a practical decision checklist.
+
+decision: 
+
+## Financial Wisdom - f1d195348db69eae
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Horizontal Support Levels Previous highs, lows and unfilled gaps often become important areas where buyers may step back into a stock. Step 1: Find Strong Stocks Martin does not buy pullbacks in weak stocks. He specifically looks for: Strong momentum stocks Stocks up at least 30% over 1, 3 or 6 months
+
+decision: 
+
+## Financial Wisdom - f2859000fc727cb6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Why Use R Milestones Instead of Trying to Sell the Top? No rule can identify the final high consistently. A fixed profit target creates certainty about where you will exit, but it can remove the entire position before an exceptional trend develops. Waiting for an indicator reversal can preserve more of a trend, but the signal may arrive after a large amount of open profit has disappeared.
+
+decision: 
+
+## Financial Wisdom - f4fb7c94cb9901bb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Risk Management in Trading: The Foundation of Long-Term Profitability Published by FinancialWisdomTV.com Trading Education | Risk Management | Trading Strategy | Trading Psychology Further resources: Our FREE Breakout Trading Strategy E-Book The Ultimate Trading Guide – Complete Trading Guide for All Skill Levels VWAP Indicator – Maximum Trading Gains Using Price, Time & Volume
+
+decision: 
+
+## Financial Wisdom - f6be3207c76955ab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A break above a long-term descending trendline therefore becomes important because it signals: Sellers may be losing control. A structural trend change may be beginning. New buyers may be entering. A large revaluation could be starting. This puts Neumann much earlier in the move than traditional breakout traders waiting for all-time highs.
+
+decision: 
+
+## Financial Wisdom - fb5bdf3c84dfbc02
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The 90/80 Rule The exit strategy was arguably just as important as the entry. Stockopedia compared two main approaches. Fixed 12-Month Exit Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank.
+
+decision: 
+
+## Financial Wisdom - fca3e8a4d7b8e3ae
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A Practical High Tight Flag Checklist Did price rise roughly 90% to 100% within about eight weeks? Did the move begin from a credible base with sufficient liquidity? Is the pause short, shallow and close to the high? Is volatility contracting rather than expanding? Is selling volume controlled during the flag? Has price confirmed the breakout using the written candle rule?
+
+decision: 
+
+## Financial Wisdom - febd4d7160c7a6a1
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Watch the Financial Wisdom explanation of Martin Luk's pullback approach above. The comparison below adds the breakout perspective, historical examples, risk arithmetic and a practical decision checklist. Quick Answer: What Is the Difference Between Breakout and Pullback Trading? Breakout trading enters when price expands beyond a defined consolidation or resistance level.
+
+decision: 
+
+## Financial Wisdom - 2831bb87a333a6cb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: He competes in the United States Investing Championship, creates award-winning trading content and has been featured in Technical Analysis of Stocks & Commodities. Further resources: Our FREE Breakout Trading Strategy E-Book The Ultimate Trading Guide – Complete Trading Guide for All Skill Levels VWAP Indicator – Maximum Trading Gains Using Price, Time & Volume
+
+decision: 
+
+## Financial Wisdom - 2b59606f9502e702
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: His journey is not one of overnight brilliance. It began with buying GameStop at the exact parabolic high in 2021. He tripled his account through beginner’s luck — then suffered a brutal 50% drawdown.
+
+decision: 
+
+## Financial Wisdom - 2e5f89ee3f4a5823
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Planned account risk is small relative to equity, while a strong winner is given room to develop. His process also includes monitoring market breadth, reducing activity when conditions deteriorate and reviewing mistakes in a trading journal. Short setups use related concepts in reverse, but they bring additional risks and require their own exit plan. Why Entry Precision Matters
+
+decision: 
+
+## Financial Wisdom - 2e96ae4cd8aefe9f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The results were fascinating. Why Study the VCP? The Volatility Contraction Pattern, made famous by U.S. Investing Champion Mark Minervini, is one of the most respected breakout setups in momentum trading. Rather than chasing extended stocks, VCPs allow traders to identify periods where volatility contracts before expanding into a new trend. This naturally creates: Practical Checkpoint
+
+decision: 
+
+## Financial Wisdom - 34d89ac1049f019a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Selling Into Strength Trim 10–15% at 3R+ Reduce oversized positions Sell when euphoric Selling Into Weakness Trail with 9 EMA Use 21 or 50 EMA in strong trends
+
+decision: 
+
+## Financial Wisdom - 3eadbcdcd9895e38
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The pattern was popularised by U.S. Investing Champion Mark Minervini. Why are VCPs considered low-risk? They typically provide tight stop-loss placement while offering the potential for very large trends, creating attractive reward-to-risk ratios. How many VCPs were found in the study? Thirty-six clean, tradable VCPs were identified among the top 100 performing stocks over the previous 12 months.
+
+decision: 
+
+## Financial Wisdom - 47a734ceb804fb72
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Mental rehearsal makes the adverse scenario familiar before money is at risk. The trader decides what will happen if the planned exit is reached, if the market opens beyond it or if the position becomes a rapid winner. Rehearsal should remain practical.
+
+decision: 
+
+## Financial Wisdom - 4c3a5d6f008f19d3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Many professional traders prefer 1–1.5% to reduce drawdowns and improve long-term consistency. Does the lateral consolidation pattern work in all market conditions? The pattern works best in healthy or improving market environments. In weak or highly volatile markets, breakout reliability decreases and stricter filtering is required. Can this pattern be combined with other strategies? Yes.
+
+decision: 
+
+## Financial Wisdom - 5317ef62d67c3738
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Most of the strongest setups emerged during powerful bull markets, highlighting once again the importance of aligning breakout strategies with overall market direction. In this article, we examine the scanning process, entry and exit rules, real trade examples, and why mastering just one high-quality setup may be enough to build long-term trading success.
+
+decision: 
+
+## Financial Wisdom - 586f1c15c1d67ffe
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That represented almost the ideal setup: Small-cap company Large but not extreme rank jump Entry into the top decile Strong fundamental improvement Over the following year, the shares gained roughly 490%. Interestingly, the move was not a sudden speculative spike.
+
+decision: 
+
+## Financial Wisdom - 5cf19911470b52cb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 3. The pause remains near the high After the surge, price should digest the move without giving most of it back. The flag may drift sideways or slightly lower, but repeated wide bars, heavy selling and a deep retracement suggest unresolved supply rather than controlled consolidation. 4. The breakout must confirm
+
+decision: 
+
+## Financial Wisdom - 5d08f7ddeecd0061
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Is this approach suitable for beginners? The principles of planning, position sizing and journalling are broadly useful. The full method described in the video is active and includes rapid intraday decisions, short selling and potential leverage, which introduce substantial additional risks. Further Reading Educational information only.
+
+decision: 
+
+## Financial Wisdom - 6790614fa00f320c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Focus on stocks that have been consolidating for several months Stocks already in extended trends often produce weaker setups. The best EPs occur after long consolidations followed by explosive news. The entry method is simple. Wait for the opening range breakout. Traders typically use: 1-minute chart highs
+
+decision: 
+
+## Financial Wisdom - 7d17cc91dddc60f0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The distance between them is 1R. Calculate position size from the amount of account capital you are prepared to risk, then project +1R, +2R and later milestones from the fixed original risk. In the Financial Wisdom process, a completed candle close through a new milestone triggers a stop review beneath that candle’s lower wick for a long trade.
+
+decision: 
+
+## Financial Wisdom - 834e4610c738341f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When leaders expand — markets are strong. When they contract — reduce exposure. He often filters to the top 2% of names, similar to Kristjan Quallamaggie’s approach. Precision Entry Techniques Martin doesn’t blindly buy breakouts. He waits for: Tight inside days
+
+decision: 
+
+## Financial Wisdom - 90d4b4ae86c1ae62
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The broader lesson is preparation: the chart and level were identified before a fast intraday move, rather than discovered only after the rebound. 3. Pullback to anchored VWAP Anchored VWAP tracks volume-weighted price from a selected starting point, such as a significant low, a high or an earnings event. The video describes watching an intraday flush towards that level and a subsequent reclaim.
+
+decision: 
+
+## Financial Wisdom - 9211243c6f1cae71
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Institutional investors cannot accumulate positions in a single day. Large funds may need weeks or even months to build a full position. This creates persistent demand following the initial gap. That sustained buying pressure is what traders attempt to capture. In other words: The EP is not just a gap — it is the beginning of institutional accumulation. Not all EPs are equal.
+
+decision: 
+
+## Financial Wisdom - 9813cc96286262dd
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The principle is to choose the amount of account risk first, then calculate the share quantity from the entry-to-stop distance. For a long trade: Shares = planned account risk in dollars ÷ (entry price − stop price) Suppose the account holds $10,000 and the trader plans to risk 0.2%, or $20. With an entry of $100 and a stop of $99, the planned risk is $1 per share.
+
+decision: 
+
+## Financial Wisdom - 99c0ea1802b444a9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Institutional accumulation often occurs over shorter timeframes, making slightly shorter Cup and Handle formations equally tradable in modern markets. Entries followed a consistent process. Positions were opened: Within 5% of the breakout level Above the handle high Using opening range highs following gap-up breakouts where appropriate
+
+decision: 
+
+## Financial Wisdom - 9b13dd7ddd85ac8a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Reject flags that become deep, loose or wider with time. Rising volume on down days may indicate distribution rather than healthy profit-taking. A breakout that closes weakly, lacks participation or immediately falls back into the range has failed to confirm the original idea. Broader conditions matter as well.
+
+decision: 
+
+## Financial Wisdom - a26b2e280ac16fed
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A business may remain excellent while its share price forms a poor setup. A company may eventually recover after the stop is hit, yet the original trade can still have failed. Investment quality, entry quality and current risk are related but separate questions. One useful test is to ask whether you would buy the position today if you did not already own it.
+
+decision: 
+
+## Financial Wisdom - afc5c886f4049f75
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: No systematic strategy should be judged only by its winners. Carillion demonstrates why risk management matters. In January 2017, the company experienced a 12-point StockRank jump to 81. Because the researchers were also examining jumps into the 80s, the systematic framework would have generated a buy. The company later collapsed. The stock ultimately lost approximately 94%.
+
+decision: 
+
+## Financial Wisdom - 02449b3a5901e173
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Retail excitement explodes The catalyst becomes universally known Valuations become euphoric He begins looking for the exit. That philosophy can be summarised simply: Buy the emerging story. Sell the popular story.
+
+decision: 
+
+## Financial Wisdom - 05c46d74b50a244e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This distinction is more than a calming idea: it creates four questions that can be answered before an order is placed. What am I buying, and does it meet the written setup criteria? How much am I buying, based on the planned loss rather than hoped-for profit? When will I enter, and what observable event confirms the trade? When will I sell if the thesis fails, and how will a winner be managed?
+
+decision: 
+
+## Financial Wisdom - 36e1a7b677e2005a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Profit and loss belongs in a separate column. This prevents hindsight from turning every winner into a good decision and every loser into a mistake. The guide to stop-loss discipline explains why the invalidation level must be defined before emotions rise. Rule 3: Practise Until Execution Becomes Familiar Knowledge is not the same as competence.
+
+decision: 
+
+## Financial Wisdom - 551db4bf1ca9a8c9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A rank jump represents an abrupt change in how a company measures across those underlying factors. The hypothesis is straightforward. If a company’s fundamentals improve dramatically enough to push it into the top decile within a short period, the market may not immediately price in the full implications. Background and Core Ideas That lag can potentially create opportunity.
+
+decision: 
+
+## Financial Wisdom - 6f34a33115dbc521
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is a useful concept because it allows the ranking system itself to determine whether the original fundamental improvement remains intact. Rather than selling simply because 12 months have elapsed, you remain invested while the underlying score remains strong. Why the Exit Rule Matters So Much Private investors often focus almost entirely on buying. But selling is equally important.
+
+decision: 
+
+## Financial Wisdom - 78fd74668b63d552
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is an important lesson. Conviction should never become blindness. If the facts change, the trade changes. Knowing When to Sell One of the most interesting elements of Neumann’s methodology is his willingness to sell when the story reaches the mainstream. Many investors become most enthusiastic precisely when an investment has become widely popular. Neumann often thinks differently.
+
+decision: 
+
+## Financial Wisdom - c940086dbefafed7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The company later collapsed. The stock ultimately lost approximately 94%. This is precisely why the exit rule matters. As Carillion's financial condition deteriorated, its StockRank began falling. The systematic strategy would have exited once the ranking dropped below the predetermined threshold, long before the final collapse.
+
+decision: 
+
+## Financial Wisdom - cac62b75499e33d7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Rule 1: Focus on the Four Things You Can Control Market direction, news, gaps and the outcome of one trade are outside the trader’s control. Selection, size, entry and exit are not. This distinction is more than a calming idea: it creates four questions that can be answered before an order is placed. What am I buying, and does it meet the written setup criteria?
+
+decision: 
+
+## Financial Wisdom - d614e3f343c51e61
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 7. Monitor the Story The catalyst can evolve. Continue researching after buying. How Neumann’s Strategy Differs From My Own There are aspects of Jeffrey Neumann’s approach that I find fascinating, particularly the focus on emerging themes and technical inflection points. However, his methodology requires substantial research, frequent monitoring, and often aggressive concentration.
 
 decision: 
 
@@ -27762,6 +29202,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - c45c919d8921cac8
+- confidence: 0.85
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: daily
+- quote: 如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性 例如日内低点、前低、未回补 FVG 或更高周期目标位 六、一个 ICT 做空模型案例 假设 EUR/USD 在伦敦盘前形成明显前高 市场上方堆积了买方流动性
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 4925265ac5591302
 - confidence: 0.6
 - testability: partly_testable
@@ -27771,12 +29220,66 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 590997950a3aeed7
+- confidence: 0.6
+- testability: partly_testable
+- assets: CL, TLT
+- timeframe: daily
+- quote: 4. 在FVG或Order Block附近执行 当方向、流动性和结构都对齐后 入场区域可以重点关注： Fair Value Gap（FVG） Order Block（订单块） Breaker Block
+
+decision: 
+
+## Laofeng Trading - 1459b18401485cfe
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ, ES
+- timeframe: -
+- quote: 提前标出订单块、FVG、OTE及未完成流动性 等待结构确认：滞后者进入有利位置后 切换到执行周期 等待MSS与位移或回踩确认 预先写好风险：进场前确定止损、第一目标、失效条件和单笔风险 没有清晰目标时不交易 这六步的顺序不能颠倒
+
+decision: 
+
+## Laofeng Trading - 2cb2ab9785d1f83b
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 真正考验耐心的是下一步 价格上破后 我不把第一段上涨当作入场信号 而是等它回到被突破的短期高点附近 到位之后 再切到事先选定的低周期 观察看涨 MSS、CISD 或模型预先规定的其他确认
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 2cbef4b7de99db8e
 - confidence: 0.55
 - testability: partly_testable
 - assets: -
 - timeframe: 15m
 - quote: 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了
+
+decision: 
+
+## Laofeng Trading - 3846911f20c00cf9
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ, ES
+- timeframe: -
+- quote: 或新闻让原本的区间环境失效 没有必要为了证明模型有效而持有失效交易 八、最容易犯的六个错误 把背离当入场：背离只告诉你先看谁 不告诉你现在就买或卖 把最弱市场直接当空头：滞后市场可能只是等待更好的折价 不代表趋势一定向下
+
+decision: 
+
+## Laofeng Trading - 5740f72b56bf4ded
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 我会记下这五件事 背景：高周期当时是连续上行、连续下行 还是区间 关键结构：哪个短期高点或低点是进场前就标出的 破位标准是什么 回踩：价格有没有回到观察区 还是我在追第一段位移
+
+decision: 
+
+## Laofeng Trading - 5fba70461dd1a1d1
+- confidence: 0.55
+- testability: partly_testable
+- assets: PM
+- timeframe: 1h
+- quote: 并出现向上位移或有效拒绝 止损可以放在确认前最近的摆动低点下方 或最后一小时区间低点下方 目标先看最近的买方流动性 再考虑 PM 高点或前一摆动高点 部分交易者会用最后一小时区间投影、-0.5 扩展或日内区间的 0.125 八分位作为辅助目标 这些比例必须经过自己的历史测试
 
 decision: 
 
@@ -27795,6 +29298,15 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: 先关注一下这个位置 在这个5分钟的F1机价格被拒 但是下方采到了0.5的位置 这个时候我们需要等一个结构拷换 现在已经到了第一个 我想要去寻找空担的位置 这是5分钟的F1机 我也要看他们价 小直损的话 可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些
+
+decision: 
+
+## Laofeng Trading - 93d3e48c836b148f
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ, ES
+- timeframe: -
+- quote: 或领先市场已经走到而滞后市场还没有完成的位置 止损则要放在交易假设失效的位置 而不是固定几个点 看涨交易如果价格跌破导致入场的结构低点 看跌交易如果价格突破结构高点 都说明市场不再按照原来的追赶逻辑运行 单笔风险应根据品种波动、止损距离和账户承受能力反推仓位
 
 decision: 
 
@@ -27825,12 +29337,66 @@ decision:
 
 decision: 
 
+## Laofeng Trading - da0e2dafa9caebf8
+- confidence: 0.55
+- testability: partly_testable
+- assets: PM
+- timeframe: 5m
+- quote: 如果价格在溢价区域扫过上方高点后 5 分钟结构向下转变 等待向下位移 再把 PM 低点或相对等低点设为第一目标 如果价格没有形成位移 只是在区间中来回震荡 就把结果记为“无交易”
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - e22ae718f8c72ebd
 - confidence: 0.55
 - testability: partly_testable
 - assets: -
 - timeframe: 15m
 - quote: 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG 所以目前我关注的位置是这个28分72 高点 如果开盘以后 价格拿到这个高点 到达上方50公里的F1G 这个位置 拿掉五页开盘价 那么在这个位置呢 这是我第一个想法去寻找 做空的位置 目标是压盘低点 这里的压盘低点 28187 开盘以后呢 我们首先要关注五页开盘价 这个位置 看看价格率先是上行还是下行 那么现在已经拿掉了28272 这个25分钟的高点 期待的是加格能下系 好 现在呢 刚刚开盘
+
+decision: 
+
+## Laofeng Trading - f247428b7e1d241a
+- confidence: 0.55
+- testability: partly_testable
+- assets: PM
+- timeframe: 5m
+- quote: 上方能看见相对等高点、PM 高点或前一个摆动高点等买方流动性 5 分钟结构向上转变 并出现向上位移或有效拒绝 止损可以放在确认前最近的摆动低点下方 或最后一小时区间低点下方 目标先看最近的买方流动性 再考虑 PM 高点或前一摆动高点
+
+decision: 
+
+## Laofeng Trading - f730824244ac9245
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 成为我观察的 Key Low 真正考验耐心的是下一步 价格上破后 我不把第一段上涨当作入场信号 而是等它回到被突破的短期高点附近 到位之后 再切到事先选定的低周期
+
+decision: 
+
+## Laofeng Trading - 0617a234e9641e93
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 也不要求每天都交易 如果你准备练这个模型 先别急着加更多指标 把摆动点、破位口径、回踩区域、确认信号、止损和放弃条件写成一张清单 逐根K线回测 等规则在样本里讲得通 再考虑小风险执行
+
+decision: 
+
+## Laofeng Trading - c0201cd5e1cc9127
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 500而增加手数、放宽止损 可能会让账户更快接近最大回撤 对于ICT、SMC、价格行为或订单流交易者 更合理的做法是先固定单笔风险 再根据盈利日和出金周期安排提款 而不是反过来为了出金上限改变交易系统 六、Flex和Daily应该怎么选
+
+decision: 
+
+## Laofeng Trading - 18b6f51fc20a3961
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 我先看这段价格变化有没有拿掉一处关键的短期结构 结构给出方向证据以后 我才等回踩和低周期确认 这个顺序很重要：ATM不是追突破的口令 而是把方向判断和入场判断拆开的方法 很多人会把急涨当成看多理由 把急跌当成看空理由
 
 decision: 
 
@@ -27843,12 +29409,246 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 52e88f7fa06d074e
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 1. 你的策略有较大日内浮动 如果你做的是 ICT、流动性扫单、MSS、FVG、Order Block 这类交易 有时候入场后会经历较明显的盘中回撤 只要你对 EOD 风险有控制 Select 没有 Daily Loss Limit 的特性会更舒服 2.
+
+decision: 
+
+## Laofeng Trading - 1cbf7af80a344953
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 日线或4小时图是否接近关键流动性 前高、前低、亚洲盘高低点、周高低点在哪里 当前价格是在Premium还是Discount 今天更适合做多、做空 还是观望 这一步的目的不是预测市场 而是建立一个交易背景
+
+decision: 
+
+## Laofeng Trading - 1dcf70f5ff9b872c
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Growth Evaluation 最大卖点之一就是：没有一致性规则 因此理论上可以在 1 个交易日内达到 Profit Target 并通过考核 比如 50K Growth 账户 Profit Target 是 3 000 美元 如果你在一天内做到目标 并且没有触发 Daily Loss Limit 或 Trailing Max Drawdown
+
+decision: 
+
+## Laofeng Trading - 38969e56b1dbebd0
+- confidence: 0.4
+- testability: partly_testable
+- assets: PM
+- timeframe: 1h
+- quote: 而是四个条件的叠加 时间：价格进入纽约 15:50–16:00 的最后十分钟窗口 区间：日内区间、PM 区间和最后一小时区间已经提前标出 位置：做空更关注日内或最后一小时区间的溢价 做多更关注折价 确认与目标：5 分钟市场结构转变（MSS）配合位移或拒绝 并且前方存在清晰的买方或卖方流动性
+
+decision: 
+
+## Laofeng Trading - bf9300ce2a369ebf
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 可以把一天的交易压缩成一个更清晰的流程 1. 交易前：先做方向判断 不要一打开图表就找入场 先从高周期开始看： 日线或4小时图是否接近关键流动性 前高、前低、亚洲盘高低点、周高低点在哪里
+
+decision: 
+
+## Laofeng Trading - 6d4caf09d7ff7b4f
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 不适合急着购买：你的策略依赖隔夜持仓、周末持仓、第三方信号复制、极端新闻押注、无限加仓或无法稳定控制单日风险 无论选哪条产品线 真正应该比较的不是“账户名义规模有多大” 而是：你的单笔风险能否在 Daily Loss 和 EOD 回撤内留出足够缓冲 策略在扣除手续费后是否仍然有正期望 以及你能否持续交易到符合出金条件 而不是只完成一次盈利目标
+
+decision: 
+
+## Laofeng Trading - ea8c0b271d526f0d
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Daily 的“无日亏损限额”并不等于可以无限承受亏损 5% 追踪底线仍会约束账户 它的日奖励也不是一有盈利就能提现：资金账户须先保留相当于初始账户规模 4% 的缓冲 单次日奖励申请有 3% 的账户规模上限 从第二个奖励周期开始还要先产生至少 1% 的新增盈利 Classic 的 10% 静态底线更容易事先计算 Direct 省时间
+
+decision: 
+
+## Laofeng Trading - 2c85cbc49d8c1f19
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 可以继续阅读站内的 FTMO 最大账户亏损限制详解 对 Futures 来说 最稳妥的做法是每天开盘前先计算当日允许承受的风险 再根据止损距离反推合约数量 而不是等平台提醒接近红线后才减仓 五、合约上限、Scaling 和可以交易的市场 评估阶段：50K、100K、150K 的最大合约分别为 5、10、15
+
+decision: 
+
+## Laofeng Trading - 3604a31fa925cf1d
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: LAOF优惠后 50K账户只需$60.30 第一次尝试FundedNext Futures时 入场成本相对容易控制 不喜欢Daily Loss Limit的人 Flex的交易安排更自由 但前提是你有自己的每日停手规则
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 4e5a29113799410a
 - confidence: 0.3
 - testability: partly_testable
 - assets: QQQ
 - timeframe: -
 - quote: 也可以 到了第一个目标位 所以我到了第一个目标位 我直接把职存就拉下来了 第二个目标位就也到了 这单就结束了 这个短单短单 因为目前人体的结构呢 我们看数据分图的话 整体的结构是看涨的 下方盘着拿低点 向上突破 那么这里是一个舒服中看涨的分析 这是一个看涨结构的位置 所以就在这里就离场
+
+decision: 
+
+## Laofeng Trading - 557bb97f323bc6a9
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 尤其是习惯使用 Micro、希望通过交易日分散盈利、并且能够提前规划 Daily 或 Flex 出金路径的人 匹配度会更高 相反 如果你还在测试策略、经常移动止损、喜欢用一笔大仓位搏目标 或者无法接受评估失败后没有 Reset 那么这个账户并不一定适合 $349的门槛不高
+
+decision: 
+
+## Laofeng Trading - 5a1605bf7044021f
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 而不是只写“看涨”或“看跌” 等待 5 分钟结构转变 并确认位移或拒绝 没有确认就不进场 止损位置、单笔风险和最晚管理时间已经提前确定 如果新闻、波动或平台执行条件不适合 允许自己跳过当天的 MOC
+
+decision: 
+
+## Laofeng Trading - 6540a9dbbc5c44eb
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 评估阶段可以使用完整的 16 Mini 或160 Micro 但我不建议因为规则给了上限就直接使用满仓 对于多数交易者 先用 Micro 把单笔风险、日内最大亏损和交易次数固定下来 更容易把评估做完 通过后怎么选：Daily还是Flex 通过评估后才选择资金账户的出金政策
+
+decision: 
+
+## Laofeng Trading - 66f5ccc651895207
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ, ES
+- timeframe: -
+- quote: ICT Sick Sister策略是一种相关市场比较方法 核心是找出NQ、ES与YM中没有跟上其他两个市场的滞后者 它不是看到背离就立即反向交易 而是先判断市场环境 再等滞后者回到折价或溢价的有利位置 由市场结构转变确认
+
+decision: 
+
+## Laofeng Trading - 71b91c17ecf2c6bf
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 如果你正在寻找更大名义规模、又希望在通过评估后选择 Daily 或 Flex 出金路径 这次 Forge 限量发售确实值得认真看一遍 不过 300K 也意味着更大的仓位诱惑和更高的执行压力 不能把账户规模直接当成可以随意承受的真实亏损额度 Tradeify 300K Select v2 限量入口 当前展示价：$349｜优惠码：LAOFENG
+
+decision: 
+
+## Laofeng Trading - 7debf6f63f9a8966
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 价格变化往往比较快 更稳妥的做法是给自己设置低于官方限制的个人最大亏损线 不要把全部风险额度当成当天可以使用的交易预算 单笔交易风险保持稳定 每天提前设定最大亏损 连续亏损后停止交易 接近目标时不要突然加仓
+
+decision: 
+
+## Laofeng Trading - 851fa73997380a94
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 它需要先完成 Evaluation 设有 Daily Loss Limit 并在 Sim Funded 阶段采用一致性要求 它通常适合希望降低入场成本、交易节奏稳定、能够严格执行每日止损的交易者 需要完成 Evaluation 账户为一次性购买 不按月续费
+
+decision: 
+
+## Laofeng Trading - 8d9da0c7304e7ae8
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ, ES, DIA
+- timeframe: -
+- quote: 而第三个市场没有跟上 第三个市场就成为需要重点观察的滞后者 经典比较对象是纳斯达克期货NQ、标普500期货ES和道琼斯期货YM 比如ES和YM都突破前高 NQ却没有完成同样的上行目标 NQ就是当前的Sick Sister 这里的重点不是把NQ简单定义为弱势
+
+decision: 
+
+## Laofeng Trading - b028479112cacdc1
+- confidence: 0.3
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 假设 EUR/USD 在伦敦盘前形成明显前高 市场上方堆积了买方流动性 伦敦开盘后 价格快速突破前高 吸引突破交易者追多 同时触发空头止损 但突破后价格没有继续上行
+
+decision: 
+
+## Laofeng Trading - c744c71b31f9458e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 偏多思路：下午创新低后出现向上的结构转变 偏多场景与之相反：市场前半段偏弱 13:30 之后形成新的日内低点 随后 5 分钟级别向上突破短线结构 这个低点有机会成为当天低点参考 价格可能从日内区间的折价区域向上寻找买方流动性 同样
+
+decision: 
+
+## Laofeng Trading - d56b84a7b58bb7ef
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 例如 Elite Access 50K 复制到 Elite Access 50K 不能把 Elite Access 与 Elite Daily、Ignite 等不同计划混在同一复制组 也不能把 25K、50K、100K 等不同规模账户混合复制 复制软件的下单数量、止损、延迟和断线问题 需要交易者自己检查和承担 多账户复制最大的好处是可以把同一套策略扩展到更多账户 最大的风险则是亏损也会同步扩展
+
+decision: 
+
+## Laofeng Trading - dd0b763064c8f66e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 它没有一致性规则 但设有每日亏损限制 因此交易计划必须围绕单日风险上限制定 这类账户更适合每天交易次数和仓位相对稳定、能够严格执行单日止损、不希望计算一致性比例 并且重视奖励申请频率的交易者 账户还涉及 Buffer 机制 申请奖励前应确认当前账户是否满足最新条件
+
+decision: 
+
+## Laofeng Trading - e56d419bd2a93ca0
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ, ES
+- timeframe: -
+- quote: 依然要求交易者具备清晰的风险管理能力 The5ers Futures适合哪些交易者 习惯交易NQ、ES等期货品种 能够控制单笔交易风险 不依赖单笔大盈利 可以接受40%一致性要求 希望使用Micro合约精细管理仓位
+
+decision: 
+
+## Laofeng Trading - 5e4cb3a750ef5ae7
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 未支付的盈利不能再申请奖励 连续 30 天不交易也可能导致账户关闭 资金账户与 Live Program 在相关高影响力新闻公布前后各 5 分钟 不能开仓、平仓或修改相关品种订单 考核阶段适用规则不同 奖励申请至少 100 美元 需完成身份验证
+
+decision: 
+
+## Laofeng Trading - 9040055612c33931
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 它把图表分析分成两件事：先看高周期的摆动结构有没有改变 再等低周期给出可执行的确认 这样做 是为了不把“方向可能转了”误当成“现在必须入场” 我会先固定分析周期 本文用60分钟图说明高周期结构 再用15分钟或5分钟图举例说明确认
+
+decision: 
+
+## Laofeng Trading - e92dd25755206d48
+- confidence: 0.25
+- testability: partly_testable
+- assets: ES, NQ, GC, CL
+- timeframe: -
+- quote: 可交易 ES、NQ、GC、CL 及对应的微型合约 总持仓上限为 1 张迷你合约或 10 张微型合约 不是每个品种各 1 张 每场结束时系统会自动平仓 盈亏计入本场结果 一场的余额和亏损不会带到下一场 因此
+
+decision: 
+
+## Laofeng Trading - 109ade55b3639208
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我会在下单前确定 止损不是画图的最后一步 而是检验这笔判断有没有清楚边界 我会先找回踩期间形成的低周期摆动失效点 若模型允许 也可以把高周期 Key Low 或 Key High 作为更宽的结构参考 两种放法的风险距离不同
 
 decision: 
 
@@ -27861,6 +29661,60 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 13ba67411d4a18a1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 交易日内的浮动权益变化也可能影响回撤线 风险控制上 最好不要把 $1 000 当作可以完全使用的止损空间 应为滑点、手续费和行情波动预留余量 3. 最少交易日：5 天
+
+decision: 
+
+## Laofeng Trading - 15c7191d2784962c
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 止损应该放在交易逻辑失效的位置 而不是随便放几个点 如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性 例如日内低点、前低、未回补 FVG 或更高周期目标位 六、一个 ICT 做空模型案例
+
+decision: 
+
+## Laofeng Trading - 1a2092a8aea45cc8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 盈利目标：$1 500 账户需要达到 $1 500 Profit Target 以 $25 000 名义账户计算 目标相当于账户规模的 6%
+
+decision: 
+
+## Laofeng Trading - 221190cdaab32825
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Tradeify 2026年8月活动入口 优惠代码：LAOFENG｜官方显示截止：2026年8月31日 11:59PM EST Prop Firm 考核不保证盈利 不要因为折扣提高仓位或购买超出预算的账户 本文仅用于规则介绍和交易教育 不构成个性化投资建议或收益承诺
+
+decision: 
+
+## Laofeng Trading - 277d019259773d54
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Select 至少 3 天 Tradeify 官方说明里 Growth Evaluation 最大卖点之一就是：没有一致性规则 因此理论上可以在 1 个交易日内达到 Profit Target 并通过考核 比如 50K Growth 账户 Profit Target 是 3 000 美元
+
+decision: 
+
+## Laofeng Trading - 278ddf754836314d
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 可以获得什么 会员专享实盘直播：在 Discord 观看实盘直播 结合真实交易 讲解入场思路、止损止盈和风险管理 会员专享视频：继续学习交易策略、回测与实战经验 会员专用群组：交流市场结构、交易计划和执行后的复盘 每日盘前交易计划：梳理重点价位、关注方向与潜在交易机会
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 580ecd6829ca9e6b
 - confidence: 0.2
 - testability: not_testable
@@ -27870,12 +29724,507 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 5e3e800a5d1d39f7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对已经用微型合约稳定执行、单日风险预算明确的人 10K带DLL版可以用较低购买成本检验流程 25K提供更大的绝对回撤空间 如果你的正常单笔止损已经接近500美元 就不应因为10K便宜而硬套进去 我不会因为合约上限翻倍就建议加倍仓位 比如MNQ每点每手约2美元
+
+decision: 
+
+## Laofeng Trading - 7e3725219c7dc8eb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 真正的风险空间只有$1 500 如果仓位太大 几次正常止损就可能让账户陷入被动 如果是第一次尝试 我更建议先从一个50K账户开始 熟悉平台、回撤和Performance Reward规则以后
+
+decision: 
+
+## Laofeng Trading - 8948703eeb881aac
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 阻力位上方的止损 整数位附近的挂单区域 短周期结构高低点 很多新手看到价格突破前高 就会认为行情要继续上涨 看到跌破前低 就认为行情要继续下跌
+
+decision: 
+
+## Laofeng Trading - 96fa9b8caf125d15
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 并用结构和流动性确认是否值得参与 真正需要训练的不是记住一个新名词 而是把比较、位置、确认、目标和风险按固定顺序执行 只要背离出现就下单 得到的往往只是随机结果 当市场环境、价格位置和未完成流动性同时成立时 Sick Sister才有机会成为一套可复盘的交易模型
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 984f65364c303f23
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 下移动到这个这个短期的高点 然后如果价格突破这个低点的话 我会把直损放到B的位置 当然现在直损已经很小了 直损已经很小了 也就是20个点 现在我把它拉到B的位置 我们第一个目标位是这里 这个低点 一几部分也就是28190 28190应该是第一个名位 如果能够到第一目标的话 那么这里呢 我们可以获得大约有 7个多个点 好 第一个目标已经到了 可以在这里 指引50% 然后剩余的呢 希望在这个28141去指引 下个拿掉低点
+
+decision: 
+
+## Laofeng Trading - 98b2f5941c7ae421
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 再看低周期反应 6. 设置止损和目标 止损应该放在交易逻辑失效的位置 而不是随便放几个点 如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方
+
+decision: 
+
+## Laofeng Trading - 9f5d60c4bd2c2067
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 帮你判断它是否适合自己的交易节奏 以及是否值得专门开一张账户 先说结论：FNL:003 的吸引力是免挑战、当天开始和日终追踪回撤 它并不是一张可以随意放大仓位的“简单账户” 如果你能稳定地把利润分布在多个交易日 并接受账户最多完成 5 次提款后结束 这个方案才有研究价值
+
+decision: 
+
+## Laofeng Trading - a59ded43bc533779
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 实盘前的ICT策略检查清单 今天的方向偏见和关键流动性是否提前写下 模型需要的扫流动性、位移和MSS是否真的已经完成 我是在计划位置入场 还是因为害怕错过而追价 止损是否放在结构失效点 仓位是否按固定风险计算
+
+decision: 
+
+## Laofeng Trading - b0c32e590fc904b5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 20% 出金一致性和 6% 追踪亏损不能只看标题就忽略 如果你还在比较 CFD Prop Firm 的考核模式 可以结合站内的 FTMO 一阶段考核规则 和 选择 Prop Firm 前应检查的问题 一起看 尤其要先算清每笔风险与最大亏损底线的关系 再决定账户大小 注册前 这几条边界要先看清
+
+decision: 
+
+## Laofeng Trading - b73b0fce6c033ce8
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 如果回测本来就显示可能连续亏损五到七笔 实盘出现同样的序列并不能单独证明策略失效 从回测到实盘的五步过渡法 写出模型：明确方向偏见、流动性、位置、确认、入场触发、止损、目标和不交易条件 逐根K线回测：隐藏未来走势 一根一根向前推进 记录所有符合规则的案例
+
+decision: 
+
+## Laofeng Trading - bfdeb77f07c934d2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 值得与自己原定预算比较 但25K、50K指的是账户名义规模 不是可以亏损的金额 如果策略的正常止损和日内波动已经不适合25K 就不该因为25K折扣更深而勉强选择 如果已有账户正在交易 黑五优惠也不会降低旧账户的利润目标、放宽回撤或改变原有出金条件
+
+decision: 
+
+## Laofeng Trading - c1b6744df415882b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也更适合测试策略和执行纪律 能够交易更大仓位 不代表必须使用最大仓位 真正重要的是仓位大小要和止损距离、账户限制以及自己的交易计划匹配 $59一次性费用值得吗 The5ers Futures 25K的评估费用为一次性 $59 没有月费
+
+decision: 
+
+## Laofeng Trading - ce2b9afa7f5d56d4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你需要先完成一次利润目标 进入模拟资金账户 再按照出金条件申请提取收益 2.0的主要变化集中在仓位空间、低档账户的考核目标 以及交易者实际拿到的出金比例 10K和25K的目标都降低了20% 50K目标没有下降
+
+decision: 
+
+## Laofeng Trading - db17e556682b78f6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 为了凑够$2 500、$3 500或$4 500而增加手数、放宽止损 可能会让账户更快接近最大回撤 对于ICT、SMC、价格行为或订单流交易者 更合理的做法是先固定单笔风险
+
+decision: 
+
+## Laofeng Trading - e01bcfea875e8f67
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 通过老冯专属入口 优惠码：LAOFENG 先说结论：如果你的交易系统本来就适合稳定复制到多个同规格账户 这次活动的核心优势是入场价格低、账户数量上限高 而且通过考核后才进入激活付费环节 如果你只是因为“20个账户”就想突然放大仓位 那反而容易把一次错误同时复制到所有账户
+
+decision: 
+
+## Laofeng Trading - 07163ef4060d8e6c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 活动围绕 2 000 000 美元现金奖池展开 账户的回撤、每日亏损限制、仓位、交易时段、出金条件和费用不会因为活动改变 每日奖励与前三名加奖是否叠加、前三名按每日还是整个活动周期结算 以及领奖步骤 以 Lucid Trading 后续完整活动条款为准
+
+decision: 
+
+## Laofeng Trading - 12f6ad986e33ca7e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最短 1 天可以完成考核 通过后支付激活费用 同时提供买一送一和最多 20 个账户复制交易的活动权益 它更适合已经有稳定交易计划、能够控制单笔风险 并且确实需要多账户复制的交易者 对于没有经过测试就直接购买大量账户的人 20 个账户只会把风险和成本一起放大
+
+decision: 
+
+## Laofeng Trading - 151af1e59e1f91cb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 忽略市场环境：强趋势和重大波动阶段的相关性差异 可能是新的基本面分化 追在回补之后：如果滞后者已经快速追上目标 再入场通常已经失去原来的价格优势 不断重画参照点：为了让图表符合预期而修改高低点 会让复盘失去可重复性 没有明确的流动性目标：不知道价格要去哪里
+
+decision: 
+
+## Laofeng Trading - 187b2eab585295ab
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 评估重置：300K账户任何阶段都不提供 Reset 这里的 300K 是名义资金规模 真正决定账户生存空间的仍然是回撤和日亏损限制 看到大账户数字就突然放大仓位 是最容易把低成本评估变成高风险交易的做法 $349买到的是什么 为什么要抓紧
+
+decision: 
+
+## Laofeng Trading - 22a15b41c04381ad
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 哪一侧存在明显流动性 价格是否已经扫掉流动性 扫流动性后是否出现 MSS 回调位置是否合理 止损放在哪里才代表逻辑失效 目标位置是否有足够空间 如果你能围绕这些问题制定交易计划
+
+decision: 
+
+## Laofeng Trading - 260573d9d9c256ad
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 先从合适的账户规模开始 严格按规则交易 把它当成一次检验自己交易系统和执行力的机会 优惠价格降低了入场门槛 但真正能不能走得远 还是取决于你的风控、纪律和复盘能力
+
+decision: 
+
+## Laofeng Trading - 2c8db940260f8db5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 往往会让一次判断失误直接影响账户结果 买一送一与20账户复制交易 应该怎么理解 当前活动页面同时出现了 “Buy 1 Get 1 FREE” 和 “Copy trade up to 20 accounts” 简单说 就是活动期间购买符合条件的 Elite Access 账户
+
+decision: 
+
+## Laofeng Trading - 2e1e607e2525ba20
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Prop Firm 考核不保证盈利 也不构成投资建议 请只使用能够承受损失的预算 不要因为折扣而增加仓位或购买超出计划的账户
+
+decision: 
+
+## Laofeng Trading - 2f0a84e93a9b123c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最大亏损：25K 账户的最大亏损为 $1 000 交易者需要把滑点、手续费和快速行情纳入风险预算 不能把全部回撤额度当成可用止损空间 一致性：50% 一致性要求意味着单个交易日的盈利不能占最终总盈利的过高比例 即使某一天表现突出 也应继续交易
+
+decision: 
+
+## Laofeng Trading - 376d0c51d0f73d2c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 两者都要比较相关市场的高点和低点 因此经常被放在一起讨论 但交易假设并不完全相同： SMT Divergence：重点是市场之间没有确认 常被用来寻找潜在反转或方向减弱的线索 Sick Sister：重点是找出暂时落后的那个市场 并预期它在重新定价后补上与其他市场之间的差距
+
+decision: 
+
+## Laofeng Trading - 3a420b541e2f5b18
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 多账户复制最大的好处是可以把同一套策略扩展到更多账户 最大的风险则是亏损也会同步扩展 建议先用较小风险测试复制设置 确认每个账户的合约数量、止损距离和成交状态一致 再考虑扩大账户数量 这次活动真正需要计算的成本 只看 $39 会低估总成本
+
+decision: 
+
+## Laofeng Trading - 449b5ebe18cc9f03
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Payout Buffer：无 最少申请出金交易日：1 天 最低出金申请：$250 仓位上限：2 个合约或 20 个微型合约 没有 payout buffer 是什么意思 官网将 QuickPay 描述为没有首笔出金前的 buffer 也就是不需要先额外赚出一段安全垫才可以申请
+
+decision: 
+
+## Laofeng Trading - 4adfbb79742ab24d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它更适合已经有明确日内交易计划、能够控制仓位和单日风险的交易者 $45 的成本较低 但 $1 000 盘中追踪回撤和 30% 一致性要求仍然会限制高频加仓、重仓搏一把和单日冲目标的做法 如果你的策略需要持仓过夜 或者依赖官网不允许的产品与交易时段 那么 25K QuickPay 可能并不合适
+
+decision: 
+
+## Laofeng Trading - 56a700970f96b2f5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 000 美元 不代表你能承受 300 000 美元亏损 真正决定账户能否存活的是亏损限制、一致性和仓位管理 盈利目标：$14 000 最大亏损与日亏损：分别为 $8
+
+decision: 
+
+## Laofeng Trading - 672ca6205e3436a0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 评估日亏损限制：$4 000 评估一致性：40% 评估最大仓位：16张 Mini 或160张 Micro 评估重置：没有 Reset 失败后只能重新购买 激活费用：通过并激活资金账户后
+
+decision: 
+
+## Laofeng Trading - 6b534b4c5404324c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 刺破前低后快速收回 新闻数据推动价格先诱多或诱空 这类动作通常是市场重新定价前的“清洗” 新手看到突破就追 成熟交易者会先观察：这是真突破 还是流动性扫单 3.
+
+decision: 
+
+## Laofeng Trading - 6e4e303b83f958e7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 以及最多 4 个迷你合约或 40 个微型合约 这些数字只是账户规则指标 不代表交易者可以承受同等金额的真实风险 Prop Firm 账户通常有明确的回撤、日亏损和仓位限制 折扣也不会让考核自动变得更容易 下单前应根据自己的策略、胜率、仓位和风险预算做决定 Tradeify 本次活动账户价格参考
+
+decision: 
+
+## Laofeng Trading - 6e89ee6d068842f6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 却未必适合需要较大盘中波动空间的策略 Lucid Trading DLL On 值得买吗 老冯的判断 如果你的单笔风险、日最大亏损和常用仓位原本就低于该账户 DLL 且已经理解资金账户的缓冲与出金门槛 这次折扣值得比较 尤其是本来准备买 LucidFlex 或 LucidPro 的人
+
+decision: 
+
+## Laofeng Trading - 7efd82a78ce77efa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对照回测和实盘有没有执行成同一个模型 我对 ICT ATM 模型的结论 我把 ATM 用作一个先判断、后等待的流程：读高周期摆动 确认短期结构被反向突破 标记 Key High 或 Key Low 等价格回踩 再用低周期条件决定是否行动
+
+decision: 
+
+## Laofeng Trading - 980acdcbc256d7a7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而是市场在获取流动性 比如价格快速突破前高 会触发空头止损买单 也会吸引突破交易者追多 此时市场上方出现大量买单 反而可能给大资金提供卖出的成交条件 于是你经常会看到：价格刚突破前高
+
+decision: 
+
+## Laofeng Trading - 996b52aa21842359
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Funded 阶段与 Scaling Plan 进入 funded 阶段后 可交易仓位通常会根据 simulated profit 分层增加 25K funded 账户在较低盈利区间可能先从较小仓位开始 随着盈利累积才逐步提高合约上限 出金导致 simulated balance 下降时 仓位层级也可能随之调整
+
+decision: 
+
+## Laofeng Trading - 9a963a87594d147d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 把急跌当成看空理由 但单看一段位移 判断还不够 我用 ATM 时会先看高周期怎样走、哪个摆动点被突破、突破后价格有没有回到观察区 最后才问低周期是否支持原来的想法 下面我按这个顺序把模型讲清楚 我怎样理解 ICT ATM 模型
+
+decision: 
+
+## Laofeng Trading - 9caed0d584e09242
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 000 模拟资金账户 不需要挑战阶段或盈利目标 它属于 FundedNext Futures 方案 真正门槛不在入场 而在 $2 000 最大亏损、$2 100 缓冲、20% 永久一致性和单次提款上限
+
+decision: 
+
+## Laofeng Trading - 9da37080bc544b17
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 交易前要以平台当天的时间提示为准 七、必须避开的禁用交易行为 利用平台、行情数据、延迟或模拟环境错误进行套利、操纵或技术性获利 在自己的不同账户、不同公司账户之间建立相反方向的对冲仓位 包括对相关合约进行实质上的风险抵消 复制其他交易者、第三方信号、Master 账户或复制服务的交易 自己名下账户之间的复制
+
+decision: 
+
+## Laofeng Trading - ab550aae4499c319
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果我等的信号没出现 这笔就没有满足条件 多头想法的失效条件也要预先写好 如果回踩持续走弱 或价格破坏了支撑这笔计划的摆动结构 我会重新评估 而不是因为已经看多就把失效点不断往下挪
+
+decision: 
+
+## Laofeng Trading - b5e6a6a437dc8fe3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 若模型允许 也可以把高周期 Key Low 或 Key High 作为更宽的结构参考 两种放法的风险距离不同 仓位必须跟着止损距离计算 不能先定仓位再硬挤止损 目标我会看下一处相关高点或低点附近的流动性 再与结构止损距离比较
+
+decision: 
+
+## Laofeng Trading - be9672b03e864659
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它是一种条件化的交易假设 不是价格回归保证 相关性可能因为趋势、新闻和市场结构变化而失效 所以止损和放弃交易的条件必须提前写好 结语：滞后者只是候选 不是信号 ICT Sick Sister的思路可以浓缩成一句话：先用相关市场比较找出没有跟上的那个
+
+decision: 
+
+## Laofeng Trading - cbffeea96de3e2b8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对MNQ、MES交易者来说 小仓位稳定完成考核通常更加现实 有固定交易系统的人 如果你有明确的入场、止损和停手规则 Flex相对简单的结构会比较好执行 还没有固定系统的人 可以参考本站的ICT交易策略入门
+
+decision: 
+
+## Laofeng Trading - cdb72e02d68de0c9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: $367 40% 一致性、至少 3 个交易日 评估不可 Reset 50K Growth：$87 入场 但要守住日内亏损线 50K Growth 的常规一次性评估价格为 $145 40% 活动优惠后是 $87
+
+decision: 
+
+## Laofeng Trading - d7ed60e62eee918e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 原有账户仍按原套餐执行 六种价格：带DLL与无DLL怎么选 每日亏损限制简称DLL 这里的DLL是软性日亏损限制：触发后平仓并暂停交易 下一交易时段再恢复 它不是单独的永久关户条件 但如果同一笔亏损也突破静态回撤底线
+
+decision: 
+
+## Laofeng Trading - dae477f0efc35dd2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: FundedNext Futures Flex 是这次很值得看的新账户 尤其是活动期价格 对想买 Futures Challenge 的交易者来说 入场成本确实更低 相关阅读：如果你想先了解 FundedNext 整体账户和规则 可以看《FundedNext 值得做吗 账户类型、规则、出金与适合人群一次讲清》
+
+decision: 
+
+## Laofeng Trading - df6282285efd71e1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 账户仍会违规 这个规则给了交易者更大自由 也更考验自我控制 如果没有自己的每日止损标准 很容易在亏损后不断交易 关于如何为考核账户设计风险规则 可以继续阅读如何设计一个专为Prop Firm挑战打造的交易系统
+
+decision: 
+
+## Laofeng Trading - ec627da55838ea98
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也没有明显推动 只是图表上随便一根反向 K 线 那么它的交易价值通常不高 四、FVG：价格失衡后的回调区域 FVG 全称 Fair Value Gap 中文常叫公允价值缺口
+
+decision: 
+
+## Laofeng Trading - f4ea1d340a5f10d0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种明显位置的突破 很多时候并不是趋势确认 而是市场在获取流动性 比如价格快速突破前高 会触发空头止损买单 也会吸引突破交易者追多 此时市场上方出现大量买单
+
+decision: 
+
+## Laofeng Trading - 2a1355a9d6ba9bce
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 若某次亏损超过预设R值 应把它标记为“执行错误” 单独统计 不要和正常止损混在一起 5. 连续亏损后不断重写策略 任何有统计基础的策略都会出现亏损串
+
+decision: 
+
+## Laofeng Trading - 59891257b7b77369
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 考核阶段适用规则不同 奖励申请至少 100 美元 需完成身份验证 并在申请时没有未平仓头寸 部分账户可能触发交易行为核查 项目按居住地限制资格 美国、台湾、越南等地区的居民不能注册
+
+decision: 
+
+## Laofeng Trading - 5e63a78cc77b4aa2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: [ ] [ ] 如果你经常因为盯盘时间过长而提前入场或临时改变计划 也可以结合为什么成熟的ICT交易者不需要整天盯盘 把交易时段、等待条件和离场规则固定下来 [
+
+decision: 
+
+## Laofeng Trading - 5ee50082efc19107
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其他常规方案账户也会暂停 不能与Miami实盘并行交易 直到Miami实盘账户触发失败后才恢复 这个影响可能比买入价格更重要 Miami实盘失败后有4周冷静期 之后能否继续购买 还受剩余购买名额及当批库存限制
+
+decision: 
+
+## Laofeng Trading - 8c40f8532cccf10b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也允许部分平仓 自己名下的 Tradeify FX 账户之间可使用复制交易 手动交易者可以使用交易管理类 EA 自动开仓的算法 EA 则只能使用自己开发的版本 这里的优势是策略空间 但它不支持 MT4 也没有 TradingView 直接交易集成
+
+decision: 
+
+## Laofeng Trading - b6de633f3b533825
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而是先判断市场环境 再等滞后者回到折价或溢价的有利位置 由市场结构转变确认 最后把目标放在此前没有完成的买方或卖方流动性上 本文会把看涨、看跌、入场确认和常见误区拆开 帮助你判断这套方法是否适合自己的复盘流程 一、ICT Sick Sister到底在找什么
+
+decision: 
+
+## Laofeng Trading - cce5d9dca9388aa2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: ] [ ] 更多品牌相关内容可浏览Tradeify专题 如果你还在打磨自己的入场和止损规则 可以先阅读ICT ATM交易模型解析 再决定是否增加考核账户 [
 
 decision: 
 
@@ -58551,6 +60900,348 @@ decision:
 
 decision: 
 
+## 美股大数据 - 74204108a8eecef0
+- confidence: 0.55
+- testability: partly_testable
+- assets: AVGO, MRVL
+- timeframe: -
+- quote: 在覆盖这家网络设备制造商的35位卖方分析师中 所有人都给予了“买入”或同等评级 不过 自11月初大多数分析师更新其评级和目标价以来 该股已出现大幅反弹 截至本文撰写时 目标价中位数虽仍高于当前股价
+
+decision: 
+
+## 美股大数据 - 792d12f688a0d940
+- confidence: 0.55
+- testability: partly_testable
+- assets: NVDA, PLTR, AVGO
+- timeframe: -
+- quote: 伯里本人的交易相当活跃 他在12月15日平掉了剩余的英伟达看跌期权 次日买入长期看涨期权以防反弹 随后在12月21日前卖出这些看涨期权 并重新做空Palantir(PLTR) 称其约5000亿美元估值“可笑” 两天后他披露持有英伟达竞争对手博通(AVGO)的多头头寸
+
+decision: 
+
+## 美股大数据 - a85b4b92e51d6c09
+- confidence: 0.55
+- testability: partly_testable
+- assets: TLT, CME
+- timeframe: -
+- quote: 按当时浮出水面的仓位算 最高能赚7亿美元 没想到第二天（12月23日） 这笔神秘资金又一口气加仓约20万组 总规模滚雪球般升到约58.2万组 折合超过230万份合约（精确为232.8万份） 之所以58.2万组对应230多万份合约
+
+decision: 
+
+## 美股大数据 - a9d193fe48fc6ec0
+- confidence: 0.55
+- testability: partly_testable
+- assets: NVDA, PLTR
+- timeframe: -
+- quote: 并指出AI初创公司的人员规模比老牌同行更精简 因为技术提升了员工效率 伯里本人的交易相当活跃 他在12月15日平掉了剩余的英伟达看跌期权 次日买入长期看涨期权以防反弹 随后在12月21日前卖出这些看涨期权 并重新做空Palantir(PLTR)
+
+decision: 
+
+## 美股大数据 - 1ab00fa8a4bc1f90
+- confidence: 0.45
+- testability: partly_testable
+- assets: GS
+- timeframe: -
+- quote: 2028 年营收预估下修 2.3% 下修后的 2027 年与 2028 年营收年增率分别为 84% 与 52% 与此同时 高盛将 12 个月目标价同步调降至 18 900 元 高盛维持"买进"评等的逻辑基础在于 服务器整体需求持续成长
+
+decision: 
+
+## 美股大数据 - 49cb590585a68054
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 尽管台积电股价年内已经大幅上涨38% 大摩仍重申“增持”评级 维持3 088元新台币目标价 较12月28日的收盘价2 120元高出45.7% 意味着在大摩看来这家有着“全球芯片代工之王”称号的芯片制造商未来12个月潜在涨势非常强劲
+
+decision: 
+
+## 美股大数据 - 4c930e23fcc258ec
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMZN, SPCX
+- timeframe: -
+- quote: 2027年星舰发射次数有望达到42次 仅25次发射就可能推动星链总容量增长约175% 进而带动宽带订户同比增长65% 该分析师领导的团队继续维持SpaceX“增持”评级及300美元目标价 较12月24日收盘价155.15美元高出93.4% 对于聚焦商业航天2027年前瞻策略的投资者而言 2027年的关键在于星舰能否从完整回收迈向快速复飞
+
+decision: 
+
+## 美股大数据 - 5763506639a6c7f6
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPCX, RKLB
+- timeframe: -
+- quote: 安德森表示 "星舰将创造出富余运力 只要你的卫星按他们的规格来造 他们很可能就会像卖猎鹰9号运力那样把这些富余运力卖出去 " 卫星运营商面临的风险 安德森补充说
+
+decision: 
+
+## 美股大数据 - 7a717709f2042905
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 其股价表现却远逊于整个半导体板块 对于该股未来12个月前景而言 相对积极的前瞻与展望动态则在于 标普全球汇总的65位华尔街分析师给予该股的平均目标价高达233.39美元 意味着约64.5%的未来一年潜在上涨空间 黄仁勋年内三次捐股 合计价值超3亿美元
+
+decision: 
+
+## 美股大数据 - 7d0e8c8c545ac3dd
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 数据中心收入增长110%至1076亿美元 Vera Rubin平台首个量产出货季度便贡献近200亿美元收入 管理层将覆盖2027年绝大部分时间的2028财年营收增长预期由70%上调至约75% 摩根士丹利半导体分析师Joseph Moore维持“增持”评级及260美元目标价 隐含83.3%的上涨空间 该行认为 在土地、电力及数据中心建设资源日益紧缺的环境下
+
+decision: 
+
+## 美股大数据 - 8405a33d88283b7b
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA, SPY
+- timeframe: -
+- quote: 这一点值得注意 因为两家实验室争夺同一批企业客户和算力 Anthropic、甲骨文与CoreWeave的涨幅为截至12月28日的近一个月数据 指数涨幅自12月15日伯里平掉剩余英伟达看跌期权起算 大盘动能并未配合看空逻辑 即便周一回落 标普500指数自12月中旬以来仍上涨8%
+
+decision: 
+
+## 美股大数据 - 90f473e1c0f08533
+- confidence: 0.45
+- testability: partly_testable
+- assets: GS
+- timeframe: -
+- quote: 每股盈余预估为 349.14 元 尽管营收增长预期显著 大摩却维持"持平"评等 并将目标价设定为 14 417 元 大摩给出持平评等的核心理由在于 2028 年云端资本支出的高度不确定性 加上近期股价波动剧烈
+
+decision: 
+
+## 美股大数据 - a13004cd1901b0db
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU, QQQ
+- timeframe: -
+- quote: 尽管股价已大幅上涨 华尔街分析师仍认为该股在2027年还有上行空间 Koyfin数据显示 Netlist的12个月平均目标价为15美元 较最近一个收盘价隐含约140%的上行空间 Netlist首席执行官查克·洪（Chuck Hong）近期接受采访时表示 AI驱动的内存需求增长、利润丰厚的专利授权协议以及改善的资产负债表是公司的三大增长催化剂
+
+decision: 
+
+## 美股大数据 - afd0017796183a84
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 到了2027年 Google Cloud和自研AI芯片可能成为推动公司增长的两大重要引擎 艾夫斯重申对Alphabet的“跑赢大盘”评级 并维持400美元目标价 以近期股价计算 这意味着Alphabet仍有约38%的上涨空间 他认为
+
+decision: 
+
+## 美股大数据 - bd46a6507c39a712
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPCX
+- timeframe: -
+- quote: 公司此前表示 目标是将发射成本最多降低99% 高盛在周末发布的一份报告中重申对SpaceX股票的买入评级 并维持245美元的12个月目标价 以目前约154.50美元的股价计算 这意味着约60%的潜在上涨空间 分析师没有调整运营预测
+
+decision: 
+
+## 美股大数据 - 0a1e70e5700edb11
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANET
+- timeframe: -
+- quote: 自11月初大多数分析师更新其评级和目标价以来 该股已出现大幅反弹 截至本文撰写时 目标价中位数虽仍高于当前股价 但溢价空间已收窄至约10% 尽管如此 市场对Arista的前景仍有充分的乐观理由
+
+decision: 
+
+## 美股大数据 - 5c51ca76f927fd65
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT, SPY, MSFT, GOOGL, NVDA
+- timeframe: -
+- quote: 可一旦价格冲破 113 这股买盘就会掉头变成抛压：做市商在 113 这一档手里握着双倍看涨期权 价格越涨他们越安全 前面抢买进来的对冲期货反而会往外甩 当然 外界看不到做市商在场外还有多少其他对冲单 这只是理论推演
+
+decision: 
+
+## 美股大数据 - c06e759daebf88d1
+- confidence: 0.4
+- testability: partly_testable
+- assets: GS
+- timeframe: -
+- quote: 摩根士丹利则预估信骅 2027 年营收将大幅年增 72% 但评等仅给出"持平" 并将 2028 年云端资本支出的不确定性视为核心风险变数 这种评等与预期背离的现象 折射出市场对信骅短期涨价红利与长期渗透率天花板之间权重评估的差异 信骅经营层对新芯片 AST2700 放量时程的乐观预期 与外资对云端支出周期的谨慎态度形成鲜明对比
+
+decision: 
+
+## 美股大数据 - f1175ff3ca0021d4
+- confidence: 0.4
+- testability: partly_testable
+- assets: RKLB
+- timeframe: -
+- quote: 而是已经按7000万入账” 市场对Neutron的分歧显而易见 看多方以创纪录的积压订单和运力紧张为据 华尔街对RKLB的一致目标价为90.32美元 分析师中5人强力买入、12人买入、4人持有、仅1人卖出 而看空方则反复强调 公司的估值建立在“一枚尚未飞过的火箭”之上
+
+decision: 
+
+## 美股大数据 - 0c29436a5c6a8cfc
+- confidence: 0.35
+- testability: partly_testable
+- assets: ANET
+- timeframe: -
+- quote: 将使其2027年的营业利润率维持在49%左右 这是一项明智的长期举措 随着这些投资逐步兑现 未来公司的营业利润率有望突破50% 因此 其盈利增速应会显著快于管理层预测的、至2030年可触达市场24%的复合年增长率 综上所述
+
+decision: 
+
+## 美股大数据 - 2c175c0429c1e30b
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL, NVDA, MU
+- timeframe: -
+- quote: 缺口约 7.2 亿 GB 意味着供应落后需求超过 12% 金迪格表示 这一缺口在“假设良率为零损耗、并完全排除 Rubin Ultra 的前提下”就已存在 最乐观也要到 2028 年才有望缓解 现实则可能拖到 2030 年 据了解
+
+decision: 
+
+## 美股大数据 - 7fd95216d21a43fe
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 但对高负债、需滚动再融资的企业而言 还有一个更致命的变量——信用利差 算一笔账就明白：假设当前美债收益率5% 高负债AI算力商需额外付10%风险补偿 新增融资成本是15% 若经济突发衰退、美联储准备降息 美债收益率跌至4%
+
+decision: 
+
+## 美股大数据 - ad86a57dab6bab3d
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 黄仁勋年内三次捐赠均延续了近乎一致的股份分配比例 且未涉及公开市场套现 这意味着 即便此次捐赠恰逢英伟达股价深度回调 也很难将其解读为创始人看淡公司未来增长前景的信号 从跑赢到大幅跑输费半 国会调查风波如何重塑英伟达估值?
+
+decision: 
+
+## 美股大数据 - afe88a03bb7aad34
+- confidence: 0.35
+- testability: partly_testable
+- assets: GS, MS
+- timeframe: -
+- quote: 尽管财测数据高于市场预期 但高盛(GS)与摩根士丹利(MS)在评等与目标价设定上呈现截然不同的策略取向 高盛维持"买进"评等 却同步下修目标价 摩根士丹利则预估信骅 2027 年营收将大幅年增 72% 但评等仅给出"持平" 并将 2028 年云端资本支出的不确定性视为核心风险变数
+
+decision: 
+
+## 美股大数据 - cc20773873f0f255
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 亚马逊能否扭转战局? 进入12月 亚马逊密集扩大商业航天投资 试图同时突破卫星制造及火箭运力瓶颈 亚马逊宣布投资近20亿美元扩建卫星制造及研发设施 预计2028年新工厂投产后 卫星产能将增至目前三倍以上
+
+decision: 
+
+## 美股大数据 - f563e601c40c85ba
+- confidence: 0.35
+- testability: partly_testable
+- assets: RKLB
+- timeframe: -
+- quote: 它们会被这些资产套住 "安德森补充道 德意志银行此前曾指出 潜在的发射运力缺口对竞争火箭制造商火箭实验室(RKLB)和Firefly Aerospace(FLY)是个机会 安德森表示 2026年太空公司获得的投入资本至少达到1000亿美元 他预计2027年将是太空相关IPO与并购规模更大的一年
+
+decision: 
+
+## 美股大数据 - 09a0f8bb87976fbb
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, ANT, META
+- timeframe: -
+- quote: 10月公司公布三季度财报时 市场对谷歌AI支出和战略的担忧导致股价大跌 市值蒸发超过5000亿美元 开发出一款突破性的消费级产品 有助于缓解投资者担忧 并让谷歌区别于OpenAI、Anthropic(ANT)和Meta(META)等对手 Labs让谷歌可以在不伤筋动骨的前提下押注用几十个小赌注去博一个巨大的赢家
+
+decision: 
+
+## 美股大数据 - 12d1c7e8065efb45
+- confidence: 0.3
+- testability: partly_testable
+- assets: ORCL, SPCX
+- timeframe: -
+- quote: 市场担忧一旦行情下行 信用投资者将面临巨额亏损 本月 甲骨文(ORCL)五年期 CDS 首次突破 420 个基点 SpaceX(SPCX) 突破 300 个基点 均创历史纪录 CoreWeave(CRWV) 一度突破 1400 个基点
+
+decision: 
+
+## 美股大数据 - 368c6c620900524b
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 然后倒推回来 在今天就把那些产品做出来 " 谷歌在AI领域做出过一些最重要的突破 但把这些进展转化为爆款产品一直更具挑战 点燃当前AI热潮的OpenAI旗下ChatGPT 正是建立在谷歌的AI研究之上
+
+decision: 
+
+## 美股大数据 - 748bb5124c32a810
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, ES
+- timeframe: -
+- quote: 意味着投资者已经提前为未来几年的高增长付了钱 一旦财报增速低于预期 哪怕公司依然在赚钱 股价也可能出现大幅回调 2.大模型公司也开始抢网络安全厂商的生意 今年2月 Anthropic推出自动检测代码漏洞的工具Claude Code Security
+
+decision: 
+
+## 美股大数据 - b712ffa1c0f9b304
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 但我认为泡沫已经破了 ”他尚未为下跌建仓“我觉得它可能回到顶部附近 甚至创出新高 所以我的意图是做空 但还不是现在 ” 黄仁勋的回归加深而非缓解了他的怀疑
+
+decision: 
+
+## 美股大数据 - 3b13729b38e00689
+- confidence: 0.25
+- testability: partly_testable
+- assets: ANET
+- timeframe: -
+- quote: 这导致许多分析师调整了对多只AI大牛股的未来预期和评级 然而 有一只大盘AI股获得了分析师们的一致看多 认为当前正是买入良机 那就是Arista Networks(ANET) 在覆盖这家网络设备制造商的35位卖方分析师中 所有人都给予了“买入”或同等评级
+
+decision: 
+
+## 美股大数据 - 7ade9941a3768758
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不应在失去一个人后就无法运转 他强调自己的论点与黄仁勋的个人行为无关 称那是“噪音” 并说“很有可能我会再次做空它” 他更广泛的质疑在于 超大规模云厂商把AI芯片成本摊销到太多年限 美化了盈利
+
+decision: 
+
+## 美股大数据 - e87f6feb09f9f316
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, CSCO
+- timeframe: -
+- quote: 要么成功 要么不成功 会计问题是次要的 ”艾斯曼上周披露已卖出英伟达股票 理由是OpenAI增长放缓以及对黄仁勋领导力的疑虑 看多一方同样强势 持有英伟达持仓的Atreides Management的加文·贝克把这家芯片商比作互联网泡沫巅峰期的思科(CSCO)
+
+decision: 
+
+## 美股大数据 - ee4c3f764a93a85f
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 但还不是现在 ” 黄仁勋的回归加深而非缓解了他的怀疑 伯里在公告前的那个周五买入了英伟达看涨期权 他把董事会的举动称为“英伟达软弱的迹象” 并表示一家曾为全球市值最大的公司 不应在失去一个人后就无法运转
+
+decision: 
+
+## 美股大数据 - 4f155356dd26d347
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 或低成本竞争方案带来压力 公司实现盈利的时间可能进一步推迟 因此 花旗将燃料电池能源目标价调整至7.50美元 较报告发布时6.10美元的股价仍有约23%的上涨空间 但在订单转化和盈利能力得到验证之前 仍维持“中性”评级
+
+decision: 
+
+## 美股大数据 - a7fbcefe21b3f98c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 却在美国金融市场上连续三次出手 短短几个交易日 三个原本几乎没有什么人关注的美国国债期权行权价 未平仓合约数量从6000份飙升到了230万份 增加了将近400倍 而当华尔街的交易员把这几笔交易拼凑在一起 仔细算了一下之后
+
+decision: 
+
+## 美股大数据 - 98bcb9c1803751c6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 更戏剧性的是 施乐还有三个特殊条件： ▪️市值仅约1.75亿美元 ▪️高达47.5%的流通股被做空 ▪️散户单日净买入创近三年新高 一个全新的AI受益逻辑 叠加极高的空头仓位
+
+decision: 
+
 ## Swing Trading and Coffee - 6397de7adeef5ebf
 - confidence: 0.8
 - testability: partly_testable
@@ -75045,5 +77736,14 @@ decision:
 - assets: -
 - timeframe: -
 - quote: But still, for us to pull the trigger, we must be below these two candles right here. Let me put a line on this. Just right there, because this would be the entry, the stop would go over the top. But we have to have that because it can still go higher. Next candle, what is it that we do here?
+
+decision: 
+
+## Trade with Pat - 2e3b4f70b93550aa
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: EUR/AUD | Potential Upward Movement Buy Limit Order @ 1.65160 Target Profit @ 1.65707 Stop Loss @ 1.64611
 
 decision:

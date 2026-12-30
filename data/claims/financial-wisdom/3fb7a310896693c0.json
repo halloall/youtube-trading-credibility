@@ -1,0 +1,72 @@
+{
+  "claim_id": "3fb7a310896693c0",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "3e8df8bed23931a8",
+  "source_url": "https://www.financialwisdomtv.com/post/nasdaq-trend-following-strategy-less-exposure-lower-drawdown",
+  "published_at": "2026-11-18T18:22:49Z",
+  "title": "NASDAQ Trend-Following Strategy: Less Exposure, Lower Drawdown",
+  "language": "en",
+  "quoted_text": "CAGR fell to 17.18% after a one-hour delay, 16.63% after two hours, 16.56% after three hours and 15.35% after four hours. This does not mean every delayed trade will be worse. A late entry can occasionally obtain a better price, and a late exit can occasionally benefit from a rebound. The comparison measures the cumulative effect across all qualifying actions.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A late entry can occasionally obtain a better price, and a late exit can occasionally benefit from a rebound.",
+  "exit_rule": "A late entry can occasionally obtain a better price, and a late exit can occasionally benefit from a rebound.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "CAGR fell to 17.18% after a one-hour delay, 16.63% after two hours, 16.56% after three hours and 15.35% after four hours. This does not mean every delayed trade will be worse.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "17.18%",
+      "16.63%",
+      "16.56%",
+      "15.35%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit can occasionally benefit from a rebound."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

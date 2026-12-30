@@ -1,0 +1,103 @@
+{
+  "claim_id": "a2eaf407044f6af7",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "cff7942bd92c7e37",
+  "source_url": "https://www.laofengtrading.com/archives/2557",
+  "published_at": "2026-05-13T07:55:32Z",
+  "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+  "language": "zh-Hans",
+  "quoted_text": "市场结构从短线多头转为空头 接下来 交易者不应该追空 而是等待价格回调到刚才下跌留下的 Bearish FVG 或 Bearish Order Block 如果回调区域出现拒绝反应 例如长上影线、低周期再次破位 就可以开始规划空头入场",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "就可以开始规划空头入场",
+  "exit_rule": null,
+  "stop_rule": "止损:扫流动性高点上方",
+  "target_rule": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1756,
+    3874
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe",
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "而是等待价格回调到刚才下跌留下的 Bearish FVG 或 Bearish Order Block"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果回调区域出现拒绝反应"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损:扫流动性高点上方"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "例如日内低点、前低、未回补 FVG 或更高周期目标位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

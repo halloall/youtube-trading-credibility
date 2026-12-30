@@ -1,0 +1,90 @@
+{
+  "claim_id": "24d71d81418fabbc",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "2f09dee035403d78",
+  "source_url": "https://www.financialwisdomtv.com/post/breakout-vs-pullback-trading-qullamaggie-martin-luk",
+  "published_at": "2026-12-02T15:21:44Z",
+  "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+  "language": "en",
+  "quoted_text": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade. A support area on a historical chart is not evidence that every touch could have been bought successfully. Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Daily candles also do not reveal the exact order of intraday prices or guarantee that a tight entry and stop were executable.",
+  "exit_rule": "Its chart marks an entry area, an initial stop and a trailing exit around the 9 EMA.",
+  "stop_rule": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5831,
+    8190
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A support area on a historical chart is not evidence that every touch could have been bought successfully."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "At that moment, identify the support references, the trigger that indicates recovery and the level that invalidates the trade."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "exit around the 9 EMA."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

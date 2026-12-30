@@ -1,0 +1,84 @@
+{
+  "claim_id": "4f54d6ae617af738",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "cff7942bd92c7e37",
+  "source_url": "https://www.laofengtrading.com/archives/2557",
+  "published_at": "2026-05-13T07:55:32Z",
+  "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+  "language": "zh-Hans",
+  "quoted_text": "中间留下的未充分成交区域 在 ICT 策略中 FVG 通常不是单独使用 而是作为回调入场区域 更完整的逻辑应该是： 价格先扫掉一侧流动性 小周期出现市场结构转变",
+  "asset_class": "equity",
+  "assets": [
+    "LH"
+  ],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "而是作为回调入场区域",
+  "exit_rule": null,
+  "stop_rule": "那么止损通常应放在扫流动性的高点上方",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    519,
+    2603
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe",
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "LH",
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "而是作为回调入场区域"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "那么止损通常应放在扫流动性的高点上方"
+    },
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

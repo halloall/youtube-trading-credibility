@@ -1,4 +1,43 @@
-# Backtest status and blocked-spec reports (2026-12-30; scan-universe and flat-pair pass update)
+# Backtest status and blocked-spec reports (2026-12-30; written-source claims pass update)
+
+## Written-source claims pass (2026-12-30): 227 specs = 102 done, 2 no signal, 123 blocked; site 138 pages
+
+`data/backtest/summary.json`: **227 specs** = **102 done**, **2 no signal**, **123 blocked** (88 rule, 16 data, 10 indicator, 9 both), **0 not run**. Multiple-testing attempts N = **102**. The 124 new written posts created 322 claims and 18 testable clusters for six creators; `scripts/backtest/make_specs.py` created **10 new specs, all blocked** (7 rule, 3 data; Laofeng Trading 9, 美股大数据 1). **0 new specs became ready and 0 were run**; the new creators stay gray with 0 tested claims. No threshold, cap, band rule, dedup rule or cost constant changed; no new price data, paid spend, logins or X; `src/youtube`, `data/youtube`, `data/blog`, `src/forward`, `data/forward`, `src/marketdb`, `data/daily` and `data/intraday` were not edited.
+
+### New blocked specs (10)
+
+| Spec | Channel | Asset / timeframe | Blocker | Missing item recorded in spec |
+| --- | --- | --- | --- | --- |
+| `db7d3334a3ea1ee4` | Laofeng Trading | GOLD / 1d | rule | Entry sentence describes market behavior but gives no executable buy or sell action. |
+| `37ea56377f96bfda` | Laofeng Trading | PM / 1h | rule | Direction is missing and cannot be inferred from the entry rule. |
+| `3072ae430fb1c962` | Laofeng Trading | PM / 5m | data | No stored '5m' data for PM; the engine has no intraday series for this asset. |
+| `bea65cf62d7fb2e1` | Laofeng Trading | PM / 5m | data | No stored '5m' data for PM; the engine has no intraday series for this asset. |
+| `b57653de6ad0f4c3` | Laofeng Trading | PM / 1h | data | No stored '1h' data for PM; the engine has no intraday series for this asset. |
+| `bf79b6784c139509` | Laofeng Trading | EURUSD / 1d | rule | Direction is missing and cannot be inferred from the entry rule. |
+| `47cd9c3fe1434001` | Laofeng Trading | GOLD / 1d | rule | Direction is missing and cannot be inferred from the entry rule. |
+| `0ec1f05a43771b83` | Laofeng Trading | EURUSD / 1m | rule | Direction is missing and cannot be inferred from the entry rule. |
+| `15c845217dff2ee2` | 美股大数据 | GOOGL / 1d | rule | Entry rule is only a generic mention with no executable condition. |
+| `f404427bb63f1bae` | Laofeng Trading | CME / 1d | rule | Direction is missing and cannot be inferred from the entry rule. |
+
+Eight further new clusters are incomplete and got no spec because the extracted rule has no target/exit: Financial Wisdom `ec55f6b3333ba724`, `cf461dcc67c71af3`, `0c4d17086333369a`; Laofeng Trading `56e1ad175eecad89`, `c3c0cf2d0e903439`, `f9a09c7af7ab89d5`, `4f54d6ae617af738`, `7a45881e132db95b`. Every new partly_testable claim records its missing parts in `testability_reason`; 28 one-field-short claims also carry `missing_field`/`short_reason` (asset 14, timeframe 9, entry condition 4, exit or stop 1). The blocked specs include false-positive ticker/rule extracts from the deterministic extractor (for example `PM` from “PM 低点”, `CME` from an FTMO promo, and the GOOGL analyst-target sentence); they stay blocked rather than being guessed into a rule.
+
+### Scorecards at both cost levels (rules, caps and thresholds unchanged)
+
+| Channel | Tested claims before -> after | Trades before -> after | Score 5 bp before -> after | Band 5 bp | Score 2 bp before -> after | Band 2 bp |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Algorithmic Advantage | 1 -> 1 | 196 -> 196 | 58.13 -> 58.13 | gray | 60.56 -> 60.56 | gray |
+| PyQuant News | 8 -> 8 | 3,510 -> 3,510 | 21.71 -> 21.71 | black | 26.17 -> 26.17 | black |
+| Algomatic Trading Database | 4 -> 4 | 1,288 -> 1,288 | 12.39 -> 12.39 | black | 20.44 -> 20.44 | black |
+| The Rumers | 5 -> 5 | 1,486 -> 1,486 | 11.39 -> 11.39 | black | 20.00 -> 20.00 | black |
+| 罗尼交易指南 | 3 -> 3 | 2,353 -> 2,353 | 6.95 -> 6.95 | black | 9.17 -> 9.17 | black |
+| Quantified Strategies | 37 -> 37 | 34,842 -> 34,842 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| 投机实验室 | 21 -> 21 | 25,867 -> 25,867 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| HangukQuant Research | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+| The Inner Circle Trader | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+| Laofeng Trading | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+| 美股大数据 | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+
+No channel changed band or score at either 5 bp or 2 bp per side. Laofeng Trading and 美股大数据 now have gray zero-sample scorecard rows because their blocked specs exist; Financial Wisdom, Day Trading Geek, Data Trader and Trade with Pat remain gray channel pages with no scorecard row. Forward bands stayed at 11 channels with no band or row-value change (only `generated_at`). Site rebuilt: **138 pages, 30 channels, 79 tested claims, 69,542 trades, 102 tested-rule rows, 106 rule cards** (same counts; two new gray rows in the channel list and the six new channel pages now show their blocked/spec state).
 
 ## Scan-universe and flat-pair pass (2026-12-30): 217 specs = 102 done, 2 no signal, 113 blocked; site 138 pages
 

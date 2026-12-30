@@ -1,0 +1,84 @@
+{
+  "claim_id": "a85b4b92e51d6c09",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "827e4ffb641ab686",
+  "source_url": "https://www.stockwe.com/doc/dcio18337ae3",
+  "published_at": "2026-12-29T01:30:11Z",
+  "title": "美股 华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？",
+  "language": "zh-Hans",
+  "quoted_text": "按当时浮出水面的仓位算 最高能赚7亿美元 没想到第二天（12月23日） 这笔神秘资金又一口气加仓约20万组 总规模滚雪球般升到约58.2万组 折合超过230万份合约（精确为232.8万份） 之所以58.2万组对应230多万份合约",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "CME"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "这笔神秘资金又一口气加仓约20万组",
+  "exit_rule": "未平仓合约数量从6000份飙升到了230万份",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "按当时浮出水面的仓位算 这笔神秘资金又一口气加仓约20万组",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    2032
+  ],
+  "context_fill_parts": [
+    "asset",
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "折合超过230万份合约(精确为232.8万份)"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "未平仓合约数量从6000份飙升到了230万份"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

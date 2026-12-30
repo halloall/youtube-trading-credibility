@@ -1,0 +1,17 @@
+claim_id: 3072ae430fb1c962
+channel: Laofeng Trading
+title: ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架
+source_url: https://www.laofengtrading.com/archives/3041
+source_type: blog
+published_at: '2026-09-14T13:02:00Z'
+status: blocked
+rule_source: quoted
+asset: PM
+timeframe: 5m
+blocker: data
+blocked_reason: No stored '5m' data for PM; the engine has no intraday series for this asset.
+direction_source: inferred
+needed_data:
+- PM 5m bars for the rule window.
+notes:
+- 下方能看见相对等低点、PM 低点或前一个摆动低点等卖方流动性 5 分钟结构向下转变 并出现向下位移或有效拒绝 入场可以放在 15:50–16:00 窗口内的确认之后 而不是在窗口刚开始时预埋方向 止损应放在最近的有效摆动高点上方 或者放在最后一小时区间高点上方

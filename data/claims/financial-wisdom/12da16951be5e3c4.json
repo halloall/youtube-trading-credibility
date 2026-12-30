@@ -1,0 +1,83 @@
+{
+  "claim_id": "12da16951be5e3c4",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "31221f74f52a5d5c",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-pullback-trading-strategy-how-the-2025-u-s-investing-champion-finds-low-risk-high-re",
+  "published_at": "2026-06-01T16:49:36Z",
+  "title": "Martin Luk’s Pullback Trading Strategy | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "The same trade using a 1.5% stop can produce more than 16R. As winners become larger, the benefits of tighter entries become even more dramatic. This explains why Martin spends considerable effort refining his entries rather than simply buying obvious breakouts. The Key Tools Martin Uses Martin combines technical indicators with price action analysis to identify pullback opportunities.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This explains why Martin spends considerable effort refining his entries rather than simply buying obvious breakouts.",
+  "exit_rule": null,
+  "stop_rule": "Define the setup, entry and invalidation level before acting.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The same trade using a 1.5% stop can produce more than 16R. As winners become larger, the benefits of tighter entries become even more dramatic.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2424,
+    4815
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Martin combines technical indicators with price action analysis to identify pullback opportunities."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Define the setup, entry and invalidation level before acting."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

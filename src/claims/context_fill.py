@@ -26,6 +26,13 @@ CREDIBLE_CHANNELS = {
     "The Algorithmic Advantage",
     "The Rumers",
     "HangukQuant Research",
+    # Gray written-only creators added 2026-12-30; no verdict yet.
+    "Financial Wisdom",
+    "Laofeng Trading",
+    "美股大数据",
+    "Day Trading Geek",
+    "Data Trader",
+    "Trade with Pat",
 }
 
 

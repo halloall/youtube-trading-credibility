@@ -1,0 +1,91 @@
+{
+  "claim_id": "865f99f357f89a6c",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "da2463f7a70eaefa",
+  "source_url": "https://www.financialwisdomtv.com/post/how-to-use-r-multiples-manage-breakout-trade",
+  "published_at": "2026-11-05T10:45:02Z",
+  "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "R multiples provide a common unit for those decisions by measuring the trade against the risk you accepted at entry. Quick Answer: How Do You Manage a Breakout Trade With R Multiples? Define the breakout entry and initial protective stop before buying. The distance between them is 1R.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "R multiples provide a common unit for those decisions by measuring the trade against the risk you accepted at entry. Define the breakout entry and initial protective stop before buying.",
+  "exit_rule": "A stop exit at $46 is approximately −1R before gaps, slippa",
+  "stop_rule": "Define the breakout entry and initial protective stop before buying.",
+  "target_rule": null,
+  "risk_rule": "R multiples provide a common unit for those decisions by measuring the trade against the risk you accepted at entry.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1605
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "entry",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Define the breakout entry and initial protective stop before buying."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Define the breakout entry and initial protective stop before buying."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "A stop exit at $46 is approximately −1R before gaps, slippa"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "2e7df221f50d9e3b",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "2f09dee035403d78",
+  "source_url": "https://www.financialwisdomtv.com/post/breakout-vs-pullback-trading-qullamaggie-martin-luk",
+  "published_at": "2026-12-02T15:21:44Z",
+  "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+  "language": "en",
+  "quoted_text": "Price may briefly undercut support, then reclaim it as buyers return. A plan might use a reclaim, reversal or completed candle as its trigger, but the exact rule and timeframe need to be written down. Simply buying because the stock is cheaper turns the approach into an unconfirmed dip-buy. An initial stop belongs beyond the structure that invalidates that reclaim.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Simply buying because the stock is cheaper turns the approach into an unconfirmed dip-buy.",
+  "exit_rule": "Entry, partial exits and trailing rules must be evaluated together.",
+  "stop_rule": "An initial stop belongs beyond the structure that invalidates that reclaim.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3661,
+    6028
+  ],
+  "context_fill_parts": [
+    "timeframe",
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price may briefly undercut support, then reclaim it as buyers return."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Entry, partial exits and trailing rules must be evaluated together."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

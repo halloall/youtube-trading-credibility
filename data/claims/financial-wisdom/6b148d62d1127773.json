@@ -1,0 +1,74 @@
+{
+  "claim_id": "6b148d62d1127773",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "3e8df8bed23931a8",
+  "source_url": "https://www.financialwisdomtv.com/post/nasdaq-trend-following-strategy-less-exposure-lower-drawdown",
+  "published_at": "2026-11-18T18:22:49Z",
+  "title": "NASDAQ Trend-Following Strategy: Less Exposure, Lower Drawdown",
+  "language": "en",
+  "quoted_text": "There is a cost. Whipsaw is unavoidable when a market briefly breaks trend and then recovers. The method may sell, absorb a small loss and later buy back at a higher price. Its success therefore depends on large trends and avoided declines being valuable enough to outweigh false starts, trading costs and delayed entries. What the Annual Record Reveals",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The method may sell, absorb a small loss and later buy back at a higher price.",
+  "exit_rule": "The method may sell, absorb a small loss and later buy back at a higher price.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6744,
+    9098
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Its success therefore depends on large trends and avoided declines being valuable enough to outweigh false starts, trading costs and delayed entries."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

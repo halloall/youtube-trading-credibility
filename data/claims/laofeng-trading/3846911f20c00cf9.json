@@ -1,0 +1,85 @@
+{
+  "claim_id": "3846911f20c00cf9",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "ac5695de85a7b8dd",
+  "source_url": "https://www.laofengtrading.com/archives/3057",
+  "published_at": "2026-09-19T16:18:38Z",
+  "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+  "language": "zh-Hans",
+  "quoted_text": "或新闻让原本的区间环境失效 没有必要为了证明模型有效而持有失效交易 八、最容易犯的六个错误 把背离当入场：背离只告诉你先看谁 不告诉你现在就买或卖 把最弱市场直接当空头：滞后市场可能只是等待更好的折价 不代表趋势一定向下",
+  "asset_class": "futures",
+  "assets": [
+    "NQ",
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "区间",
+  "entry_rule": "把背离当入场:背离只告诉你先看谁",
+  "exit_rule": null,
+  "stop_rule": "止损放在使看跌假设失效的摆动高点或价格反应区之外",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1712,
+    3827
+  ],
+  "context_fill_parts": [
+    "asset",
+    "stop"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "把背离当入场:背离只告诉你先看谁"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损放在使看跌假设失效的摆动高点或价格反应区之外"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

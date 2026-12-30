@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:20:48+00:00",
+  "generated_at": "2026-12-30T08:21:39+00:00",
   "source": "data/blog/ + data/youtube/ (catalog and transcripts)",
   "rule": "same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15",
   "thresholds": {
@@ -17,10 +17,10 @@
     "shingle_size": 3
   },
   "counts": {
-    "posts_checked": 825,
-    "posts_with_text": 825,
-    "posts_with_creator_videos": 42,
-    "videos_with_text": 766,
+    "posts_checked": 1033,
+    "posts_with_text": 1033,
+    "posts_with_creator_videos": 174,
+    "videos_with_text": 804,
     "pairs_matched": 7,
     "pairs_with_both_testable_claims": 0
   },
@@ -35,7 +35,7 @@
     },
     "algorithmic-advantage": {
       "channel": "The Algorithmic Advantage",
-      "posts_checked": 80,
+      "posts_checked": 90,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -43,10 +43,34 @@
     },
     "brooks-trading-course": {
       "channel": "Brooks Trading Course",
-      "posts_checked": 10,
+      "posts_checked": 11,
       "matched_pairs": 2,
       "preferred_post": 1,
       "preferred_video": 1,
+      "preferred_equal": 0
+    },
+    "data-trader": {
+      "channel": "Data Trader",
+      "posts_checked": 11,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "day-trading-geek": {
+      "channel": "Day Trading Geek",
+      "posts_checked": 14,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "financial-wisdom": {
+      "channel": "Financial Wisdom",
+      "posts_checked": 21,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
       "preferred_equal": 0
     },
     "hangukquant-research": {
@@ -57,9 +81,17 @@
       "preferred_video": 0,
       "preferred_equal": 0
     },
+    "laofeng-trading": {
+      "channel": "Laofeng Trading",
+      "posts_checked": 34,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
-      "posts_checked": 5,
+      "posts_checked": 6,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -75,7 +107,23 @@
     },
     "quantified-strategies": {
       "channel": "Quantified Strategies",
-      "posts_checked": 78,
+      "posts_checked": 133,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "stockwe": {
+      "channel": "美股大数据",
+      "posts_checked": 40,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
+    },
+    "trade-with-pat": {
+      "channel": "Trade with Pat",
+      "posts_checked": 11,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -83,11 +131,11 @@
     },
     "tradesmax": {
       "channel": "美股投资网",
-      "posts_checked": 27,
+      "posts_checked": 37,
       "matched_pairs": 5,
-      "preferred_post": 5,
+      "preferred_post": 0,
       "preferred_video": 0,
-      "preferred_equal": 0
+      "preferred_equal": 5
     }
   },
   "matches": [
@@ -178,9 +226,9 @@
       "video_title": "美股暴力反弹！315亿美元潜在买盘，标普发出二次见底信号，2027年大反转要来了？#spy #qqq",
       "video_date": "2026-12-17T23:21:01Z",
       "video_chars": 6845,
-      "video_rule_parts": 4,
+      "video_rule_parts": 5,
       "video_partial": false,
-      "score": 0.5914,
+      "score": 0.6414,
       "evidence": {
         "same_channel_id": true,
         "same_channel_name": true,
@@ -189,62 +237,20 @@
         "shingle_containment": 0.1821,
         "token_coverage": 0.4352,
         "shared_assets": [
+          "AAPL",
           "AVGO",
           "MU",
+          "NVDA",
           "QQQ",
           "SPY"
         ],
-        "asset_similarity": 0.6667,
+        "asset_similarity": 1.0,
         "date_gap_days": null,
         "date_similarity": 0.0,
         "creator_match": "channel_id"
       },
-      "preferred_source": "post",
-      "preferred_reason": "post 7486 chars vs video 6845 chars (post 1.09x); rule parts post 5/7 vs video 4/7; video transcript partial=false"
-    },
-    {
-      "post_id": "ff5ce7ef3de1101a",
-      "post_url": "https://www.tradesmax.com/component/k2/item/31727-八大科技巨头紧急联合发声！ai正在动摇全球加密体系，下一轮科技投资机会来了？",
-      "post_title": "八大科技巨头紧急联合发声！AI正在动摇全球加密体系，下一轮科技投资机会来了？ - 美股投资网",
-      "post_date": null,
-      "post_chars": 7443,
-      "post_rule_parts": 6,
-      "channel": "美股投资网",
-      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
-      "channel_slug": "tradesmax",
-      "video_id": "LmrSAqUhhQw",
-      "video_url": "https://www.youtube.com/watch?v=LmrSAqUhhQw",
-      "video_title": "美股 八大科技巨头紧急联合发声！AI正在动摇全球加密体系，下一轮科技投资机会来了？#net",
-      "video_date": "2026-12-03T23:14:08Z",
-      "video_chars": 7168,
-      "video_rule_parts": 3,
-      "video_partial": false,
-      "score": 0.5857,
-      "evidence": {
-        "same_channel_id": true,
-        "same_channel_name": true,
-        "title_similarity": 0.9677,
-        "text_similarity": 0.2708,
-        "shingle_containment": 0.2024,
-        "token_coverage": 0.4513,
-        "shared_assets": [
-          "ACN",
-          "AMD",
-          "COIN",
-          "CRWD",
-          "GOOGL",
-          "HOOD",
-          "IBM",
-          "MSTR",
-          "PANW"
-        ],
-        "asset_similarity": 0.6923,
-        "date_gap_days": null,
-        "date_similarity": 0.0,
-        "creator_match": "channel_id"
-      },
-      "preferred_source": "post",
-      "preferred_reason": "post 7443 chars vs video 7168 chars (post 1.04x); rule parts post 6/7 vs video 3/7; video transcript partial=false"
+      "preferred_source": "equal",
+      "preferred_reason": "post 7486 chars vs video 6845 chars (post 1.09x); rule parts post 5/7 vs video 5/7; video transcript partial=false"
     },
     {
       "post_id": "73d877436621f8f4",
@@ -252,7 +258,7 @@
       "post_title": "美股 英伟达危机真的解除了？华尔街却可能犯了一个致命错误！#nvda - 美股投资网",
       "post_date": null,
       "post_chars": 5771,
-      "post_rule_parts": 4,
+      "post_rule_parts": 3,
       "channel": "美股投资网",
       "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
       "channel_slug": "tradesmax",
@@ -261,9 +267,9 @@
       "video_title": "美股 英伟达危机真的解除了？华尔街却可能犯了一个致命错误！#nvda",
       "video_date": "2026-11-25T23:15:08Z",
       "video_chars": 5484,
-      "video_rule_parts": 0,
+      "video_rule_parts": 3,
       "video_partial": false,
-      "score": 0.5626,
+      "score": 0.6376,
       "evidence": {
         "same_channel_id": true,
         "same_channel_name": true,
@@ -272,15 +278,64 @@
         "shingle_containment": 0.1381,
         "token_coverage": 0.4173,
         "shared_assets": [
-          "NVDA"
+          "NVDA",
+          "TSM"
         ],
-        "asset_similarity": 0.5,
+        "asset_similarity": 1.0,
         "date_gap_days": null,
         "date_similarity": 0.0,
         "creator_match": "channel_id"
       },
-      "preferred_source": "post",
-      "preferred_reason": "post 5771 chars vs video 5484 chars (post 1.05x); rule parts post 4/7 vs video 0/7; video transcript partial=false"
+      "preferred_source": "equal",
+      "preferred_reason": "post 5771 chars vs video 5484 chars (post 1.05x); rule parts post 3/7 vs video 3/7; video transcript partial=false"
+    },
+    {
+      "post_id": "ff5ce7ef3de1101a",
+      "post_url": "https://www.tradesmax.com/component/k2/item/31727-八大科技巨头紧急联合发声！ai正在动摇全球加密体系，下一轮科技投资机会来了？",
+      "post_title": "八大科技巨头紧急联合发声！AI正在动摇全球加密体系，下一轮科技投资机会来了？ - 美股投资网",
+      "post_date": null,
+      "post_chars": 7443,
+      "post_rule_parts": 4,
+      "channel": "美股投资网",
+      "channel_id": "UCWyPo32TSKPr8Py7gb7NhYw",
+      "channel_slug": "tradesmax",
+      "video_id": "LmrSAqUhhQw",
+      "video_url": "https://www.youtube.com/watch?v=LmrSAqUhhQw",
+      "video_title": "美股 八大科技巨头紧急联合发声！AI正在动摇全球加密体系，下一轮科技投资机会来了？#net",
+      "video_date": "2026-12-03T23:14:08Z",
+      "video_chars": 7168,
+      "video_rule_parts": 4,
+      "video_partial": false,
+      "score": 0.6319,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 0.9677,
+        "text_similarity": 0.2708,
+        "shingle_containment": 0.2024,
+        "token_coverage": 0.4513,
+        "shared_assets": [
+          "AAPL",
+          "ACN",
+          "AMD",
+          "AMZN",
+          "BTC",
+          "COIN",
+          "CRWD",
+          "GOOGL",
+          "HOOD",
+          "IBM",
+          "MSFT",
+          "MSTR",
+          "PANW"
+        ],
+        "asset_similarity": 1.0,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "equal",
+      "preferred_reason": "post 7443 chars vs video 7168 chars (post 1.04x); rule parts post 4/7 vs video 4/7; video transcript partial=false"
     },
     {
       "post_id": "dec3342339574ff5",
@@ -297,9 +352,9 @@
       "video_title": "美股 华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？#spy",
       "video_date": "2026-12-29T00:35:32Z",
       "video_chars": 6218,
-      "video_rule_parts": 3,
+      "video_rule_parts": 5,
       "video_partial": false,
-      "score": 0.5417,
+      "score": 0.6317,
       "evidence": {
         "same_channel_id": true,
         "same_channel_name": true,
@@ -309,15 +364,18 @@
         "token_coverage": 0.465,
         "shared_assets": [
           "GOOGL",
-          "SPY"
+          "MSFT",
+          "NVDA",
+          "SPY",
+          "TLT"
         ],
-        "asset_similarity": 0.4,
+        "asset_similarity": 1.0,
         "date_gap_days": null,
         "date_similarity": 0.0,
         "creator_match": "channel_id"
       },
-      "preferred_source": "post",
-      "preferred_reason": "post 6738 chars vs video 6218 chars (post 1.08x); rule parts post 5/7 vs video 3/7; video transcript partial=false"
+      "preferred_source": "equal",
+      "preferred_reason": "post 6738 chars vs video 6218 chars (post 1.08x); rule parts post 5/7 vs video 5/7; video transcript partial=false"
     },
     {
       "post_id": "cfb3c296fe31ebfa",
@@ -334,9 +392,9 @@
       "video_title": "美股 我深扒了25座AI数据中心，发现了一个比债务违约更可怕的真相！甲骨文与CRWV还能撑多久？#orcl",
       "video_date": "2026-11-29T23:00:31Z",
       "video_chars": 8575,
-      "video_rule_parts": 3,
+      "video_rule_parts": 4,
       "video_partial": false,
-      "score": 0.4889,
+      "score": 0.5746,
       "evidence": {
         "same_channel_id": true,
         "same_channel_name": true,
@@ -346,15 +404,19 @@
         "token_coverage": 0.4434,
         "shared_assets": [
           "AMD",
-          "META"
+          "AMZN",
+          "META",
+          "MSFT",
+          "NVDA",
+          "SPY"
         ],
-        "asset_similarity": 0.2857,
+        "asset_similarity": 0.8571,
         "date_gap_days": null,
         "date_similarity": 0.0,
         "creator_match": "channel_id"
       },
-      "preferred_source": "post",
-      "preferred_reason": "post 8800 chars vs video 8575 chars (post 1.03x); rule parts post 4/7 vs video 3/7; video transcript partial=false"
+      "preferred_source": "equal",
+      "preferred_reason": "post 8800 chars vs video 8575 chars (post 1.03x); rule parts post 4/7 vs video 4/7; video transcript partial=false"
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "claim_id": "90f473e1c0f08533",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "341d9ac50460a92b",
+  "source_url": "https://www.stockwe.com/doc/dcioa8efd1d1",
+  "published_at": "2026-12-28T13:51:41Z",
+  "title": "信骅收入估增-72%：大摩持平，高盛(GS)喊买进",
+  "language": "zh-Hans",
+  "quoted_text": "每股盈余预估为 349.14 元 尽管营收增长预期显著 大摩却维持\"持平\"评等 并将目标价设定为 14 417 元 大摩给出持平评等的核心理由在于 2028 年云端资本支出的高度不确定性 加上近期股价波动剧烈",
+  "asset_class": "equity",
+  "assets": [
+    "GS"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "并将目标价设定为 14",
+  "stop_rule": null,
+  "target_rule": "并将目标价设定为 14",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "每股盈余预估为 349.14 元 大摩给出持平评等的核心理由在于 2028 年云端资本支出的高度不确定性",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2028 年",
+    "raw": [
+      "2028 年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "GS",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "并将目标价设定为 14"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

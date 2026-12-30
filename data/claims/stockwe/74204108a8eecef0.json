@@ -1,0 +1,82 @@
+{
+  "claim_id": "74204108a8eecef0",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "6b573681f953943e",
+  "source_url": "https://www.stockwe.com/doc/dciodbb8e67b",
+  "published_at": "2026-12-28T13:55:32Z",
+  "title": "华尔街罕见一致唱多！AI行业不确定性加剧下，Arista(ANET)凭什么被看好",
+  "language": "zh-Hans",
+  "quoted_text": "在覆盖这家网络设备制造商的35位卖方分析师中 所有人都给予了“买入”或同等评级 不过 自11月初大多数分析师更新其评级和目标价以来 该股已出现大幅反弹 截至本文撰写时 目标价中位数虽仍高于当前股价",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "MRVL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "所有人都给予了“买入”或同等评级",
+  "exit_rule": "自11月初大多数分析师更新其评级和目标价以来 目标价中位数虽仍高于当前股价",
+  "stop_rule": null,
+  "target_rule": "自11月初大多数分析师更新其评级和目标价以来 目标价中位数虽仍高于当前股价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1262
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "该股已出现大幅反弹"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "自11月初大多数分析师更新其评级和目标价以来"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

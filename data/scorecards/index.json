@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:56:35+00:00",
+  "generated_at": "2026-12-30T08:22:35+00:00",
   "computed_on": "2026-12-30",
   "source": "data/backtest/summary.json",
   "rules_doc": "docs/scoring.md",
@@ -33,7 +33,7 @@
     "duplicate_penalty": 5.0,
     "max_duplicate_penalty": 20.0
   },
-  "channel_count": 9,
+  "channel_count": 11,
   "channels": [
     {
       "name": "The Algorithmic Advantage",
@@ -3604,6 +3604,90 @@
           "excluded_reason": "fewer_than_20_trades"
         }
       ]
+    },
+    {
+      "name": "Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": null,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 0,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 0,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-30",
+      "blocked_claims": [
+        "0ec1f05a43771b83",
+        "3072ae430fb1c962",
+        "37ea56377f96bfda",
+        "47cd9c3fe1434001",
+        "b57653de6ad0f4c3",
+        "bea65cf62d7fb2e1",
+        "bf79b6784c139509",
+        "db7d3334a3ea1ee4",
+        "f404427bb63f1bae"
+      ],
+      "no_signal_claims": [],
+      "claims": []
+    },
+    {
+      "name": "美股大数据",
+      "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": null,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 0,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 0,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-30",
+      "blocked_claims": [
+        "15c845217dff2ee2"
+      ],
+      "no_signal_claims": [],
+      "claims": []
     },
     {
       "name": "The Inner Circle Trader",

@@ -1,0 +1,82 @@
+{
+  "claim_id": "f57462d483608c21",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "28db1603a8cde619",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-swing-trading-strategy-entries-risk-and-watchlists",
+  "published_at": "2026-12-24T11:28:29Z",
+  "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Several positions in the same sector can also fall together, so treating them as independent can understate portfolio risk. Managing Winners, Shorts and Difficult Markets According to the video, Martin generally gives strong long positions room to develop, using the daily 9- or 21-period EMA as a guide rather than automatically taking an early partial profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Managing Winners, Shorts and Difficult Markets",
+  "exit_rule": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit. Counter-trend longs can also require a faster exit plan because the wider trend is not supportive.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Several positions in the same sector can also fall together, so treating them as independent can understate portfolio risk.",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9733,
+    12095
+  ],
+  "context_fill_parts": [
+    "exit",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "According to the video, Martin generally gives strong long positions room to develop, using the daily 9- or 21-period EMA as a guide rather than automatically taking an early partial profit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Shorts are managed differently in the examples: profits may be taken into a rapid decline or near support rather than waiting for the same kind of long trailing exit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": "asset",
+  "short_reason": "No explicit asset statement in the quote or checked context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

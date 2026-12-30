@@ -1,0 +1,76 @@
+{
+  "claim_id": "5c51ca76f927fd65",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "827e4ffb641ab686",
+  "source_url": "https://www.stockwe.com/doc/dcio18337ae3",
+  "published_at": "2026-12-29T01:30:11Z",
+  "title": "美股 华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？",
+  "language": "zh-Hans",
+  "quoted_text": "可一旦价格冲破 113 这股买盘就会掉头变成抛压：做市商在 113 这一档手里握着双倍看涨期权 价格越涨他们越安全 前面抢买进来的对冲期货反而会往外甩 当然 外界看不到做市商在场外还有多少其他对冲单 这只是理论推演",
+  "asset_class": "futures",
+  "assets": [
+    "TLT",
+    "SPY",
+    "MSFT",
+    "GOOGL",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "前面抢买进来的对冲期货反而会往外甩",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    844,
+    2953
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可一旦价格冲破 113"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

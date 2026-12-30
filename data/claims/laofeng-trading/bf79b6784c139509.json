@@ -1,0 +1,98 @@
+{
+  "claim_id": "bf79b6784c139509",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "cff7942bd92c7e37",
+  "source_url": "https://www.laofengtrading.com/archives/2557",
+  "published_at": "2026-05-13T07:55:32Z",
+  "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+  "language": "zh-Hans",
+  "quoted_text": "没有 MSS 就不要把扫单当成反转信号 5. 等待回调到 POI POI 指的是你计划关注的价格区域 比如 Order Block、FVG、Breaker Block 或支撑阻力翻转区域 ICT 交易不应该追着快速推动的 K 线进场",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "ICT 交易不应该追着快速推动的 K 线进场",
+  "exit_rule": null,
+  "stop_rule": "那么止损通常应放在扫流动性的高点上方 止损:扫流动性高点上方",
+  "target_rule": "例如日内低点、前低、未回补 FVG 或更高周期目标位",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2339,
+    3460
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "target_or_exit",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "等待回调到 POI"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "那么止损通常应放在扫流动性的高点上方"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "例如日内低点、前低、未回补 FVG 或更高周期目标位"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

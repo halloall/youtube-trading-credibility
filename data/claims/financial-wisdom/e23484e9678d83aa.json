@@ -1,0 +1,85 @@
+{
+  "claim_id": "e23484e9678d83aa",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "28db1603a8cde619",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-swing-trading-strategy-entries-risk-and-watchlists",
+  "published_at": "2026-12-24T11:28:29Z",
+  "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "A useful way to compare trades is in R, where 1R is the initial planned risk per share. Buy at $100 with a stop at $99 and the planned risk is $1 per share. A move to $110 represents 10R before costs, assuming that entry and exit actually occur at those prices. In the video, Martin's recent approach is described as seeking entries with roughly 0.5% to 1.5% between entry and stop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy at $100 with a stop at $99 and the planned risk is $1 per share. A move to $110 represents 10R before costs, assuming that entry and exit actually occur at those prices.",
+  "exit_rule": "A move to $110 represents 10R before costs, assuming that entry and exit actually occur at those prices.",
+  "stop_rule": "Buy at $100 with a stop at $99 and the planned risk is $1 per share.",
+  "target_rule": null,
+  "risk_rule": "A useful way to compare trades is in R, where 1R is the initial planned risk per share. Buy at $100 with a stop at $99 and the planned risk is $1 per share.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "A useful way to compare trades is in R, where 1R is the initial planned risk per share. In the video, Martin's recent approach is described as seeking entries with roughly 0.5% to 1.5% between entry and stop.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "1.5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A move to $110 represents 10R before costs, assuming that entry and exit actually occur at those prices."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Buy at $100 with a stop at $99 and the planned risk is $1 per share."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit actually occur at those prices."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

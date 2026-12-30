@@ -1,0 +1,70 @@
+{
+  "claim_id": "49cb590585a68054",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "12b8c334068eeca3",
+  "source_url": "https://www.stockwe.com/doc/dciof5761e22",
+  "published_at": "2026-12-29T15:41:09Z",
+  "title": "AI推理越便宜，台积电(TSM)晶圆越抢手？大摩看好“AI通缩交易”大赢家，股价还有近46%上涨空间",
+  "language": "zh-Hans",
+  "quoted_text": "尽管台积电股价年内已经大幅上涨38% 大摩仍重申“增持”评级 维持3 088元新台币目标价 较12月28日的收盘价2 120元高出45.7% 意味着在大摩看来这家有着“全球芯片代工之王”称号的芯片制造商未来12个月潜在涨势非常强劲",
+  "asset_class": "equity",
+  "assets": [
+    "TSM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "088元新台币目标价",
+  "stop_rule": null,
+  "target_rule": "088元新台币目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "尽管台积电股价年内已经大幅上涨38% 120元高出45.7%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 38.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "38%",
+      "45.7%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 88.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "088元新台币目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
