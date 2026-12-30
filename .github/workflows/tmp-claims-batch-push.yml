@@ -26,7 +26,7 @@ jobs:
       - name: Reconstruct and apply payload
         run: |
           set -euo pipefail
-          sizes=$(wc -c .github/tmp_claims_batch/chunk_*.txt | awk '{print $1}' | tr '\n' ' ')
+          sizes=$(for f in .github/tmp_claims_batch/chunk_*.txt; do wc -c < "$f"; done | tr '\n' ' ')
           echo "chunk sizes: $sizes"
           test "$sizes" = "2406 2406 2406 2406 2406 2406 2406 2406 2406 2406 1330 "
           cat .github/tmp_claims_batch/chunk_*.txt | sed 's/^DATA://' | base64 -d > /tmp/claims_batch_payload.tar.xz
