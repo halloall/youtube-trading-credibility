@@ -37,7 +37,8 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           git apply --binary --index /tmp/claimblock/patch
-          git status --short | head -30
+          git status --short > /tmp/claimblock/status.txt
+          head -30 /tmp/claimblock/status.txt
 
       - name: Install uv
         uses: astral-sh/setup-uv@v6
