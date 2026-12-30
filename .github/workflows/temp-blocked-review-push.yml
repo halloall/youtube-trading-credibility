@@ -101,7 +101,7 @@ jobs:
           ls -l /tmp/blocked_payload.txz
           echo "9d169b33f3d55e5c0d96bf6d5f7bd9db5a4a1ace33792ac3011dd4738ecf555b  /tmp/blocked_payload.txz" | sha256sum -c -
           tar -xJf /tmp/blocked_payload.txz -C .
-          git status --short | head -80
+          git status --short | sed -n '1,80p'
       - name: Run checks
         run: |
           set -euo pipefail
