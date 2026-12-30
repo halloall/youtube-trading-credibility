@@ -153,9 +153,67 @@ is `src/forward/aliases.py`.
   number, and mark the row as thin. There is no separate minimum for a channel
   total; every horizon is judged on its own `n`.
 
-## Latest rescore and freshness guard (2026-12-30)
+## Rebuild from stored calls after the 7-call prune (2026-12-30)
 
-- The current tree has 1,398 eligible calls across 11 channels; all were
+- After the stricter paragraph / 1,500-character claim lookup pass
+  (`1a23e185`), 7 stored forward calls referenced old written-post claims that
+  were removed or renamed. Their claim ids are no longer in
+  `data/claims/index.jsonl`, so the 7 stale calls were pruned from
+  `data/forward/calls.json` (1,435 -> 1,428 calls; 0 calls added).
+- `data/forward/summary.json`, `data/forward/summary.md`, the per-channel
+  forward bands and the site pages were rebuilt from the 1,428 stored calls
+  with `scripts/forward/score_calls.py --rebuild-from-calls`; no claim rescore,
+  threshold, cap, cost assumption or band definition changed. The stored
+  `calls.json` itself was not changed by the rebuild.
+
+### Pruned calls (7)
+
+- `39bf76c5ced4908e:BTC-USD` — Financial Wisdom, BTC-USD long, 2026-08-13 (scored).
+- `49293c014f71e594:PM` — Laofeng Trading, PM long, 2026-09-14 (scored).
+- `73dc8e784392856a:QQQ` — Laofeng Trading, QQQ long, 2026-09-19 (scored).
+- `fffcf41a0e9c392d:QQQ` — Laofeng Trading, QQQ short, 2026-09-19 (scored).
+- `c1353b5dd4f1f0dc:GLD` — Day Trading Geek, GLD short, 2026-12-22 (open).
+- `170be9aa749c5bec:GS` — 美股大数据, GS long, 2026-12-28 (no next bar).
+- `d5b8a3641af0be07:GS` — 美股大数据, GS long, 2026-12-28 (no next bar).
+
+All 7 calls were stale because their old written-post claim ids no longer
+match a claim in the current claims index. No calls were added or re-scored.
+
+### Before / after (stored calls)
+
+| Measure | Before (1,435 calls) | After (1,428 calls) | Change |
+| --- | ---: | ---: | ---: |
+| Calls counted | 1,435 | 1,428 | -7 |
+| Eligible claims | 1,354 | 1,347 | -7 |
+| Calls before dedup | 1,571 | 1,564 | -7 |
+| 1 week hit rate | 54.05% (740/1,369) | 54.07% (738/1,365) | +0.01 pp |
+| 1 month hit rate | 49.53% (634/1,280) | 49.45% (631/1,276) | -0.08 pp |
+| 1 quarter hit rate | 47.69% (464/973) | 47.68% (462/969) | -0.01 pp |
+| 1 year hit rate | 46.73% (93/199) | 46.73% (93/199) | 0.00 pp |
+
+Hit rate is the pooled share of scored calls that were right at each horizon.
+Scored call counts 1w/1m/1q/1y: 1,369/1,280/973/199 -> 1,365/1,276/969/199.
+Dedup removed 136 repeat calls before and after; remaining 1,435 -> 1,428.
+
+Channels that moved (all other 12 channels unchanged; 16 channels before and
+after):
+
+| Channel | Calls before -> after | 1w hit rate / n | 1m hit rate / n | 1q hit rate / n | 1y hit rate / n |
+| --- | ---: | --- | --- | --- | --- |
+| Financial Wisdom | 3 -> 2 | 33.33% / 3 -> 0.00% / 2 | 100.00% / 3 -> 100.00% / 2 | 100.00% / 1 -> — / 0 | — / 0 -> — / 0 |
+| Laofeng Trading | 6 -> 3 | 66.67% / 6 -> 100.00% / 3 | 83.33% / 6 -> 100.00% / 3 | 50.00% / 6 -> 66.67% / 3 | — / 0 -> — / 0 |
+| Day Trading Geek | 3 -> 2 | — / 0 -> — / 0 | — / 0 -> — / 0 | — / 0 -> — / 0 | — / 0 -> — / 0 |
+| 美股大数据 | 13 -> 11 | — / 0 -> — / 0 | — / 0 -> — / 0 | — / 0 -> — / 0 | — / 0 -> — / 0 |
+
+Mean excess returns also moved for Financial Wisdom (1w -1.81% -> -2.72%, 1m
++1.59% -> +2.38%) and Laofeng Trading (1w -0.43% -> -0.41%, 1m -0.54% ->
+-0.51%, 1q -2.46% -> -3.55%). All four channels stay gray at every horizon
+(n < 30), so no forward band changed at any horizon (19 black / 6 red / 39 gray
+horizon rows before and after).
+
+## Earlier rescore and freshness guard (2026-12-30)
+
+- An earlier rescore on 2026-12-30 had 1,398 eligible calls across 11 channels; all were
   rescored on the current daily price files, including the rebuilt BTC-USD
   series (4,487 rows through 2026-12-29). Relative to the 1,397 calls stored
   before the fix, 195 calls changed (505 horizon values): 166 BTC-USD, 22

@@ -11,7 +11,7 @@
 <a class="brand" href="index.html">Red and black list</a>
 <nav aria-label="Site"><a href="index.html">Home</a><a href="methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-30" data-tested-claims="81">Scorecard computed on <strong>2026-12-30</strong> · <strong>81</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-30" data-tested-claims="84">Scorecard computed on <strong>2026-12-30</strong> · <strong>84</strong> claims tested in total</div>
 <main>
 <h1>Red and black list</h1>
 <p>Every channel below comes from the generated scorecards. The list is generated, not edited by hand. Each row shows the score, the sample size and the reason for its band at both cost levels: 5 bp commission/fee per side + 1 tick slippage (headline) and 2 bp per side + 1 tick slippage (optimistic). A rule that only works at 2 bp is not a good rule.</p>
@@ -31,15 +31,15 @@
 </div>
 <p class="band-wording">Black = not recommended.</p>
 <dl class="stats">
-<div><dt>Score (5 bp headline)</dt><dd>21.65</dd></div>
+<div><dt>Score (5 bp headline)</dt><dd>21.53</dd></div>
 <div><dt>Band (5 bp headline)</dt><dd><span class="badge badge-black">black</span></dd></div>
-<div><dt>Score (2 bp)</dt><dd>26.11</dd></div>
+<div><dt>Score (2 bp)</dt><dd>26.00</dd></div>
 <div><dt>Band (2 bp)</dt><dd><span class="badge badge-black">black</span></dd></div>
 <div><dt>Tested claims</dt><dd>8</dd></div>
 <div><dt>Total trades</dt><dd>3510</dd></div>
 </dl>
-<p class="reason"><strong>Band reason (5 bp headline):</strong> Black: score 21.65 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.</p>
-<p class="reason"><strong>Band reason (2 bp optimistic):</strong> Black: score 26.11 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.</p>
+<p class="reason"><strong>Band reason (5 bp headline):</strong> Black: score 21.53 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.</p>
+<p class="reason"><strong>Band reason (2 bp optimistic):</strong> Black: score 26.00 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.</p>
 <p><a class="row-link" href="channels/web-pyquantnews.html">Open channel page →</a></p>
 </article>
 <article class="channel-row" data-channel-id="web-algomatictrading" data-band="black">
@@ -127,11 +127,11 @@
 <div><dt>Band (5 bp headline)</dt><dd><span class="badge badge-black">black</span></dd></div>
 <div><dt>Score (2 bp)</dt><dd>0.00</dd></div>
 <div><dt>Band (2 bp)</dt><dd><span class="badge badge-black">black</span></dd></div>
-<div><dt>Tested claims</dt><dd>22</dd></div>
-<div><dt>Total trades</dt><dd>26513</dd></div>
+<div><dt>Tested claims</dt><dd>25</dd></div>
+<div><dt>Total trades</dt><dd>27405</dd></div>
 </dl>
-<p class="reason"><strong>Band reason (5 bp headline):</strong> Black: score 0.00 is below the 40 black threshold across 22 tested claims and 26513 trades after a 20-point duplicate-rule penalty.</p>
-<p class="reason"><strong>Band reason (2 bp optimistic):</strong> Black: score 0.00 is below the 40 black threshold across 22 tested claims and 26513 trades after a 20-point duplicate-rule penalty.</p>
+<p class="reason"><strong>Band reason (5 bp headline):</strong> Black: score 0.00 is below the 40 black threshold across 25 tested claims and 27405 trades after a 20-point duplicate-rule penalty.</p>
+<p class="reason"><strong>Band reason (2 bp optimistic):</strong> Black: score 0.00 is below the 40 black threshold across 25 tested claims and 27405 trades after a 20-point duplicate-rule penalty.</p>
 <p><a class="row-link" href="channels/UCjQfmtuNPsHXVMhK74hFpog.html">Open channel page →</a></p>
 </article>
 </section>
@@ -255,16 +255,16 @@
 </section>
 <section class="forward-returns" id="forward-returns">
 <h2>Forward returns after calls</h2>
-<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and FX and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through <strong>2026-12-29</strong>. <strong>No fees or slippage are applied.</strong> Each number shows its sample size (n). A horizon with fewer than <strong>30</strong> scored calls is too small to trust and is marked. Input: 1435 eligible calls from 1354 claims; 135 directional claims with a stored asset but no date source stay excluded (`none`). Date source split: claim=690, video=745, post=0, none=135 (claim/video/post are calls; none is excluded claims).</p>
+<p>Generated from dated long and short calls, judged against SPY for stocks/ETFs and FX and BTC-USD for crypto. Entry is the next daily open after the call date. Price data through <strong>2026-12-29</strong>. <strong>No fees or slippage are applied.</strong> Each number shows its sample size (n). A horizon with fewer than <strong>30</strong> scored calls is too small to trust and is marked. Input: 1428 eligible calls from 1347 claims; 135 directional claims with a stored asset but no date source stay excluded (`none`). Date source split: claim=683, video=745, post=0, none=135 (claim/video/post are calls; none is excluded claims).</p>
 <p>Call date source: <strong>claim</strong> = date stated in the claim, <strong>video</strong> = upload date of the source video in the channel catalog, <strong>post</strong> = date of the blog or Telegram post. <strong>A call on an old video is scored from the video's date, so a 2023 claim is measured in 2023, not today.</strong> Claims with no date source stay excluded (<code>none</code>).</p>
-<p>Asset text is mapped to stored daily tickers through <code>config/asset_aliases.yaml</code> (common names, tickers with or without $, index names, crypto, gold and oil, Simplified and Traditional Chinese names). Ambiguous claim text stays empty with a recorded reason; no ticker is guessed. Still out of scoring: no asset=2055, no date=135, unknown ticker=4. Ambiguous asset text is left empty and counted in no asset (220 ambiguous claims). Scoring deduplication keeps one call per idea per video or post (same channel, source, asset, direction and normalised rule text) and keeps the repeat count: 136 repeat calls removed, 1435 calls remain (from 1571).</p>
+<p>Asset text is mapped to stored daily tickers through <code>config/asset_aliases.yaml</code> (common names, tickers with or without $, index names, crypto, gold and oil, Simplified and Traditional Chinese names). Ambiguous claim text stays empty with a recorded reason; no ticker is guessed. Still out of scoring: no asset=2055, no date=135, unknown ticker=4. Ambiguous asset text is left empty and counted in no asset (220 ambiguous claims). Scoring deduplication keeps one call per idea per video or post (same channel, source, asset, direction and normalised rule text) and keeps the repeat count: 136 repeat calls removed, 1428 calls remain (from 1564).</p>
 <p><strong>A forward hit rate is a separate track record. It does not move a channel's red/black/gray band on its own.</strong> The backtest band comes from the rule backtests only. The forward band at each horizon is separate evidence: gray when there are fewer than 30 scored calls, red when the mean excess return is above 0 and the hit rate is at least 50%, black otherwise. The backtest band and the forward band are separate evidence; a red forward band on a gray backtest channel is not a recommendation. Thin rows (fewer than 30 scored calls at a horizon) are marked and are not evidence of skill.</p>
 <div class="table-wrap"><table class="forward-outcomes">
 <thead><tr><th>Horizon</th><th>Scored calls</th><th>Out total</th><th>No asset</th><th>No date</th><th>Unknown ticker</th><th>No price on that date</th></tr></thead><tbody>
-<tr><td>1 week (5 trading days)</td><td>1369</td><td>2260</td><td>2055</td><td>135</td><td>4</td><td>66</td></tr>
-<tr><td>1 month (21 trading days)</td><td>1280</td><td>2349</td><td>2055</td><td>135</td><td>4</td><td>155</td></tr>
-<tr><td>1 quarter (63 trading days)</td><td>973</td><td>2656</td><td>2055</td><td>135</td><td>4</td><td>462</td></tr>
-<tr><td>1 year (252 trading days)</td><td>199</td><td>3430</td><td>2055</td><td>135</td><td>4</td><td>1236</td></tr>
+<tr><td>1 week (5 trading days)</td><td>1365</td><td>2257</td><td>2055</td><td>135</td><td>4</td><td>63</td></tr>
+<tr><td>1 month (21 trading days)</td><td>1276</td><td>2346</td><td>2055</td><td>135</td><td>4</td><td>152</td></tr>
+<tr><td>1 quarter (63 trading days)</td><td>969</td><td>2653</td><td>2055</td><td>135</td><td>4</td><td>459</td></tr>
+<tr><td>1 year (252 trading days)</td><td>199</td><td>3423</td><td>2055</td><td>135</td><td>4</td><td>1229</td></tr>
 </tbody></table></div>
 <article class="forward-channel">
 <h3><a href="channels/web-algomatictrading.html">Algomatic Trading Database</a></h3><p class="muted">Total calls: 37 · Backtest band: <span class="badge badge-black">black</span></p>
@@ -357,7 +357,7 @@
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UC0kZJEdb71gpMuJ9q04WyYg.html">Day Trading Geek</a></h3><p class="muted">Total calls: 3 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<h3><a href="channels/UC0kZJEdb71gpMuJ9q04WyYg.html">Day Trading Geek</a></h3><p class="muted">Total calls: 2 · Backtest band: <span class="badge badge-gray">gray</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
@@ -368,7 +368,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 2.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
@@ -378,7 +378,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 2.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
@@ -388,7 +388,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 2.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -398,42 +398,42 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 2.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UC3z9dDPBBClk-9IJJlXuMQg.html">Financial Wisdom</a></h3><p class="muted">Total calls: 3 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<h3><a href="channels/UC3z9dDPBBClk-9IJJlXuMQg.html">Financial Wisdom</a></h3><p class="muted">Total calls: 2 · Backtest band: <span class="badge badge-gray">gray</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=3</td>
-<td>33.3% (n=3)</td>
-<td>-1.81% (n=3)</td>
-<td>-2.72% (n=3)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
+<td>n=2</td>
+<td>0.0% (n=2)</td>
+<td>-2.72% (n=2)</td>
+<td>-2.72% (n=2)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=2 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
+<td><span class="small-sample">Too small to trust: n=2 &lt; 30.</span> Too small to mean anything: only 2 scored calls at this horizon (minimum 30).</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=3</td>
-<td>100.0% (n=3)</td>
-<td>+1.59% (n=3)</td>
-<td>+2.38% (n=3)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
+<td>n=2</td>
+<td>100.0% (n=2)</td>
+<td>+2.38% (n=2)</td>
+<td>+2.38% (n=2)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=2 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
+<td><span class="small-sample">Too small to trust: n=2 &lt; 30.</span> Too small to mean anything: only 2 scored calls at this horizon (minimum 30).</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=1</td>
-<td>100.0% (n=1)</td>
-<td>0.00% (n=1)</td>
-<td>0.00% (n=1)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=1 &lt; 30</span></td>
+<td>n=0</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td>— (n=0)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=1 &lt; 30.</span> Too small to mean anything: only 1 scored call at this horizon (minimum 30). Open calls: 2.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 2.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -443,7 +443,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 2.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
@@ -492,38 +492,38 @@
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UC6WClMPoj6kuZCG556SWnBg.html">Laofeng Trading</a></h3><p class="muted">Total calls: 6 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<h3><a href="channels/UC6WClMPoj6kuZCG556SWnBg.html">Laofeng Trading</a></h3><p class="muted">Total calls: 3 · Backtest band: <span class="badge badge-gray">gray</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
 <td>1 week (5 trading days)</td>
-<td>n=6</td>
-<td>66.7% (n=6)</td>
-<td>-0.43% (n=6)</td>
-<td>-0.31% (n=6)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=6 &lt; 30</span></td>
+<td>n=3</td>
+<td>100.0% (n=3)</td>
+<td>-0.41% (n=3)</td>
+<td>-0.62% (n=3)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=6 &lt; 30.</span> Too small to mean anything: only 6 scored calls at this horizon (minimum 30).</td>
+<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
-<td>n=6</td>
-<td>83.3% (n=6)</td>
-<td>-0.54% (n=6)</td>
-<td>-0.76% (n=6)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=6 &lt; 30</span></td>
+<td>n=3</td>
+<td>100.0% (n=3)</td>
+<td>-0.51% (n=3)</td>
+<td>-0.76% (n=3)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=6 &lt; 30.</span> Too small to mean anything: only 6 scored calls at this horizon (minimum 30).</td>
+<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
-<td>n=6</td>
-<td>50.0% (n=6)</td>
-<td>-2.46% (n=6)</td>
-<td>-2.16% (n=6)</td>
-<td><span class="badge badge-gray">gray</span><br><span class="muted">n=6 &lt; 30</span></td>
+<td>n=3</td>
+<td>66.7% (n=3)</td>
+<td>-3.55% (n=3)</td>
+<td>-5.33% (n=3)</td>
+<td><span class="badge badge-gray">gray</span><br><span class="muted">n=3 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=6 &lt; 30.</span> Too small to mean anything: only 6 scored calls at this horizon (minimum 30).</td>
+<td><span class="small-sample">Too small to trust: n=3 &lt; 30.</span> Too small to mean anything: only 3 scored calls at this horizon (minimum 30).</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -533,7 +533,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 6.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). Open calls: 3.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
@@ -897,7 +897,7 @@
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
-<h3><a href="channels/UCZrzu9pvaTEvxITTATBq2fQ.html">美股大数据</a></h3><p class="muted">Total calls: 13 · Backtest band: <span class="badge badge-gray">gray</span></p>
+<h3><a href="channels/UCZrzu9pvaTEvxITTATBq2fQ.html">美股大数据</a></h3><p class="muted">Total calls: 11 · Backtest band: <span class="badge badge-gray">gray</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Horizon</th><th>Sample size</th><th>Hit rate (sample size)</th><th>Average excess return (sample size)</th><th>Median excess return (sample size)</th><th>Forward band</th><th>Backtest band</th><th>Confidence note</th></tr></thead><tbody>
 <tr>
@@ -908,7 +908,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 13.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 11.</td>
 </tr>
 <tr>
 <td>1 month (21 trading days)</td>
@@ -918,7 +918,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 13.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 11.</td>
 </tr>
 <tr>
 <td>1 quarter (63 trading days)</td>
@@ -928,7 +928,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 13.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 11.</td>
 </tr>
 <tr>
 <td>1 year (252 trading days)</td>
@@ -938,7 +938,7 @@
 <td>— (n=0)</td>
 <td><span class="badge badge-gray">gray</span><br><span class="muted">n=0 &lt; 30</span></td>
 <td><span class="badge badge-gray">gray</span></td>
-<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 13.</td>
+<td><span class="small-sample">Too small to trust: n=0 &lt; 30.</span> Too small to mean anything: 0 scored calls at this horizon (minimum 30). No next bar: 11.</td>
 </tr>
 </tbody></table></div></article>
 <article class="forward-channel">
@@ -987,7 +987,7 @@
 </tr>
 </tbody></table></div></article>
 </section>
-<p class="muted">Published: 30 channels, 81 tested claims, 70642 total trades, 108 rule cards.</p>
+<p class="muted">Published: 30 channels, 84 tested claims, 71534 total trades, 110 rule cards.</p>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
 </body>

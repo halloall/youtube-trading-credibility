@@ -1,6 +1,6 @@
 # Forward-return scoring
 
-Generated: 2026-12-30T11:12:31+00:00
+Generated: 2026-12-30T17:28:38+00:00
 Price data through: 2026-12-29
 
 **Fees:** No fees or slippage are applied to forward returns.
@@ -22,16 +22,16 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 ## Input counts
 
 - `claims_total`: 9476
-- `directional_claims`: 3548
-- `directional_with_stored_asset`: 1489
+- `directional_claims`: 3541
+- `directional_with_stored_asset`: 1482
 - `directional_without_stored_asset`: 2059
 - `directional_missing_source_date`: 135
-- `eligible_claims`: 1354
-- `eligible_calls`: 1435
-- `calls_before_dedup`: 1571
+- `eligible_claims`: 1347
+- `eligible_calls`: 1428
+- `calls_before_dedup`: 1564
 - `multi_asset_claims`: 196
-- `scored_calls_by_horizon`: 1w=1369, 1m=1280, 1q=973, 1y=199
-- `date_source_split`: claim=690, video=745, post=0, none=135 (none = excluded claims with a stored asset but no date source)
+- `scored_calls_by_horizon`: 1w=1365, 1m=1276, 1q=969, 1y=199
+- `date_source_split`: claim=683, video=745, post=0, none=135 (none = excluded claims with a stored asset but no date source)
 - `excluded_by_reason` (directional claims): no_asset=2055, no_date=135, unknown_ticker=4, no_price_on_date=0
 - `ambiguous_claims`: 220 (asset left empty with reason)
 - Directional claims with a stored asset but no source date, by channel:
@@ -44,22 +44,22 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 
 | Horizon | Scored | Out total | No asset | No date | Unknown ticker | No price on that date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 week (5 trading days) | 1369 | 2260 | 2055 | 135 | 4 | 66 |
-| 1 month (21 trading days) | 1280 | 2349 | 2055 | 135 | 4 | 155 |
-| 1 quarter (63 trading days) | 973 | 2656 | 2055 | 135 | 4 | 462 |
-| 1 year (252 trading days) | 199 | 3430 | 2055 | 135 | 4 | 1236 |
+| 1 week (5 trading days) | 1365 | 2257 | 2055 | 135 | 4 | 63 |
+| 1 month (21 trading days) | 1276 | 2346 | 2055 | 135 | 4 | 152 |
+| 1 quarter (63 trading days) | 969 | 2653 | 2055 | 135 | 4 | 459 |
+| 1 year (252 trading days) | 199 | 3423 | 2055 | 135 | 4 | 1229 |
 
 ## Deduplication
 
 - Rule: One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.
-- Calls before dedup: 1571; removed: 136; remaining: 1435
+- Calls before dedup: 1564; removed: 136; remaining: 1428
 - By channel (removed / remaining):
   - Algomatic Trading Database: 2 removed, 37 remaining
   - Data Trader: 0 removed, 1 remaining
-  - Day Trading Geek: 0 removed, 3 remaining
-  - Financial Wisdom: 0 removed, 3 remaining
+  - Day Trading Geek: 0 removed, 2 remaining
+  - Financial Wisdom: 0 removed, 2 remaining
   - HangukQuant Research: 0 removed, 4 remaining
-  - Laofeng Trading: 0 removed, 6 remaining
+  - Laofeng Trading: 0 removed, 3 remaining
   - PyQuant News: 0 removed, 85 remaining
   - Quantified Strategies: 40 removed, 303 remaining
   - Swing Trading and Coffee: 1 removed, 3 remaining
@@ -68,7 +68,7 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
   - The Rumers: 13 removed, 131 remaining
   - 投机实验室: 23 removed, 246 remaining
   - 罗尼交易指南: 45 removed, 214 remaining
-  - 美股大数据: 0 removed, 13 remaining
+  - 美股大数据: 0 removed, 11 remaining
   - 老冯交易 | Laofeng Trading: 0 removed, 1 remaining
 
 ## Per channel
@@ -91,23 +91,23 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 0 | — | — | — | 0 open, 1 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 0 | — | — | — | 0 open, 1 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### Day Trading Geek (3 calls)
+### Day Trading Geek (2 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 0 | — | — | — | 3 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 0 | — | — | — | 3 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 0 | — | — | — | 3 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 3 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### Financial Wisdom (3 calls)
+### Financial Wisdom (2 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 3 | 33.3% | -1.81% | -2.72% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 3 | 100.0% | +1.59% | +2.38% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 1 | 100.0% | +0.00% | +0.00% | 2 open | **TOO SMALL** — Too small to mean anything: only 1 scored call at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 3 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 2 | 0.0% | -2.72% | -2.72% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 2 | 100.0% | +2.38% | +2.38% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### HangukQuant Research (4 calls)
 
@@ -118,14 +118,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 4 | 25.0% | -0.96% | +1.94% | 0 open | **TOO SMALL** — Too small to mean anything: only 4 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 3 | 0.0% | -5.50% | +0.08% | 1 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
 
-### Laofeng Trading (6 calls)
+### Laofeng Trading (3 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 6 | 66.7% | -0.43% | -0.31% | 0 open | **TOO SMALL** — Too small to mean anything: only 6 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 6 | 83.3% | -0.54% | -0.76% | 0 open | **TOO SMALL** — Too small to mean anything: only 6 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 6 | 50.0% | -2.46% | -2.16% | 0 open | **TOO SMALL** — Too small to mean anything: only 6 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 6 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 3 | 100.0% | -0.41% | -0.62% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 3 | 100.0% | -0.51% | -0.76% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 3 | 66.7% | -3.55% | -5.33% | 0 open | **TOO SMALL** — Too small to mean anything: only 3 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 3 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### PyQuant News (85 calls)
 
@@ -199,14 +199,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 69 | 14.5% | -2.71% | +0.00% | 137 open, 8 no next bar | Approximate t-like statistic = -4.88 from 69 scored calls; this is a rough signal, not proof. |
 | 1 year (252 trading days) | 0 | — | — | — | 206 open, 8 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### 美股大数据 (13 calls)
+### 美股大数据 (11 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 0 | — | — | — | 0 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 0 | — | — | — | 0 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 0 | — | — | — | 0 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 0 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 0 | — | — | — | 0 open, 11 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 0 | — | — | — | 0 open, 11 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 0 open, 11 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 0 open, 11 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### 老冯交易 | Laofeng Trading (1 calls)
 

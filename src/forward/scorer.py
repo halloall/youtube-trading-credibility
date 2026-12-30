@@ -1140,6 +1140,242 @@ def write_forward_outputs(root: str | Path, calls: list[dict[str, Any]], summary
     return out_dir
 
 
+def _latest_price_date(path: Path) -> date | None:
+    if not path.is_file():
+        return None
+    frame = pd.read_parquet(path, columns=["date"])
+    if frame.empty:
+        return None
+    latest = pd.to_datetime(frame["date"]).max()
+    if pd.isna(latest):
+        return None
+    return latest.date() if hasattr(latest, "date") else latest
+
+
+def _default_excluded() -> dict[str, Any]:
+    return {
+        "by_reason": {
+            "no_asset": 0,
+            "no_date": 0,
+            "unknown_ticker": 0,
+            "no_price_on_date": 0,
+        },
+        "ambiguous_claims": 0,
+        "by_channel_reason": {},
+        "missing_source_date_by_channel": {},
+        "missing_source_date_note": (
+            "Directional claims with a stored asset and no claim date, no source video "
+            "upload date, and no blog/Telegram post date are not scored. The none count "
+            "in date_source_split is the number of these excluded claims."
+        ),
+        "claims": [],
+    }
+
+
+def rebuild_summary_from_calls(root: str | Path) -> dict[str, Any]:
+    """Rebuild summary.json and summary.md from stored calls.json only.
+
+    This keeps the stored call set unchanged. Call-derived aggregates, price-file
+    fingerprints and scores are rebuilt from calls.json. Claims-universe counts
+    (claims_total, directional_without_stored_asset) and excluded-claim details
+    are carried over from the previous summary because calls.json does not store
+    excluded claims.
+    """
+    root_path = Path(root).resolve()
+    forward_dir = root_path / "data" / "forward"
+    calls_path = forward_dir / "calls.json"
+    if not calls_path.is_file():
+        raise ForwardError(f"missing stored forward calls: {calls_path}")
+    try:
+        calls = json.loads(calls_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ForwardError(f"invalid stored forward calls: {exc}") from exc
+    if not isinstance(calls, list) or any(not isinstance(call, dict) for call in calls):
+        raise ForwardError("stored forward calls must be a JSON list of call objects")
+
+    summary_path = forward_dir / "summary.json"
+    previous: dict[str, Any] = {}
+    if summary_path.is_file():
+        try:
+            loaded = json.loads(summary_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ForwardError(f"invalid existing forward summary: {exc}") from exc
+        if isinstance(loaded, dict):
+            previous = loaded
+
+    previous_excluded = previous.get("excluded")
+    excluded = dict(previous_excluded) if isinstance(previous_excluded, dict) else _default_excluded()
+    default_excluded = _default_excluded()
+    by_reason_raw = excluded.get("by_reason")
+    by_reason = dict(by_reason_raw) if isinstance(by_reason_raw, dict) else {}
+    for reason, count in default_excluded["by_reason"].items():
+        by_reason.setdefault(reason, count)
+    excluded["by_reason"] = by_reason
+    for key, value in default_excluded.items():
+        excluded.setdefault(key, value)
+    missing_date = int(by_reason.get("no_date") or 0)
+
+    previous_counts = previous.get("input_counts")
+    old_counts = previous_counts if isinstance(previous_counts, dict) else {}
+    previous_dedup = previous.get("dedup")
+    old_dedup = previous_dedup if isinstance(previous_dedup, dict) else {}
+
+    remaining = len(calls)
+    calls_before = 0
+    removed_by_channel: Counter[str] = Counter()
+    remaining_by_channel: Counter[str] = Counter()
+    claim_assets: dict[str, set[str]] = {}
+    date_source_counts: Counter[str] = Counter()
+    for call in calls:
+        channel = str(call.get("channel") or "Unknown")
+        remaining_by_channel[channel] += 1
+        try:
+            repeat_count = max(1, int(call.get("repeat_count") or 1))
+        except (TypeError, ValueError):
+            repeat_count = 1
+        calls_before += repeat_count
+        if repeat_count > 1:
+            removed_by_channel[channel] += repeat_count - 1
+        date_source_counts[str(call.get("date_source") or "claim")] += 1
+        asset = str(call.get("asset") or "")
+        claim_ids = [str(call.get("claim_id") or "")]
+        claim_ids.extend(str(value) for value in (call.get("repeat_claim_ids") or []))
+        for claim_id in claim_ids:
+            if not claim_id:
+                continue
+            claim_assets.setdefault(claim_id, set())
+            if asset:
+                claim_assets[claim_id].add(asset)
+
+    eligible_claims = len(claim_assets)
+    multi_asset_claims = sum(1 for assets in claim_assets.values() if len(assets) > 1)
+    dedup_removed = calls_before - remaining
+
+    scorecards = aggregate_calls(calls)
+    horizon_outcomes: dict[str, Any] = {}
+    scored_horizons: dict[str, int] = {}
+    for key, label, trading_days in HORIZONS:
+        scored = 0
+        no_price = 0
+        for call in calls:
+            horizon = (call.get("horizons") or {}).get(key) or {}
+            if horizon.get("status") == "scored":
+                scored += 1
+            else:
+                no_price += 1
+        out_by_reason = {
+            "no_asset": int(by_reason.get("no_asset") or 0),
+            "no_date": int(by_reason.get("no_date") or 0),
+            "unknown_ticker": int(by_reason.get("unknown_ticker") or 0),
+            "no_price_on_date": no_price,
+        }
+        horizon_outcomes[key] = {
+            "label": label,
+            "trading_days": trading_days,
+            "scored": scored,
+            "out_total": sum(out_by_reason.values()),
+            "out_by_reason": out_by_reason,
+        }
+        scored_horizons[key] = scored
+
+    tickers = sorted(
+        {
+            str(call.get(key))
+            for call in calls
+            for key in ("asset", "benchmark")
+            if call.get(key)
+        }
+    )
+    price_files = price_file_fingerprints(root_path, tickers)
+    latest_dates = [
+        latest
+        for ticker in tickers
+        if (latest := _latest_price_date(root_path / "data" / "daily" / f"ticker={ticker}" / "part.parquet"))
+        is not None
+    ]
+    price_through = max(latest_dates).isoformat() if latest_dates else None
+
+    without_stored_asset = int(old_counts.get("directional_without_stored_asset") or 0)
+    directional_with_stored_asset = eligible_claims + missing_date
+    date_source_split = {
+        "claim": date_source_counts.get("claim", 0),
+        "video": date_source_counts.get("video", 0),
+        "post": date_source_counts.get("post", 0),
+        "none": missing_date,
+    }
+    for key in sorted(set(date_source_counts) - {"claim", "video", "post", "none"}):
+        date_source_split[key] = date_source_counts[key]
+
+    dedup_rule = old_dedup.get("rule") or (
+        "One call per channel, source video or post, asset, direction and "
+        "normalised rule text (entry, exit, stop, target, risk). "
+        "repeat_count keeps how many repeats were merged."
+    )
+    summary: dict[str, Any] = {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "price_data_through": price_through,
+        "price_files": price_files,
+        "horizons": [
+            {"key": key, "label": label, "trading_days": days}
+            for key, label, days in HORIZONS
+        ],
+        "minimum_calls_for_confidence": MIN_CALLS_FOR_CONFIDENCE,
+        "fees_applied": False,
+        "fees_note": FEES_NOTE,
+        "benchmarks": BENCHMARKS,
+        "date_source_split": date_source_split,
+        "asset_alias_config": "config/asset_aliases.yaml",
+        "dedup": {
+            "rule": dedup_rule,
+            "removed": dedup_removed,
+            "remaining": remaining,
+            "calls_before": calls_before,
+            "removed_by_channel": dict(sorted(removed_by_channel.items())),
+            "remaining_by_channel": dict(sorted(remaining_by_channel.items())),
+        },
+        "horizon_outcomes": horizon_outcomes,
+        "input_counts": {
+            "claims_total": int(old_counts.get("claims_total") or 0),
+            "directional_claims": directional_with_stored_asset + without_stored_asset,
+            "directional_with_stored_asset": directional_with_stored_asset,
+            "directional_without_stored_asset": without_stored_asset,
+            "directional_missing_source_date": missing_date,
+            "eligible_claims": eligible_claims,
+            "eligible_calls": remaining,
+            "calls_before_dedup": calls_before,
+            "multi_asset_claims": multi_asset_claims,
+            "scored_calls_by_horizon": scored_horizons,
+        },
+        "excluded": excluded,
+        "channels": scorecards,
+    }
+    forward_dir.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (forward_dir / "summary.md").write_text(render_summary_markdown(summary), encoding="utf-8")
+    stale_after = check_forward_price_freshness(root_path)
+    if stale_after:
+        raise ForwardError(
+            "forward price freshness check failed after summary rebuild: "
+            + format_stale_price_files(stale_after)
+        )
+    return {
+        "calls": calls,
+        "summary": summary,
+        "counts": {
+            "eligible_calls": remaining,
+            "eligible_claims": eligible_claims,
+            "channels": len(scorecards),
+            "scored_1w": scored_horizons.get("1w", 0),
+            "scored_1m": scored_horizons.get("1m", 0),
+            "scored_1q": scored_horizons.get("1q", 0),
+            "scored_1y": scored_horizons.get("1y", 0),
+        },
+        "stale_price_files": [],
+    }
+
+
 def run_forward_scoring(root: str | Path) -> dict[str, Any]:
     root_path = Path(root).resolve()
     stale_before = check_forward_price_freshness(root_path)

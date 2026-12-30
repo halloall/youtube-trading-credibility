@@ -21,6 +21,7 @@ from forward.scorer import (  # noqa: E402
     ForwardError,
     check_forward_price_freshness,
     format_stale_price_files,
+    rebuild_summary_from_calls,
     run_forward_scoring,
 )
 
@@ -33,6 +34,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Check stored forward results against current price files and exit 1 when stale",
     )
+    parser.add_argument(
+        "--rebuild-from-calls",
+        action="store_true",
+        help="Rebuild summary.json and summary.md from stored calls.json without rescanning claims",
+    )
     args = parser.parse_args(argv)
     if args.check_freshness:
         stale = check_forward_price_freshness(args.root)
@@ -44,6 +50,22 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
         print("PASS: forward price inputs match stored forward results")
+        return 0
+    if args.rebuild_from_calls:
+        try:
+            result = rebuild_summary_from_calls(args.root)
+        except (ForwardError, FileNotFoundError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        counts = result["counts"]
+        print(
+            "rebuilt forward summary from stored calls "
+            + " ".join(f"{key}={value}" for key, value in counts.items())
+        )
+        print(
+            f"Wrote data/forward/summary.json and summary.md from "
+            f"{counts['eligible_calls']} stored calls for {counts['channels']} channels"
+        )
         return 0
     try:
         result = run_forward_scoring(args.root)

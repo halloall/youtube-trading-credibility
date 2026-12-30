@@ -20,17 +20,17 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | Day Trading Geek | 1m | 0 | — | — | gray |
 | Day Trading Geek | 1q | 0 | — | — | gray |
 | Day Trading Geek | 1y | 0 | — | — | gray |
-| Financial Wisdom | 1w | 3 | 33.3% | -1.81% | gray |
-| Financial Wisdom | 1m | 3 | 100.0% | +1.59% | gray |
-| Financial Wisdom | 1q | 1 | 100.0% | 0.00% | gray |
+| Financial Wisdom | 1w | 2 | 0.0% | -2.72% | gray |
+| Financial Wisdom | 1m | 2 | 100.0% | +2.38% | gray |
+| Financial Wisdom | 1q | 0 | — | — | gray |
 | Financial Wisdom | 1y | 0 | — | — | gray |
 | HangukQuant Research | 1w | 4 | 0.0% | -1.82% | gray |
 | HangukQuant Research | 1m | 4 | 50.0% | -2.20% | gray |
 | HangukQuant Research | 1q | 4 | 25.0% | -0.96% | gray |
 | HangukQuant Research | 1y | 3 | 0.0% | -5.50% | gray |
-| Laofeng Trading | 1w | 6 | 66.7% | -0.43% | gray |
-| Laofeng Trading | 1m | 6 | 83.3% | -0.54% | gray |
-| Laofeng Trading | 1q | 6 | 50.0% | -2.46% | gray |
+| Laofeng Trading | 1w | 3 | 100.0% | -0.41% | gray |
+| Laofeng Trading | 1m | 3 | 100.0% | -0.51% | gray |
+| Laofeng Trading | 1q | 3 | 66.7% | -3.55% | gray |
 | Laofeng Trading | 1y | 0 | — | — | gray |
 | PyQuant News | 1w | 85 | 61.2% | +0.28% | red |
 | PyQuant News | 1m | 85 | 62.4% | +2.14% | red |

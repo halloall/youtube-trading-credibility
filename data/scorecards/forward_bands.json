@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:02:15+00:00",
+  "generated_at": "2026-12-30T17:28:42+00:00",
   "computed_on": "2026-12-30",
   "source": "data/forward/summary.json",
   "rules_doc": "docs/scoring.md",
@@ -106,7 +106,7 @@
     {
       "name": "Day Trading Geek",
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
-      "calls": 3,
+      "calls": 2,
       "horizons": {
         "1w": {
           "n": 0,
@@ -141,28 +141,28 @@
     {
       "name": "Financial Wisdom",
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
-      "calls": 3,
+      "calls": 2,
       "horizons": {
         "1w": {
-          "n": 3,
-          "hit_rate": 0.3333333333333333,
-          "mean_excess_return": -0.01814797315592857,
+          "n": 2,
+          "hit_rate": 0.0,
+          "mean_excess_return": -0.027221959733892853,
           "band": "gray",
-          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
-          "n": 3,
+          "n": 2,
           "hit_rate": 1.0,
-          "mean_excess_return": 0.01586843572403292,
+          "mean_excess_return": 0.023802653586049383,
           "band": "gray",
-          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1q": {
-          "n": 1,
-          "hit_rate": 1.0,
-          "mean_excess_return": 0.0,
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
           "band": "gray",
-          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1y": {
           "n": 0,
@@ -211,28 +211,28 @@
     {
       "name": "Laofeng Trading",
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "calls": 6,
+      "calls": 3,
       "horizons": {
         "1w": {
-          "n": 6,
-          "hit_rate": 0.6666666666666666,
-          "mean_excess_return": -0.004310797645779962,
+          "n": 3,
+          "hit_rate": 1.0,
+          "mean_excess_return": -0.004147206078017292,
           "band": "gray",
-          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
-          "n": 6,
-          "hit_rate": 0.8333333333333334,
-          "mean_excess_return": -0.005418044287158789,
+          "n": 3,
+          "hit_rate": 1.0,
+          "mean_excess_return": -0.005086407019753381,
           "band": "gray",
-          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1q": {
-          "n": 6,
-          "hit_rate": 0.5,
-          "mean_excess_return": -0.02457099312759653,
+          "n": 3,
+          "hit_rate": 0.6666666666666666,
+          "mean_excess_return": -0.035522083374115665,
           "band": "gray",
-          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1y": {
           "n": 0,
@@ -526,7 +526,7 @@
     {
       "name": "美股大数据",
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
-      "calls": 13,
+      "calls": 11,
       "horizons": {
         "1w": {
           "n": 0,

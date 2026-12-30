@@ -16,6 +16,7 @@ from forward.aliases import load_asset_aliases
 from forward.scorer import (
     benchmark_for_ticker,
     check_forward_price_freshness,
+    rebuild_summary_from_calls,
     run_forward_scoring,
     score_from_root,
 )
@@ -661,6 +662,46 @@ def test_freshness_guard_rejects_summary_without_fingerprints(tmp_path: Path):
     stale = check_forward_price_freshness(root)
     assert stale[0]["reason"] == "missing_price_file_fingerprints"
     assert forward_main(["--root", str(root), "--check-freshness"]) == 1
+
+
+def test_rebuild_summary_from_stored_calls_after_prune(tmp_path: Path, capsys):
+    root = _base_root(tmp_path)
+    claims = [
+        _claim("keep", "Stock Channel", "long", ["AAA"], "2026-01-02T12:00:00Z"),
+        _claim("prune", "Stock Channel", "long", ["AAA"], "2026-01-02T12:00:00Z"),
+    ]
+    _write_inputs(root, claims)
+    assert forward_main(["--root", str(root)]) == 0
+    capsys.readouterr()
+
+    calls_path = root / "data" / "forward" / "calls.json"
+    stored = json.loads(calls_path.read_text(encoding="utf-8"))
+    kept = [call for call in stored if call["claim_id"] == "keep"]
+    assert len(kept) == 1
+    calls_path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    assert forward_main(["--root", str(root), "--rebuild-from-calls"]) == 0
+    printed = capsys.readouterr().out
+    assert "rebuilt forward summary from stored calls" in printed
+    assert "eligible_calls=1" in printed
+
+    summary = json.loads((root / "data" / "forward" / "summary.json").read_text(encoding="utf-8"))
+    assert summary["input_counts"]["eligible_calls"] == 1
+    assert summary["input_counts"]["eligible_claims"] == 1
+    assert summary["input_counts"]["calls_before_dedup"] == 1
+    assert summary["dedup"]["remaining"] == 1
+    assert summary["dedup"]["removed"] == 0
+    assert summary["dedup"]["remaining_by_channel"] == {"Stock Channel": 1}
+    assert summary["date_source_split"]["claim"] == 1
+    assert summary["horizon_outcomes"]["1w"]["scored"] == 1
+    assert summary["channels"][0]["calls"] == 1
+    assert summary["channels"][0]["horizons"]["1w"]["n"] == 1
+    assert set(summary["price_files"]) == {"AAA", "SPY"}
+    assert check_forward_price_freshness(root) == []
+    assert forward_main(["--root", str(root), "--check-freshness"]) == 0
+    md = (root / "data" / "forward" / "summary.md").read_text(encoding="utf-8")
+    assert "`eligible_calls`: 1" in md
+    assert "remaining: 1" in md
 
 
 def test_forward_workflow_runs_price_freshness_guard():
