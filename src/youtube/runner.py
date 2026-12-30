@@ -947,6 +947,28 @@ class Fetcher:
         # counted as failed) instead of joining the failure streak.
         stats["apify_errors"] += 1
         message = str(result.get("message") or result.get("error_type") or "Apify item error")
+        if result.get("kind") == "missing":
+            # The actor returned no dataset row for this id (for example a Short or live row
+            # from RSS that is not in the /videos listing). Mark it unavailable without a
+            # failure streak so the remaining batches are not stopped.
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": channel_name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": "no_transcript_found",
+                        "route": None,
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            stats["unavailable_videos"] += 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            self.log(f"[missing:apify] {channel.name} | {video_id} | no dataset row")
+            return "old" if old else "unavailable"
         if _is_members_only_message(message):
             self._merge(
                 [

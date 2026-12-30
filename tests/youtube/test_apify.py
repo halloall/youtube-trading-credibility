@@ -484,6 +484,24 @@ def test_process_apify_batch_maps_results_caches_and_does_not_pay_twice(tmp_path
     assert set(load_cache(tmp_path)) == {"vid2", "vid3"}
 
 
+def test_process_apify_batch_missing_dataset_row_is_unavailable_without_failure_streak(tmp_path):
+    stats = {}
+    catalog = {"vid1": _catalog_row("vid1")}
+    transport = FakeApifyTransport(handler=lambda payload: _json_response(201, []))
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    budget = ApifyBudget(tmp_path, max_runs=10, monthly_cap=1800, now=NOW)
+    fetcher = Fetcher(
+        tmp_path, FakeYtdlp(blocked=True), catalog, {}, stats,
+        source="apify", apify=client, apify_budget=budget, log=lambda m: None,
+    )
+    assert fetcher.process_apify_batch([("vid1", CHANNEL)]) == [("vid1", "unavailable")]
+    row = fetcher.catalog["vid1"]
+    assert row["transcript_status"] == "unavailable" and row["transcript_reason"] == "no_transcript_found"
+    assert fetcher.stats_for(CHANNEL.id)["apify_errors"] == 1
+    assert fetcher.stats_for(CHANNEL.id)["failed"] == 0
+    assert fetcher.consecutive_failures == 0
+
+
 def test_process_apify_batch_stops_at_run_budget(tmp_path):
     stats = {}
     catalog = {vid: _catalog_row(vid) for vid in ("vid1", "vid2", "vid3")}
